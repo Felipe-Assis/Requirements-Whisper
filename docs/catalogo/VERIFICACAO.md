@@ -30,6 +30,7 @@ Revisão por Playwright em Chromium, com capturas inspecionadas: página inicial
 2. Removida a altura mínima que fazia o mapa ultrapassar a tela estreita.
 3. A consulta não oferece “Estudar” quando a agenda não tem registro de estudo, inclusive na semana 8.
 4. O filtro “Compartilhado / sem rota” inclui o Colega de República, presente nas três histórias.
+5. As fixtures dos testes agora copiam os assets uma vez para o X: antes de criar links entre casos. Isso corrige a execução a partir da main no C:, pois o Windows não aceita hardlinks entre volumes. Os oito testes passaram novamente na main.
 
 ## Oficinas propostas
 
@@ -47,3 +48,7 @@ Esses resultados validam os exemplos HTML, não a implementação futura das ofi
 Não foi executado playtest do Ren’Py nesta etapa nem chamado o backend de conversa. Demonstrações HTML são documentais; mockups de integração são propostas. Os 23 personagens visuais ainda não receberam figurinos adicionais por meio desta entrega. O plano exige conservar sua identidade e roupa atual, acrescentando variantes por dia, clima e ocasião.
 
 O documento permanece junto dos assets reais no repositório. Para compartilhar a apresentação offline, manter a estrutura relativa de `docs/catalogo/` e `game/images/`.
+
+## Entrega local
+
+Catálogo e planos integrados na main da cópia completa. O diff preexistente do autor permaneceu idêntico, conferido por SHA-256 antes/depois da integração; `game/` não teve mudanças. Worktree e branch da apresentação removidos após confirmar que estavam limpos e integrados. O Firefox abriu o `docs/catalogo/index.html` da main, com o título do atlas confirmado na janela. Não houve push.
