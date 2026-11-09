@@ -1378,9 +1378,9 @@ window.RW_FULL_GUIDE = {
     },
     {
       "id": "build-campus",
-      "state": "implementado",
-      "title": "Pacote final em reconstrução",
-      "detail": "Runtime final a52dd6d integrado. O primeiro pacote foi substituído após as correções de notebook e relógio; o SHA definitivo aguarda o rebuild. O percurso manual inicial e o limite da injeção externa de Enter estão documentados.",
+      "state": "validado",
+      "title": "Pacote final Windows verificado",
+      "detail": "Runtime a52dd6d: lint limpo, ZIP validado e 899 arquivos de jogo idênticos ao canônico, além dos dois metadados oficiais do SDK. O consolidado registra o SHA-256 definitivo; o pacote anterior foi substituído.",
       "sources": [
         "docs/validacao/entrega-campus-1.4.md",
         "docs/validacao/compatibilidade-saves.md",
@@ -1408,5 +1408,5 @@ window.RW_FULL_GUIDE = {
       ]
     }
   ],
-  "iteration": "9 de novembro de 2026 · runtime a52dd6d · percursos verificados, rebuild em curso"
+  "iteration": "9 de novembro de 2026 · runtime a52dd6d · pacote final verificado"
 };

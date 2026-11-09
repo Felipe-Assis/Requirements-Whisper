@@ -1,6 +1,6 @@
 # Apresentar a continuidade do jogo
 
-Iteração de 9 de novembro de 2026: **runtime a52dd6d integrado; percursos posteriores aprovados, rebuild em fechamento**. Os resultados abaixo têm escopo próprio; os tempos do runner não medem uma partida humana.
+Iteração de 9 de novembro de 2026: **runtime a52dd6d integrado; percursos posteriores aprovados, pacote final validado**. Os resultados abaixo têm escopo próprio; os tempos do runner não medem uma partida humana.
 
 Abra [o atlas integral](integral.html). Ele é uma consulta local do projeto e contém spoilers; não é uma partida nem lê o save de quem o visita.
 
@@ -127,4 +127,4 @@ O teste manual do primeiro pacote encontrou uma suposição de rota antes da esc
 
 ## Ajuste final de relógio
 
-A global canônica de 1709f7c passou em 323 casos/1.393 asserções/572 hooks. O patch posterior a52dd6d corrige relógio e fundo em cinco cenas; seus três percursos completos passaram em 36 asserções e sete hooks, além dos seis testes diretos Python. Não se reapresenta a global anterior como execução do patch novo. O rebuild e a fotografia canônica final ficam para o fechamento. [Relógio e retornos](../validacao/relogio-retornos.md).
+A global canônica de 1709f7c passou em 323 casos/1.393 asserções/572 hooks. O patch posterior a52dd6d corrige relógio e fundo em cinco cenas; seus três percursos completos passaram em 36 asserções e sete hooks, além dos seis testes diretos Python. Não se reapresenta a global anterior como execução do patch novo. O build final passou com lint limpo e ZIP validado; a fotografia canônica final será regenerada após o merge dos relatórios. [Relógio e retornos](../validacao/relogio-retornos.md).

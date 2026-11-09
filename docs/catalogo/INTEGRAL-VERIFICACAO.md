@@ -2,7 +2,7 @@
 
 ## Estado mais recente
 
-Runtime final `a52dd6d` integrado na main. A global canônica de `1709f7c` passou com 323 casos/1.393 asserções/572 hooks/31 suítes, em 919,279 segundos. Essa execução antecede o último patch de relógio. Depois dele, as três rotas completas passaram em 3 casos/36 asserções/7 hooks, em 192,353 segundos, além dos seis testes diretos Python. O rebuild e a última regeneração no checkout canônico aguardam o fechamento dos relatórios.
+Runtime final `a52dd6d` integrado na main. A global canônica de `1709f7c` passou com 323 casos/1.393 asserções/572 hooks/31 suítes, em 919,279 segundos. Essa execução antecede o último patch de relógio. Depois dele, as três rotas completas passaram em 3 casos/36 asserções/7 hooks, em 192,353 segundos, além dos seis testes diretos Python. O build final passou com lint sem avisos e ZIP validado: SHA-256 `4cc083b6d8d0e63e9bee9669022e5ba226329c250779187aac667c60e2d0faf0`; 899 arquivos de jogo conferem byte a byte com o canônico, além dos dois metadados oficiais do SDK. A última regeneração no checkout canônico aguarda o handoff após o merge dos relatórios.
 
 O [consolidado Campus 1.4](../validacao/entrega-campus-1.4.md) registra a verdade atual, com [limites independentes](../validacao/limites-entrega-campus.md). As seções abaixo são **histórico das iterações**: contagens, hashes e frases como “global em curso” ou “regeneração pendente” descrevem o momento de cada rodada e não substituem este cabeçalho. A trilha foi conservada.
 
