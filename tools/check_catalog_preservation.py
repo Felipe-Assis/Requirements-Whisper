@@ -116,6 +116,13 @@ def _file_references(value):
             yield from _file_references(child)
 
 
+def _source_file_references(text):
+    # Só caminhos literais de mídia. Nomes montados em runtime continuam
+    # dependendo do lint e dos testes do motor.
+    return {"game/" + path for path in re.findall(
+        r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', _active(text))}
+
+
 def check_repository(repo):
     repo = Path(repo).resolve()
     findings = []
@@ -137,6 +144,43 @@ def check_repository(repo):
             texts[relative] = _active(_path(repo, relative).read_text(encoding="utf-8-sig"))
         except (OSError, ValueError):
             finding("source.missing", relative, "Fonte necessária ausente ou ilegível.")
+
+    reviewed_sources = {}
+    source_reviews = contract.get("reviewed_source_changes", {})
+    if not isinstance(source_reviews, dict):
+        finding("contract.review_invalid", CONTRACT, "As revisões de fonte precisam ser um objeto por caminho.")
+        source_reviews = {}
+    for relative, review in source_reviews.items():
+        checked += 1
+        try:
+            if relative not in contract["source_files"] or not isinstance(review, dict):
+                raise ValueError("Fonte fora do contrato.")
+            for field in ("original_sha256", "reviewed_sha256"):
+                if not isinstance(review.get(field), str) or not re.fullmatch(r"[0-9a-f]{64}", review[field]):
+                    raise ValueError("Hash inválido.")
+            if review["original_sha256"] == review["reviewed_sha256"]:
+                raise ValueError("A revisão precisa registrar uma mudança.")
+            if not isinstance(review.get("justification"), str) or not review["justification"].strip():
+                raise ValueError("Justificativa ausente.")
+            document = review.get("review_document")
+            if not isinstance(document, str) or not document.startswith("docs/") or not _path(repo, document).is_file():
+                raise ValueError("Documento de revisão ausente.")
+            reviewed_sources[relative] = review
+            actual = _sha(_path(repo, relative))
+            if actual not in (review["original_sha256"], review["reviewed_sha256"]):
+                finding("source.review_drift", relative, "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.", "review")
+        except (OSError, ValueError, TypeError):
+            finding("contract.review_invalid", relative, "Revisão inválida: confira a fonte, os dois hashes, a justificativa e o documento.")
+
+    media_references = set().union(*(_source_file_references(text) for text in texts.values()))
+    for relative in sorted(media_references):
+        checked += 1
+        try:
+            present = _path(repo, relative).is_file()
+        except ValueError:
+            present = False
+        if not present:
+            finding("source.reference_missing", relative, "Mídia citada literalmente por uma fonte não existe.")
 
     for rule in contract["text_rules"]:
         checked += 1
@@ -206,8 +250,14 @@ def check_repository(repo):
                 actual = hashes.get(game_ref)
                 if actual is None:
                     actual = _sha(_path(repo, game_ref))
+                review = reviewed_sources.get(game_ref)
+                if review and review["original_sha256"] != digest:
+                    finding("contract.review_original", game_ref, "O hash original da revisão não corresponde ao manifesto histórico.")
                 if actual != digest:
-                    finding("manifest.reference_drift", game_ref, "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.", "review")
+                    # A fonte continua comparada com o hash histórico; só o
+                    # par documentado pode explicar uma evolução do runtime.
+                    if not review:
+                        finding("manifest.reference_drift", game_ref, "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo.", "review")
         except (OSError, ValueError, TypeError):
             finding("document.invalid", relative, "Manifesto ou arquivo citado ausente, ilegível ou inválido.")
 

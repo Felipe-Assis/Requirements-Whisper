@@ -1,4 +1,4 @@
-﻿# Execução da integração e evolução
+# Execução da integração e evolução
 
 Direção aceita pelo autor em 09/11/2026. Complementa os planos de [três rotas](2026-11-09-integracao-tres-rotas.md) e [arte e mundo](2026-11-09-integracao-arte-mundo.md). Execução autorizada, com revisão entre entregas, sem nova aprovação geral.
 
@@ -9,13 +9,14 @@ Base: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`, ma
 TodoWrite não está disponível nesta sessão. Manter uma etapa em andamento.
 
 - [completed] Consolidar direção criativa, cenários, objetos e dependências com os agentes.
-- [in_progress] Preparar execução isolada e verificar baseline do jogo completo.
-- [pending] Integrar notebook e documentos nas três rotas, preservando celular, conversas e registros.
-- [pending] Produzir e integrar piloto de cenário com objetos clicáveis e ações de inventário.
-- [pending] Integrar as três oficinas mínimas: cadastro Saúde, transações Trocado, chamados Farol.
-- [pending] Ampliar escolhas persistentes, retornos dos NPCs e apresentação dos documentos.
-- [pending] Expandir cenários, figurinos adicionais e atividades da cidade conforme os pilotos revisados.
-- [pending] Revisar percursos, atualizar catálogo com capturas reais, integrar main local e limpar o worktree.
+- [completed] Preparar execução isolada e verificar baseline do jogo completo.
+- [completed] Integrar notebook e documentos nas três rotas, preservando celular, conversas e registros.
+- [completed] Produzir e integrar piloto de cenário com objetos clicáveis e ações de inventário.
+- [completed] Integrar as três oficinas mínimas: cadastro Saúde, transações Trocado, chamados Farol.
+- [completed] Ampliar escolhas persistentes, retornos dos NPCs e apresentação dos documentos.
+- [completed] Integrar o primeiro lote de expansão: três interiores dia/noite, três objetos de evidência e três figurinos com duas poses, com revisão no motor.
+- [pending] Ampliar o restante do elenco, clima, outros interiores e atividades da cidade; completar drag/drop e gestos sociais previstos nas próximas fatias.
+- [in_progress] Revisar percursos, atualizar catálogo com capturas reais, integrar main local e limpar o worktree desta fatia.
 
 ## Ordem e dependências
 
@@ -83,3 +84,15 @@ Há quatro slots simultâneos nesta sessão: coordenador + até três workers. U
 Cada entrega passa por revisão de requisitos e código, correção e nova verificação proporcional. Testar com saves/perfil de teste próprios; não encerrar a partida aberta do autor. Não renomear defaults/labels antigos. Alteração deliberada em fonte/arte atualiza o catálogo após revisão; não apagar alerta do verificador apenas para fazê-lo passar.
 
 O HTML diferencia implementação, demonstração e proposta. Novas artes só aparecem como entregues depois de existir arquivo real integrado; nova mecânica só como implementada depois de rodar no motor. Não declarar qualidade profissional apenas por lint ou testes estáticos.
+
+## Decisões durante a execução
+
+- A amostra Trocado conserva os dois recibos AL17/AL18 de R$ 20, transporte de R$ 20 e livros de R$ 40: total R$ 100. Excluir somente AL18 resulta em R$ 80. A amostra simplificada do mockup não substitui a história dos recibos.
+- Baseline original: 69 casos e 366 asserções passaram; o ramo Saúde/descanso adicional passou em 14 asserções. Testes usam ANGLE2 em janela de teste fora da tela, com saves no X:, sem fechar a partida do autor.
+
+- Oficinas e objetos: 39 casos e 194 asserções passaram no Ren’Py. Notebook: 14 casos e 64 asserções no primeiro lote; revisão adicional de abertura por marco em verificação global. Capturas reais incluem fonte maior e produto Trocado no encerramento.
+- Expansão em revisão: seis fundos (dia/noite de consultório, sala de vidro e central), três objetos de evidência separados e três figurinos com duas poses. A iluminação usa o relógio existente; roupas mudam por encontro escrito, sem alternar ao mudar a expressão. O restante do elenco e atividades extras ainda não estão concluídos.
+- Interiores: 30 casos e 105 asserções passaram; examinar, anotar, retornar, salvar/carregar e limites de horário conferidos. Os três labels reais retornam sem cobrar a ação novamente. A revisão removeu uma sobreposição da abertura que contaminava somente a fixture das capturas.
+- A execução global percorreu as três rotas com tempo livre normal e pulado, além de descanso/noite da Saúde. Cinco falhas de preparação de save no harness estão em reexecução agrupada; o relatório não apresenta o global como verde. Um save original serializado e um save durante a oficina alcançada pelo roteiro serão conferidos separadamente.
+- A revisão independente corrigiu a fonte maior na prévia final Trocado e retirou uma lembrança que não era segura em saves antigos. Farol exige comparar o legado antes de marcar o ensaio completo; a mudança desse marco gera uma revisão não lida da mensagem.
+- Fechamento de persistência: o percurso real descobriu perda de cliques no load dentro da bancada. Ações passaram a reter edições até o próximo checkpoint, e o input Farol retém desde a abertura. O mesmo teste real passou na rodada de 70 casos; os três casos finais de texto/leitura/migração passaram juntos em 22 asserções. O save antigo validado é da abertura, não de pontos avançados.

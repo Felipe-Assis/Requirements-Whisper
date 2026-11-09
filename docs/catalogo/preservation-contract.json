@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
-  "description": "Sentinelas de preservacao do catalogo original. Novos commits sao permitidos; mudancas intencionais pedem revisao explicita dos documentos e deste contrato. O verificador nao atualiza referencias.",
+  "description": "Sentinelas do catálogo original e da arte integrada aprovada. Os manifestos históricos permanecem imutáveis; mudanças intencionais pedem revisão explícita dos documentos e deste contrato. O verificador não atualiza referências.",
   "scope": "static_only",
   "limitations": [
     "Nao substitui RenPy lint, playtest, save/load real ou teste da API.",
@@ -36,7 +36,10 @@
     "game/story/rota_corporativo/estado_corporativo.rpy",
     "game/story/rota_corporativo/rota_corporativo.rpy",
     "game/story/rota_startup/estado_startup.rpy",
-    "game/story/rota_startup/rota_startup.rpy"
+    "game/story/rota_startup/rota_startup.rpy",
+    "game/data/figurinos_integracao.rpy",
+    "game/scripts/mechanics/quarto_objetos.rpy",
+    "game/scripts/mechanics/interiores_integracao.rpy"
   ],
   "documents": {
     "docs/catalogo/visual-manifest.json": "69bc24beb9c25f37ca445675d86440534a2938abc1e7fb92eb3115f5104881f3",
@@ -207,7 +210,26 @@
     "game/images/mapa/lugares/republica.png": "44f615f94e8eda31174fc4745cbb04be2f54df79a766524a8202a368ec82cc84",
     "game/images/mapa/lugares/subestacao.png": "f97abcddd3091e32a8af7ec8813a76167b39e822798fc21179305b2db65eb3e4",
     "game/images/mapa/lugares/torre_vertice.png": "cbb42426eac90233d5af4a79f346c25219a011d37cdd3ecf05d16ea86ce0e409",
-    "game/images/mapa/voce.png": "29d644d1f98c38a18eb9f2c184449a9fd200b39f455f5b72e3c57595531d10e9"
+    "game/images/mapa/voce.png": "29d644d1f98c38a18eb9f2c184449a9fd200b39f455f5b72e3c57595531d10e9",
+    "game/images/evolucao/figurinos/emily_campo_neutral.png": "036640e32e3e4d0e49fd810d384bdafffa94f9f7cf8fbe89d4ebc755364b3a2f",
+    "game/images/evolucao/figurinos/emily_campo_thinking.png": "c3a1181be4bfbce1ec8ed804336c18eade8bb42be5ee88f0c991fb9f9244381f",
+    "game/images/evolucao/figurinos/jorge_arquivo_neutral.png": "396775845d6df640b5413fbd09782e4da3ca4b4fb0029bb0fd5ba6c5e2353545",
+    "game/images/evolucao/figurinos/jorge_arquivo_thinking.png": "55e02f25ec06a03eff1b5ac337bef25f241689601343d825f174e673b96f7f94",
+    "game/images/evolucao/figurinos/lorena_pesquisa_neutral.png": "aa540f7193318c02704d468f721b031331a0d481b812bb9584f40963d034321a",
+    "game/images/evolucao/figurinos/lorena_pesquisa_thinking.png": "f4793e680ae5e1a29f8ae768f94212a7a4d615ec1d01757f3ee97720b3a4159f",
+    "game/images/evolucao/interiores/farol_central_dia.png": "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e",
+    "game/images/evolucao/interiores/farol_central_noite.png": "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b",
+    "game/images/evolucao/interiores/farol_terminal.png": "7cdbd211847dd22ca2524068a6c0feb8686615d97ebad132db83dabf17f5ce61",
+    "game/images/evolucao/interiores/saude_consultorio_dia.png": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+    "game/images/evolucao/interiores/saude_consultorio_noite.png": "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6",
+    "game/images/evolucao/interiores/saude_prancheta.png": "0ace0ddaaceefd9e02ea432bfc418756d0256f7b66db24e2a64793caba6364a2",
+    "game/images/evolucao/interiores/trocado_entrevista_dia.png": "adbd5e6d5e7e6a93f9b7e8c63a608fbdf2ab31794834ade2baa1a1989349914c",
+    "game/images/evolucao/interiores/trocado_entrevista_noite.png": "506801a9642d6231f5140e82fa84bec3da2495b92762005bef33eb88a748fce8",
+    "game/images/evolucao/interiores/trocado_pasta_recibo.png": "efcdd86d2900c874f7814f234923af6ad7fb26ecaf07782e049ba30257e81fc7",
+    "game/images/evolucao/quarto/celular_manha.png": "85ec9b2f14e02a76af346f2bf2e44e949d0e116dd954076543bab14cb9947bfc",
+    "game/images/evolucao/quarto/notebook_fechado_manha.png": "b6425154e7ba41f71a9899fcdecf4dd9d778085967ff8e9ab20c61bf225712a9",
+    "game/images/evolucao/quarto/quarto_manha_base.png": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+    "game/images/evolucao/quarto/quarto_noite_base.png": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595"
   },
   "alias_groups": [
     {
@@ -772,5 +794,37 @@
         "escada"
       ]
     }
-  ]
+  ],
+  "reviewed_source_changes": {
+    "game/data/backgrounds.rpy": {
+      "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+      "reviewed_sha256": "5689a114e85478a2583cfc1fcad1bb5f58a4003543921a151bdb25b792384b09",
+      "justification": "Bases dia/noite do quarto, consultório, central Farol e sala de vidro Trocado com dimensões reais; aliases compartilhados e arquivos antigos preservados.",
+      "review_document": "docs/validacao/integracao-preservacao.md"
+    },
+    "game/data/intermissoes_saude.rpy": {
+      "original_sha256": "0d585f00c957bde5ca730b76a26146326bed9b66a5191f8d75fa037047b55780",
+      "reviewed_sha256": "e42096487a1a2dd085efc39743d39141107fa2589ad8452007647e4c90152b42",
+      "justification": "Variante noturna do mesmo POI ambulatório, sem mudar semana de abertura, local ou ações.",
+      "review_document": "docs/validacao/integracao-preservacao.md"
+    },
+    "game/data/intermissoes_startup.rpy": {
+      "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
+      "reviewed_sha256": "6ffa0c23a4ee236eb2c890403b31ec9e94d78d0302fd88f35ce2ae1b2ee0ae85",
+      "justification": "Sala de vidro própria do segundo andar do casarão, com variante noturna; agenda e ações preservadas.",
+      "review_document": "docs/validacao/integracao-preservacao.md"
+    },
+    "game/data/intermissoes_corporativo.rpy": {
+      "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
+      "reviewed_sha256": "b648123154840a280a5dec526cc466ec8843e9d003d109f62ef5567268b051ed",
+      "justification": "Variante noturna da central do terceiro andar, com agenda e ações preservadas.",
+      "review_document": "docs/validacao/integracao-preservacao.md"
+    },
+    "game/logic/intermissao.rpy": {
+      "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
+      "reviewed_sha256": "0453693242bf5cecffae786a8b6a9cf874c414af181651bebc0b8a1d8578c7ee",
+      "justification": "Escolha da variante noturna pelo relógio existente, preservando fallback por semana e fundo-base, sem novo custo ou calendário.",
+      "review_document": "docs/validacao/integracao-preservacao.md"
+    }
+  }
 }

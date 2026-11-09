@@ -1,6 +1,7 @@
 """Regressões do verificador estático; não executa o jogo nem o backend."""
 
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -29,7 +30,10 @@ class CatalogPreservationTests(unittest.TestCase):
         cls.asset_root = Path(cls.asset_temp.name)
         # A main fica no C: e as fixtures no X:. Copiar os assets uma vez
         # permite reutilizá-los por hardlink entre casos no mesmo volume.
-        for relative in cls.contract["assets"]:
+        cls.media = set(cls.contract["assets"])
+        for relative in cls.contract["source_files"]:
+            cls.media.update(CHECKER._source_file_references((REPO / relative).read_text(encoding="utf-8-sig")))
+        for relative in cls.media:
             target = cls.asset_root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / relative, target)
@@ -45,6 +49,7 @@ class CatalogPreservationTests(unittest.TestCase):
         self.repo = Path(self.temporary.name)
         paths = set(self.contract["source_files"])
         paths.update(self.contract["documents"])
+        paths.update(review["review_document"] for review in self.contract.get("reviewed_source_changes", {}).values())
         paths.add("docs/catalogo/preservation-contract.json")
         for relative in paths:
             target = self.repo / relative
@@ -52,7 +57,7 @@ class CatalogPreservationTests(unittest.TestCase):
             shutil.copyfile(REPO / relative, target)
         # Só os assets imutáveis usam hardlinks. O teste de ausência remove o
         # link da fixture; nunca escreve no conteúdo nem remove o original.
-        for relative in self.contract["assets"]:
+        for relative in self.media:
             target = self.repo / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             os.link(self.asset_root / relative, target)
@@ -65,6 +70,49 @@ class CatalogPreservationTests(unittest.TestCase):
         text = path.read_text(encoding="utf-8-sig")
         self.assertIn(old, text)
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+    def review_background(self, original=None):
+        relative = "game/data/backgrounds.rpy"
+        doc = "docs/validacao/revisao-de-teste.md"
+        (self.repo / doc).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / doc).write_text("Revisão explícita do cenário, preservando seus aliases.", encoding="utf-8")
+        path = self.repo / "docs/catalogo/preservation-contract.json"
+        contract = json.loads(path.read_text(encoding="utf-8"))
+        contract["reviewed_source_changes"] = {relative: {
+            "original_sha256": original or "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+            "reviewed_sha256": hashlib.sha256((self.repo / relative).read_bytes()).hexdigest(),
+            "justification": "Cenários revistos com a geometria e os lugares originais.",
+            "review_document": doc,
+        }}
+        path.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+        return contract["reviewed_source_changes"][relative]
+
+    def test_reviewed_source_pair_passes_without_rewriting_history(self):
+        original = (self.repo / "docs/catalogo/visual-manifest.json").read_bytes()
+        self.review_background()
+        self.assertEqual([], self.findings())
+        self.assertEqual(original, (self.repo / "docs/catalogo/visual-manifest.json").read_bytes())
+
+    def test_future_source_change_still_requires_review(self):
+        self.review_background()
+        path = self.repo / "game/data/backgrounds.rpy"
+        path.write_bytes(path.read_bytes() + b"\n# Another revision, not yet reviewed.\n")
+        report = CHECKER.check_repository(self.repo)
+        self.assertEqual("REVIEW", report["status"])
+        self.assertIn("source.review_drift", {f["code"] for f in report["findings"]})
+
+    def test_review_cannot_forge_original_manifest_hash(self):
+        self.review_background(original="0" * 64)
+        self.assertIn("contract.review_original", {f["code"] for f in self.findings()})
+
+    def test_review_document_must_exist(self):
+        entry = self.review_background()
+        (self.repo / entry["review_document"]).unlink()
+        self.assertIn("contract.review_invalid", {f["code"] for f in self.findings()})
+
+    def test_new_source_image_reference_must_exist(self):
+        self.change("game/data/backgrounds.rpy", 'images/evolucao/quarto/quarto_manha_base.png', 'images/evolucao/quarto/ausente.png')
+        self.assertIn("source.reference_missing", {f["code"] for f in self.findings()})
 
     def test_baseline_passes(self):
         self.assertEqual([], self.findings())
