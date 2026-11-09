@@ -33,13 +33,21 @@ As execuções abaixo usam Ren’Py 8.5.3, renderizador ANGLE2 e saves isolados 
 | Reações visuais | Seis casos / 48 asserções; seis capturas / 12 asserções aprovadas após corrigir a escala |
 | Percursos completos | Saúde, Startup e Corporativo chegaram ao epílogo; também passaram as três rotas sem tempo livre, virar a noite e retorno do chat à cena |
 | Save original | Fixture da abertura `d6b9403` carregada e seguida até a chegada à Startup; caso opt-in aprovado |
-| Ren’Py lint com compilação | Exit 0, sem problemas relatados; 5.392 blocos de diálogo, 89.928 palavras, 276 menus e 79 telas |
+| Ren’Py lint com compilação do conteúdo versionado | Exit 0, sem problemas relatados; 5.392 blocos de diálogo, 89.928 palavras, 276 menus e 79 telas |
 
 A rodada global inicial executou 219 casos: 218 passaram e um falhou porque esperava `central_atendimento_tarde` às 6h. O seletor atual retorna `central_atendimento_manha`; ambos já usam o mesmo PNG e geometria. A fixture foi corrigida para conferir o alias de cada período e ampliada com 11h/12h. A suíte inteira de interiores foi repetida: **36 casos e 111 asserções passaram**. Não houve mudança no runtime para contornar a falha. Os 93 casos desativados/opt-in da rodada global não são contados como aprovados; figurinos e inspeções tiveram execuções explícitas próprias.
 
 A primeira captura da camada VN revelou redução acumulada dos personagens. Os helpers agora trocam somente a expressão e preservam o posicionamento da cena. A repetição acrescentou asserções de altura e aprovou seis composições, com fonte normal e ampliada. Essa correção foi verificada separadamente após o percurso global.
 
 O atlas foi conferido em navegador com largura de 390 e 1.480 px, sem transbordamento horizontal ou imagens carregadas quebradas. As capturas duráveis permitem comparar esta entrega com a base anterior.
+
+## Conferência na pasta principal
+
+O commit de implementação `acdb025` foi integrado por fast-forward na `main` local. O lançador confirmou a pasta canônica e o SDK 8.5.3. O contrato estático continuou passando. O teste do save original também foi repetido na pasta principal: um caso e oito asserções aprovados. O patch das alterações preexistentes do autor permaneceu byte-idêntico; nenhuma dessas alterações foi incluída no commit.
+
+A cópia principal contém também `game/tl/english`, ignorado por `game/.gitignore:245`, com arquivos anteriores a esta integração (o arquivo apontado abaixo tem data de 06/06/2026). Esse material não aparece no checkout Git limpo. O lint na pasta principal termina com exit 0, mas relata traduções órfãs e dois atributos antigos ausentes em `game/tl/english/story/act5_implementacao/scene_18_2_codificacao_final.rpy`: `developer_coding enthusiastic`, linha 109, e `developer_test neutral`, linha 127. Portanto, **não se afirma lint sem avisos para a tradução inglesa local**. Os arquivos foram preservados; exigem revisão de localização própria antes de validar uma partida em inglês. A edição em português e o conteúdo versionado são o escopo dos percursos desta revisão.
+
+O servidor temporário foi encerrado e o worktree limpo, já contido na main, foi removido com sua branch. A revisão automática de aprovação bloqueou a remoção dos temporários de QA em `X:/dev-tmp/Requirements-Whisper/evolucao-mundo` com o motivo `blocked by policy`. Esse diretório permanece para limpeza posterior pelo responsável; não foi usado outro meio para contornar a restrição. Não foi utilizado Docker. O doador e os originais do gerador de imagens foram preservados.
 
 ## Limites da entrega
 
