@@ -21,6 +21,20 @@ label scene_19_testes_seguranca:
     if energia_cansaco():
         developer_quality "Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado."
 
+    if sa_cadastro_aberta:
+        show developer_test thinking at right_zoom2
+        $ sa_retorno_caso = next((caso for caso, resultado in sa_cadastro_resultados.items() if sa_cadastro_evidencia_atual(resultado) and resultado["indevida"]), None)
+        if sa_retorno_caso is None:
+            $ sa_retorno_caso = next((caso for caso in SA_CADASTRO_CASOS if caso not in sa_cadastro_resultados or not sa_cadastro_evidencia_atual(sa_cadastro_resultados[caso])), "duplicata")
+        $ sa_cadastro_ensaiar(sa_retorno_caso)
+        if sa_cadastro_resultados[sa_retorno_caso]["indevida"]:
+            developer_test "Reexecutei a sequência que você guardou: a tentativa foi interrompida, mas a ficha já tinha entrado na cópia. A pendência é a ordem da gravação, não só o aviso na tela."
+        elif sa_cadastro_resultados[sa_retorno_caso]["resultado"] == "requisito_pendente":
+            developer_test "Reexecutei o caso sem CPF: a regra continua pendente de confirmação clínica. O ensaio não pode contar isso como cadastro aprovado."
+        else:
+            developer_test "Reexecutei um caso na sequência guardada e comparei as fichas antes e depois. O rastro está no notebook; isso complementa os testes de hoje, sem substituir os de acesso e segurança."
+        hide developer_test
+
     # Exibe checklist baseado nos artefatos reais
     "{i}No notebook, você abre o checklist de testes:{/i}"
     window hide

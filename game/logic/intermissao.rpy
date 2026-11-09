@@ -152,6 +152,10 @@ init python:
         p = im_poi(pid, rota)
         if not p:
             return None
+        # Variantes próprias conservam a geometria; o relógio existente é
+        # a referência, sem calendário ou custo de tempo paralelo.
+        if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
+            return p["bg_noite"]
         return p.get("bg_semana", {}).get(semana, p.get("bg"))
 
     # ---------------- registro da semana ----------------

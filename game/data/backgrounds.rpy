@@ -20,7 +20,8 @@ image bg creditos = bg_cobrir("images/bg/tela_conquistas.png")
 
 image bg fachada_instituto_tarde = bg_cobrir("images/bg/fachada_instituto_tarde.png")
 
-image bg escritorio_medica = bg_cobrir("images/bg/escritorio_medica.png")
+image bg escritorio_medica = bg_cobrir("images/evolucao/interiores/saude_consultorio_dia.png", largura=1672, altura=941)
+image bg saude_consultorio_noite = bg_cobrir("images/evolucao/interiores/saude_consultorio_noite.png", largura=1672, altura=941)
 
 image bg empresa_cafe_manha = bg_cobrir("images/bg/empresa_cafe_manha.png")
 image bg empresa_cafe_tarde = bg_cobrir("images/bg/empresa_cafe_tarde.png")
@@ -38,8 +39,8 @@ image bg sala_reunioes_manha = bg_cobrir("images/bg/sala_reunioes_manha.png")
 image bg sala_reunioes_tarde = bg_cobrir("images/bg/sala_reunioes_tarde.png")
 
 # Quartos
-image bg quarto_manha = bg_cobrir("images/bg/quarto_manha.png")
-image bg quarto_noite = bg_cobrir("images/bg/quarto_noite.png")
+image bg quarto_manha = bg_cobrir("images/evolucao/quarto/quarto_manha_base.png", largura=1672, altura=941)
+image bg quarto_noite = bg_cobrir("images/evolucao/quarto/quarto_noite_base.png", largura=1672, altura=941)
 
 # Empresa/Escritório - Exterior
 image bg empresa_exterior_manha = bg_cobrir("images/bg/empresa_exterior_manha.png")
@@ -57,7 +58,10 @@ image bg startup_coworking_tarde = bg_cobrir("images/bg/startup_coworking_tarde.
 image bg startup_coworking_noite = bg_cobrir("images/bg/startup_coworking_noite.png")
 image bg startup_terraco_noite = bg_cobrir("images/bg/startup_terraco_noite.png")
 image bg demo_day_auditorio = bg_cobrir("images/bg/demo_day_auditorio.png")
-image bg central_atendimento_manha = bg_cobrir("images/bg/central_atendimento_manha.png")
-image bg central_atendimento_tarde = bg_cobrir("images/bg/central_atendimento_tarde.png")
+image bg central_atendimento_manha = bg_cobrir("images/evolucao/interiores/farol_central_dia.png", largura=1672, altura=941)
+image bg central_atendimento_tarde = bg_cobrir("images/evolucao/interiores/farol_central_dia.png", largura=1672, altura=941)
+image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol_central_noite.png", largura=1672, altura=941)
+image bg startup_sala_vidro_dia = bg_cobrir("images/evolucao/interiores/trocado_entrevista_dia.png", largura=1672, altura=941)
+image bg startup_sala_vidro_noite = bg_cobrir("images/evolucao/interiores/trocado_entrevista_noite.png", largura=1672, altura=941)
 image bg sala_servidores = bg_cobrir("images/bg/sala_servidores.png")
 image bg sala_arquivo_tarde = bg_cobrir("images/bg/sala_arquivo_tarde.png")

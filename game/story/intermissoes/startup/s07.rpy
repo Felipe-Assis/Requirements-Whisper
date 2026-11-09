@@ -91,7 +91,7 @@ label im_startup_s7_conversar_st_mobile:
     return
 
 label im_startup_s7_estudar_sala_vidro:
-    "{i}Na outra ponta da mesa de vidro, Davi preenche formulários. Você abre a documentação das duas lojas, lado a lado.{/i}"
+    "{i}Na outra ponta da mesa da sala, Davi preenche formulários. Você abre a documentação das duas lojas, lado a lado.{/i}"
     "{i}No Google, quem envia escolhe a porcentagem: dez, cinquenta, cem. Na Apple, a liberação em fases segue um calendário de sete dias.{/i}"
     "{i}Nas duas, cada versão passa por revisão antes de chegar a alguém. E uma versão instalada não volta atrás.{/i}"
     show st_mobile neutral at right_zoom
@@ -172,16 +172,16 @@ label im_startup_s7_observar_bandejao:
 
 label im_startup_s7_conversar_st_qualidade:
     "{i}Lorena almoça devagar, com o caderninho de frases aberto ao lado do prato.{/i}"
-    show st_qualidade neutral at center_zoom
+    show st_qualidade pesquisa_neutral at center_zoom
     with dissolve
     st_qualidade "Oi! Senta. Quero te mostrar uma coisa antes que eu fique emocionada sozinha."
     st_qualidade "Lembra do caderninho? Frase estranha de avaliação, queixa de total errado..."
-    show st_qualidade thinking
+    show st_qualidade pesquisa_thinking
     st_qualidade "Hoje entrou a primeira avaliação de cinco estrelas de uma tester do beta. Escuta: \"Agora eu confio no total.\""
     st_qualidade "Cinco palavras. Nenhuma fala de botão nem de cor. Fala de confiança."
     "{i}Ela copia a frase no caderno com a letra mais caprichada da página. Na folha anterior, ainda da primeira semana: \"o app me julgou pelo café\".{/i}"
     st_qualidade "Dá pra contar a história do app só pelas frases. Do \"meu total tem personalidade própria\" até \"agora eu confio no total\"."
-    show st_qualidade neutral
+    show st_qualidade pesquisa_neutral
     st_qualidade "Primeiro: guardei. Segundo: vou reler no dia ruim."
     st_qualidade "Porque ele vem, viu? Toda versão tem um dia ruim. Oxe, não é pessimismo. É plano de testes."
     hide st_qualidade

@@ -131,6 +131,7 @@ label im_corporativo_s1_observar_central:
         "{i}Você sai com o caderno cheio, sem nenhum nome escrito, e com a cabeça nos três risquinhos.{/i}"
     hide co_supervisora
     with dissolve
+    call interior_examinar("farol_atendimento") from _interior_farol_atendimento
     return
 
 
@@ -149,8 +150,11 @@ label im_corporativo_s1_conversar_co_mentora:
     co_mentora "Pode ser. Pode ser outra coisa. Vamos por partes. Primeiro, o que você viu. Depois, o que você acha."
     show co_mentora neutral at center_zoom
     co_mentora "Estou separando uns chamados reais para a gente ler junto na segunda. Sem dados pessoais, claro."
+    call objeto_emprestimo_caneta("co_mentora") from _objeto_caneta_corporativo
+    "{i}Ela abre o caderno vinho e anota o número do chamado que você mencionou.{/i}"
     co_mentora "Se quiser adiantar alguma coisa, tem uma apostila velha de ITIL lá no arquivo. As anotações a lápis na margem valem mais do que o texto."
     co_mentora "Mas é sexta. Não precisa adiantar nada."
+    call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_volta
     hide co_mentora
     with dissolve
     return

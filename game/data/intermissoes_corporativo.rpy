@@ -25,7 +25,7 @@ init 3 python:
              "bg": "escritorio_interior_tarde",
              "bg_semana": {8: "escritorio_interior_noite"}, "abre": 1, "acoes": [], "icone": "programando"},
             {"id": "central", "nome": _("Central de atendimento"), "lugar": "torre_vertice", "sub": _("3º andar · central de atendimento"),
-             "bg": "central_atendimento_tarde",
+             "bg": "central_atendimento_tarde", "bg_noite": "central_atendimento_noite",
              "abre": 1, "acoes": ["observar"], "icone": "atendendo"},
             {"id": "cafe", "nome": _("Café do térreo"), "lugar": "torre_vertice", "sub": _("térreo · café"),
              "bg": "empresa_cafe_tarde",

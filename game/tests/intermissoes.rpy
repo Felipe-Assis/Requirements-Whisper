@@ -72,6 +72,8 @@ label rw_teste_pista(pid):
 
 testsuite intermissoes:
     before testcase:
+        python hide:
+            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -82,6 +84,9 @@ testsuite intermissoes:
         $ autopiloto.desligar()
         $ persistent.im_pular = False
         $ persistent.im_mapa_lista = False
+        python hide:
+            persistent.texto_maior, _preferences.transitions = renpy._rw_im_prefs
+            del renpy._rw_im_prefs
 
     testcase dados_validos:
         parameter rota = ["saude", "startup", "corporativo"]
@@ -291,6 +296,8 @@ testsuite intermissoes:
 
     testcase mapa_deslocamento_e_transicao:
         $ chosen_job = "startup"
+        $ persistent.texto_maior = False
+        $ persistent.im_mapa_lista = False
         $ _preferences.transitions = 2
         # Tempos longos: só o clique fecha as telas a tempo.
         $ MAPA_TEMPO_MARCADOR = 30.0
@@ -302,6 +309,7 @@ testsuite intermissoes:
         click id "im_abrir_mapa"
         # A abertura da semana (conteúdo da E5) pode ter falas antes do mapa.
         advance until screen "im_mapa"
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
         click "Bandejão da universidade"
         pause until "Conversar com Bia"
         click "Conversar com Bia"

@@ -19,6 +19,11 @@ label st_17_testes_seguranca:
     with dissolve
 
     st_qualidade "Bom dia, [player_name]! Senta aqui. Hoje é dia de plano de testes, e eu trouxe desenho."
+    if st_oficina_gastos:
+        if st_oficina_gastos.get("concluido") and st_gastos_pronto():
+            st_qualidade "O rastro da sua bancada continua válido: cancelar, confirmar por ID e desfazer. Ele cobre a amostra; hoje ampliamos para rede, carga e segurança."
+        else:
+            st_qualidade "Anotei a pendência da sua bancada de exclusão. Antes de dizer que ela passou, precisamos repetir os três casos na revisão atual. Isso fica separado dos testes do PR."
     if energia_cansaco():
         st_qualidade "Oxe, cansaço dá pra ver de longe. Primeiro: água. Segundo: começamos pelo que é rápido. Terceiro: ninguém fica depois das seis."
     show st_qualidade thinking at left_zoom

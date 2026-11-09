@@ -241,6 +241,16 @@ label st_18_lancamento:
     st_estudante "Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias."
     st_estudante "Semana passada lancei o bandejão, R$ 4,50, dentro do túnel. Apareceu uma vez só. E quando lancei errado, consegui apagar."
     st_estudante "Tipo assim: eu só quero saber quanto sobra até a bolsa cair. Agora eu sei."
+    $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[st_interface_ordem[0]]
+    st_estudante "A tela começa por [_st_primeiro_modulo]. Vou procurar o almoço e conferir o total. Quero ver como ficou."
+    window hide
+    call screen st_produto_previa
+    window auto
+    if st_oficina_gastos:
+        if st_oficina_gastos.get("concluido") and st_gastos_pronto():
+            st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: cancelar deixa tudo no lugar. Até o transporte de vinte reais continua lá."
+        else:
+            st_estudante "A Lorena disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
     if mentoria_conq_startup:
         st_estudante "E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers."
 

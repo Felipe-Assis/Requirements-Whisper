@@ -105,6 +105,8 @@ label co_16_codificacao:
 
     "{i}Com a rede pronta, a mudança cabe em poucas linhas: sem descrição, o chamado continua Em atendimento; na rotina das 72 h, entra o texto padrão e o autor \"sistema\".{/i}"
 
+    call co_oficina_resolucao from _co16_oficina_resolucao
+
     # Quadro de rastreabilidade (docs/design/intermissoes-corporativo.md, seção 7.1).
     # A lacuna achada aqui decide como o bug aparece na co_17.
     show co_dev neutral at right_zoom

@@ -78,6 +78,7 @@ label rw_teste_fala:
     show developer_ai positive at left_zoom
     show developer_test confident at right_zoom
     show expression "images/artifacts/cadastro_screen.png" as tela at artefato_tela
+    "Os personagens estão prontos para o teste de fala."
     developer_test "Fala de teste do César."
     hide tela
     "Fala do narrador."
@@ -351,6 +352,7 @@ testsuite mecanicas:
         $ persistent.fala_destaque = True
         $ persistent.vida_movimento = True
         run Jump("rw_teste_fala")
+        advance until "Fala de teste do César."
         # Só durante a fala o Ren'Py aponta quem fala.
         pause until eval renpy.get_say_image_tag() == "developer_test"
         # Sprite de personagem: posição + foco + respiração; artefato e fundo passam direto.
@@ -374,6 +376,7 @@ testsuite mecanicas:
         run FileSave("rw_fala", confirm=False)
         pause 0.3
         run FileLoad("rw_fala", confirm=False)
+        pause until "Fala de teste do César."
         pause until eval renpy.get_say_image_tag() == "developer_test"
         assert eval len(renpy.get_at_list("developer_ai")) == 3
         advance until "Fala do narrador"

@@ -82,6 +82,8 @@ label scene_18_codificacao_implementacao:
             show developer_test thinking at right_zoom
             developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
 
+    call sa_oficina_cadastro from _s18_oficina_cadastro
+
     # Simulação de avanço do tempo
     if tempo_gasto <= 2:
         "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"
@@ -104,11 +106,11 @@ label scene_18_codificacao_implementacao:
     else:
         hide developer_test
         show developer_test enthusiastic at right_zoom
-        developer_test "Perfeito! Com esse código, os testes passaram de primeira!"
+        developer_test "Na abordagem que você escolheu, os testes previstos passaram de primeira. As pendências da bancada continuam registradas à parte."
 
     # Placeholder de UI: tela final após revisão
     show expression "images/artifacts/main_screen.png" as tela_ui_final at artefato_tela
-    "{i}Após os ajustes e revisões, você confere na tela a listagem dos pacientes, já refletindo os dados inseridos — é a confirmação visual do progresso!{/i}"
+    "{i}Após os ajustes e revisões, você confere a listagem do módulo. O ensaio de cadastro continua no notebook, com os resultados e as pendências que você deixou.{/i}"
     hide tela_ui_final
     pause 0.7
 

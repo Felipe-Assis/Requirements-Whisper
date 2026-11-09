@@ -19,6 +19,16 @@ label scene_21_avaliacao_final:
 
     "Você confere os slides, o protótipo rodando e revisa as anotações no notebook."
 
+    if sa_cadastro_aberta:
+        show developer_requirements thinking at right_zoom2
+        if sa_cadastro_pronto():
+            developer_requirements "Lembra da ficha que era gravada antes do aviso? Sua sequência e os cinco casos ficaram no caderno. Quero mostrar como você chegou à correção, não só a tela pronta."
+        elif sa_cadastro_provisorio_confirmado():
+            developer_requirements "Separei as pendências da sua bancada. Na apresentação, vamos mostrar o que foi conferido e o que ainda precisa ser repetido. Isso também faz parte da entrega."
+        else:
+            developer_requirements "A alternativa sem CPF ficou como pergunta aberta na sua bancada. Vou levar essa dúvida à equipe clínica junto com o seu rastro de testes."
+        hide developer_requirements
+
     # Tempo livre da semana 8 (manhã até o almoço). A música da cena volta
     # sozinha no fim; a linha seguinte já troca o fundo.
     call im_intermissao(8) from _im_saude_s8

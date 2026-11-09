@@ -17,8 +17,8 @@ define ITENS_DESC = {
     "notebook": _("{b}Notebook{/b}{vspace=10}{i}Ferramenta essencial de qualquer dev. Carregado de códigos, sonhos e deadlines.{/i}{vspace=10}Abra para consultar os registros do projeto."),
     "celular": _("{b}Celular{/b}{vspace=10}{i}Usado para comunicação com colegas de equipe, anotações rápidas e, claro, memes no grupo.{/i}{vspace=10}Abra para ver os contatos e conversar."),
     "bloco_de_notas": _("{b}Bloco de Notas{/b}{vspace=10}{i}Útil para anotar requisitos durante entrevistas ou reuniões importantes.{/i}"),
-    "caneta": _("{b}Caneta Azul{/b}{vspace=10}{i}Companheira fiel para anotar qualquer coisa, inclusive ideias geniais ou rabiscos.{/i}"),
-    "garrafinha": _("{b}Garrafinha de Água{/b}{vspace=10}{i}Hidratação é vida. Não esqueça de beber água!{/i}"),
+    "caneta": _("{b}Caneta Azul{/b}{vspace=10}{i}Companheira fiel para anotar qualquer coisa, inclusive ideias geniais ou rabiscos.{/i}{vspace=10}Abra para consultar seu estado e os empréstimos."),
+    "garrafinha": _("{b}Garrafinha de Água{/b}{vspace=10}{i}Hidratação é vida. Não esqueça de beber água!{/i}{vspace=10}Abra para beber ou reabastecer no café ou na copa."),
 }
 
 # Tile de item: fundo escuro; com foco (mouse ou teclado), fundo na cor de
@@ -36,7 +36,7 @@ style inv_tile_text is nb_texto:
     text_align 0.5
 
 # Tile unico parametrizado. Celular abre os contatos, notebook abre os
-# registros da rota (notebook_screen.rpy); os demais só mostram a descrição.
+# registros da rota (notebook_screen.rpy); caneta e garrafinha abrem seu uso.
 # hovered tambem dispara no foco por teclado, entao a descricao aparece ao
 # navegar com as setas.
 screen inventory_tile(item_id):
@@ -51,6 +51,8 @@ screen inventory_tile(item_id):
                 action [Hide("inventory_screen"), Show("contacts_screen")]
             elif item_id == "notebook":
                 action [Hide("inventory_screen"), Show("notebook_registros")]
+            elif item_id in ("garrafinha", "caneta"):
+                action Show("objeto_uso", item_id=item_id)
             else:
                 action NullAction()
             vbox:
@@ -58,6 +60,8 @@ screen inventory_tile(item_id):
                 xalign 0.5
                 add ("item " + item_id + "_idle") xalign 0.5
                 text ITENS_NOME[item_id] style "inv_tile_text"
+                if item_id == "garrafinha":
+                    text (_("Cheia") if garrafinha_cheia else _("Vazia")) style "inv_tile_text"
 
 screen inventory_screen():
     tag inventory
@@ -96,6 +100,8 @@ screen inventory_screen():
 
             if not any(getattr(store, "item_" + i) for i in ITENS_ORDER):
                 text _("A Mochila está vazia.") style "nb_texto"
+            if caneta_emprestada_para:
+                text objeto_estado("caneta") style "nb_texto" size tam
 
             # Descrição do item com foco; altura fixa para a tela não pular.
             frame:

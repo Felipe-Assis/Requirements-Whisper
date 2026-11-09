@@ -79,6 +79,7 @@ label im_saude_fio_developer_requirements_1:
     # O caderno de frases
     show developer_requirements neutral at center_zoom
     "{i}[NOME_DEVELOPER_REQUIREMENTS] escreve num caderninho de capa verde. Quase tudo ali está entre aspas.{/i}"
+    call objeto_emprestimo_caneta("developer_requirements") from _objeto_caneta_saude
     developer_requirements "Reparou nas aspas? Não é mania. Quer dizer que foi a própria pessoa que falou."
     show developer_requirements thinking
     developer_requirements "Olha esta, de um projeto antigo: 'Perdi tudo de novo e ninguém acredita em mim.' Uma recepcionista me disse isso quase chorando."
@@ -93,24 +94,25 @@ label im_saude_fio_developer_requirements_1:
     show developer_requirements neutral
     developer_requirements "Eu anoto do jeito que a pessoa falou. Resumo eu faço depois."
     "{i}Ela arranca uma folha em branco do caderno e te entrega. No alto, com a letra dela: 'Frases dos usuários'.{/i}"
+    call objeto_devolver_caneta("developer_requirements") from _objeto_caneta_saude_volta
     hide developer_requirements
     return
 
 label im_saude_fio_developer_requirements_2:
     # Antes dos requisitos
-    show developer_requirements positive at center_zoom
+    show developer_requirements campo_neutral at center_zoom
     developer_requirements "Sabe onde eu aprendi a fazer entrevista? Não foi na faculdade. Foi em três anos de suporte por telefone."
     "{i}Ela ri da sua cara de surpresa.{/i}"
     developer_requirements "Oito horas por dia de gente irritada. Ninguém ligava para dizer 'preciso de um campo de data com validação'."
-    show developer_requirements thinking
+    show developer_requirements campo_thinking
     developer_requirements "Ligavam para dizer 'o sistema comeu meu relatório'. 'Apareceu uma tela vermelha'. 'Ontem funcionava'."
     developer_requirements "Quem liga para o suporte nunca diz o requisito. Diz o que deu errado."
     menu (tipo="conversa"):
         "Perguntar como ela tirava o requisito disso":
-            show developer_requirements neutral
+            show developer_requirements campo_neutral
             developer_requirements "Com uma pergunta só: 'o que você estava tentando fazer?'. A resposta quase nunca é sobre a tela vermelha."
         "Perguntar se ela sente falta do suporte":
-            show developer_requirements neutral
+            show developer_requirements campo_neutral
             developer_requirements "Da pressa, não. Das pessoas, um pouco. Lá eu ouvia a reclamação antes de ela virar documento."
     developer_requirements "Quando você estiver diante de um usuário bravo, lembra disso. A raiva é um mapa. Só precisa de alguém que saiba ler."
     hide developer_requirements

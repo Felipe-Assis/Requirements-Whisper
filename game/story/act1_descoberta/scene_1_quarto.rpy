@@ -4,6 +4,7 @@ label scene_1_quarto:
     $ player_age = ""
 
     scene bg quarto_manha
+    show screen quarto_ambiente
     with fade
 
     $ renpy.music.set_volume(1.0, delay=0, channel="music")
@@ -21,6 +22,7 @@ label scene_1_quarto:
 
     # O jogador pega o notebook na mesa (inventário)
     "Você olha ao redor do quarto, respira fundo e decide começar o dia. Seu notebook está em cima da escrivaninha, quase te chamando."
+    call quarto_pegar("notebook") from _quarto_pegar_notebook
     show expression "images/items/notebook_fechado.png" as notebook at center_zoom
     "Você pega o notebook, sentindo o peso da responsabilidade — e da expectativa."
     $ add_to_inventory("notebook")
@@ -30,6 +32,7 @@ label scene_1_quarto:
 
     # Pega o celular
     "Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio."
+    call quarto_pegar("celular") from _quarto_pegar_celular
     show expression "images/items/celular.png" as celular at left_zoom
     "Você pega o celular, pensando em como a tecnologia pode ser sua aliada na busca de hoje."
     $ add_to_inventory("celular")
@@ -159,6 +162,7 @@ label scene_1_quarto:
     stop music fadeout 1.5
     "Agora é só esperar a resposta das empresas..."
     pause 0.8
+    hide screen quarto_ambiente
     scene black with fade
     "..."
     pause 1.2

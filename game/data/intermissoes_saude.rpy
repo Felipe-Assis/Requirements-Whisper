@@ -27,7 +27,7 @@ init 3 python:
             {"id": "praca", "nome": _("Praça em frente"), "lugar": "praca_campus", "sub": _("praça em frente ao prédio"),
              "bg": "empresa_exterior_manha", "abre": 1, "acoes": ["descansar"], "icone": "descansando"},
             {"id": "ambulatorio", "nome": _("Ambulatório do Instituto"), "lugar": "instituto", "sub": _("ambulatório"),
-             "bg": "escritorio_medica", "abre": 2, "acoes": ["observar"], "icone": "atendendo"},
+             "bg": "escritorio_medica", "bg_noite": "saude_consultorio_noite", "abre": 2, "acoes": ["observar"], "icone": "atendendo"},
             {"id": "servidores", "nome": _("Sala de servidores"), "lugar": "predio_projeto", "sub": _("subsolo · sala de servidores"),
              "bg": "sala_servidores", "abre": 6, "acoes": [], "icone": "computador"},
         ],

@@ -1,0 +1,239 @@
+# Papel claro para o chamado; navegação e foco seguem o notebook.
+screen co_farol_chamado(registro, visao, tam):
+    frame:
+        style "nb_documento"
+        vbox:
+            spacing 12
+            text ("Central / gestão interna" if visao == "interna" else "Portal / consulta do solicitante") style "nb_documento_titulo" size tam
+            text registro["titulo"] style "nb_documento_texto" size tam
+            $ estado_visivel = registro["estado"] if visao == "interna" else registro["estado_publico"]
+            text _("Estado: [estado_visivel]") style "nb_documento_texto" size tam
+            text _("Atendente: [registro['atendente']]") style "nb_documento_texto" size tam
+            text _("Solução: [registro['solucao']!q]") style "nb_documento_texto" size tam
+            if visao == "interna":
+                text _("Nota restrita: [registro['nota_interna']!q]") style "nb_documento_meta" size (tam - 3)
+            else:
+                text _("A nota interna não faz parte da consulta pública.") style "nb_documento_meta" size (tam - 3)
+            text _("Histórico do chamado") style "nb_documento_texto" size tam bold True
+            for evento in registro["historico"]:
+                text (evento["autor"] + ": " + evento["evento"]) style "nb_documento_meta" size (tam - 3)
+                if "motivo" in evento:
+                    $ motivo_literal = evento["motivo"]
+                    text _("Motivo: [motivo_literal!q]") style "nb_documento_texto" size tam
+                if evento.get("solucao"):
+                    $ solucao_literal = evento["solucao"]
+                    text _("Solução registrada: [solucao_literal!q]") style "nb_documento_meta" size (tam - 3)
+                if evento.get("solucao_anterior"):
+                    $ anterior_literal = evento["solucao_anterior"]
+                    text _("Solução anterior: [anterior_literal!q]") style "nb_documento_meta" size (tam - 3)
+
+style co_farol_linha is nb_botao:
+    background Solid("#e7ebe9")
+    selected_background Solid("#c8dcd5")
+    padding (14, 10)
+    xfill True
+
+screen co_oficina_farol(etapa="resolucao", em_cena=True):
+    # O motivo digitado pode ser salvo antes de qualquer clique em operação.
+    on "show" action Function(renpy.retain_after_load)
+    modal True
+    zorder 125
+    default visao = "interna"
+    default chamado_id = "48213"
+    $ tam = 34 if texto_maior_ativo() else 28
+    $ registros = co_farol_registros if etapa == "reabertura" else co_farol_amostra
+    add Solid("#000000cc")
+    key "game_menu" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
+    key "K_n" action (Return("pendente") if em_cena else Hide("co_oficina_farol"))
+    frame:
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 1840
+        ysize 1010
+        padding (32, 28)
+        vbox:
+            spacing 14
+            text _("Farol · bancada do Grupo Vértice") style "nb_titulo"
+            text _("Amostra fictícia do SGC. A janela de produção e a RFC seguem no roteiro.") style "nb_dica" size (tam - 4)
+            hbox:
+                spacing 24
+                frame:
+                    style "nb_cartao"
+                    xsize 570
+                    ysize 750
+                    padding (20, 18)
+                    vbox:
+                        spacing 10
+                        text (_("Retorno de uso") if etapa == "reabertura" else _("Operações do ensaio")) style "nb_secao" size tam
+                        viewport:
+                            id "co_farol_rolagem"
+                            style_prefix "nb"
+                            ysize 520
+                            xfill True
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+                            scrollbars "vertical"
+                            vscrollbar_keyboard_focus False
+                            vbox:
+                                spacing 14
+                                xsize 500
+                                if etapa != "reabertura":
+                                    text _("Mudança em ensaio") style "nb_texto" size tam bold True
+                                    for patch, titulo in CO_FAROL_PATCHES:
+                                        textbutton titulo:
+                                            id ("co_farol_patch_" + patch)
+                                            style "nb_botao"
+                                            text_size tam
+                                            xfill True
+                                            selected co_farol_patch == patch
+                                            action Function(ui_manter_tela, co_farol_escolher_patch, patch)
+                                    if etapa == "resolucao":
+                                        textbutton _("Executar o fechamento antigo"):
+                                            id "co_farol_legado"
+                                            style "nb_botao"
+                                            text_size tam
+                                            xfill True
+                                            action Function(ui_manter_tela, co_farol_ensaiar, "normal", legado=True)
+                                        $ casos = CO_FAROL_CASOS
+                                    else:
+                                        text _("Chamadas diretas: a operação deve negar o acesso mesmo com o botão oculto.") style "nb_texto" size tam
+                                        $ casos = CO_FAROL_PERFIS
+                                    text _("Casos da versão atual") style "nb_texto" size tam bold True
+                                    for caso, titulo in casos:
+                                        $ prova = co_farol_testes.get(caso, "pendente")
+                                        textbutton (titulo + " · " + prova):
+                                            id ("co_farol_caso_" + caso)
+                                            style "nb_botao"
+                                            text_size tam
+                                            xfill True
+                                            action Function(ui_manter_tela, co_farol_ensaiar, caso)
+                                else:
+                                    text _("Edson / solicitante · #48213") style "nb_texto" size tam bold True
+                                    text _("Descreva o que continua impedindo o uso. O motivo não comprova reparo.") style "nb_texto" size tam
+                                    frame:
+                                        style "nb_documento"
+                                        padding (18, 16)
+                                        input:
+                                            id "co_farol_motivo"
+                                            value VariableInputValue("co_farol_motivo")
+                                            length 500
+                                            multiline True
+                                            style "nb_documento_texto"
+                                            size tam
+                                            xmaximum 440
+                                    textbutton _("Reabrir com este motivo"):
+                                        id "co_farol_reabrir"
+                                        style "nb_botao"
+                                        text_size tam
+                                        xfill True
+                                        action Function(ui_manter_tela, co_farol_operar, "reabrir", "48213", "solicitante", "Campo", "Edson", co_farol_motivo)
+                                    textbutton _("Limpar motivo"):
+                                        id "co_farol_limpar_motivo"
+                                        style "nb_botao"
+                                        text_size tam
+                                        xfill True
+                                        action SetVariable("co_farol_motivo", "")
+                        viewport:
+                            id "co_farol_feedback_rolagem"
+                            style_prefix "nb"
+                            ysize 135
+                            xfill True
+                            mousewheel True
+                            draggable True
+                            scrollbars "vertical"
+                            vscrollbar_keyboard_focus False
+                            text co_farol_feedback style "nb_texto" size tam xmaximum 500
+                frame:
+                    style "nb_documento"
+                    xsize 1182
+                    ysize 750
+                    padding (24, 18)
+                    vbox:
+                        spacing 10
+                        text _("SGC / Farol · chamados") style "nb_documento_titulo" size (tam + 4)
+                        text _("Escolha um chamado e compare as visões.") style "nb_documento_meta" size tam
+                        for numero, registro in registros.items():
+                            button:
+                                id ("co_farol_chamado_" + numero)
+                                style "co_farol_linha"
+                                selected chamado_id == numero
+                                action SetScreenVariable("chamado_id", numero)
+                                hbox:
+                                    spacing 14
+                                    text ("#" + numero) style "nb_documento_texto" size tam xsize 135 bold True
+                                    text registro["titulo"] style "nb_documento_texto" size tam xsize 550
+                                    text (registro["estado"] if visao == "interna" else registro["estado_publico"]) style "nb_documento_texto" size tam xsize 345
+                        hbox:
+                            spacing 14
+                            textbutton _("Gestão interna"):
+                                id "co_farol_visao_interna"
+                                style "nb_botao"
+                                text_size tam
+                                selected visao == "interna"
+                                action SetScreenVariable("visao", "interna")
+                            textbutton _("Consulta pública"):
+                                id "co_farol_visao_publica"
+                                style "nb_botao"
+                                text_size tam
+                                selected visao == "publica"
+                                action SetScreenVariable("visao", "publica")
+                        viewport:
+                            id "co_farol_chamado_rolagem"
+                            style_prefix "nb"
+                            ysize (250 if texto_maior_ativo() else 300)
+                            xfill True
+                            mousewheel True
+                            draggable True
+                            pagekeys False
+                            scrollbars "vertical"
+                            vscrollbar_keyboard_focus True
+                            vbox:
+                                spacing 14
+                                xsize 1100
+                                use co_farol_chamado(registros[chamado_id], visao, tam)
+                                if etapa == "perfis":
+                                    text _("Tentativas na trilha de ensaio") style "nb_documento_titulo" size tam
+                                    for evento in co_farol_auditoria[-8:]:
+                                        text (evento["momento"] + " / " + evento["autor"] + " / " + evento["perfil"] + " / #" + evento["chamado"] + " / " + evento["operacao"] + ": " + evento["resultado"]) style "nb_documento_texto" size tam
+                                text co_farol_resumo()["pendencia"] style "nb_documento_meta" size tam
+            textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
+                id "co_farol_sair"
+                style "nb_botao"
+                text_size tam
+                action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
+
+
+label co_oficina_resolucao:
+    $ co_farol_iniciar()
+    co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. A rotina das 72 h também entra; o fuso do Norte continua fora desta RFC."
+    call screen co_oficina_farol("resolucao")
+    if co_farol_testes_prontos():
+        co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
+    elif not co_farol_reproduzido:
+        co_dev "Guardei os resultados que você tem. Falta executar o fechamento antigo para comparar; o anexo conserva essa pendência e os casos que ainda faltarem. A revisão do PR continua agora."
+    else:
+        co_dev "Guardei o que você executou. Ainda há casos sem comprovação nesta versão; o anexo vai mostrar a pendência. A revisão do PR continua agora."
+    return
+
+label co_oficina_perfis:
+    $ co_farol_iniciar()
+    co_qualidade "Agora tente a operação por fora da tela: Edson em chamado alheio, atendente em outro setor e atendente na trilha. Quero ver a recusa e quem tentou."
+    $ co_farol_perfis_abertos = True
+    call screen co_oficina_farol("perfis")
+    if all(co_farol_testes.get(caso) == "passou" for caso, titulo in CO_FAROL_PERFIS):
+        co_qualidade "Nesta versão, as três tentativas foram negadas na operação e registradas. Isso é evidência da bancada; a regressão da RFC ainda tem seu próprio roteiro."
+    else:
+        co_qualidade "A bancada ainda tem uma permissão sem prova ou permitida indevidamente. Registrei isso no anexo. Vamos continuar a revisão da RFC."
+    return
+
+label co_oficina_reabertura:
+    $ co_farol_preparar_reabertura()
+    co_solicitante "Na amostra do Wellington eu consigo conferir o que aparece de cada lado. Vou escrever o motivo da reabertura, como fiz no celular."
+    call screen co_oficina_farol("reabertura")
+    if co_farol_resumo()["reaberto"]:
+        co_solicitante "Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar."
+        co_supervisora "É o retorno de uso que eu preciso. Guardar o relato não significa que alguém já corrigiu a VPN. A equipe vai conferir com você."
+    else:
+        co_supervisora "A amostra ficou sem reabertura registrada. O relato do uso continua no roteiro; o anexo vai mostrar o que ainda falta ensaiar."
+    return

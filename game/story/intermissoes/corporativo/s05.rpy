@@ -139,21 +139,21 @@ label im_corporativo_s5_conversar_co_mentora:
 
 label im_corporativo_s5_conversar_co_legado:
     "{i}Na sala do arquivo, [NOME_CO_LEGADO] tira caixas da estante e lê as etiquetas uma por uma, sem pressa.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado arquivo_neutral at center_zoom
     with dissolve
     co_legado "Março chega rápido. Mais rápido que RFC no CAB, pelo menos."
     if co_homenagem_jorge == "wiki" and co_conq_memoria:
         co_legado "Quarta eu gravei o primeiro causo. A Tia Neide, claro. A [NOME_CO_QUALIDADE] levou o gravador e criou a página no wiki."
-        show co_legado thinking at center_zoom
+        show co_legado arquivo_thinking at center_zoom
         co_legado "Ouvi de novo ontem. Ficou divertido. E meio inútil: quem ouvir não sabe o que fazer com aquilo."
         co_legado "Tem que ter um jeito melhor de contar. Ainda não sei qual."
     else:
-        show co_legado thinking at center_zoom
+        show co_legado arquivo_thinking at center_zoom
         co_legado "Desde a festa eu penso em como guardar o que sei. Está tudo aqui, ó. Na cabeça e nessas caixas."
         co_legado "Escrever um documento gigante? Ninguém lê. Gravar vídeo? Ninguém acha depois."
         co_legado "Ainda não sei o jeito certo. Mas sei que não dá para deixar para fevereiro."
     "{i}Ele levanta uma caixa com a etiqueta \"SGC 2010\" e sopra a poeira da tampa.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado arquivo_neutral at center_zoom
     co_legado "Isso aí tem história. Tudo aqui tem. O problema é saber qual vale a pena contar primeiro."
     hide co_legado
     with dissolve

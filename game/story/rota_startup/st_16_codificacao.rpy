@@ -86,6 +86,18 @@ label st_16_codificacao:
     show st_mobile neutral at left_zoom
     with dissolve
     st_mobile "Vermelho é bom nessa hora, viu? Prova que o teste testa alguma coisa."
+    st_mobile "Separei uma bancada com dados fictícios. O recibo é um só, mas AL-17 e AL-18 repetem o almoço. O transporte tem o mesmo preço e está certo."
+    st_mobile "Na versão antiga, o erro está no momento de remover. Dá para abrir, cancelar, confirmar e desfazer; depois comparar os casos no candidato."
+    hide st_mobile
+    with dissolve
+
+    call st_oficina_exclusao from _st16_oficina_exclusao
+
+    show st_mobile neutral at left_zoom
+    if _return == "concluido":
+        st_mobile "Aí sim: na versão antiga, abrir já removia. No candidato, cancelar preservou as quatro linhas; confirmar tirou só AL-18 e desfazer trouxe de volta. Está no rastro."
+    else:
+        st_mobile "Guardei a bancada como pendente. Não vou apresentar isso como um ensaio concluído. O PR da equipe segue em revisão, e o rastro mostra o que você ainda precisa conferir."
     hide st_mobile
     with dissolve
 
@@ -218,6 +230,10 @@ label st_16_codificacao:
     "{i}Ela tira da bolsa um Android de entrada, com a tela trincada no canto e pouca memória.{/i}"
     show st_qualidade thinking at center_zoom
     st_qualidade "Primeiro: rede lenta. Segundo: modo avião no meio da exclusão. Terceiro: cancelar, porque usuário desiste o tempo todo."
+    if st_oficina_gastos.get("concluido") and st_gastos_pronto():
+        st_qualidade "Li também o seu ensaio. AL-18 saiu pelo ID e TR-09 ficou. Mesmo preço não era motivo para excluir o transporte. Agora vou conferir a integração do PR no celular."
+    else:
+        st_qualidade "Sua bancada ainda tem pendências. Deixei isso separado no relatório; estes testes no celular são da versão do PR da equipe."
 
     scene bg startup_coworking_noite
     with dissolve

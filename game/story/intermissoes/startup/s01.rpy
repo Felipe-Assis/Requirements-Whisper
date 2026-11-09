@@ -168,9 +168,11 @@ label im_startup_s1_conversar_st_mentora:
         "Como saber o que o estudante precisa, e não o que a gente acha.":
             st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo."
     show st_mentora neutral at left_zoom
+    call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup
     "{i}Ela escreve a sua dúvida num post-it coral, do jeito que você falou, e cola no seu caderno.{/i}"
     st_mentora "Segunda tem entrevista com uma estudante do beta. Leva esse post-it."
     st_mentora "Dúvida anotada vira pergunta de entrevista. Dúvida só lembrada some na sexta."
+    call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta
     hide st_mentora
     with dissolve
     return

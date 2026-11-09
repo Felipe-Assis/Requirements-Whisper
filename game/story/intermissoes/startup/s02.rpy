@@ -114,6 +114,7 @@ label im_startup_s2_estudar_sala_vidro:
     "{i}\"Você usaria mais se a tela tivesse menos botões?\" Vermelho. Sim ou não confirma uma ideia nossa. Não descobre nada dela.{/i}"
     "{i}No fim, o padrão aparece sozinho: quem pergunta \"como\" e \"me conta\" ouve um episódio. Quem pergunta \"você gostaria\" ouve uma opinião.{/i}"
     "{i}Você copia o padrão para o caderno, com um exemplo de cada lado.{/i}"
+    call interior_examinar("trocado_roteiro") from _interior_trocado_roteiro
     return
 
 label im_startup_s2_conversar_st_mentora:

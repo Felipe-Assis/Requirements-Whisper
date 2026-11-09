@@ -152,6 +152,15 @@ label st_09_historias:
     "{i}No cartão, embaixo do primeiro critério, entra o segundo: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante cancelar a exclusão, o gasto continua na lista e o total continua R$ 100.\"{/i}"
     $ registrar("st_reg_criterio")
 
+    st_mobile "Posso deixar o total primeiro, ou mostrar logo os lançamentos. Quer organizar os três módulos antes de mandar para a Bia?"
+    menu (tipo="trabalho"):
+        "Organizar a ordem do total, dos lançamentos e das ações.":
+            call st_oficina_interface from _st09_oficina_interface
+        "Manter a disposição atual.":
+            pass
+    $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[st_interface_ordem[0]]
+    st_mentora "Vamos pedir duas coisas: achar o almoço e conferir o total. A tela começa por [_st_primeiro_modulo]. Isso é uma escolha para experimentar, não uma medida de facilidade."
+
     show st_mobile thinking at right_zoom
     st_mobile "Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?"
     show st_mentora thinking at left_zoom

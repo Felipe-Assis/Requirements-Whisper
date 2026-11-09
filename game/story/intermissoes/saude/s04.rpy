@@ -158,4 +158,5 @@ label im_saude_s4_observar_ambulatorio:
         "{i}O papel ao lado do teclado não é teimosia. É o jeito que ela achou de não depender da sorte.{/i}"
     hide doutora_1
     with dissolve
+    call interior_examinar("saude_ficha") from _interior_saude_ficha
     return

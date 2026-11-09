@@ -1,0 +1,193 @@
+# A bancada usa amostras locais; não altera decisões nem entregas de produção.
+default st_oficina_gastos = {}
+default st_interface_ordem = ["total", "lancamentos", "acoes"]
+
+init python:
+    from copy import deepcopy
+
+    ST_INTERFACE_MODULOS = {"total": _("Total do mês"), "lancamentos": _("Lançamentos"), "acoes": _("Ações e recuperação")}
+
+    def st_gastos_fixture():
+        return [
+            {"id": "AL-17", "nome": _("Almoço · recibo C-071"), "valor": 2000},
+            {"id": "AL-18", "nome": _("Almoço · mesmo recibo C-071"), "valor": 2000},
+            {"id": "LI-04", "nome": _("Livros"), "valor": 4000},
+            {"id": "TR-09", "nome": _("Transporte · outra compra"), "valor": 2000},
+        ]
+
+    def st_gastos_iniciar():
+        if not store.st_oficina_gastos:
+            store.st_oficina_gastos = {"revisao": 0, "patch": "abrir", "linhas": st_gastos_fixture(),
+                "pendente": None, "desfazer": None, "antes": {}, "testes": {}, "concluido": False,
+                "feedback": _("Amostra fictícia. Rode os casos da versão anterior; depois experimente abrir e cancelar AL-18.")}
+        return store.st_oficina_gastos
+
+    def st_gastos_dinheiro(centavos):
+        return "R$ %d,%02d" % (centavos // 100, centavos % 100)
+
+    def st_gastos_total():
+        return sum(linha["valor"] for linha in store.st_oficina_gastos.get("linhas", []))
+
+    def _st_gastos_invalidar(estado):
+        estado["revisao"] += 1
+        estado["testes"] = {}
+        estado["concluido"] = False
+
+    def _st_gastos_operar(estado, acao, linha_id=None, valor_centavos=None):
+        """Operações do app, compartilhadas pela tela e pelos testes em cópia."""
+        linhas = estado["linhas"]
+        linha = next((l for l in linhas if l["id"] == linha_id), None)
+        if acao == "abrir":
+            if estado["pendente"] or linha is None:
+                return False
+            estado["pendente"] = linha_id
+            if estado["patch"] == "abrir":
+                estado["desfazer"] = deepcopy(linhas)
+                estado["linhas"] = [dict(l) for l in linhas if l["id"] != linha_id]
+                estado["feedback"] = _("Defeito: abrir a pergunta já removeu o lançamento. Cancele e confira o total.")
+            else:
+                estado["feedback"] = _("Pergunta aberta. Lista e total preservados até a confirmação.")
+        elif acao in ("cancelar", "confirmar"):
+            if not estado["pendente"]:
+                return False
+            alvo = estado["pendente"]
+            if acao == "confirmar" and estado["patch"] == "confirmar":
+                if not any(l["id"] == alvo for l in linhas):
+                    return False
+                estado["desfazer"] = deepcopy(linhas)
+                estado["linhas"] = [dict(l) for l in linhas if l["id"] != alvo]
+            estado["pendente"] = None
+            estado["feedback"] = (_("Cancelado. Confira se a lista e o total continuam iguais.") if acao == "cancelar"
+                else _("Confirmação encerrada. Apenas o ID escolhido pode sair da lista."))
+        elif acao == "desfazer":
+            if estado["pendente"] or estado["desfazer"] is None:
+                return False
+            estado["linhas"] = deepcopy(estado["desfazer"])
+            estado["desfazer"] = None
+            estado["feedback"] = _("Última alteração desfeita. Valores e ordem restaurados; repita os testes.")
+        elif acao == "editar":
+            if (estado["pendente"] or linha is None or type(valor_centavos) is not int
+                    or not 0 < valor_centavos <= 99999999):
+                return False
+            estado["desfazer"] = deepcopy(linhas)
+            estado["linhas"] = [dict(l, valor=valor_centavos) if l["id"] == linha_id else dict(l) for l in linhas]
+            estado["feedback"] = _("Valor alterado na amostra. A evidência anterior perdeu validade.")
+        elif acao == "repor":
+            if estado["pendente"]:
+                return False
+            estado["linhas"] = st_gastos_fixture()
+            estado["desfazer"] = None
+            estado["feedback"] = _("Amostra reposta: quatro linhas, R$ 100,00. O patch foi mantido; repita os testes.")
+        else:
+            return False
+        return True
+
+    def st_gastos_acao(acao, linha_id=None, valor_centavos=None):
+        if not store.st_oficina_gastos:
+            return False
+        estado = deepcopy(store.st_oficina_gastos)
+        if not _st_gastos_operar(estado, acao, linha_id, valor_centavos):
+            return False
+        if estado["linhas"] != store.st_oficina_gastos["linhas"] or acao == "repor":
+            _st_gastos_invalidar(estado)
+        store.st_oficina_gastos = estado
+        return True
+
+    def st_gastos_patch(patch):
+        if patch not in ("abrir", "confirmar") or not store.st_oficina_gastos or store.st_oficina_gastos["pendente"]:
+            return False
+        if patch == store.st_oficina_gastos["patch"]:
+            return True
+        estado = deepcopy(store.st_oficina_gastos)
+        estado["patch"] = patch
+        _st_gastos_invalidar(estado)
+        estado["feedback"] = _("Patch alterado. Os testes precisam ser executados nesta revisão.")
+        store.st_oficina_gastos = estado
+        return True
+
+    def st_gastos_ensaiar():
+        if not store.st_oficina_gastos or store.st_oficina_gastos["pendente"]:
+            return False
+        estado = deepcopy(store.st_oficina_gastos)
+        casos = {}
+        for caso, operacoes in (("cancelar", ("abrir", "cancelar")),
+                ("confirmar", ("abrir", "confirmar")), ("desfazer", ("abrir", "confirmar", "desfazer"))):
+            copia = deepcopy(estado)
+            copia["desfazer"] = None
+            rastro = []
+            executado = True
+            for acao in operacoes:
+                executado = _st_gastos_operar(copia, acao, "AL-18") and executado
+                rastro.append(__(acao) + ": " + ", ".join(l["id"] for l in copia["linhas"])
+                    + " · " + st_gastos_dinheiro(sum(l["valor"] for l in copia["linhas"])))
+            total = sum(l["valor"] for l in copia["linhas"])
+            esperado = [l for l in st_gastos_fixture() if caso != "confirmar" or l["id"] != "AL-18"]
+            casos[caso] = {"ok": executado and copia["linhas"] == esperado,
+                "total": total, "rastro": rastro}
+        relatorio = {"revisao": estado["revisao"], "patch": estado["patch"], "casos": casos}
+        if estado["patch"] == "abrir":
+            estado["antes"] = deepcopy(relatorio)
+        estado["testes"] = relatorio
+        estado["concluido"] = False
+        estado["feedback"] = (_("Casos executados em cópias desta amostra. Leia o rastro antes de concluir.")
+            if estado["linhas"] == st_gastos_fixture() else
+            _("A amostra mudou. Os casos ainda esperam R$ 100,00; desfaça ou reponha antes de comparar."))
+        store.st_oficina_gastos = estado
+        return True
+
+    def st_gastos_pronto():
+        estado = store.st_oficina_gastos
+        testes = estado.get("testes", {})
+        antes = estado.get("antes", {})
+        return bool(estado and not estado["pendente"] and estado["patch"] == "confirmar"
+            and antes and not antes["casos"]["cancelar"]["ok"]
+            and testes.get("revisao") == estado["revisao"] and testes.get("patch") == estado["patch"]
+            and set(testes.get("casos", {})) == {"cancelar", "confirmar", "desfazer"}
+            and all(c["ok"] for c in testes["casos"].values()))
+
+    def st_gastos_guardar():
+        if not store.st_oficina_gastos:
+            return "pendente"
+        estado = deepcopy(store.st_oficina_gastos)
+        estado["concluido"] = st_gastos_pronto()
+        store.st_oficina_gastos = estado
+        return "concluido" if estado["concluido"] else "pendente"
+
+    def st_gastos_relatorio():
+        return deepcopy(store.st_oficina_gastos)
+
+    def st_interface_colocar(modulo, posicao):
+        ordem = list(store.st_interface_ordem)
+        if modulo not in ordem or type(posicao) is not int or posicao not in range(3):
+            return False
+        anterior = ordem.index(modulo)
+        ordem[anterior], ordem[posicao] = ordem[posicao], ordem[anterior]
+        store.st_interface_ordem = ordem
+        return True
+
+    def st_gastos_documentos():
+        estado = st_gastos_relatorio()
+        if not estado:
+            return []
+        corpo = __("Amostra fictícia / recibo C-071\n\nBia pagou um almoço. AL-17 e AL-18 se referem ao mesmo recibo. TR-09 custa os mesmos R$ 20,00, mas é outra compra. Igualdade de valor não prova duplicidade.\n\nEnsaio local, separado da versão das lojas.\n")
+        corpo += __("\nRevisão {rev} · {patch}\n").format(rev=estado["revisao"], patch=estado["patch"])
+        for titulo, rel in ((_("Antes"), estado["antes"]), (_("Revisão atual"), estado["testes"])):
+            corpo += "\n" + __(titulo) + "\n"
+            if not rel:
+                corpo += __("Ainda sem evidência nesta revisão.\n")
+            for caso, resultado in rel.get("casos", {}).items():
+                corpo += caso + (__(" · passou\n") if resultado["ok"] else __(" · falhou\n"))
+                corpo += "\n".join(resultado["rastro"]) + "\n"
+        return [{"id": "st_doc_oficina_gastos", "titulo": _("Trocado · ensaio de exclusão"),
+            "origem": _("Bancada com Davi e Lorena"),
+            "estado": (_("Ensaio concluído") if estado["concluido"] and st_gastos_pronto() else _("Ensaio pendente")), "corpo": corpo}]
+
+    def st_gastos_mensagens():
+        estado = store.st_oficina_gastos
+        if not estado or not (estado["antes"] or estado["testes"]):
+            return []
+        return [{"id": "st_msg_oficina_gastos_r%d" % estado["revisao"],
+            "remetente": AMIGOS_DATA["st_qualidade"]["name"], "assunto": _("Rastro do ensaio da Trocado"),
+            "corpo": (_("Cancelar, confirmar e desfazer passaram na amostra desta revisão. O rastro está no anexo; isso não substitui os testes de sincronização e segurança.")
+                if st_gastos_pronto() else _("O ensaio ainda tem pendências. Confira a revisão e os casos no anexo antes de apresentar uma conclusão.")),
+            "anexo_id": "st_doc_oficina_gastos"}]

@@ -1,0 +1,175 @@
+# A oficina não escreve nas decisões, amizades ou conquistas da rota.
+# O runner avalia assert eval duas vezes; ações são executadas antes da asserção.
+label rw_teste_oficina_trocado:
+    call st_oficina_exclusao
+    "Retorno da bancada Trocado."
+    return
+
+label rw_teste_trocado_confirmacao_save:
+    $ st_gastos_patch("confirmar")
+    $ st_gastos_acao("abrir", "AL-18")
+    "Há uma exclusão aguardando confirmação."
+    "Confirmação Trocado pronta para salvar."
+    return
+
+label rw_teste_trocado_layout_save:
+    "A organização da lista foi preparada."
+    "Layout Trocado pronto para salvar."
+    return
+
+label rw_teste_trocado_interface:
+    call st_oficina_interface
+    "Retorno da organização Trocado."
+    return
+
+testsuite oficina_trocado:
+    before testcase:
+        python hide:
+            renpy._rw_trocado_texto = persistent.texto_maior
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "startup"
+        $ st_gastos_iniciar()
+
+    after testcase:
+        python hide:
+            persistent.texto_maior = renpy._rw_trocado_texto
+            del renpy._rw_trocado_texto
+
+    testcase defeito_remove_antes_de_cancelar:
+        $ rw_acao_resultado = st_gastos_acao("abrir", "AL-18")
+        assert eval rw_acao_resultado
+        assert eval st_gastos_total() == 8000
+        $ rw_acao_resultado = st_gastos_acao("cancelar")
+        assert eval rw_acao_resultado
+        assert eval [r["id"] for r in st_oficina_gastos["linhas"]] == ["AL-17", "LI-04", "TR-09"]
+        $ st_gastos_acao("repor")
+        $ st_gastos_ensaiar()
+        assert eval not st_oficina_gastos["antes"]["casos"]["cancelar"]["ok"]
+
+    testcase candidato_preserva_cancelamento_e_identidade:
+        $ st_gastos_patch("confirmar")
+        $ rw_acao_resultado = st_gastos_acao("abrir", "AL-18")
+        assert eval rw_acao_resultado
+        assert eval st_gastos_total() == 10000
+        $ rw_acao_resultado = st_gastos_acao("cancelar") and st_gastos_total() == 10000
+        assert eval rw_acao_resultado
+        $ st_gastos_acao("abrir", "AL-18")
+        $ rw_acao_resultado = st_gastos_acao("confirmar") and st_gastos_total() == 8000
+        assert eval rw_acao_resultado
+        assert eval [r["id"] for r in st_oficina_gastos["linhas"]] == ["AL-17", "LI-04", "TR-09"]
+        assert eval st_oficina_gastos["linhas"][-1]["valor"] == 2000
+        $ rw_acao_resultado = st_gastos_acao("desfazer") and st_gastos_total() == 10000
+        assert eval rw_acao_resultado
+        $ st_gastos_acao("editar", "TR-09", 1500)
+        assert eval st_oficina_gastos["desfazer"][-1]["valor"] == 2000
+
+    testcase entradas_invalidas_nao_mutam:
+        $ st_gastos_patch("confirmar")
+        $ rw_antes = repr(st_oficina_gastos)
+        $ rw_acao_resultado = not st_gastos_acao("editar", "TR-09", True)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("editar", "TR-09", 0)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("editar", "TR-09", -1)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("editar", "inexistente", 100)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("abrir", "inexistente")
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("confirmar")
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_gastos_acao("desfazer")
+        assert eval rw_acao_resultado
+        assert eval repr(st_oficina_gastos) == rw_antes
+
+    testcase testes_da_revisao_e_dados:
+        $ st_gastos_ensaiar()
+        $ st_gastos_patch("confirmar")
+        assert eval not st_oficina_gastos["testes"]
+        $ st_gastos_ensaiar()
+        assert eval st_gastos_pronto()
+        $ st_gastos_acao("editar", "TR-09", 1500)
+        assert eval not st_gastos_pronto() and not st_oficina_gastos["testes"]
+        $ st_gastos_acao("desfazer")
+        assert eval not st_gastos_pronto()
+        $ st_gastos_ensaiar()
+        assert eval st_gastos_pronto()
+        $ st_gastos_patch("abrir")
+        assert eval not st_gastos_pronto() and not st_oficina_gastos["testes"]
+
+    testcase confirmar_nao_troca_id_quando_ja_aberto:
+        $ st_gastos_patch("confirmar")
+        $ st_gastos_acao("abrir", "AL-18")
+        $ rw_acao_resultado = not st_gastos_acao("abrir", "TR-09")
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = st_gastos_acao("confirmar")
+        assert eval rw_acao_resultado
+        assert eval [r["id"] for r in st_oficina_gastos["linhas"]] == ["AL-17", "LI-04", "TR-09"]
+
+    testcase save_durante_confirmacao_retoma_mesmo_id:
+        run Jump("rw_teste_trocado_confirmacao_save")
+        advance until "Confirmação Trocado pronta para salvar."
+        run FileSave("rw_trocado_confirmacao", confirm=False)
+        pause 0.3
+        $ st_gastos_acao("cancelar")
+        run FileLoad("rw_trocado_confirmacao", confirm=False)
+        pause until screen "say"
+        assert eval st_oficina_gastos["pendente"] == "AL-18"
+        $ rw_acao_resultado = st_gastos_acao("confirmar") and st_gastos_total() == 8000
+        assert eval rw_acao_resultado
+        assert eval st_oficina_gastos["linhas"][-1]["id"] == "TR-09"
+
+    testcase layout_preserva_resultado_e_save:
+        $ st_gastos_ensaiar()
+        $ st_gastos_patch("confirmar")
+        $ st_gastos_ensaiar()
+        $ rw_antes = repr(st_oficina_gastos)
+        $ rw_acao_resultado = st_interface_colocar("acoes", 0)
+        assert eval rw_acao_resultado
+        assert eval st_interface_ordem == ["acoes", "lancamentos", "total"]
+        $ rw_acao_resultado = not st_interface_colocar("total", True)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_interface_colocar("total", 3)
+        assert eval rw_acao_resultado
+        $ rw_acao_resultado = not st_interface_colocar("outro", 0)
+        assert eval rw_acao_resultado
+        assert eval repr(st_oficina_gastos) == rw_antes
+        run Jump("rw_teste_trocado_layout_save")
+        advance until "Layout Trocado pronto para salvar."
+        run FileSave("rw_trocado_layout", confirm=False)
+        pause 0.3
+        $ st_interface_colocar("total", 0)
+        run FileLoad("rw_trocado_layout", confirm=False)
+        pause until screen "say"
+        assert eval st_interface_ordem == ["acoes", "lancamentos", "total"]
+
+    testcase pendente_e_repeticao_retornam_sem_recompensa:
+        $ rw_antes = (amizade_st_mobile, amizade_st_qualidade, dict(aprendizagem), st_final_grade())
+        run Call("rw_teste_oficina_trocado")
+        advance until screen "st_gastos_tela"
+        click id "st_gastos_guardar"
+        pause until "Retorno da bancada"
+        assert eval not st_oficina_gastos["concluido"]
+        $ st_gastos_iniciar()
+        $ st_gastos_iniciar()
+        assert eval rw_antes == (amizade_st_mobile, amizade_st_qualidade, dict(aprendizagem), st_final_grade())
+
+    testcase tela_aplica_layout_e_teclado:
+        $ persistent.texto_maior = True
+        run Jump("rw_teste_trocado_interface")
+        pause until screen "st_interface_tela"
+        click id "st_interface_selecionar_acoes"
+        click id "st_interface_posicao_0"
+        assert screen "st_interface_tela"
+        assert eval st_interface_ordem[0] == "acoes"
+        keysym "K_ESCAPE"
+        pause until "Retorno da organização Trocado."
+        run Call("rw_teste_oficina_trocado")
+        advance until screen "st_gastos_tela"
+        assert eval renpy.get_widget("st_gastos_tela", "st_gastos_feedback").style.size == 34
+        keysym "K_ESCAPE"
+        pause until "Retorno da bancada"

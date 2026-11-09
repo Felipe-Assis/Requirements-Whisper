@@ -15,6 +15,8 @@ label scene_18_2_codificacao_final:
     show developer_test confident at right_zoom
     developer_test "Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!"
 
+    call sa_oficina_cadastro from _s18_2_oficina_cadastro
+
     # Mini-game visual: revisão/correção final
     "{i}Você abre o PR (Pull Request) no sistema de versionamento para a revisão final.{/i}"
     "{i}No diff, identifica:\n1. Função pouco legível\n2. Campo sem validação\n3. Documentação técnica desatualizada{/i}"
@@ -103,7 +105,7 @@ label scene_18_2_codificacao_final:
 
     # Exibe a tela de listagem de pacientes após merge/entrega
     show expression "images/artifacts/main_screen_old.png" as tela_final at artefato_tela
-    "{i}Após a entrega, você acessa a tela de listagem de pacientes e vê os dados aparecendo perfeitamente. É a sensação concreta de missão cumprida!{/i}"
+    "{i}Após a entrega para revisão, você acessa a listagem do módulo. A bancada conserva a sequência e os testes ensaiados; suas pendências seguem no notebook.{/i}"
     hide tela_final
     pause 0.7
 

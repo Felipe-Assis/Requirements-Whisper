@@ -17,7 +17,7 @@ init 3 python:
         "pois": [
             {"id": "mesa", "nome": _("Mesa da equipe"), "lugar": "casarao", "sub": _("2º andar · mesa da equipe"), "bg": "startup_coworking_tarde",
              "bg_semana": {6: "startup_coworking_noite"}, "abre": 1, "acoes": [], "icone": "programando"},
-            {"id": "sala_vidro", "nome": _("Sala de vidro"), "lugar": "casarao", "sub": _("2º andar · sala de vidro"), "bg": "sala_reunioes_tarde",
+            {"id": "sala_vidro", "nome": _("Sala de vidro"), "lugar": "casarao", "sub": _("2º andar · sala de vidro"), "bg": "startup_sala_vidro_dia", "bg_noite": "startup_sala_vidro_noite",
              "abre": 1, "acoes": ["estudar"], "icone": "reuniao"},
             {"id": "cafe", "nome": _("Café da esquina"), "lugar": "cafe_esquina", "sub": _("térreo, na esquina"), "bg": "empresa_cafe_tarde",
              "abre": 1, "acoes": ["descansar"], "icone": "cafe"},

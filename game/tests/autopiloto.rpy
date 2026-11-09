@@ -635,6 +635,25 @@ init 999 python in autopiloto:
             item = itens[n]
             ap.escolhas.append((_label_atual(), str(item.caption)))
             valor = item.action()
+        elif renpy.get_screen("quarto_objetos"):
+            _tela("quarto_objetos")
+            valor = renpy.get_screen("quarto_objetos").scope["alvo"]
+        elif renpy.get_screen("interior_observar"):
+            _tela("interior_observar")
+            valor = "seguir"
+        elif renpy.get_screen("sa_oficina_cadastro_tela"):
+            # O percurso cobre o retorno pendente. Os ensaios completos são
+            # exercitados nas suítes próprias, sem fabricar evidências aqui.
+            _tela("sa_oficina_cadastro_tela")
+        elif renpy.get_screen("st_gastos_tela"):
+            _tela("st_gastos_tela")
+        elif renpy.get_screen("st_interface_tela"):
+            _tela("st_interface_tela")
+        elif renpy.get_screen("st_produto_previa"):
+            _tela("st_produto_previa")
+        elif renpy.get_screen("co_oficina_farol"):
+            _tela("co_oficina_farol")
+            valor = "pendente"
         elif renpy.get_screen("im_abertura_cartao"):
             _tela("im_abertura_cartao")
             valor = "pular" if ap.mapa == "pular" else "mapa"

@@ -194,6 +194,8 @@ label co_18_implantacao_avaliacao:
     with dissolve
     co_solicitante "Ninguém ligou para ninguém. Pela primeira vez."
 
+    call co_oficina_reabertura from _co18_oficina_reabertura
+
     $ co_calcular_final()
 
     if co_final_resultado in ("excelente", "bom"):

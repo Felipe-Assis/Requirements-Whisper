@@ -1,0 +1,174 @@
+# A ficha ocupa o papel do notebook; o rastro mostra os efeitos da sequência.
+style sa_cadastro_botao is nb_botao:
+    background Solid("#ded9cc")
+    selected_background Solid("#b7c9bf")
+    padding (18, 14)
+
+style sa_cadastro_botao_text is nb_botao_text:
+    color "#202d33"
+
+label sa_oficina_cadastro:
+    $ sa_cadastro_aberta = True
+    show developer_requirements thinking at right_zoom2
+    if sa_cadastro_provisorio_confirmado():
+        developer_requirements "No fluxo alternativo que discutimos, o CPF pode ficar pendente. Nome, data de nascimento e nome da mãe continuam obrigatórios. Vamos conferir isso na cópia."
+    else:
+        developer_requirements "A alternativa sem CPF ainda precisa de confirmação clínica. Deixe essa dúvida registrada; não invente uma regra só para o teste ficar verde."
+    hide developer_requirements
+    developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
+    call screen sa_oficina_cadastro_tela(em_cena=True)
+    if sa_cadastro_pronto():
+        developer_test "Conferi seu rastro: cadastro novo entrou uma vez; os casos recusados preservaram as fichas anteriores. Essa evidência é da bancada. Os testes do módulo continuam no nosso checklist."
+    elif any(r["indevida"] for r in sa_cadastro_resultados.values() if sa_cadastro_evidencia_atual(r)):
+        developer_test "Ficou uma ficha na cópia mesmo depois da recusa. Guardei a pendência: a ordem precisa ser revista antes de aprovar esse comportamento."
+    else:
+        developer_test "O ensaio ficou com pendências registradas. Podemos seguir a revisão do módulo e voltar a elas, sem tratar a bancada como entrega aprovada."
+    return
+
+screen sa_oficina_cadastro_tela(em_cena=False):
+    modal True
+    zorder 130
+    $ fechar = Return() if em_cena else Hide("sa_oficina_cadastro_tela")
+    $ tam = 34 if texto_maior_ativo() else 28
+    $ caso = sa_cadastro_caso or "nome_ausente"
+    $ antes, candidato = sa_cadastro_amostra(caso)
+    $ relatorio = sa_cadastro_resultados.get(caso)
+    $ atual = relatorio is not None and sa_cadastro_evidencia_atual(relatorio)
+
+    key "game_menu" action fechar
+    key "K_n" action fechar
+    add Solid("#000000d0")
+    frame:
+        style "nb_painel"
+        xalign 0.5 yalign 0.5
+        xsize 1840 ysize 1000
+        padding (32, 24)
+        vbox:
+            spacing 14
+            text _("ByeByeFumo · bancada de cadastro") style "nb_titulo"
+            text (_("Instituto XX / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica"
+            hbox:
+                spacing 24
+                frame:
+                    style "nb_cartao"
+                    xsize 460
+                    ysize 640
+                    padding (20, 18)
+                    viewport:
+                        id "sa_cadastro_rolagem"
+                        style_prefix "nb"
+                        xfill True
+                        ysize 604
+                        mousewheel True
+                        draggable True
+                        arrowkeys True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vscrollbar_keyboard_focus False
+                        vbox:
+                            xsize 395
+                            spacing 12
+                            text _("Sequência do cadastro") style "nb_secao" size (tam + 4)
+                            text _("Selecione um passo; depois, a posição para trocar.") style "nb_dica" size tam
+                            for passo in SA_CADASTRO_PASSOS:
+                                textbutton (SA_CADASTRO_PASSOS[passo] + (_(" · selecionado") if sa_cadastro_selecionado == passo else "")):
+                                    style "sa_cadastro_botao"
+                                    text_size tam
+                                    xfill True
+                                    selected sa_cadastro_selecionado == passo
+                                    action Function(ui_manter_tela, sa_cadastro_selecionar, passo)
+                                    id ("sa_cadastro_passo_" + passo)
+                            null height 8
+                            for posicao, passo in enumerate(sa_cadastro_ordem):
+                                textbutton (str(posicao + 1) + ". " + SA_CADASTRO_PASSOS[passo]):
+                                    style "sa_cadastro_botao"
+                                    text_size tam
+                                    xfill True
+                                    sensitive sa_cadastro_selecionado is not None
+                                    action Function(ui_manter_tela, sa_cadastro_posicionar, posicao)
+                                    id ("sa_cadastro_posicao_" + str(posicao))
+                            text _("Mudar a ordem limpa os testes anteriores. Cada caso começa com as fichas intactas.") style "nb_dica" size tam
+                            null height 10
+                            text _("Casos de teste") style "nb_secao" size (tam + 4)
+                            for caso_id, titulo in SA_CADASTRO_CASOS.items():
+                                $ feito = caso_id in sa_cadastro_resultados and sa_cadastro_evidencia_atual(sa_cadastro_resultados[caso_id])
+                                textbutton (titulo + (_(" · executado") if feito else "")):
+                                    style "sa_cadastro_botao"
+                                    text_size tam
+                                    xfill True
+                                    selected sa_cadastro_caso == caso_id
+                                    action Function(ui_manter_tela, sa_cadastro_ensaiar, caso_id)
+                                    id ("sa_cadastro_teste_" + caso_id)
+                frame:
+                    style "nb_documento"
+                    xsize 500
+                    ysize 640
+                    padding (24, 22)
+                    viewport:
+                        id "sa_cadastro_ficha_rolagem"
+                        style_prefix "nb"
+                        ysize 596
+                        xfill True
+                        mousewheel True
+                        draggable True
+                        arrowkeys False
+                        pagekeys False
+                        scrollbars "vertical"
+                        vscrollbar_keyboard_focus True
+                        vbox:
+                            xsize 425
+                            spacing 14
+                            text _("Ficha da tentativa") style "nb_documento_titulo" size (tam + 4)
+                            text SA_CADASTRO_CASOS[caso] style "nb_documento_texto" size tam bold True
+                            for campo, titulo in (("nome", _("Nome")), ("documento", _("Documento de demonstração")), ("nascimento", _("Data de nascimento")), ("mae", _("Nome da mãe"))):
+                                text titulo style "nb_documento_meta" size tam
+                                text (candidato[campo] if candidato[campo].strip() else _("(em branco)")) style "nb_documento_texto" size tam
+                                add Solid("#b3b8ad") xysize (425, 2)
+                            text (_("CPF pendente: alternativa confirmada; exige os três dados.") if sa_cadastro_provisorio_confirmado() else _("CPF pendente: requisito ainda não confirmado.")) style "nb_documento_meta" size tam
+                            null height 12
+                            text _("Antes do teste") style "nb_documento_titulo" size (tam + 4)
+                            for ficha in antes:
+                                text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento"))) style "nb_documento_texto" size tam
+                            text _("Identificadores DEMO são fictícios. Ausência de documento não é duplicidade.") style "nb_documento_meta" size tam
+                frame:
+                    style "nb_documento"
+                    xsize 768
+                    ysize 640
+                    padding (26, 22)
+                    viewport:
+                        id "sa_cadastro_resultado_rolagem"
+                        style_prefix "nb"
+                        ysize 596
+                        xfill True
+                        mousewheel True
+                        draggable True
+                        arrowkeys False
+                        pagekeys False
+                        scrollbars "vertical"
+                        vscrollbar_keyboard_focus True
+                        vbox:
+                            xsize 690
+                            spacing 16
+                            text _("Rastro do ensaio") style "nb_documento_titulo" size (tam + 4)
+                            if atual:
+                                text SA_CADASTRO_SITUACOES[relatorio["resultado"]] style "nb_documento_texto" size tam bold True id "sa_cadastro_resultado"
+                                for indice, linha in enumerate(relatorio["rastro"], 1):
+                                    text (str(indice) + ". " + linha) style "nb_documento_texto" size tam
+                                add Solid("#b3b8ad") xysize (690, 2)
+                                text _("Depois do teste") style "nb_documento_titulo" size (tam + 4)
+                                for ficha in relatorio["depois"]:
+                                    text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento")) + (_(" · tentativa") if ficha["id"] == "F-DEMO-03" else _(" · preservada"))) style "nb_documento_texto" size tam
+                                text (_("ATENÇÃO: a recusa chegou depois da gravação. A ficha indevida continua na cópia.") if relatorio["indevida"] else _("As fichas anteriores foram preservadas. Confira se a tentativa deveria ter entrado.")) style "nb_documento_texto" size tam bold True
+                            else:
+                                text _("Execute um caso à esquerda. Aqui você confere cada etapa e as fichas que ficaram na cópia.") style "nb_documento_texto" size tam
+                                if relatorio:
+                                    text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "nb_documento_meta" size tam
+            hbox:
+                spacing 24
+                text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 1180
+                textbutton _("Guardar e continuar"):
+                    style "nb_botao"
+                    text_size tam
+                    xsize 530
+                    action fechar
+                    id "sa_cadastro_continuar"

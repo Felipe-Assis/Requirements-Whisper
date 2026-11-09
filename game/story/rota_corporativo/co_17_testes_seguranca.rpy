@@ -81,6 +81,8 @@ label co_17_testes_seguranca:
     "{i}Um caso falha: o perfil supervisor consegue editar perfis, função que é só do admin. [NOME_CO_DEV] corrige antes do almoço, e o caso entra na suíte.{/i}"
     co_dev "Esse teria virado manchete na auditoria. Bem achado."
 
+    call co_oficina_perfis from _co17_oficina_perfis
+
     # Consequência do quadro de rastreabilidade da co_16. Só narrativa: os dois
     # caminhos chegam ao mesmo ponto e nada muda em decisões ou conquistas.
     if rast_lacuna_achada("co_rast_farol"):
