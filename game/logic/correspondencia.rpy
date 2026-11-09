@@ -2,6 +2,15 @@
 default notebook_mensagens_lidas = set()
 
 init python:
+    def notebook_projeto_escolhido():
+        if getattr(store, "chosen_job", "") in ROUTES:
+            return True
+        # Saves da campanha Saúde anterior às rotas podem não ter chosen_job.
+        # Joice e extras da faculdade não comprovam escolha de projeto.
+        contatos = route_team("saude") + route_data("saude")["stakeholders"]
+        return (any(getattr(store, "contato_" + cid, False) for cid in contatos)
+                or any(rec["id"] in store.registros for rec in route_records("saude")))
+
     def _notebook_recebimento(rota):
         # Os registros já existem em saves antigos e comprovam o marco da cena.
         fatos = {

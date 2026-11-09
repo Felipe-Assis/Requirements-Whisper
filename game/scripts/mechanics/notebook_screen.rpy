@@ -91,8 +91,9 @@ screen notebook_registros():
     default rolagem = ui.adjustment()
 
     $ fechar = If(_menu, Return(), Hide("notebook_registros"))
-    $ dados = registros_rota()
-    $ descobertos, total = registros_contagem()
+    $ projeto_escolhido = notebook_projeto_escolhido()
+    $ dados = registros_rota() if projeto_escolhido else []
+    $ descobertos, total = registros_contagem() if projeto_escolhido else (0, 0)
     $ empresa = route_data()["empresa"]
     $ tam_texto = 34 if texto_maior_ativo() else 28
     $ documentos = notebook_documentos()
@@ -125,7 +126,7 @@ screen notebook_registros():
                     default_focus True
                     action fechar
 
-            text _("[empresa!t] · [descobertos] de [total] registros"):
+            text (_("[empresa!t] · [descobertos] de [total] registros") if projeto_escolhido else _("Projeto ainda não escolhido")):
                 style "nb_texto"
                 id "notebook_progresso"
 
@@ -134,6 +135,7 @@ screen notebook_registros():
                 textbutton _("Agenda"):
                     style "nb_botao"
                     id "notebook_agenda"
+                    sensitive projeto_escolhido
                     action Show("agenda_semanal")
                 textbutton _("Registros"):
                     style "nb_botao"
@@ -271,7 +273,12 @@ screen notebook_registros():
                                         action [Function(ui_manter_tela, notebook_ler_mensagem, msg["id"]), SetScreenVariable("mensagem_id", msg["id"]), Function(rolagem.change, 0)]
 
                     else:
-                        if not dados:
+                        if not projeto_escolhido:
+                            text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
+                                style "nb_texto"
+                                size tam_texto
+                                id "notebook_sem_projeto"
+                        elif not dados:
                             text _("Esta rota ainda não tem registros.") style "nb_texto"
                         for rec, ok in dados:
                             frame:
