@@ -45,3 +45,7 @@ SHA-256 dos bytes dos arquivos revisados no worktree, após o patch:
 | `tools/test_cronologia_quarto.py` | `845bc688409e3ee2873efbe8bba2b028ca855d7e184fd7687ad83ab5e26f1cc1` |
 
 A lista identifica o conteúdo examinado, não autoriza diferenças posteriores silenciosamente. O teste novo está incluído para distinguir esta verificação da suíte global anterior.
+
+## Execução posterior ao patch
+
+O coordenador executou `ponta_a_ponta::rota_completa` no SDK 8.5.3 após os cinco ajustes: **três casos, 36 asserções e sete hooks aprovados**, em 192,353 segundos, com stderr vazio. Saúde, Startup e Corporativo chegaram ao final. O patch foi integrado na main canônica em `a52dd6d`; o build posterior teve lint limpo. Essa rodada comprova os percursos automatizados examinados, sem se apresentar como repetição integral da global de `1709f7c`.

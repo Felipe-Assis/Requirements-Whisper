@@ -1,6 +1,6 @@
 # Campus 1.4 — entrega em revisão
 
-9 de novembro de 2026. A implementação está no worktree de continuidade visual. **Rodada global ciclo15, build Windows e integração na main local ainda pendentes.** Este documento consolida cobertura e evidências específicas; não anuncia lançamento nem soma resultados de rodadas diferentes.
+9 de novembro de 2026. Runtime final integrado na main local em `a52dd6d`. **A global canônica de `1709f7c` passou; os três percursos posteriores ao ajuste de relógio também passaram. O rebuild final está em curso.** Este documento consolida cobertura e evidências específicas; não soma resultados de rodadas diferentes.
 
 ## Cobertura dos pedidos
 
@@ -18,7 +18,7 @@ A matriz separa exploração e documentos/produto, reunidos na tarefa 4 do [plan
 | 8. Terça e quinta jogáveis | Blocos próprios nas semanas previstas, um relógio, custos e agregado semanal preservado. [Cronologia e migração](../design/cronologia-semanal.md). | Save antigo conclui a semana pelo fluxo legado; não recebe noites retroativas. |
 | 9. Celular e contexto factual | Lista filtrada por contatos conhecidos, rolagem e teclado; respostas locais usam rota, marco explícito e fatos conhecidos pelo NPC. [Contatos](contatos-completos.md), [contrato do chat](../design/contrato-chat-contextual.md) e [testes locais](chat-contextual.md). | O POST existente foi preservado. Deployment e extensão factual do serviço remoto não foram comprovados. |
 | 10. Playtest e duração | [Protocolo](../pesquisa/playtest-continuidade.md) e planilha preparados. | Nenhuma sessão humana realizada; duração, ritmo, compreensão e diversão não foram medidos com jogadores. |
-| 11. Atlas e rastreio | [Atlas integral](../catalogo/integral.html) distingue implementação, cenário no motor, dependência externa e conceito; [manifesto](capturas-continuidade.json) registra ciclos e hashes. | Capturas são fixtures preparadas. Regeneração após o commit de runtime e determinismo final continuam pendentes. |
+| 11. Atlas e rastreio | [Atlas integral](../catalogo/integral.html) distingue implementação, cenário no motor, dependência externa e conceito; [manifesto](capturas-continuidade.json) registra ciclos e hashes. | Capturas são fixtures preparadas. A regeneração final aguarda o fechamento dos documentos de validação. |
 
 ## Ampliação Joice, campus e ícone
 
@@ -34,10 +34,18 @@ As capturas publicadas mostram encontros, roupas, mapa, prévias das três rotas
 
 Resultados específicos informados pelo coordenador: prévia compartilhada, 12 casos/36 asserções; contatos, 9/48; harmonização, 14/32; universidade ciclo14, 6/21; casa ciclo14, 6/6; abertura ciclo15, 5/9. As duas falhas da global anterior ocorreram antes do save e foram tratadas nas fixtures; as suítes repetidas passaram. [Diagnóstico e repetição](global-ciclo13-duas-falhas.md), [revisão dos refinamentos](revisao-abertura-joice.md) e [verificação do atlas](../catalogo/INTEGRAL-VERIFICACAO.md).
 
+A global canônica de `1709f7c` passou com **323 casos, 1.393 asserções, 572 hooks e 31 suítes**, em 919,279 segundos, com stderr vazio. O resultado antecede o ajuste de relógio de `a52dd6d` e não é atribuído automaticamente a ele. Depois do ajuste, as três rotas completas passaram no SDK: **3 casos, 36 asserções e 7 hooks**, em 192,353 segundos; seis testes diretos Python também passaram. Esses tempos são do runner, não duração humana. [Revisão do relógio e retornos](relogio-retornos.md).
+
+A conferência manual encontrou o notebook assumindo Saúde antes da escolha da vaga e permitiu reproduzir uma reserva vinculada à rota errada. A correção mostra o notebook pessoal antes da escolha e mantém a Agenda indisponível até existir projeto ou evidência legítima do legado Saúde. Joice ou notas da faculdade não liberam uma rota. A suíte específica passou com **9 casos/44 asserções**, e os cinco testes Python foram aprovados. [Revisão independente](revisao-notebook-inicial.md).
+
 ## Preservação e fechamento
 
 A revisão estática confirmou a cadeia anterior da abertura, das três rotas, viagens e finais. Quarto, mochila, escolha da vaga, mapa, inventário e telefone continuam no fluxo existente; Joice e campus são acréscimos opcionais. A campanha reduzida/doadora não substituiu o roteiro canônico. [Revisão dos fluxos](revisao-final-continuidade.md).
 
-Saves preparados no motor da base anterior foram carregados no atual: base, 4 casos/10 asserções; atual, 4/46. O estado comparado foi preservado, com repetição de duas falas em um checkpoint por diferenças de identidade dos compilados. Isso não prova compatibilidade universal; a linhagem dos compilados e a comparação canônica após integração permanecem cuidados do fechamento. [Evidência e limites de compatibilidade](compatibilidade-saves.md).
+Saves preparados no motor da base anterior foram carregados no atual: base, 4 casos/10 asserções; atual, 4/46. O estado comparado foi preservado, com repetição de duas falas em um checkpoint por diferenças de identidade dos compilados. Depois do primeiro build canônico, 12/12 identificadores da amostra conservaram texto, falante e identidade. Isso não prova compatibilidade universal nem ausência de replay em toda fala editada. [Evidência e limites de compatibilidade](compatibilidade-saves.md).
 
-Continuam pendentes o resultado da rodada global ciclo15, o build final, a integração na main local e a atualização final do atlas após o commit de runtime. Continuam externas a revisão integral do inglês, a validação do chat remoto e as sessões humanas. Nenhum desses itens é considerado concluído por uma captura ou teste isolado.
+O primeiro pacote teve lint limpo e ZIP validado, mas foi substituído pela revisão com notebook e relógio corrigidos. O SHA-256 do pacote definitivo será registrado somente depois do rebuild de `a52dd6d`. Na [conferência manual](pacote-campus-manual.md), coleta de objetos, mochila e notebook foram observados; a entrada de texto funcionou, mas a injeção externa de Enter não avançou. Esse limite da automação não é apresentado como falha confirmada do input, que tem testes próprios. O diálogo padrão de saída ainda tem texto em inglês.
+
+Os **196 testes Python** passaram em `1709f7c`, antes do último ajuste; os seis testes diretos posteriores passaram separadamente. A preservação estática passou em 508 verificações, sem erros ou desvios. Firefox 159 conferiu o atlas offline anterior, filtros e modais; Chromium complementou o viewport de 390px. O manifesto agora tem 42 capturas, incluindo o notebook antes da escolha e nas três rotas. A fotografia final aguarda o fechamento dos relatórios e do novo pacote. Continuam externas a revisão integral do inglês, a validação do chat remoto e as sessões humanas.
+
+[Limites independentes da entrega](limites-entrega-campus.md): inglês parcial, ausência de playtest humano, serviço remoto não validado e alcance limitado das fixtures permanecem explícitos.

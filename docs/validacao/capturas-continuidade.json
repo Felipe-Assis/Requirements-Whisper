@@ -194,6 +194,26 @@
       "arquivo": "docs/validacao/capturas/continuidade/joice_mensagem_abertura.png",
       "ciclo": "ciclo15",
       "sha256": "f6a08c2c82ccc03ffe6d1dcd21f5aa27c9bcfe4853d58914803d75c98529c20f"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/notebook_antes_da_vaga.png",
+      "ciclo": "ciclo17",
+      "sha256": "53e8785429977cb23e19bdb2349e473f5923a0d9cdf6c02f063be60b255489f5"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/notebook_rota_saude.png",
+      "ciclo": "ciclo17",
+      "sha256": "f7551faeedccd6f5b0346a413f3a3ec026706e042d44b9eb5382a27bd63f9662"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/notebook_rota_startup.png",
+      "ciclo": "ciclo17",
+      "sha256": "fccd6fa0b16d9dc0cbe406751b1dd4baa09bef59aeaefcd755f16a6972c0890a"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/notebook_rota_corporativo.png",
+      "ciclo": "ciclo17",
+      "sha256": "c332b10f83536b4f4a206e13143188a30547412cb889f33b25af2e6eaabb0f1e"
     }
   ]
 }

@@ -14,12 +14,26 @@ TodoWrite indisponível; acompanhamento equivalente abaixo, com uma etapa coorde
 - [x] completed — Ampliação: Joice nas três rotas, cinco figurinos, residência, aulas aplicadas e ícone integrados; atlas atualizado em cada ciclo.
 - [x] completed — Interface mostrada à Joice com cópia por revisão: 12 casos/36 asserções e três composições revisadas.
 - [x] completed — Bia e Lorena harmonizadas preservando identidades e roupas: 14 casos/32 asserções e sete composições revisadas.
-- [x] completed — Corrigir as duas fixtures da suíte global: Universidade 6/21 e Trocado 9/49; saves antigos 4/46 e contatos 9/48 aprovados. Regressão ampla seguinte ainda em curso.
+- [x] completed — Corrigir as duas fixtures da suíte global: Universidade 6/21 e Trocado 9/49; saves antigos 4/46 e contatos 9/48 aprovados. Regressão global ciclo15: 318 casos e 1.364 asserções aprovados.
 - [x] completed — Anexo na abertura, amostras separadas e casa conferidos; 38 capturas publicadas e seis refinamentos revisados independentemente.
-- [ ] pending — Corrigir a resolução estática do prefixo oficial images/ no atlas e conferir precedência sem inventar aliases.
-- [ ] pending — Empacotar na base canônica, preservando compilados anteriores; comparar IDs de falas e conferir o executável.
+- [x] completed — Resolver o prefixo oficial images/ no atlas, com precedência testada: zero aliases sem resolução.
+- [x] completed — Primeiro pacote na base canônica: lint limpo, 12/12 IDs de fala preservados e abertura manual conferida até o campo de nome.
+- [x] completed — Corrigir notebook e Agenda antes da vaga: 9 casos/44 asserções específicos e global canônica em 1709f7c com 323 casos/1.393 asserções aprovados.
+- [x] completed — Três percursos pós-ajuste aprovados (36 asserções), runtime a52dd6d integrado e pacote reconstruído com lint limpo; 899 arquivos coincidem com o canônico e dois metadados oficiais do SDK foram conferidos.
 
 Nova janela solicitada: 20h38–23h38 UTC. Plano adicional em `docs/superpowers/plans/2026-11-09-joice-campus.md`.
+
+## Iteração de 22h55 UTC
+
+O primeiro lote foi integrado na main canônica em `8625fd8`, preservando as 63 alterações anteriores do autor. A suíte global passou em 318 casos/1.364 asserções; a execução Python passou em 191 testes. O atlas passou em 508 verificações de preservação, sem erros ou desvio, e recebeu conferência offline em Firefox e Chromium.
+
+O pacote foi construído na pasta canônica, conservando os compilados existentes. Os 12 identificadores de fala amostrados permaneceram iguais. A abertura manual confirmou o quarto, a coleta de notebook/celular e a mochila com os novos objetos. Ela revelou um título de projeto prematuro antes da vaga; o ajuste está sendo revisado e já passou em 9 casos/38 asserções no motor. A automação externa não conseguiu confirmar Enter no campo de nome; isso não foi contado como aprovação manual. Os testes `interface` cobrem o input real no motor.
+
+## Iteração de 23h15 UTC
+
+A execução global feita diretamente na pasta principal em `1709f7c` passou em 323 casos, 1.393 asserções e 572 hooks, em 919,279 segundos. O tempo é do runner, não duração de uma partida humana. O manifesto tem 42 capturas, incluindo os quatro estados do notebook conferidos no ciclo17.
+
+A última leitura dos retornos confirmou que o quarto às 15h52 já estava protegido, mas encontrou outras cinco cenas com fundo/relógio incoerentes. O patch mantém falas, escolhas e recompensas; ajusta o relógio antes de transições já noturnas e usa o fundo do horário nos retornos sem noite explicitada. Seis testes diretos passaram; a revisão independente também conferiu o contrato, sem desvio. Os três percursos completos estão sendo repetidos após esse patch. O resultado global anterior não é atribuído automaticamente a ele.
 
 ## Iteração de 21h10 UTC
 

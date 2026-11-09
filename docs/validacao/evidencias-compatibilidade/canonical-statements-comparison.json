@@ -1,0 +1,213 @@
+{
+  "runtime_commit": "8625fd8",
+  "package_sha256": "ba4ae34dae2eef956b65c69c8822456c560432554f5574bdc56583434c714e79",
+  "statements_compared": 12,
+  "identifiers_preserved": 12,
+  "method": "Static read of canonical RPYC2 after coordinator confirmed build completed; no SDK execution",
+  "statements": [
+    {
+      "file": "game/story/intermissoes/saude/s03.rpy",
+      "line_before": 55,
+      "line_after": 55,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470180,
+        "name_serial": 4510,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470180,
+        "name_serial": 4510,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/intermissoes/saude/s03.rpy",
+      "line_before": 56,
+      "line_after": 56,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470180,
+        "name_serial": 4511,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470180,
+        "name_serial": 4511,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/intermissoes/saude/s03.rpy",
+      "line_before": 57,
+      "line_after": 57,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470180,
+        "name_serial": 4512,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470180,
+        "name_serial": 4512,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "line_before": 14,
+      "line_after": 14,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1984938946,
+        "name_serial": 1329,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1984938946,
+        "name_serial": 1329,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "line_before": 17,
+      "line_after": 17,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1984938946,
+        "name_serial": 1332,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1984938946,
+        "name_serial": 1332,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "line_before": 24,
+      "line_after": 24,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1984938946,
+        "name_serial": 1336,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1984938946,
+        "name_serial": 1336,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_startup/st_01_chegada.rpy",
+      "line_before": 10,
+      "line_after": 10,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470235,
+        "name_serial": 9145,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470235,
+        "name_serial": 9145,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_startup/st_01_chegada.rpy",
+      "line_before": 11,
+      "line_after": 11,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470235,
+        "name_serial": 9146,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470235,
+        "name_serial": 9146,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_startup/st_01_chegada.rpy",
+      "line_before": 12,
+      "line_after": 12,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470235,
+        "name_serial": 9147,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470235,
+        "name_serial": 9147,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "line_before": 13,
+      "line_after": 13,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470202,
+        "name_serial": 6644,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470202,
+        "name_serial": 6644,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "line_before": 14,
+      "line_after": 14,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470202,
+        "name_serial": 6645,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470202,
+        "name_serial": 6645,
+        "explicit_name": null
+      }
+    },
+    {
+      "file": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "line_before": 17,
+      "line_after": 17,
+      "same_text_and_speaker": true,
+      "same_identifier": true,
+      "identifier_before": {
+        "name_version": 1183470202,
+        "name_serial": 6647,
+        "explicit_name": null
+      },
+      "identifier_after": {
+        "name_version": 1183470202,
+        "name_serial": 6647,
+        "explicit_name": null
+      }
+    }
+  ]
+}

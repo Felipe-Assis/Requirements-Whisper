@@ -1,7 +1,15 @@
 {
+  "canonical-statements-after-merge.json": {
+    "sha256": "a2c5671170ca0c1f574f8309cf2835299e87fea272a348d721dde7823bf1c134",
+    "bytes": 5177
+  },
   "canonical-statements-before-merge.json": {
     "sha256": "51d974a759bcba04b83c0e51e3945b88aa59fff41250d8bcb5d0d4c8d404e2f9",
     "bytes": 5096
+  },
+  "canonical-statements-comparison.json": {
+    "sha256": "fd9d7d7ecc96ca5bd15d4f1dcade0350865aefa116909f9d6d907a105d2445da",
+    "bytes": 5971
   },
   "compat-atual2.stderr.txt": {
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

@@ -1,0 +1,17 @@
+{
+  "package": "TheRequirementsWhisperer-1.4-campus-win.zip",
+  "sha256": "4cc083b6d8d0e63e9bee9669022e5ba226329c250779187aac667c60e2d0faf0",
+  "game_files_identical_to_canonical": 899,
+  "sdk_generated_metadata": [
+    "game/cache/build_info.json",
+    "game/script_version.txt"
+  ],
+  "required": [
+    "game/script.rpyc",
+    "game/story/joice.rpyc",
+    "game/logic/correspondencia.rpyc",
+    "game/scripts/mechanics/notebook_screen.rpyc",
+    "game/gui/window_icon.png"
+  ],
+  "status": "PASS"
+}

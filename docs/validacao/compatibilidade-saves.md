@@ -89,4 +89,21 @@ Somente o fonte temporário `game/tests/compatibilidade_continuidade.rpy` da bas
 
 Harness final SHA-256: `467780969fa0295f744c67187232b6ecde21b8638750f2fc34c3a770f5806f32`.
 
-Amostra canônica antes do merge: `evidencias-compatibilidade/canonical-statements-before-merge.json`, 12 falas com texto/falante/IDs e hashes dos quatro fontes e compilados. A comparação posterior depende do merge e build canônicos; ainda não foi executada.
+Amostra canônica antes do merge: `evidencias-compatibilidade/canonical-statements-before-merge.json`, 12 falas com texto/falante/IDs e hashes dos quatro fontes e compilados. A comparação posterior ao merge e build canônicos foi executada e está descrita abaixo.
+
+## Integração e build canônico
+
+Após o merge do commit `8625fd8` em `main`, o coordenador concluiu o build canônico em 09/11/2026 às 22:53 UTC, com lint limpo e validação do ZIP. SHA-256 do pacote informado pelo coordenador: `ba4ae34dae2eef956b65c69c8822456c560432554f5574bdc56583434c714e79`.
+
+A leitura estática posterior dos compilados canônicos confirmou **12/12 identificadores preservados**, com o mesmo falante e texto. Não foi necessário executar outra instância do SDK. A comparação usa o arquivo, o falante e o texto para encontrar cada fala; compara `name_version`, `name_serial` e `explicit_name`, sem presumir identidade apenas pela linha.
+
+| Fonte canônico | Linhas antes/depois | name_version preservado | name_serial preservados |
+| --- | --- | --- | --- |
+| `game/story/intermissoes/saude/s03.rpy` | 55, 56, 57 | 1183470180 | 4510, 4511, 4512 |
+| `game/story/act1_descoberta/scene_1_quarto.rpy` | 14, 17, 24 | 1984938946 | 1329, 1332, 1336 |
+| `game/story/rota_startup/st_01_chegada.rpy` | 10, 11, 12 | 1183470235 | 9145, 9146, 9147 |
+| `game/story/rota_corporativo/co_01_chegada.rpy` | 13, 14, 17 | 1183470202 | 6644, 6645, 6647 |
+
+Evidências versionadas: `canonical-statements-before-merge.json`, `canonical-statements-after-merge.json` e `canonical-statements-comparison.json`, dentro de `evidencias-compatibilidade`, com hashes no manifesto atualizado. Os snapshots também conservam hashes dos fontes e compilados inspecionados.
+
+Isso confirma, nessa amostra, o benefício de manter a linhagem dos compilados canônicos durante a recompilação. A repetição observada na prova base recém-compilada → worktree permanece documentada; ela não foi reproduzida com um save real do jogador no pacote final, nem esta leitura estática promete ausência de fallback em todas as falas editadas. Nenhum save do jogador foi usado e nenhum `.rpyc` do worktree foi copiado para a base canônica.
