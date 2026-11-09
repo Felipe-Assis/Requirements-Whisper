@@ -12,7 +12,7 @@ TodoWrite não está disponível nesta sessão. Este registro mantém um único 
 - [x] completed — Inventariar arquivos e enriquecer histórias, mecânicas, documentos, elenco e mapa com três agentes em paralelo.
 - [x] completed — Montar o atlas completo com navegação, filtros, visualização ampliada e referências.
 - [x] completed — Revisar cobertura, caminhos, consistência dos dados e interação no navegador em desktop e celular.
-- [ ] in_progress — Integrar na main local, remover worktree e abrir o HTML no Firefox.
+- [x] completed — Integrar na main local, remover worktree e abrir o HTML no Firefox.
 
 ## Responsabilidades
 
@@ -30,3 +30,9 @@ TodoWrite não está disponível nesta sessão. Este registro mantém um único 
 - Navegação funciona offline, por teclado, com foco visível, retorno de modal e filtros com contagens e estado vazio.
 - Inventário pode ser regenerado e checado; metadados estáticos não são prova de alcançabilidade nem de diversão.
 - Arquivos do jogo e manifests históricos não mudam nesta entrega.
+
+## Entrega
+
+Implementação em `a138536`; ajuste de LF/CRLF em `cde4af8`. Ambos integrados à main local. O inventário passou novamente na pasta principal, assim como as 389 verificações de preservação. Worktree e branch de trabalho removidos pelo Git; alterações locais preexistentes do autor preservadas. Firefox aberto em `docs/catalogo/integral.html`, com título confirmado.
+
+A remoção de temporários foi recusada pela política automática. O diretório `X:/dev-tmp/Requirements-Whisper/atlas-integral` conserva capturas e logs desta validação e uma pasta de testes vazia; não há servidor de validação ativo nem worktree nele. Não foi usada outra ferramenta para contornar a recusa.
