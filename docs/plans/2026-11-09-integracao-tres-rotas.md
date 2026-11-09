@@ -12,7 +12,7 @@
 
 ## Base, fontes e limites
 
-- Destino: `X:/dev-tmp/Requirements-Whisper/atlas-original/worktree`, criado do original `d6b9403b341b700b5cc899c1b53a4928ea640cfa`.
+- Destino canônico: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`. O worktree de auditoria foi removido; seu ponto de partida foi o original `d6b9403b341b700b5cc899c1b53a4928ea640cfa`.
 - Doador: `X:/dev-tmp/Requirements-Whisper/campanha-completa/worktree`. As novidades examinadas estão sem commit sobre `c934289`; não existe commit único para cherry-pick. Copiar arquivos inteiros desse checkout importaria dependências e história incompatíveis.
 - Esta entrega é um plano. Nenhum runtime original foi alterado, SDK ou GUI iniciado, nem serviço de chat consultado durante sua elaboração.
 - O `AGENTS.md` disponível no checkout original foi lido na recuperação; não existe no novo worktree. Algumas descrições antigas ficaram atrás do código. O plano usa as cadeias e contratos presentes em `d6b9403`.

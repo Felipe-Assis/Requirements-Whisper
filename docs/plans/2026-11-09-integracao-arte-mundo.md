@@ -1,6 +1,6 @@
 # Integração de arte e mundo no jogo original
 
-Data: 09/11/2026. Estado: proposta para aprovação; nenhuma imagem gerada, nenhum asset substituído e nenhuma mudança de runtime nesta auditoria. A base é o jogo completo em `d6b9403b341b700b5cc899c1b53a4928ea640cfa`. A campanha divergente é doadora de melhorias pontuais, sem substituir a introdução ou as três rotas originais.
+Data: 09/11/2026. Estado: direção aceita; execução detalhada em `2026-11-09-execucao-acompanhamento.md`; nenhuma imagem gerada, nenhum asset substituído e nenhuma mudança de runtime nesta auditoria. A base é o jogo completo em `d6b9403b341b700b5cc899c1b53a4928ea640cfa`. A campanha divergente é doadora de melhorias pontuais, sem substituir a introdução ou as três rotas originais.
 
 ## Acompanhamento desta auditoria
 
@@ -21,7 +21,7 @@ Foram consideradas três abordagens:
 |---|---|---|
 | Substituir o jogo pelo hub e campanha do doador | Aproveita telas prontas, mas perde lugares, intro, agendas e identidade das rotas | Rejeitada pelo requisito do autor |
 | Usar somente os PNGs do doador | Porte pequeno, porém deixa objetos sem função e fundos geograficamente inconsistentes | Insuficiente |
-| Portar arte e interação por local/cena original | Exige adaptar cada entrada/saída e validar continuidade, mas conserva o jogo e aproveita o trabalho novo | Recomendada; ainda não é aprovação de implementação |
+| Portar arte e interação por local/cena original | Exige adaptar cada entrada/saída e validar continuidade, mas conserva o jogo e aproveita o trabalho novo | Aceita como direção; executar em etapas revisadas |
 
 Invariantes da entrega futura: mapa original com 12 lugares; agendas por semana; locais fechados e motivos; tempo/energia/custos de viagem; introdução com objetos e currículo; mochila à esquerda; celular, contatos, amizade e chat; notebook; retornos semanais; rotas Saúde/ByeByeFumo, Startup/Trocado e Corporativo/Farol. No original a empresa corporativa é Grupo Vértice e o legado é SGC; Farol é a modernização exibida na história. Não renomear esses elementos para os três casos da campanha curta.
 
