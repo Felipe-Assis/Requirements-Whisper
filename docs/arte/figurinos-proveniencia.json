@@ -1,0 +1,486 @@
+{
+  "date": "2026-11-09",
+  "mode": "identity-preserve",
+  "assets": [
+    {
+      "id": "developer_test",
+      "reference": "game/images/characters/developer_test/confident.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: open lightweight rust-orange zip hoodie over a plain cream crewneck T-shirt; dark indigo jeans. Keep blue cap, round glasses, beard, smartwatch, phone and blue ID lanyard exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-3a963784-bff5-4248-8318-4c2c61bf1f46.png",
+      "asset": "game/images/evolucao/figurinos/developer_test_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "ad1b57af2e45e012a6b38db639e390d09855c75129137dc57f0779b1ce40f5a4",
+      "reference_sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1158858,
+        "alpha_above_239": 392558
+      }
+    },
+    {
+      "id": "developer_coding",
+      "reference": "game/images/characters/developer_coding/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: dark teal knitted cardigan with buttons, worn open over pale blue collared shirt; warm gray tailored trousers. Keep mug, watch, belt and brown shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-31c59e52-c781-47b8-be19-507f4176eede.png",
+      "asset": "game/images/evolucao/figurinos/developer_coding_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "9492e8f16304d9e3e01fae98694813982c603e0f2fb391ce81b3475b92c927f1",
+      "reference_sha256": "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1149023,
+        "alpha_above_239": 402703
+      }
+    },
+    {
+      "id": "developer_management",
+      "reference": "game/images/characters/developer_management/serious.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: olive-green short-sleeved collared button-up shirt with a breast pocket instead of the striped T-shirt; charcoal chino trousers. Keep moustache, clipboard, badge and shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-5c5c8607-9227-4880-9306-5c21bf7a68d9.png",
+      "asset": "game/images/evolucao/figurinos/developer_management_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "1d1bd551c601b31dadd352aa09826706497efaec363e10bc93fef3bdf02b7394",
+      "reference_sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1194077,
+        "alpha_above_239": 361833
+      }
+    },
+    {
+      "id": "developer_ai",
+      "reference": "game/images/characters/developer_ai/positive.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: light blue denim jacket worn open over a plain ochre crewneck T-shirt, dark olive chino trousers. Keep backpack with tech stickers, bracelets, glasses and black sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-db04b7be-fd5d-442a-a469-9ac1829a4111.png",
+      "asset": "game/images/evolucao/figurinos/developer_ai_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "b5af0f5fe4795d5d804a4427dbb68de0b951945a7e425d044b2db7d2f924a33c",
+      "reference_sha256": "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1135281,
+        "alpha_above_239": 414139
+      }
+    },
+    {
+      "id": "developer_quality",
+      "reference": "game/images/characters/developer_quality/positive.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: terracotta long-sleeved cardigan open over an ivory blouse with a small V-neck, dark indigo straight jeans. Keep circular glasses, earrings, smartphone, notebook, wristwatch and white sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-8aa8ea4a-2389-4540-ad6d-ddabc28fb89b.png",
+      "asset": "game/images/evolucao/figurinos/developer_quality_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "208806568ebce9cadfb5c0a2d7c4955f64cf2b348b2c1e41439b78e526203d99",
+      "reference_sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1153051,
+        "alpha_above_239": 396264
+      }
+    },
+    {
+      "id": "developer_project",
+      "reference": "game/images/characters/developer_project/confident.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: navy casual blazer open over a light sage polo shirt, medium-gray chino trousers. Keep glasses, phone, laptop, wristwatch and shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-269aa50b-518c-4729-92b8-b636ab8be88e.png",
+      "asset": "game/images/evolucao/figurinos/developer_project_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "3bf7848d3bf266ef2193da7f5d845655102a048cd6713781bc4570a0b7fe4693",
+      "reference_sha256": "5e4933ea70ad93b1ac2e029c78970faaa4cdd1870e7c8f7d359fe0acaac4155b",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1181174,
+        "alpha_above_239": 371372
+      }
+    },
+    {
+      "id": "developer_security",
+      "reference": "game/images/characters/developer_security/serious.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later workday: dark olive sleeveless utility vest over a light gray long-sleeved crewneck shirt with sleeves rolled up; navy chino trousers. Keep ID badge, belt and brown boots exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-2a91eaf4-2062-4ef3-87b7-e6a62932cc0f.png",
+      "asset": "game/images/evolucao/figurinos/developer_security_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "0bae30a6139270c46a98ed6a344151a46c778a9adb2a9b0711bacbd1c86121ab",
+      "reference_sha256": "91fca18b9d4f377403211bdbe06113eb212ed4174969d96df51ccfac21a08f78",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1203868,
+        "alpha_above_239": 346973
+      }
+    },
+    {
+      "id": "doutora_1",
+      "reference": "game/images/characters/doutora_1/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: replace the white lab coat with an open rust-brown knitted cardigan with lower patch pockets, over an ivory buttoned blouse, dark navy tailored trousers. For an administrative review outside the exam room, keep the stethoscope, ID badge, clipboard, earrings, belt and dark shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-e95d85a7-3049-4787-b305-62a32e88e08b.png",
+      "asset": "game/images/evolucao/figurinos/doutora_1_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "bd87cf403a53f80c291477c71be9e5b8ce55fb95a4b92db40f15432b5e328c23",
+      "reference_sha256": "b581d167e2d06265341dbe191d191aa0c9879fa9131f7da38c613ff8889ece2e",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1138432,
+        "alpha_above_239": 413261
+      }
+    },
+    {
+      "id": "doutora_2",
+      "reference": "game/images/characters/doutora_2/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: replace white coat and scrubs with a pale blue collared cotton shirt with sleeves rolled to elbows and dark navy straight trousers; keep tablet, hair pen, pearl earrings, badge, stethoscope, loose mask at neck and white sneakers exactly. This is a later administrative conversation away from procedures. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-14335cf1-82a0-4f9a-98e4-901f91a7b790.png",
+      "asset": "game/images/evolucao/figurinos/doutora_2_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "210e9c470c97b835654dc885004bc5d50238f0e06e6d4651a30d6d7474da3a80",
+      "reference_sha256": "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1185310,
+        "alpha_above_239": 360685
+      }
+    },
+    {
+      "id": "st_mentora",
+      "reference": "game/images/characters/st_mentora/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: short open ochre linen blazer over a plain white scoop-neck blouse, dark indigo straight jeans. Keep gold hoop earrings, orange ID lanyard, notebook with tabs and white sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-c184af0c-5da8-4cac-b0a1-3f4239d8dc0b.png",
+      "asset": "game/images/evolucao/figurinos/st_mentora_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "70c2ed00bdb52b55f9626651d949fbee90b75f0a04cbd0b95a96d4e846b9ff6c",
+      "reference_sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1177790,
+        "alpha_above_239": 368912
+      }
+    },
+    {
+      "id": "st_techlead",
+      "reference": "game/images/characters/st_techlead/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: short-sleeved pale sage collared shirt with chest pocket instead of cardigan/polo, dark indigo jeans. Keep round glasses, gray beard, mug with blue rim, wristwatch, belt and brown sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-46100634-2a21-425c-9523-293c4ef0cd7f.png",
+      "asset": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+      "reference_sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1154594,
+        "alpha_above_239": 395320
+      }
+    },
+    {
+      "id": "st_mobile",
+      "reference": "game/images/characters/st_mobile/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: open teal bomber jacket over a plain cream T-shirt instead of hooded sweatshirt, medium-blue straight jeans instead of cargo trousers. Keep black headphones, phone with its stickers and red sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-cbdc7720-2384-417c-b259-677e07523b17.png",
+      "asset": "game/images/evolucao/figurinos/st_mobile_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "443d1aadfc39ab3ba01cd350f42ced372a46fbb6b482b71f16be4a3a45c1aa02",
+      "reference_sha256": "bbe72116334beb2ac493f06fb0f530376135faceeae71759f5acae1dacda0263",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1105216,
+        "alpha_above_239": 437540
+      }
+    },
+    {
+      "id": "st_ceo",
+      "reference": "game/images/characters/st_ceo/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: unstructured tan blazer open over a navy polo shirt instead of white shirt and padded vest; medium-gray chino trousers. Keep wristwatch and white sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-beacea72-8da1-47eb-8a50-a5fffd1e6432.png",
+      "asset": "game/images/evolucao/figurinos/st_ceo_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "74c6041d459d3103a24dc3940e46b4d2d5df7439ebd2959764767de17ee5fe6f",
+      "reference_sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1165528,
+        "alpha_above_239": 382346
+      }
+    },
+    {
+      "id": "st_estudante",
+      "reference": "game/images/characters/st_estudante/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: open lightweight lavender zip hoodie over a plain cream scoop-neck T-shirt, olive-green cargo trousers instead of jeans. Keep earrings, bead bracelet, phone, backpack with water bottle and pink dolphin charm, and sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-7ab66494-5e83-47ae-a471-a59954618465.png",
+      "asset": "game/images/evolucao/figurinos/st_estudante_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "f946209959f6ac25e21629e823ca1dcc5ff54bfef6c969414ff755201ea01422",
+      "reference_sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1089872,
+        "alpha_above_239": 458529
+      }
+    },
+    {
+      "id": "co_mentora",
+      "reference": "game/images/characters/co_mentora/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: open teal knitted long cardigan with patch pockets instead of yellow blazer, ivory collared blouse, taupe tailored trousers. Keep short curly salt-and-pepper hair, red glasses, gold earrings, blue ID lanyard, burgundy folders and shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-4906ad74-5c0f-4a34-b1c4-f7012109f394.png",
+      "asset": "game/images/evolucao/figurinos/co_mentora_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "679ddd17a96b3af6c6028873a3be0240a1828dd5cefe8e2e3695ed4fd22beda9",
+      "reference_sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1185350,
+        "alpha_above_239": 370877
+      }
+    },
+    {
+      "id": "co_dev",
+      "reference": "game/images/characters/co_dev/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: open light blue denim jacket over a plain cream crewneck T-shirt, dark navy straight jeans instead of joggers. Keep hair tied back, stubble, headphones, laptop with nature stickers and white sneakers exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-b2575090-94ad-4fa3-ae91-7458dcc829c5.png",
+      "asset": "game/images/evolucao/figurinos/co_dev_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "5f1e1578dca7ddf136dad481d53342e16f2d4636dfa0dd508ae13cf9361c3ebf",
+      "reference_sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1143908,
+        "alpha_above_239": 402752
+      }
+    },
+    {
+      "id": "co_qualidade",
+      "reference": "game/images/characters/co_qualidade/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: dark teal utility vest with pockets over a cream long-sleeved shirt with sleeves rolled to elbows, gray chino trousers instead of jeans. Keep blonde pixie haircut, freckles, earrings, black choker, tiny checkmark tattoo on same forearm, ID badge, tablet checklist, stylus and boots exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-5e0f3843-999c-406a-8791-fc3436fc2a45.png",
+      "asset": "game/images/evolucao/figurinos/co_qualidade_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "a670310a6422b696104b3ef4f295d74b2e52f28711983e5c5ce4b4c595cfdc7f",
+      "reference_sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1088941,
+        "alpha_above_239": 463472
+      }
+    },
+    {
+      "id": "co_supervisora",
+      "reference": "game/images/characters/co_supervisora/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: open lightweight burgundy blazer with rolled sleeves over a pale cream blouse, taupe tailored trousers. Keep long curly hair, gold hoop earrings, headphones, wristwatch, belt, folders and black heeled shoes exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-85a75638-d15f-4a4f-8dfd-866fbdf17065.png",
+      "asset": "game/images/evolucao/figurinos/co_supervisora_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc",
+      "reference_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1123546,
+        "alpha_above_239": 426347
+      }
+    },
+    {
+      "id": "co_solicitante",
+      "reference": "game/images/characters/co_solicitante/neutral.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: light gray long-sleeved work shirt with sleeves rolled to elbows and collar, charcoal cargo work trousers instead of jeans; retain orange reflective safety vest. Keep phone, white helmet held under same arm, belt, dark skin tone, bald head, beard and brown safety boots exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-412f8652-7217-4e82-8af7-3d8862129775.png",
+      "asset": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+      "reference_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1112657,
+        "alpha_above_239": 440158
+      }
+    },
+    {
+      "id": "npc_roommate",
+      "reference": "game/images/characters/amigo/base.png",
+      "prompt": "Use case: identity-preserve. Asset type: full-body transparent Ren'Py visual novel sprite, exactly one character. Input image is the edit target and sole identity reference. Change ONLY the clothing to a genuinely different outfit for a later day: soft forest-green pullover hoodie with front kangaroo pocket and no graphic, plain charcoal jogger trousers with elastic cuffs instead of striped pajamas. Keep brown hair, yawning gesture, headphones, mug and flip-flops exactly. Preserve the exact original face, age, skin tone, hairstyle, eye color, facial hair, anatomy, pose, hand gestures, expression, body proportions, accessories, anime line art, shading and lighting. Same full-body framing and canvas proportions; feet fully visible; crisp clean edges. Keep all skin and hair unchanged. Background: actual alpha transparency, no scenery, no checkerboard, no shadows on ground, no text/watermark. Clothing construction must change, not a recolor.",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c17c-8291-7670-9ec7-f32e8a5c1fab\\exec-e82e08ae-ccda-4337-af67-12729c3c46a3.png",
+      "asset": "game/images/evolucao/figurinos/npc_roommate_retorno.png",
+      "review": "Rosto, cabelo, pele, acessórios, pose e corpo inteiro conferidos visualmente; alpha preservado sem edição.",
+      "sha256": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd",
+      "reference_sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1149364,
+        "alpha_above_239": 399267
+      }
+    }
+  ]
+}

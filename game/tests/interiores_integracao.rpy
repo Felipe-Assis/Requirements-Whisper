@@ -3,7 +3,7 @@ init python:
     RW_INTERIOR_CASOS = {
         "saude_ficha": {"rota": "saude", "semana": 4, "poi": "ambulatorio", "label": "im_saude_s4_observar_ambulatorio", "personagem": "doutora_1", "dia": "escritorio_medica", "noite": "saude_consultorio_noite"},
         "trocado_roteiro": {"rota": "startup", "semana": 2, "poi": "sala_vidro", "label": "im_startup_s2_estudar_sala_vidro", "personagem": "st_mentora", "dia": "startup_sala_vidro_dia", "noite": "startup_sala_vidro_noite"},
-        "farol_atendimento": {"rota": "corporativo", "semana": 1, "poi": "central", "label": "im_corporativo_s1_observar_central", "personagem": "co_supervisora", "dia": "central_atendimento_tarde", "noite": "central_atendimento_noite"},
+        "farol_atendimento": {"rota": "corporativo", "semana": 1, "poi": "central", "label": "im_corporativo_s1_observar_central", "personagem": "co_supervisora", "manha": "central_atendimento_manha", "dia": "central_atendimento_tarde", "noite": "central_atendimento_noite"},
     }
 
     def rw_interior_preparar(evidencia, noite=False):
@@ -155,8 +155,11 @@ testsuite interiores_integracao:
 
     testcase fundo_segue_relogio_existente:
         parameter evidencia = ["saude_ficha", "trocado_roteiro", "farol_atendimento"]
-        parameter hora = [5, 6, 17, 18, 23]
+        parameter hora = [5, 6, 11, 12, 17, 18, 23]
         $ rw_interior_preparar(evidencia)
         $ set_time(hora, 0)
         $ rw_interior_caso = RW_INTERIOR_CASOS[evidencia]
-        assert eval im_poi_bg(rw_interior_caso["poi"], rw_interior_caso["semana"]) == rw_interior_caso["noite" if hora >= 18 or hora < 6 else "dia"]
+        # A central tem um alias de manhã; os outros dois interiores usam
+        # o mesmo alias diurno. A noite continua sendo uma imagem própria.
+        $ rw_interior_esperado = rw_interior_caso["noite"] if hora >= 18 or hora < 6 else rw_interior_caso.get("manha", rw_interior_caso["dia"]) if hora < 12 else rw_interior_caso["dia"]
+        assert eval im_poi_bg(rw_interior_caso["poi"], rw_interior_caso["semana"]) == rw_interior_esperado

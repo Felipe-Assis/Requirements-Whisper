@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## Initialization
 ################################################################################
 
@@ -115,19 +115,29 @@ screen say(who, what):
 
     window:
         id "window"
-        ## No modo texto maior a caixa cresce; o textbox.png só varia na
-        ## horizontal, então esticá-lo na vertical não muda o desenho.
+        xfill False
+        xsize 1840
+        yoffset -42
         ysize (390 if maior else gui.textbox_height)
-        background (Frame("gui/textbox.png", 0, 0) if maior else Image("gui/textbox.png", xalign=0.5, yalign=1.0))
+        background moldura_dialogo(390 if maior else gui.textbox_height)
 
         if who is not None:
-
             window:
                 id "namebox"
                 style "namebox"
-                text who id "who" size (52 if maior else gui.name_text_size)
+                xpos 180
+                ypos 26
+                background None
+                padding (0, 0)
+                text who id "who" size (40 if maior else 34)
 
-        text what id "what" size (42 if maior else gui.text_size)
+        text what:
+            id "what"
+            xpos 180
+            ypos (92 if who is not None else 48)
+            xsize 1480
+            size (42 if maior else gui.text_size)
+            color "#f5f0e7"
 
 
     ## If there's a side image, display it above the text. Do not display on the
@@ -264,7 +274,7 @@ screen choice(items, tipo=None):
     style_prefix "choice"
 
     $ maior = texto_maior_ativo()
-    $ altura_fala = 390 if maior else gui.textbox_height
+    $ altura_fala = (390 if maior else gui.textbox_height) + 42
 
     ## Com texto maior ou muitas opções, a lista rola (roda do mouse ou
     ## Page Up/Page Down) em vez de ficar atrás da caixa de diálogo.
@@ -362,6 +372,8 @@ screen quick_menu():
 
     if quick_menu:
 
+        add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize 42
+
         hbox:
             style_prefix "quick"
 
@@ -393,6 +405,10 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    color "#dae7e7"
+    hover_color "#f7cc7e"
+    selected_color "#f7cc7e"
+    insensitive_color "#819699"
 
 
 ################################################################################

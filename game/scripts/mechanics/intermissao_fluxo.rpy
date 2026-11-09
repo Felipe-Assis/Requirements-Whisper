@@ -42,15 +42,32 @@ label im_intermissao(semana):
     $ im_avisar_novos(semana)
 
 label .mapa:
-    if not im_opcoes(semana):
-        jump .fim
     call screen im_mapa(semana)
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
         call im_ir_para_casa from _im_ir_para_casa
         jump .fim
+    if isinstance(_return, (tuple, list)) and _return[0] == "visitar":
+        call im_visitar(semana, _return[1]) from _im_visitar_mapa
+        jump .local
     call im_executar(semana, _return) from _im_executar_acao
-    jump .mapa
+    jump .local
+
+label .local:
+    # Chegar pode gastar o último minuto. O lugar continua visível e as
+    # saídas permanecem disponíveis mesmo sem outra atividade que caiba.
+    call screen im_interior(semana)
+    if _return == "mapa":
+        jump .mapa
+    if _return == "encerrar":
+        $ im_encerrar_cedo(semana)
+        call im_ir_para_casa from _im_ir_para_casa_local
+        jump .fim
+    if isinstance(_return, (tuple, list)) and _return[0] == "visitar":
+        call im_visitar(semana, _return[1]) from _im_visitar_sala
+    else:
+        call im_executar(semana, _return) from _im_executar_local
+    jump .local
 
 label .fim:
     call screen im_resumo(semana)
@@ -70,6 +87,14 @@ label im_executar(semana, valor):
     $ im_mostrar_local(im_op)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ im_aplicar_recompensa(im_op)
+    return
+
+
+label im_visitar(semana, pid):
+    if not im_visita_disponivel(pid, semana):
+        return
+    call im_deslocar({"poi": pid}) from _im_deslocar_visita
+    $ im_mostrar_local({"poi": pid})
     return
 
 

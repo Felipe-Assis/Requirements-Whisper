@@ -156,7 +156,12 @@ init python:
         # a referência, sem calendário ou custo de tempo paralelo.
         if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
             return p["bg_noite"]
-        return p.get("bg_semana", {}).get(semana, p.get("bg"))
+        bg = p.get("bg_semana", {}).get(semana, p.get("bg"))
+        if bg and bg.rsplit("_", 1)[-1] in ("manha", "tarde", "noite"):
+            variante = bg.rsplit("_", 1)[0] + "_" + time_period()
+            if renpy.has_image("bg " + variante):
+                return variante
+        return bg
 
     # ---------------- registro da semana ----------------
 
@@ -469,7 +474,7 @@ init python:
             r = __("Mentoria com {nome} ({k} de {n})").format(nome=im_nome(alvo), k=k, n=len(m.get("passos", [])))
         else:
             r = __(IM_ACOES[acao]["nome"])
-        if com_local and poi and acao in ("observar", "estudar", "descansar"):
+        if com_local and poi and acao in ("observar", "estudar", "descansar", "aula", "grupo"):
             p = im_poi(poi, rota)
             if p:
                 r += " (" + __(p["nome"]) + ")"
@@ -571,6 +576,9 @@ init python:
                 pares.append(("estudar", pid))
             if "descansar" in poi.get("acoes", []):
                 pares.append(("descansar", pid))
+            for compromisso in ("aula", "grupo"):
+                if compromisso in poi.get("acoes", []):
+                    pares.append((compromisso, pid))
             pares.sort(key=lambda par: IM_ORDEM_ACOES.index(par[0]))
             for acao, alvo in pares:
                 ops.append(_im_montar_opcao(semana, pid, acao, alvo, rota, cansaco))
@@ -630,6 +638,10 @@ init python:
         elif acao == "mentoria":
             im_amizade(alvo, IM_AMIZADE["mentoria"])
             mentoria_avancar(rota)
+        elif acao == "grupo":
+            cid = campus_colega(rota)
+            add_contact(cid)
+            im_amizade(cid, 0.5, rota)
         reg["acoes"].append([poi, acao, alvo])
 
     def im_amizade(cid, valor, rota=None):
@@ -666,6 +678,8 @@ init python:
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
         acao, alvo = op["acao"], op["alvo"]
+        if acao in ("aula", "grupo"):
+            return "campus_" + acao
         if acao == "mentoria":
             cands = ["im_%s_mentoria_%d" % (rota, mentoria_proximo(rota) or 0)]
         else:

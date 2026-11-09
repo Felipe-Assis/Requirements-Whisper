@@ -1,4 +1,18 @@
 # Chat offline, perfil, acessibilidade e resumo do epílogo.
+default rw_interface_escolha = None
+
+label rw_teste_menu_longo:
+    $ rw_interface_escolha = None
+    python:
+        rw_interface_escolha = renpy.display_menu([
+            (_("Revisar o requisito e conferir o resultado com a pessoa responsável pelo pedido, antes de assumir uma nova entrega."), "revisar"),
+            (_("Conversar com a equipe sobre dependências e riscos, deixando a decisão registrada para a próxima reunião."), "conversar"),
+            (_("Voltar ao documento para comparar o requisito com o critério de aceitação e com o teste disponível."), "comparar"),
+            (_("Guardar as dúvidas no notebook e retomar a revisão quando a pessoa responsável estiver disponível."), "guardar"),
+        ])
+    "Fim do teste de menu longo."
+    return
+
 testsuite interface:
     before testcase:
         python hide:
@@ -78,13 +92,13 @@ testsuite interface:
         run Start()
         pause until screen "say"
         assert eval texto_maior_ativo()
-        run Jump("rw_teste_planejamento")
+        run Jump("rw_teste_menu_longo")
         advance until screen "choice"
         assert eval renpy.get_widget("choice", "choice_scroll") is not None
         keysym "K_DOWN"
         keysym "K_RETURN"
         pause 0.2
-        assert eval len(planejamento_sel) == 1
+        assert eval rw_interface_escolha in ("revisar", "conversar", "comparar", "guardar")
 
     testcase resumo_do_epilogo:
         run Start()

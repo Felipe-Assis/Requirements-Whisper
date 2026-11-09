@@ -78,6 +78,8 @@ label scene_7_avaliacao_requisitos:
             "É funcional: descreve uma ação do sistema, com entrada e resultado.":
                 developer_requirements "Exato. Vamos ao próximo."
 
+    call vn_reacao_saude from _vn_saude_classificacao
+
     # ITEM 2: não funcional
     "Item 2: \"Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.\""
     menu (tipo="trabalho"):

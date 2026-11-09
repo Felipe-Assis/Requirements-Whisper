@@ -78,12 +78,12 @@ class CatalogPreservationTests(unittest.TestCase):
         (self.repo / doc).write_text("Revisão explícita do cenário, preservando seus aliases.", encoding="utf-8")
         path = self.repo / "docs/catalogo/preservation-contract.json"
         contract = json.loads(path.read_text(encoding="utf-8"))
-        contract["reviewed_source_changes"] = {relative: {
+        contract.setdefault("reviewed_source_changes", {})[relative] = {
             "original_sha256": original or "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
             "reviewed_sha256": hashlib.sha256((self.repo / relative).read_bytes()).hexdigest(),
             "justification": "Cenários revistos com a geometria e os lugares originais.",
             "review_document": doc,
-        }}
+        }
         path.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
         return contract["reviewed_source_changes"][relative]
 

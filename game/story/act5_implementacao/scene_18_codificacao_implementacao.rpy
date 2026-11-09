@@ -117,6 +117,7 @@ label scene_18_codificacao_implementacao:
     # Tempo livre da semana 6, para todos os caminhos. Depois dele, a cena
     # volta ao escritório à noite (o caminho "terminou" não tem scene própria).
     call im_intermissao(6) from _im_saude_s6
+    $ time_at_least(18, 0)
     scene bg escritorio_interior_noite
     with dissolve
     play music music_office_relaxed fadein 1.0

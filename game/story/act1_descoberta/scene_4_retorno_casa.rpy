@@ -1,6 +1,7 @@
 label scene_4_retorno_casa:
     # Tempo livre da semana 1 (16h-18h), antes da volta para casa.
     call im_intermissao(1) from _im_saude_s1
+    $ time_at_least(18, 0)
     $ set_available('all')
     # Transição: ônibus/cidade à noite
     play music music_streets_focused fadein 1.8
@@ -21,7 +22,8 @@ label scene_4_retorno_casa:
     $ advance_minutes(60)
 
     "De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia."
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
+    show screen memoria_do_dia
     pause 0.5
 
     "Você abre o arquivo de anotações:"
@@ -37,6 +39,7 @@ label scene_4_retorno_casa:
     play sound "audio/effects/cell_vibration.ogg"
     pause 0.6
 
+    hide screen memoria_do_dia
     show developer_requirements portrait at left_zoom
     developer_requirements "(mensagem pelo app) Olá, [player_name]! Parabéns pelo seu primeiro dia! Se precisar de qualquer coisa, pode contar comigo. Amanhã começamos a preparar as entrevistas com os stakeholders. Inclusive, não esquece de revisar o questionário clínico que está no drive da equipe!"
     "Você sorri. É um alívio sentir que a equipe te acolheu bem."

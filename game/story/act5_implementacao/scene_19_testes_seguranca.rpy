@@ -241,6 +241,7 @@ label scene_19_testes_seguranca:
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.
     call im_intermissao(7) from _im_saude_s7
+    $ time_at_least(18, 0)
     play music music_office_relaxed fadein 1.0
 
     # Fechamento: Reflexão e estatísticas

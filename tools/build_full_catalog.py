@@ -353,6 +353,12 @@ def build_data(repo):
     for route, data in routes.items():
         for poi in data.get("mapa", {}).get("pois", []):
             maps["pois"].append({**poi, "route": route, "source": evidence.get("ROUTES/" + route + "/mapa", {})})
+        # O motor acrescenta a mesma sala às três rotas em init 4. Ler o
+        # literal compartilhado mantém a fonte única, sem executar Ren'Py.
+        campus = names.get("CAMPUS_POI")
+        if campus and route in ("saude", "startup", "corporativo"):
+            maps["pois"].append({**campus, "route": route,
+                                  "source": evidence.get("CAMPUS_POI", {})})
         for week, schedule in data.get("intermissoes", {}).items():
             maps["weeks"].append({"route": route, "week": week, **schedule,
                                   "source": evidence.get("ROUTES/" + route + "/intermissoes", {})})

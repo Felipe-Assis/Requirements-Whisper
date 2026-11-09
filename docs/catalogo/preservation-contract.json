@@ -39,7 +39,13 @@
     "game/story/rota_startup/rota_startup.rpy",
     "game/data/figurinos_integracao.rpy",
     "game/scripts/mechanics/quarto_objetos.rpy",
-    "game/scripts/mechanics/interiores_integracao.rpy"
+    "game/scripts/mechanics/interiores_integracao.rpy",
+    "game/logic/chat_contexto.rpy",
+    "game/logic/mundo_rotina.rpy",
+    "game/data/campus_rotina.rpy",
+    "game/scripts/mechanics/mundo_rotina.rpy",
+    "game/scripts/mechanics/arte_objetos.rpy",
+    "game/scripts/mechanics/reacoes_visuais.rpy"
   ],
   "documents": {
     "docs/catalogo/visual-manifest.json": "69bc24beb9c25f37ca445675d86440534a2938abc1e7fb92eb3115f5104881f3",
@@ -229,7 +235,37 @@
     "game/images/evolucao/quarto/celular_manha.png": "85ec9b2f14e02a76af346f2bf2e44e949d0e116dd954076543bab14cb9947bfc",
     "game/images/evolucao/quarto/notebook_fechado_manha.png": "b6425154e7ba41f71a9899fcdecf4dd9d778085967ff8e9ab20c61bf225712a9",
     "game/images/evolucao/quarto/quarto_manha_base.png": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
-    "game/images/evolucao/quarto/quarto_noite_base.png": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595"
+    "game/images/evolucao/quarto/quarto_noite_base.png": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+    "game/images/evolucao/campus/campus_mesa.png": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25",
+    "game/images/evolucao/campus/campus_noite_mesa.png": "ff16b1b15e89b0ba302ecdab29881e1a3006e36bfc455a0323daa10bbc88e10f",
+    "game/images/evolucao/figurinos/co_dev_retorno.png": "5f1e1578dca7ddf136dad481d53342e16f2d4636dfa0dd508ae13cf9361c3ebf",
+    "game/images/evolucao/figurinos/co_mentora_retorno.png": "679ddd17a96b3af6c6028873a3be0240a1828dd5cefe8e2e3695ed4fd22beda9",
+    "game/images/evolucao/figurinos/co_qualidade_retorno.png": "a670310a6422b696104b3ef4f295d74b2e52f28711983e5c5ce4b4c595cfdc7f",
+    "game/images/evolucao/figurinos/co_solicitante_retorno.png": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+    "game/images/evolucao/figurinos/co_supervisora_retorno.png": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc",
+    "game/images/evolucao/figurinos/developer_ai_retorno.png": "b5af0f5fe4795d5d804a4427dbb68de0b951945a7e425d044b2db7d2f924a33c",
+    "game/images/evolucao/figurinos/developer_coding_retorno.png": "9492e8f16304d9e3e01fae98694813982c603e0f2fb391ce81b3475b92c927f1",
+    "game/images/evolucao/figurinos/developer_management_retorno.png": "1d1bd551c601b31dadd352aa09826706497efaec363e10bc93fef3bdf02b7394",
+    "game/images/evolucao/figurinos/developer_project_retorno.png": "3bf7848d3bf266ef2193da7f5d845655102a048cd6713781bc4570a0b7fe4693",
+    "game/images/evolucao/figurinos/developer_quality_retorno.png": "208806568ebce9cadfb5c0a2d7c4955f64cf2b348b2c1e41439b78e526203d99",
+    "game/images/evolucao/figurinos/developer_security_retorno.png": "0bae30a6139270c46a98ed6a344151a46c778a9adb2a9b0711bacbd1c86121ab",
+    "game/images/evolucao/figurinos/developer_test_retorno.png": "ad1b57af2e45e012a6b38db639e390d09855c75129137dc57f0779b1ce40f5a4",
+    "game/images/evolucao/figurinos/doutora_1_retorno.png": "bd87cf403a53f80c291477c71be9e5b8ce55fb95a4b92db40f15432b5e328c23",
+    "game/images/evolucao/figurinos/doutora_2_retorno.png": "210e9c470c97b835654dc885004bc5d50238f0e06e6d4651a30d6d7474da3a80",
+    "game/images/evolucao/figurinos/npc_roommate_retorno.png": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd",
+    "game/images/evolucao/figurinos/st_ceo_retorno.png": "74c6041d459d3103a24dc3940e46b4d2d5df7439ebd2959764767de17ee5fe6f",
+    "game/images/evolucao/figurinos/st_estudante_retorno.png": "f946209959f6ac25e21629e823ca1dcc5ff54bfef6c969414ff755201ea01422",
+    "game/images/evolucao/figurinos/st_mentora_retorno.png": "70c2ed00bdb52b55f9626651d949fbee90b75f0a04cbd0b95a96d4e846b9ff6c",
+    "game/images/evolucao/figurinos/st_mobile_retorno.png": "443d1aadfc39ab3ba01cd350f42ced372a46fbb6b482b71f16be4a3a45c1aa02",
+    "game/images/evolucao/figurinos/st_techlead_retorno.png": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+    "game/images/evolucao/objetos/bloco_de_notas.png": "7c5c8d37febc98d4a7db499f3a2b685a72404801e9a0d9dedd601282495fef12",
+    "game/images/evolucao/objetos/caneta.png": "806c09da464f6d4c52b38b301bc2a720d15fd839238d7f9ee63866944c50d202",
+    "game/images/evolucao/objetos/celular.png": "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff",
+    "game/images/evolucao/objetos/garrafinha.png": "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3",
+    "game/images/evolucao/objetos/notebook.png": "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
+    "game/images/evolucao/ui/dialogue_frame.png": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502",
+    "game/images/mapa/cidade_noite.png": "784e76cb8ff5a8a26be43543e7b5220ee0c8c4c91127c296562702bb533d0103",
+    "game/images/mapa/cidade_tarde.png": "5326e39a45ccb5d6877c3f1f120813bd771c39e764587bb5a4ab7af265a40131"
   },
   "alias_groups": [
     {
@@ -543,8 +579,8 @@
       "description": "O reset transitorio do chat precisa continuar registrado apos carregar save.",
       "patterns": [
         "def __reset_chat_transient\\(\\):",
-        "store\\.is_waiting = False",
-        "store\\.pending_response = None",
+        "chat_fechar\\(\\)",
+        "chat_restaurar_historico\\(\\)",
         "config\\.after_load_callbacks\\s*=.*\\[__reset_chat_transient\\]"
       ]
     },
@@ -615,6 +651,18 @@
         "call im_ponto_parada\\(5\\)",
         "call im_ponto_parada\\(6\\)",
         "call im_ponto_parada\\(7\\)"
+      ]
+    },
+    {
+      "id": "chat.transient_cleanup",
+      "path": "game/logic/chat_contexto.rpy",
+      "description": "Fechar/carregar o chat cancela a requisição e limpa a espera, preservando históricos.",
+      "patterns": [
+        "def chat_fechar\\(\\):",
+        "_chat_cancelar_requisicao\\(\\)",
+        "store\\.is_waiting = False",
+        "store\\.pending_response = None",
+        "store\\.chat_request_token = \"\""
       ]
     }
   ],
@@ -822,9 +870,15 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "0453693242bf5cecffae786a8b6a9cf874c414af181651bebc0b8a1d8578c7ee",
-      "justification": "Escolha da variante noturna pelo relógio existente, preservando fallback por semana e fundo-base, sem novo custo ou calendário.",
-      "review_document": "docs/validacao/integracao-preservacao.md"
+      "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
+      "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
+      "review_document": "docs/validacao/evolucao-integrada.md"
+    },
+    "game/data/items.rpy": {
+      "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
+      "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
+      "justification": "Objetos detalhados em caminhos novos; aliases/inventário preservados, escala própria evita notebook no chão.",
+      "review_document": "docs/validacao/evolucao-integrada.md"
     }
   }
 }

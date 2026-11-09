@@ -29,12 +29,14 @@ label st_03_casa_sem1:
     $ advance_minutes(20)
 
     "{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
+    show screen memoria_do_dia
     with dissolve
     pause 0.5
     "• Ciclo de vida inteiro, em voltas de uma semana: descobrir, especificar, construir, testar, lançar, medir.\n• MVP: pequeno no escopo, não na qualidade."
     "• Quadro Kanban: no máximo duas tarefas em andamento por pessoa.\n• O desafio: versão 1.0 nas lojas em oito semanas, antes do semestre, e o demo day na mesma semana."
     "{i}Embaixo, você cola a anotação do ônibus. Tem horário, lugar e o que você fez. Do jeito que a Tainá pediu.{/i}"
+    hide screen memoria_do_dia
     hide notebook
     with dissolve
     $ advance_minutes(15)
@@ -58,7 +60,8 @@ label st_03_casa_sem1:
     with dissolve
     $ advance_minutes(25)
     "{i}Na cozinha, o colega de república esquenta a janta e olha o celular ao mesmo tempo.{/i}"
-    show npc_roommate neutral at right_zoom
+    show npc_roommate retorno at right_zoom
+    "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     with dissolve
     npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"

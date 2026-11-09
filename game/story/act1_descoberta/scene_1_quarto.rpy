@@ -23,7 +23,7 @@ label scene_1_quarto:
     # O jogador pega o notebook na mesa (inventário)
     "Você olha ao redor do quarto, respira fundo e decide começar o dia. Seu notebook está em cima da escrivaninha, quase te chamando."
     call quarto_pegar("notebook") from _quarto_pegar_notebook
-    show expression "images/items/notebook_fechado.png" as notebook at center_zoom
+    show item notebook_aberto as notebook at objeto_detalhe
     "Você pega o notebook, sentindo o peso da responsabilidade — e da expectativa."
     $ add_to_inventory("notebook")
     $ advance_minutes(2)
@@ -33,7 +33,7 @@ label scene_1_quarto:
     # Pega o celular
     "Em cima do criado-mudo, seu celular vibra com uma notificação sobre oportunidades de estágio."
     call quarto_pegar("celular") from _quarto_pegar_celular
-    show expression "images/items/celular.png" as celular at left_zoom
+    show item celular as celular at objeto_detalhe
     "Você pega o celular, pensando em como a tecnologia pode ser sua aliada na busca de hoje."
     $ add_to_inventory("celular")
     $ advance_minutes(1)
@@ -42,13 +42,13 @@ label scene_1_quarto:
 
     # Pega bloco de notas e caneta
     "Na mochila, você encontra seu velho bloco de notas e uma caneta azul — essenciais para anotar qualquer insight durante o processo."
-    show expression "images/items/bloco_de_notas.png" as bloco at right_zoom
+    show item bloco_de_notas as bloco at objeto_detalhe
     "Você adiciona o bloco de notas ao seu kit."
     $ add_to_inventory("bloco_de_notas")
     pause 0.3
     hide bloco
     with dissolve
-    show expression "images/items/caneta.png" as caneta at right_zoom
+    show item caneta as caneta at objeto_detalhe
     "A caneta não pode faltar. Afinal, ideias importantes vêm sem avisar!"
     $ add_to_inventory("caneta")
     pause 0.3
@@ -63,7 +63,7 @@ label scene_1_quarto:
 
     # Preenchendo o currículo
     "Você liga o notebook, conecta à internet e percebe que precisa atualizar seu currículo antes de começar a busca."
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.6
     $ advance_minutes(3)
 
@@ -145,7 +145,7 @@ label scene_1_quarto:
     hide mochila
 
 
-    show expression "images/items/garrafinha.png" as garrafinha at right_zoom
+    show item garrafinha as garrafinha at objeto_detalhe
     "Ah, quase esqueci da minha garrafinha!"
     $ add_to_inventory("garrafinha")
     pause 0.6

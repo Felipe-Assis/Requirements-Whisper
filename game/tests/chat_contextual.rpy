@@ -1,0 +1,112 @@
+testsuite chat_contextual:
+    before testcase:
+        python hide:
+            renpy._rw_chat_prefs = (persistent.texto_maior, _preferences.text_cps)
+            persistent.texto_maior = False
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "startup"
+        $ amigo_selecionado = "st_mentora"
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps = renpy._rw_chat_prefs
+            del renpy._rw_chat_prefs
+            if hasattr(renpy, "_rw_chat_salvo"):
+                del renpy._rw_chat_salvo
+
+    testcase historico_reabre_sem_misturar_contatos:
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        type "Oi, como foi seu dia?"
+        keysym "K_RETURN"
+        pause 0.2
+        $ rw_chat_primeira = list(chat_history)
+        assert eval len(chat_historicos["st_mentora"]) == 2
+        click id "chat_fechar"
+        assert not screen "chat_with_backend"
+        $ amigo_selecionado = "st_mobile"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval chat_history == []
+        type "O que revisar?"
+        keysym "K_RETURN"
+        pause 0.2
+        assert eval len(chat_historicos["st_mobile"]) == 2
+        click id "chat_fechar"
+        $ amigo_selecionado = "st_mentora"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        assert eval chat_history == rw_chat_primeira
+        assert eval not is_waiting and pending_response is None
+        keysym "K_ESCAPE"
+        assert not screen "chat_with_backend"
+
+    testcase contexto_e_save_load_com_texto_maior:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ registrar("st_reg_mvp")
+        $ rw_chat_inicial = chat_resposta_local("st_mentora", "O que revisar?")
+        $ registrar("st_reg_elicitacao")
+        assert eval rw_chat_inicial != chat_resposta_local("st_mentora", "O que revisar?")
+        assert eval "Da queixa ao requisito" in chat_contexto_resumo()
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        type "Como revisar?"
+        keysym "K_RETURN"
+        pause 0.2
+        $ renpy._rw_chat_salvo = list(chat_history)
+        assert eval len(renpy._rw_chat_salvo) == 2
+        run FileSave("rw_chat_contextual", confirm=False)
+        pause 0.3
+        $ chat_historicos.clear()
+        $ chat_history = []
+        $ is_waiting = True
+        run FileLoad("rw_chat_contextual", confirm=False)
+        pause until eval chat_history == renpy._rw_chat_salvo
+        assert eval chat_historicos["st_mentora"] == renpy._rw_chat_salvo
+        assert eval not is_waiting and pending_response is None and not chat_request_token
+        assert screen "chat_with_backend"
+        keysym "K_ESCAPE"
+        assert not screen "chat_with_backend"
+
+    testcase tags_completas_e_incompletas_sao_texto_literal:
+        $ texto = "{b}oi{/b} [player_name] {color"
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        # O sintetizador do SDK não tem keysym para "{". Usa o mesmo
+        # InputValue do campo e mantém o envio pela tecla Enter.
+        run Function(renpy.get_widget("chat_with_backend", "chat_input").value.set_text, texto)
+        keysym "K_RETURN"
+        pause 0.2
+        assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_0").text[0] == texto.replace("{", "{{")
+        $ chat_guardar(amigo_selecionado, "assistant", texto)
+        pause 0.2
+        assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_2").text[0] == texto.replace("{", "{{")
+        keysym "K_ESCAPE"
+        assert not screen "chat_with_backend"
+
+    testcase botao_local_ignora_callback_antigo:
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        $ chat_guardar(amigo_selecionado, "user", "Pergunta de teste")
+        $ rw_chat_request = {"cid": amigo_selecionado, "token": "rw_sem_rede", "fallback": "Resposta local de teste"}
+        $ _chat_runtime.token = "rw_sem_rede"
+        $ _chat_runtime.request = rw_chat_request
+        $ chat_request_token = "rw_sem_rede"
+        $ is_waiting = True
+        pause 0.2
+        click id "chat_usar_local"
+        pause 0.2
+        $ rw_chat_local = list(chat_history)
+        assert eval len(chat_history) == 2 and not is_waiting
+        assert eval "local" in chat_mode_status
+        $ process_respostas(["Resposta tardia"], rw_chat_request)
+        $ drain_pending_response()
+        assert eval chat_history == rw_chat_local
+        keysym "K_ESCAPE"
+        assert not screen "chat_with_backend"

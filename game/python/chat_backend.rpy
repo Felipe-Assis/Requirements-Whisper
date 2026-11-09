@@ -2,9 +2,9 @@
 # -------------------------------
 # CLIENTE HTTP DO CHAT (LLM)
 # -------------------------------
-# Mantém o split desktop/web e a threading EXATAMENTE como antes:
+# Mantém o contrato do POST e a thread do desktop:
 #   - Desktop: threading.Thread + requests.post (timeout 60s).
-#   - Web (emscripten): js.fetch via callback.
+#   - Web: resposta local, sem depender do servidor HTTP.
 # A normalização de resposta é unificada num único normalize_resposta(raw) -> list[str].
 # O backend pode retornar: uma string simples, uma JSON list, ou uma lista
 # stringificada ("[...]"); normalize_resposta trata os três casos.
@@ -14,12 +14,35 @@
 # "language" no payload, ou assistant_id por idioma em AMIGOS_DATA. Só os literais
 # locais aqui (avisos/erros) são traduzíveis via _().
 
-# URL base do backend, centralizada num único ponto (ambos os transportes a usam).
+# URL e contrato do serviço remoto já usado pelo desktop.
 define BACKEND_BASE_URL = "http://15.229.14.83:8000"
 
 init python:
     import requests
     import threading
+    import queue
+    import types as _chat_types
+    import uuid as _chat_uuid
+
+    # Objeto transitório: callbacks publicam aqui, nunca no store do save.
+    _chat_runtime = _chat_types.SimpleNamespace(token=None, request=None, pending=queue.Queue())
+
+    def _chat_cancelar_requisicao():
+        _chat_runtime.token = None
+        _chat_runtime.request = None
+
+    def chat_usar_resposta_local():
+        request = _chat_runtime.request
+        if (not store.is_waiting or not request
+                or request["token"] != store.chat_request_token
+                or request["cid"] != store.chat_contato_ativo):
+            return
+        _chat_cancelar_requisicao()
+        store.chat_request_token = ""
+        store.is_waiting = False
+        store.chat_mode_status = _("Modo local · escolhido por você")
+        chat_guardar(request["cid"], "assistant", _("Resposta local: ") + request["fallback"])
+        renpy.restart_interaction()
 
 
     def is_web():
@@ -40,17 +63,16 @@ init python:
         return [str(resposta_api)]
 
 
-    def send_message_to_backend(user_message, callback):
+    def send_message_to_backend(user_message, callback, request=None):
         if is_web():
-            # Mostra aviso e retorna vazio no web
-            callback([_("Funcionalidade de chat indisponível na versão Web. Baixe o jogo para usar este recurso.")])
+            callback([])
         else:
-            respostas = send_message_to_backend_desktop(user_message)
+            respostas = send_message_to_backend_desktop(user_message, request)
             callback(respostas)
 
-    def send_message_to_backend_desktop(user_message):
+    def send_message_to_backend_desktop(user_message, request=None):
         url = BACKEND_BASE_URL + "/chat/message/send"
-        payload = {
+        payload = dict(request["payload"]) if request else {
             "user_id": renpy.store.user_id,
             "assistant_id": renpy.store.current_assistant_id,
             "message": user_message
@@ -59,109 +81,100 @@ init python:
             response = requests.post(url, json=payload, timeout=60)
             response.raise_for_status()
             data = response.json()
-            print("[DEBUG] Resposta recebida do backend:", data)
             resposta_api = data.get("response", [])
             # Normalização única: trata string / None / list / stringified-list.
             return normalize_resposta(resposta_api)
 
-        except Exception as e:
-            print("[DEBUG] Erro ao enviar mensagem:", e)
-            return [_("Erro ao enviar mensagem: {e}").format(e=e)]
+        except Exception:
+            # O erro de transporte não vira fala do personagem nem expõe
+            # o corpo de resposta, a mensagem enviada ou detalhes do servidor.
+            return []
 
 
     def send_message_to_backend_web(user_message, callback):
-        from js import fetch, Object
-        import json
+        # Compatibilidade com chamadas antigas: o navegador usa o modo local.
+        callback([])
 
-        url = BACKEND_BASE_URL + "/chat/message/send"
-        payload = {
-            "user_id": renpy.store.user_id,
-            "assistant_id": renpy.store.current_assistant_id,
-            "message": user_message
-        }
-
-        # Constrói a função para processar a resposta
-        def on_response(promise):
-            # promise é uma JavaScript Promise
-            def on_text(text):
-                data = json.loads(text)
-                respostas = normalize_resposta(data.get("response", []))
-                callback(respostas)
-            promise.text().then(on_text)
-        # Chama o fetch e passa o callback para tratar a resposta
-        fetch(
-            url,
-            Object.fromEntries([
-                ["method", "POST"],
-                ["headers", {"Content-Type": "application/json"}],
-                ["body", json.dumps(payload)]
-            ])
-        ).then(on_response)
-
-
-    def process_respostas(respostas):
-        # Roda na WORKER thread (desktop) ou no callback do fetch (web).
-        # NÃO toca chat_history/is_waiting aqui (mutar store fora da main thread
-        # é inseguro no 8.5). Apenas publica no buffer; drain_pending_response()
-        # drena na main thread via o timer da screen chat_with_backend.
-        store.pending_response = respostas if respostas else []
-        renpy.restart_interaction()  # acorda a tela; o timer drena na main thread
+    def process_respostas(respostas, request=None):
+        # A thread publica um resultado com a identidade capturada no envio.
+        # Nenhum dado do save e nenhuma API de tela são alterados aqui.
+        if request is not None:
+            _chat_runtime.pending.put((request, respostas))
 
     def drain_pending_response():
-        # Roda na MAIN thread (via timer da screen). Único ponto que muta
-        # chat_history/is_waiting a partir de uma resposta do backend.
-        if store.pending_response is not None:
-            if store.pending_response:
-                for r in store.pending_response:
-                    chat_history.append(("assistant", r))
+        mudou = False
+        while True:
+            try:
+                request, respostas = _chat_runtime.pending.get_nowait()
+            except queue.Empty:
+                break
+            if (request["token"] != _chat_runtime.token
+                    or request["token"] != store.chat_request_token
+                    or request["cid"] != store.chat_contato_ativo
+                    or request["cid"] != store.amigo_selecionado):
+                continue
+            respostas = normalize_resposta(respostas)
+            if respostas:
+                store.chat_mode_status = _("IA online")
             else:
-                chat_history.append(("assistant", _("Nenhuma resposta recebida.")))
-            store.pending_response = None
+                store.chat_mode_status = _("Modo local · serviço online indisponível")
+                respostas = [_("Resposta local: ") + request["fallback"]]
+            for resposta in respostas:
+                chat_guardar(request["cid"], "assistant", resposta)
             store.is_waiting = False
+            store.chat_request_token = ""
+            _chat_cancelar_requisicao()
+            mudou = True
+        if mudou:
             renpy.restart_interaction()
 
     def __reset_chat_transient():
-        # Estado transitório do chat nunca deve sobreviver a save/load/rollback.
-        store.is_waiting = False
-        store.user_input = ""
+        chat_fechar()
         store.server_response = ""
-        store.pending_response = None
+        chat_restaurar_historico()
     config.after_load_callbacks = config.after_load_callbacks + [__reset_chat_transient]
 
-
     def chat_is_offline(cid):
-        # Contatos sem assistente remoto (rotas Startup e Corporativo).
         info = AMIGOS_DATA.get(cid)
         return info is not None and info.get("assistant_id") is None
 
     def send_offline_reply(user_message):
-        # Roda na MAIN thread (ação do botão/tecla): sem rede, sem is_waiting.
-        # Responde com a próxima fala roteirizada do contato, em rodízio.
         cid = store.amigo_selecionado
-        falas = AMIGOS_DATA[cid].get("offline") or [_("Agora não dá para responder. Te chamo depois!")]
-        idx = store.chat_offline_idx.get(cid, 0) % len(falas)
-        store.chat_history.append(("user", user_message))
-        store.chat_history.append(("assistant", renpy.translate_string(falas[idx])))
-        store.chat_offline_idx[cid] = (idx + 1) % len(falas)
+        resposta = chat_resposta_local(cid, user_message)
+        chat_guardar(cid, "user", user_message)
+        chat_guardar(cid, "assistant", resposta)
+        store.chat_offline_idx[cid] = store.chat_offline_idx.get(cid, 0) + 1
+        store.chat_mode_status = (_("Modo local · versão web") if is_web()
+                                  else _("Modo local · sem internet"))
         store.user_input = ""
         renpy.restart_interaction()
 
     def send_and_update_chat(user_message):
-        global is_waiting, chat_history, user_input
-
-        if chat_is_offline(store.amigo_selecionado):
+        cid = store.amigo_selecionado
+        user_message = (user_message or "").strip()
+        if not user_message or store.is_waiting or cid not in AMIGOS_DATA:
+            return
+        if store.chat_contato_ativo != cid:
+            chat_abrir(cid)
+        if chat_is_offline(cid) or is_web():
             send_offline_reply(user_message)
             return
 
-        chat_history.append(("user", user_message))
-        is_waiting = True
-        user_input = ""
-        renpy.exports.restart_interaction()
-
-        if is_web():
-            # Chama a função de envio passando o processador como callback
-            send_message_to_backend(user_message, process_respostas)
-        else:
-            # Desktop: threading para não travar UI
-            import threading
-            threading.Thread(target=lambda: send_message_to_backend(user_message, process_respostas)).start()
+        # Captura somente o contrato original; perfil, histórico e contexto
+        # do roteiro continuam locais e não entram no POST.
+        token = _chat_uuid.uuid4().hex
+        request = {"cid": cid, "token": token,
+                   "fallback": chat_resposta_local(cid, user_message),
+                   "payload": {"user_id": store.user_id,
+                               "assistant_id": AMIGOS_DATA[cid]["assistant_id"],
+                               "message": user_message}}
+        _chat_runtime.token = token
+        _chat_runtime.request = request
+        store.chat_request_token = token
+        chat_guardar(cid, "user", user_message)
+        store.is_waiting = True
+        store.user_input = ""
+        renpy.restart_interaction()
+        threading.Thread(target=lambda: send_message_to_backend(
+            user_message, lambda respostas: process_respostas(respostas, request), request),
+            daemon=True).start()

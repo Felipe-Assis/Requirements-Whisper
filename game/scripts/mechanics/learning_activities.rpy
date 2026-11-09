@@ -12,6 +12,7 @@
 # Rascunho em edição e respostas da autoavaliação (só durante a atividade).
 default escrita_atual = {}
 default escrita_marcas = [False, False, False, False]
+default escrita_texto_editor = ""
 
 # Itens escolhidos (índices), última escolha do menu e resultado da conferência.
 default planejamento_sel = []
@@ -33,7 +34,7 @@ init python:
         req = store.escrita_atual.get("req", "")
         crit = store.escrita_atual.get("crit", "")
         checks = sum(1 for m in store.escrita_marcas if m)
-        if status == "confirmado" and not (req and crit and checks == 4):
+        if status == "confirmado" and not (req.strip() and crit.strip() and checks == 4):
             status = "pendente"
         store.escritas[eid] = {"req": req, "crit": crit, "checks": checks, "status": status,
                                "marcas": [bool(m) for m in store.escrita_marcas]}
@@ -52,6 +53,10 @@ init python:
     def planejamento_indices(itens, necessarios):
         # Aceita índices ou os próprios textos dos itens.
         return [n if isinstance(n, int) else itens.index(n) for n in necessarios]
+
+    def planejamento_rolar(ajuste, passo):
+        # O limite só é conhecido depois de o viewport medir os cartões.
+        ajuste.change(max(0, min(ajuste.range, ajuste.value + passo)))
 
     def planejamento_legenda(itens, capacidade):
         limite = min(capacidade, len(itens))
@@ -108,13 +113,17 @@ label exercicio_escrita(eid, pedido):
     $ escrita_atual = dict(escritas.get(eid, {"req": "", "crit": ""}))
     $ escrita_marcas = escrita_marcas_salvas(eid)
     if escrita_atual["req"] or escrita_atual["crit"]:
-        "Você retoma o rascunho guardado no notebook. Cada campo começa com o texto anterior: edite ou confirme com Enter."
+        "Você retoma o rascunho guardado no notebook. Edite os campos e use o botão para seguir."
     else:
         "Escreva com suas palavras. Pode ser breve. Depois você mesmo vai revisar o rascunho."
 
 label .redigir:
-    $ escrita_atual["req"] = escapar_texto(renpy.input(_("Requisito: quem pode fazer o quê, e sob quais condições?"), default=desescapar_texto(escrita_atual["req"]), length=400, exclude="", screen="escrita_input", show_pedido=pedido, show_etapa=1))
-    $ escrita_atual["crit"] = escapar_texto(renpy.input(_("Critério de aceitação: situação inicial, ação e resultado que dá para conferir."), default=desescapar_texto(escrita_atual["crit"]), length=400, exclude="", screen="escrita_input", show_pedido=pedido, show_etapa=2))
+    $ escrita_texto_editor = desescapar_texto(escrita_atual["req"])
+    call screen escrita_input(_("Quem pode fazer o quê, e sob quais condições?"), pedido, 1, desescapar_texto(escrita_atual["req"]))
+    $ escrita_atual["req"] = escapar_texto(_return)
+    $ escrita_texto_editor = desescapar_texto(escrita_atual["crit"])
+    call screen escrita_input(_("Descreva a situação inicial, a ação e um resultado que dá para conferir."), pedido, 2, desescapar_texto(escrita_atual["crit"]))
+    $ escrita_atual["crit"] = escapar_texto(_return)
 
     call screen escrita_revisao(pedido)
     if _return == "reescrever":
@@ -132,167 +141,322 @@ label .redigir:
 # Planejamento com capacidade (ex.: 2 de 4 itens)
 # -------------------------------
 label atividade_planejamento(pid, itens, necessarios, capacidade=2):
-    # Menu em loop: adicionar/retirar itens até a capacidade e conferir.
+    # O quadro mantém candidatos e compromisso da entrega lado a lado.
     # Devolve a cobertura (0..len(necessarios)) em _return e grava em
     # planejamentos[pid]. necessarios = índices (ou textos) de itens.
     $ planejamento_sel = []
 
 label .escolher:
-    python:
-        narrator(planejamento_legenda(itens, capacidade), interact=False)
-        planejamento_escolha = renpy.display_menu(planejamento_opcoes(itens, capacidade))
+    call screen planejamento_quadro(pid, itens, capacidade)
+    $ planejamento_escolha = _return
     if planejamento_escolha[0] != "conferir":
         $ planejamento_aplicar(planejamento_escolha)
         jump .escolher
 
     $ planejamento_resultado = planejamento_conferir(pid, itens, necessarios)
-    if planejamento_resultado["cobertura"] == planejamento_resultado["total"]:
-        "Cobertura: [planejamento_resultado['cobertura']] de [planejamento_resultado['total']]. O plano inclui tudo o que a necessidade confirmada pede para esta entrega."
-    elif planejamento_resultado["cobertura"] > 0:
-        "Cobertura: [planejamento_resultado['cobertura']] de [planejamento_resultado['total']]. Uma parte necessária perdeu a vaga para um extra. Fora do plano: [planejamento_resultado['faltando']]."
-    else:
-        "Cobertura: 0 de [planejamento_resultado['total']]. As vagas foram para extras e nenhuma parte necessária entrou. Fora do plano: [planejamento_resultado['faltando']]."
-    "Extras podem ter valor em outra rodada. Num projeto real, a equipe ainda conferiria tamanho, dependências e riscos antes de assumir o plano."
-
-    menu:
-        "O que você quer fazer com este plano?"
-        "Revisar os itens escolhidos":
-            jump .escolher
-        "Concluir com este plano":
-            pass
+    call screen planejamento_quadro(pid, itens, capacidade, True)
+    if _return == "revisar":
+        jump .escolher
     return planejamento_resultado["cobertura"]
 
 
 # -------------------------------
 # Telas da escrita
 # -------------------------------
-screen escrita_input(prompt, pedido="", etapa=1):
+screen escrita_input(prompt, pedido="", etapa=1, inicial=""):
     modal True
     zorder 130
-
-    $ maior = texto_maior_ativo()
-    $ tam = 40 if maior else 32
-
-    add Solid("#000000c8")
-
+    on "show" action Function(renpy.retain_after_load)
+    # O store também preserva o campo ainda não entregue ao salvar/carregar.
+    $ texto = escrita_texto_editor
+    $ tam = 34 if texto_maior_ativo() else 28
+    $ empresa = __(route_data()["empresa"])
+    add Solid("#101f24d9")
     frame:
-        style "nb_painel"
+        style "doc_painel"
         align (0.5, 0.5)
-        xsize 1600
-        ysize 900
-
-        vbox:
-            spacing 22
-            text _("Exercício de escrita · campo [etapa] de 2") style "nb_titulo"
-            if pedido:
-                vbox:
-                    spacing 8
-                    text _("Pedido") style "nb_secao" size (tam - 8)
-                    frame:
-                        style "nb_cartao"
-                        text pedido style "nb_texto" size (tam - 4) xmaximum 1460
-            text prompt style "nb_secao" size tam bold False xmaximum 1460
-            # Caixa de digitação com borda na cor de destaque: mostra onde o
-            # texto entra mesmo antes de digitar.
-            frame:
-                background Solid(gui.accent_color)
-                padding (3, 3)
-                xfill True
+        xsize 1800
+        ysize 1000
+        fixed:
+            vbox:
+                spacing 10
+                text _("Especificação de requisito") style "doc_titulo"
+                text _("[empresa]  /  Documento de trabalho  /  Rascunho em edição") style "doc_meta" size (tam - 4)
+            hbox:
+                ypos 110
+                spacing 28
                 frame:
-                    style "nb_cartao"
-                    ysize (360 if maior else 300)
-                    input:
-                        id "input"
-                        size tam
-                        color "#ffffff"
-                        xmaximum 1440
-            text _("Digite e tecle Enter para concluir o campo (até 400 caracteres). O texto não é corrigido automaticamente."):
-                style "nb_dica"
-                size (26 if maior else 22)
+                    style "doc_folha"
+                    xsize 1190
+                    ysize 720
+                    vbox:
+                        spacing 12
+                        viewport:
+                            style_prefix "doc"
+                            ysize 140
+                            xfill True
+                            mousewheel True
+                            draggable True
+                            scrollbars "vertical"
+                            vbox:
+                                spacing 10
+                                text _("ORIGEM · pedido recebido") style "doc_secao" size (tam - 4)
+                                text pedido style "doc_texto" size tam xmaximum 1090
+                        add Solid("#d5ddd6") xsize 1110 ysize 2
+                        text (_("RQ · Requisito") if etapa == 1 else _("CA · Critério de aceitação")) style "doc_secao" size tam
+                        text prompt style "doc_meta" size (tam - 4) xmaximum 1100
+                        frame:
+                            background Solid("#e0e8e2")
+                            padding (3, 3)
+                            xfill True
+                            frame:
+                                style "doc_folha"
+                                ysize 260
+                                input:
+                                    id "input"
+                                    value VariableInputValue("escrita_texto_editor", returnable=False)
+                                    length 400
+                                    exclude ""
+                                    size tam
+                                    color "#24332f"
+                                    xmaximum 1050
+                        text _("[len(texto)] / 400 caracteres") style "doc_meta" size (tam - 6)
+                frame:
+                    style "doc_margem"
+                    xsize 478
+                    ysize 720
+                    viewport:
+                        style_prefix "doc"
+                        mousewheel True
+                        scrollbars "vertical"
+                        vbox:
+                            spacing 20
+                            text _("Roteiro de revisão") style "doc_secao" size tam
+                            text (_("1. Requisito · em edição\n2. Critério · a seguir\n3. Revisão e registro") if etapa == 1 else _("1. Requisito · preenchido\n2. Critério · em edição\n3. Revisão e registro")) style "doc_texto" size tam xmaximum 400
+                            add Solid("#9fb6a9") xsize 380 ysize 2
+                            text _("Confira antes de guardar") style "doc_secao" size (tam - 2)
+                            for pergunta in ESCRITA_PERGUNTAS:
+                                text ("• " + __(pergunta)) style "doc_texto" size (tam - 2) xmaximum 390
+            vbox:
+                ypos 850
+                spacing 12
+                text _("Escreva livremente. Para seguir, use o botão ou Ctrl + Enter. Enter sozinho mantém este campo aberto.") style "doc_meta" size (tam - 6)
+                textbutton (_("Ir para o critério →") if etapa == 1 else _("Revisar o documento →")):
+                    style "doc_botao"
+                    text_size tam
+                    id "escrita_avancar"
+                    action Return(texto)
+
+    # As teclas recebem o evento antes do input, inclusive quando o IME está ativo.
+    key "K_RETURN" action NullAction()
+    key "K_KP_ENTER" action NullAction()
+    key "ctrl_K_RETURN" action Return(texto)
 
 screen escrita_revisao(pedido):
     modal True
     zorder 130
-
-    $ maior = texto_maior_ativo()
-    $ tam = 36 if maior else 28
-    $ tam_ui = 32 if maior else 26
+    on "show" action Function(renpy.retain_after_load)
+    $ tam = 34 if texto_maior_ativo() else 28
+    $ empresa = __(route_data()["empresa"])
     $ marcadas = sum(1 for m in escrita_marcas if m)
-    $ pode_confirmar = bool(escrita_atual["req"] and escrita_atual["crit"] and marcadas == 4)
-
-    add Solid("#000000c8")
-
+    $ pode_confirmar = bool(escrita_atual["req"].strip() and escrita_atual["crit"].strip() and marcadas == 4)
+    add Solid("#101f24d9")
     frame:
-        style "nb_painel"
+        style "doc_painel"
         align (0.5, 0.5)
-        xsize 1600
-        ysize 1040
-        padding (48, 32)
-
-        vbox:
-            spacing 14
-            text _("Revise seu rascunho") style "nb_titulo"
-
-            viewport:
-                style_prefix "nb"
-                id "escrita_revisao_texto"
-                ysize (430 if maior else 470)
-                xfill True
-                mousewheel True
-                draggable True
-                pagekeys True
-                scrollbars "vertical"
-                vscrollbar_unscrollable "hide"
-                vbox:
-                    spacing 6
-                    xsize 1460
-                    text _("Pedido") style "nb_secao" size tam_ui
-                    text pedido style "nb_texto" size tam xmaximum 1440
-                    null height 6
-                    text _("Requisito") style "nb_secao" size tam_ui
-                    # req/crit já estão escapados: a substituição mostra { e [ literais.
-                    text (escrita_atual["req"] or __("(vazio)")) style "nb_texto" size tam xmaximum 1440
-                    null height 6
-                    text _("Critério de aceitação") style "nb_secao" size tam_ui
-                    text (escrita_atual["crit"] or __("(vazio)")) style "nb_texto" size tam xmaximum 1440
-
-            text _("Texto longo: role com a roda do mouse ou Page Up / Page Down."):
-                style "nb_dica"
-
-            text _("Autoavaliação: marque o que seu rascunho já tem ([marcadas] de 4).") style "nb_texto" size tam_ui bold True
-
+        xsize 1800
+        ysize 1000
+        fixed:
             vbox:
                 spacing 8
-                for i, pergunta in enumerate(ESCRITA_PERGUNTAS):
-                    textbutton (__(pergunta) + (__(" · sim") if escrita_marcas[i] else __(" · ainda não"))):
-                        style "nb_botao"
-                        text_size tam_ui
-                        padding (28, 10)
-                        xfill True
-                        id ("escrita_marca_%d" % i)
-                        selected escrita_marcas[i]
-                        action ToggleDict(escrita_marcas, i)
-
-            if pode_confirmar:
-                text _("Tudo marcado. Você pode guardar como confirmado.") style "nb_dica"
-            else:
-                text _("Para confirmar, preencha os dois campos e marque os quatro pontos. Você também pode guardar como pendente.") style "nb_dica"
-
+                text _("Revisão da especificação") style "doc_titulo"
+                text _("[empresa]  /  Revisão pelo autor  /  [marcadas] de 4 pontos conferidos") style "doc_meta" size (tam - 4)
             hbox:
-                spacing 20
-                textbutton _("Reescrever o rascunho"):
-                    style "nb_botao"
-                    text_size tam_ui
-                    id "escrita_reescrever"
-                    action Return("reescrever")
-                textbutton _("Guardar como confirmado"):
-                    style "nb_botao"
-                    text_size tam_ui
-                    id "escrita_confirmar"
-                    sensitive pode_confirmar
-                    action Return("confirmado")
-                textbutton _("Guardar como pendente"):
-                    style "nb_botao"
-                    text_size tam_ui
-                    id "escrita_pendente"
-                    action Return("pendente")
+                ypos 110
+                spacing 28
+                frame:
+                    style "doc_folha"
+                    xsize 1070
+                    ysize 710
+                    viewport:
+                        style_prefix "doc"
+                        id "escrita_revisao_texto"
+                        xfill True
+                        yfill True
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vbox:
+                            spacing 18
+                            xsize 980
+                            text _("ORIGEM · pedido recebido") style "doc_secao" size (tam - 4)
+                            text pedido style "doc_texto" size tam xmaximum 960
+                            add Solid("#d5ddd6") xsize 960 ysize 2
+                            text _("RQ · Requisito") style "doc_secao" size tam
+                            text (escrita_atual["req"] or _("Campo ainda vazio")) style "doc_texto" size tam xmaximum 960
+                            add Solid("#d5ddd6") xsize 960 ysize 2
+                            text _("CA · Critério de aceitação") style "doc_secao" size tam
+                            text (escrita_atual["crit"] or _("Campo ainda vazio")) style "doc_texto" size tam xmaximum 960
+                frame:
+                    style "doc_margem"
+                    xsize 598
+                    ysize 710
+                    viewport:
+                        style_prefix "doc"
+                        mousewheel True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vbox:
+                            spacing 16
+                            xsize 530
+                            text _("Checklist do autor") style "doc_secao" size tam
+                            text _("Marque somente o que seu texto já atende.") style "doc_meta" size (tam - 4) xmaximum 510
+                            for i, pergunta in enumerate(ESCRITA_PERGUNTAS):
+                                textbutton ((_("CONFERIDO · ") if escrita_marcas[i] else _("PENDENTE · ")) + __(pergunta)):
+                                    style "doc_botao"
+                                    text_size (tam - 2)
+                                    text_xmaximum 465
+                                    xfill True
+                                    id ("escrita_marca_%d" % i)
+                                    selected escrita_marcas[i]
+                                    action ToggleDict(escrita_marcas, i)
+                            text _("A confirmação registra sua revisão. A equipe e quem fez o pedido ainda precisam validar o significado do texto.") style "doc_meta" size (tam - 4) xmaximum 510
+            vbox:
+                ypos 842
+                spacing 12
+                text (_("Documento pronto para registrar sua confirmação.") if pode_confirmar else _("Preencha os dois campos e confira os quatro pontos, ou guarde como pendente.")) style "doc_meta" size (tam - 4)
+                hbox:
+                    spacing 20
+                    textbutton _("Reescrever"):
+                        style "doc_botao"
+                        text_size tam
+                        id "escrita_reescrever"
+                        action Return("reescrever")
+                    textbutton _("Guardar como confirmado"):
+                        style "doc_botao"
+                        text_size tam
+                        id "escrita_confirmar"
+                        sensitive pode_confirmar
+                        action Return("confirmado")
+                    textbutton _("Guardar como pendente"):
+                        style "doc_botao"
+                        text_size tam
+                        id "escrita_pendente"
+                        action Return("pendente")
+
+screen planejamento_quadro(pid, itens, capacidade=2, conferido=False):
+    modal True
+    zorder 130
+    on "show" action Function(renpy.retain_after_load)
+    default rolagem_candidatos = ui.adjustment()
+    key "alt_K_DOWN" action Function(planejamento_rolar, rolagem_candidatos, 360)
+    key "alt_K_UP" action Function(planejamento_rolar, rolagem_candidatos, -360)
+    $ tam = 34 if texto_maior_ativo() else 28
+    $ limite = min(capacidade, len(itens))
+    $ empresa = __(route_data()["empresa"])
+    add Solid("#101f24d9")
+    frame:
+        style "doc_painel"
+        align (0.5, 0.5)
+        xsize 1800
+        ysize 1000
+        fixed:
+            vbox:
+                spacing 8
+                text _("Plano da próxima entrega") style "doc_titulo"
+                text _("[empresa]  /  Cada cartão ocupa uma vaga  /  [len(planejamento_sel)] de [limite] vagas usadas") style "doc_meta" size (tam - 4)
+            hbox:
+                ypos 110
+                spacing 26
+                for coluna in (False, True):
+                    frame:
+                        style "doc_folha"
+                        xsize 846
+                        ysize (555 if conferido else 680)
+                        vbox:
+                            spacing 16
+                            text (_("SELECIONADO · compromisso da entrega") if coluna else _("CANDIDATO · fora desta entrega")) style "doc_secao" size (tam - 2) xmaximum 780
+                            if coluna:
+                                hbox:
+                                    spacing 8
+                                    for vaga in range(limite):
+                                        frame:
+                                            background Solid("#426a59" if vaga < len(planejamento_sel) else "#dce5e1")
+                                            padding (12, 6)
+                                            text str(vaga + 1) color ("#ffffff" if vaga < len(planejamento_sel) else "#4b625a") size (tam - 2)
+                            viewport:
+                                style_prefix "doc"
+                                id ("planejamento_selecionados" if coluna else "planejamento_candidatos")
+                                yadjustment (None if coluna else rolagem_candidatos)
+                                ysize (395 if conferido else 520)
+                                mousewheel True
+                                draggable True
+                                pagekeys True
+                                scrollbars "vertical"
+                                vbox:
+                                    spacing 14
+                                    xsize 765
+                                    for i, item in enumerate(itens):
+                                        if (i in planejamento_sel) == coluna:
+                                            frame:
+                                                background Solid("#edf2ee")
+                                                padding (16, 10)
+                                                xfill True
+                                                vbox:
+                                                    spacing 8
+                                                    text (_("ITEM %02d") % (i + 1)) style "doc_meta" size (tam - 6)
+                                                    text __(item) style "doc_texto" size tam xmaximum 710
+                                                    if not conferido:
+                                                        textbutton (_("Retirar deste plano") if coluna else _("Selecionar para entrega →")):
+                                                            style "doc_botao"
+                                                            text_size (tam - 4)
+                                                            padding (14, 8)
+                                                            id ("planejamento_item_%d" % i)
+                                                            sensitive (coluna or len(planejamento_sel) < limite)
+                                                            action Return(("del" if coluna else "add", i))
+                                    if coluna and not planejamento_sel:
+                                        text _("A entrega ainda está vazia. Selecione os cartões que atendem à necessidade confirmada.") style "doc_meta" size tam xmaximum 710
+                                    if not coluna and len(planejamento_sel) == len(itens):
+                                        text _("Todos os candidatos estão no plano.") style "doc_meta" size tam xmaximum 710
+            vbox:
+                ypos (690 if conferido else 820)
+                spacing 12
+                if conferido:
+                    frame:
+                        style "doc_margem"
+                        xsize 1718
+                        ysize 164
+                        viewport:
+                            style_prefix "doc"
+                            mousewheel True
+                            pagekeys True
+                            scrollbars "vertical"
+                            vbox:
+                                spacing 8
+                                text _("Cobertura da necessidade: [planejamento_resultado['cobertura']] de [planejamento_resultado['total']]") style "doc_secao" size tam
+                                if planejamento_resultado["faltando"]:
+                                    text _("Fora do plano: [planejamento_resultado['faltando']]") style "doc_aviso" size (tam - 2) xmaximum 1610
+                                else:
+                                    text _("O plano inclui todas as partes da necessidade confirmada para esta entrega.") style "doc_texto" size (tam - 2) xmaximum 1610
+                                text _("Extras podem voltar em outra rodada. A equipe ainda conferiria tamanho, dependências e riscos antes de assumir a entrega.") style "doc_meta" size (tam - 4) xmaximum 1610
+                    hbox:
+                        spacing 24
+                        textbutton _("Revisar os itens escolhidos"):
+                            style "doc_botao"
+                            text_size tam
+                            id "planejamento_revisar"
+                            action Return("revisar")
+                        textbutton _("Concluir com este plano"):
+                            style "doc_botao"
+                            text_size tam
+                            id "planejamento_concluir"
+                            action Return("concluir")
+                else:
+                    text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
+                    textbutton _("Conferir este plano"):
+                        style "doc_botao"
+                        text_size tam
+                        id "planejamento_conferir"
+                        sensitive (len(planejamento_sel) == limite)
+                        action Return(("conferir", None))

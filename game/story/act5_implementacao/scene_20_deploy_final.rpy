@@ -134,7 +134,7 @@ label scene_20_deploy_final:
 
     # Intervenção divertida: ligação do stakeholder (mensagem no celular)
     play sound "audio/effects/cell_vibration.ogg"
-    show expression "images/items/celular.png" as celular_deploy at right_zoom2
+    show item celular as celular_deploy at objeto_detalhe
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
     hide celular_deploy
     show developer_requirements portrait at right_zoom

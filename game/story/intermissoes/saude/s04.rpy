@@ -48,7 +48,8 @@ label im_saude_s4_conversar_developer_security:
 # Conversar com a Dra. Michelle: o pedido do Adeus Cigarro, um dia depois.
 label im_saude_s4_conversar_doutora_1:
     "{i}Na sala das médicas, a [NOME_DOUTORA_1] separa uma pilha de planilhas impressas, com uma caneta marca-texto sem tampa na mão.{/i}"
-    show doutora_1 neutral at right_zoom
+    show doutora_1 retorno at right_zoom
+    "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     with dissolve
     doutora_1 "[player_name]. Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
     doutora_1 "Ontem eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento."
@@ -58,7 +59,7 @@ label im_saude_s4_conversar_doutora_1:
         doutora_1 "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera."
     else:
         doutora_1 "Mas vocês me ouviram sem prometer nada no impulso. Isso já é mais do que eu costumo ter."
-    show doutora_1 serious at right_zoom
+    show doutora_1 retorno at right_zoom
     doutora_1 "Já ouvi muito 'sim' de fornecedor. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."
     doutora_1 "Prefiro ouvir 'ainda não sei' a ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):

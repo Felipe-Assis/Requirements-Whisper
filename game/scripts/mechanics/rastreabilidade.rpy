@@ -150,8 +150,37 @@ init python:
         valores = rast_valores(qid, campo)
         par = store.rast_atual["ligacoes"][cid]
         i = valores.index(par[campo]) if par[campo] in valores else (-1 if passo > 0 else 0)
-        par[campo] = valores[(i + passo) % len(valores)]
+        rast_atribuir(cid, campo, valores[(i + passo) % len(valores)])
         renpy.restart_interaction()
+
+    def rast_atribuir(cid, campo, valor):
+        # A validação anterior deixa de descrever uma linha editada.
+        store.rast_atual["ligacoes"][cid][campo] = valor
+        store.rast_atual["confira"].pop(cid, None)
+        store.rast_atual["msgs"] = []
+        store.rast_atual["fechado"] = False
+
+    def rast_estado_linha(cid):
+        par = store.rast_atual["ligacoes"][cid]
+        if cid in store.rast_atual.get("confira", {}):
+            return __("Rever vínculo")
+        if "" in par:
+            return __("A preencher")
+        if par[1] is None:
+            return __("Sem teste indicado")
+        if store.rast_atual.get("fechado"):
+            return __("Vínculos conferidos")
+        return __("A conferir")
+
+    def rast_mover_foco(qid, foco, passo):
+        # A ordem de leitura segue cada linha, mesmo com células lado a lado.
+        ordem = [(c["id"], campo) for c in rast_dados(qid)["criterios"] for campo in (0, 1)]
+        indice = ordem.index(foco) + passo
+        if indice >= len(ordem):
+            renpy.set_focus("rast_quadro", "rast_conferir")
+        elif indice >= 0:
+            cid, campo = ordem[indice]
+            renpy.set_focus("rast_quadro", ("rast_req_" if campo == 0 else "rast_teste_") + cid)
 
     def rast_ligacao_texto(cid, par):
         teste = __("sem teste") if par[1] is None else rast_valor_texto(par[1], 1)
@@ -191,9 +220,8 @@ init python:
             linhas.append("{r}: {c}, {t}".format(r=r["id"], c=txt_c, t=txt_t))
         return linhas
 
-    # Topo da lista de critérios na tela: painel em y 15 + margem 24 + título
-    # (100 px; 140 com texto maior, em que a instrução ocupa duas linhas).
-    RAST_TOPO = {False: 139, True: 179}
+    # Coordenada de tela do topo da matriz, abaixo do cabeçalho e da orientação.
+    RAST_TOPO = {False: 220, True: 250}
 
     def rast_rolar_foco(adj, topo, altura):
         """
@@ -268,12 +296,13 @@ label rast_lembrar(qid):
 # -------------------------------
 # Telas
 # -------------------------------
-style rast_confira_text is nb_texto:
-    color "#ffd36b"
+style rast_confira_text is doc_texto:
+    color "#8a451f"
 
 screen rast_quadro(qid, fase="quadro"):
     modal True
     zorder 130
+    on "show" action Function(renpy.retain_after_load)
 
     # Seletor em foco (cid, campo), para as setas esquerda/direita, e a
     # rolagem da lista de critérios (segue o foco do teclado).
@@ -282,13 +311,13 @@ screen rast_quadro(qid, fase="quadro"):
     default rolagem_ref = ui.adjustment()
 
     $ maior = texto_maior_ativo()
-    $ tam = 30 if maior else 24
-    $ tam_ui = 30 if maior else 24
+    $ tam = 34 if maior else 28
+    $ tam_ui = 34 if maior else 28
     $ dados = rast_dados(qid)
     $ lig = rast_atual["ligacoes"]
     $ confira = rast_atual.get("confira", {})
     $ aberto = (fase == "quadro")
-    $ altura = 690 if maior else 750
+    $ altura = 550 if maior else 580
     $ topo = RAST_TOPO[maior]
 
     # A lista de referência não tem foco do teclado (as setas ficam nos seletores): Alt + seta a rola.
@@ -298,13 +327,15 @@ screen rast_quadro(qid, fase="quadro"):
     if aberto and foco is not None:
         key "focus_left" action Function(rast_ciclar, qid, foco[0], foco[1], -1)
         key "focus_right" action Function(rast_ciclar, qid, foco[0], foco[1], 1)
+        key "focus_up" action Function(rast_mover_foco, qid, foco, -1)
+        key "focus_down" action Function(rast_mover_foco, qid, foco, 1)
 
     add Solid("#000000c8")
 
     # Posições fixas: o topo da lista de critérios fica sempre em RAST_TOPO[maior]
     # (coordenada de tela), que rast_rolar_foco usa.
     frame:
-        style "nb_painel"
+        style "doc_painel"
         xpos 30
         ypos 15
         xsize 1860
@@ -314,18 +345,19 @@ screen rast_quadro(qid, fase="quadro"):
         fixed:
             vbox:
                 spacing 8
-                text _("Quadro de rastreabilidade") style "nb_titulo"
+                text _("Matriz de rastreabilidade") style "doc_titulo"
+                text (__(route_data()["empresa"]) + __("  /  Requisitos → critérios de aceitação → testes  /  Revisão de cobertura")) style "doc_meta" size (tam_ui - 6)
                 if aberto:
-                    text _("Ligue cada critério de aceitação ao requisito de onde veio e ao teste que o confere. Se nenhum teste confere o critério, escolha \"nenhum teste cobre\".") style "nb_dica" size (tam_ui - 2) xmaximum 1780
+                    text _("Ligue cada critério de aceitação ao requisito de onde veio e ao teste que o confere. Se nenhum teste confere o critério, escolha \"nenhum teste cobre\".") style "doc_meta" size (tam_ui - 2) xmaximum 1780
                 else:
-                    text _("Quadro conferido. Veja a cobertura e continue.") style "nb_dica" size (tam_ui - 2) xmaximum 1780
+                    text _("Quadro conferido. Veja a cobertura e continue.") style "doc_meta" size (tam_ui - 2) xmaximum 1780
 
             hbox:
                 ypos (topo - 39)
                 spacing 24
 
                 viewport:
-                    style_prefix "nb"
+                    style_prefix "doc"
                     id "rast_referencia"
                     xsize 580
                     ysize altura
@@ -339,24 +371,24 @@ screen rast_quadro(qid, fase="quadro"):
                     vbox:
                         spacing 10
                         xsize 550
-                        text _("Requisitos") style "nb_secao" size tam_ui
-                        text _("Pelo teclado: Alt + seta rola esta lista.") style "nb_dica" size (tam_ui - 6) xmaximum 510
+                        text _("Requisitos") style "doc_secao" size tam_ui
+                        text _("Pelo teclado: Alt + seta rola esta lista.") style "doc_meta" size (tam_ui - 6) xmaximum 510
                         for r in dados["requisitos"]:
                             frame:
-                                style "nb_cartao"
+                                style "doc_folha"
                                 padding (18, 12)
-                                text ("{b}" + r["id"] + "{/b} · " + __(r["texto"])) style "nb_texto" size tam xmaximum 510
+                                text ("{b}" + r["id"] + "{/b} · " + __(r["texto"])) style "doc_texto" size tam xmaximum 510
                         null height 6
-                        text _("Testes") style "nb_secao" size tam_ui
+                        text _("Testes") style "doc_secao" size tam_ui
                         for t in dados["testes"]:
                             frame:
-                                style "nb_cartao"
+                                style "doc_folha"
                                 padding (18, 12)
                                 # Espaço de largura zero depois de "_": o nome longo quebra linha.
-                                text ("{b}" + t["id"] + "{/b} · " + __(t["texto"]).replace("_", "_​")) style "nb_texto" size tam xmaximum 510
+                                text ("{b}" + t["id"] + "{/b} · " + __(t["texto"]).replace("_", "_​")) style "doc_texto" size tam xmaximum 510
 
                 viewport:
-                    style_prefix "nb"
+                    style_prefix "doc"
                     id "rast_criterios"
                     xsize 1190
                     ysize altura
@@ -373,47 +405,55 @@ screen rast_quadro(qid, fase="quadro"):
                         xsize 1160
                         if not aberto:
                             frame:
-                                style "nb_cartao"
+                                style "doc_folha"
                                 padding (18, 12)
                                 vbox:
                                     spacing 4
-                                    text _("Cobertura por requisito") style "nb_secao" size tam_ui
-                                    text "\n".join(rast_cobertura(qid)) style "nb_texto" size tam id "rast_cobertura"
-                        text _("Critérios de aceitação") style "nb_secao" size tam_ui
+                                    text _("Cobertura por requisito") style "doc_secao" size tam_ui
+                                    text "\n".join(rast_cobertura(qid)) style "doc_texto" size tam id "rast_cobertura"
+                        frame:
+                            style "doc_margem"
+                            padding (18, 14)
+                            hbox:
+                                spacing 18
+                                text _("REQUISITO") style "doc_secao" size (tam_ui - 6) xsize 174
+                                text _("CRITÉRIO DE ACEITAÇÃO") style "doc_secao" size (tam_ui - 6) xsize 476
+                                text _("TESTE / COBERTURA") style "doc_secao" size (tam_ui - 6) xsize 390
                         for c in dados["criterios"]:
                             $ cid = c["id"]
                             $ par = lig[cid]
-                            # Seletores empilhados à direita do texto: as setas para cima
-                            # e para baixo passam por todos (requisito, teste, próxima
-                            # linha); esquerda e direita ficam livres para trocar o valor.
+                            # As células repetem a ordem de leitura por teclado:
+                            # requisito, teste, próxima linha.
                             frame:
-                                style "nb_cartao"
+                                style "doc_folha"
                                 padding (18, 12)
                                 vbox:
                                     spacing 8
                                     hbox:
                                         spacing 20
-                                        fixed:
-                                            xsize (600 if maior else 650)
-                                            fit_first "height"
-                                            text ("{b}" + cid + "{/b} · " + __(c["texto"])) style "nb_texto" size tam
+                                        textbutton rast_valor_texto(par[0], 0):
+                                            style "doc_botao"
+                                            text_size tam_ui
+                                            text_xmaximum 138
+                                            padding (16, 12)
+                                            xsize 174
+                                            id ("rast_req_" + cid)
+                                            sensitive aberto
+                                            default_focus (aberto and cid == dados["criterios"][0]["id"])
+                                            alt (__("Critério {c}, requisito: {v}. Enter escolhe; setas esquerda e direita trocam.").format(c=cid, v=rast_valor_texto(par[0], 0)))
+                                            hovered [SetScreenVariable("foco", (cid, 0)), Function(rast_rolar_foco, rolagem, topo, altura)]
+                                            unhovered SetScreenVariable("foco", None)
+                                            action Show("rast_escolher", qid=qid, cid=cid, campo=0)
                                         vbox:
-                                            spacing 6
-                                            xsize (504 if maior else 454)
-                                            textbutton (__("Requisito: ") + rast_valor_texto(par[0], 0)):
-                                                style "nb_botao"
-                                                text_size tam_ui
-                                                padding (20, 8)
-                                                xfill True
-                                                id ("rast_req_" + cid)
-                                                sensitive aberto
-                                                default_focus (aberto and cid == dados["criterios"][0]["id"])
-                                                alt (__("Critério {c}, requisito: {v}. Enter escolhe; setas esquerda e direita trocam.").format(c=cid, v=rast_valor_texto(par[0], 0)))
-                                                hovered [SetScreenVariable("foco", (cid, 0)), Function(rast_rolar_foco, rolagem, topo, altura)]
-                                                unhovered SetScreenVariable("foco", None)
-                                                action Show("rast_escolher", qid=qid, cid=cid, campo=0)
+                                            spacing 10
+                                            xsize 476
+                                            text ("{b}" + cid + "{/b} · " + __(c["texto"])) style "doc_texto" size tam xmaximum 468
+                                            text rast_ligacao_texto(cid, par) style "doc_meta" size (tam_ui - 6) xmaximum 468
+                                        vbox:
+                                            spacing 12
+                                            xsize 390
                                             textbutton (__("Teste: ") + rast_valor_texto(par[1], 1)):
-                                                style "nb_botao"
+                                                style "doc_botao"
                                                 text_size tam_ui
                                                 padding (20, 8)
                                                 xfill True
@@ -423,31 +463,38 @@ screen rast_quadro(qid, fase="quadro"):
                                                 hovered [SetScreenVariable("foco", (cid, 1)), Function(rast_rolar_foco, rolagem, topo, altura)]
                                                 unhovered SetScreenVariable("foco", None)
                                                 action Show("rast_escolher", qid=qid, cid=cid, campo=1)
-                                            text (__("Ligação: ") + rast_ligacao_texto(cid, par)) style "nb_dica" size (tam_ui - 2)
+                                            text rast_estado_linha(cid) style "doc_meta" size (tam_ui - 4) xmaximum 370
                                     if cid in confira:
                                         text rast_confira_texto(qid, cid) style "rast_confira_text" size tam xmaximum 1110
 
             vbox:
                 ypos (topo - 39 + altura + 12)
                 spacing 8
-                for m in rast_atual.get("msgs", []):
-                    text m style "nb_secao" size tam_ui xmaximum 1780
+                if rast_atual.get("msgs"):
+                    viewport:
+                        style_prefix "doc"
+                        ysize 102
+                        xsize 1780
+                        mousewheel True
+                        pagekeys True
+                        scrollbars "vertical"
+                        text "\n".join(rast_atual["msgs"]) style "doc_secao" size tam_ui xmaximum 1730
                 hbox:
                     spacing 24
                     if aberto:
                         textbutton _("Conferir quadro"):
-                            style "nb_botao"
+                            style "doc_botao"
                             text_size tam_ui
                             id "rast_conferir"
                             sensitive rast_completo()
                             action Return(("conferir", {k: list(v) for k, v in lig.items()}))
                         if rast_completo():
-                            text _("Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "nb_dica" size (tam_ui - 4) yalign 0.5 xmaximum 1400
+                            text _("Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 1400
                         else:
-                            text _("Escolha o requisito e o teste de todas as linhas para conferir. Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "nb_dica" size (tam_ui - 4) yalign 0.5 xmaximum 1400
+                            text _("Escolha o requisito e o teste de todas as linhas para conferir. Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 1400
                     else:
                         textbutton _("Continuar"):
-                            style "nb_botao"
+                            style "doc_botao"
                             text_size tam_ui
                             id "rast_continuar"
                             default_focus True
@@ -459,7 +506,7 @@ screen rast_escolher(qid, cid, campo):
     zorder 140
 
     $ maior = texto_maior_ativo()
-    $ tam = 30 if maior else 24
+    $ tam = 34 if maior else 28
     $ dados = rast_dados(qid)
     $ atual = rast_atual["ligacoes"][cid][campo]
 
@@ -468,7 +515,7 @@ screen rast_escolher(qid, cid, campo):
     add Solid("#00000080")
 
     frame:
-        style "nb_painel"
+        style "doc_painel"
         align (0.5, 0.5)
         xsize 1240
         padding (40, 28)
@@ -476,47 +523,56 @@ screen rast_escolher(qid, cid, campo):
         vbox:
             spacing 10
             if campo == 0:
-                text _("[cid]: de qual requisito este critério veio?") style "nb_secao" size tam
+                text _("[cid]: de qual requisito este critério veio?") style "doc_secao" size tam
             else:
-                text _("[cid]: qual teste confere este critério?") style "nb_secao" size tam
-            text __(rast_criterio(qid, cid)["texto"]) style "nb_dica" size (tam - 2) xmaximum 1160
+                text _("[cid]: qual teste confere este critério?") style "doc_secao" size tam
+            text __(rast_criterio(qid, cid)["texto"]) style "doc_meta" size (tam - 2) xmaximum 1160
             null height 4
-            if campo == 0:
-                for r in dados["requisitos"]:
-                    textbutton ("{b}" + r["id"] + "{/b} · " + __(r["texto"])):
-                        style "nb_botao"
-                        text_size tam
-                        text_xmaximum 1100
-                        xfill True
-                        padding (20, 10)
-                        id ("rast_opcao_" + r["id"])
-                        selected (atual == r["id"])
-                        default_focus (atual == r["id"] or (atual == "" and r is dados["requisitos"][0]))
-                        action [SetDict(rast_atual["ligacoes"][cid], 0, r["id"]), Hide("rast_escolher")]
-            else:
-                for t in dados["testes"]:
-                    textbutton ("{b}" + t["id"] + "{/b} · " + __(t["texto"]).replace("_", "_​")):
-                        style "nb_botao"
-                        text_size tam
-                        text_xmaximum 1100
-                        xfill True
-                        padding (20, 10)
-                        id ("rast_opcao_" + t["id"])
-                        selected (atual == t["id"])
-                        default_focus (atual == t["id"] or (atual == "" and t is dados["testes"][0]))
-                        action [SetDict(rast_atual["ligacoes"][cid], 1, t["id"]), Hide("rast_escolher")]
-                textbutton _("Nenhum teste cobre este critério"):
-                    style "nb_botao"
-                    text_size tam
-                    xfill True
-                    padding (20, 10)
-                    id "rast_opcao_nenhum"
-                    selected (atual is None)
-                    default_focus (atual is None)
-                    action [SetDict(rast_atual["ligacoes"][cid], 1, None), Hide("rast_escolher")]
+            viewport:
+                style_prefix "doc"
+                ymaximum 650
+                xfill True
+                mousewheel True
+                pagekeys True
+                scrollbars "vertical"
+                vbox:
+                    spacing 10
+                    if campo == 0:
+                        for r in dados["requisitos"]:
+                            textbutton ("{b}" + r["id"] + "{/b} · " + __(r["texto"])):
+                                style "doc_botao"
+                                text_size tam
+                                text_xmaximum 1100
+                                xfill True
+                                padding (20, 10)
+                                id ("rast_opcao_" + r["id"])
+                                selected (atual == r["id"])
+                                default_focus (atual == r["id"] or (atual == "" and r is dados["requisitos"][0]))
+                                action [Function(rast_atribuir, cid, 0, r["id"]), Hide("rast_escolher")]
+                    else:
+                        for t in dados["testes"]:
+                            textbutton ("{b}" + t["id"] + "{/b} · " + __(t["texto"]).replace("_", "_​")):
+                                style "doc_botao"
+                                text_size tam
+                                text_xmaximum 1100
+                                xfill True
+                                padding (20, 10)
+                                id ("rast_opcao_" + t["id"])
+                                selected (atual == t["id"])
+                                default_focus (atual == t["id"] or (atual == "" and t is dados["testes"][0]))
+                                action [Function(rast_atribuir, cid, 1, t["id"]), Hide("rast_escolher")]
+                        textbutton _("Nenhum teste cobre este critério"):
+                            style "doc_botao"
+                            text_size tam
+                            xfill True
+                            padding (20, 10)
+                            id "rast_opcao_nenhum"
+                            selected (atual is None)
+                            default_focus (atual is None)
+                            action [Function(rast_atribuir, cid, 1, None), Hide("rast_escolher")]
             null height 4
             textbutton _("Voltar sem mudar (Esc)"):
-                style "nb_botao"
+                style "doc_botao"
                 text_size (tam - 2)
                 id "rast_opcao_voltar"
                 action Hide("rast_escolher")

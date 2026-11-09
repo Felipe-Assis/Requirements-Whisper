@@ -249,24 +249,24 @@ label .fim:
 # Tela
 # -------------------------------
 style amb_termo is button:
-    background Solid("#2b3d50")
-    hover_background Solid(gui.accent_color)
-    selected_background Solid("#6b4a12")
-    selected_hover_background Solid(gui.accent_color)
+    background Solid("#dce5e1")
+    hover_background Solid("#285a48")
+    selected_background Solid("#e6cd9e")
+    selected_hover_background Solid("#285a48")
     padding (8, 2, 8, 2)
 
 style amb_termo_text is text:
-    color "#ffffff"
-    hover_color "#101820"
-    selected_hover_color "#101820"
+    color "#24332f"
+    hover_color "#ffffff"
+    selected_hover_color "#ffffff"
 
 screen amb_marcar(aid, fase="marcar"):
     modal True
     zorder 130
 
     $ maior = texto_maior_ativo()
-    $ tam = 40 if maior else 32
-    $ tam_ui = 30 if maior else 25
+    $ tam = 34 if maior else 30
+    $ tam_ui = 34 if maior else 28
     $ esp = int(tam * 0.3)
     $ dados = amb_dados(aid)
     $ ret = amb_atual.get("retorno", {})
@@ -278,7 +278,7 @@ screen amb_marcar(aid, fase="marcar"):
     add Solid("#000000c8")
 
     frame:
-        style "nb_painel"
+        style "doc_painel"
         align (0.5, 0.5)
         xsize 1640
         ysize 1000
@@ -286,13 +286,13 @@ screen amb_marcar(aid, fase="marcar"):
 
         vbox:
             spacing 16
-            text _("Caça à ambiguidade") style "nb_titulo"
-            text dados["contexto"] style "nb_dica" size tam_ui italic True
+            text _("Inspeção de requisito · ambiguidade") style "doc_titulo"
+            text dados["contexto"] style "doc_meta" size tam_ui italic True
 
             viewport:
-                style_prefix "nb"
+                style_prefix "doc"
                 id "amb_rolagem"
-                ysize (700 if fase != "resultado" else 640)
+                ysize (650 if fase != "resultado" else 600)
                 xfill True
                 mousewheel True
                 draggable True
@@ -306,17 +306,17 @@ screen amb_marcar(aid, fase="marcar"):
                     xsize 1500
 
                     if fase == "marcar":
-                        text _("Marque os trechos que cada pessoa leria de um jeito: os que não dá para testar como estão. Alguns termos destacados parecem vagos, mas já estão definidos.") style "nb_texto" size tam_ui xmaximum 1480
+                        text _("Marque os trechos que cada pessoa leria de um jeito: os que não dá para testar como estão. Alguns termos destacados parecem vagos, mas já estão definidos.") style "doc_texto" size tam_ui xmaximum 1480
 
                     if fase == "resultado":
-                        text _("Requisito reescrito") style "nb_secao" size tam_ui
+                        text _("Requisito reescrito") style "doc_secao" size tam_ui
                         frame:
-                            style "nb_cartao"
-                            text amb_resultado(aid) style "nb_texto" size tam xmaximum 1430 line_spacing 8
-                        text _("Cada trecho entre colchetes agora tem um resultado que alguém consegue conferir.") style "nb_dica" size tam_ui xmaximum 1480
+                            style "doc_folha"
+                            text amb_resultado(aid) style "doc_texto" size tam xmaximum 1430 line_spacing 8
+                        text _("Cada trecho entre colchetes agora tem um resultado que alguém consegue conferir.") style "doc_meta" size tam_ui xmaximum 1480
                     else:
                         frame:
-                            style "nb_cartao"
+                            style "doc_folha"
                             hbox:
                                 box_wrap True
                                 box_wrap_spacing 10
@@ -328,7 +328,7 @@ screen amb_marcar(aid, fase="marcar"):
                                     if tk[0] == "esp":
                                         null width esp
                                     elif tk[0] == "txt":
-                                        text tk[1] style "nb_texto" size tam yalign 0.5
+                                        text tk[1] style "doc_texto" size tam yalign 0.5
                                     elif fase == "marcar":
                                         $ marcado = tk[2] in marcadas
                                         button:
@@ -344,55 +344,55 @@ screen amb_marcar(aid, fase="marcar"):
                                             else:
                                                 text tk[3] style "amb_termo_text" size tam
                                     elif tk[1] == "vaga":
-                                        text ("[[" + __(tk[3]) + "]") style "nb_texto" size tam bold True underline True color "#ffd36b" yalign 0.5
+                                        text ("[[" + __(tk[3]) + "]") style "doc_texto" size tam bold True underline True color "#8a451f" yalign 0.5
                                     elif tk[2] in marcadas:
-                                        text ("{s}" + __(tk[3]) + "{/s}") style "nb_texto" size tam color "#c0c8d0" yalign 0.5
+                                        text ("{s}" + __(tk[3]) + "{/s}") style "doc_texto" size tam color "#53635b" yalign 0.5
                                     else:
-                                        text tk[3] style "nb_texto" size tam yalign 0.5
+                                        text tk[3] style "doc_texto" size tam yalign 0.5
 
                     if fase == "marcar":
                         if marcadas:
                             text (__("Marcados agora: ") + ", ".join(amb_texto_termo(aid, t) for t in marcadas) + " ({n})".format(n=len(marcadas))):
-                                style "nb_texto"
+                                style "doc_texto"
                                 size tam_ui
                                 id "amb_estado"
                                 xmaximum 1480
                         else:
-                            text _("Nada marcado ainda.") style "nb_texto" size tam_ui id "amb_estado"
+                            text _("Nada marcado ainda.") style "doc_texto" size tam_ui id "amb_estado"
 
                     if ret and fase != "resultado":
                         frame:
-                            style "nb_cartao"
+                            style "doc_folha"
                             vbox:
                                 spacing 10
-                                text amb_resumo(ret) style "nb_secao" size tam_ui id "amb_resumo" xmaximum 1420
+                                text amb_resumo(ret) style "doc_secao" size tam_ui id "amb_resumo" xmaximum 1420
                                 for t in ret["iscas"]:
-                                    text (__("“{termo}” não é vago: ").format(termo=amb_texto_termo(aid, t)) + __(dados["iscas"][t])) style "nb_texto" size tam_ui xmaximum 1420
+                                    text (__("“{termo}” não é vago: ").format(termo=amb_texto_termo(aid, t)) + __(dados["iscas"][t])) style "doc_texto" size tam_ui xmaximum 1420
                                 if fase == "marcar" and ret["faltam"]:
                                     if len(ret["faltam"]) == 1:
-                                        text _("Falta 1 trecho vago. Releia o requisito, marque e confira de novo.") style "nb_texto" size tam_ui color "#ffd36b" xmaximum 1420
+                                        text _("Falta 1 trecho vago. Releia o requisito, marque e confira de novo.") style "doc_texto" size tam_ui color "#8a451f" xmaximum 1420
                                     else:
-                                        text __("Faltam {n} trechos vagos. Releia o requisito, marque e confira de novo.").format(n=len(ret["faltam"])) style "nb_texto" size tam_ui color "#ffd36b" xmaximum 1420
+                                        text __("Faltam {n} trechos vagos. Releia o requisito, marque e confira de novo.").format(n=len(ret["faltam"])) style "doc_texto" size tam_ui color "#8a451f" xmaximum 1420
                                 if fase == "conferido":
                                     for t in termos_ok:
                                         if t in ret["faltam"]:
-                                            text (__("[[{termo}] · vago (indicado agora): ").format(termo=amb_texto_termo(aid, t)) + __(dados["vagas"][t]["porque"])) style "nb_texto" size tam_ui xmaximum 1420
+                                            text (__("[[{termo}] · vago (indicado agora): ").format(termo=amb_texto_termo(aid, t)) + __(dados["vagas"][t]["porque"])) style "doc_texto" size tam_ui xmaximum 1420
                                         else:
-                                            text (__("[[{termo}] · vago (você marcou): ").format(termo=amb_texto_termo(aid, t)) + __(dados["vagas"][t]["porque"])) style "nb_texto" size tam_ui xmaximum 1420
-                                    text _("Agora, um trecho de cada vez: escolha como torná-lo verificável.") style "nb_dica" size tam_ui xmaximum 1420
+                                            text (__("[[{termo}] · vago (você marcou): ").format(termo=amb_texto_termo(aid, t)) + __(dados["vagas"][t]["porque"])) style "doc_texto" size tam_ui xmaximum 1420
+                                    text _("Agora, um trecho de cada vez: escolha como torná-lo verificável.") style "doc_meta" size tam_ui xmaximum 1420
 
             hbox:
                 spacing 24
                 if fase == "marcar":
                     textbutton _("Conferir"):
-                        style "nb_botao"
+                        style "doc_botao"
                         text_size tam_ui
                         id "amb_conferir"
                         action Return(("conferir", list(marcadas)))
-                    text _("Setas escolhem um termo; Enter marca ou desmarca.") style "nb_dica" size (tam_ui - 4) yalign 0.5
+                    text _("Setas escolhem um termo; Enter marca ou desmarca.") style "doc_meta" size (tam_ui - 4) yalign 0.5
                 else:
                     textbutton _("Continuar"):
-                        style "nb_botao"
+                        style "doc_botao"
                         text_size tam_ui
                         id "amb_continuar"
                         default_focus True

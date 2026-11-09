@@ -46,7 +46,9 @@ class CurrentCheckoutTests(unittest.TestCase):
                     if "/characters/" in p or "/figurinos/" in p}
         self.assertEqual(expected, sprites)
         outfits = {a["id"] for a in self.data["assets"] if a["variantType"] == "figurino"}
-        self.assertEqual(6, len(outfits))
+        expected_outfits = {p for p in catalog.media_paths(catalog.tracked_files(ROOT))
+                            if "/figurinos/" in p}
+        self.assertEqual(expected_outfits, outfits)
         self.assertEqual(outfits, {a for c in self.data["characters"] for a in c["outfitAssetIds"]})
         self.assertTrue(all(not a.endswith("/thinking.png") for a in outfits))
 
@@ -55,6 +57,8 @@ class CurrentCheckoutTests(unittest.TestCase):
         self.assertEqual({"saude", "startup", "corporativo"}, {p["route"] for p in self.data["maps"]["pois"]})
         for route in ("saude", "startup", "corporativo"):
             self.assertEqual(set(range(1, 9)), {w["week"] for w in self.data["maps"]["weeks"] if w["route"] == route})
+            self.assertEqual(1, sum(p["id"] == "campus_sala" and p["route"] == route
+                                    for p in self.data["maps"]["pois"]))
         self.assertEqual(8, len(self.data["routes"]["saude"]["team"]))
 
     def test_references_and_aliases_point_to_existing_sources(self):

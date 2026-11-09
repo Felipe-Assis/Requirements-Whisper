@@ -65,7 +65,7 @@ init 999 python in autopiloto:
     LIMITE_INTERACOES = 40000
     LIMITE_ERROS = 40
     LIMITE_VOLTAS_MAPA = 20
-    PRIORIDADE_MAPA = ["mentoria", "observar", "ajudar", "estudar", "conversar", "descansar"]
+    PRIORIDADE_MAPA = ["mentoria", "observar", "ajudar", "estudar", "conversar", "descansar", "aula", "grupo"]
 
     # Índice da vaga no menu de scene_1 ("1. ...", "2. ...", "3. ...").
     VAGA = {"saude": "1. ", "startup": "2. ", "corporativo": "3. "}
@@ -311,10 +311,6 @@ init 999 python in autopiloto:
                 if trecho in captions[n]:
                     return n
 
-        plano = _escolha_plano(itens, captions)
-        if plano is not None:
-            return plano
-
         # Entre as opções menos tentadas neste menu, escolhe conforme o modo.
         tentadas = ap.tentadas.setdefault(chave, {})
         menor = min(tentadas.get(n, 0) for n in validos)
@@ -353,46 +349,30 @@ init 999 python in autopiloto:
         alvo = min(alvo, cap)
         return set(nec_ordem[:alvo] + extras[:cap - alvo])
 
-    def _escolha_plano(itens, captions):
-        valores = [getattr(i.action, "value", None) for i in itens]
-        eh_plano = any(isinstance(v, tuple) and len(v) == 2 and v[0] in ("add", "del", "conferir") for v in valores)
-        eh_fecho = "Revisar os itens escolhidos" in captions and "Concluir com este plano" in captions
-        if not (eh_plano or eh_fecho):
-            return None
-
-        pid = store.pid
-        if eh_plano:
-            if ap.plano_atual is None or ap.plano_atual["pid"] != pid or ap.plano_atual.get("concluido"):
-                ap.plano_atual = {"pid": pid, "desejado": _plano_desejado(_plano_alvo(pid)),
-                                  "revisoes": 0, "concluido": False}
-            desejado = ap.plano_atual["desejado"]
-            sel = list(store.planejamento_sel)
-            for n, v in enumerate(valores):
-                if v and v[0] == "del" and v[1] not in desejado:
-                    return n
-            for n, v in enumerate(valores):
-                if v and v[0] == "add" and v[1] in desejado:
-                    return n
-            for n, v in enumerate(valores):
-                if v and v[0] == "conferir":
-                    nec = store.planejamento_indices(list(store.itens), store.necessarios)
-                    ap.planos[pid]["conferencias"].append(len([i for i in sel if i in nec]))
-                    return n
-            # Plano inalcançável: escolhe a primeira adição livre.
-            for n, v in enumerate(valores):
-                if v and v[0] == "add":
-                    return n
-            return 0
-
-        # Depois de conferir: revisar (uma vez, nos modos aleatórios) ou concluir.
+    def _quadro_plano(scope):
+        pid = scope["pid"]
+        if ap.plano_atual is None or ap.plano_atual["pid"] != pid or ap.plano_atual.get("concluido"):
+            ap.plano_atual = {"pid": pid, "desejado": _plano_desejado(_plano_alvo(pid)),
+                              "revisoes": 0, "concluido": False}
         atual = ap.plano_atual
-        revisar = ap.modo.startswith("aleatorio") and atual["revisoes"] == 0 and ap.rng.random() < 0.5
-        if revisar:
-            atual["revisoes"] += 1
-            atual["desejado"] = _plano_desejado(ap.rng.choice([0, 1, 2]))
-            return captions.index("Revisar os itens escolhidos")
-        atual["concluido"] = True
-        return captions.index("Concluir com este plano")
+        if scope.get("conferido"):
+            revisar = ap.modo.startswith("aleatorio") and atual["revisoes"] == 0 and ap.rng.random() < 0.5
+            if revisar:
+                atual["revisoes"] += 1
+                atual["desejado"] = _plano_desejado(ap.rng.choice([0, 1, 2]))
+                return "revisar"
+            atual["concluido"] = True
+            return "concluir"
+        sel = list(store.planejamento_sel)
+        for i in sel:
+            if i not in atual["desejado"]:
+                return ("del", i)
+        for i in sorted(atual["desejado"]):
+            if i not in sel:
+                return ("add", i)
+        nec = store.planejamento_indices(list(scope["itens"]), store.necessarios)
+        ap.planos[pid]["conferencias"].append(len([i for i in sel if i in nec]))
+        return ("conferir", None)
 
     # ---------------- escrita ----------------
 
@@ -664,10 +644,16 @@ init 999 python in autopiloto:
         elif renpy.get_screen("im_mapa"):
             _tela("im_mapa")
             valor = _escolher_mapa()
+        elif renpy.get_screen("im_interior"):
+            _tela("im_interior")
+            valor = "mapa"
         elif renpy.get_screen("im_resumo"):
             _tela("im_resumo")
         elif renpy.get_screen("im_parada"):
             _tela("im_parada")
+        elif renpy.get_screen("planejamento_quadro"):
+            _tela("planejamento_quadro")
+            valor = _quadro_plano(renpy.get_screen("planejamento_quadro").scope)
         elif renpy.get_screen("escrita_revisao"):
             _tela("escrita_revisao")
             valor = _revisao_escrita()

@@ -66,6 +66,9 @@ $('#map-week').innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}">${
 $('#city-markers').innerHTML=M.locations.map(p=>`<button class="city-marker" data-place="${esc(p.id)}" style="left:${p.ancora[0]/25.6}%;top:${p.ancora[1]/14.4}%;width:${p.largura/25.6}%" aria-label="Explorar ${esc(p.nome)}" aria-pressed="false"><img src="${fileURL('game/images/mapa/lugares/'+p.id+'.png')}" alt=""></button>`).join('');
 $('#place-picker').innerHTML=M.locations.map(p=>`<button data-place="${esc(p.id)}" aria-pressed="false">${esc(p.nome)}</button>`).join('');
 function renderMap(){
+ const period=$('#map-period').value;
+ $('#city-map > img').src='../../game/images/mapa/cidade_'+(period==='manha'?'base':period)+'.png';
+ $('#city-map > img').alt='Mapa ilustrado da cidade · '+({manha:'manhã',tarde:'tarde',noite:'noite'}[period]);
  const route=$('#map-route').value, week=Number($('#map-week').value), agenda=M.weeks.find(w=>w.route===route&&w.week===week), place=M.locations.find(p=>p.id===selectedPlace);
  $$('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.place===selectedPlace)));
  $$('.city-marker').forEach(b=>{
@@ -85,7 +88,7 @@ function renderMap(){
  }).join(''):`<p>${selectedPlace==='republica'?'A república é o ponto de partida e retorno do protagonista.':'Este lugar faz parte da cidade, mas não tem um ponto de atividade listado para esta rota.'}</p>`}${sources(agenda?.source)}`;
 }
 document.addEventListener('click',e=>{const p=e.target.closest('[data-place]');if(p){selectedPlace=p.dataset.place;renderMap();}});
-$('#map-route').addEventListener('change',renderMap);$('#map-week').addEventListener('change',renderMap);renderMap();
+$('#map-period').addEventListener('change',renderMap);$('#map-route').addEventListener('change',renderMap);$('#map-week').addEventListener('change',renderMap);renderMap();
 $('#travel-detail').innerHTML=`<p>${M.sameNeighborhoodMinutes} minutos é o tempo padrão entre lugares no mesmo bairro; exceções e circulação interna seguem os dados do jogo.</p><div class="table-wrap"><table class="source-table"><thead><tr><th>Origem</th><th>Destino</th><th>Tempo</th><th>Meio</th></tr></thead><tbody>${M.journeys.map(j=>`<tr><td>${esc(M.neighborhoods[j.from]?.nome || j.from)}</td><td>${esc(M.neighborhoods[j.to]?.nome || j.to)}</td><td>${j.minutes} min</td><td>${esc(M.modes[j.mode]?.nome || j.mode)}</td></tr>`).join('')}</tbody></table></div><p class="small">Exceções entre lugares: ${esc(Object.entries(M.placeJourneys||{}).map(([k,v])=>`${k.replaceAll('_',' ')}: ${v[0]} min, ${M.modes[v[1]]?.nome||v[1]}`).join('; '))}.</p>${sources(M.source)}`;
 
 $('#art-direction').innerHTML=`${paragraphs(G.artDirection.summary)}<details><summary>Figurinos, iluminação e consistência</summary>${paragraphs(G.artDirection.wardrobe)}${paragraphs(G.artDirection.lighting)}${bullets(G.artDirection.limits)}</details>`;

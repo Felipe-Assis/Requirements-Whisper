@@ -22,7 +22,7 @@ label co_08_casa_sem2:
     with fade
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.7
 
     "Você relê as anotações da semana:\n• O episódio do Wellington e o dia de campo perdido\n• O que o [NOME_CO_SOLICITANTE] precisa: abrir o chamado pelo número e ver estado, quem pegou e o que foi feito\n• 18\% das ligações da central são cobrança de andamento\n• As quatro colunas: funcional, não funcional, restrição e desejo"

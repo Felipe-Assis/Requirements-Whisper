@@ -1,0 +1,271 @@
+# Casos de roupa alternativa com um caminho jogável para cada identidade.
+init python:
+    RW_FIGURINOS_CASOS = [
+        {
+            "id": "developer_ai",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_ai_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_coding",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_coding_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_management",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_management_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_quality",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_quality_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_project",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_project_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_security",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_security_2",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Segundo encontro do fio de conversas"
+        },
+        {
+            "id": "developer_test",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_test_3",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Terceiro encontro: testes improváveis"
+        },
+        {
+            "id": "doutora_2",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_doutora_2_3",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Terceiro encontro: revisão dos avisos da tela"
+        },
+        {
+            "id": "doutora_1",
+            "path": "game/story/intermissoes/saude/s04.rpy",
+            "label": "im_saude_s4_conversar_doutora_1",
+            "attr": "retorno",
+            "route": "saude",
+            "occasion": "Semana 4: revisão administrativa na sala das médicas"
+        },
+        {
+            "id": "st_mentora",
+            "path": "game/story/intermissoes/startup/s04.rpy",
+            "label": "im_startup_s4_conversar_st_mentora",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Semana 4: sexta-feira dos mil cadastros"
+        },
+        {
+            "id": "st_techlead",
+            "path": "game/story/intermissoes/startup/s04.rpy",
+            "label": "im_startup_s4_conversar_st_techlead",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Semana 4: sexta-feira dos mil cadastros"
+        },
+        {
+            "id": "st_mobile",
+            "path": "game/story/intermissoes/startup/s04.rpy",
+            "label": "im_startup_s4_conversar_st_mobile",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Semana 4: sexta-feira dos mil cadastros"
+        },
+        {
+            "id": "st_ceo",
+            "path": "game/story/intermissoes/startup/s04.rpy",
+            "label": "im_startup_s4_conversar_st_ceo",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Semana 4: sexta-feira dos mil cadastros"
+        },
+        {
+            "id": "st_estudante",
+            "path": "game/story/intermissoes/startup/s04.rpy",
+            "label": "im_startup_s4_conversar_st_estudante",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Semana 4: sexta-feira dos mil cadastros"
+        },
+        {
+            "id": "co_mentora",
+            "path": "game/story/intermissoes/corporativo/s04.rpy",
+            "label": "im_corporativo_s4_conversar_co_mentora",
+            "attr": "retorno",
+            "route": "corporativo",
+            "occasion": "Semana 4: almoço após o acordo de escopo"
+        },
+        {
+            "id": "co_dev",
+            "path": "game/story/intermissoes/corporativo/s04.rpy",
+            "label": "im_corporativo_s4_conversar_co_dev",
+            "attr": "retorno",
+            "route": "corporativo",
+            "occasion": "Semana 4: almoço após o acordo de escopo"
+        },
+        {
+            "id": "co_qualidade",
+            "path": "game/story/intermissoes/corporativo/s04.rpy",
+            "label": "im_corporativo_s4_conversar_co_qualidade",
+            "attr": "retorno",
+            "route": "corporativo",
+            "occasion": "Semana 4: almoço após o acordo de escopo"
+        },
+        {
+            "id": "co_supervisora",
+            "path": "game/story/intermissoes/corporativo/s04.rpy",
+            "label": "im_corporativo_s4_conversar_co_supervisora",
+            "attr": "retorno",
+            "route": "corporativo",
+            "occasion": "Semana 4: almoço após o acordo de escopo"
+        },
+        {
+            "id": "co_solicitante",
+            "path": "game/story/intermissoes/corporativo/s03.rpy",
+            "label": "im_corporativo_s3_conversar_co_solicitante",
+            "attr": "retorno",
+            "route": "corporativo",
+            "occasion": "Semana 3: retorno de campo para rever a tela"
+        },
+        {
+            "id": "npc_roommate",
+            "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+            "label": "st_03_casa_sem1",
+            "attr": "retorno",
+            "route": "startup",
+            "occasion": "Fim da semana 1: conversa em casa"
+        },
+        {
+            "id": "developer_requirements",
+            "path": "game/story/intermissoes/saude/comum.rpy",
+            "label": "im_saude_fio_developer_requirements_2",
+            "attr": "campo_neutral",
+            "route": "saude",
+            "occasion": "Segundo encontro: experiência no suporte"
+        },
+        {
+            "id": "st_qualidade",
+            "path": "game/story/intermissoes/startup/s07.rpy",
+            "label": "im_startup_s7_conversar_st_qualidade",
+            "attr": "pesquisa_neutral",
+            "route": "startup",
+            "occasion": "Semana 7: retorno de pesquisa"
+        },
+        {
+            "id": "co_legado",
+            "path": "game/story/intermissoes/corporativo/s05.rpy",
+            "label": "im_corporativo_s5_conversar_co_legado",
+            "attr": "arquivo_neutral",
+            "route": "corporativo",
+            "occasion": "Semana 5: conversa no arquivo"
+        }
+    ]
+
+label rw_teste_figurino_encontro:
+    call expression rw_figurino_caso["label"]
+    "Fim do encontro de figurino."
+    return
+
+testsuite figurinos:
+    before testcase:
+        python hide:
+            renpy._rw_figurinos_prefs = (_preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+            _preferences.transitions = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+
+    after testcase:
+        python hide:
+            _preferences.text_cps, _preferences.transitions = renpy._rw_figurinos_prefs
+            del renpy._rw_figurinos_prefs
+
+    testcase todos_os_sprites_e_declaracoes:
+        $ rw_figurino_ids = [c["id"] for c in RW_FIGURINOS_CASOS]
+        assert eval len(rw_figurino_ids) == len(set(rw_figurino_ids)) == 23
+        assert eval all(renpy.has_image((c["id"], c["attr"])) and renpy.has_label(c["label"]) for c in RW_FIGURINOS_CASOS)
+        python:
+            for caso in RW_FIGURINOS_CASOS:
+                sprite = renpy.get_registered_image((caso["id"], caso["attr"]))
+                assert sprite is not None, caso["id"]
+
+    testcase roupa_aparece_no_encontro_real:
+        parameter indice = list(range(23))
+        $ rw_figurino_caso = RW_FIGURINOS_CASOS[indice]
+        $ chosen_job = rw_figurino_caso["route"]
+        $ im_semana_atual = 4
+        $ im_local = "cafe"
+        run Jump("rw_teste_figurino_encontro")
+        if eval indice == 19:
+            advance until screen "contacts_screen"
+            click id "contatos_fechar"
+        advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
+        assert eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
+
+# Só produz capturas quando chamada explicitamente. Destino vem de rw_insp.cap.
+testsuite inspecao_figurinos:
+    enabled False
+
+    before testcase:
+        python hide:
+            renpy._rw_figurinos_insp_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            persistent.texto_maior = False
+            _preferences.text_cps = 0
+            _preferences.transitions = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_figurinos_insp_prefs
+            del renpy._rw_figurinos_insp_prefs
+
+    testcase roupa_composta_no_contexto:
+        parameter indice = [8, 11, 16, 19]
+        $ rw_figurino_caso = RW_FIGURINOS_CASOS[indice]
+        $ chosen_job = rw_figurino_caso["route"]
+        $ im_semana_atual = 4
+        $ im_local = "cafe"
+        $ renpy.scene()
+        $ renpy.show("bg " + ("quarto_noite" if indice == 19 else {"saude": "escritorio_medica", "startup": "startup_coworking_tarde", "corporativo": "central_atendimento_tarde"}[chosen_job]))
+        run Jump("rw_teste_figurino_encontro")
+        if eval indice == 19:
+            advance until screen "contacts_screen"
+            click id "contatos_fechar"
+        advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
+        pause 0.3
+        screenshot rw_insp.cap("figurino_" + rw_figurino_caso["id"])

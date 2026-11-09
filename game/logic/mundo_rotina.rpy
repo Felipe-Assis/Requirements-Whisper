@@ -1,0 +1,34 @@
+# Salas e compromissos usam os POIs e o registro semanal do tempo livre.
+init python:
+    def im_rolar_salas(ajuste, passo):
+        ajuste.change(max(0, min(ajuste.range, ajuste.value + passo)))
+
+    def im_visita_disponivel(pid, semana, rota=None):
+        aberto = any(p["id"] == pid and p["estado"] == "aberto" for p in im_pois(semana, rota))
+        return aberto and im_trajeto(store.im_local, pid, rota)["minutos"] <= store.im_minutos
+
+    def im_salas_predio(semana, rota=None):
+        lugar = im_lugar_do_poi(store.im_local, rota)
+        return [p for p in im_pois(semana, rota) if p.get("lugar") == lugar and p["estado"] == "aberto"]
+
+    def campus_colega(rota=None):
+        return {"saude": "developer_test", "startup": "st_estudante", "corporativo": "co_dev"}[im_rota(rota)]
+
+    def campus_agenda(semana, rota=None):
+        d = im_dados(semana, rota)
+        if not d:
+            return []
+        reg = im_registro_semana(semana, rota, criar=False)
+        inicio = d["inicio"]
+        if reg and reg.get("bloco") and semana == store.im_semana_atual and im_rota(rota) == current_route():
+            inicio = _im_hm(_im_minutos_do_dia(store.im_fim) - reg["bloco"])
+        inicio = im_hora_texto(inicio)
+        fim = im_hora_texto(store.im_fim)
+        return [{"acao": acao, "titulo": __(IM_ACOES[acao]["nome"]),
+                 "janela": inicio + "–" + fim, "minutos": IM_ACOES[acao]["min"],
+                 "feita": im_ja_feita(semana, acao, "campus_sala", "campus_sala", rota)}
+                for acao in ("aula", "grupo")]
+
+    def mundo_progresso():
+        feitos, total = registros_contagem()
+        return feitos, total

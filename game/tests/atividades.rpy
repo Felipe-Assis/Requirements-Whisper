@@ -12,11 +12,11 @@ testsuite atividades:
         run Jump("rw_teste_escrita")
         advance until screen "escrita_input"
         type "Quem cancela a reserva"
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval escrita_atual.get("req") == "Quem cancela a reserva"
         pause 0.2
         type "Dado X, quando Y, entao Z."
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         click id "escrita_marca_0"
         click id "escrita_marca_1"
@@ -31,9 +31,9 @@ testsuite atividades:
         run Jump("rw_teste_escrita")
         advance until screen "escrita_input"
         assert eval renpy.get_widget("escrita_input", "input").content == "Quem cancela a reserva"
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval renpy.get_widget("escrita_input", "input") is not None and renpy.get_widget("escrita_input", "input").content.startswith("Dado X")
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         # As marcas da autoavaliação voltam com o rascunho.
         assert eval escrita_marcas == [True, True, True, True]
@@ -44,9 +44,9 @@ testsuite atividades:
         # Retoma de novo: a marca desfeita continua desfeita.
         run Jump("rw_teste_escrita")
         advance until screen "escrita_input"
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval renpy.get_widget("escrita_input", "input") is not None and renpy.get_widget("escrita_input", "input").content.startswith("Dado X")
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         assert eval escrita_marcas == [True, False, True, True]
         click id "escrita_marca_1"
@@ -70,10 +70,10 @@ testsuite atividades:
         run Jump("rw_teste_escrita")
         advance until screen "escrita_input"
         assert eval renpy.get_widget("escrita_input", "input").content == "Quem {b}cancela{/b} [x]"
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause 0.2
         type "Resultado [y]"
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         click id "escrita_pendente"
         advance until "Fim do teste de escrita"
@@ -84,10 +84,10 @@ testsuite atividades:
         run Jump("rw_teste_escrita")
         advance until screen "escrita_input"
         type "Requisito curto."
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval escrita_atual.get("req") == "Requisito curto."
         pause 0.2
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         click id "escrita_confirmar"
         pause 0.2
@@ -98,37 +98,40 @@ testsuite atividades:
 
     testcase planejamento_calcula_cobertura:
         run Jump("rw_teste_planejamento")
-        advance until screen "choice"
+        advance until screen "planejamento_quadro"
         assert eval planejamento_sel == []
-        assert not "Conferir este plano"
-        click "Adicionar: Item C extra"
-        pause until "Retirar: Item C extra"
-        assert not "Conferir este plano"
-        click "Adicionar: Item D extra"
-        pause until "Conferir este plano"
-        assert not "Adicionar:"
-        click "Conferir este plano"
-        advance until screen "choice"
+        click id "planejamento_conferir"
+        assert eval not planejamentos.get("rw_plano")
+        keysym "K_PAGEDOWN"
+        click id "planejamento_item_2"
+        pause until eval planejamento_sel == [2]
+        keysym "K_PAGEDOWN"
+        click id "planejamento_item_3"
+        pause until eval planejamento_sel == [2, 3]
+        click id "planejamento_item_0"
+        assert eval planejamento_sel == [2, 3]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         assert eval planejamento_resultado["cobertura"] == 0 and planejamentos["rw_plano"]["primeira_cobertura"] == 0
-        click "Revisar os itens escolhidos"
-        pause until "Retirar: Item C extra"
-        click "Retirar: Item C extra"
-        pause until "Adicionar: Item A necessário"
-        click "Adicionar: Item A necessário"
-        pause until "Conferir este plano"
-        click "Conferir este plano"
-        advance until screen "choice"
+        click id "planejamento_revisar"
+        pause until eval not renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_item_2"
+        pause until eval planejamento_sel == [3]
+        click id "planejamento_item_0"
+        pause until eval planejamento_sel == [3, 0]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         assert eval planejamento_resultado["cobertura"] == 1 and planejamento_resultado["faltando"] == "Item B necessário"
-        click "Revisar os itens escolhidos"
-        pause until "Retirar: Item D extra"
-        click "Retirar: Item D extra"
-        pause until "Adicionar: Item B necessário"
-        click "Adicionar: Item B necessário"
-        pause until "Conferir este plano"
-        click "Conferir este plano"
-        advance until screen "choice"
+        click id "planejamento_revisar"
+        pause until eval not renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_item_3"
+        pause until eval planejamento_sel == [0]
+        click id "planejamento_item_1"
+        pause until eval planejamento_sel == [0, 1]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         assert eval planejamento_resultado["cobertura"] == 2
-        click "Concluir com este plano"
+        click id "planejamento_concluir"
         advance until "Fim do teste de planejamento"
         assert eval _return == 2
         assert eval planejamentos["rw_plano"] == {"selecionados": [0, 1], "cobertura": 2, "total": 2, "primeira_cobertura": 0}

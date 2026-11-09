@@ -36,11 +36,13 @@ label co_03_casa_sem1:
     with fade
 
     "{i}No quarto, você abre o notebook e revisa as anotações da semana.{/i}"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
+    show screen memoria_do_dia
     with dissolve
     "Tipos de manutenção: corretiva, adaptativa, evolutiva, preventiva. O Farol é evolutiva."
     "Caminho de uma mudança: RFC, CAB, janela de sábado, plano de volta e revisão depois."
     "Quem é quem: [NOME_CO_MENTORA] guia, [NOME_CO_LEGADO] lembra, [NOME_CO_DEV] constrói, [NOME_CO_QUALIDADE] confere."
+    hide screen memoria_do_dia
     hide notebook
     with dissolve
     $ advance_minutes(40)

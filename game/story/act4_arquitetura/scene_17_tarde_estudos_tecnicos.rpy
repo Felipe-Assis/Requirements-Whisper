@@ -12,7 +12,7 @@ label scene_17_tarde_estudos_tecnicos:
     "{i}Após a reunião de gerenciamento, a equipe retorna ao trabalho. Você decide aproveitar a tarde para revisar algumas teorias essenciais no notebook.{/i}"
 
     play sound "audio/effects/notebook_open.ogg"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
     "{i}Você abre seu material digital e encontra uma lista de tópicos para revisar:{/i}"
 
     window hide
@@ -136,6 +136,7 @@ label scene_17_tarde_estudos_tecnicos:
     $ inventario.append("anotacoes_tecnicas")
     "Você salva suas anotações, fecha o notebook e sente que tem base para os desafios dos próximos dias."
     call im_intermissao(5) from _im_saude_s5
+    $ time_at_least(18, 0)
     $ set_available('all')
     play music music_home_reflecting fadein 1.3
     scene bg quarto_noite

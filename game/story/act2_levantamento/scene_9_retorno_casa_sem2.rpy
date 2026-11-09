@@ -1,6 +1,7 @@
 label scene_9_retorno_casa_sem2:
     # Tempo livre da semana 2 (fim da tarde do dia da entrevista).
     call im_intermissao(2) from _im_saude_s2
+    $ time_at_least(18, 0)
     $ set_available('all')
 
     $ game_hour = 21
@@ -24,7 +25,7 @@ label scene_9_retorno_casa_sem2:
     $ advance_minutes(10)
 
     "{i}Já no seu quarto, você coloca a mochila sobre a cama, abre o notebook e revisa cada anotação feita ao longo do dia.{/i}"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.7
 
     "Você lê atentamente:\n• Problemas enfrentados no sistema atual\n• Demandas prioritárias da [NOME_DOUTORA_1] e da [NOME_DOUTORA_2]\n• Dilema entre relatórios e notificações\n• Sugestões de melhoria e integrações necessárias"

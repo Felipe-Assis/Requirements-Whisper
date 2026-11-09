@@ -320,8 +320,10 @@ testsuite intermissoes:
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
-        advance until screen "im_mapa"
+        advance until screen "im_interior"
         assert eval (game_hour, game_minute) == (16, 0) and im_minutos == 150
+        click id "im_interior_mapa"
+        pause until screen "im_mapa"
         # Transições desligadas: só o cartão de texto, também pulável.
         $ _preferences.transitions = 0
         click "Casarão amarelo"
@@ -330,8 +332,10 @@ testsuite intermissoes:
         pause until screen "im_transicao" timeout 5
         assert eval IM_DIAG.telas[-1] == "cartao"
         click pos (960, 540)
-        advance until screen "im_mapa"
+        advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
+        click id "im_interior_mapa"
+        pause until screen "im_mapa"
         # Encerrar = ir para casa: cartão do trajeto, sem gastar tempo livre.
         click id "im_encerrar"
         pause until screen "im_transicao" timeout 5
@@ -354,8 +358,10 @@ testsuite intermissoes:
         advance until screen "im_mapa"
         assert eval renpy.get_screen("im_mapa").scope["lista"]
         click "Conversar com Kauã"
-        advance until screen "im_mapa"
+        advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
+        click id "im_interior_mapa"
+        pause until screen "im_mapa"
         # A volta para casa (marcador + metrô) fecha sozinha em ~3 s.
         click id "im_encerrar"
         pause until screen "im_resumo" timeout 10

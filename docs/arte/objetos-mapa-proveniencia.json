@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-09",
+  "assets": [
+    {
+      "path": "game/images/mapa/cidade_noite.png",
+      "sha256": "784e76cb8ff5a8a26be43543e7b5220ee0c8c4c91127c296562702bb533d0103",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-bb448633-39d5-44e2-95eb-d2c7f96e2305.png",
+      "description": "Variação noturna da cidade canônica; manter câmera, geometria, lotes, estradas e costa. Somente luz azul noturna e janelas quentes; sem texto/UI.",
+      "generation": "Codex image_gen"
+    },
+    {
+      "path": "game/images/mapa/cidade_tarde.png",
+      "sha256": "5326e39a45ccb5d6877c3f1f120813bd771c39e764587bb5a4ab7af265a40131",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-384390bd-5fe8-4add-9af3-8be490fb33e8.png",
+      "description": "Variação da cidade canônica no fim de tarde; manter geografia, câmera e lotes. Sol dourado baixo, sombras longas, sem novos prédios.",
+      "generation": "Codex image_gen"
+    },
+    {
+      "path": "game/images/evolucao/objetos/garrafinha.png",
+      "sha256": "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-971823ad-ef09-45d2-83c6-457aef841069.png",
+      "description": "Garrafa de água azul transparente, referência do objeto antigo e estilo pintado do laptop doador; isolada em fundo transparente, sem logotipo.",
+      "generation": "Codex image_gen"
+    },
+    {
+      "path": "game/images/evolucao/objetos/caneta.png",
+      "sha256": "806c09da464f6d4c52b38b301bc2a720d15fd839238d7f9ee63866944c50d202",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-8be1e6f2-f79b-4122-9ed2-b60b67095ee8.png",
+      "description": "Caneta esferográfica azul pintada; manter desenho e remover halo difuso na edição. Resultado ainda apresenta halo leve, usado como detalhe ilustrado, não recorte sobre mesa.",
+      "generation": "Codex image_gen"
+    },
+    {
+      "path": "game/images/evolucao/objetos/notebook.png",
+      "sha256": "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
+      "source": "X:/dev-tmp/requirements-whisper/campanha-completa/worktree/images/objects/laptop.png",
+      "description": "Reuso byte-idêntico; escala/enquadramento próprios no motor.",
+      "generation": "Reuso doador (geração documentada no doador)"
+    },
+    {
+      "path": "game/images/evolucao/objetos/bloco_de_notas.png",
+      "sha256": "7c5c8d37febc98d4a7db499f3a2b685a72404801e9a0d9dedd601282495fef12",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3e3bdb2b-2786-41ed-a9a1-b8124a5e06ab.png",
+      "description": "Caderno fechado azul-petróleo, capa com textura e marcadores lavanda. Referência de materiais do caderno do doador; novo sprite isolado com margem transparente. Gerado após revisão detectar fundo retangular opaco na arte doadora.",
+      "generation": "Codex image_gen"
+    },
+    {
+      "path": "game/images/evolucao/objetos/celular.png",
+      "sha256": "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff",
+      "source": "X:/dev-tmp/requirements-whisper/campanha-completa/worktree/images/objects/phone.png",
+      "description": "Reuso byte-idêntico; celular em suporte ilustrado.",
+      "generation": "Reuso doador (geração documentada no doador)"
+    },
+    {
+      "path": "game/images/evolucao/ui/dialogue_frame.png",
+      "sha256": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502",
+      "source": "X:/dev-tmp/requirements-whisper/campanha-completa/worktree/images/ui/dialogue_frame.png",
+      "description": "Reuso byte-idêntico; Frame/Crop no motor preservam margens, nome e menu rápido.",
+      "generation": "Reuso doador (geração documentada no doador)"
+    }
+  ]
+}

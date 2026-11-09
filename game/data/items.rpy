@@ -13,22 +13,22 @@ image item armario_idle = Transform("items/armario.png", xysize=(128, 128))
 image item armario_hover = Transform("items/armario.png", xysize=(128, 128))
 
 # Bloco de notas
-image item bloco_de_notas = Transform("items/bloco_de_notas.png", zoom=0.35)
-image item bloco_de_notas_small = Transform("items/bloco_de_notas.png", zoom=0.2)
-image item bloco_de_notas_idle = Transform("items/bloco_de_notas.png", xysize=(128, 128))
-image item bloco_de_notas_hover = Transform("items/bloco_de_notas.png", xysize=(128, 128))
+image item bloco_de_notas = Transform("images/evolucao/objetos/bloco_de_notas.png", xysize=(440, 440), fit="contain")
+image item bloco_de_notas_small = Transform("images/evolucao/objetos/bloco_de_notas.png", xysize=(220, 220), fit="contain")
+image item bloco_de_notas_idle = Transform("images/evolucao/objetos/bloco_de_notas.png", xysize=(128, 128), fit="contain")
+image item bloco_de_notas_hover = Transform("images/evolucao/objetos/bloco_de_notas.png", xysize=(128, 128), fit="contain")
 
 # Caneta
-image item caneta = Transform("items/caneta.png", zoom=0.35)
-image item caneta_small = Transform("items/caneta.png", zoom=0.2)
-image item caneta_idle = Transform("items/caneta.png", xysize=(128, 128))
-image item caneta_hover = Transform("items/caneta.png", xysize=(128, 128))
+image item caneta = Transform("images/evolucao/objetos/caneta.png", xysize=(440, 440), fit="contain")
+image item caneta_small = Transform("images/evolucao/objetos/caneta.png", xysize=(220, 220), fit="contain")
+image item caneta_idle = Transform("images/evolucao/objetos/caneta.png", xysize=(128, 128), fit="contain")
+image item caneta_hover = Transform("images/evolucao/objetos/caneta.png", xysize=(128, 128), fit="contain")
 
 # Celular
-image item celular = Transform("items/celular.png", zoom=0.35)
-image item celular_small = Transform("items/celular.png", zoom=0.2)
-image item celular_idle = Transform("items/celular.png", xysize=(128, 128))
-image item celular_hover = Transform("items/celular.png", xysize=(128, 128))
+image item celular = Transform("images/evolucao/objetos/celular.png", xysize=(440, 440), fit="contain")
+image item celular_small = Transform("images/evolucao/objetos/celular.png", xysize=(220, 220), fit="contain")
+image item celular_idle = Transform("images/evolucao/objetos/celular.png", xysize=(128, 128), fit="contain")
+image item celular_hover = Transform("images/evolucao/objetos/celular.png", xysize=(128, 128), fit="contain")
 
 # Mochila (ícone principal do inventário)
 image mochila = "items/mochila.png"
@@ -57,26 +57,26 @@ image item mochila_com_notebook_hover = Transform("items/mochila_com_notebook.pn
 
 
 # Notebook fechado
-image item notebook = Transform("items/notebook_fechado.png", zoom=0.35)
-image item notebook_idle = Transform("items/notebook_fechado.png", xysize=(128, 128))
-image item notebook_hover = Transform("items/notebook_aberto.png", xysize=(128, 128))
+image item notebook = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
+image item notebook_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
 
 
 # Notebook aberto
-image item notebook_aberto = Transform("items/notebook_aberto.png", zoom=0.35)
-image item notebook_aberto_small = Transform("items/notebook_aberto.png", zoom=0.2)
-image item notebook_aberto_idle = Transform("items/notebook_aberto.png", xysize=(128, 128))
-image item notebook_aberto_hover = Transform("items/notebook_aberto.png", xysize=(128, 128))
+image item notebook_aberto = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
+image item notebook_aberto_small = Transform("images/evolucao/objetos/notebook.png", xysize=(220, 220), fit="contain")
+image item notebook_aberto_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook_aberto_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
 
 # Notebook fechado
-image item notebook_fechado = Transform("items/notebook_fechado.png", zoom=0.35)
-image item notebook_fechado_small = Transform("items/notebook_fechado.png", zoom=0.2)
-image item notebook_fechado_idle = Transform("items/notebook_fechado.png", xysize=(128, 128))
-image item notebook_fechado_hover = Transform("items/notebook_fechado.png", xysize=(128, 128))
+image item notebook_fechado = Transform("images/evolucao/objetos/notebook.png", xysize=(440, 440), fit="contain")
+image item notebook_fechado_small = Transform("images/evolucao/objetos/notebook.png", xysize=(220, 220), fit="contain")
+image item notebook_fechado_idle = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
+image item notebook_fechado_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
 
 
 # Garrafinha
-image item garrafinha = Transform("items/garrafinha.png", zoom=0.35)
-image item garrafinha_small = Transform("items/garrafinha.png", zoom=0.2)
-image item garrafinha_idle = Transform("items/garrafinha.png", xysize=(128, 128))
-image item garrafinha_hover = Transform("items/garrafinha.png", xysize=(128, 128))
+image item garrafinha = Transform("images/evolucao/objetos/garrafinha.png", xysize=(440, 440), fit="contain")
+image item garrafinha_small = Transform("images/evolucao/objetos/garrafinha.png", xysize=(220, 220), fit="contain")
+image item garrafinha_idle = Transform("images/evolucao/objetos/garrafinha.png", xysize=(128, 128), fit="contain")
+image item garrafinha_hover = Transform("images/evolucao/objetos/garrafinha.png", xysize=(128, 128), fit="contain")

@@ -165,19 +165,20 @@ label im_saude_fio_developer_ai_1:
 
 label im_saude_fio_developer_ai_2:
     # IA e palavra vaga
-    show developer_ai concentrated at center_zoom
+    show developer_ai retorno at center_zoom
+    "{i}A jaqueta jeans está aberta sobre a camiseta ocre. [NOME_DEVELOPER_AI] puxa uma cadeira para mostrar o teste que fez.{/i}"
     developer_ai "Fiz um teste ontem à noite. Pedi para um assistente de IA revisar uns requisitos de exemplo."
     developer_ai "Coloquei de propósito: 'O sistema deve ser rápido'. Queria ver se ela reclamava."
-    show developer_ai thinking
+    show developer_ai retorno
     developer_ai "Ela respondeu: 'Ótimo requisito! Claro e objetivo.'"
     menu (tipo="conversa"):
         "Perguntar o que estava errado na frase":
-            show developer_ai concentrated
+            show developer_ai retorno
             developer_ai "Rápido para quem? Fazendo o quê? Em quantos segundos? Ninguém consegue testar 'rápido'."
         "Perguntar se ele desistiu da IA por isso":
-            show developer_ai positive
+            show developer_ai retorno
             developer_ai "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora."
-    show developer_ai positive
+    show developer_ai retorno
     developer_ai "Ela concorda com tudo. Parece eu no primeiro mês."
     developer_ai "A ferramenta ajuda. Mas quem sabe o que perguntar ainda é a gente."
     hide developer_ai
@@ -228,18 +229,19 @@ label im_saude_fio_developer_coding_1:
 
 label im_saude_fio_developer_coding_2:
     # A sexta-feira
-    show developer_coding serious at center_zoom
+    show developer_coding retorno at center_zoom
+    "{i}De cardigã azul-petróleo e camisa clara, [NOME_DEVELOPER_CODING] apoia a caneca e retoma uma história de outro emprego.{/i}"
     developer_coding "Todo mundo aqui já me ouviu dizer 'nada de deploy na sexta à noite'. Sabe de onde veio?"
     developer_coding "Emprego antigo. Sistema de uma rede de farmácias. Sexta, oito da noite, uma mudança 'pequena' no cálculo de desconto."
-    show developer_coding thinking
+    show developer_coding retorno
     developer_coding "Às nove, nenhuma farmácia fechava venda. Às dez, o gerente que aprovou estava num casamento, sem celular."
     developer_coding "Passamos o fim de semana inteiro tentando voltar a versão. Ninguém tinha ensaiado a volta."
     menu (tipo="conversa"):
         "Perguntar o que mudou depois disso":
-            show developer_coding neutral
+            show developer_coding retorno
             developer_coding "Deploy de manhã, com gente acordada, e um jeito testado de desfazer. Parece óbvio. Só ficou óbvio depois."
         "Perguntar se ele ficou com medo de deploy":
-            show developer_coding neutral
+            show developer_coding retorno
             developer_coding "Medo, não. Respeito. Deploy é a hora em que o código encontra gente de verdade."
     developer_coding "Desde então, sexta à noite eu só faço risoto."
     hide developer_coding
@@ -289,15 +291,16 @@ label im_saude_fio_developer_management_1:
 
 label im_saude_fio_developer_management_2:
     # O quadro
-    show developer_management serious at center_zoom
+    show developer_management retorno at center_zoom
+    "{i}Hoje [NOME_DEVELOPER_MANAGEMENT] trocou a camiseta listrada por uma camisa verde com bolso. A prancheta continua junto dele.{/i}"
     "{i}[NOME_DEVELOPER_MANAGEMENT] mostra no celular o quadro da equipe. Cada pessoa tem uma linha. Na coluna 'Fazendo', nunca há mais de dois cartões.{/i}"
     developer_management "Já reparou na regra? Dois cartões em andamento por pessoa. Nem um a mais."
     menu (tipo="conversa"):
         "Perguntar se isso não deixa a equipe mais lenta":
-            show developer_management thinking
+            show developer_management retorno
             developer_management "Parece. Mas faz as coisas terminarem. Quando eu deixava cada um com seis, tinha trinta cartões em andamento e nenhum pronto na sexta."
         "Perguntar o que acontece quando chega algo urgente":
-            show developer_management thinking
+            show developer_management retorno
             developer_management "Alguém para um cartão e escreve por quê. Urgência que não tira nada do lugar não é urgência, é acúmulo."
     developer_management "Se tudo está em andamento, nada está pronto."
     developer_management "E cartão parado tem nome: é bloqueio. Bloqueio a gente fala na hora, não na reunião da semana que vem."
@@ -348,22 +351,23 @@ label im_saude_fio_developer_quality_1:
 
 label im_saude_fio_developer_quality_2:
     # O pudim
-    show developer_quality positive at center_zoom
+    show developer_quality retorno at center_zoom
+    "{i}[NOME_DEVELOPER_QUALITY] chega com um cardigã terracota sobre a blusa clara e o caderno de sempre debaixo do braço.{/i}"
     developer_quality "Você já sabe da tradição? Quem conta o melhor bug do mês ganha pudim. Feito por mim."
     developer_quality "E o recorde ainda é meu. Quer ouvir?"
     "{i}Ela não espera resposta.{/i}"
     developer_quality "Um sistema de agendamento aceitou consulta no dia 30 de fevereiro. Por dois anos."
-    show developer_quality thinking
+    show developer_quality retorno
     developer_quality "Os pacientes recebiam a confirmação, apareciam no dia 2 de março, e ninguém tinha a consulta marcada."
     menu (tipo="conversa"):
         "Perguntar como ninguém percebeu por dois anos":
-            show developer_quality serious
+            show developer_quality retorno
             developer_quality "Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que o usuário digitasse."
         "Perguntar como ela achou o erro":
-            show developer_quality serious
+            show developer_quality retorno
             developer_quality "Lendo a regra de data. Ela dizia 'dia entre 1 e 31'. Só isso. Mais nada."
     developer_quality "Ninguém tinha escrito que não podia."
-    show developer_quality positive
+    show developer_quality retorno
     developer_quality "Se você achar um melhor, o pudim é seu. Mas eu aviso: a régua está alta."
     hide developer_quality
     return
@@ -412,15 +416,16 @@ label im_saude_fio_developer_project_1:
 
 label im_saude_fio_developer_project_2:
     # Versionar o histórico
-    show developer_project serious at center_zoom
+    show developer_project retorno at center_zoom
+    "{i}[NOME_DEVELOPER_PROJECT] afrouxa o blazer azul-marinho e mostra uma anotação no celular.{/i}"
     developer_project "Pergunta. Se a médica corrige o peso do paciente, o que o sistema faz com o peso antigo?"
     menu (tipo="conversa"):
         "Responder que troca pelo valor novo":
             developer_project "É o que quase todo sistema faz. E é o erro."
         "Responder que guarda os dois":
-            show developer_project confident
+            show developer_project retorno
             developer_project "Isso. Guarda os dois, com data e com quem mudou."
-    show developer_project serious
+    show developer_project retorno
     developer_project "Prontuário não se sobrescreve. Cada mudança vira uma versão nova. A antiga continua lá."
     developer_project "Se alguém perguntar daqui a um ano 'o que a médica sabia naquele dia?', a resposta tem que existir."
     developer_project "Em prontuário, apagar é mentir sobre o passado."
@@ -472,16 +477,17 @@ label im_saude_fio_developer_security_1:
 
 label im_saude_fio_developer_security_2:
     # O bonsai
-    show developer_security thinking at center_zoom
+    show developer_security retorno at center_zoom
+    "{i}O colete de bolsos está aberto sobre a camiseta cinza. [NOME_DEVELOPER_SECURITY] pega o celular para mostrar uma foto.{/i}"
     "{i}[NOME_DEVELOPER_SECURITY] mostra no celular a foto de um bonsai pequeno, com uma tesoura minúscula ao lado. Fica na mesa dele, lá em cima.{/i}"
     developer_security "Doze anos. Era do meu avô."
     developer_security "Toda semana eu tiro um ou dois galhos. Se eu esqueço um mês, ele cresce torto e não volta mais."
     menu (tipo="conversa"):
         "Perguntar se dá para comparar com o trabalho dele":
-            show developer_security serious
+            show developer_security retorno
             developer_security "Dá. Permissão de acesso cresce igual. Alguém precisa de acesso por uma semana, e ninguém tira depois."
         "Perguntar se ele não fica com pena de cortar":
-            show developer_security serious
+            show developer_security retorno
             developer_security "No começo, sim. Mas o galho que eu não corto rouba força do resto. Com acesso esquecido é a mesma coisa."
     developer_security "Permissão é igual galho: se ninguém poda, cresce para onde não devia."
     developer_security "Cada pessoa com o mínimo que precisa para o trabalho dela. Nem um galho a mais."
@@ -552,17 +558,18 @@ label im_saude_fio_developer_test_2:
 
 label im_saude_fio_developer_test_3:
     # Quem quebra
-    show developer_test enthusiastic at center_zoom
+    show developer_test retorno at center_zoom
+    "{i}De moletom aberto e jeans, [NOME_DEVELOPER_TEST] já está com o celular na mão, pronto para inventar outro teste.{/i}"
     developer_test "Quer saber meu teste favorito? Idade: duzentos anos."
     developer_test "CPF com letras. Nome com emoji. Data de nascimento no ano que vem. Colar um texto de três páginas no campo 'telefone'."
     menu (tipo="conversa"):
         "Perguntar se alguém de verdade faria isso":
-            show developer_test confident
+            show developer_test retorno
             developer_test "Faria! Não de propósito. A pessoa cola o que estava na área de transferência. O gato pisa no teclado."
         "Perguntar se ele não está procurando problema":
-            show developer_test confident
+            show developer_test retorno
             developer_test "Estou! É exatamente isso. Melhor eu achar agora do que a médica achar com o paciente na frente dela."
-    show developer_test thinking
+    show developer_test retorno
     developer_test "O caminho feliz todo mundo testa. Eu fico com o caminho bagunçado."
     developer_test "Usuário não lê manual. Usuário aperta tudo."
     hide developer_test
@@ -609,7 +616,8 @@ label im_saude_fio_doutora_2_2:
 
 label im_saude_fio_doutora_2_3:
     # A tela verdinha
-    show doutora_2 neutral at center_zoom
+    show doutora_2 retorno at center_zoom
+    "{i}Sem o jaleco, de camisa azul-clara, [NOME_DOUTORA_2] aproveita a pausa fora das consultas para rever os avisos da tela com você.{/i}"
     doutora_2 "Lembra quando eu pedi a tela verdinha, de brincadeira? Tenho um lado sério dessa piada."
     doutora_2 "O Dr. Paulo, aqui do Instituto, é daltônico. Vermelho e verde, para ele, são quase a mesma cor."
     doutora_2 "No sistema antigo, paciente atrasado ficava com o nome em vermelho. Só isso. Nenhum texto."

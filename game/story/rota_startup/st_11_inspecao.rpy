@@ -85,6 +85,7 @@ label st_11_inspecao:
             st_qualidade "Primeira pergunta: falta alguma coisa? Falta a confirmação, o cancelamento e o total. Então é ausente."
 
     "{i}A nova versão ocupa três linhas: pedir confirmação; se a pessoa confirmar, tirar o gasto e recalcular o total; se cancelar, manter tudo como estava.{/i}"
+    call vn_reacao_startup from _vn_startup_cancelamento
     $ advance_minutes(25)
 
     "\"RF08: Gastos excluídos ficam guardados para sempre para métricas.\""

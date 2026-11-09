@@ -45,6 +45,7 @@ testsuite inspecao:
             ts._test.timeout = 60
             _preferences.text_cps = 0
             _preferences.transitions = 0
+            renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -85,11 +86,11 @@ testsuite inspecao:
         pause 0.3
         screenshot rw_insp.cap("escrita_campo1_vazio", maior)
         type "A estudante pode corrigir o valor de um gasto."
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval escrita_atual.get("req")
         pause 0.3
         screenshot rw_insp.cap("escrita_campo2_vazio", maior)
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         pause 0.3
         screenshot rw_insp.cap("escrita_revisao_curta", maior)
@@ -100,11 +101,11 @@ testsuite inspecao:
         advance until screen "escrita_input"
         pause 0.3
         screenshot rw_insp.cap("escrita_campo1_longo", maior)
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until eval renpy.get_widget("escrita_input", "input") is not None and renpy.get_widget("escrita_input", "input").content.startswith("Dado")
         pause 0.3
         screenshot rw_insp.cap("escrita_campo2_longo", maior)
-        keysym "K_RETURN"
+        click id "escrita_avancar"
         pause until screen "escrita_revisao"
         click id "escrita_marca_0"
         click id "escrita_marca_1"
@@ -119,17 +120,21 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Jump("rw_insp_plano")
-        advance until screen "choice"
+        advance until screen "planejamento_quadro"
         pause 0.3
         screenshot rw_insp.cap("plano_inicio", maior)
-        click "Adicionar: Medalhas"
-        pause until "Retirar: Medalhas"
-        click "Adicionar: Confirmar"
-        pause until "Conferir este plano"
+        keysym "alt_K_DOWN"
+        keysym "K_LALT"
+        click id "planejamento_item_2"
+        pause until eval planejamento_sel == [2]
+        keysym "alt_K_UP"
+        keysym "K_LALT"
+        click id "planejamento_item_0"
+        pause until eval len(planejamento_sel) == 2
         pause 0.3
         screenshot rw_insp.cap("plano_cheio", maior)
-        click "Conferir este plano"
-        pause until screen "say"
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         pause 0.3
         screenshot rw_insp.cap("plano_resultado", maior)
 

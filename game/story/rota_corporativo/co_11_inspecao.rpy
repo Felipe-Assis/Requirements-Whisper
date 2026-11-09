@@ -122,6 +122,7 @@ label co_11_inspecao:
     show co_qualidade neutral at right_zoom
     with dissolve
     co_qualidade "Registrado. RF-03 ganha uma exceção com dona, motivo e data. Agora as duas regras falam a mesma língua."
+    call vn_reacao_corporativo from _vn_corporativo_regra
 
     $ advance_minutes(30)
     show co_qualidade thinking at right_zoom

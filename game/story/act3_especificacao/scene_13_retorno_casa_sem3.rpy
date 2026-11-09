@@ -1,6 +1,7 @@
 label scene_13_retorno_casa_sem3:
     # Tempo livre da semana 3 (sexta, 15h; a especificação foi na véspera).
     call im_intermissao(3) from _im_saude_s3
+    $ time_at_least(18, 0)
     $ set_available('all')
 
     play music music_streets_focused fadein 1.0
@@ -17,7 +18,7 @@ label scene_13_retorno_casa_sem3:
     $ advance_minutes(20)
 
     "{i}De volta ao seu quarto, você larga a mochila e liga o notebook para revisar o documento finalizado durante o expediente.{/i}"
-    show item notebook_fechado as notebook at center_zoom
+    show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.6
 
     "Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:"

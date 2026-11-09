@@ -19,14 +19,15 @@ init python:
 # --- TELA DE CHAT ---
 screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="images/characters/developer_requirements/portrait.png"):
     modal True
+    zorder 120
 
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
     $ tam = 28 if maior else 22
     $ pode_enviar = (not is_waiting and user_input.strip() != "")
 
-    # Dreno na MAIN thread: tica só enquanto o chat está aberto; aplica a
-    # resposta publicada pela worker thread em store.pending_response.
+    # O resultado da thread só entra no histórico na interação principal,
+    # depois de conferir o contato e a requisição que abriram a conversa.
     timer 0.1 repeat True action Function(drain_pending_response)
 
     add Solid("#000000b0")
@@ -48,10 +49,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     yalign 0.5
                     spacing 2
                     text "[char_name]" style "nb_titulo" size 36
-                    if chat_is_offline(amigo_selecionado):
-                        text _("Bate-papo · respostas roteirizadas, sem internet") style "nb_dica"
-                    else:
-                        text _("Bate-papo") style "nb_dica"
+                    text chat_mode_status style "nb_dica" size 20 xmaximum 620
+                    text chat_contexto_resumo() style "nb_dica" size 20 xmaximum 620
                 textbutton _("Fechar"):
                     style "nb_botao"
                     xalign 1.0
@@ -76,7 +75,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     if not chat_history:
                         text _("Nenhuma mensagem ainda. Escreva abaixo e tecle Enter.") style "nb_texto" size tam color "#c0c8d0"
                     # Autor escrito acima de cada balão; lado e cor só reforçam.
-                    for autor, msg in chat_history:
+                    for indice, (autor, msg) in enumerate(chat_history):
                         if autor == "user":
                             vbox:
                                 xalign 1.0
@@ -84,7 +83,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                 text _("Você") style "chat_autor_text" xalign 1.0
                                 frame:
                                     style "user_msg_frame"
-                                    text "[msg]" style "nb_texto" size tam
+                                    text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
                         else:
                             vbox:
                                 xalign 0.0
@@ -92,10 +91,17 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                 text "[char_name]" style "chat_autor_text"
                                 frame:
                                     style "assistant_msg_frame"
-                                    text "[msg]" style "nb_texto" size tam
+                                    text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
 
             if is_waiting:
-                text _("[char_name] está digitando...") style "nb_dica" size tam
+                hbox:
+                    spacing 18
+                    text _("[char_name] está digitando...") style "nb_dica" size tam yalign 0.5
+                    textbutton _("Usar resposta local"):
+                        style "nb_botao"
+                        text_size 22
+                        id "chat_usar_local"
+                        action Function(chat_usar_resposta_local)
             else:
                 null height (tam + 6)
 
@@ -125,7 +131,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     sensitive pode_enviar
                     action Function(send_and_update_chat, user_input)
 
-            text _("Enter envia · Esc ou Fechar volta para a cena."):
+            text _("Histórico salvo por contato · Enter envia · Esc volta para a cena."):
                 style "nb_dica"
 
     key "K_RETURN" action If(pode_enviar, Function(send_and_update_chat, user_input))
@@ -134,9 +140,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 # --- LABEL EXEMPLO DE USO ---
 # --- LABEL GENÉRICO DE CHAT ---
 label chat_amigo:
-    $ chat_history = []
-    $ pending_response = None   # descarta resposta tardia de uma conversa anterior
-    $ is_waiting = False
+    $ chat_abrir(amigo_selecionado)
     python:
         # Busca os dados do amigo selecionado
         amigo_info = AMIGOS_DATA.get(amigo_selecionado, None)
@@ -157,5 +161,6 @@ label chat_amigo:
             renpy.store.current_assistant_id = "asst_default"
     "Você decide conversar com [char_name]."
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
+    $ chat_fechar()
     "Você fecha o app de conversas."
     return

@@ -19,3 +19,15 @@ init python:
         total = store.game_hour * 60 + store.game_minute + minutes
         store.game_hour = (total // 60) % 24
         store.game_minute = total % 60
+
+    def time_period(hour=None):
+        h = store.game_hour if hour is None else hour
+        if h < 6 or h >= 18:
+            return "noite"
+        return "manha" if h < 12 else "tarde"
+
+    def time_at_least(hour, minute=0):
+        # Uma retomada narrativa pode pular o resto do expediente, sem
+        # cobrar esse intervalo do bloco de escolhas nem atrasar o relógio.
+        if (store.game_hour, store.game_minute) < (hour, minute):
+            set_time(hour, minute)

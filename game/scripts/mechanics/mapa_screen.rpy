@@ -51,9 +51,13 @@ init python:
 
     def im_mapa_base():
         """Camada 1: a base ilustrada ou o fundo provisório com os bairros."""
-        base = _im_img(MAPA_CIDADE.get("base"))
+        variante = {"manha": MAPA_CIDADE.get("base"),
+                    "tarde": "images/mapa/cidade_tarde.png",
+                    "noite": "images/mapa/cidade_noite.png"}[time_period()]
+        base = _im_img(variante) or _im_img(MAPA_CIDADE.get("base"))
         if base:
-            return Transform(base, xysize=(config.screen_width, config.screen_height))
+            matriz = None if _im_img(variante) else im_mapa_luz()
+            return Transform(base, xysize=(config.screen_width, config.screen_height), matrixcolor=matriz)
         s = _im_escala()
         f = Fixed(xysize=(config.screen_width, config.screen_height))
         f.add(Solid("#2f3d35"))
@@ -63,7 +67,17 @@ init python:
         for b in MAPA_BAIRROS.values():
             f.add(Text(__(b["nome"]).upper(), size=20, color="#ffffff55", bold=True,
                        xpos=int(b["pos"][0] * s), ypos=int(b["pos"][1] * s), xanchor=0.5, yanchor=0.5))
-        return f
+        return Transform(f, matrixcolor=im_mapa_luz())
+
+    def im_mapa_luz():
+        if time_period() == "noite":
+            return TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)
+        if time_period() == "tarde":
+            return TintMatrix("#ffe2b8") * BrightnessMatrix(0.02)
+        return None
+
+    def im_predio_imagem(cx):
+        return Transform(cx["img"], zoom=cx["zoom"], matrixcolor=im_mapa_luz())
 
     def im_voce_disp():
         img = _im_img(MAPA_CIDADE.get("voce"))
@@ -261,14 +275,14 @@ init python:
         # Desenho: apagados primeiro (por y), depois os focáveis na ordem de foco.
         apagados = sorted([l for l in lugares.values() if not l["focavel"]], key=lambda l: l["cx"]["y"])
         focaveis = [lugares[lid] for lid in ordem if lid in lugares]
-        noite = bool(d) and d["inicio"][0] >= 18
-        barra = __("Mapa da cidade · Semana {s} · {dia} · {hora} · Tempo livre: faltam {m} min · {energia}").format(
+        periodo = time_period()
+        barra = __("Mapa da cidade · Semana {s} · {dia} · {hora} · {periodo} · Faltam {m} min").format(
             s=semana, dia=__(d.get("dia", "")), hora=im_hora_texto((store.game_hour, store.game_minute)),
-            m=store.im_minutos, energia=energia_hud_texto())
+            m=store.im_minutos, periodo=__(dict(manha="Manhã", tarde="Tarde", noite="Noite")[periodo]))
         if lugar_voce:
             barra += " · " + __("Você está em: {lugar}").format(lugar=__(MAPA_LUGARES[lugar_voce]["nome"]))
         return {"lugares": lugares, "apagados": apagados, "focaveis": focaveis, "barra": barra,
-                "noite": noite, "voce": lugar_voce}
+                "noite": periodo == "noite", "periodo": periodo, "voce": lugar_voce}
 
     def im_foco_inicial(semana, rota=None):
         """Lugar do jogador; senão o primeiro lugar com ação."""
@@ -424,9 +438,6 @@ transform im_apagado:
     matrixcolor SaturationMatrix(0.0) * BrightnessMatrix(-0.2)
     alpha 0.6
 
-transform im_noite:
-    matrixcolor TintMatrix("#aab8ff") * BrightnessMatrix(-0.12)
-
 transform im_voce_bob:
     yoffset 0
     ease 0.8 yoffset -4
@@ -469,12 +480,14 @@ screen im_mapa(semana):
         style "im_barra"
         xfill True
         ypos 0
-        text est["barra"] style "im_barra_text" id "im_mapa_barra"
+        padding (180, 14)
+        text est["barra"] style "im_barra_text" size 21 xmaximum 1430 id "im_mapa_barra"
 
     # Relógio e energia sempre à vista no mapa, como no resto do jogo.
     if show_clock:
         use relogio_caixa
     use energia_caixa
+    use inventory_button
 
     hbox:
         xpos 24 ypos IM_RODAPE + 10
@@ -498,9 +511,6 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
     # Camadas do mapa. interativo=False: só desenho (tela de deslocamento).
     fixed:
         xysize (config.screen_width, config.screen_height)
-        if est["noite"]:
-            at im_noite
-
         add im_mapa_base()
 
         # Sprites: apagados (de outras rotas) e depois os da rota.
@@ -511,7 +521,7 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
                 xysize (cx["w"], cx["h"])
                 at im_apagado
                 if cx["img"]:
-                    add Transform(cx["img"], zoom=cx["zoom"])
+                    add im_predio_imagem(cx)
                 else:
                     add Solid("#3c4b57")
 
@@ -520,6 +530,7 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
             if interativo and aberto is None:
                 button:
                     style "im_lugar"
+                    id ("im_lugar_" + lg["id"])
                     pos (cx["x"], cx["y"]) anchor (0.5, 1.0)
                     xysize (cx["w"], cx["h"])
                     selected foco == lg["id"]
@@ -572,11 +583,11 @@ screen im_lugar_desenho(lg):
     $ cx = lg["cx"]
     if cx["img"]:
         if lg["estado_lugar"] == "fechado":
-            add Transform(cx["img"], zoom=cx["zoom"]) at im_fechado
+            add im_predio_imagem(cx) at im_fechado
         elif lg["pessoas"] and im_transicoes_ligadas():
-            add Transform(cx["img"], zoom=cx["zoom"]) at im_brilho
+            add im_predio_imagem(cx) at im_brilho
         else:
-            add Transform(cx["img"], zoom=cx["zoom"])
+            add im_predio_imagem(cx)
     else:
         vbox:
             align (0.5, 0.5)
@@ -637,7 +648,7 @@ screen im_balao(lg, expandido):
             xanchor 0.5 yanchor 0.5
 
 
-screen im_painel_conteudo(lg, focar=True):
+screen im_painel_conteudo(lg, focar=True, entrar=True):
     # Salas, pessoas e ações de um lugar (painel e modo lista).
     $ alvo_foco = im_primeira_acao(lg) if focar else None
     vbox:
@@ -666,6 +677,12 @@ screen im_painel_conteudo(lg, focar=True):
             if sala["estado"] != "aberto":
                 text sala["motivo"] style "nb_dica"
             else:
+                if entrar:
+                    textbutton _("Entrar e explorar"):
+                        style "im_acao"
+                        id ("im_entrar_" + sala["id"])
+                        action Return(("visitar", sala["id"]))
+                        sensitive im_visita_disponivel(sala["id"], im_semana_atual)
                 if not sala["gente"]:
                     text _("Ninguém agora.") style "nb_dica" size 18
                 for p in sala["gente"]:
@@ -681,6 +698,7 @@ screen im_painel_conteudo(lg, focar=True):
                 for o in sala["ops"]:
                     button:
                         style "im_acao"
+                        id ("im_acao_" + o["poi"] + "_" + o["acao"] + "_" + str(o["alvo"]))
                         sensitive o["ok"]
                         action Return(o["valor"])
                         default_focus (alvo_foco is not None and o["valor"] == alvo_foco)
@@ -690,8 +708,8 @@ screen im_painel_conteudo(lg, focar=True):
                             if im_icone(MAPA_ICONE_ACAO.get(o["acao"], "")):
                                 add im_icone(MAPA_ICONE_ACAO[o["acao"]], 32) yalign 0.5
                             vbox:
-                                text o["rotulo"] style "im_acao_text"
-                                text o["detalhe"] style "im_acao_detalhe"
+                                text o["rotulo"] style "im_acao_text" size (30 if texto_maior_ativo() else 24)
+                                text o["detalhe"] style "im_acao_detalhe" size (26 if texto_maior_ativo() else 20)
                                 if o["motivo"]:
                                     text o["motivo"] style "im_acao_detalhe" color "#ffcf8a"
                                 else:
@@ -833,6 +851,7 @@ screen im_abertura_cartao(semana):
             for linha in info["descontos"]:
                 text linha style "nb_texto" color "#ffcf8a"
             text info["energia"] style "nb_texto"
+            use im_agenda_rotina(semana)
             text _("Escolha onde passar este tempo. Não cabe tudo. Nada aqui é obrigatório para aprender: o que o projeto pede acontece nas cenas.") style "nb_dica" xmaximum 1000
             hbox:
                 spacing 20

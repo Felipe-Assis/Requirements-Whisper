@@ -1,0 +1,324 @@
+{
+  "scanRoot": "X:\\dev-tmp\\requirements-whisper",
+  "destination": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper",
+  "directories": [
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\atlas-integral",
+      "worktrees": [],
+      "rpyFiles": 0,
+      "pngFiles": 3,
+      "markdownFiles": 0
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\atlas-original",
+      "worktrees": [],
+      "rpyFiles": 0,
+      "pngFiles": 0,
+      "markdownFiles": 0
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\campanha-completa",
+      "worktrees": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\campanha-completa\\worktree",
+          "head": "c934289eb9f59f41c167dbdf97abb8cc02fb0e62",
+          "workingChanges": 108
+        }
+      ],
+      "rpyFiles": 58,
+      "pngFiles": 239,
+      "markdownFiles": 31
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\evolucao",
+      "worktrees": [],
+      "rpyFiles": 87,
+      "pngFiles": 198,
+      "markdownFiles": 90
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\evolucao-mundo",
+      "worktrees": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\evolucao-mundo\\worktree",
+          "head": "d76f97b7045993cdc086a742c0cf39dedb046481",
+          "workingChanges": 27
+        }
+      ],
+      "rpyFiles": 172,
+      "pngFiles": 296,
+      "markdownFiles": 66
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\integracao-original",
+      "worktrees": [],
+      "rpyFiles": 0,
+      "pngFiles": 68,
+      "markdownFiles": 0
+    },
+    {
+      "directory": "X:\\dev-tmp\\requirements-whisper\\integracao-rotas",
+      "worktrees": [],
+      "rpyFiles": 0,
+      "pngFiles": 134,
+      "markdownFiles": 0
+    }
+  ],
+  "donorUniqueMedia": [
+    {
+      "path": "images/bg/campus.png",
+      "sha256": "3631e3c1b5af24f70df66529e0e89e75f153c820f65b674da4511877165dd3f5",
+      "bytes": 2538912
+    },
+    {
+      "path": "images/bg/campus_noite.png",
+      "sha256": "988b0fc75be1d2c45aa6a2c4ed97a655753ec420a7caed4aa50718349ddd7a8c",
+      "bytes": 2289260
+    },
+    {
+      "path": "images/bg/cidade_dia.png",
+      "sha256": "cb53e8bfa2c21110e9de50411d2dbc4a29c76600977a8a1755a248327f92e7f5",
+      "bytes": 3353843
+    },
+    {
+      "path": "images/bg/cidade_noite.png",
+      "sha256": "00ac82d1bdf7991a84f9085678218692ebcdabe890862ac9e2f3c5d649e733e4",
+      "bytes": 2653002
+    },
+    {
+      "path": "images/bg/empresa_exterior_manha.png",
+      "sha256": "f388180e6d00c7fd089abddcba774bee5f2e4d383baba981de13742eeb489be8",
+      "bytes": 3563751
+    },
+    {
+      "path": "images/bg/empresa_exterior_noite.png",
+      "sha256": "360d8054936aa84c09693a43d1790e2046410b169e27f107d4be34ad9be3ef1a",
+      "bytes": 2715281
+    },
+    {
+      "path": "images/bg/escritorio_interior_manha.png",
+      "sha256": "3108f0b927d30ba980c758fdc302b6bc3a6a5a16cf5bae065174fe91a1a8133e",
+      "bytes": 3129797
+    },
+    {
+      "path": "images/bg/escritorio_interior_noite.png",
+      "sha256": "e33b8eae08bf8cd0b520a2862e4deae555bc945c2dd845507370412ff904cfbc",
+      "bytes": 2025251
+    },
+    {
+      "path": "images/bg/escritorio_interior_tarde.png",
+      "sha256": "c04541d23f60ed458d206b58b4315cab8bf14cd06deb5d7d7ad00592a3b4a112",
+      "bytes": 3180852
+    },
+    {
+      "path": "images/bg/escritorio_interior_vazio.png",
+      "sha256": "5fb62bdaa8a4a312710df957ca5f29767eb95cc7ae881c085990032bde235d65",
+      "bytes": 3263549
+    },
+    {
+      "path": "images/bg/laboratorio.png",
+      "sha256": "bc85e9a091a4851bb637ab045fb2db60ef10238c65283570369f9db3e96bd80f",
+      "bytes": 2742305
+    },
+    {
+      "path": "images/bg/laboratorio_manha.png",
+      "sha256": "1c0dafc275aa7342374ef123ce7a1893a5cd5fe44112dd14ba9fe3e2ea4a0467",
+      "bytes": 2552104
+    },
+    {
+      "path": "images/bg/oficina.png",
+      "sha256": "d76bdfe2346bc2c0b3f26f4ba48e14bb4c3c1e5348a2b34f7d16564b63e323bf",
+      "bytes": 2821233
+    },
+    {
+      "path": "images/bg/oficina_dia.png",
+      "sha256": "aa88c9c75cb503a4241f574ee94dc940852f38f77b0039a9ee3bc929b721ed67",
+      "bytes": 2731996
+    },
+    {
+      "path": "images/bg/quarto_dia.png",
+      "sha256": "2e17bec6764937c5acf41fab157def435cdb3add9e85576df8152d5eac8f3b5d",
+      "bytes": 2368090
+    },
+    {
+      "path": "images/bg/quarto_ilustrado.png",
+      "sha256": "16d7e10fcb086069b0b8ddf9c8a86f6af0e2c796ebeb06192e3abdd7b322829f",
+      "bytes": 2706400
+    },
+    {
+      "path": "images/bg/quarto_noite.png",
+      "sha256": "e03816addd6d3e8b68bfebc945065d37e704db3ee0d1eb70e9dfdb4bb70f352b",
+      "bytes": 2060192
+    },
+    {
+      "path": "images/bg/startup.png",
+      "sha256": "5053e4d4f2f95e93a6752d13df50e0329e1d11d7cfe2f109b2e00bd3e28c9f7d",
+      "bytes": 2511661
+    },
+    {
+      "path": "images/bg/startup_manha.png",
+      "sha256": "21793f91657bb1c1ee246f3236a53e04954915a40daea8a6c313dadc8641ea44",
+      "bytes": 2612425
+    },
+    {
+      "path": "images/bg/startup_mesa.png",
+      "sha256": "4afc490c24f197c24e4cee008ddb8d1830a0ebadadc839f4a936a97c5d609fb4",
+      "bytes": 2285545
+    },
+    {
+      "path": "images/bg/suporte.png",
+      "sha256": "603518700616e62f32fd91658ce2020c72b7f5be7c44289418dee0e5dfa32886",
+      "bytes": 2356944
+    },
+    {
+      "path": "images/bg/suporte_chuva.png",
+      "sha256": "b833391dfc00a999d9449db9b142e70b0f71cda75eaf0976dc5184b987d14a30",
+      "bytes": 2316514
+    },
+    {
+      "path": "images/bg/suporte_dia.png",
+      "sha256": "d98d8ca56478bf0bb4e6567f96db120950550c6739f7939b4a1ab56c7d439385",
+      "bytes": 2327981
+    },
+    {
+      "path": "images/bg/suporte_manha.png",
+      "sha256": "76d87dcd593233d6469779e0c7c51fcbb65be1eb14e89e6f4fd1a940f1372394",
+      "bytes": 2341295
+    },
+    {
+      "path": "images/characters/carlos/confident.png",
+      "sha256": "6dd5297e8c0868c7c17138dc744980916a088ed682b0c11fcf8f8dbe1ee39600",
+      "bytes": 2251735
+    },
+    {
+      "path": "images/characters/carlos/enthusiastic.png",
+      "sha256": "4de043bd6f7a6c3b4106c7f38fe1c9bc12c0171809ebbdefdb99a094db037ec1",
+      "bytes": 2053377
+    },
+    {
+      "path": "images/characters/carlos/return.png",
+      "sha256": "7c6abcdbaa24fdea63fcf0df68858677df4182f8dde555f525d1367da8da4bca",
+      "bytes": 1282536
+    },
+    {
+      "path": "images/characters/carlos/serious.png",
+      "sha256": "57996705e0dc21d3268ec99f25daf04d286d62e1d5bf12a24c3de7b21ff93cc6",
+      "bytes": 2364888
+    },
+    {
+      "path": "images/characters/carlos/thinking.png",
+      "sha256": "a713b44231938d2a8f29ea9ad42de09320e47e98a700767e9b263c0f100bce90",
+      "bytes": 2237999
+    },
+    {
+      "path": "images/characters/julio/neutral.png",
+      "sha256": "3483469cfe653c4e0b84997e9355a3dabdbf0a01e6c3f4a3bb07c18f04bb84bb",
+      "bytes": 2090411
+    },
+    {
+      "path": "images/characters/julio/return.png",
+      "sha256": "b96c761448706c099f24c246b9c6c32588e15d41e550188b0167d623c974a653",
+      "bytes": 1169450
+    },
+    {
+      "path": "images/characters/julio/serious.png",
+      "sha256": "0a5e23334433207831370df5b3131bbdbc2bbca3d6760690d03d524c642d2d43",
+      "bytes": 2290858
+    },
+    {
+      "path": "images/characters/julio/thinking.png",
+      "sha256": "006326078e92dfab41a07bdeef53f3bf21b61c088db405a43f318f04a9ada8ab",
+      "bytes": 1785211
+    },
+    {
+      "path": "images/characters/lia/neutral.png",
+      "sha256": "a6617ec107489649a9f08c7a40dc5a031c36cd0701fdea856d0b7c0241b96a2a",
+      "bytes": 1636819
+    },
+    {
+      "path": "images/characters/lia/return.png",
+      "sha256": "9a5195ec7d9d0f96164324a1c45bbb5fef9a714fe5019c171b076de20974510e",
+      "bytes": 1604400
+    },
+    {
+      "path": "images/characters/rodrigo/rain.png",
+      "sha256": "51dbda2be401d4d518ceb828cb05cea1734671f86e785ef53c50eb736ffc7e37",
+      "bytes": 1594096
+    },
+    {
+      "path": "images/characters/rodrigo/serious.png",
+      "sha256": "88a9d34cc951a1a4bca094a8030b6eb91cf74681e13112fefd15320c23dc1b44",
+      "bytes": 2601335
+    },
+    {
+      "path": "images/characters/rodrigo/thinking.png",
+      "sha256": "4cf03f26a3de9535ce4cc9ec1d86ec3693f0c3fcf2d78e47e9837b07e2de64ac",
+      "bytes": 2475406
+    },
+    {
+      "path": "images/characters/sabrina/enthusiastic.png",
+      "sha256": "7d3c2850022e0b686be0c7292a495ef862249a3d7ea963a80c8d70ed944cefdf",
+      "bytes": 2446412
+    },
+    {
+      "path": "images/characters/sabrina/neutral.png",
+      "sha256": "ed68da3b29b032b87ce62149096b93b825803d7087e3d3327fd4b300553212fb",
+      "bytes": 2426267
+    },
+    {
+      "path": "images/characters/sabrina/rain.png",
+      "sha256": "858c6f60205269c039283ec6ce2be76d707b8a83e66cc6f8dcd4735f94bc173d",
+      "bytes": 1387406
+    },
+    {
+      "path": "images/characters/sabrina/return.png",
+      "sha256": "8e3c4895a2386d7bf032a24dc99ce210569f014680d03520568b216ccc692c54",
+      "bytes": 1479745
+    },
+    {
+      "path": "images/characters/sabrina/serious.png",
+      "sha256": "1be391d1a1a6261693c6e731711b9df761c25b1c3ee0c9872d4236dd929f9709",
+      "bytes": 1251181
+    },
+    {
+      "path": "images/characters/sabrina/thinking.png",
+      "sha256": "b9aa13214709f0992c70e784e1d81d14b08cd6afc2ee6cfe30144799fe8c68a7",
+      "bytes": 2390191
+    },
+    {
+      "path": "images/items/notebook_evidencias.png",
+      "sha256": "d5bef6a3be2bdfb410e3ace37f785dd97964cff4f01b7a1d488fd9cb3bdbbf9c",
+      "bytes": 1736190
+    },
+    {
+      "path": "images/items/notebook_fechado.png",
+      "sha256": "1e9128b74d7b4a523ffa0a31ba0fc7abd740add7261876224d361fca380c6b6f",
+      "bytes": 1612731
+    },
+    {
+      "path": "images/objects/clipboard.png",
+      "sha256": "9b91700e29e44f21693e43981b7bcef9a9b8a2a2f088f38f451f48103199018e",
+      "bytes": 1470332
+    },
+    {
+      "path": "images/objects/laptop.png",
+      "sha256": "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
+      "bytes": 1442273
+    },
+    {
+      "path": "images/objects/notebook.png",
+      "sha256": "9f17b6ede1480f6ad4dd2fa6d0d5cd0a8a440fa274178c2ff1ccf2305487d220",
+      "bytes": 1976710
+    },
+    {
+      "path": "images/objects/phone.png",
+      "sha256": "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff",
+      "bytes": 914271
+    },
+    {
+      "path": "images/ui/dialogue_frame.png",
+      "sha256": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502",
+      "bytes": 269798
+    }
+  ]
+}
