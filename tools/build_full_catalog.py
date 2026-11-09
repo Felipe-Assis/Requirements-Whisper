@@ -45,6 +45,15 @@ def digest_file(path):
     return h.hexdigest()
 
 
+def source_file_digest(path):
+    # O checkout do Git pode trocar LF por CRLF sem alterar o conteúdo lido.
+    # O hash de fontes acompanha essa leitura; hashes das mídias usam os bytes.
+    if path.suffix.lower() in {".rpy", ".json", ".md", ".txt"}:
+        text = path.read_text(encoding="utf-8-sig")
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return digest_file(path)
+
+
 def dimensions(path):
     with path.open("rb") as stream:
         header = stream.read(32)
@@ -370,7 +379,7 @@ def build_data(repo):
     inputs = sorted(set(rpy_paths + media_paths(paths) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures]))
     source_hash = hashlib.sha256()
     for path in inputs:
-        source_hash.update((path + "\0" + digest_file(repo / path) + "\n").encode("utf-8"))
+        source_hash.update((path + "\0" + source_file_digest(repo / path) + "\n").encode("utf-8"))
     stats = {"assets": len(assets), "bytes": sum(a["bytes"] for a in assets),
              "characters": len(characters), "charactersWithoutAssets": sum(not c["assetIds"] for c in characters),
              "assetsWithoutReferences": sum(not a["references"] for a in assets),

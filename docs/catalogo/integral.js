@@ -24,6 +24,8 @@ const sources = v => `<div class="source-links">${list(v).map(s=>sourceLink(s)).
 if(!D || !G){$('#load-state').textContent='Não foi possível carregar o atlas. Mantenha integral-data.js e integral-guide.js na mesma pasta do HTML.';return;}
 $('#load-state').hidden=true;
 const assets=new Map(D.assets.map(a=>[a.id,a]));
+const categoryOrder=['background','sprite','object','map','ui','audio','video','other'];
+const catalogAssets=[...D.assets].sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category)||a.path.localeCompare(b.path,'pt-BR'));
 const chars=new Map(D.characters.map(c=>[c.id,c]));
 const captures=list(D.captures);
 const allMedia=new Map([...D.assets,...captures].map(a=>[a.id,a]));
@@ -132,7 +134,7 @@ $('#asset-search').value=params.get('q')||'';if([...$('#asset-category').options
 function renderAssets(reset=false){
  if(reset)assetPage=0;
  const q=norm($('#asset-search').value),cat=$('#asset-category').value,usage=$('#asset-usage').value;
- const filtered=D.assets.filter(a=>(cat==='all'||a.category===cat)&&(usage==='all'||(usage==='referenced'?refs(a).length:!refs(a).length))&&norm([a.path,a.title,...list(a.aliases),...list(a.characterIds).map(id=>chars.get(id)?.name || id)].join(' ')).includes(q));
+ const filtered=catalogAssets.filter(a=>(cat==='all'||a.category===cat)&&(usage==='all'||(usage==='referenced'?refs(a).length:!refs(a).length))&&norm([a.path,a.title,...list(a.aliases),...list(a.characterIds).map(id=>chars.get(id)?.name || id)].join(' ')).includes(q));
  const pages=Math.max(1,Math.ceil(filtered.length/pageSize));assetPage=Math.min(assetPage,pages-1);
  const start=assetPage*pageSize,end=Math.min(start+pageSize,filtered.length);
  $('#asset-clear').hidden=!$('#asset-search').value;$('#asset-count').textContent=`${filtered.length} de ${D.assets.length} arquivos · ${filtered.length?`${start+1}–${end}`:'nenhum resultado'}`;

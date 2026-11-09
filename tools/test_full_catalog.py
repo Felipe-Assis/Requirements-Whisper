@@ -143,6 +143,25 @@ class IsolatedSourceTests(unittest.TestCase):
         catalog.build_data(self.repo)
         self.assertFalse(marker.exists())
 
+    def test_text_source_hash_ignores_checkout_newlines_but_media_hash_does_not(self):
+        source = self.repo / "game/demo.rpy"
+        source.write_bytes(source.read_text(encoding="utf-8").encode("utf-8"))
+        before = catalog.serialize(catalog.build_data(self.repo))
+        source.write_bytes(source.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+        self.assertEqual(before, catalog.serialize(catalog.build_data(self.repo)))
+        for suffix in ("rpy", "json", "md", "txt"):
+            text = self.repo / ("source." + suffix)
+            text.write_bytes("linha com acento: ação\nsegunda linha\n".encode("utf-8"))
+            expected = catalog.source_file_digest(text)
+            text.write_bytes(text.read_bytes().replace(b"\n", b"\r\n"))
+            self.assertEqual(expected, catalog.source_file_digest(text))
+            text.write_bytes(text.read_bytes() + b"mudou")
+            self.assertNotEqual(expected, catalog.source_file_digest(text))
+        media = self.repo / "game/images/a.png"
+        before = catalog.source_file_digest(media)
+        media.write_bytes(media.read_bytes().replace(b"\r\n", b"\n"))
+        self.assertNotEqual(before, catalog.source_file_digest(media))
+
     def test_unrelated_local_document_edits_do_not_invalidate_game_inventory(self):
         document = self.repo / "docs/README.md"
         document.write_text("Documento versionado.", encoding="utf-8")

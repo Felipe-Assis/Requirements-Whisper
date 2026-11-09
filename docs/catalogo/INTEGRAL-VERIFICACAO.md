@@ -12,7 +12,7 @@ O guia editorial descreve 22 entradas da Saúde, 18 da Startup e 18 do Corporati
 
 ## Verificações executadas
 
-- `python -m unittest discover -s tools -p test_full_catalog.py`: 10 testes passaram. Cobrem inventário rastreado, integridade, determinismo, caminhos, extração segura e detecção de dados desatualizados.
+- `python -m unittest discover -s tools -p test_full_catalog.py`: 11 testes passaram. Cobrem inventário rastreado, integridade, determinismo, caminhos, extração segura e detecção de dados desatualizados.
 - `python tools/build_full_catalog.py --check`: inventário atualizado.
 - `python tools/check_catalog_preservation.py`: 389 verificações, zero falhas e zero alterações para revisão.
 - `node --check` nos scripts de interface e guia: sem erros de sintaxe.
@@ -23,12 +23,15 @@ No navegador, em 1440 × 1000 e 390 × 844, foram exercitados: três histórias,
 
 O navegador de teste não aceita navegação `file:`; a inspeção automatizada usou servidor HTTP restrito a 127.0.0.1, desligado ao final. O documento foi entregue para abertura direta no Firefox, com JS e imagens locais; não usa fetch, CDN, fontes remotas, telemetria ou backend.
 
+O Firefox foi aberto no arquivo da pasta principal e sua janela confirmou o título “The Requirements Whisperer — Atlas integral”. A inspeção nativa adicional não estava disponível nesta sessão; a validação detalhada de interação foi a do navegador automatizado acima.
+
 ## Achados corrigidos durante a revisão
 
 - A agenda de ajuda é indexada por personagem, não por ponto de interesse. A apresentação foi corrigida.
 - Observações com valor `null` continuam sendo oportunidades válidas. A consulta verifica a presença da chave.
 - Atividades usam pares de ícone/frase. A interface agora mostra a frase, sem serializar a tupla.
 - Fontes do chat com configuração de backend são identificadas por caminho/linha, sem link direto no atlas.
+- O digest textual normaliza quebras de linha LF/CRLF e BOM UTF-8, evitando um falso alerta após checkout no Windows. Hashes de mídia continuam usando os bytes originais.
 - O notebook é descrito com suas três abas reais; pistas e mentoria são atribuídas às telas onde são mostradas.
 
 ## Auditoria de frontend e limites
