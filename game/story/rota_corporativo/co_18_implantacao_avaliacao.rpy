@@ -196,46 +196,24 @@ label co_18_implantacao_avaliacao:
 
     call co_oficina_reabertura from _co18_oficina_reabertura
 
+    window hide
+    $ projeto_registrar_resultado_historico("corporativo")
+    call screen projeto_painel("corporativo", em_cena=True, publicar=True)
+    window auto
     $ co_calcular_final()
 
-    if co_final_resultado in ("excelente", "bom"):
-        show expression "images/artifacts/co_farol_auditoria.png" as tela_auditoria at artefato_tela
-        with dissolve
-        co_supervisora "O bloqueio e a trilha mudaram minha semana. Pela primeira vez sei o que minha equipe fez sem perguntar."
-        hide tela_auditoria
-        with dissolve
-        co_solicitante "E eu reabri chamado de botina, no meio do mato. Para mim, isso é o sistema."
-        co_mentora "[player_name], você conduziu essa conversa como alguém da equipe. Não como quem está de passagem."
-        hide co_mentora
-        show co_qualidade neutral at center_zoom
-        with dissolve
-        if co_ok_cab:
-            co_qualidade "E a RFC passou no CAB sem nenhuma pergunta. Guardei como modelo para as próximas."
-        else:
-            co_qualidade "E a RFC passou no CAB e a janela foi cumprida. Vira modelo para as próximas."
-        if co_final_resultado == "bom":
-            show co_supervisora thinking at left_zoom
-            with dissolve
-            co_supervisora "Duas coisas para melhorar. Treinamento curto para o turno da noite, que pegou o Farol sem ter visto. E mais modelos de descrição: impressora e acesso a sistema de campo ainda estão sem."
-            show co_solicitante thinking at right_zoom
-            with dissolve
-            co_solicitante "E o aviso. Meu técnico ainda não abre a intranet. Quero saber quando o WhatsApp chega."
+    $ _co_status = projeto_avaliar("corporativo")["status"]
+    if _co_status == "consistente":
+        co_supervisora "Os sete casos da cópia demonstrada passaram. A resolução preservou os outros chamados, e as três tentativas de acesso foram negadas."
+        co_mentora "A carga histórica da janela continua em outro registro. Não estamos aprovando toda a produção com essa amostra."
+    elif _co_status == "revisao":
+        co_supervisora "Há uma falha crítica observada na demonstração. Precisamos revisar o acesso, o chamado alterado ou a preservação do histórico antes de aprovar."
+    elif _co_status == "pendente":
+        co_supervisora "A demonstração ainda tem casos sem comprovação nesta revisão. Registrem o que falta, com quem vai conferir."
     else:
-        show co_supervisora thinking at left_zoom
-        with dissolve
-        co_supervisora "Avançou, e eu reconheço. Mas vou ser honesta."
-        if co_ok_episodio and co_ok_conflito:
-            co_supervisora "A entrevista foi boa. Depois dela, minha equipe só viu o Farol no teste de aceitação. Faltou trazer a central mais vezes para perto."
-        else:
-            co_supervisora "No começo vocês chegaram com proposta antes de ouvir a central. Só depois a conversa melhorou."
-        show co_solicitante thinking at right_zoom
-        with dissolve
-        if co_ok_risco:
-            co_solicitante "E o aviso. Meu técnico ainda não abre a intranet, e eu ainda não sei quando isso muda."
-        else:
-            co_solicitante "E a carga do histórico. Com ensaio feito antes, com folga, talvez não precisasse de outra janela."
-        co_mentora "É tudo verdade, e dá para transformar em plano."
-        co_mentora "Na próxima rodada: uma manhã na central antes de qualquer proposta, o ensaio da carga marcado duas semanas antes da janela e uma data para conversar sobre o aviso."
+        co_supervisora "A bancada não tem revisão incorporada à demonstração. O relato da janela não substitui essa evidência."
+    $ _co_despedida = projeto_epilogo_texto("corporativo")
+    "[_co_despedida]"
 
     hide co_mentora
     hide co_qualidade

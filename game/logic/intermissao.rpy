@@ -51,6 +51,9 @@ default im_minutos = 0
 default im_fim = (0, 0)
 # {rota: {semana: registro}}; o registro está descrito em _im_registro_novo.
 default im_feitas = {}
+# Histórico por noite; im_feitas permanece o agregado de compatibilidade.
+default im_blocos = {}
+default im_bloco_atual = "principal"
 # Minutos a descontar da próxima intermissão (horas extras citadas nas cenas).
 default im_hora_extra = 0
 # POI onde o jogador está agora ("" fora do tempo livre).
@@ -141,6 +144,7 @@ init python:
             else:
                 q["estado"] = "aberto"
                 q["motivo"] = None
+            q = joice_poi_estado(q, semana, rota)
             saida.append(q)
         return saida
 
@@ -152,6 +156,7 @@ init python:
         p = im_poi(pid, rota)
         if not p:
             return None
+        p = joice_poi_estado(p, semana, rota)
         # Variantes próprias conservam a geometria; o relógio existente é
         # a referência, sem calendário ou custo de tempo paralelo.
         if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
@@ -183,18 +188,72 @@ init python:
             "concluida": False,
         }
 
+    def im_migrar_blocos():
+        from copy import deepcopy
+        if not hasattr(store, "im_blocos"):
+            store.im_blocos = {}
+        if not hasattr(store, "im_bloco_atual"):
+            store.im_bloco_atual = "principal"
+        for rota, semanas in store.im_feitas.items():
+            destino = store.im_blocos.setdefault(rota, {})
+            for semana, reg in semanas.items():
+                if semana not in destino:
+                    destino[semana] = {"legado": deepcopy(reg)}
+                    if semana == store.im_semana_atual and rota == current_route() and not reg.get("concluida"):
+                        store.im_bloco_atual = "legado"
+
+    def im_registro_bloco(semana=None, rota=None, criar=True):
+        rota = im_rota(rota)
+        semana = semana or store.im_semana_atual
+        im_migrar_blocos()
+        blocos = store.im_blocos.get(rota, {}).get(semana)
+        if blocos is None:
+            if not criar:
+                return None
+            blocos = store.im_blocos.setdefault(rota, {}).setdefault(semana, {})
+        bloco = store.im_bloco_atual
+        if bloco not in blocos and criar:
+            blocos[bloco] = _im_registro_novo()
+        return blocos.get(bloco)
+
+    def im_bloco_concluido(semana, bloco, rota=None):
+        im_migrar_blocos()
+        blocos = store.im_blocos.get(im_rota(rota), {}).get(semana, {})
+        reg = blocos.get(bloco) or (blocos.get("legado") if bloco == "principal" else None) or {}
+        return bool(reg.get("concluida"))
+
+    def _im_agregar(semana, rota):
+        blocos = store.im_blocos.get(rota, {}).get(semana, {})
+        if not blocos:
+            return None
+        regs = list(blocos.values())
+        reg = _im_registro_novo()
+        reg["energia_inicio"] = regs[0]["energia_inicio"]
+        for r in regs:
+            reg["acoes"].extend(r["acoes"])
+            reg["pistas"].extend(p for p in r["pistas"] if p not in reg["pistas"])
+            reg["descontos"].extend(r["descontos"])
+            for cid, ganho in r["amizade"].items():
+                reg["amizade"][cid] = reg["amizade"].get(cid, 0) + ganho
+            for campo in ("minutos_usados", "bloco", "trajeto_min", "trajetos"):
+                reg[campo] += r.get(campo, 0)
+            if r.get("extra"):
+                reg["extra"] = r["extra"]
+            reg["energia_fim"] = r["energia_fim"]
+        principal = blocos.get("principal") or blocos.get("legado") or {}
+        reg["concluida"] = principal.get("concluida", False)
+        reg["pulada"] = principal.get("pulada", False)
+        reg["encerrou_cedo"] = principal.get("encerrou_cedo", False)
+        store.im_feitas.setdefault(rota, {})[semana] = reg
+        return reg
+
     def im_registro_semana(semana=None, rota=None, criar=True):
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
-        por_rota = store.im_feitas.get(rota)
-        if por_rota is None:
-            if not criar:
-                return None
-            por_rota = store.im_feitas[rota] = {}
-        reg = por_rota.get(semana)
-        if reg is None and criar:
-            reg = por_rota[semana] = _im_registro_novo()
-        return reg
+        im_migrar_blocos()
+        if criar and semana not in store.im_blocos.get(rota, {}):
+            im_registro_bloco(semana, rota)
+        return _im_agregar(semana, rota)
 
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,
@@ -206,7 +265,10 @@ init python:
         return (acao,)
 
     def im_ja_feita(semana, acao, poi, alvo, rota=None):
-        reg = im_registro_semana(semana, rota, criar=False)
+        if getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar"):
+            reg = im_registro_bloco(semana, rota, criar=False)
+        else:
+            reg = im_registro_semana(semana, rota, criar=False)
         if not reg:
             return False
         chave = _im_chave(acao, poi, alvo)
@@ -230,16 +292,33 @@ init python:
         """Hora extra citada numa cena: tira até 60 min da próxima intermissão."""
         store.im_hora_extra = min(IM_HORA_EXTRA_MAX, store.im_hora_extra + int(minutos))
 
-    def im_iniciar(semana, rota=None):
+    def im_iniciar(semana, rota=None, bloco="principal"):
         """
         Prepara o bloco de tempo livre (§1.3): relógio, minutos, descontos de
         hora extra e energia, local de partida. Devolve o registro da semana.
         """
         rota = im_rota(rota)
-        d = im_dados(semana, rota)
-        por_rota = store.im_feitas.setdefault(rota, {})
-        por_rota[semana] = reg = _im_registro_novo()
+        im_migrar_blocos()
+        if bloco == "principal" and "legado" in store.im_blocos.get(rota, {}).get(semana, {}):
+            bloco = "legado"
+        store.im_bloco_atual = bloco
         store.im_semana_atual = semana
+        reg = im_registro_bloco(semana, rota)
+        if reg.get("concluida") or reg.get("iniciado"):
+            return reg
+        reg["iniciado"] = True
+        if bloco in ("terca", "quinta"):
+            inicio = max(18 * 60 + 30, _im_minutos_do_dia())
+            time_at_least(18, 30)
+            store.im_minutos = 90
+            store.im_fim = _im_hm(inicio + 90)
+            store.im_local = "campus_sala"
+            reg["bloco"] = 90
+            reg["inicio_hora"] = inicio
+            reg["energia_inicio"] = store.energia_semana
+            _im_agregar(semana, rota)
+            return reg
+        d = im_dados(semana, rota)
 
         inicio = _im_minutos_do_dia(d["inicio"])
         fim = inicio + d["bloco"]
@@ -275,28 +354,37 @@ init python:
         reg["bloco"] = bloco
         reg["descontos"] = descontos
         reg["energia_inicio"] = store.energia_semana
+        _im_agregar(semana, rota)
         return reg
 
     def im_pular(semana, rota=None):
         """Pula o tempo livre: o relógio vai ao fim do bloco, sem ações."""
-        reg = im_registro_semana(semana, rota)
+        reg = im_registro_bloco(semana, rota)
         reg["pulada"] = True
         set_time(*store.im_fim)
         store.im_minutos = 0
+        _im_agregar(semana, im_rota(rota))
 
     def im_encerrar_cedo(semana, rota=None):
         """Encerrar antes: com 60 min ou mais sobrando, +1 de energia."""
-        reg = im_registro_semana(semana, rota)
+        reg = im_registro_bloco(semana, rota)
+        if store.im_bloco_atual in ("terca", "quinta") or reg["encerrou_cedo"]:
+            return
         if store.im_minutos >= IM_CEDO_MINUTOS:
             reg["encerrou_cedo"] = True
             energia_ganhar(1, _("foi para casa mais cedo"))
+            _im_agregar(semana, im_rota(rota))
 
     def im_encerrar(semana, rota=None):
-        """Fecha a intermissão: recuperação de fim de semana e estado zerado."""
-        reg = im_registro_semana(semana, rota)
-        energia_ganhar(IM_FIM_SEMANA_ENERGIA, _("fim de semana"))
-        reg["energia_fim"] = store.energia_semana
-        reg["concluida"] = True
+        """Só o bloco principal recupera a energia de fim de semana."""
+        rota = im_rota(rota)
+        reg = im_registro_bloco(semana, rota)
+        if not reg["concluida"]:
+            if store.im_bloco_atual in ("principal", "legado"):
+                energia_ganhar(IM_FIM_SEMANA_ENERGIA, _("fim de semana"))
+            reg["energia_fim"] = store.energia_semana
+            reg["concluida"] = True
+        _im_agregar(semana, rota)
         store.energia_mostrar = True
         store.im_semana_atual = 0
         store.im_minutos = 0
@@ -436,11 +524,12 @@ init python:
         if desl and desl["minutos"]:
             store.im_minutos -= desl["minutos"]
             advance_minutes(desl["minutos"])
-            reg = im_registro_semana()
+            reg = im_registro_bloco()
             reg["minutos_usados"] += desl["minutos"]
             reg["trajeto_min"] = reg.get("trajeto_min", 0) + desl["minutos"]
             reg["trajetos"] = reg.get("trajetos", 0) + 1
         store.im_local = op["poi"]
+        _im_agregar(store.im_semana_atual, current_route())
 
     def im_avisar_novos(semana, rota=None):
         """Avisa (som e texto) os locais que abrem nesta semana."""
@@ -559,6 +648,9 @@ init python:
         mentoria_ok = mentoria_disponivel(semana, rota) is not None
         ops = []
         for poi in im_pois(semana, rota):
+            if store.im_semana_atual == semana and getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta"):
+                if poi["id"] != "campus_sala":
+                    continue
             if poi["estado"] != "aberto":
                 continue
             pid = poi["id"]
@@ -578,7 +670,16 @@ init python:
                 pares.append(("descansar", pid))
             for compromisso in ("aula", "grupo"):
                 if compromisso in poi.get("acoes", []):
+                    noite = getattr(store, "im_bloco_atual", "principal")
+                    if noite in ("terca", "quinta"):
+                        estado = agenda_estado(semana, rota)
+                        if estado["reservas"].get(noite) != compromisso:
+                            continue
+                    elif "agenda_noite_disponivel" in globals() and agenda_noite_disponivel(semana, "terca", rota):
+                        continue
                     pares.append((compromisso, pid))
+            if pid == "campus_sala" and getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta"):
+                pares.append(("descansar", pid))
             pares.sort(key=lambda par: IM_ORDEM_ACOES.index(par[0]))
             for acao, alvo in pares:
                 ops.append(_im_montar_opcao(semana, pid, acao, alvo, rota, cansaco))
@@ -599,19 +700,27 @@ init python:
         return None
 
     def im_pagar_acao(op):
-        """Desconta os minutos da ação e o gasto de energia (antes do conteúdo)."""
+        """O mesmo registro protege custo e recompensa contra repetição."""
+        reg = im_registro_bloco()
+        chave = list(op["valor"])
+        if chave in reg.setdefault("pagas", []):
+            return
+        reg["pagas"].append(chave)
         store.im_minutos -= op["min_acao"]
-        im_registro_semana()["minutos_usados"] += op["min_acao"]
+        reg["minutos_usados"] += op["min_acao"]
         if op["energia"] < 0:
             energia_gastar(-op["energia"], IM_ACOES[op["acao"]]["nome"])
+        _im_agregar(store.im_semana_atual, current_route())
 
     def im_aplicar_recompensa(op, rota=None):
         """Recompensa da ação (depois do conteúdo) e registro em im_feitas."""
         rota = im_rota(rota)
         semana = store.im_semana_atual
         d = im_dados(semana, rota) or {}
-        reg = im_registro_semana(semana, rota)
+        reg = im_registro_bloco(semana, rota)
         acao, alvo, poi = op["acao"], op["alvo"], op["poi"]
+        if [poi, acao, alvo] in reg["acoes"]:
+            return
         advance_minutes(op["min_acao"])
         if acao == "conversar":
             im_amizade(alvo, IM_AMIZADE["conversar"])
@@ -643,6 +752,9 @@ init python:
             add_contact(cid)
             im_amizade(cid, 0.5, rota)
         reg["acoes"].append([poi, acao, alvo])
+        if acao in ("aula", "grupo") and store.im_bloco_atual in ("terca", "quinta"):
+            agenda_realizar(semana, store.im_bloco_atual, acao, rota)
+        _im_agregar(semana, rota)
 
     def im_amizade(cid, valor, rota=None):
         """
@@ -658,10 +770,12 @@ init python:
         total = sum(reg["amizade"].values())
         ganho = min(valor, IM_TETO_PESSOA - dado, IM_TETO_TOTAL - total)
         if ganho <= 0:
-            renpy.notify(__("Teto de amizade desta tarde atingido: a conversa rende, mas a amizade com {nome} não sobe.").format(nome=im_nome(cid)))
+            renpy.notify(__("Teto de amizade desta semana atingido: a conversa rende, mas a amizade com {nome} não sobe.").format(nome=im_nome(cid)))
             return 0.0
         add_friendship_point(cid, ganho)
-        reg["amizade"][cid] = dado + ganho
+        bloco = im_registro_bloco(rota=rota)
+        bloco["amizade"][cid] = bloco["amizade"].get(cid, 0) + ganho
+        _im_agregar(store.im_semana_atual, im_rota(rota))
         return ganho
 
     # ---------------- conteúdo por convenção de nome ----------------
@@ -678,8 +792,12 @@ init python:
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
         acao, alvo = op["acao"], op["alvo"]
+        if acao == "conversar" and alvo == "joice":
+            return "joice_encontro"
         if acao in ("aula", "grupo"):
             return "campus_" + acao
+        if acao == "descansar" and op["poi"] == "campus_sala":
+            return "campus_descansar"
         if acao == "mentoria":
             cands = ["im_%s_mentoria_%d" % (rota, mentoria_proximo(rota) or 0)]
         else:
@@ -807,7 +925,8 @@ init python:
             return False
         store.pistas.add(pid)
         if store.im_semana_atual:
-            im_registro_semana()["pistas"].append(pid)
+            im_registro_bloco()["pistas"].append(pid)
+            _im_agregar(store.im_semana_atual, current_route())
         renpy.notify(__("Pista: {titulo}").format(titulo=__(p["titulo"])))
         return True
 
@@ -876,7 +995,7 @@ init python:
     def im_resumo_dados(semana, rota=None):
         """Dados da tela de fechamento da intermissão."""
         rota = im_rota(rota)
-        reg = im_registro_semana(semana, rota)
+        reg = im_registro_bloco(semana, rota)
         acoes = [im_rotulo(a, t, p, rota, com_local=True) for p, a, t in reg["acoes"]]
         amizade = [(im_nome(c), v) for c, v in reg["amizade"].items() if v]
         pistas_novas = [__(pista_dados(p)["titulo"]) for p in reg["pistas"] if pista_dados(p)]
@@ -976,6 +1095,7 @@ init python:
         if "mapa" not in dados or "intermissoes" not in dados:
             return ["%s: sem mapa ou intermissoes" % rota]
         validos = set(route_contact_ids(rota)) | set(dados.get("stakeholders", []))
+        validos |= set(dados.get("contatos_comuns", []))
         pois = {p["id"]: p for p in dados["mapa"]["pois"]}
         for p in pois.values():
             if p.get("lugar") not in MAPA_LUGARES:

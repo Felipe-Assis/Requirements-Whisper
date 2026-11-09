@@ -1,0 +1,100 @@
+[
+  {
+    "id": "joice_casa_dia",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-74ccab6b-6d45-4334-addc-c2e78136600b.png",
+    "prompt": "Create a NEW location background for a Brazilian 2D illustrated visual novel matching the reference's polished hand-painted animation style, warm clean linework, soft material detail, natural perspective, NOT photorealistic. Landscape 16:9. A fictional university student's cozy living/study room in a modest charming hillside apartment in Rio de Janeiro. Joice loves fashion and interface design. The room has a sage green sofa on left, wooden coffee table in middle with CLEAR EMPTY SURFACE reserved for separate interactive props, soft cream rug; at right a wood study desk with CLEAR EMPTY SURFACE, corkboard on wall with fabric swatches and abstract blank color cards, small shelf of fashion books without readable spines, simple clothing rack with two tasteful garments beside desk, large window at back showing distant colorful neighborhood and greenery. A narrow doorway leads out on far left. Terracotta and muted rose accents, lived-in personal creativity, one leafy plant not jungle. Open floor in foreground to stage two character sprites. Morning/day natural daylight enters from window, clear pale blue sky. No people, no large foreground objects, no notebook, no bottle, no pen, no laptop on table (these will be layered interactive sprites). The architecture and object coordinates must be clean and memorable for later exact lighting variants. No interface, no text, no logos.",
+    "arquivo": "game/images/evolucao/joice/casa_dia.png",
+    "sha256": "1e7626d5ccbbfa79fbc8956f162805089662832ddeb67e38cf6cd5ac5ca45280",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "modo": "RGB",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "game_icon",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-89d5d55b-4564-445d-814a-0284301ab700.png",
+    "prompt": "Design ONE polished original application icon for Requirements Whisper, a story-driven visual novel about a university student transforming software projects by listening to people. Square 1024x1024. A bold rounded square deep petrol teal enamel tile, warm gold edge, inside a large open ivory notebook whose two pages subtly form a friendly dialogue bubble; a simple golden pencil diagonally rests alongside and three small teal dialogue dots on one page. Charming 2D illustrated game-icon craftsmanship, confident clean outlines, warm soft dimensional shading, limited palette petrol #183b42 gold #d5ad5b ivory #fff6df. Clear memorable silhouette readable at 32 pixels; central icon fills 80 percent canvas with safe margins, no letters, no words, no tiny document lines, no gradients into external background, no sparkles or generic trophy, no people. Transparent outside rounded tile, clean alpha. Only one icon no presentation sheet or mockup.",
+    "arquivo": "game/gui/window_icon.png",
+    "sha256": "1c7861b376465f5e6b72c70538ab09b847fabd127fb9fd148fc953f727f38778",
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "modo": "RGBA",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "joice_casa_tarde",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-40ab4444-4277-467a-85b8-4a0fed21f731.png",
+    "prompt": "Edit the provided visual novel background ONLY to change its lighting/weather. Preserve exact camera, perspective, image dimensions 1672x941 or same aspect, architecture, window, furniture positions, ALL silhouettes and objects pixel-aligned as closely as possible. No new decorations, no removing furniture, no character, no readable text. Keep coffee table and desk clear. Preserve same polished 2D illustrated anime background style and textures. Golden late afternoon at 17:00. Warm low sunset light through the EXACT SAME window, golden edges, long amber shadows. Outdoor sky soft peach and lavender, distant neighborhood still readable.",
+    "arquivo": "game/images/evolucao/joice/casa_tarde.png",
+    "sha256": "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "modo": "RGB",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "joice_casa_noite",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-60b1bded-4145-4a41-b0fc-63e67c453a38.png",
+    "prompt": "Edit the provided visual novel background ONLY to change its lighting/weather. Preserve exact camera, perspective, image dimensions 1672x941 or same aspect, architecture, window, furniture positions, ALL silhouettes and objects pixel-aligned as closely as possible. No new decorations, no removing furniture, no character, no readable text. Keep coffee table and desk clear. Preserve same polished 2D illustrated anime background style and textures. Night at 20:00. Deep navy sky with tiny distant neighborhood window lights outside the EXACT SAME window. Warm realistic indoor light from room ceiling out of frame, soft warm pool over sofa and desk; cozy restful study atmosphere. Keep enough visibility for objects and sprite outlines.",
+    "arquivo": "game/images/evolucao/joice/casa_noite.png",
+    "sha256": "31f558b82e7181561c432de8eb047cbfd8f3461d3d71c6a7eb57e9beaf34b27f",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "modo": "RGB",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "joice_casa_chuva",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-8a4ce0a5-a381-4669-8602-32531100df99.png",
+    "prompt": "Edit the provided visual novel background ONLY to change its lighting/weather. Preserve exact camera, perspective, image dimensions 1672x941 or same aspect, architecture, window, furniture positions, ALL silhouettes and objects pixel-aligned as closely as possible. No new decorations, no removing furniture, no character, no readable text. Keep coffee table and desk clear. Preserve same polished 2D illustrated anime background style and textures. Rainy daytime at 15:00. Cool overcast blue-grey light through the EXACT SAME window; rain streaks on the window glass, wet outdoor leaves, muted hazy hillside. Warm subtle indoor fill, readable room, no flooding, no rain inside.",
+    "arquivo": "game/images/evolucao/joice/casa_chuva.png",
+    "sha256": "0bdcdb9727151e9eb574930778e7aefefad6d82c9423dcfb8d7603ab062b3481",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "modo": "RGB",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "joice_map_house",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d6b416b1-b6ca-4887-8314-f3d206405867.png",
+    "prompt": "Create ONE isolated map-building sprite for the illustrated Rio de Janeiro city map in a visual novel. First reference is exact painterly 2D isometric map-asset rendering style and bird's-eye 3/4 perspective; second is the INTERIOR atmosphere of this new fictional home. Draw a small charming two-storey terracotta-roofed stucco apartment house, soft peach exterior, sage shutters, a tiny balcony with one leafy pot, modest steps and narrow front path. Student Joice lives in an upstairs apartment. Warm daylight softoutlineclean shadedstyle matchingfirstref. Compact mass readable at 170 pixels width, footprint similar to café but a little taller; no oversize garden, no label, no text, no people, no pin, no glow, no background scene, only building and tiny ground footprint with softcontactshadow. Center with safe margins, 1024x1024 transparent background and crisp alpha.",
+    "arquivo": "game/images/mapa/lugares/casa_joice.png",
+    "sha256": "d155277dfba826f503665738f1067f6d442540a9d4ae33218e03aa7eb810ce37",
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "modo": "RGBA",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  },
+  {
+    "id": "joice_caderno_colecao",
+    "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-b0e49a34-ff68-4531-a4e6-72e8f5b051a5.png",
+    "prompt": "Create a single landscape 3:2 illustration asset for a warm hand-painted Brazilian slice-of-life visual novel: a fashion student's OPEN SKETCHBOOK viewed flat from directly above, isolated on transparent background. The book fills 92% of canvas. Soft ivory paper, fine graphite and muted gouache color studies, detailed but uncluttered, warm charcoal outlines consistent with polished anime visual-novel painted props. Left page: an initial fashion design for a mustard ochre sleeveless midi dress with three excessive overlapping angular decorative fabric panels around waist and shoulders, tiny swatches ochre terracotta sage attached near margin, two loose pencil silhouette motion sketches at bottom. Right page: revised design of THE SAME mustard ochre midi dress, now simplified graceful waist seam, flowing skirt and a single well-chosen shoulder detail, two small motion sketches showing seated and reaching poses, clearer hierarchy of swatches. This is two stages of ONE creative project, not a catalog of unrelated dresses. No person or identifiable face, fashion croquis only with blank oval heads and elongated drawing proportions. No readable text, letters, logo, labels, handwriting, numbers or watermark; leave some blank room around sketches for game-rendered explanatory captions. Photorealism forbidden; illustrated paper prop, softly shaded edges and modest cast shadow, genuine transparent outside silhouette. Beautiful tactile paper texture without stains. This should look like a student who loves clothes and is seriously considering comfort and movement, not a medical or architecture chart.",
+    "arquivo": "game/images/evolucao/joice/caderno_colecao.png",
+    "sha256": "0527620cb37bb47656a065b29344d68501f592ec1088481cb79fce06e8aae9a3",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "modo": "RGBA",
+    "ferramenta": "Codex imagegen",
+    "revisao": "Composição e continuidade visual inspecionadas; residência fictícia."
+  }
+]

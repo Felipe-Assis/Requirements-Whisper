@@ -60,6 +60,7 @@ class CampusRoutineTests(unittest.TestCase):
                    "MAPA_ICONE_ACAO": {}, "MAPA_MEIOS": {}, "ROUTES": {"saude": self.route, "startup": {"mapa": {"pois": []}}, "corporativo": {"mapa": {"pois": []}}}}
         load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/logic/intermissao.rpy", self.ns)
+        load_init("game/logic/joice.rpy", self.ns)
         load_init("game/logic/mundo_rotina.rpy", self.ns)
         load_init("game/data/campus_rotina.rpy", self.ns)
         self.store.im_fim = (18, 0)
@@ -109,6 +110,33 @@ class CampusRoutineTests(unittest.TestCase):
             with self.subTest(hour=hour):
                 self.ns['set_time'](hour, 0)
                 self.assertEqual('central_atendimento_' + period, self.ns['im_poi_bg']('central', 1))
+
+    def test_campus_agenda_keeps_each_night_window_and_closes_friday_activities(self):
+        self.ns['current_route'] = lambda: 'startup'
+        self.ns['energia_desconto_bloco'] = lambda: 0
+        self.ns['energia_ganhar'] = lambda n, why: None
+        self.store.im_hora_extra = 0
+        self.store.agenda_semanas = {}
+        self.store.agenda_semana_atual = 2
+        self.store.im_noites_inicio = {'startup': 2}
+        self.store.im_semana_atual = 0
+        self.route['intermissoes'][2] = {'inicio': (15, 0), 'bloco': 210, 'mesmo_dia': False}
+        load_init('game/logic/agenda_semanal.rpy', self.ns)
+        self.ns['agenda_reservar'](2, 'terca', 'grupo')
+        self.ns['agenda_reservar'](2, 'quinta', 'aula')
+        for noite, atividade, hora, janela in (
+                ('terca', 'grupo', (18, 30), '18:30–20:00'),
+                ('quinta', 'aula', (19, 0), '19:00–20:30')):
+            self.ns['set_time'](*hora)
+            self.ns['im_iniciar'](2, bloco=noite)
+            agenda = self.ns['campus_agenda'](2)
+            self.assertEqual([atividade], [item['acao'] for item in agenda])
+            self.assertEqual(janela, agenda[0]['janela'])
+            self.ns['im_encerrar'](2)
+        self.ns['im_iniciar'](2)
+        self.assertEqual((15, 0), (self.store.game_hour, self.store.game_minute))
+        self.assertEqual((18, 30), self.store.im_fim)
+        self.assertEqual([], self.ns['campus_agenda'](2))
 
 
 class WorldMapLightTests(unittest.TestCase):

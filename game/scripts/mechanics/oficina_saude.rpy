@@ -45,7 +45,19 @@ screen sa_oficina_cadastro_tela(em_cena=False):
         padding (32, 24)
         vbox:
             spacing 14
-            text _("ByeByeFumo · bancada de cadastro") style "nb_titulo"
+            hbox:
+                spacing 24
+                text _("ByeByeFumo · bancada de cadastro") style "nb_titulo" xsize 1100
+                textbutton _("Revisar entrega"):
+                    style "nb_botao"
+                    text_size tam
+                    action Show("projeto_painel", rota="saude", publicar=True)
+                    id "sa_cadastro_entrega"
+                textbutton _("Ideias da aula"):
+                    style "nb_botao"
+                    text_size 24
+                    id "sa_cadastro_universidade"
+                    action Show("universidade_apoio", rota="saude")
             text (_("Instituto XX / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica"
             hbox:
                 spacing 24

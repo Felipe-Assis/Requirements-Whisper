@@ -182,21 +182,27 @@ label im_startup_s5_observar_bandejao:
     show st_estudante neutral at left_zoom
     with dissolve
     st_estudante "Lança o café que você tomou agora. Três reais, né?"
+    $ npc_encontro_registrar("st_npc_rayane")
+    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom
     st_npc_rayane "Três e cinquenta. Mas meu 4G acabou. Acaba todo dia 20, é pré-pago."
     "{i}Rayane lança mesmo assim. Toca em Salvar. Uma rodinha começa a girar no topo da tela.{/i}"
     "{i}A rodinha gira. Gira mais. Nenhuma mensagem.{/i}"
+    show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane
     st_npc_rayane "Salvou ou não salvou? A rodinha não me diz nada."
     show st_estudante thinking at left_zoom
     st_estudante "Salvou no celular. Eu acho. Quando a internet volta, ele manda."
+    show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane
     st_npc_rayane "Você acha?"
     st_estudante "...Eu acho."
     "{i}As duas olham para a tela. O café aparece na lista, mas sem nenhum sinal diferente dos outros gastos.{/i}"
+    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
     st_npc_rayane "Então eu vou anotar no papel também. Por garantia."
     hide st_estudante
     with dissolve
     "{i}Ela tira uma caneta da mochila e escreve “café 3,50” no canto do caderno. Exatamente o que a Bia faz com o caderno de capa de flores.{/i}"
     "{i}Você anota no seu caderno, com as palavras dela: “salvou ou não salvou?”. E embaixo, a sua leitura: falta um aviso de “salvo no celular, enviando”.{/i}"
     "{i}Não é um bug. O app fez a coisa certa. Ele só não contou para ninguém.{/i}"
+    hide st_npc_rayane
     return
 
 

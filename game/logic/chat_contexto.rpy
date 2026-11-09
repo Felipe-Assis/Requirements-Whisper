@@ -9,8 +9,34 @@ init python:
         # substitute=False já conserva colchetes. Só as chaves abrem tags.
         return mensagem.replace("{", "{{")
 
+    def chat_contexto_publico(contato):
+        rota = current_route()
+        contexto = {"versao": 1, "rota": rota, "marco": "sem_fatos_compartilhados",
+                    "fatos": [], "compromissos": []}
+        if (contato not in route_data()["contacts_order"]
+                or not getattr(store, "contato_" + contato, False)):
+            return contexto
+        for fato in CHAT_FATOS.get(rota, []):
+            if fato["id"] in store.registros and contato in fato["contatos"]:
+                contexto["fatos"].append({"id": fato["id"], "titulo": __(fato["titulo"]),
+                                          "texto": __(fato["texto"])})
+                contexto["marco"] = fato["id"]
+        # Só o acordo já conversado é conhecido pela mentoria. Reservas
+        # novas e presenças do campus não são compartilhadas por inferência.
+        if contato == CHAT_MENTORES.get(rota):
+            semanas = getattr(store, "agenda_semanas", {}).get(rota, {})
+            for semana, estado in sorted(semanas.items()):
+                acordo = estado.get("acordo")
+                if acordo is not None:
+                    noites = {noite: acordo[noite] for noite in ("terca", "quinta")
+                              if acordo.get(noite) in ("grupo", "aula")}
+                    contexto["compromissos"].append({"semana": semana, "noites": noites})
+        return contexto
+
     def chat_registros_contexto():
-        return [r for r in route_records() if r["id"] in store.registros]
+        # Compatibilidade para leitores locais; nunca retorna o texto de
+        # resolução dos exercícios guardado nos registros do notebook.
+        return chat_contexto_publico(store.amigo_selecionado)["fatos"]
 
     def chat_semana_contexto():
         if store.im_semana_atual:
@@ -24,24 +50,38 @@ init python:
         return max(marcos + feitas + [1])
 
     def chat_contexto_resumo():
-        registros = chat_registros_contexto()
-        tema = __(registros[-1]["title"]) if registros else _("conhecendo o projeto")
+        if store.amigo_selecionado == "joice":
+            return joice_chat_resumo()
+        fatos = chat_contexto_publico(store.amigo_selecionado)["fatos"]
+        tema = fatos[-1]["titulo"] if fatos else _("sem fatos compartilhados registrados")
         return __(route_data()["produto"]) + " · " + tema
 
     def chat_resposta_local(cid, mensagem):
-        registros = chat_registros_contexto()
-        produto = __(route_data()["produto"])
+        if cid == "joice":
+            return joice_chat_resposta(mensagem)
+        contexto = chat_contexto_publico(cid)
+        fatos = contexto["fatos"]
         texto = mensagem.casefold()
+        if any(t in texto for t in ("agenda", "acordo", "combinado", "terça", "terca", "quinta")):
+            if contexto["compromissos"]:
+                nomes = {"terca": _("terça-feira"), "quinta": _("quinta-feira")}
+                atividades = {"grupo": _("estudo em grupo"), "aula": _("curso aberto")}
+                linhas = []
+                for compromisso in contexto["compromissos"]:
+                    noites = compromisso["noites"]
+                    escolhas = ", ".join(_("{noite}: {atividade}").format(noite=nomes[n], atividade=atividades[a])
+                                         for n, a in noites.items()) or _("nenhuma atividade combinada")
+                    linhas.append(_("semana {semana}: {escolhas}").format(semana=compromisso["semana"], escolhas=escolhas))
+                return _("Último acordo confirmado por semana: {acordos}. Alterações precisam de uma nova conversa; o acordo não comprova presença.").format(acordos="; ".join(linhas))
+            return _("Não tenho um acordo de agenda confirmado com você registrado aqui. Confira o planejamento no notebook e converse com a mentoria para combinar mudanças.")
         if any(t in texto for t in ("faculdade", "aula", "cansad", "descans", "tempo livre")):
-            if store.energia_semana <= 3:
-                return _("A semana pesou. Reserve uma pausa antes de assumir outro compromisso. As aulas e o grupo do campus são opcionais; o mapa mostra o tempo e a energia que cada escolha pede.")
             return _("Vale separar tempo para o estágio, as aulas e o descanso. No campus você pode escolher a aula aberta ou o grupo de estudo; confira os minutos do bloco antes de se comprometer.")
-        if not registros:
-            return _("Estamos conhecendo {produto}. Antes de propor uma solução, converse com a equipe e peça um exemplo do problema. O que você já conseguiu observar?").format(produto=produto)
-        ultimo = registros[-1]
-        abertura = _("Sobre {produto}, o caderno já tem ‘{tema}’. ").format(produto=produto, tema=__(ultimo["title"]))
+        if not fatos:
+            return _("Ainda não tenho um fato dessa conversa compartilhado com você registrado aqui. Me conte um exemplo do que quer esclarecer, sem presumir uma etapa concluída.")
+        ultimo = fatos[-1]
+        abertura = _("Podemos retomar ‘{tema}’. ").format(tema=ultimo["titulo"])
         if any(t in texto for t in ("revis", "requis", "teste", "criter", "critér", "como", "dúvida", "duvida")):
-            return abertura + __(ultimo["text"]) + _(" Qual situação do projeto você quer comparar com isso?")
+            return abertura + ultimo["texto"] + _(" Qual situação do projeto você quer comparar com isso?")
         enfoques = {
             "st_estudante": _("Me conta o que mudou para quem usa o app, com um exemplo do dia a dia."),
             "st_techlead": _("Vamos seguir o caminho do dado e conferir o que acontece quando alguma etapa falha."),

@@ -4,6 +4,9 @@ label scene_epilogo_conquistas_final:
 
     "Parabéns, [player_name]! Você concluiu o ciclo do projeto e deixou sua marca como engenheiro(a) de software."
 
+    $ projeto_registrar_resultado_historico(current_route())
+    call screen projeto_painel(em_cena=True)
+
     # Resumo da rota jogada (tela resumo_rota, no fim deste arquivo).
     call screen resumo_rota
 

@@ -1,0 +1,1346 @@
+{
+  "date": "2026-11-09",
+  "scope": "23 identidades existentes; retratos e aliases repetidos nao contam como estados originais",
+  "original_missing_states": 0,
+  "characters": [
+    {
+      "id": "developer_ai",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_ai_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_ai/concentrated.png",
+            "sha256": "383b0b539a548b94ae6722c33903962fac228e67b8a3163176433e2aff8379df",
+            "attributes": [
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_ai/positive.png",
+            "sha256": "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e",
+            "attributes": [
+              "positive",
+              "enthusiastic"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_ai/thinking.png",
+            "sha256": "1a8fe512490014da94f4a212834775e5cccd86bb942ebc9079fad12f38a38f2b",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_ai_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_ai_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_ai_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_coding",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_coding_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_coding/neutral.png",
+            "sha256": "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+            "attributes": [
+              "neutral",
+              "positive"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_coding/serious.png",
+            "sha256": "265cface91f822f76f6d8182089f146c78f000434993dc4ce85c9f92de39fd26",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_coding/thinking.png",
+            "sha256": "8c790a2e7c02eafcf952f6ee6829d6f25a789b928d269cbde86aaeedaef8d38f",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_coding_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_coding_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_coding_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_management",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_management_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_management/serious.png",
+            "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_management/thinking.png",
+            "sha256": "7a88eb1ffbb1ad0c4631b81d8e63c341b9e89c7714fe8f7670ff1cc6e950e777",
+            "attributes": [
+              "thinking",
+              "positive",
+              "enthusiastic"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/developer_management_base_positive.png",
+            "sha256": "5cf84d875cddfe66e17883f56de9866450cef6d55138bf66ba39fa6fe6966c3e",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_management_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_management_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_management_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_quality",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_quality_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_quality/positive.png",
+            "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+            "attributes": [
+              "positive",
+              "enthusiastic"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_quality/serious.png",
+            "sha256": "244674b00b2bcdaf8f5e35d0a8719588225e9383b274fa671434f2687a2b2be8",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_quality/thinking.png",
+            "sha256": "e5d343a1ae222bef711446f5a4a372b8a20ff33284e8bcc19d7939fc099c2a16",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_quality_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_quality_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_quality_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_project",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_project_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_project/confident.png",
+            "sha256": "5e4933ea70ad93b1ac2e029c78970faaa4cdd1870e7c8f7d359fe0acaac4155b",
+            "attributes": [
+              "confident",
+              "neutral",
+              "positive"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_project/serious.png",
+            "sha256": "2e7b57aae6a164c6adaebf10c678d33068de99777fa57c173cab7a3463274b5a",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_project/thinking.png",
+            "sha256": "330d65fe241363e4a3d2fc5d387f6db4d231175f77bffd70620218c25558172a",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_project_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_project_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_project_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_security",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_security_2",
+      "occasion": "Segundo encontro do fio de conversas",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_security/serious.png",
+            "sha256": "91fca18b9d4f377403211bdbe06113eb212ed4174969d96df51ccfac21a08f78",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_security/thinking.png",
+            "sha256": "8ced56e89ef09f7bd24569b86a67795c4acc8813d48666fc749b3f3e85c15c21",
+            "attributes": [
+              "thinking",
+              "enthusiastic"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/developer_security_base_positive.png",
+            "sha256": "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_security_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_security_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_security_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_test",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_test_3",
+      "occasion": "Terceiro encontro: testes improváveis",
+      "original": {
+        "distinct_states": 4,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_test/confident.png",
+            "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+            "attributes": [
+              "confident",
+              "positive"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_test/enthusiastic.png",
+            "sha256": "74147a4ab4c29fe0c4ac37a248d426819cd313d060ef8e0c875bca98b200e006",
+            "attributes": [
+              "enthusiastic"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_test/serious.png",
+            "sha256": "99cbef64e7bd4d14288f84d9a0d94b0205d4b8dfde57e8c0ad01ffa618754c49",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_test/thinking.png",
+            "sha256": "9b576a4291442e71a9056ba13f6dbffd435a3b4ba9e48317fccc443d61b837ba",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 4,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/developer_test_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/developer_test_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/developer_test_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "doutora_2",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_doutora_2_3",
+      "occasion": "Terceiro encontro: revisão dos avisos da tela",
+      "original": {
+        "distinct_states": 4,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/doutora_2/neutral.png",
+            "sha256": "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+            "attributes": [
+              "neutral"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_2/serious.png",
+            "sha256": "cc7b1f0aa0ecbdb5cbe1e8c3ebd40c6b825f5b723e1494413e03a163ea90d0b2",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_2/thinking.png",
+            "sha256": "fbcc37014ef921ff63bcf367a808c9ca6b1e5d42ddd186007d2b4517b5b3bf68",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_2/positive.png",
+            "sha256": "ae91801374ff92cf06b4a69aec5bb833044a5a3bed8479ffd55e8626c0c06696",
+            "attributes": [
+              "positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 4,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/doutora_2_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/doutora_2_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/doutora_2_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "doutora_1",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/s04.rpy",
+      "label": "im_saude_s4_conversar_doutora_1",
+      "occasion": "Semana 4: revisão administrativa na sala das médicas",
+      "original": {
+        "distinct_states": 4,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/doutora_1/neutral.png",
+            "sha256": "b581d167e2d06265341dbe191d191aa0c9879fa9131f7da38c613ff8889ece2e",
+            "attributes": [
+              "neutral"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_1/serious.png",
+            "sha256": "435314497bedb6266cdebcec1eb35c2c54c50d5e9b39bf0082b5cb9b6a92b08f",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_1/thinking.png",
+            "sha256": "a69c7a35bed54219731bf1924949332e83d1d01a2e2dd32fb32238c71277aa6c",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/doutora_1/positive.png",
+            "sha256": "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+            "attributes": [
+              "positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 4,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/doutora_1_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/doutora_1_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/doutora_1_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_mentora",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s04.rpy",
+      "label": "im_startup_s4_conversar_st_mentora",
+      "occasion": "Semana 4: sexta-feira dos mil cadastros",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/st_mentora/neutral.png",
+            "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_mentora/thinking.png",
+            "sha256": "a136078cce945b5cc6bfa7d44f40fce0ea1a4af691aea0cf3c32433f9958c2eb",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_mentora/serious.png",
+            "sha256": "554e82b49bbe6832abfa4e0369e0d4fddca109db87319afcedc293d4ddb7c489",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/st_mentora_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/st_mentora_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/st_mentora_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_techlead",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s04.rpy",
+      "label": "im_startup_s4_conversar_st_techlead",
+      "occasion": "Semana 4: sexta-feira dos mil cadastros",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/st_techlead/neutral.png",
+            "sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_techlead/thinking.png",
+            "sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_techlead/serious.png",
+            "sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/st_techlead_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/st_techlead_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_mobile",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s04.rpy",
+      "label": "im_startup_s4_conversar_st_mobile",
+      "occasion": "Semana 4: sexta-feira dos mil cadastros",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/st_mobile/neutral.png",
+            "sha256": "bbe72116334beb2ac493f06fb0f530376135faceeae71759f5acae1dacda0263",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_mobile/thinking.png",
+            "sha256": "0690739649cdb21e082e6e558511b149d9b47ab8c3ed005bf120dc9f7e8c3b61",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_mobile/serious.png",
+            "sha256": "6fdadb80e8a4f86340a8be9b27d6055c9d7aa394c94fb7915bb2bd7489174542",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/st_mobile_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/st_mobile_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/st_mobile_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_ceo",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s04.rpy",
+      "label": "im_startup_s4_conversar_st_ceo",
+      "occasion": "Semana 4: sexta-feira dos mil cadastros",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/st_ceo/neutral.png",
+            "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/st_ceo/thinking.png",
+            "sha256": "3e1390f9ce998328a8b37a2eb68b460bfe6777ea4c2a99bca5f58602267ffcbb",
+            "attributes": [
+              "thinking",
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/st_ceo_base_positive.png",
+            "sha256": "0e4d94ef7742e38a8359275d77207086c29e6c96e6d07f77f3950e4d109e265b",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/st_ceo_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/st_ceo_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/st_ceo_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_estudante",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s04.rpy",
+      "label": "im_startup_s4_conversar_st_estudante",
+      "occasion": "Semana 4: sexta-feira dos mil cadastros",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/evolucao/harmonizacao/bia_base_neutral.png",
+            "sha256": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774",
+            "attributes": [
+              "neutral",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/harmonizacao/bia_base_thinking.png",
+            "sha256": "72c1483fea1b1cb1730c9ea16ace53a286084ffdfaff332a134a59d3319085af",
+            "attributes": [
+              "thinking",
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/harmonizacao/bia_base_positive.png",
+            "sha256": "4bfd6638497e82b671185fc4007fa47bb7d6d97558f67b431254da321bd7d312",
+            "attributes": [
+              "positive",
+              "enthusiastic",
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente_harmonizacao"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/harmonizacao/bia_retorno_neutral.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/harmonizacao/bia_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/harmonizacao/bia_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente_harmonizacao"
+      }
+    },
+    {
+      "id": "co_mentora",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s04.rpy",
+      "label": "im_corporativo_s4_conversar_co_mentora",
+      "occasion": "Semana 4: almoço após o acordo de escopo",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_mentora/neutral.png",
+            "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_mentora/thinking.png",
+            "sha256": "6d49e3479d086a4b8d11cbf0b481f85e647831e7f0ff377673aaf3e856c5e319",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_mentora/serious.png",
+            "sha256": "40a440a9f0fe265453c39f712537f8c26e64b94cfce0b988658e79cbe63fc29d",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/co_mentora_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/co_mentora_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/co_mentora_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "co_dev",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s04.rpy",
+      "label": "im_corporativo_s4_conversar_co_dev",
+      "occasion": "Semana 4: almoço após o acordo de escopo",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_dev/neutral.png",
+            "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_dev/thinking.png",
+            "sha256": "69edad16de760873a93337d26945e7539910f7299810670793e189e21d93252b",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_dev/serious.png",
+            "sha256": "aa0a7243ee1f47d59b83f12c066b056408847c7dbb35a16a62806b5593128dc6",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/co_dev_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/co_dev_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/co_dev_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "co_qualidade",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s04.rpy",
+      "label": "im_corporativo_s4_conversar_co_qualidade",
+      "occasion": "Semana 4: almoço após o acordo de escopo",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_qualidade/neutral.png",
+            "sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_qualidade/thinking.png",
+            "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_qualidade/serious.png",
+            "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/co_qualidade_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/co_qualidade_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/co_qualidade_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "co_supervisora",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s04.rpy",
+      "label": "im_corporativo_s4_conversar_co_supervisora",
+      "occasion": "Semana 4: almoço após o acordo de escopo",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_supervisora/neutral.png",
+            "sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_supervisora/thinking.png",
+            "sha256": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
+            "attributes": [
+              "thinking",
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/co_supervisora_base_positive.png",
+            "sha256": "2416b444934fd27a76ff834d285ab32438c8dd3eaebabe69c71e5019d288aa3d",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/co_supervisora_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/co_supervisora_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/co_supervisora_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "co_solicitante",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s03.rpy",
+      "label": "im_corporativo_s3_conversar_co_solicitante",
+      "occasion": "Semana 3: retorno de campo para rever a tela",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_solicitante/neutral.png",
+            "sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_solicitante/thinking.png",
+            "sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+            "attributes": [
+              "thinking",
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+            "sha256": "f07985321fb3b070c9505ebc338600f356a04426aafd8d4ba0d7a2e09e297e5e",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 2,
+        "missing_for_three_before": 1,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/co_solicitante_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "npc_roommate",
+      "route": "startup",
+      "scene": "game/story/rota_startup/st_03_casa_sem1.rpy",
+      "label": "st_03_casa_sem1",
+      "occasion": "Fim da semana 1: conversa em casa",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/amigo/base.png",
+            "sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+            "attributes": [
+              "neutral"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/npc_roommate_base_thinking.png",
+            "sha256": "14966258d89ea29f96f4d826f4bd521e2083db844ae9777a39340b80ad455314",
+            "attributes": [
+              "base_thinking"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+            "sha256": "22dc123ec766dc5ff41e72a7522531b9b8a928a84bf1c4eb856b33d08a92b33e",
+            "attributes": [
+              "base_positive"
+            ]
+          }
+        ],
+        "distinct_states_before": 1,
+        "missing_for_three_before": 2,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "retorno",
+            "asset": "game/images/evolucao/figurinos/npc_roommate_retorno.png"
+          },
+          {
+            "attribute": "retorno_thinking",
+            "asset": "game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png"
+          },
+          {
+            "attribute": "retorno_positive",
+            "asset": "game/images/evolucao/figurinos/npc_roommate_retorno_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "developer_requirements",
+      "route": "saude",
+      "scene": "game/story/intermissoes/saude/comum.rpy",
+      "label": "im_saude_fio_developer_requirements_2",
+      "occasion": "Segundo encontro: experiência no suporte",
+      "original": {
+        "distinct_states": 4,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/developer_requirements/enthusiastic.png",
+            "sha256": "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+            "attributes": [
+              "enthusiastic",
+              "positive"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_requirements/neutral.png",
+            "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+            "attributes": [
+              "neutral"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_requirements/serious.png",
+            "sha256": "9748c58e7a47ebed57448acefd62c92f798ec32fb2d3bfa146d571fda06fb62a",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/characters/developer_requirements/thinking.png",
+            "sha256": "e5f5a85326789d542a0614bf3cc9bc293bc56a8e7645d255c2b21db2ab26bc98",
+            "attributes": [
+              "thinking"
+            ]
+          }
+        ],
+        "distinct_states_before": 4,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "campo_neutral",
+            "asset": "game/images/evolucao/figurinos/emily_campo_neutral.png"
+          },
+          {
+            "attribute": "campo_thinking",
+            "asset": "game/images/evolucao/figurinos/emily_campo_thinking.png"
+          },
+          {
+            "attribute": "campo_positive",
+            "asset": "game/images/evolucao/figurinos/emily_campo_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    },
+    {
+      "id": "st_qualidade",
+      "route": "startup",
+      "scene": "game/story/intermissoes/startup/s07.rpy",
+      "label": "im_startup_s7_conversar_st_qualidade",
+      "occasion": "Semana 7: retorno de pesquisa",
+      "original": {
+        "distinct_states": 4,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+            "sha256": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
+            "attributes": [
+              "neutral",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/harmonizacao/lorena_original_thinking.png",
+            "sha256": "dd9c86e234b16eb1fd285216f5d65e4ab3d832de79ef95a6d64a19cd7e378144",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/harmonizacao/lorena_original_serious.png",
+            "sha256": "9792178a604df3f9128ce336397ac8fb17c4daf084eda55429a98108b713497b",
+            "attributes": [
+              "serious"
+            ]
+          },
+          {
+            "asset": "game/images/evolucao/harmonizacao/lorena_original_positive.png",
+            "sha256": "9843346cc938c691f82e97b3cd20a3984e61058979b07550bfa4205cafd9b25a",
+            "attributes": [
+              "positive",
+              "enthusiastic"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente_harmonizacao"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "pesquisa_neutral",
+            "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png"
+          },
+          {
+            "attribute": "pesquisa_thinking",
+            "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png"
+          },
+          {
+            "attribute": "pesquisa_positive",
+            "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png"
+          }
+        ],
+        "motor_review": "pendente_harmonizacao"
+      }
+    },
+    {
+      "id": "co_legado",
+      "route": "corporativo",
+      "scene": "game/story/intermissoes/corporativo/s05.rpy",
+      "label": "im_corporativo_s5_conversar_co_legado",
+      "occasion": "Semana 5: conversa no arquivo",
+      "original": {
+        "distinct_states": 3,
+        "missing_for_three": 0,
+        "art": [
+          {
+            "asset": "game/images/characters/co_legado/neutral.png",
+            "sha256": "7e9035bc18d178e00bde2f2101a84a62d680bf19e77285544b06a89d29cbc924",
+            "attributes": [
+              "neutral",
+              "positive",
+              "enthusiastic",
+              "confident",
+              "concentrated"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_legado/thinking.png",
+            "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f",
+            "attributes": [
+              "thinking"
+            ]
+          },
+          {
+            "asset": "game/images/characters/co_legado/serious.png",
+            "sha256": "a0d8a6bed6552ab8cf271d5256b493e4787ad5ea96550b5e08c47a0d7678f313",
+            "attributes": [
+              "serious"
+            ]
+          }
+        ],
+        "distinct_states_before": 3,
+        "missing_for_three_before": 0,
+        "motor_review": "pendente"
+      },
+      "alternative": {
+        "states": [
+          {
+            "attribute": "arquivo_neutral",
+            "asset": "game/images/evolucao/figurinos/jorge_arquivo_neutral.png"
+          },
+          {
+            "attribute": "arquivo_thinking",
+            "asset": "game/images/evolucao/figurinos/jorge_arquivo_thinking.png"
+          },
+          {
+            "attribute": "arquivo_positive",
+            "asset": "game/images/evolucao/figurinos/jorge_arquivo_positive.png"
+          }
+        ],
+        "motor_review": "pendente"
+      }
+    }
+  ],
+  "original_missing_states_before": 8
+}

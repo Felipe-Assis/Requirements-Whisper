@@ -1,0 +1,131 @@
+{
+  "phase": "before_merge",
+  "base_commit": "76dda90bfe5754729d14df89a082c3d9f3e327b3",
+  "method": "Restricted AST inspection with inert stand-ins for RenPy classes; no engine execution",
+  "files": [
+    {
+      "file": "game/story/intermissoes/saude/s03.rpy",
+      "source_sha256": "635d7adf543f13b54b65c4bc0fd43e0fffe9ef537d244a2f137040c95627c8ef",
+      "rpyc_sha256": "ad0bd9afc6a15e33664b2ebe867258dc65325cbc1f97f039556599feddafdf2c",
+      "statements": [
+        {
+          "line": 55,
+          "name_version": 1183470180,
+          "name_serial": 4510,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}[NOME_DEVELOPER_REQUIREMENTS] pede para ver a mensagem que [NOME_DEVELOPER_PROJECT] te mandou no dia dos casos de uso. Você mostra no celular.{/i}"
+        },
+        {
+          "line": 56,
+          "name_version": 1183470180,
+          "name_serial": 4511,
+          "explicit_name": null,
+          "who": "developer_requirements",
+          "what": "'Melhor separar a persistência de dados da lógica de negócios.' Concordo. Mas, sinceramente? Só sei explicar o porquê pela metade."
+        },
+        {
+          "line": 57,
+          "name_version": 1183470180,
+          "name_serial": 4512,
+          "explicit_name": null,
+          "who": "developer_requirements",
+          "what": "Você estuda e me explica? Uma hora. Eu pago o café."
+        }
+      ]
+    },
+    {
+      "file": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "source_sha256": "5872c5ed1eee2e14515a39806052e7a128e0d4237975ceb21ec280547b969e79",
+      "rpyc_sha256": "7f65c88eaee30af69c74d255bf1650d46d4df48d8d92fe6d4699866b4185ec3b",
+      "statements": [
+        {
+          "line": 14,
+          "name_version": 1984938946,
+          "name_serial": 1329,
+          "explicit_name": null,
+          "who": null,
+          "what": "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+        },
+        {
+          "line": 17,
+          "name_version": 1984938946,
+          "name_serial": 1332,
+          "explicit_name": null,
+          "who": null,
+          "what": "Ainda sonolento, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
+        },
+        {
+          "line": 24,
+          "name_version": 1984938946,
+          "name_serial": 1336,
+          "explicit_name": null,
+          "who": null,
+          "what": "Você olha ao redor do quarto, respira fundo e decide começar o dia. Seu notebook está em cima da escrivaninha, quase te chamando."
+        }
+      ]
+    },
+    {
+      "file": "game/story/rota_startup/st_01_chegada.rpy",
+      "source_sha256": "0b250dad01e0e18d487c2549a534a9adc6d9e001ac6febd562cb8c0e7bbdcdd9",
+      "rpyc_sha256": "ee61889e3f626b1d6ad6de664066e00a429ad25845b2c712d35a2f1522eaed93",
+      "statements": [
+        {
+          "line": 10,
+          "name_version": 1183470235,
+          "name_serial": 9145,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}Segunda-feira, nove da manhã. O ônibus avança devagar pelas ruas de Botafogo, parando em cada ponto.{/i}"
+        },
+        {
+          "line": 11,
+          "name_version": 1183470235,
+          "name_serial": 9146,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}No celular, o e-mail da Trocado: “Segundo andar do casarão amarelo. Pode subir direto, a gente te espera.”{/i}"
+        },
+        {
+          "line": 12,
+          "name_version": 1183470235,
+          "name_serial": 9147,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}Você desce perto do metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
+        }
+      ]
+    },
+    {
+      "file": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "source_sha256": "8457a6de7b43a65a28197f45ef886a0e642fe095632fc26450fc4e639fdcadb7",
+      "rpyc_sha256": "f984d6ebfde11b0140f759b9945056ddf5f67ab675186290b4374c799473d19e",
+      "statements": [
+        {
+          "line": 13,
+          "name_version": 1183470202,
+          "name_serial": 6644,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}Segunda-feira. A torre de vidro do Grupo Vértice reflete o céu do Rio, e as catracas do saguão não param de apitar.{/i}"
+        },
+        {
+          "line": 14,
+          "name_version": 1183470202,
+          "name_serial": 6645,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}Dezoito mil funcionários em vinte e dois estados. A partir de hoje, um a mais na lista.{/i}"
+        },
+        {
+          "line": 17,
+          "name_version": 1183470202,
+          "name_serial": 6647,
+          "explicit_name": null,
+          "who": null,
+          "what": "{i}Na recepção, tiram sua foto, imprimem um crachá provisório e entregam um termo de confidencialidade.{/i}"
+        }
+      ]
+    }
+  ]
+}

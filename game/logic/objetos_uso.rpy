@@ -15,6 +15,8 @@ init python:
         semana = store.im_semana_atual
         if not store.item_garrafinha or store.garrafinha_cheia:
             return False
+        if store.im_local == "joice_casa":
+            return interior_joice_agua_disponivel()
         if store.im_local != "cafe" or not im_dados(semana):
             return False
         return any(p["id"] == "cafe" and p["estado"] == "aberto"

@@ -145,7 +145,7 @@ label im_startup_s2_conversar_st_estudante:
     st_estudante "Minha avó mora na beira do Rio Negro. Lá, sinal de celular é luxo. Pega num canto do quintal, se não chover."
     st_estudante "Ela anota tudo no papel: o que vendeu, o que comprou, quem ficou devendo. Eu cresci vendo."
     st_estudante "Quando vim estudar no Rio, trouxe o costume. Tipo assim: o caderno nunca ficou sem sinal."
-    show st_estudante neutral at right_zoom
+    show st_estudante base_positive at right_zoom
     "{i}Ela balança o chaveiro de boto-cor-de-rosa preso no zíper da mochila.{/i}"
     st_estudante "Presente dela. Disse que boto encanta gente. Eu disse que ia encantar o professor de Cálculo."
     st_estudante "Égua, não funcionou ainda. Mas faltam duas provas."

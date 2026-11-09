@@ -59,15 +59,13 @@ label scene_21_avaliacao_final:
 
     "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
 
-    # Avaliação dos finais — sistema de pontuação/amizade
-    $ amizade_total = amizade_developer_test + amizade_developer_coding + amizade_developer_management + amizade_developer_requirements + amizade_developer_ai + amizade_developer_quality + amizade_developer_project + amizade_developer_security
-
-    if amizade_total >= 40 and "selo_codigo_sem_bugs" in inventario and "conquista_bug_vuln" in inventario:
-        $ final_grade = "excelente"
-    elif amizade_total >= 30:
-        $ final_grade = "bom"
-    else:
-        $ final_grade = "ok"
+    $ projeto_registrar_resultado_historico("saude")
+    window hide
+    call screen projeto_painel("saude", em_cena=True, publicar=True)
+    window auto
+    $ amizade_total = sum(get_friendship_point(cid) for cid in route_team("saude"))
+    $ final_grade = final_saude()
+    $ _sa_avaliacao = projeto_avaliar("saude")
 
     # Apresentação: decisões técnicas e flags
     if "docker" in inventario or "badge_devops" in inventario:
@@ -80,21 +78,18 @@ label scene_21_avaliacao_final:
         "Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema."
         $ resultado_tech = "Padrao"
 
-    # Stakeholders avaliam (final alternativo)
-    doutora_1 "Fiquei muito satisfeita com o resultado! O sistema está fácil de usar, não precisei de manual pra achar o que eu queria. É uma grande mudança para a nossa rotina."
-    doutora_2 "De verdade, adorei o jeito que vocês deixaram tudo claro e simples. Preencher os dados do paciente ficou bem menos cansativo."
-
-    # Comentários das médicas mais humanos e de rotina
-    doutora_1 "Gostei que agora consigo ver os dados dos pacientes de forma rápida, sem ter que ficar abrindo várias telas. Isso vai me ajudar muito nos plantões corridos."
-    doutora_2 "As notificações de retorno e de exames pendentes vão fazer diferença. Antes eu vivia esquecendo algum acompanhamento, agora recebo o aviso certinho."
-
-    doutora_1 "Agradeço por terem paciência em ouvir nossas reclamações e sugestões. Em outros projetos, ninguém parava para perguntar o que era realmente importante para a gente."
-    show doutora_2 positive at right_zoom2
-    doutora_2 "Eu senti que nossas opiniões foram levadas a sério. Isso faz a gente se sentir parte do projeto também!"
-    if mentoria_conq_saude:
-        doutora_2 "E a Dona Célia, que testou a escala no tablet, perguntou de você. Ainda conta para todo mundo que o tablet nem brigou com ela."
-    elif mentoria_passos.get("saude", 0) >= 2:
-        doutora_2 "E obrigada pelas tardes no ambulatório, [player_name]. Deu para ver que você entendeu a nossa rotina."
+    if _sa_avaliacao["status"] == "consistente":
+        doutora_1 "Na cópia demonstrada, o cadastro completo entrou e as recusas preservaram as fichas. A alternativa sem CPF seguiu o acordo."
+        doutora_2 "Os cinco casos estão registrados. Isso ajuda a revisar esse fluxo; os outros módulos têm seus próprios testes."
+    elif _sa_avaliacao["status"] == "revisao":
+        doutora_1 "Há uma falha crítica observada na cópia. Não vamos aprovar esse cadastro enquanto ela permanecer."
+        doutora_2 "Separem a correção e repitam os casos. A entrega guarda o que vimos hoje."
+    elif _sa_avaliacao["status"] == "pendente":
+        doutora_1 "A demonstração tem pendências. Vamos conferir os casos que faltam antes de concluir sobre esse fluxo."
+        doutora_2 "Uma pergunta ainda sem resposta continua como pergunta no documento."
+    else:
+        doutora_1 "Não temos uma revisão da bancada incorporada à demonstração. Não posso avaliar esses casos só pelos slides."
+        doutora_2 "Vamos manter esse limite visível no relatório."
 
     # Volta ao acordo de escopo da scene_14 (integração com o Adeus Cigarro).
     if s14_acordo_escopo == "base_primeiro":
@@ -103,48 +98,41 @@ label scene_21_avaliacao_final:
         doutora_1 "E obrigada por terem investigado a integração com o Adeus Cigarro antes de prometer. Esperar alguns dias valeu: agora sei o que dá para fazer e o que depende do outro app."
 
     if resultado_tech == "DevOps":
-        doutora_1 "Se vocês dizem que agora fica mais fácil pra atualizar, melhor ainda! Só não me deixem sem sistema justo no plantão, hein?"
-        doutora_2 "Eu só quero continuar usando, do jeito que está, sem travar! (risos)"
+        doutora_1 "Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa."
+        if _sa_avaliacao["status"] == "consistente":
+            doutora_2 "E repitam aqueles cinco casos quando o cadastro mudar. Agora eu entendi como acompanhar isso com vocês."
+        else:
+            doutora_2 "Primeiro quero conferir esse cadastro com vocês, antes de levar a revisão para o plantão."
     elif resultado_tech == "Teamwork":
         doutora_2 "Dá pra ver que vocês trabalharam juntos mesmo. Todo mundo ficou envolvido, e isso deixa o sistema com a cara do nosso Instituto."
         doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo ganha."
     else:
-        doutora_2 "Gostei de ver que vocês testaram bastante com a gente, ficou claro no resultado. Ficou bem menos confuso que o sistema antigo."
+        if _sa_avaliacao["status"] == "consistente":
+            doutora_2 "Gostei de acompanhar vocês conferindo o cadastro. Ficou claro o que mudou e o que cada teste mostrou."
+        else:
+            doutora_2 "Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, ajuda poder conversar sem pressa."
         doutora_1 "Organização e escuta são as melhores partes desse projeto."
 
-    # Feedback/ajustes sem termos técnicos
-    if final_grade == "excelente":
-        doutora_2 "Usei o sistema com pacientes de verdade e tudo funcionou. Está estável, não travou nenhuma vez!"
-        doutora_1 "Fico tranquila em passar o sistema para as outras colegas."
-        doutora_2 "Espero que possamos usar por muito tempo!"
-    elif final_grade == "bom":
-        doutora_2 "Está ótimo, só peço pra ajustar uns detalhes. Tem alguns campos que ainda geram dúvida, mas dá pra ir melhorando aos poucos."
-        doutora_1 "O importante é que ficou bem melhor que o anterior. O resto a gente vai ajustando juntos!"
+    $ _sa_despedida = projeto_epilogo_texto("saude")
+    "[_sa_despedida]"
+    if projeto_relacoes("saude")["proxima"]:
+        doutora_1 "Obrigada por terem mantido a conversa aberta. Vamos combinar a próxima revisão juntos."
     else:
-        doutora_2 "Sei que é difícil, mas algumas telas ainda me confundem um pouco. Mas agradeço o empenho, ficou muito melhor do que antes."
-        doutora_1 "Conto com vocês para ir melhorando, porque já fez muita diferença na rotina!"
-
-    # Lista de melhorias — agora na voz do narrador (não das doutoras)
-    if final_grade != "excelente":
-        "{i}Durante a avaliação, surgem algumas sugestões de melhoria na experiência:{/i}"
-        "{i}• Permitir que alguns campos sejam mais flexíveis para o preenchimento (ex: profissão, escolaridade){/i}"
-        "{i}• Destacar melhor o que precisa ser preenchido obrigatório{/i}"
-        "{i}• Facilitar o fluxo de registro para não perder tempo pulando de tela{/i}"
-        "{i}• Ajustar detalhes de botões para não confundir na hora de salvar ou cancelar informações{/i}"
-        "{i}• Retirar informações desnecessárias ou que ninguém usa{/i}"
-
-    # Encerramento afetuoso
-    doutora_1 "Gostaríamos muito de continuar contando com vocês. Foi uma experiência muito boa para o Instituto."
-    doutora_2 "A gente sente que agora, finalmente, fizeram um sistema para quem cuida de gente, não só para preencher papel."
-
+        doutora_1 "Obrigada pelo trabalho. O relatório ajuda a próxima conversa a começar pelos fatos."
     show developer_requirements positive at left_zoom
-    developer_requirements "Fico feliz demais pelo reconhecimento. Parabéns, [player_name] — seu desenvolvimento ficou claro do início ao fim."
+    developer_requirements "Seu caminho está registrado, inclusive as revisões com ajuda. Uma correção não apaga o que você tentou primeiro."
 
     # Mini feedback da equipe
     show developer_coding positive at left_zoom_2
-    developer_coding "Mandou bem! Que venha o próximo desafio!"
+    if _sa_avaliacao["status"] == "consistente":
+        developer_coding "Conseguimos conferir a correção. Guarde o rastro para o próximo desafio."
+    else:
+        developer_coding "O documento separa o que conseguimos conferir do que ficou para revisar. Vamos começar por ele."
     show developer_test positive at center_zoom
-    developer_test "Que orgulho do time. Fomos além de bugs e entregamos valor!"
+    if projeto_relacoes("saude")["proxima"]:
+        developer_test "Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação."
+    else:
+        developer_test "Registrei os próximos passos. Quando retomarmos, cada caso já tem um ponto de partida."
 
     # Final especial se amizade total máxima
     if amizade_total >= 50:
@@ -155,7 +143,7 @@ label scene_21_avaliacao_final:
 
     # Padding: clima de celebração e encerramento da reunião
     play sound "audio/effects/aplausos.ogg"
-    "{i}A reunião termina em clima de vitória. Fotos, abraços, contatos trocados — e a certeza de que o semestre foi transformador.{/i}"
+    "{i}A reunião termina com os resultados e os próximos passos registrados. O semestre foi cheio de encontros, tentativas e revisões.{/i}"
 
     # Reflexão e aprendizado final
     "{i}No ônibus, a cidade passa pela janela. Você pensa em tudo que viveu: erros, acertos, amizades, superações, aprendizado e, principalmente, a confiança que foi ganhando pelo caminho.{/i}"

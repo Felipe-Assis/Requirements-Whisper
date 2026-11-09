@@ -20,7 +20,8 @@ testsuite ponta_a_ponta:
         assert eval autopiloto.relatorio()["motivo"] == "ok"
         assert eval autopiloto.relatorio()["chosen_job"] == rota
         assert eval autopiloto.relatorio()["cenas_faltando"] == []
-        assert eval autopiloto.relatorio()["final_cena"] in ("excelente", "bom", "ok")
+        assert eval autopiloto.relatorio()["final_cena"] in ("excelente", "bom", "ok", None)
+        assert eval (autopiloto.relatorio()["final_cena"] is None) == (projeto_entrega(rota) is None)
         assert eval autopiloto.relatorio()["final_cena"] == autopiloto.relatorio()["final_rota"]
         assert eval autopiloto.relatorio()["resumo_registros"] == "Notebook: %d de 8 registros" % registros_contagem()[0]
         assert eval registros_contagem()[0] > 0

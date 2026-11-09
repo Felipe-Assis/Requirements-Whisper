@@ -184,10 +184,83 @@ init python:
             "attr": "arquivo_neutral",
             "route": "corporativo",
             "occasion": "Semana 5: conversa no arquivo"
+        },
+        {
+            "id": "saude_npc_recepcao",
+            "path": "game/story/intermissoes/saude/s05.rpy",
+            "label": "im_saude_s5_observar_ambulatorio",
+            "attr": "retorno_neutral",
+            "route": "saude",
+            "occasion": "Retorno ao balcão numa semana posterior",
+            "dynamic": True
+        },
+        {
+            "id": "saude_npc_ivo",
+            "path": "game/story/intermissoes/saude/retornos_pessoas.rpy",
+            "label": "im_saude_retorno_ivo",
+            "attr": "retorno_neutral",
+            "route": "saude",
+            "occasion": "Conversa opcional após o primeiro encontro e duas semanas",
+            "dynamic": False
+        },
+        {
+            "id": "saude_npc_celia",
+            "path": "game/story/intermissoes/saude/retornos_pessoas.rpy",
+            "label": "im_saude_retorno_celia",
+            "attr": "retorno_neutral",
+            "route": "saude",
+            "occasion": "Reencontro opcional depois do teste no tablet",
+            "dynamic": False
+        },
+        {
+            "id": "st_npc_joana",
+            "path": "game/story/intermissoes/startup/mentoria.rpy",
+            "label": "im_startup_mentoria_3",
+            "attr": "retorno_neutral",
+            "route": "startup",
+            "occasion": "Leitor de tela em outro encontro do clube",
+            "dynamic": True
+        },
+        {
+            "id": "st_npc_rayane",
+            "path": "game/story/intermissoes/startup/mentoria.rpy",
+            "label": "im_startup_mentoria_2",
+            "attr": "retorno_thinking",
+            "route": "startup",
+            "occasion": "Outra semana de tarefas do clube",
+            "dynamic": True
+        },
+        {
+            "id": "st_npc_italo",
+            "path": "game/story/intermissoes/startup/retornos_pessoas.rpy",
+            "label": "im_startup_retorno_italo",
+            "attr": "retorno_neutral",
+            "route": "startup",
+            "occasion": "Conversa opcional posterior ao teste com calouros",
+            "dynamic": False
         }
     ]
 
+init python:
+    def rw_figurino_visivel(caso):
+        if not caso.get("dynamic"):
+            return renpy.showing((caso["id"], caso["attr"]))
+        # Show expression mantém a tag, mas não publica seus atributos em
+        # renpy.showing. Conferimos a referência que está na árvore renderizada.
+        imagem = renpy.display.core.displayable_by_tag("master", caso["id"])
+        if imagem is None:
+            return False
+        nomes = []
+        imagem.visit_all(lambda d: nomes.append(getattr(d, "name", None)))
+        esperado = (caso["id"], caso["attr"])
+        return any(nome == esperado or nome == " ".join(esperado) for nome in nomes if isinstance(nome, (tuple, str)))
+
 label rw_teste_figurino_encontro:
+    $ im_op = {"poi": "bandejao"}
+    if rw_figurino_caso["id"] in NPC_SPRITES_NOVOS:
+        $ npc_encontros = {}
+        $ npc_encontro_registrar(rw_figurino_caso["id"], 2)
+        $ im_semana_atual = 7
     call expression rw_figurino_caso["label"]
     "Fim do encontro de figurino."
     return
@@ -212,15 +285,23 @@ testsuite figurinos:
 
     testcase todos_os_sprites_e_declaracoes:
         $ rw_figurino_ids = [c["id"] for c in RW_FIGURINOS_CASOS]
-        assert eval len(rw_figurino_ids) == len(set(rw_figurino_ids)) == 23
+        assert eval len(rw_figurino_ids) == len(set(rw_figurino_ids)) == 29
         assert eval all(renpy.has_image((c["id"], c["attr"])) and renpy.has_label(c["label"]) for c in RW_FIGURINOS_CASOS)
         python:
             for caso in RW_FIGURINOS_CASOS:
                 sprite = renpy.get_registered_image((caso["id"], caso["attr"]))
                 assert sprite is not None, caso["id"]
 
+    testcase seis_pessoas_duas_roupas_tres_estados:
+        assert eval len(NPC_SPRITES_NOVOS) == 6
+        python:
+            for cid in NPC_SPRITES_NOVOS:
+                for attr in ("neutral", "thinking", "positive", "retorno_neutral", "retorno_thinking", "retorno_positive"):
+                    assert renpy.has_image((cid, attr)), (cid, attr)
+                    assert renpy.loadable("images/characters/%s/%s.png" % (cid, attr)), (cid, attr)
+
     testcase roupa_aparece_no_encontro_real:
-        parameter indice = list(range(23))
+        parameter indice = list(range(29))
         $ rw_figurino_caso = RW_FIGURINOS_CASOS[indice]
         $ chosen_job = rw_figurino_caso["route"]
         $ im_semana_atual = 4
@@ -229,8 +310,8 @@ testsuite figurinos:
         if eval indice == 19:
             advance until screen "contacts_screen"
             click id "contatos_fechar"
-        advance until eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
-        assert eval renpy.showing((rw_figurino_caso["id"], rw_figurino_caso["attr"]))
+        advance until eval rw_figurino_visivel(rw_figurino_caso)
+        assert eval rw_figurino_visivel(rw_figurino_caso)
 
 # Só produz capturas quando chamada explicitamente. Destino vem de rw_insp.cap.
 testsuite inspecao_figurinos:

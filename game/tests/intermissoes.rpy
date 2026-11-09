@@ -18,6 +18,7 @@ init python:
         "images/mapa/lugares/cafe_esquina.png", "images/mapa/lugares/orla.png",
         "images/mapa/lugares/aterro.png", "images/mapa/lugares/torre_vertice.png",
         "images/mapa/lugares/aceleradora.png", "images/mapa/lugares/subestacao.png",
+        "images/mapa/lugares/casa_joice.png",
         "images/mapa/icones/conversando.png", "images/mapa/icones/estudando.png",
         "images/mapa/icones/reuniao.png", "images/mapa/icones/celular.png",
         "images/mapa/icones/descansando.png", "images/mapa/icones/observando.png",
@@ -29,7 +30,7 @@ init python:
     # Larguras ajustadas na montagem do mapa (docs/arte/prompts/mapa-coordenadas-ajustadas.json).
     RW_MAPA_LARGURAS = {"republica": 220, "predio_projeto": 300, "praca_campus": 220, "instituto": 270,
                         "bandejao": 230, "casarao": 330, "cafe_esquina": 170, "orla": 280, "aterro": 300,
-                        "torre_vertice": 270, "aceleradora": 320, "subestacao": 260}
+                        "torre_vertice": 270, "aceleradora": 320, "subestacao": 260, "casa_joice": 190}
 
     def rw_mapa_caminhos():
         """Todos os caminhos de imagem que o motor do mapa usa."""
@@ -91,7 +92,8 @@ testsuite intermissoes:
     testcase dados_validos:
         parameter rota = ["saude", "startup", "corporativo"]
         assert eval im_validar_dados(rota) == []
-        assert eval len(ROUTES[rota]["extras"]) == 7
+        assert eval len([e for e in ROUTES[rota]["extras"] if not e["id"].startswith("universidade_")]) == 7
+        assert eval {e["id"] for e in ROUTES[rota]["extras"] if e["id"].startswith("universidade_")} == {"universidade_%s_%s" % (rota, tema) for tema in UNIVERSIDADE_TEMAS}
         assert eval len(ROUTES[rota]["mentoria"]["passos"]) == 5
         assert eval all(p["lugar"] in MAPA_LUGARES for p in ROUTES[rota]["mapa"]["pois"])
 
@@ -207,7 +209,7 @@ testsuite intermissoes:
         assert eval im_opcoes(2)[0]["acao"] == "descansar" and im_opcoes(2)[0]["recomendado"]
         $ energia_semana = 8
         # Ação feita não volta.
-        $ im_registro_semana(2)["acoes"].append(["mesa", "conversar", "st_mobile"])
+        $ im_registro_bloco(2)["acoes"].append(["mesa", "conversar", "st_mobile"])
         assert eval not any(o["acao"] == "conversar" and o["alvo"] == "st_mobile" for o in im_opcoes(2))
         assert eval any(o["alvo"] == "st_mobile" and o["acao"] == "conversar" and o["motivo"] == "Já feito hoje" for o in im_opcoes(2, todas=True))
         # Falta de tempo com trajeto: o motivo soma as partes.
@@ -225,12 +227,16 @@ testsuite intermissoes:
         $ im_iniciar(3)
         assert eval im_minutos == 180 and energia_cansaco()
         $ energia_semana = 1
+        $ im_blocos["startup"].pop(3)
+        $ im_feitas["startup"].pop(3)
         $ im_iniciar(3)
         assert eval im_minutos == 150
         $ energia_semana = 8
         $ im_hora_extra_somar(45)
         $ im_hora_extra_somar(45)
         assert eval im_hora_extra == 60
+        $ im_blocos["startup"].pop(3)
+        $ im_feitas["startup"].pop(3)
         $ im_iniciar(3)
         assert eval im_minutos == 150 and im_hora_extra == 0
         # mesmo_dia: começa no relógio atual e mantém o fim; mínimo de 90.
@@ -239,6 +245,8 @@ testsuite intermissoes:
         assert eval im_minutos == 150 and im_fim == (19, 30)
         $ rw_avisos = len(IM_DIAG.relogio_volta)
         $ set_time(19, 0)
+        $ im_blocos["startup"].pop(5)
+        $ im_feitas["startup"].pop(5)
         $ im_iniciar(5)
         assert eval im_minutos == 90 and len(IM_DIAG.relogio_volta) == rw_avisos + 1
         $ del IM_DIAG.relogio_volta[rw_avisos:]
@@ -379,6 +387,8 @@ testsuite intermissoes:
     testcase ponto_de_parada:
         $ chosen_job = "startup"
         run Call("im_ponto_parada", 2)
+        pause until screen "choice"
+        click "Continuar com a agenda atual."
         pause until screen "im_parada"
         assert eval save_name == "Semana 3 · Trocado"
         click id "im_parada_continuar"

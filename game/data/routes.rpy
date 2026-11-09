@@ -165,12 +165,4 @@ init 1 python:
     ROUTES["saude"]["final"] = "final_saude"
 
     def final_saude():
-        # Mesma regra da scene_21 (que continua calculando final_grade por
-        # conta própria): soma da amizade dos 8 developers e dois selos.
-        amizade_total = sum(getattr(store, "amizade_" + cid) for cid in DEVELOPERS)
-        if (amizade_total >= 40 and "selo_codigo_sem_bugs" in store.inventario
-                and "conquista_bug_vuln" in store.inventario):
-            return "excelente"
-        elif amizade_total >= 30:
-            return "bom"
-        return "ok"
+        return projeto_nota_compat("saude")

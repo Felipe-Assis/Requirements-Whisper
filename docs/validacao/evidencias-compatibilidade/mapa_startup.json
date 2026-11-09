@@ -1,0 +1,87 @@
+{
+  "amizades": {
+    "st_mentora": 1.5
+  },
+  "aprendizagem": {
+    "rw_compat_primeira": false
+  },
+  "chosen_job": "startup",
+  "contacts": [
+    "st_mentora"
+  ],
+  "energia_semana": 7,
+  "escritas": {
+    "rw_compat_texto": {
+      "checks": 2,
+      "crit": "Critério preservado",
+      "marcas": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "req": "Texto preservado",
+      "status": "pendente"
+    }
+  },
+  "game_hour": 15,
+  "game_minute": 0,
+  "garrafinha_cheia": true,
+  "im_feitas": {
+    "startup": {
+      "3": {
+        "acoes": [],
+        "amizade": {},
+        "bloco": 200,
+        "concluida": false,
+        "descontos": [
+          [
+            "hora extra",
+            10
+          ]
+        ],
+        "encerrou_cedo": false,
+        "energia_fim": null,
+        "energia_inicio": 7,
+        "extra": null,
+        "minutos_usados": 0,
+        "pistas": [],
+        "pulada": false,
+        "trajeto_min": 0,
+        "trajetos": 0
+      }
+    }
+  },
+  "im_fim": [
+    18,
+    20
+  ],
+  "im_hora_extra": 0,
+  "im_local": "mesa",
+  "im_minutos": 200,
+  "im_semana_atual": 3,
+  "inventario": [
+    "rw_compat_item"
+  ],
+  "item_caneta": false,
+  "item_celular": true,
+  "item_notebook": true,
+  "mentoria_passos": {},
+  "pistas": [],
+  "pistas_usadas": [],
+  "planejamentos": {
+    "rw_compat_plano": {
+      "cobertura": 2,
+      "primeira_cobertura": 1,
+      "selecionados": [
+        1,
+        3
+      ],
+      "total": 4
+    }
+  },
+  "player_name": "Compatibilidade",
+  "registros": [
+    "st_reg_mvp"
+  ]
+}

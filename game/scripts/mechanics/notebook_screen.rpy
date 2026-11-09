@@ -131,6 +131,10 @@ screen notebook_registros():
 
             hbox:
                 spacing 12
+                textbutton _("Agenda"):
+                    style "nb_botao"
+                    id "notebook_agenda"
+                    action Show("agenda_semanal")
                 textbutton _("Registros"):
                     style "nb_botao"
                     id "notebook_aba_registros"
@@ -168,7 +172,12 @@ screen notebook_registros():
                             style "nb_botao"
                             id "notebook_documento_voltar"
                             action [SetScreenVariable("documento_id", None), Function(rolagem.change, 0)]
-                        if documento_id == "sa_doc_oficina_cadastro":
+                        if documento_id == current_route() + "_doc_entrega":
+                            textbutton _("Abrir painel da entrega"):
+                                style "nb_botao"
+                                id "notebook_painel_entrega"
+                                action Show("projeto_painel", rota=current_route(), em_cena=False)
+                        elif documento_id == "sa_doc_oficina_cadastro":
                             textbutton _("Revisitar bancada"):
                                 style "nb_botao"
                                 id "notebook_revisitar_bancada"

@@ -42,11 +42,14 @@ init python:
     # balao: lado preferido do balão (acima, abaixo, direita, esquerda);
     # voce: lado do marcador "Você"; interno: meio da troca de sala dentro do
     # lugar (None = só um dissolve); predio: toca a porta ao chegar.
+    # rotulo e rotulo_deslocamento afetam só o nome sobre a arte; o deslocamento
+    # usa as coordenadas da base, sem mover o prédio ou sua área de clique.
     MAPA_LUGARES = {
         "republica": {"nome": _("República das Amendoeiras"), "bairro": "laranjeiras",
                       "ancora": (620, 800), "largura": 220, "balao": "acima", "voce": "esquerda",
                       "interno": None, "predio": True},
         "predio_projeto": {"nome": _("Prédio da equipe (Polo de Tecnologia)"), "bairro": "cidade_universitaria",
+                           "rotulo": _("Prédio da equipe"), "rotulo_deslocamento": (-64, 0),
                            "ancora": (1960, 585), "largura": 300, "balao": "acima", "voce": "esquerda",
                            "interno": None, "predio": True},
         "praca_campus": {"nome": _("Praça das Palmeiras"), "bairro": "cidade_universitaria",
@@ -56,6 +59,7 @@ init python:
                       "ancora": (2390, 520), "largura": 270, "balao": "acima", "voce": "esquerda",
                       "interno": None, "predio": True},
         "bandejao": {"nome": _("Bandejão da universidade"), "bairro": "cidade_universitaria",
+                     "rotulo": _("Bandejão"),
                      "ancora": (2370, 700), "largura": 230, "balao": "abaixo", "voce": "esquerda",
                      "interno": None, "predio": True},
         "casarao": {"nome": _("Casarão amarelo (Trocado)"), "bairro": "botafogo",
@@ -65,6 +69,7 @@ init python:
                          "ancora": (1225, 1120), "largura": 170, "balao": "direita", "voce": "abaixo",
                          "interno": None, "predio": True},
         "orla": {"nome": _("Orla de Botafogo"), "bairro": "botafogo",
+                 "rotulo_deslocamento": (0, -64),
                  "ancora": (1440, 1260), "largura": 280, "balao": "direita", "voce": "esquerda",
                  "interno": None, "predio": False},
         # Aterro: POI só do Corporativo, a partir da semana 2 (§2.3, aceito).

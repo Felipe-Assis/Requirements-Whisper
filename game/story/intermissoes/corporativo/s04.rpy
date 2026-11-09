@@ -59,10 +59,10 @@ label im_corporativo_s4_conversar_co_supervisora:
     co_supervisora "Então olha isso."
     "{i}Ela abre o fichário. É a planilha da auditoria de 2021, impressa. Cada aba tem uma cor e um nome escrito à caneta.{/i}"
     co_supervisora "Uma semana inteira cruzando e-mail, print e memória de atendente para explicar chamado fechado."
-    show co_supervisora retorno at center_zoom
+    show co_supervisora retorno_thinking at center_zoom
     co_supervisora "Só um pedido. Essa trilha tem que ser lida por quem não é da TI. Pela auditoria, por mim, pela Neusa."
     co_supervisora "Se eu precisar de alguém do lado traduzindo código, não me serve."
-    show co_supervisora retorno at center_zoom
+    show co_supervisora retorno_positive at center_zoom
     co_supervisora "Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer."
     hide co_supervisora
     with dissolve
@@ -106,10 +106,10 @@ label im_corporativo_s4_conversar_co_mentora:
         co_mentora "Quem pergunta da próxima rodada aceitou esta. É um bom sinal."
     co_mentora "E você? O que achou de conduzir aquela conversa?"
     "{i}Você conta que o mais difícil foi não prometer nada antes de saber o tamanho.{/i}"
-    show co_mentora retorno at center_zoom
+    show co_mentora retorno_thinking at center_zoom
     co_mentora "Eu aprendi isso do outro lado, quando era atendente na central. A TI dizia \"não dá\" para tudo que a gente pedia, e ninguém explicava o motivo."
     co_mentora "Um dia um analista levou uma folha: para caber o nosso pedido, saía isso e isso. Pela primeira vez, a central aceitou esperar."
-    show co_mentora retorno at center_zoom
+    show co_mentora retorno_positive at center_zoom
     co_mentora "Quem diz só \"não cabe\" perde a conversa. Quem mostra o que sai para caber, ganha um acordo."
     hide co_mentora
     with dissolve
@@ -123,10 +123,10 @@ label im_corporativo_s4_conversar_co_qualidade:
     co_qualidade "Já abri a RFC do Farol. Preenchi o título. É um começo."
     co_qualidade "Semana que vem é semana de calendário: janela, CAB, quem fica de plantão. Eu chamo de semana de agenda cheia e unha roída."
     "{i}Você pergunta por onde ela começaria, se a RFC fosse dela sozinha.{/i}"
-    show co_qualidade retorno at center_zoom
+    show co_qualidade retorno_thinking at center_zoom
     co_qualidade "Pelo fim. O CAB lê primeiro o plano de volta. Se não tem, nem lê o resto."
     co_qualidade "Depois o impacto: quem usa, que tabela mexe, o que para se der errado. O que muda, todo mundo sabe escrever."
-    show co_qualidade retorno at center_zoom
+    show co_qualidade retorno_positive at center_zoom
     co_qualidade "RFC é como mala de viagem. Você descobre o que esqueceu quando já está longe."
     co_qualidade "Por isso eu faço lista. Registrada, claro."
     hide co_qualidade
@@ -145,11 +145,11 @@ label im_corporativo_s4_conversar_co_dev:
     if co_negociacao_opcao == "investigar_agora":
         "{i}Na tela do celular, a documentação da API oficial do WhatsApp, cheia de trechos marcados em amarelo.{/i}"
         co_dev "Estou lendo as regras do provedor. Tem mais termo de uso do que código. O jurídico vai se divertir."
-    show co_dev retorno at center_zoom
+    show co_dev retorno_thinking at center_zoom
     co_dev "Vou ser sincero. Ainda sinto falta da reescrita. Eu tinha desenhado até o nome de cada serviço."
     co_dev "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro."
     "{i}Você pergunta o que ele vai fazer primeiro na camada.{/i}"
-    show co_dev retorno at center_zoom
+    show co_dev retorno_positive at center_zoom
     co_dev "Traduzir estado. O SGC fala código 3, o Farol fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs."
     co_dev "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial."
     hide co_dev

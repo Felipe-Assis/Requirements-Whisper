@@ -25,8 +25,10 @@ label co_03_casa_sem1:
     with dissolve
     npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
+    show npc_roommate base_thinking
     npc_roommate "De madrugada? Que horror."
     "\"Lá, três linhas de código já zeraram um relatório da diretoria. Depois de ouvir essa história, o formulário até parece pouco.\""
+    show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
     hide npc_roommate
     with dissolve

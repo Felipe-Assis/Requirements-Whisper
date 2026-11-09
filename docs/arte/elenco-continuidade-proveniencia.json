@@ -1,0 +1,655 @@
+{
+  "generator": "Codex imagegen",
+  "date": "2026-11-09",
+  "review": "36 imagens inspecionadas na geração; composição e continuidade no motor verificadas separadamente na documentação de validação.",
+  "assets": [
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "neutral",
+      "asset": "game/images/characters/saude_npc_recepcao/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d9c57c2d-fcab-42ee-8bdf-3fac94997f9c.png",
+      "reference": null,
+      "prompt": "Create ONE full-body transparent visual novel character sprite, portrait 1024x1536, no text, no scenery, real alpha transparency. Brazilian hand-drawn anime-inspired visual novel, clean fine warm dark outlines, softly textured painterly cel shading, natural adult proportions, expressive eyes, believable clothing, consistent with an educational slice-of-life university game. Character Sônia, Brazilian clinic receptionist around 48, warm medium brown skin, shoulder-length dark brown slightly wavy hair tucked behind ears, distinct rounded mature face, warm brown eyes, practical welcoming expression, average sturdy build. Muted teal short-sleeve collared blouse, charcoal straight trousers, comfortable tan closed shoes, simple badge with no readable text. Holding a small appointment card loosely at waist in one hand, other arm relaxed. Neutral attentive conversational pose facing slightly toward viewer. Show entire head and both feet with safe margin. Character fills almost entire vertical canvas. No lab coat, no medical tools, no other person, no background shadows, no watermark.",
+      "sha256": "4b44da348075c36379192de7babca352fa0ae375ae9b55c517d35309f91d66af",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1090303,
+        "opaque_pixels": 458231
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "neutral",
+      "asset": "game/images/characters/saude_npc_ivo/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3411e4eb-d8be-4df3-8afb-4415d16dc975.png",
+      "reference": null,
+      "prompt": "ONE full-body transparent visual novel sprite, portrait 1024x1536, exactly one person. Brazilian hand-drawn anime-inspired game style, crisp warm dark outlines, softly textured cel shading, natural proportions, expressive eyes. Entire head and both feet fully visible, margin 25px, adult standing facing viewer slightly three-quarter. Real alpha transparency everywhere outside character silhouette, absolutely NO glow, NO halo, NO backdrop, NO cast shadow, NO text. Not photorealistic, not chibi. Neutral attentive conversational expression. Brazilian man age 74, medium tan weathered skin, short silver gray hair, receding hairline, friendly lined angular face, dark eyes, slim slightly stooped body. Pale sky blue short-sleeved button-up shirt tucked into brown straight trousers, brown belt and comfortable dark shoes. Holds a plain navy baseball cap IN HIS HAND at waist, not wearing cap, other arm relaxed. Respectful lively elder, no medical devices.",
+      "sha256": "6ff66e1505aa9d1880df107fc9953e740cfefd52bff51d15b0673d1784b44b8b",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1111794,
+        "opaque_pixels": 433514
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "neutral",
+      "asset": "game/images/characters/saude_npc_celia/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3bd136ab-b936-4750-ab3d-1e3093372b39.png",
+      "reference": null,
+      "prompt": "ONE full-body transparent visual novel sprite, portrait 1024x1536, exactly one person. Brazilian hand-drawn anime-inspired game style, crisp warm dark outlines, softly textured cel shading, natural proportions, expressive eyes. Entire head and both feet fully visible, margin 25px, adult standing facing viewer slightly three-quarter. Real alpha transparency everywhere outside character silhouette, absolutely NO glow, NO halo, NO backdrop, NO cast shadow, NO text. Not photorealistic, not chibi. Neutral attentive conversational expression. Brazilian woman age 62, medium brown skin, short curly salt-and-pepper hair, oval mature face, warm dark eyes with delicate rounded reading glasses. Average softly rounded build, modest coral button blouse, navy ankle-length trousers, comfortable beige flats. Holding a small dark tablet carefully with BOTH hands at lower chest, screen faces toward her. Attentive slightly uncertain but dignified expression, not helpless.",
+      "sha256": "06d8f20ceda3562d547cf7647cc114ba8048daae9eadd66936f3201c662c1d0b",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1094634,
+        "opaque_pixels": 449329
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "neutral",
+      "asset": "game/images/characters/st_npc_joana/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-296fbe48-a96b-46b0-b3dd-6dac2b9343eb.png",
+      "reference": null,
+      "prompt": "ONE full-body transparent visual novel sprite, portrait 1024x1536, exactly one person. Brazilian hand-drawn anime-inspired game style, crisp warm dark outlines, softly textured cel shading, natural proportions, expressive eyes. Entire head and both feet fully visible, margin 25px, adult standing facing viewer slightly three-quarter. Real alpha transparency everywhere outside character silhouette, absolutely NO glow, NO halo, NO backdrop, NO cast shadow, NO text. Not photorealistic, not chibi. Neutral attentive conversational expression. Brazilian woman Letras university student age 22, rich dark brown skin, long black neat box braids tied behind shoulders, distinct oval face, attentive dark brown eyes, no glasses. Rust orange relaxed short-sleeve blouse, high waist dark teal wide leg trousers, cream canvas shoes. Simple small crossbody canvas bag and smartphone held at waist, other hand relaxed. Low vision student competent and self-assured; no cane, no dark glasses, no visible disability stereotype.",
+      "sha256": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1044233,
+        "opaque_pixels": 503696
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "asset": "game/images/characters/st_npc_rayane/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-abfe7721-da02-452e-85be-38d5c23e95a0.png",
+      "reference": null,
+      "prompt": "ONE full-body transparent visual novel sprite, portrait 1024x1536, exactly one person. Brazilian hand-drawn anime-inspired game style, crisp warm dark outlines, softly textured cel shading, natural proportions, expressive eyes. Entire head and both feet fully visible, margin 25px, adult standing facing viewer slightly three-quarter. Real alpha transparency everywhere outside character silhouette, absolutely NO glow, NO halo, NO backdrop, NO cast shadow, NO text. Not photorealistic, not chibi. Neutral attentive conversational expression. Brazilian woman Physical Education university student age 21, warm medium brown skin, athletic natural build, dark curly hair in high loose puff ponytail, expressive eyebrows, friendly round face. Olive green plain sports T-shirt, dark navy jogger trousers, white running shoes with burnt orange detail. Holding old small smartphone with subtle corner cracked glass in one hand at waist, other hand resting on hip. Spirited but neutral attentive smile. No helmet, no delivery bag, no club logo.",
+      "sha256": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1124456,
+        "opaque_pixels": 412637
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "neutral",
+      "asset": "game/images/characters/st_npc_italo/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-094a9b53-3bbf-4be1-9653-6fa34a5ffba6.png",
+      "reference": null,
+      "prompt": "ONE full-body transparent visual novel sprite, portrait 1024x1536, exactly one person. Brazilian hand-drawn anime-inspired game style, crisp warm dark outlines, softly textured cel shading, natural proportions, expressive eyes. Entire head and both feet fully visible, margin 25px, adult standing facing viewer slightly three-quarter. Real alpha transparency everywhere outside character silhouette, absolutely NO glow, NO halo, NO backdrop, NO cast shadow, NO text. Not photorealistic, not chibi. Neutral attentive conversational expression. Brazilian man university freshman Engineering age 19, warm tan skin, lanky young adult build, short wavy dark hair, clean shaven, slightly shy expressive dark eyes. Plain maroon football-style jersey with cream sleeve trims NO logos NO lettering, dark blue jeans, well-worn gray sneakers. Arms relaxed, one hand lightly holding strap of slim canvas backpack slung on one shoulder. No food tray, no phone.",
+      "sha256": "e8f6cea2633c61e09d78119c56371c2d0f7116431a62a994f0e4fac6a49ca70c",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1156273,
+        "opaque_pixels": 388081
+      }
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "thinking",
+      "asset": "game/images/characters/saude_npc_recepcao/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-dd97427d-c5e4-4a70-b167-0cca150b56e7.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d9c57c2d-fcab-42ee-8bdf-3fac94997f9c.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "fcc008384e545be3fc24c53cc5f431e83941c1b88a789fe6c6761c8cd99fecc5",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1086411,
+        "opaque_pixels": 464278
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "thinking",
+      "asset": "game/images/characters/saude_npc_ivo/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-44822ae1-65d9-4e45-ac14-a38fda99ea38.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3411e4eb-d8be-4df3-8afb-4415d16dc975.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "32964a7371f080114d7e910e71d300a5e63996e432ec80c31073be0834479152",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1107757,
+        "opaque_pixels": 439243
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "thinking",
+      "asset": "game/images/characters/saude_npc_celia/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-e9a65081-d84c-4917-9ccd-dbc0c353617f.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3bd136ab-b936-4750-ab3d-1e3093372b39.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "5184f12b882ceacd79819daaebbadc8458053515d0fe82a4848475d26e8bb905",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1093708,
+        "opaque_pixels": 453776
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "thinking",
+      "asset": "game/images/characters/st_npc_joana/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-60778b28-f7c1-4c42-944f-614a08df8038.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-296fbe48-a96b-46b0-b3dd-6dac2b9343eb.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "7274b597178eb713722c8ea6ae8ee253a4efcb786352ac5ece0c2d6f079c1694",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1040118,
+        "opaque_pixels": 510533
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "thinking",
+      "asset": "game/images/characters/st_npc_rayane/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-fecb6ed0-4457-4c10-b6c9-2f320c34e286.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-abfe7721-da02-452e-85be-38d5c23e95a0.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "6b61b22e35519a279ab0b3062e6448fd6b6e8d4c6f8b9010b17f6b0d4a87ab62",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1116249,
+        "opaque_pixels": 422656
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "thinking",
+      "asset": "game/images/characters/st_npc_italo/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-44ecfb48-ce1e-4851-9e41-db3b756a528a.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-094a9b53-3bbf-4be1-9653-6fa34a5ffba6.png",
+      "prompt": "Edit the reference sprite to create its thoughtful/concerned expression for the SAME character and SAME outfit. Preserve exact face identity, age, hairstyle, skin tone, eyes, body, clothing, accessories, held object, full-body framing and feet. Change only eyebrows and mouth to attentive thoughtful concern, with a small natural head tilt. Do not make elderly characters younger. Keep 1024x1536 canvas and actual alpha transparency outside the person, no colored glow, no background, no text. Clean anime-inspired visual novel line art.",
+      "sha256": "ffe6de390d757169b8de00107338959bcc591c3a71fb3cf41f92e07564402722",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1157249,
+        "opaque_pixels": 391452
+      }
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "positive",
+      "asset": "game/images/characters/saude_npc_recepcao/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-1a0db021-35d5-4485-949f-608123c225d6.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d9c57c2d-fcab-42ee-8bdf-3fac94997f9c.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "18a4aea5c5449045d084cb31953a0c8bdb61a95a5087422ef8ad8a0b551e7bf1",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1084856,
+        "opaque_pixels": 465325
+      }
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-56959150-4fe6-449f-b223-9a3a1caf9d13.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d9c57c2d-fcab-42ee-8bdf-3fac94997f9c.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: open fine-knit navy cardigan over a cream round-neck blouse, same charcoal trousers and tan shoes, same receptionist badge. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "7411db3f6828db6cad88d5094730d566c449d6403ed6c0274fa3f66f3a0d353a",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1098818,
+        "opaque_pixels": 453134
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "positive",
+      "asset": "game/images/characters/saude_npc_ivo/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-ce00a5aa-7a30-4b58-8462-d7bcbe0bf662.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3411e4eb-d8be-4df3-8afb-4415d16dc975.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "c592a77f62991a662cafe9e52e3c2503aefb2cab42022e243877b8e63eb05a31",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1103405,
+        "opaque_pixels": 443881
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0980a06f-599a-41ea-8495-8726190a4f1e.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3411e4eb-d8be-4df3-8afb-4415d16dc975.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: muted sage green short-sleeve polo shirt with collar and buttons, light beige straight trousers, same cap in hand and dark shoes. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "b1937d0a2f89070534e205b8b82aa563152f2b6822b16e07a3cb18d4d70d2aa6",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1113649,
+        "opaque_pixels": 432609
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "positive",
+      "asset": "game/images/characters/saude_npc_celia/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-03b900bf-ab54-403a-be4d-bfe903f2ef0f.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3bd136ab-b936-4750-ab3d-1e3093372b39.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "ab5247f71890626695096889acce1d5627e8bf8a90c1a538c311783892243712",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1095086,
+        "opaque_pixels": 453511
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/saude_npc_celia/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-e3472f32-d24b-4e96-8899-5f9d9e2125be.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3bd136ab-b936-4750-ab3d-1e3093372b39.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: light lavender short-sleeve blouse with a small V neckline and a slate gray open knitted cardigan, same navy trousers and beige flats, same tablet and jewelry. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "1d39c03414ddf8535e10f352d7a4220d2f76f57435acffa39d18be7c83816a60",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1092467,
+        "opaque_pixels": 453592
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "positive",
+      "asset": "game/images/characters/st_npc_joana/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-f506cfe2-3373-44ba-b656-af140f7a7f0a.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-296fbe48-a96b-46b0-b3dd-6dac2b9343eb.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "6f10ee8938a7e0cc0cacb931aa5c2886e10abaa3fae241aaae9d652171f76cb8",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1038280,
+        "opaque_pixels": 512267
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/st_npc_joana/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-eb0bedbb-2f46-47d6-b988-92ca35b3440b.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-296fbe48-a96b-46b0-b3dd-6dac2b9343eb.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: cream plain short-sleeve tee under an open indigo denim overshirt with sleeves rolled to elbows, warm brown straight trousers, same canvas bag phone and cream shoes. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1072359,
+        "opaque_pixels": 471321
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "positive",
+      "asset": "game/images/characters/st_npc_rayane/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-f7588635-8ecc-4957-8ddf-1358a74fd467.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-abfe7721-da02-452e-85be-38d5c23e95a0.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "bb156c8649ac408b275bfb4989365ec49d5b0e7ae09be1a46759011942b0873d",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1115308,
+        "opaque_pixels": 425618
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0c427f25-f950-4af2-9c85-41854731a337.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-abfe7721-da02-452e-85be-38d5c23e95a0.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: burnt orange lightweight zip-up sports jacket worn open over a plain ivory sports T-shirt, charcoal joggers, same sneakers and old phone. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1118330,
+        "opaque_pixels": 420148
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "positive",
+      "asset": "game/images/characters/st_npc_italo/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3dc3081d-7e7a-41bd-b9e2-fdb66f9932f4.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-094a9b53-3bbf-4be1-9653-6fa34a5ffba6.png",
+      "prompt": "Edit the supplied sprite: SAME person SAME clothes SAME pose and held items. Change facial expression to warm satisfied smile, eyebrows relaxed, slight open smiling mouth, engaged eyes. Preserve original face identity, age, skin, hairstyle, anatomy, frame, all clothing/accessories. Full body 1024x1536, feet visible. Real alpha transparent outside crisp character silhouette; no glow or shadow. Brazilian anime-inspired game sprite.",
+      "sha256": "646ec8efc0a2e2d7a1bf50e4a8959380fd0a7741e8aa427f3f8789e797b89df9",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1155093,
+        "opaque_pixels": 393384
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_neutral",
+      "asset": "game/images/characters/st_npc_italo/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-1dec7b99-9058-4542-a919-ef029deac7d1.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-094a9b53-3bbf-4be1-9653-6fa34a5ffba6.png",
+      "prompt": "Edit supplied sprite for the SAME character on a LATER DAY. Change ONLY clothing to: forest green cotton polo shirt with a collar, light stone jeans, same canvas backpack and gray sneakers. Keep original exact face identity, age, skin tone, hair, eye shape, body proportions, pose, hands, held objects and expression. This is an alternative outfit, NOT a different character. Real clothing construction change. Same full-body framing 1024x1536 and visible feet. Crisp alpha transparent cutout, no background/glow/cast shadow/text. Preserve original visual novel illustration style.",
+      "sha256": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1156333,
+        "opaque_pixels": 390091
+      }
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-bfed0a65-9fe9-45f7-b868-0a3f51917d74.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-56959150-4fe6-449f-b223-9a3a1caf9d13.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "7ffaa1e2d6052d558ef46da8b3e6fe7fe85ea5226099577925a5609ccae8db1d",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1094009,
+        "opaque_pixels": 455972
+      }
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-734e21bf-2941-4581-97d6-0df98a63df1c.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-56959150-4fe6-449f-b223-9a3a1caf9d13.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "fbdb16ec008823f657f4b51dbfad822ce76051231f0a915c0a5de7db5ff47fb1",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1094377,
+        "opaque_pixels": 456474
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-fc0b60c4-9e46-4f4e-b385-41ca7ae716f3.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0980a06f-599a-41ea-8495-8726190a4f1e.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "ec6019b80dee32f93c26b6876fd0940b8ebb5d34734b6f42826884996bd08262",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1109424,
+        "opaque_pixels": 439145
+      }
+    },
+    {
+      "id": "saude_npc_ivo",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-2ec6b3a7-09ba-4165-8562-11d52aad4bf5.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0980a06f-599a-41ea-8495-8726190a4f1e.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "b5f997a071e5f45baa8c1fcc4d8152d4be0861f8c706554b7cf49ff059d9c07a",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1108196,
+        "opaque_pixels": 437903
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/saude_npc_celia/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-bf9cb6de-2211-404b-8ce8-9f948bbde915.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-e3472f32-d24b-4e96-8899-5f9d9e2125be.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "1b3b4e244da2b109abbce074c8a3cfaeaaa28fff479a8e8cf0ef3776a0ece1f7",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1084987,
+        "opaque_pixels": 463063
+      }
+    },
+    {
+      "id": "saude_npc_celia",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/saude_npc_celia/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-d702bb2f-27cd-4c58-bbaa-d3e18e2ad7bc.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-e3472f32-d24b-4e96-8899-5f9d9e2125be.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "ebe42cfb29606780523b008a431d2126dcdb9d06952bd65341a8ab5efa032050",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1084063,
+        "opaque_pixels": 462070
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/st_npc_joana/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-dc10d042-eb2a-4b60-bc53-ce2dc4b4da0a.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-eb0bedbb-2f46-47d6-b988-92ca35b3440b.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "c689daac4b674a01a04fba06386a24df22b16168fef469b0e2d317c18539f447",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1071761,
+        "opaque_pixels": 477709
+      }
+    },
+    {
+      "id": "st_npc_joana",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/st_npc_joana/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-3d7ec19e-b941-4677-9464-e0807e76ee57.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-eb0bedbb-2f46-47d6-b988-92ca35b3440b.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "c3dd49fee5561bdd471bc7a3b3251197b7afef789d9f3eaff5d370449c04ebdd",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1069971,
+        "opaque_pixels": 478324
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/st_npc_rayane/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-ce4464b0-6f07-4f09-b15c-46405d7ea047.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0c427f25-f950-4af2-9c85-41854731a337.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "2d315d2c491317d01c26223b0f9aa4d45058420d6a835bf78df2ef5961d7006b",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1112070,
+        "opaque_pixels": 433333
+      }
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/st_npc_rayane/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-4132e68b-5096-485e-a703-9c2fd036a5de.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0c427f25-f950-4af2-9c85-41854731a337.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "b4f3bc4d094715aa5062b1ef888425d52862696ea427c709c71fdb49f9a81f32",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1114165,
+        "opaque_pixels": 430367
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_thinking",
+      "asset": "game/images/characters/st_npc_italo/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-47f629e1-61d6-4b05-9ccb-3c63976122af.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-1dec7b99-9058-4542-a919-ef029deac7d1.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to thoughtful concerned, slightly raised inner eyebrows and contemplative closed mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "b255006260987d71c164c5aca19cb90b3a5e100de54e8b807f5987fdc0efb349",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1154953,
+        "opaque_pixels": 393695
+      }
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_positive",
+      "asset": "game/images/characters/st_npc_italo/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-014ccd3f-8d3a-48b0-a993-65ba52161a36.png",
+      "reference": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-1dec7b99-9058-4542-a919-ef029deac7d1.png",
+      "prompt": "Edit this SAME character sprite in the SAME alternative outfit. Preserve exact face identity, age, skin, hair, eyes, anatomy, clothing design/colors, props, hands and full-body framing. Change ONLY facial expression to warm satisfied smile with relaxed eyebrows and gently open smiling mouth. Keep same pose and proportion, 1024x1536 portrait, feet fully visible, transparent alpha outside crisp silhouette, NO glow or background. Original hand-drawn anime-inspired style.",
+      "sha256": "814979e54eaf20e35228672a0547876f035415920f26b182f8526bf710d2c59f",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1151689,
+        "opaque_pixels": 395940
+      }
+    }
+  ]
+}

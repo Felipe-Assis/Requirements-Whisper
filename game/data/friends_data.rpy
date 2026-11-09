@@ -122,7 +122,7 @@ init python:
         },
         "st_qualidade": {
             "name": NOME_ST_QUALIDADE,
-            "portrait": "images/characters/st_qualidade/portrait.png",
+            "portrait": "images/evolucao/harmonizacao/lorena_portrait.png",
             "assistant_id": None,
             "desc": _("Qualidade e pesquisa com usuários. Lê todas as avaliações da loja."),
             "offline": [
@@ -154,7 +154,7 @@ init python:
         },
         "st_estudante": {
             "name": NOME_ST_ESTUDANTE,
-            "portrait": "images/characters/st_estudante/portrait.png",
+            "portrait": "images/evolucao/harmonizacao/bia_portrait.png",
             "assistant_id": None,
             "desc": _("Estudante e beta tester. Anota tudo, até o cafezinho."),
             "offline": [

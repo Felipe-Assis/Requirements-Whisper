@@ -7,7 +7,8 @@
 #    renpy.get_say_image_tag() devolve a tag de quem fala.
 # 2. config.show passa por fala_show, que acrescenta ao at_list dos sprites
 #    de personagem o fala_foco (e a respiração, vida_transforms.rpy). show
-#    expression (artefatos, itens), scene/fundos e telas passam direto.
+#    expression com tag de personagem também participa; artefatos, itens,
+#    scene/fundos e telas passam direto pelo filtro de tags.
 # 3. fala_foco chama um FalaFoco a cada ~0,05 s: se quem fala está na tela e
 #    não é esta tag, escurece em 0,15 s (brilho x0,72 e saturação x0,75);
 #    senão, volta ao normal. Só durante a fala: depois dela (num menu, por
@@ -79,7 +80,7 @@ init -1 python:
         t = fala_tag(name, tag)
         # Só sprites de personagem com posição explícita ("at"). Sem "at", o
         # Ren'Py mantém os transforms de antes, inclusive o foco.
-        if what is None and at_list and t in FALA_TAGS:
+        if at_list and t in FALA_TAGS:
             extra = [fala_foco(t)]
             if persistent.vida_movimento:
                 extra.append(vida_respira_para(t))

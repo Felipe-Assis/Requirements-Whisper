@@ -94,7 +94,7 @@ testsuite inspecao_integracao:
         parameter arquivo = ["emily_campo_neutral", "lorena_pesquisa_neutral", "jorge_arquivo_neutral", "emily_campo_thinking", "lorena_pesquisa_thinking", "jorge_arquivo_thinking"]
         run Hide("quarto_ambiente")
         run Hide("say")
-        run Show("rw_inspecao_figurino", arquivo="images/evolucao/figurinos/" + arquivo + ".png")
+        run Show("rw_inspecao_figurino", arquivo=("images/evolucao/harmonizacao/" if arquivo.startswith("lorena_") else "images/evolucao/figurinos/") + arquivo + ".png")
         pause until screen "rw_inspecao_figurino"
         screenshot rw_insp.cap(arquivo)
         run Hide("rw_inspecao_figurino")

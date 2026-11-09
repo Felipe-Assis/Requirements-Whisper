@@ -7,6 +7,7 @@ Somente arquivos rastreados pelo Git entram no escopo do inventário.
 import argparse
 import ast
 from collections import Counter
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -18,9 +19,19 @@ from urllib.parse import quote
 
 
 OUTPUT = "docs/catalogo/integral-data.js"
-MEDIA_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif",
+MEDIA_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".ico",
                     ".ogg", ".mp3", ".wav", ".opus", ".flac", ".mp4", ".webm", ".ogv", ".avi"}
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif", ".ico"}
 HISTORICAL = ("docs/catalogo/visual-manifest.json", "docs/catalogo/map-manifest.json")
+CHARACTER_NOTES = {
+    "joice": ("amiga do campus", "Joice estuda moda e design e compartilha conversas, criação e pausas nas três rotas. Sua casa é um cenário ficcional, visitado por convite."),
+    "saude_npc_recepcao": ("recepção do ambulatório", "Sônia conhece a rotina da recepção e participa da conversa sobre acesso e recuperação do atendimento."),
+    "saude_npc_ivo": ("participante do atendimento", "Seu Ivo traz a experiência de quem responde às perguntas no ambulatório e volta para conferir o atendimento."),
+    "saude_npc_celia": ("participante da revisão clínica", "Dona Célia experimenta o preenchimento e ajuda a equipe a perceber dúvidas e barreiras de uso."),
+    "st_npc_joana": ("participante do Clube das Testers", "Joana usa leitor de tela e ajuda a equipe a observar acessibilidade no app Trocado."),
+    "st_npc_rayane": ("participante do Clube das Testers", "Rayane traz o primeiro uso do app no celular e as condições reais da rotina de estudante."),
+    "st_npc_italo": ("participante do Clube das Testers", "Ítalo participa das tarefas do beta e volta com um relato de bug que a equipe pode reproduzir."),
+}
 
 
 def git(repo, *args):
@@ -33,7 +44,7 @@ def tracked_files(repo):
 
 
 def media_paths(paths):
-    return [p for p in paths if p.startswith("game/") and Path(p).suffix.lower() in MEDIA_EXTENSIONS
+    return [p for p in paths if (p.startswith("game/") or p == "icon.ico") and Path(p).suffix.lower() in MEDIA_EXTENSIONS
             and not any(part in {"cache", "saves"} for part in Path(p).parts)]
 
 
@@ -69,6 +80,19 @@ def local_url(path):
     return quote("../../" + path, safe="/")
 
 
+def resolve_media_literal(literal, assets):
+    candidate = literal if literal.startswith("game/") else "game/" + literal
+    if candidate in assets:
+        return candidate
+    # Image.load usa loader.load(..., directory="images"): prefixo vazio
+    # vem antes de images/. Só há associação por caminho exato, sem busca.
+    if not literal.startswith("game/") and Path(literal).suffix.lower() in IMAGE_EXTENSIONS:
+        candidate = "game/images/" + literal
+        if candidate in assets:
+            return candidate
+    return None
+
+
 def title(value):
     return re.sub(r"[_-]+", " ", Path(value).stem).strip()
 
@@ -79,17 +103,96 @@ def category(path):
         return "audio"
     if ext in {".mp4", ".webm", ".ogv", ".avi"}:
         return "video"
-    if "/characters/" in path or "/figurinos/" in path:
+    if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path:
         return "sprite"
     if "/mapa/" in path:
         return "map"
-    if "/bg/" in path or "/interiores/" in path or re.search(r"/quarto/.*_base\.", path):
+    if ("/bg/" in path or "/interiores/" in path or re.search(r"/quarto/.*_base\.", path)
+            or re.search(r"/evolucao/joice/casa_(dia|tarde|noite|chuva)\.", path)):
         return "background"
-    if "/items/" in path or "/objetos/" in path or "/artefatos/" in path or "/artifacts/" in path or "/quarto/" in path:
+    if ("/items/" in path or "/objetos/" in path or "/artefatos/" in path or "/artifacts/" in path or "/quarto/" in path
+            or path.endswith(("/joice/caderno_colecao.png", "/joice/amostras_tecido.png"))):
         return "object"
-    if "/gui/" in path or "/ui/" in path or "/produtos/" in path:
+    if "/gui/" in path or "/ui/" in path or "/produtos/" in path or path == "icon.ico":
         return "ui"
     return "other"
+
+
+def outfit_file_info(path):
+    if "/figurinos/" in path:
+        for prefix, owner, group in (("emily_campo_", "developer_requirements", "campo"),
+                ("lorena_pesquisa_", "st_qualidade", "pesquisa"), ("jorge_arquivo_", "co_legado", "arquivo")):
+            if Path(path).stem.startswith(prefix):
+                return owner, group
+    if "/harmonizacao/" not in path:
+        return None
+    match = re.fullmatch(r"(lorena|bia)_(portrait|(?:original|base|pesquisa|retorno)_(?:neutral|thinking|serious|positive))", Path(path).stem)
+    if not match:
+        return None
+    owner = {"lorena": "st_qualidade", "bia": "st_estudante"}[match[1]]
+    group = match[2].split("_", 1)[0]
+    return owner, ("original" if group in ("original", "base") else group)
+
+
+def is_additional_outfit(path):
+    stem = Path(path).stem
+    harmonized = outfit_file_info(path)
+    if harmonized:
+        return harmonized[1] not in ("original", "portrait")
+    if "/characters/joice/" in path:
+        return stem.split("_", 1)[0] in {"casa", "passeio", "chuva", "celebracao"}
+    if "/figurinos/" in path:
+        return not re.search(r"_base_(neutral|thinking|positive)$", stem)
+    return "/characters/" in path and (stem == "retorno" or stem.startswith("retorno_"))
+
+
+def character_coverage(character, assets, captures):
+    groups = {}
+    ident = character["id"]
+    known_groups = {}
+    for asset in assets:
+        attrs = [a[len(ident) + 1:] for a in asset["aliases"] if a.startswith(ident + " ")]
+        if asset["id"] in character["outfitAssetIds"] and attrs:
+            known_groups[re.sub(r"_(neutral|thinking|positive)$", "", asset["path"].rsplit(".", 1)[0])] = re.sub(r"_(neutral|thinking|positive)$", "", sorted(attrs)[0])
+    for asset in assets:
+        if asset["id"] not in character["assetIds"] or Path(asset["path"]).stem.endswith("portrait"):
+            continue
+        additional = is_additional_outfit(asset["path"])
+        expression = Path(asset["path"]).stem.split("_")[-1]
+        wardrobe = "original"
+        harmonized = outfit_file_info(asset["path"])
+        if harmonized:
+            wardrobe = harmonized[1]
+        elif ident == "joice" and Path(asset["path"]).stem.split("_", 1)[0] in {"campus", "casa", "passeio", "chuva", "celebracao"}:
+            wardrobe = Path(asset["path"]).stem.split("_", 1)[0]
+        elif additional:
+            attrs = [a[len(ident) + 1:] for a in asset["aliases"] if a.startswith(ident + " ")]
+            fallback = Path(asset["path"]).stem
+            if fallback.startswith(ident + "_"):
+                fallback = fallback[len(ident) + 1:]
+            prefix = re.sub(r"_(neutral|thinking|positive)$", "", asset["path"].rsplit(".", 1)[0])
+            attr = sorted(attrs)[0] if attrs else known_groups.get(prefix, fallback)
+            wardrobe = re.sub(r"_(neutral|thinking|positive)$", "", attr)
+            if expression not in {"neutral", "thinking", "positive"}:
+                expression = "neutral"
+        group = groups.setdefault(wardrobe, {"id": wardrobe, "additional": additional,
+            "assetIds": [], "expressions": set(), "hashes": set(), "scenePaths": set(), "captureIds": [], "captureTokens": set()})
+        group["assetIds"].append(asset["id"])
+        group["expressions"].add(expression)
+        group["hashes"].add(asset["sha256"])
+        group["captureTokens"].update(a.replace(" ", "_") for a in asset["aliases"] if a.startswith(ident + " "))
+        group["scenePaths"].update(ref["path"] for ref in asset["references"]
+            if ref["path"].startswith("game/story/") and ref["context"].startswith("show "))
+    for group in groups.values():
+        group["drawingCount"] = len(group.pop("hashes"))
+        for field in ("assetIds", "expressions", "scenePaths"):
+            group[field] = sorted(group[field])
+        tokens = group.pop("captureTokens")
+        group["captureIds"] = [c["id"] for c in captures if any(
+            re.search(r"(?:^|_)" + re.escape(token) + r"(?:_|$)", Path(c["path"]).stem) for token in tokens)]
+    character["wardrobes"] = sorted(groups.values(), key=lambda g: (g["additional"], g["id"]))
+    character["captureIds"] = [c["id"] for c in captures
+        if re.search(r"(?:^|_)" + re.escape(ident) + r"(?:_|$)", Path(c["path"]).stem)]
 
 
 def safe_value(node, names):
@@ -210,8 +313,10 @@ def build_data(repo):
                 "title": title(path), "bytes": file.stat().st_size, "sha256": digest_file(file),
                 "width": width, "height": height, "aliases": [], "references": [],
                 "characterIds": [], "variant": Path(path).stem,
-                "variantType": "figurino" if "/figurinos/" in path else ("expressão ou pose" if category(path) == "sprite" else "arquivo"),
+                "variantType": "figurino" if is_additional_outfit(path) else ("expressão ou pose" if category(path) == "sprite" else "arquivo"),
+                "archive": any(p.lower() in {"backup", "backups"} for p in Path(path).parts) or bool(re.search(r"(?:^|_)old$", Path(path).stem)),
                 "evidence": "arquivo rastreado; alcance em runtime não verificado"}
+        item["origin"] = "Arquivo preservado de versão anterior" if item["archive"] else "Arquivo do acervo atual"
         assets.append(item)
         asset_by_path[path] = item
 
@@ -229,8 +334,8 @@ def build_data(repo):
                 ident = ident.strip()
                 linked = []
                 for literal in re.findall(r'''["']([^"']+)["']''', expression or ""):
-                    candidate = literal if literal.startswith("game/") else "game/" + literal
-                    if candidate in asset_by_path:
+                    candidate = resolve_media_literal(literal, asset_by_path)
+                    if candidate is not None:
                         linked.append(candidate)
                 if kind in {"image", "transform"} or linked:
                     declared_paths = [literal for literal in re.findall(r'''["']([^"']+)["']''', expression or "")
@@ -238,7 +343,7 @@ def build_data(repo):
                     entry = {"id": ident, "kind": kind, "source": path, "line": number,
                              "assetIds": sorted(set(linked)), "description": stripped[:300],
                              "declaredPaths": declared_paths,
-                             "unresolvedPaths": [p for p in declared_paths if (p if p.startswith("game/") else "game/" + p) not in asset_by_path]}
+                             "unresolvedPaths": [p for p in declared_paths if resolve_media_literal(p, asset_by_path) is None]}
                     aliases.append(entry)
                     alias_by_name[ident] = entry
                     for linked_id in entry["assetIds"]:
@@ -281,8 +386,8 @@ def build_data(repo):
                 continue
             linked = {}
             for literal in re.findall(r'''["']([^"']+)["']''', line):
-                candidate = literal if literal.startswith("game/") else "game/" + literal
-                if candidate in asset_by_path:
+                candidate = resolve_media_literal(literal, asset_by_path)
+                if candidate is not None:
                     linked[candidate] = "literal"
                 else:
                     alias = alias_by_name.get(literal) or alias_by_name.get("bg " + literal)
@@ -298,7 +403,8 @@ def build_data(repo):
                             linked.setdefault(asset_id, "alias em comando")
             for ident in sorted(linked):
                 asset_by_path[ident]["references"].append({"path": path, "line": number,
-                    "context": stripped[:240], "kind": linked[ident],
+                    "context": ("Referência de mídia nos dados do contato; configuração do serviço omitida."
+                                if "assistant_id" in stripped or "asst_" in stripped else stripped[:240]), "kind": linked[ident],
                     "scope": "test" if "/tests/" in path else "source"})
             file_asset_ids.update(linked)
         if path.startswith("game/story/"):
@@ -323,7 +429,30 @@ def build_data(repo):
                            "dialoguePreview": dialogue[:5], "characterIds": sorted(character_ids),
                            "assetIds": sorted(file_asset_ids)})
 
-    routes = names.get("ROUTES", {})
+    routes = deepcopy(names.get("ROUTES", {}))
+    shared_joice = bool(names.get("JOICE_POIS") and any(c["id"] == "joice" for c in characters))
+    for route, data in routes.items():
+        if shared_joice and route in ("saude", "startup", "corporativo"):
+            for field in ("contacts_order", "contatos_comuns"):
+                if "joice" not in data.setdefault(field, []):
+                    data[field].append("joice")
+            pois = data.setdefault("mapa", {}).setdefault("pois", [])
+            ids = {p["id"] for p in pois}
+            pois.extend(deepcopy(p) for p in names["JOICE_POIS"] if p["id"] not in ids)
+            # Lê a injeção declarada em data/joice sem executar o init.
+            # A agenda é potencial: convite e migração continuam no motor.
+            for week, routine in names.get("JOICE_ROTINA", {}).items():
+                if week not in data.get("intermissoes", {}):
+                    continue
+                day = data["intermissoes"][week]
+                for pid in {"joice_campus", routine["poi"]}:
+                    day.setdefault("agenda", {})[pid] = ["joice"]
+                day.setdefault("atividade", {})["joice"] = ("conversando", routine["tema"])
+        for ident, theme in names.get("UNIVERSIDADE_TEMAS", {}).items():
+            extra_id = "universidade_%s_%s" % (route, ident)
+            extras = data.setdefault("extras", [])
+            if extra_id not in {e["id"] for e in extras}:
+                extras.append({"id": extra_id, "title": theme["titulo"], "text": theme["nota"]})
     for character in characters:
         ident = character["id"]
         for route, data in routes.items():
@@ -331,13 +460,34 @@ def build_data(repo):
                 if ident in data.get(field, []):
                     character["route"], character["role"] = route, role
         friend = names.get("AMIGOS_DATA", {}).get(ident, {})
-        character["description"] = friend.get("desc", "")
+        portrait = "game/" + friend.get("portrait", "")
+        character["portraitAssetId"] = portrait if portrait in asset_by_path else None
+        note = CHARACTER_NOTES.get(ident)
+        if note:
+            character["role"] = note[0]
+        common_routes = [r for r in ("saude", "startup", "corporativo") if ident in routes.get(r, {}).get("contatos_comuns", [])]
+        if common_routes:
+            character["route"] = common_routes
+        character["description"] = friend.get("desc", "") or (note[1] if note else "")
         for asset in assets:
-            if "/characters/" + ident + "/" in asset["path"] or any(a == ident or a.startswith(ident + " ") for a in asset["aliases"]):
+            harmonized = outfit_file_info(asset["path"])
+            if ("/characters/" + ident + "/" in asset["path"]
+                    or ("/figurinos/" in asset["path"] and Path(asset["path"]).stem.startswith(ident + "_"))
+                    or (harmonized and harmonized[0] == ident)
+                    or any(a == ident or a.startswith(ident + " ") for a in asset["aliases"])):
+                character["assetIds"].append(asset["id"])
+                asset["characterIds"].append(ident)
+        # Uma expressão sem alias ainda pertence ao conjunto físico já
+        # identificado. Isso não acrescenta referência de uso no roteiro.
+        prefixes = {re.sub(r"_(neutral|thinking|positive)$", "", a.rsplit(".", 1)[0])
+                    for a in character["assetIds"] if is_additional_outfit(a)}
+        for asset in assets:
+            if (asset["id"] not in character["assetIds"] and is_additional_outfit(asset["path"])
+                    and re.sub(r"_(neutral|thinking|positive)$", "", asset["path"].rsplit(".", 1)[0]) in prefixes):
                 character["assetIds"].append(asset["id"])
                 asset["characterIds"].append(ident)
         character["assetIds"].sort()
-        character["outfitAssetIds"] = [a for a in character["assetIds"] if "/figurinos/" in a]
+        character["outfitAssetIds"] = [a for a in character["assetIds"] if is_additional_outfit(a)]
 
     maps = {"base": names.get("MAPA_CIDADE", {}), "neighborhoods": names.get("MAPA_BAIRROS", {}),
             "locations": [], "pois": [], "weeks": [], "journeys": [],
@@ -352,7 +502,7 @@ def build_data(repo):
         maps["journeys"].append({"from": pair[0], "to": pair[1], "minutes": data[0], "mode": data[1]})
     for route, data in routes.items():
         for poi in data.get("mapa", {}).get("pois", []):
-            maps["pois"].append({**poi, "route": route, "source": evidence.get("ROUTES/" + route + "/mapa", {})})
+            maps["pois"].append({**poi, "route": route, "source": evidence.get("JOICE_POIS" if poi["id"].startswith("joice_") else "ROUTES/" + route + "/mapa", {})})
         # O motor acrescenta a mesma sala às três rotas em init 4. Ler o
         # literal compartilhado mantém a fonte única, sem executar Ren'Py.
         campus = names.get("CAMPUS_POI")
@@ -381,7 +531,24 @@ def build_data(repo):
             documents.append({"id": path, "title": title(path), "path": path, "url": local_url(path),
                               "kind": Path(path).suffix[1:], "bytes": (repo / path).stat().st_size})
     captures = [{"id": p, "title": title(p), "path": p, "url": local_url(p), "kind": "capture"}
-                for p in paths if p.startswith("docs/catalogo/capturas") and Path(p).suffix.lower() in MEDIA_EXTENSIONS]
+                for p in paths if p.startswith(("docs/catalogo/capturas", "docs/validacao/capturas/")) and Path(p).suffix.lower() in MEDIA_EXTENSIONS]
+    capture_manifest = "docs/validacao/capturas-continuidade.json"
+    if capture_manifest in paths:
+        manifest = json.loads((repo / capture_manifest).read_text(encoding="utf-8-sig"))
+        approved_captures = {c["arquivo"]: c for c in manifest.get("capturas", [])}
+        for capture in captures:
+            record = approved_captures.get(capture["path"])
+            # O manifesto só atesta o arquivo efetivamente inspecionado.
+            if record and record.get("sha256") == digest_file(repo / capture["path"]):
+                capture.update(evidenceType="fixture", validationCycle=record.get("ciclo"),
+                               sha256=record["sha256"], evidenceSource=capture_manifest)
+    same_content = {}
+    for asset in assets:
+        same_content.setdefault(asset["sha256"], []).append(asset["id"])
+    for asset in assets:
+        asset["sameContentAssetIds"] = sorted(p for p in same_content[asset["sha256"]] if p != asset["id"])
+    for character in characters:
+        character_coverage(character, assets, captures)
     inputs = sorted(set(rpy_paths + media_paths(paths) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures]))
     source_hash = hashlib.sha256()
     for path in inputs:
@@ -391,26 +558,34 @@ def build_data(repo):
              "assetsWithoutReferences": sum(not a["references"] for a in assets),
              "aliasesWithUnresolvedPaths": sum(bool(a["unresolvedPaths"]) for a in aliases),
              "outfitAssets": sum(a["variantType"] == "figurino" for a in assets),
+             "wardrobes": sum(len(c["wardrobes"]) for c in characters),
+             "charactersWithAdditionalOutfit": sum(bool(c["outfitAssetIds"]) for c in characters),
              "transforms": sum(a["kind"] == "transform" for a in aliases),
              "scenes": len(scenes), "screens": len(screens), "aliases": len(aliases), "transitions": len(transitions),
              "documents": len(documents), "locations": len(maps["locations"]), "pois": len(maps["pois"]),
              "weeks": len(maps["weeks"]), "dialogueCount": sum(s["dialogueCount"] for s in scenes),
              "choiceCount": sum(s["choiceCount"] for s in scenes), "categories": dict(sorted(Counter(a["category"] for a in assets).items()))}
-    return json_safe({"meta": {"schemaVersion": 1, "sourceRevision": git(repo, "log", "-1", "--format=%H", "--", "game"),
-                     "scope": "Todos os arquivos de mídia rastreados em game/ e fontes atuais do checkout; análise estática.",
+    return json_safe({"meta": {"schemaVersion": 2, "sourceRevision": git(repo, "log", "-1", "--format=%H", "--", "game"),
+                     "scope": "Mídias rastreadas em game/, icon.ico da raiz e fontes atuais do checkout; análise estática.",
                      "documentsScope": "Documentos visuais e dados do jogo nos assets e rotas; links de apoio selecionados em game/, docs/arte, design, rotas, pesquisa e validacao. Não é um inventário de todo Markdown do repositório.",
                      "generatedFrom": inputs, "sourceDigest": source_hash.hexdigest(),
                      "method": "Git ls-files, AST de literais, referências estáticas, cabeçalhos PNG/GIF e SHA-256; sem executar Ren'Py.",
                      "limitations": ["Arquivo presente e referência estática não provam alcance em runtime.",
                          "Expressões dinâmicas e caminhos montados em runtime podem não ter referências individuais.",
-                         "Caminhos literais sem correspondência exata ficam em unresolvedPaths; o inventário não substitui arquivos por nomes parecidos.",
+                         "Imagens usam caminho exato em game/ antes do fallback game/images/, conforme o loader padrão. Sem correspondência, ficam em unresolvedPaths; não há busca por nomes parecidos.",
+                         "Prefixos personalizados, seleção de idioma, arquivos de common/ e arquivos empacotados fora do checkout rastreado não são simulados.",
                          "Pose e expressão não demonstram roupa nova; figurinos são identificados pela declaração e pasta específica.",
                          "Contagens de falas e escolhas são estimativas sintáticas; cenas são arquivos com labels em game/story/.",
                          "Metadados históricos enriquecem nomes; arquivos, aliases, mapa e agendas vêm do checkout atual."],
                      "historicalSources": [{"path": p, "sha256": digest_file(repo / p)} for p in HISTORICAL]},
             "stats": stats, "assets": assets, "characters": characters, "scenes": scenes, "screens": screens,
             "transitions": transitions, "aliases": aliases, "maps": maps, "routes": routes,
-            "documents": documents, "captures": captures})
+            "documents": documents, "captures": captures,
+            "companion": {"id": "joice", "routine": [{"week": week, **routine} for week, routine in sorted(names.get("JOICE_ROTINA", {}).items())],
+                "source": evidence.get("JOICE_ROTINA", {}), "homeFictional": True} if shared_joice else None,
+            "education": {"themes": names.get("UNIVERSIDADE_TEMAS", {}), "modes": names.get("UNIVERSIDADE_MODOS", []),
+                "applications": names.get("UNIVERSIDADE_APOIO", {}), "source": evidence.get("UNIVERSIDADE_TEMAS", {})},
+            "brandAssetIds": [a["id"] for a in assets if a["path"] in {"game/gui/window_icon.png", "icon.ico"}]})
 
 
 def serialize(data):

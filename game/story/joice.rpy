@@ -1,0 +1,368 @@
+# Arco comum: uma amiga com projetos próprios, sem romance obrigatório.
+label joice_apresentacao:
+    if joice_intro_vista:
+        return
+    $ joice_intro_vista = True
+    $ joice_entrada_semana = 1
+    $ joice_apresentar()
+    "{i}Antes de escolher uma vaga, você vê uma mensagem de [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
+    menu:
+        "Ouvir a mensagem de [NOME_JOICE]":
+            show screen joice_mensagem_abertura
+            with dissolve
+            joice "(mensagem) Hoje é o dia das candidaturas, né? Estou torcendo por você. Escolhe uma coisa que dê vontade de conhecer, não só um título bonito."
+            joice "(mensagem) Eu vou passar a semana montando uns estudos de roupa. Se os dois sobreviverem aos próprios rascunhos, a gente toma um café."
+            "{i}Você responde com um coração e um 'depois te conto'. Não é promessa de acertar tudo. É ter para quem contar.{/i}"
+            hide screen joice_mensagem_abertura
+            with dissolve
+        "Responder depois e continuar procurando as vagas":
+            "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}"
+    return
+
+
+label joice_convite_legado(semana):
+    $ renpy.dynamic("joice_era_sem_convite")
+    $ joice_era_sem_convite = not joice_conhecida and joice_entrada_semana is None
+    $ joice_preparar_legado(semana)
+    if joice_era_sem_convite and semana < 8:
+        "{i}No mural da faculdade, uma nova roda de criação e conversa está anunciada para a semana seguinte. [NOME_JOICE], estudante interessada em moda e design, vai levar seus rascunhos. Você pode conhecê-la no campus, se quiser.{/i}"
+    return
+
+
+label joice_encontro:
+    if not joice_encontro_disponivel():
+        return
+    $ renpy.dynamic("joice_escolha", "joice_fato", "joice_visita_local")
+    $ joice_visita_local = im_local
+    $ joice_escolha = "conversar"
+    $ disponivel_joice = False
+    if not joice_conhecida:
+        show joice campus_neutral at center_zoom
+        with dissolve
+        joice "Oi. Eu sou a [NOME_JOICE]. Vim comparar uns desenhos com o pessoal. Senta aqui, se estiver com um tempinho."
+        joice "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas."
+        $ joice_apresentar()
+        "{i}Vocês trocam contato. Ela afasta a pasta para abrir espaço na mesa.{/i}"
+    show expression joice_sprite("neutral") as joice at center_zoom
+    with dissolve
+    if caneta_emprestada_para == "joice":
+        $ joice_devolver_caneta()
+        joice "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada."
+        "{i}A caneta volta para sua mochila. Ela abre o próprio estojo e mostra que agora trouxe uma reserva.{/i}"
+    if im_semana_atual == 1:
+        call joice_semana_1 from _joice_semana_1
+    elif im_semana_atual == 2:
+        call joice_semana_2 from _joice_semana_2
+    elif im_semana_atual == 3:
+        call joice_semana_3 from _joice_semana_3
+    elif im_semana_atual == 4:
+        call joice_semana_4 from _joice_semana_4
+    elif im_semana_atual == 5:
+        call joice_semana_5 from _joice_semana_5
+    elif im_semana_atual == 6:
+        call joice_semana_6 from _joice_semana_6
+    elif im_semana_atual == 7:
+        call joice_semana_7 from _joice_semana_7
+    else:
+        call joice_semana_8 from _joice_semana_8
+    if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7):
+        show expression joice_sprite("positive") as joice
+        joice "Tem dias em que eu estudo em casa. Se você quiser aparecer, a gente combina antes. Também pode ficar só nos encontros daqui, sem cerimônia."
+        menu (tipo="conversa"):
+            "Aceitar combinar uma visita quando ela estiver em casa":
+                $ joice_convite_casa = True
+                joice "Então olha nossa combinação no mapa. Quando eu estiver fora, a gente se encontra em outro lugar."
+            "Preferir os encontros no campus e no café":
+                $ joice_prefere_fora = True
+                joice "Combinado. Eu levo meu caderno, você leva sua companhia."
+    $ joice_encontro_concluir(im_semana_atual, joice_escolha)
+    $ disponivel_joice = True
+    hide joice
+    with dissolve
+    return
+
+
+label joice_semana_1:
+    "{i}Na mesa do campus, [NOME_JOICE] espalhou recortes de tecido, lápis e três desenhos da mesma peça. Um tem tanta informação que você não sabe por onde começar.{/i}"
+    joice "É um estudo para a minha coleção. Eu queria mostrar tudo de uma vez. Aí olhei de longe e não enxerguei nada. Um sucesso ao contrário."
+    call joice_olhar_caderno from _joice_caderno_s1
+    show joice campus_laugh
+    joice "Me conta para onde seu olho foi primeiro. Estou desconfiando que esse ombro roubou a cena."
+    menu (tipo="conversa"):
+        "Olhar os rascunhos e ouvir o que ela queria destacar":
+            $ joice_escolha = "ouvir"
+            show joice campus_thinking
+            "{i}Você aponta o recorte do ombro. Ela queria destacar a linha da cintura. Vocês colocam os dois desenhos lado a lado.{/i}"
+            joice "Gostei. Você não disse só 'bonito'. Me contou o que viu. Agora consigo decidir o que quero mudar."
+        "Comparar o desenho com uma tela cheia de botões":
+            $ joice_escolha = "estudar"
+            show joice campus_thinking
+            joice "Acho que as duas coisas pedem uma escolha. O que a pessoa precisa perceber primeiro? Se tudo grita, eu só quero sair."
+            "{i}Vocês comparam as duas situações. Ela volta ao desenho e marca a linha que queria destacar.{/i}"
+        "Dizer que hoje você precisa de uma conversa mais leve":
+            $ joice_escolha = "pausa"
+            show joice campus_caring
+            joice "Obrigada por falar. Eu guardo os desenhos. Me conta uma coisa pequena do seu dia; até um almoço bom vale."
+    if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos:
+        show joice campus_neutral
+        joice "Minha caneta resolveu falhar bem no título. Você pode emprestar a sua até o próximo encontro? Se precisar dela, eu uso o lápis."
+        menu (tipo="conversa"):
+            "Emprestar a caneta":
+                $ joice_emprestar_caneta()
+                show joice campus_positive
+                joice "Vou guardar no estojo. E devolver. Essa parte é importante."
+            "Ficar com a caneta para suas anotações":
+                show joice campus_positive
+                joice "Claro. O lápis está aqui justamente para essas horas."
+    show joice campus_positive
+    "{i}Ela separa os desenhos numa pasta. A primeira conversa termina com espaço para a próxima, com vontade de comparar os próximos rascunhos.{/i}"
+    return
+
+
+label joice_semana_2:
+    if im_local == "joice_cafe":
+        joice "Eu pedi um café e já olhei três vezes se veio o meu. A moça está atendendo cinco mesas. Minha ansiedade não faz o café correr."
+    else:
+        joice "Trouxe café na garrafa e já abri três vezes para ver se ainda está quente. Não sei se quero beber ou só arrumar o que fazer com as mãos."
+    show expression joice_sprite("thinking") as joice
+    "{i}Você ri. Ela deixa o celular virado para baixo.{/i}"
+    joice "Agora me conta: quer falar do estágio, quer me ouvir reclamar do meu prazo ou quer dividir o silêncio um pouquinho?"
+    menu (tipo="conversa"):
+        "Contar uma experiência que você já viveu no estágio":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_cafe_projeto
+        "Ouvir o que está pesando no projeto dela":
+            $ joice_escolha = "ouvir"
+            show expression joice_sprite("neutral") as joice
+            joice "Eu prometi ajudar numa apresentação justo na semana de rever a coleção. Agora estou ensaiando como pedir mais uns dias sem mandar um áudio de dez minutos."
+            "{i}Você oferece ouvir o ensaio de uma mensagem curta: o que ela consegue entregar e o que vai precisar adiar. Ela troca duas palavras, mas mantém o pedido.{/i}"
+            joice "Pronto. Mandar ainda é a parte difícil. Pelo menos agora está escrito como eu falo."
+        "Ficar um pouco sem discutir trabalho":
+            $ joice_escolha = "pausa"
+            show expression joice_sprite("positive") as joice
+            joice "Perfeito. Minha primeira pergunta sem importância: essa cadeira é confortável ou a gente está só com medo de levantar?"
+    show expression joice_sprite("positive") as joice
+    if im_local == "joice_cafe":
+        "{i}O café chega. Por alguns minutos ninguém tenta aproveitar a pausa para produzir mais alguma coisa.{/i}"
+    else:
+        "{i}Ela abre a garrafa e toma um gole. Por alguns minutos, a mesa do campus fica sem caderno aberto e sem pressa de fazer outra coisa.{/i}"
+    return
+
+
+label joice_semana_3:
+    if im_local == "joice_casa":
+        "{i}[NOME_JOICE] recebe você na sala. A mesa de estudo divide espaço com um canto de criação: tecidos dobrados, desenhos presos no mural e uma fita métrica enrolada num copo.{/i}"
+        joice "Pode deixar a mochila ali. Só cuidado com a cadeira: metade dos meus planos está empilhada nela."
+    else:
+        "{i}[NOME_JOICE] trouxe ao campus uma pasta do seu canto de criação. Os desenhos cabem na mesa de vocês.{/i}"
+        joice "Trouxe só três. Se eu trouxesse tudo, a gente precisava pedir outra sala."
+    show expression joice_sprite("thinking") as joice
+    joice "Estou tentando fazer uma peça que seja bonita em movimento. Parada no desenho é fácil. Quero que alguém consiga sentar, andar e pegar uma coisa no alto."
+    call joice_olhar_caderno from _joice_caderno_s3
+    menu (tipo="conversa"):
+        "Perguntar como ela pretende observar isso":
+            $ joice_escolha = "estudar"
+            joice "Com uma peça de teste e uma pessoa de verdade. E deixando a pessoa dizer que está apertando, mesmo se eu estiver apaixonada pelo desenho."
+            "{i}Você oferece anotar os movimentos que ela quer observar. Ela decide quais fazem sentido para a própria peça.{/i}"
+        "Ouvir por que essa peça importa para ela":
+            $ joice_escolha = "ouvir"
+            show expression joice_sprite("neutral") as joice
+            joice "Eu gosto quando alguém veste uma coisa e continua sendo a pessoa. Não quando passa o dia inteiro ajeitando a roupa para caber na foto."
+            joice "Ainda tenho muito para aprender a fazer. Mas é nessa direção que eu quero ir."
+    show expression joice_sprite("positive") as joice
+    joice "Obrigada por levar meu trabalho a sério. Às vezes falam de moda como se fosse só escolher uma cor bonita."
+    "{i}Você acompanha as perguntas dela e guarda a pasta quando ela pede. Sai conhecendo um pouco mais do trabalho que existe por trás dos desenhos.{/i}"
+    return
+
+
+label joice_semana_4:
+    if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir":
+        joice "Lembra que eu estava tentando fazer tudo? Hoje trouxe uma lista menor. Não virei uma pessoa organizada de repente; só tirei duas coisas da semana."
+    else:
+        joice "Eu estava tentando fazer tudo na mesma semana. Hoje trouxe uma lista menor. Não virei uma pessoa organizada de repente; só tirei duas coisas da semana."
+    show joice campus_thinking
+    joice "E como ficou a sua semana? Sobrou um respiro no meio do estágio?"
+    menu (tipo="conversa"):
+        "Compartilhar uma situação concreta do estágio":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_prazos_projeto
+        "Admitir que hoje precisa só de companhia":
+            $ joice_escolha = "pausa"
+            show joice campus_caring
+            joice "Então eu fico aqui. Quer um abraço ou só companhia quietinha do seu lado?"
+            menu (tipo="conversa"):
+                "Aceitar um abraço":
+                    $ joice_escolha = "abraco"
+                    "{i}Vocês se abraçam por um instante. Ela espera você se afastar antes de perguntar se quer sentar.{/i}"
+                "Preferir só a companhia":
+                    $ joice_escolha = "companhia"
+                    joice "Está bem. Eu guardo os desenhos e fico aqui com você."
+        "Perguntar como ela escolheu o que adiar":
+            $ joice_escolha = "ouvir"
+            joice "Fiquei com o que eu tinha combinado de verdade. O resto era uma promessa que eu tinha feito na minha cabeça e ninguém mais sabia."
+            show joice campus_laugh
+            joice "Minha cabeça é uma chefe bem inconveniente. Estou tentando negociar com ela."
+    show joice campus_neutral
+    if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir":
+        joice "E mandei aquela mensagem que te mostrei. A pessoa respondeu 'tudo bem'. Passei dois dias com medo de duas palavras."
+    show joice campus_positive
+    joice "Semana que vem posso estar enrolada com os tecidos. Se não der para sair, a gente combina outro dia."
+    return
+
+
+label joice_semana_5:
+    if im_local == "joice_casa":
+        "{i}A chuva bate na janela da sala. [NOME_JOICE] acabou de chegar e deixa o guarda-chuva fechado perto da porta, longe dos tecidos.{/i}"
+        joice "Chegou antes da pior parte da chuva. Pode sentar; hoje o canto de criação vai ficar fechado por meia hora."
+    else:
+        "{i}Uma chuva forte prende vocês no campus. Vocês puxam as cadeiras para longe da janela aberta e esperam o barulho diminuir.{/i}"
+        joice "Bom. A previsão do tempo decidiu que hoje tem pausa."
+    show expression joice_sprite("thinking") as joice
+    joice "Não quero passar esse intervalo inteiro olhando uma tela. Quer me ouvir contar uma pequena frustração ou prefere falar da sua?"
+    menu (tipo="conversa"):
+        "Ouvir a frustração dela":
+            $ joice_escolha = "ouvir"
+            joice "Separei um tecido lindo que não funciona para a peça. Passei tanto tempo escolhendo que quase tentei fingir que funcionava. Vou guardar para outra coisa."
+            "{i}Você pergunta se ela quer uma opinião. Ela diz que agora queria só contar. Você guarda a sugestão e escuta.{/i}"
+        "Compartilhar uma preocupação, sem pedir que ela resolva":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_chuva_projeto
+        "Propor um intervalo sem assuntos de trabalho":
+            $ joice_escolha = "pausa"
+            show expression joice_sprite("neutral") as joice
+            joice "Fechado. Vamos dar nome para essas nuvens. Aquela parece uma bolsa que eu teria vergonha de vender."
+    show expression joice_sprite("positive") as joice
+    "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela puxa a cadeira um pouco mais para perto e continua a conversa.{/i}"
+    return
+
+
+label joice_semana_6:
+    if im_local == "joice_casa":
+        joice "Pode entrar. Separei o desenho antigo e o novo aqui na mesa. Quero te mostrar uma coisa."
+    else:
+        joice "Trouxe o desenho antigo e o novo na pasta. Olha o que mudou."
+    show expression joice_sprite("thinking") as joice
+    "{i}No desenho novo, a peça tem menos recortes. Ao lado, uma anotação sobre movimento e conforto. Ela aponta uma costura que deixou de existir.{/i}"
+    joice "Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso."
+    call joice_olhar_caderno from _joice_caderno_s6
+    menu (tipo="conversa"):
+        "Pedir que ela conte a decisão que deu mais trabalho":
+            $ joice_escolha = "ouvir"
+            joice "Essa linha. Estava em todos os desenhos desde o começo. Eu precisei testar, desmanchar e dormir antes de aceitar que ela estava no caminho."
+            "{i}Você acompanha a explicação. Ela guarda os dois desenhos, sem esconder o primeiro.{/i}"
+        "Compartilhar uma revisão que você viveu no estágio":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_revisao_projeto
+    show expression joice_sprite("neutral") as joice
+    joice "Hoje consegui parar numa versão. Amanhã ainda posso mudar de ideia, mas não vou passar a noite mexendo só para sentir que mereci descansar."
+    show expression joice_sprite("positive") as joice
+    joice "Quer escolher uma música antes de ir? Agora essa é a decisão mais difícil da mesa."
+    return
+
+
+label joice_semana_7:
+    if im_local == "joice_passeio":
+        "{i}Vocês caminham pela praça das palmeiras. [NOME_JOICE] vai devagar, olhando a luz atravessar as folhas, sem tirar o celular da bolsa.{/i}"
+    else:
+        "{i}Pela janela da sala do campus, vocês veem a luz atravessar as folhas das palmeiras. [NOME_JOICE] deixa o celular guardado na bolsa.{/i}"
+    joice "Gosto dessa sombra. Parece uma estampa que muda toda vez que a gente tenta olhar de novo."
+    show expression joice_sprite("thinking") as joice
+    joice "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo."
+    menu (tipo="conversa"):
+        "Perguntar uma coisa que não tenha relação com trabalho":
+            $ joice_escolha = "passear"
+            show expression joice_sprite("neutral") as joice
+            joice "Um lugar onde eu queria passar uma tarde? Uma feira de coisas antigas. Não para comprar tudo. Para descobrir quem resolveu desenhar cada coisa daquele jeito."
+        "Dizer que você gosta da companhia mesmo sem novidades":
+            $ joice_escolha = "pausa"
+            show expression joice_sprite("positive") as joice
+            joice "Eu também. Até ficar olhando essas folhas fica melhor com você aqui."
+        "Contar uma experiência do estágio, depois perguntar se ela quer mudar de assunto":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_passeio_projeto
+            joice "Gostei de ouvir. Agora vamos deixar o projeto lá e escolher por onde a gente volta?"
+    show expression joice_sprite("positive") as joice
+    "{i}Vocês ficam mais um pouco olhando as palmeiras. A conversa não precisa de uma conclusão para ter valido o encontro.{/i}"
+    return
+
+
+label joice_semana_8:
+    if im_local == "joice_casa":
+        "{i}Na sala de [NOME_JOICE], a mesa de criação está arrumada para uma pequena comemoração. Os desenhos continuam no mural; os copos ganharam espaço entre eles.{/i}"
+    else:
+        "{i}[NOME_JOICE] aparece no campus com uma roupa de comemoração e uma sacola pequena. Trouxe um lanche para dividir na mesa.{/i}"
+    joice "Terminei uma sequência dos meus estudos. Ainda não é uma coleção pronta. Mas é um pedaço do caminho que eu queria comemorar."
+    show expression joice_sprite("thinking") as joice
+    joice "E você, como está fechando essas semanas? O que ficou mais na sua cabeça?"
+    menu (tipo="conversa"):
+        "Comemorar o trabalho dela e perguntar qual desenho ela vai guardar":
+            $ joice_escolha = "celebrar"
+            joice "O primeiro e esse daqui. Um me lembra por que comecei; o outro, o que precisei mudar. Posso gostar dos dois."
+        "Contar uma experiência que ficou com você":
+            $ joice_escolha = "compartilhar"
+            call joice_compartilhar_projeto from _joice_celebracao_projeto
+        "Dizer que ainda está organizando o que sente":
+            $ joice_escolha = "pausa"
+            show expression joice_sprite("neutral") as joice
+            joice "A gente vai conversando. Pega seu copo, que eu já estou pronta para brindar."
+    show expression joice_sprite("positive") as joice
+    joice "Eu gosto de ter você por perto. Nos dias de desenho bom e nos dias em que eu só quero guardar tudo numa gaveta."
+    "{i}Vocês brindam com o que há na mesa. Tem coisas para comemorar e coisas ainda difíceis de contar. Há tempo para as duas.{/i}"
+    return
+
+
+label joice_compartilhar_projeto:
+    $ renpy.dynamic("joice_previa", "joice_comentario")
+    $ joice_previa = joice_previa_disponivel()
+    if joice_previa is not None:
+        menu (tipo="conversa"):
+            "Mostrar uma cópia da interface":
+                window hide
+                call screen joice_previa_projeto(joice_previa)
+                window auto
+                if _return:
+                    show expression joice_sprite("thinking") as joice
+                    $ joice_comentario = joice_previa_comentario(joice_previa)
+                    joice "[joice_comentario!t]"
+                    show expression joice_sprite("positive") as joice
+                    joice "Gosto de ver o que você está fazendo. Depois me conta o que resolveu mudar."
+                else:
+                    joice "Tudo bem. Depois você me mostra com calma."
+                return
+            "Contar uma experiência do estágio":
+                pass
+    $ joice_fato = joice_fato_disponivel()
+    if joice_fato is None:
+        show expression joice_sprite("neutral") as joice
+        joice "E o que mais está te dando frio na barriga?"
+        "{i}Você conta o que está esperando do estágio e as dúvidas que ainda tem.{/i}"
+        return
+    "{i}Você escolhe contar sobre [joice_fato[titulo]!t], sem nomes nem dados de quem participou.{/i}"
+    $ joice_compartilhar(joice_fato["id"])
+    show expression joice_sprite("thinking") as joice
+    if current_route() == "saude":
+        joice "Eu fico pensando no cuidado para uma pessoa conseguir dizer o que precisa. Às vezes uma tela parece organizada para quem fez e difícil para quem está com medo ou com pressa."
+    elif current_route() == "startup":
+        joice "Um número na tela parece pequeno. Mas pode ser a pessoa decidindo se tem dinheiro para almoçar. Eu queria ouvir esse lado antes de escolher o que destacar."
+    else:
+        joice "Quando já tem uma rotina inteira funcionando, mexer numa coisa também mexe no trabalho de alguém. Eu perguntaria o que a pessoa precisa continuar conseguindo fazer."
+    show expression joice_sprite("neutral") as joice
+    joice "Isso é o que eu entendi do que você contou. Posso estar entendendo só um pedaço. O que você achou mais difícil?"
+    "{i}Ela escuta até o fim. Quando você perde o fio, retoma a última coisa que disse, e a conversa continua.{/i}"
+    show expression joice_sprite("positive") as joice
+    joice "Obrigada por dividir comigo. Da próxima também pode me contar uma coisa que deu alegria, viu?"
+    return
+
+
+label joice_olhar_caderno:
+    if not renpy.loadable("images/evolucao/joice/caderno_colecao.png"):
+        return
+    menu (tipo="conversa"):
+        "Abrir o caderno de Joice":
+            $ joice_caderno_visto.add(im_semana_atual)
+            window hide
+            call screen joice_caderno
+            window auto
+        "Continuar a conversa":
+            pass
+    return

@@ -177,3 +177,13 @@ init 3 python:
          "title": _("Olhar de Ambulatório"),
          "desc": _("Concluiu os cinco encontros com a Dra. Nathalia.")},
     ]
+
+# Retornos opcionais durante a observação; presença inicial é obrigatória.
+init 4 python:
+    ROUTES["saude"]["retornos_pessoas"] = {
+        4: {"ambulatorio": ['saude_npc_ivo', 'saude_npc_celia']},
+        5: {"ambulatorio": ['saude_npc_ivo', 'saude_npc_celia']},
+        6: {"ambulatorio": ['saude_npc_ivo', 'saude_npc_celia']},
+        7: {"ambulatorio": ['saude_npc_ivo', 'saude_npc_celia']},
+        8: {"ambulatorio": ['saude_npc_ivo', 'saude_npc_celia']},
+    }

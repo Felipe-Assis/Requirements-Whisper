@@ -181,7 +181,7 @@ label im_startup_s7_conversar_st_qualidade:
     st_qualidade "Cinco palavras. Nenhuma fala de botão nem de cor. Fala de confiança."
     "{i}Ela copia a frase no caderno com a letra mais caprichada da página. Na folha anterior, ainda da primeira semana: \"o app me julgou pelo café\".{/i}"
     st_qualidade "Dá pra contar a história do app só pelas frases. Do \"meu total tem personalidade própria\" até \"agora eu confio no total\"."
-    show st_qualidade pesquisa_neutral
+    show st_qualidade pesquisa_positive
     st_qualidade "Primeiro: guardei. Segundo: vou reler no dia ruim."
     st_qualidade "Porque ele vem, viu? Toda versão tem um dia ruim. Oxe, não é pessimismo. É plano de testes."
     hide st_qualidade

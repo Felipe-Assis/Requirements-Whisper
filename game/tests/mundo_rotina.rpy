@@ -74,6 +74,8 @@ testsuite mundo_rotina:
         run Jump("rw_teste_mundo_interior")
         pause until screen "im_interior"
         click id "im_acao_campus_sala_aula_campus_sala"
+        advance until screen "universidade_aula"
+        keysym "K_ESCAPE"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute, im_minutos, energia_semana) == (17, 0, 60, 7)
         assert eval registros == rw_mundo_registros
@@ -95,7 +97,8 @@ testsuite mundo_rotina:
         $ chosen_job = rota
         $ im_iniciar(2)
         $ im_local = "campus_sala"
-        assert eval len(MAPA_LUGARES) == 12 and len(MAPA_BAIRROS) == 7
+        assert eval len(MAPA_LUGARES) == 13 and len(MAPA_BAIRROS) == 7
+        assert eval "casa_joice" in MAPA_LUGARES
         assert eval len(route_data()["intermissoes"]) == 8
         assert eval [o["acao"] for o in im_opcoes(2) if o["poi"] == "campus_sala"] == ["aula", "grupo"]
         assert eval campus_colega() in AMIGOS_DATA

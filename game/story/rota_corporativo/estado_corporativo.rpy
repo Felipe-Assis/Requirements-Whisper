@@ -252,17 +252,11 @@ init 2 python:
                    if a["var"] != CO_CONQ_SOCIAL and getattr(store, a["var"]))
 
     def co_final_grade():
-        """Regra do final da bíblia: "excelente", "bom" ou "ok"."""
-        amizade = co_amizade_equipe()
-        conquistas = co_conquistas()
-        if amizade >= 20 and conquistas >= 4:
-            return "excelente"
-        if amizade >= 15 or conquistas >= 5:
-            return "bom"
-        return "ok"
+        return projeto_nota_compat("corporativo")
 
     def co_calcular_final():
         """Guarda co_amizade_total, co_conq_total e co_final_resultado (co_18) e devolve o final."""
+        projeto_registrar_resultado_historico("corporativo")
         store.co_amizade_total = co_amizade_equipe()
         store.co_conq_total = co_conquistas()
         store.co_final_resultado = co_final_grade()

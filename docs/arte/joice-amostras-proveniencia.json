@@ -1,0 +1,14 @@
+{
+  "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-4483dace-e43b-4157-a3f6-6ea791bd5d28.png",
+  "prompt": "Create ONE isolated interactive object sprite for this illustrated Brazilian visual novel, matching the provided fashion-sketchbook reference's soft warm hand-painted 2D material detail. A small ivory rectangular cardstock sampler holding exactly THREE small fabric swatches with neatly zigzag pinked edges, arranged vertically: warm golden ochre at top, muted terracotta in middle, sage olive green at bottom. Fine fabric weave, slight folded fabric edge and soft contact shadow ON THE CARD only. No figure drawings, no hand, no mannequin, no words, no labels, no notebook, no extra objects. The palette must match the three swatches at the LEFT EDGE of the reference. Card is isolated with true transparent background, upright front view with very slight three-quarter perspective so it can sit on a table; portrait 2:3 approximately, safe margin around all four card corners. No cast shadow outside card, no halo/glow. This is a standalone physical swatch card, not a UI panel or illustration of a scene.",
+  "arquivo": "game/images/evolucao/joice/amostras_tecido.png",
+  "ferramenta": "Codex imagegen",
+  "referencia": "game/images/evolucao/joice/caderno_colecao.png",
+  "sha256": "252d6e0e7224f4e14947e76b9a92067f25b91aece0f5bfafe082a77ea71248a3",
+  "dimensoes": [
+    1024,
+    1536
+  ],
+  "modo": "RGBA",
+  "revisao": "Três tecidos com a paleta do caderno; objeto independente elimina o fragmento de figura do recorte antigo. Composição conferida na mesa de dia e à noite, com ampliação sob chuva, no ciclo14. Revisão independente em docs/validacao/revisao-refinamentos-finais.md."
+}

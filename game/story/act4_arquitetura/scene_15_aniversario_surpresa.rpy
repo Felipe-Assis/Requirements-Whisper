@@ -95,7 +95,7 @@ label scene_15_aniversario_surpresa:
     hide developer_quality
     hide developer_coding
 
-    show developer_security thinking at center_zoom
+    show developer_security base_positive at center_zoom
     developer_security "Nossa, gente... Nem sei o que dizer. Vocês são demais!"
     play sound "audio/effects/feedback_positive.ogg"
     # Retorno da conversa "Um dia comum" do tempo livre da semana 4.
@@ -120,7 +120,7 @@ label scene_15_aniversario_surpresa:
             developer_ai "Piada digna de deploy em sexta-feira à noite!"
             hide developer_ai
 
-    "{i}A tarde termina em clima de festa, amizade e descontração. A equipe se sente ainda mais próxima e motivada para os próximos desafios.{/i}"
+    "{i}A conversa continua entre copos vazios e farelos na mesa. Alguém pede mais uma foto antes de guardar tudo.{/i}"
 
     $ flag_festa_seguranca = True
 
@@ -133,14 +133,14 @@ label scene_15_aniversario_surpresa:
     with fade
     "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
     "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
-    "{i}Você abre o notebook para registrar suas impressões do dia e percebe como pequenas iniciativas, como celebrar aniversários e valorizar os colegas, fortalecem laços e criam um ambiente onde todos se sentem pertencentes.{/i}"
+    "{i}Você abre o notebook e anota a cara de surpresa de [NOME_DEVELOPER_SECURITY]. Foi a parte do dia que mais deu vontade de guardar.{/i}"
 
     window hide
     pause 0.8
     window show
 
     "{i}Lembra-se também das discussões técnicas, dos debates construtivos e das decisões tomadas em equipe para definir a arquitetura do sistema.{/i}"
-    "{i}No fim, conclui que projetos de software não são feitos apenas de código, mas de pessoas, colaboração e respeito à diversidade de ideias.{/i}"
+    "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
 
     scene black
     with fade

@@ -164,15 +164,15 @@ image st_mobile confident = "images/characters/st_mobile/neutral.png"
 image st_mobile concentrated = "images/characters/st_mobile/neutral.png"
 
 # --- st_qualidade ---
-image st_qualidade portrait = "images/characters/st_qualidade/portrait.png"
-image st_qualidade neutral = "images/characters/st_qualidade/neutral.png"
-image st_qualidade thinking = "images/characters/st_qualidade/thinking.png"
-image st_qualidade serious = "images/characters/st_qualidade/serious.png"
+image st_qualidade portrait = "images/evolucao/harmonizacao/lorena_portrait.png"
+image st_qualidade neutral = "images/evolucao/harmonizacao/lorena_original_neutral.png"
+image st_qualidade thinking = "images/evolucao/harmonizacao/lorena_original_thinking.png"
+image st_qualidade serious = "images/evolucao/harmonizacao/lorena_original_serious.png"
 # aliases (atributos sem arte própria)
-image st_qualidade positive = "images/characters/st_qualidade/neutral.png"
-image st_qualidade enthusiastic = "images/characters/st_qualidade/neutral.png"
-image st_qualidade confident = "images/characters/st_qualidade/neutral.png"
-image st_qualidade concentrated = "images/characters/st_qualidade/neutral.png"
+image st_qualidade positive = "images/evolucao/harmonizacao/lorena_original_positive.png"
+image st_qualidade enthusiastic = "images/evolucao/harmonizacao/lorena_original_positive.png"
+image st_qualidade confident = "images/evolucao/harmonizacao/lorena_original_neutral.png"
+image st_qualidade concentrated = "images/evolucao/harmonizacao/lorena_original_neutral.png"
 
 # --- st_ceo ---
 image st_ceo portrait = "images/characters/st_ceo/portrait.png"
@@ -186,15 +186,15 @@ image st_ceo concentrated = "images/characters/st_ceo/neutral.png"
 image st_ceo serious = "images/characters/st_ceo/thinking.png"
 
 # --- st_estudante ---
-image st_estudante portrait = "images/characters/st_estudante/portrait.png"
-image st_estudante neutral = "images/characters/st_estudante/neutral.png"
-image st_estudante thinking = "images/characters/st_estudante/thinking.png"
+image st_estudante portrait = "images/evolucao/harmonizacao/bia_portrait.png"
+image st_estudante neutral = "images/evolucao/harmonizacao/bia_base_neutral.png"
+image st_estudante thinking = "images/evolucao/harmonizacao/bia_base_thinking.png"
 # aliases (atributos sem arte própria)
-image st_estudante positive = "images/characters/st_estudante/neutral.png"
-image st_estudante enthusiastic = "images/characters/st_estudante/neutral.png"
-image st_estudante confident = "images/characters/st_estudante/neutral.png"
-image st_estudante concentrated = "images/characters/st_estudante/neutral.png"
-image st_estudante serious = "images/characters/st_estudante/thinking.png"
+image st_estudante positive = "images/evolucao/harmonizacao/bia_base_positive.png"
+image st_estudante enthusiastic = "images/evolucao/harmonizacao/bia_base_positive.png"
+image st_estudante confident = "images/evolucao/harmonizacao/bia_base_neutral.png"
+image st_estudante concentrated = "images/evolucao/harmonizacao/bia_base_neutral.png"
+image st_estudante serious = "images/evolucao/harmonizacao/bia_base_thinking.png"
 
 # --- co_mentora ---
 image co_mentora portrait = "images/characters/co_mentora/portrait.png"
@@ -261,3 +261,33 @@ image co_solicitante enthusiastic = "images/characters/co_solicitante/neutral.pn
 image co_solicitante confident = "images/characters/co_solicitante/neutral.png"
 image co_solicitante concentrated = "images/characters/co_solicitante/neutral.png"
 image co_solicitante serious = "images/characters/co_solicitante/thinking.png"
+
+# Pessoas sem contato próprio: a tag permite destacar quem fala.
+define saude_npc_recepcao = Character(NOME_SAUDE_NPC_RECEPCAO, color="#8FA3B8", image="saude_npc_recepcao")
+define saude_npc_ivo = Character(NOME_SAUDE_NPC_IVO, color="#C49A6C", image="saude_npc_ivo")
+define saude_npc_celia = Character(NOME_SAUDE_NPC_CELIA, color="#C58DBF", image="saude_npc_celia")
+define st_npc_joana = Character(NOME_ST_NPC_JOANA, color="#C9A0FF", image="st_npc_joana")
+define st_npc_rayane = Character(NOME_ST_NPC_RAYANE, color="#FFB870", image="st_npc_rayane")
+define st_npc_italo = Character(NOME_ST_NPC_ITALO, color="#9FD3C7", image="st_npc_italo")
+
+init 5 python:
+    NPC_SPRITES_NOVOS = ('saude_npc_recepcao', 'saude_npc_ivo', 'saude_npc_celia', 'st_npc_joana', 'st_npc_rayane', 'st_npc_italo')
+
+image saude_npc_recepcao neutral = "images/characters/saude_npc_recepcao/neutral.png"
+image saude_npc_recepcao thinking = "images/characters/saude_npc_recepcao/thinking.png"
+image saude_npc_recepcao positive = "images/characters/saude_npc_recepcao/positive.png"
+image saude_npc_ivo neutral = "images/characters/saude_npc_ivo/neutral.png"
+image saude_npc_ivo thinking = "images/characters/saude_npc_ivo/thinking.png"
+image saude_npc_ivo positive = "images/characters/saude_npc_ivo/positive.png"
+image saude_npc_celia neutral = "images/characters/saude_npc_celia/neutral.png"
+image saude_npc_celia thinking = "images/characters/saude_npc_celia/thinking.png"
+image saude_npc_celia positive = "images/characters/saude_npc_celia/positive.png"
+image st_npc_joana neutral = "images/characters/st_npc_joana/neutral.png"
+image st_npc_joana thinking = "images/characters/st_npc_joana/thinking.png"
+image st_npc_joana positive = "images/characters/st_npc_joana/positive.png"
+image st_npc_rayane neutral = "images/characters/st_npc_rayane/neutral.png"
+image st_npc_rayane thinking = "images/characters/st_npc_rayane/thinking.png"
+image st_npc_rayane positive = "images/characters/st_npc_rayane/positive.png"
+image st_npc_italo neutral = "images/characters/st_npc_italo/neutral.png"
+image st_npc_italo thinking = "images/characters/st_npc_italo/thinking.png"
+image st_npc_italo positive = "images/characters/st_npc_italo/positive.png"

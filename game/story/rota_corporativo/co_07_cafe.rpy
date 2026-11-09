@@ -80,7 +80,7 @@ label co_07_cafe:
         "Prefiro ouvir mais antes de opinar.":
             show co_legado neutral at right_zoom
             co_legado "Prudente."
-            co_dev "Prudente demais. Mas tudo bem, a gente te convence até a semana 8."
+            co_dev "Prudente demais. Mas tudo bem, a gente te convence até o fim do estágio."
 
     $ set_time(16, 15)
     "{i}O expresso finalmente sai, depois do terceiro tapa. Os três voltam para as mesas.{/i}"

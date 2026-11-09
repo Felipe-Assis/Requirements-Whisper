@@ -1,18 +1,24 @@
 label campus_aula:
-    "{i}Entre o estágio e as disciplinas, você reserva uma hora para a aula aberta da faculdade. O tema de hoje é explicar uma decisão de projeto com um exemplo concreto.{/i}"
-    "{i}No estágio, uma mesma palavra pode esconder expectativas diferentes. Você escolhe uma situação real para levar à próxima aula.{/i}"
-    "{i}Você compara o exemplo com as anotações da disciplina. A aula termina no horário; o resto do bloco continua por sua conta.{/i}"
+    call universidade_aula_aberta from _campus_universidade_aula
     return
 
 label campus_grupo:
-    $ renpy.dynamic("campus_nome", "campus_quem")
+    $ renpy.dynamic("campus_nome", "campus_quem", "campus_cid", "campus_attr", "campus_final")
+    $ campus_cid = campus_colega()
     $ campus_nome = im_nome(campus_colega())
     $ campus_quem = getattr(store, campus_colega())
     "{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}"
+    $ campus_attr = "retorno_thinking" if im_semana_atual >= 3 else "thinking"
+    $ config.show(campus_cid + " " + campus_attr, at_list=[right_zoom], tag=campus_cid)
     $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
+    call interior_retomo_campus from _campus_retomo_anotacao
     "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
+    $ campus_final = "retorno_positive" if im_semana_atual >= 3 else "positive"
+    if renpy.has_image(campus_cid + " " + campus_final, exact=True):
+        $ config.show(campus_cid + " " + campus_final, tag=campus_cid)
     $ renpy.say(campus_quem, _("Fechado. Quando nosso tempo acabar, a gente continua outro dia."))
     "{i}O grupo compara exemplos e encerra no horário combinado. Você volta à rotina com uma conversa a mais, sem empilhar outro compromisso.{/i}"
+    $ renpy.hide(campus_cid)
     return
 
 screen im_agenda_rotina(semana):

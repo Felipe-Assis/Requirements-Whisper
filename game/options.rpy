@@ -23,8 +23,8 @@ define gui.show_name = False
 
 ## The version of the game.
 
-define config.version = "1.3-integrada"
-define config.window_title = "The Requirements Whisperer · edição integrada 1.3"
+define config.version = "1.4-campus"
+define config.window_title = "The Requirements Whisperer · Joice e campus · 1.4"
 
 ## Migração 8.5.3: preserva o comportamento de render do 8.3.7 EXPLICITAMENTE
 ## (não depender do parse de config.version pelos shims de compat do 00compat.rpy).
@@ -197,6 +197,12 @@ init python:
     build.classify('tools/**', None)
     build.classify('dist/**', None)
     build.classify('.test-saves/**', None)
+    # A cópia canônica também contém capturas e anotações do autor na raiz.
+    # O pacote do jogador usa os assets de game/ e seu próprio executável.
+    build.classify('*.png', None)
+    build.classify('*.md', None)
+    build.classify('project.json', None)
+    build.classify('Jogar.cmd', None)
 
     ## To archive files, classify them as 'archive'.
 

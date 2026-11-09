@@ -1,0 +1,299 @@
+{
+  "tool": "builtin:image_gen",
+  "date": "2026-11-09",
+  "status": "arte_revisada_pelo_coordenador_composicao_sdk_pendente",
+  "scope": "Bia: duas roupas, seis sprites e um retrato; identidade/roupa revisadas pelo coordenador.",
+  "assets": [
+    {
+      "id": "bia_base_neutral",
+      "asset": "game/images/evolucao/harmonizacao/bia_base_neutral.png",
+      "prompt": "EDIT the first reference sprite, Bia, for a Brazilian illustrated visual novel. Preserve this EXACT character's identity: youthful university-aged adult woman, warm medium light brown skin, large brown eyes of the same size, straight long black hair with blunt bangs, same round face, same height and body proportions and front three-quarter stance. Preserve ORIGINAL outfit and ALL accessories: loose warm yellow shirt with small simple sunset/wave emblem, light blue jeans, cream sneakers, olive backpack with water bottle and pink dolphin keychain, purple drop earrings, green bead bracelet, phone with sage case held up. This is an ART FINISH UPDATE, NOT another person or new clothing. Keep the same gentle closed-mouth neutral smile and pose. Increase subtle facial form and hand anatomy, cloth seams/folds and natural hair sheen; clean varied line weight, restrained warm soft cel shading, matching the polished hand-painted 2D style/material detail of the SECOND reference Joana while NOT copying Joana's face, hair, skin tone or outfit. No photorealism, no 3D, no exaggerated aging, keep Bia recognizable. Full body head to shoes at identical framing with 3 percent safe border, portrait 1024x1536. Strict transparent background: isolated clean silhouette, NO glow, NO halo, NO atmospheric colored blur, NO cast shadow outside the body, NO ground, no backdrop. All outside-character pixels fully transparent. One sprite only, no words.",
+      "sources": [
+        "game/images/characters/st_estudante/neutral.png",
+        "game/images/characters/st_npc_joana/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-df373c9c-cca6-48c3-98e1-a3254f23ee53.png",
+      "sha256": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774",
+      "source_sha256": {
+        "game/images/characters/st_estudante/neutral.png": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4",
+        "game/images/characters/st_npc_joana/neutral.png": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1097372,
+        "alpha_above_239": 450851,
+        "alpha_bbox": [
+          0,
+          16,
+          1010,
+          1520
+        ],
+        "alpha_128_bbox": [
+          239,
+          19,
+          786,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_base_thinking",
+      "asset": "game/images/evolucao/harmonizacao/bia_base_thinking.png",
+      "prompt": "EDIT this EXACT Bia character sprite for the same visual novel. Preserve face identity, large brown eyes, straight very long black hair and blunt bangs, warm skin, proportions and height, earrings, bracelet, backpack with pink dolphin charm and bottle, original yellow sunset-wave shirt, blue jeans, cream sneakers. Preserve polished clean 2D illustrated finish, gentle volume and same line style. Full body 1024x1536, same scale and framing. Transparent outside silhouette, no background, no ground shadow, no glow. Change ONLY expression and small hand gesture as specified. Thoughtful listening expression, eyebrows slightly drawn inward, mouth gently closed, eyes attentive. Lower phone slightly toward chest while one hand rests at chin; keep all accessories and outfit unchanged.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-94c3745d-4ec5-421e-91f7-ced134379110.png",
+      "sha256": "72c1483fea1b1cb1730c9ea16ace53a286084ffdfaff332a134a59d3319085af",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1104292,
+        "alpha_above_239": 445966,
+        "alpha_bbox": [
+          49,
+          12,
+          988,
+          1520
+        ],
+        "alpha_128_bbox": [
+          250,
+          15,
+          788,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_base_positive",
+      "asset": "game/images/evolucao/harmonizacao/bia_base_positive.png",
+      "prompt": "EDIT this EXACT Bia character sprite for the same visual novel. Preserve face identity, large brown eyes, straight very long black hair and blunt bangs, warm skin, proportions and height, earrings, bracelet, backpack with pink dolphin charm and bottle, original yellow sunset-wave shirt, blue jeans, cream sneakers. Preserve polished clean 2D illustrated finish, gentle volume and same line style. Full body 1024x1536, same scale and framing. Transparent outside silhouette, no background, no ground shadow, no glow. Change ONLY expression and small hand gesture as specified. A warm delighted smile with slightly open mouth, lively kind eyes. Keep phone visible in one hand and raise other hand in a small open palm gesture. Same cheerful university student, no exaggerated cartoon effects.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-bcef7cdc-c614-40c7-beb0-0fb43c8f9556.png",
+      "sha256": "4bfd6638497e82b671185fc4007fa47bb7d6d97558f67b431254da321bd7d312",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1083530,
+        "alpha_above_239": 459674,
+        "alpha_bbox": [
+          33,
+          14,
+          1010,
+          1520
+        ],
+        "alpha_128_bbox": [
+          238,
+          17,
+          789,
+          1517
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_retorno_neutral",
+      "asset": "game/images/evolucao/harmonizacao/bia_retorno_neutral.png",
+      "prompt": "EDIT first reference Bia in her RETURN outfit to match the improved rendering and exact facial identity of second reference Bia. Preserve FIRST reference clothing exactly: open lavender zip hoodie over ivory shirt, olive cargo pants, cream sneakers. Same olive backpack with bottle and pink dolphin keychain, purple drop earrings, green bead bracelet, sage phone. Preserve large brown eyes, straight long black hair and blunt bangs, round youthful adult face, skin tone, proportions and gentle neutral smile. Add subtle natural volume to face/hands, detailed cloth folds and material, varied clean linework as second reference; not photorealistic, not different person. Full body 1024x1536, same framing. Isolated on real transparent alpha, no halo/glow/ground/background.",
+      "sources": [
+        "game/images/evolucao/figurinos/st_estudante_retorno.png",
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-fc6094f9-13c3-4f53-83ca-d990b8f7a0e6.png",
+      "sha256": "11673cf94b723ea640077e891c47c0d46e7b4716c127cba67d86df69f6daca7c",
+      "source_sha256": {
+        "game/images/evolucao/figurinos/st_estudante_retorno.png": "f946209959f6ac25e21629e823ca1dcc5ff54bfef6c969414ff755201ea01422",
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1067063,
+        "alpha_above_239": 480026,
+        "alpha_bbox": [
+          69,
+          14,
+          994,
+          1520
+        ],
+        "alpha_128_bbox": [
+          239,
+          17,
+          787,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_retorno_thinking",
+      "asset": "game/images/evolucao/harmonizacao/bia_retorno_thinking.png",
+      "prompt": "EDIT the exact provided Bia sprite only to change expression and small hand gesture. Preserve her identity and all outfit details: long straight black hair/blunt bangs, same large brown eyes, skin, lavender open hoodie, cream shirt, olive cargo pants, cream sneakers, olive backpack with pink dolphin charm and bottle, earrings/bracelet, sage phone. Preserve polished 2D illustrated soft cel shading, varied fine line and textured cloth. Full-body 1024x1536, same scale and safe framing; real transparent alpha outside silhouette, no background/glow/ground. Thoughtful attentive expression: eyebrows slightly drawn inward, closed lips, one hand at chin and phone lowered toward chest in the other. Keep torso/feet silhouette and accessories consistent.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/bia_retorno_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-f47a895f-23e7-4bd1-bf1f-d82fa79d6cf6.png",
+      "sha256": "26201cfb2afa92c112fe0dc7cf3b1b75ac0f3aac922c2992bc8be4fcafc81451",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/bia_retorno_neutral.png": "11673cf94b723ea640077e891c47c0d46e7b4716c127cba67d86df69f6daca7c"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1077067,
+        "alpha_above_239": 473187,
+        "alpha_bbox": [
+          97,
+          13,
+          990,
+          1520
+        ],
+        "alpha_128_bbox": [
+          242,
+          16,
+          788,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_retorno_positive",
+      "asset": "game/images/evolucao/harmonizacao/bia_retorno_positive.png",
+      "prompt": "EDIT the exact provided Bia sprite only to change expression and small hand gesture. Preserve her identity and all outfit details: long straight black hair/blunt bangs, same large brown eyes, skin, lavender open hoodie, cream shirt, olive cargo pants, cream sneakers, olive backpack with pink dolphin charm and bottle, earrings/bracelet, sage phone. Preserve polished 2D illustrated soft cel shading, varied fine line and textured cloth. Full-body 1024x1536, same scale and safe framing; real transparent alpha outside silhouette, no background/glow/ground. Warm cheerful smile with slightly open mouth, friendly animated eyes; hold phone up and other hand open palm in a small welcoming gesture. No effects/emotes drawn in the image.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/bia_retorno_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-19a91951-9fb4-4fdb-a36a-f74e033de46e.png",
+      "sha256": "634e5265b4cb6cb9535a8427890b03a48ed5266ee5b7c83840772c0742e3f612",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/bia_retorno_neutral.png": "11673cf94b723ea640077e891c47c0d46e7b4716c127cba67d86df69f6daca7c"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1056929,
+        "alpha_above_239": 491146,
+        "alpha_bbox": [
+          73,
+          14,
+          974,
+          1521
+        ],
+        "alpha_128_bbox": [
+          225,
+          16,
+          788,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    },
+    {
+      "id": "bia_portrait",
+      "asset": "game/images/evolucao/harmonizacao/bia_portrait.png",
+      "prompt": "Create one square portrait icon of EXACT Bia from the provided sprite, head and shoulders crop only. Preserve exact large brown eyes, round face, straight long black hair with blunt bangs, skin tone, purple earrings, yellow shirt with glimpse of olive backpack strap. Same polished 2D illustrated gentle volumes/line/shading. Friendly gentle closed-mouth smile, face centered with small safe margin above hair and around shoulders. Transparent background, no frame/circle/glow/lettering, no otherperson. Square 1024x1024. This portrait identifies the same university student in contacts/map.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-ede7ef9a-8962-4c1b-985b-3db3e3508238.png",
+      "sha256": "635d3d20f63a298501adc5362484b411d28fb9e0e74ae795aa13925388f9f7c3",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/bia_base_neutral.png": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 718756,
+        "alpha_above_239": 839036,
+        "alpha_bbox": [
+          0,
+          19,
+          1208,
+          1223
+        ],
+        "alpha_128_bbox": [
+          102,
+          58,
+          1171,
+          1220
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "review": "Identidade, figurinos e detalhes aprovados visualmente pelo coordenador; alpha preservado. RGB em pixel transparente nao comprova halo composto. SDK pendente."
+    }
+  ]
+}

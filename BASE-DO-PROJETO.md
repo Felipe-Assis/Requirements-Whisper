@@ -4,7 +4,7 @@ O jogo completo e a entrega local ficam em:
 
 `C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper`
 
-Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A edição integrada mostra **1.3-integrada** no menu. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
+Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A edição atual mostra **1.4-campus**, com Joice e aulas. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
 
 A apresentação está em **docs/catalogo/integral.html**; pode ser aberta diretamente no Firefox. Inclui personagens, sprites, roupas, cenários, mapas, documentos, mecânicas, fontes e capturas do motor.
 
@@ -12,4 +12,6 @@ A apresentação está em **docs/catalogo/integral.html**; pode ser aberta diret
 
 Antes de alterar o jogo, confira `git rev-parse --show-toplevel`, `git status` e `git worktree list`. Um worktree de implementação deve pertencer ao repositório completo acima. Consulte [as decisões de integração](docs/recuperacao/integracao-adaptada.md) e [a revisão do doador](docs/recuperacao/revisao-doador.md) antes de portar uma funcionalidade. Preserve a abertura e as três rotas; novidade deve ler e atualizar o estado existente.
 
-Confira também arquivos ignorados que afetam o jogo: esta pasta possui traduções antigas em `game/tl/english`, fora do Git, com avisos conhecidos no lint. Não apague nem trate esse material como parte da validação em português; a diferença está registrada no [relatório da edição integrada](docs/validacao/evolucao-integrada.md).
+Os fontes locais antigos de `game/tl/english` foram preservados integralmente em um snapshot versionado e os blocos compatíveis passaram a ser rastreados pelo Git. A recuperação técnica não é uma tradução completa: os textos narrativos ainda estão em português. Consulte o [relatório de localização](docs/validacao/localizacao-continuidade.md).
+
+Preserve os `.rpyc` existentes nesta cópia ao compilar a próxima edição. O Ren’Py usa esses arquivos para conservar a identidade de falas e a retomada de saves. Não copie os compilados de um worktree recém-criado por cima deles. Veja a [verificação de compatibilidade](docs/validacao/compatibilidade-saves.md) e o [escopo da edição 1.4](docs/validacao/entrega-campus-1.4.md).

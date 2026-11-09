@@ -34,7 +34,9 @@ init python:
         return True
 
     def interior_documentos(rota):
-        return [{"id": "interior_" + eid, "titulo": d["titulo"],
+        documentos = [{"id": "interior_" + eid, "titulo": d["titulo"],
                  "origem": d["origem"], "estado": _("Observação anotada"), "corpo": d["corpo"]}
                 for eid, d in INTERIOR_EVIDENCIAS.items()
                 if d["rota"] == rota and eid in store.interior_inspecoes]
+        documentos.extend(interior_exploracao_documentos(rota))
+        return documentos

@@ -53,7 +53,19 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
         padding (32, 28)
         vbox:
             spacing 14
-            text _("Farol · bancada do Grupo Vértice") style "nb_titulo"
+            hbox:
+                spacing 24
+                text _("Farol · bancada do Grupo Vértice") style "nb_titulo" xsize 1110
+                textbutton _("Revisar entrega"):
+                    style "nb_botao"
+                    text_size tam
+                    action Show("projeto_painel", rota="corporativo", publicar=True)
+                    id "co_farol_entrega"
+                textbutton _("Ideias da aula"):
+                    style "nb_botao"
+                    text_size 24
+                    id "co_farol_universidade"
+                    action Show("universidade_apoio", rota="corporativo")
             text _("Amostra fictícia do SGC. A janela de produção e a RFC seguem no roteiro.") style "nb_dica" size (tam - 4)
             hbox:
                 spacing 24

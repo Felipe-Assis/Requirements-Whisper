@@ -241,13 +241,17 @@ label st_18_lancamento:
     st_estudante "Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias."
     st_estudante "Semana passada lancei o bandejão, R$ 4,50, dentro do túnel. Apareceu uma vez só. E quando lancei errado, consegui apagar."
     st_estudante "Tipo assim: eu só quero saber quanto sobra até a bolsa cair. Agora eu sei."
-    $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[st_interface_ordem[0]]
+    window hide
+    call screen projeto_painel("startup", em_cena=True, publicar=True)
+    window auto
+    $ _st_entrega = projeto_entrega("startup")
+    $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[_st_entrega["configuracao"]["ordem"][0]] if _st_entrega else _("nenhum módulo demonstrado")
     st_estudante "A tela começa por [_st_primeiro_modulo]. Vou procurar o almoço e conferir o total. Quero ver como ficou."
     window hide
     call screen st_produto_previa
     window auto
-    if st_oficina_gastos:
-        if st_oficina_gastos.get("concluido") and st_gastos_pronto():
+    if _st_entrega:
+        if projeto_avaliar("startup")["status"] == "consistente":
             st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: cancelar deixa tudo no lugar. Até o transporte de vinte reais continua lá."
         else:
             st_estudante "A Lorena disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
@@ -264,44 +268,21 @@ label st_18_lancamento:
     $ advance_minutes(60)
     "{i}Depois das apresentações, a equipe se junta no corredor, entre copos de café e crachás pendurados.{/i}"
 
-    if st_final_grade() == "excelente":
-        show st_estudante neutral at left_zoom
-        show st_ceo neutral at right_zoom
-        with dissolve
-        st_estudante "Voltei a confiar no total. Já indiquei o app pra república inteira. Até a menina que jurava pela planilha."
-        st_ceo "Um fundo acabou de pedir uma segunda reunião. Por causa da retenção, não dos cadastros! Nunca achei que ia comemorar uma porcentagem assim."
-        hide st_estudante
-        hide st_ceo
-        show st_mentora neutral at center_zoom
-        with dissolve
-        st_mentora "Sabe o que mais me orgulha, [player_name]? Você ouviu antes de construir. Do primeiro dia até hoje."
-        hide st_mentora
-    elif st_final_grade() == "bom":
-        show st_estudante thinking at left_zoom
-        show st_ceo neutral at right_zoom
-        with dissolve
-        st_estudante "O total está certo, isso eu garanto. Só queria entender melhor quando estou sem internet. Às vezes não sei se já salvou."
-        st_ceo "Saí satisfeito! E no próximo ciclo eu quero você nessa conversa do modo offline, [player_name]."
-        hide st_estudante
-        hide st_ceo
-        show st_qualidade thinking at center_zoom
-        with dissolve
-        st_qualidade "Anotei duas melhorias. Primeiro: um aviso claro de \"salvo no celular, enviando\". Segundo: retenção por curso, para saber quem a gente ainda não ajudou."
-        hide st_qualidade
-        with dissolve
+    show st_mentora neutral at center_zoom
+    with dissolve
+    $ _st_status = projeto_avaliar("startup")["status"]
+    if _st_status == "consistente":
+        st_mentora "Cancelar, confirmar e desfazer passaram na amostra da revisão demonstrada. Essa é a conclusão que o relatório sustenta."
+    elif _st_status == "revisao":
+        st_mentora "A demonstração tem uma falha crítica. Primeiro corrigimos a operação que perde ou altera um lançamento; depois repetimos os casos."
+    elif _st_status == "pendente":
+        st_mentora "A demonstração ficou com pendências. O próximo ciclo começa pelos casos sem comprovação, sem prometer que já passaram."
     else:
-        show st_estudante thinking at left_zoom
-        show st_ceo thinking at right_zoom
-        with dissolve
-        st_estudante "Obrigada pelo trabalho, de verdade. Mas, por enquanto, vou continuar conferindo no caderno."
-        st_ceo "O pitch foi bom. Mas poucas semanas de retenção subindo ainda não convenceram ninguém na primeira fila."
-        hide st_estudante
-        hide st_ceo
-        show st_mentora neutral at center_zoom
-        with dissolve
-        st_mentora "Ei. O próximo ciclo começa segunda, e dá para fazer melhor. A gente faz junto."
-        hide st_mentora
-        with dissolve
+        st_mentora "A oficina não entrou na demonstração. O painel registra esse limite, separado do relato da Bia sobre o app."
+    $ _st_despedida = projeto_epilogo_texto("startup")
+    "[_st_despedida]"
+    hide st_mentora
+    with dissolve
 
     if get_friendship_point("st_mentora") >= 6:
         show st_mentora neutral at left_zoom
@@ -327,7 +308,7 @@ label st_18_lancamento:
     if get_friendship_point("st_qualidade") >= 6:
         show st_qualidade neutral at right_zoom
         with dissolve
-        st_qualidade "Você sempre trouxe evidência. Na minha régua, é o maior elogio que eu sei dar."
+        st_qualidade "Gostei de trabalhar com você. Quando voltar, aparece para um suco e me conta como estão as coisas."
         hide st_qualidade
         with dissolve
 

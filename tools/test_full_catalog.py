@@ -43,17 +43,17 @@ class CurrentCheckoutTests(unittest.TestCase):
         self.assertEqual(ids, {c["id"] for c in self.data["characters"]})
         sprites = {a["id"] for a in self.data["assets"] if a["category"] == "sprite"}
         expected = {p for p in catalog.media_paths(catalog.tracked_files(ROOT))
-                    if "/characters/" in p or "/figurinos/" in p}
+                    if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p}
         self.assertEqual(expected, sprites)
         outfits = {a["id"] for a in self.data["assets"] if a["variantType"] == "figurino"}
         expected_outfits = {p for p in catalog.media_paths(catalog.tracked_files(ROOT))
-                            if "/figurinos/" in p}
+                            if catalog.is_additional_outfit(p)}
         self.assertEqual(expected_outfits, outfits)
         self.assertEqual(outfits, {a for c in self.data["characters"] for a in c["outfitAssetIds"]})
         self.assertTrue(all(not a.endswith("/thinking.png") for a in outfits))
 
     def test_map_and_schedules_come_from_current_source(self):
-        self.assertEqual(12, len(self.data["maps"]["locations"]))
+        self.assertEqual(13, len(self.data["maps"]["locations"]))
         self.assertEqual({"saude", "startup", "corporativo"}, {p["route"] for p in self.data["maps"]["pois"]})
         for route in ("saude", "startup", "corporativo"):
             self.assertEqual(set(range(1, 9)), {w["week"] for w in self.data["maps"]["weeks"] if w["route"] == route})
@@ -140,12 +140,256 @@ class IsolatedSourceTests(unittest.TestCase):
         self.assertEqual(["literal", "alias em comando"], [r["kind"] for r in asset["references"]])
         self.assertNotIn("reachable", asset)
 
+    def test_image_loader_prefers_exact_game_path_then_images_directory(self):
+        paths = ['game/items/mochila.png', 'game/images/items/mochila.png']
+        for path in paths:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        script = self.repo / 'game/demo.rpy'
+        script.write_text('image mochila = "items/mochila.png"\nlabel start:\n    show mochila\n', encoding='utf-8')
+        self.command('add', 'game')
+        data = catalog.build_data(self.repo)
+        alias = next(a for a in data['aliases'] if a['id'] == 'mochila')
+        self.assertEqual(['game/items/mochila.png'], alias['assetIds'])
+        self.assertEqual([], alias['unresolvedPaths'])
+        fallback = next(a for a in data['assets'] if a['id'] == 'game/images/items/mochila.png')
+        self.assertEqual([], fallback['aliases'])
+        self.assertEqual([], fallback['references'])
+        (self.repo / 'game/items/mochila.png').unlink()
+        self.command('add', '-u', '--', 'game/items/mochila.png')
+        data = catalog.build_data(self.repo)
+        alias = next(a for a in data['aliases'] if a['id'] == 'mochila')
+        self.assertEqual(['game/images/items/mochila.png'], alias['assetIds'])
+        self.assertEqual([], alias['unresolvedPaths'])
+        fallback = next(a for a in data['assets'] if a['id'] == 'game/images/items/mochila.png')
+        self.assertEqual(['literal', 'alias em comando'], [r['kind'] for r in fallback['references']])
+
+    def test_image_directory_fallback_does_not_guess_names_or_audio_paths(self):
+        for path in ['game/images/items/mochila_alternativa.png', 'game/images/sound/demo.ogg']:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        (self.repo / 'game/demo.rpy').write_text('image ausente = "items/mochila.png"\nlabel start:\n    play music "sound/demo.ogg"\n', encoding='utf-8')
+        self.command('add', 'game')
+        data = catalog.build_data(self.repo)
+        alias = next(a for a in data['aliases'] if a['id'] == 'ausente')
+        self.assertEqual([], alias['assetIds'])
+        self.assertEqual(['items/mochila.png'], alias['unresolvedPaths'])
+        self.assertTrue(all(not a['references'] for a in data['assets']))
+
+    def test_capture_fixture_evidence_requires_matching_manifest_hash(self):
+        capture_path = 'docs/validacao/capturas/continuidade/joice_previa_saude_maior.png'
+        capture = self.repo / capture_path
+        capture.parent.mkdir(parents=True)
+        capture.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        manifest = self.repo / 'docs/validacao/capturas-continuidade.json'
+        manifest.write_text(json.dumps({'capturas': [{'arquivo': capture_path,
+            'ciclo': 'ciclo12', 'sha256': hashlib.sha256(capture.read_bytes()).hexdigest()}]}), encoding='utf-8')
+        self.command('add', 'docs/validacao')
+        entry = catalog.build_data(self.repo)['captures'][0]
+        self.assertEqual('fixture', entry['evidenceType'])
+        self.assertEqual('ciclo12', entry['validationCycle'])
+        capture.write_bytes(capture.read_bytes() + b'alterado')
+        entry = catalog.build_data(self.repo)['captures'][0]
+        self.assertNotIn('evidenceType', entry)
+        self.assertNotIn('validationCycle', entry)
+
+    def test_character_folder_outfits_group_physical_expressions_without_alias_inflation(self):
+        folder = self.repo / 'game/images/characters/st_npc_joana'
+        folder.mkdir(parents=True)
+        for expression in ('neutral', 'thinking', 'retorno_neutral', 'retorno_thinking', 'retorno_positive'):
+            (folder / (expression + '.png')).write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        source = self.repo / 'game/demo.rpy'
+        source.write_text(source.read_text(encoding='utf-8') + '''
+define NOME_ST_NPC_JOANA = _("Joana")
+define st_npc_joana = Character(NOME_ST_NPC_JOANA, image="st_npc_joana")
+image st_npc_joana neutral = "images/characters/st_npc_joana/neutral.png"
+image st_npc_joana enthusiastic = "images/characters/st_npc_joana/neutral.png"
+image st_npc_joana thinking = "images/characters/st_npc_joana/thinking.png"
+image st_npc_joana retorno_neutral = "images/characters/st_npc_joana/retorno_neutral.png"
+image st_npc_joana retorno_thinking = "images/characters/st_npc_joana/retorno_thinking.png"
+image st_npc_joana retorno_positive = "images/characters/st_npc_joana/retorno_positive.png"
+''', encoding='utf-8')
+        story = self.repo / 'game/story/rota_startup/encontro.rpy'
+        story.parent.mkdir(parents=True)
+        story.write_text('label encontro:\n    show st_npc_joana retorno_thinking\n    st_npc_joana "Vamos conferir."\n    return\n', encoding='utf-8')
+        self.command('add', 'game')
+        data = catalog.build_data(self.repo)
+        character = next(c for c in data['characters'] if c['id'] == 'st_npc_joana')
+        self.assertEqual('Joana', character['name'])
+        self.assertNotEqual('NPC', character['role'])
+        self.assertIn('leitor de tela', character['description'])
+        self.assertEqual(3, len(character['outfitAssetIds']))
+        original, additional = sorted(character['wardrobes'], key=lambda w: w['additional'])
+        self.assertEqual(['neutral', 'thinking'], original['expressions'])
+        self.assertEqual(['neutral', 'positive', 'thinking'], additional['expressions'])
+        self.assertEqual(3, len(additional['assetIds']))
+        self.assertEqual(1, additional['drawingCount'])
+        self.assertEqual('retorno', additional['id'])
+        self.assertEqual(['game/story/rota_startup/encontro.rpy'], additional['scenePaths'])
+        self.assertEqual([], additional['captureIds'])
+        capture_path = 'docs/validacao/capturas/continuidade/npc_st_npc_joana_retorno_thinking_dia.png'
+        capture = self.repo / capture_path
+        capture.parent.mkdir(parents=True)
+        capture.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        self.command('add', capture_path)
+        character = next(c for c in catalog.build_data(self.repo)['characters'] if c['id'] == 'st_npc_joana')
+        original, additional = sorted(character['wardrobes'], key=lambda w: w['additional'])
+        self.assertEqual([], original['captureIds'])
+        self.assertEqual([capture_path], additional['captureIds'])
+
+    def test_archived_file_and_reused_art_keep_origin_visible(self):
+        original = self.repo / 'game/images/a.png'
+        archived = self.repo / 'game/images/backups/painel_old.png'
+        archived.parent.mkdir()
+        archived.write_bytes(original.read_bytes())
+        self.command('add', 'game/images/backups/painel_old.png')
+        data = catalog.build_data(self.repo)
+        backup = next(a for a in data['assets'] if a['path'].endswith('painel_old.png'))
+        self.assertTrue(backup['archive'])
+        self.assertEqual(['game/images/a.png'], backup['sameContentAssetIds'])
+        self.assertEqual('Arquivo preservado de versão anterior', backup['origin'])
+
+    def test_outfit_file_keeps_character_owner_before_alias_is_added(self):
+        folder = self.repo / 'game/images/evolucao/figurinos'
+        folder.mkdir(parents=True)
+        image = folder / 'st_npc_joana_retorno_thinking.png'
+        image.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        source = self.repo / 'game/demo.rpy'
+        source.write_text(source.read_text(encoding='utf-8') + '\ndefine st_npc_joana = Character("Joana")\n', encoding='utf-8')
+        self.command('add', 'game')
+        character = catalog.build_data(self.repo)['characters'][0]
+        self.assertEqual(['game/images/evolucao/figurinos/st_npc_joana_retorno_thinking.png'], character['outfitAssetIds'])
+        self.assertEqual('retorno', character['wardrobes'][0]['id'])
+        self.assertEqual([], character['wardrobes'][0]['scenePaths'])
+        base = folder / 'st_npc_joana_base_positive.png'
+        base.write_bytes(image.read_bytes())
+        self.command('add', 'game')
+        character = catalog.build_data(self.repo)['characters'][0]
+        self.assertEqual(1, len(character['outfitAssetIds']))
+        self.assertEqual({'original', 'retorno'}, {w['id'] for w in character['wardrobes']})
+
+    def test_joice_shared_routine_and_wardrobes_are_read_without_execution(self):
+        source = self.repo / 'game/data/joice.rpy'
+        source.parent.mkdir(parents=True)
+        source.write_text('''define NOME_JOICE = _("Joice")
+define joice = Character(NOME_JOICE, image="joice")
+init 4 python:
+    MAPA_LUGARES = {}
+    MAPA_LUGARES["casa_joice"] = {"nome": "Casa de Joice", "bairro": "laranjeiras", "ancora": (420, 1030), "largura": 190}
+    ROUTES = {"saude": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}, "startup": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}, "corporativo": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}}
+    JOICE_ROTINA = {1: {"poi": "joice_campus", "roupa": "campus", "tema": "rascunhos"}}
+    JOICE_POIS = [{"id": "joice_campus", "nome": "Mesa", "lugar": "predio_projeto"}, {"id": "joice_casa", "nome": "Casa", "lugar": "casa_joice"}]
+init 5 python:
+    JOICE_ATRIBUTOS = tuple(roupa + "_" + estado
+        for roupa in ("campus", "casa", "passeio", "chuva", "celebracao")
+        for estado in ("neutral", "thinking", "positive")) + ("campus_caring", "campus_laugh", "portrait")
+    for _joice_attr in JOICE_ATRIBUTOS:
+        _joice_path = "images/characters/joice/%s.png" % _joice_attr
+        renpy.image(("joice", _joice_attr), _joice_path)
+    for _joice_luz in ("dia", "tarde", "noite", "chuva"):
+        _joice_path = "images/evolucao/joice/casa_%s.png" % _joice_luz
+        renpy.image(("bg", "joice_casa_" + _joice_luz), _joice_path)
+''', encoding='utf-8')
+        folder = self.repo / 'game/images/characters/joice'
+        folder.mkdir(parents=True)
+        attrs = [roupa + '_' + state for roupa in ('campus', 'casa', 'passeio', 'chuva', 'celebracao') for state in ('neutral', 'thinking', 'positive')]
+        for attr in attrs + ['campus_caring', 'campus_laugh', 'portrait']:
+            (folder / (attr + '.png')).write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        home = self.repo / 'game/images/evolucao/joice'
+        home.mkdir(parents=True)
+        (home / 'amostras_tecido.png').write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        for light in ('dia', 'tarde', 'noite', 'chuva'):
+            (home / ('casa_' + light + '.png')).write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        with source.open('a', encoding='utf-8') as stream:
+            for attr in attrs + ['campus_caring', 'campus_laugh', 'portrait']:
+                stream.write('\nimage joice ' + attr + ' = "images/characters/joice/' + attr + '.png"\n')
+            for light in ('dia', 'tarde', 'noite', 'chuva'):
+                stream.write('\nimage bg joice_casa_' + light + ' = "images/evolucao/joice/casa_' + light + '.png"\n')
+        (self.repo / 'game/data/universidade.rpy').write_text('''init 5 python:
+    UNIVERSIDADE_TEMAS = {"hierarquia": {"titulo": "Hierarquia", "nota": "Observar a tarefa"}, "criterio": {"titulo": "Critério", "nota": "Comparar"}, "capacidade": {"titulo": "Capacidade", "nota": "Cabe?"}}
+    UNIVERSIDADE_APOIO = {"saude": "Ficha", "startup": "Total", "corporativo": "Chamado"}
+''', encoding='utf-8')
+        self.command('add', 'game')
+        data = catalog.build_data(self.repo)
+        joice = next(c for c in data['characters'] if c['id'] == 'joice')
+        self.assertEqual(['saude', 'startup', 'corporativo'], joice['route'])
+        self.assertEqual(18, len(joice['assetIds']))
+        self.assertEqual(5, len(joice['wardrobes']))
+        self.assertEqual(12, len(joice['outfitAssetIds']))
+        campus = next(w for w in joice['wardrobes'] if w['id'] == 'campus')
+        self.assertEqual(['caring', 'laugh', 'neutral', 'positive', 'thinking'], campus['expressions'])
+        self.assertFalse(campus['additional'])
+        self.assertEqual(4, sum(a['category'] == 'background' for a in data['assets']))
+        swatches = next(a for a in data['assets'] if a['path'].endswith('/joice/amostras_tecido.png'))
+        self.assertEqual('object', swatches['category'])
+        self.assertEqual([], swatches['characterIds'])
+        self.assertIn('joice casa_thinking', {a['id'] for a in data['aliases']})
+        for route in ('saude', 'startup', 'corporativo'):
+            self.assertIn('joice', data['routes'][route]['contacts_order'])
+            self.assertEqual(2, len([p for p in data['maps']['pois'] if p['route'] == route]))
+            week = next(w for w in data['maps']['weeks'] if w['route'] == route)
+            self.assertEqual(['joice'], week['agenda']['joice_campus'])
+        self.assertEqual(1, len(data['companion']['routine']))
+        self.assertEqual(3, len(data['education']['themes']))
+        self.assertEqual('Ficha', data['education']['applications']['saude'])
+
     def test_dynamic_code_is_not_executed(self):
         marker = self.repo / "should-not-exist"
         script = self.repo / "game/demo.rpy"
         script.write_text(script.read_text(encoding="utf-8") + '\ninit python:\n    EVIL = __import__("pathlib").Path(' + repr(str(marker)) + ').touch()\n', encoding="utf-8")
         catalog.build_data(self.repo)
         self.assertFalse(marker.exists())
+
+    def test_contact_media_reference_does_not_publish_service_fields(self):
+        source = self.repo / 'game/demo.rpy'
+        source.write_text(source.read_text(encoding='utf-8') + '\ninit python:\n    FRIEND = {"portrait": "images/a.png", "assistant_id": "asst_private_fixture"}\n', encoding='utf-8')
+        serialized = catalog.serialize(catalog.build_data(self.repo))
+        self.assertNotIn('assistant_id', serialized)
+        self.assertNotIn('asst_private_fixture', serialized)
+
+    def test_harmonization_keeps_outfit_and_portrait_separate_without_inventing_use(self):
+        paths = ['game/images/characters/st_qualidade/neutral.png',
+                 'game/images/evolucao/figurinos/lorena_pesquisa_neutral.png',
+                 'game/images/evolucao/harmonizacao/lorena_original_neutral.png',
+                 'game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png',
+                 'game/images/evolucao/harmonizacao/lorena_portrait.png',
+                 'game/images/evolucao/harmonizacao/bia_base_positive.png',
+                 'game/images/evolucao/harmonizacao/bia_retorno_neutral.png']
+        for path in paths:
+            p = self.repo / path
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        source = self.repo / 'game/demo.rpy'
+        source.write_text(source.read_text(encoding='utf-8') + '''
+define st_qualidade = Character("Lorena")
+define st_estudante = Character("Bia")
+image st_qualidade neutral = "images/characters/st_qualidade/neutral.png"
+image st_qualidade pesquisa_positive = "images/evolucao/harmonizacao/lorena_pesquisa_positive.png"
+init python:
+    AMIGOS_DATA = {"st_qualidade": {"portrait": "images/evolucao/harmonizacao/lorena_portrait.png"}}
+''', encoding='utf-8')
+        self.command('add', 'game')
+        data = catalog.build_data(self.repo)
+        characters = {c['id']: c for c in data['characters']}
+        lorena = characters['st_qualidade']
+        self.assertEqual({'original', 'pesquisa'}, {w['id'] for w in lorena['wardrobes']})
+        self.assertEqual(5, len(lorena['assetIds']))
+        self.assertEqual('game/images/evolucao/harmonizacao/lorena_portrait.png', lorena['portraitAssetId'])
+        self.assertFalse(any('portrait' in p for w in lorena['wardrobes'] for p in w['assetIds']))
+        pesquisa = next(w for w in lorena['wardrobes'] if w['id'] == 'pesquisa')
+        self.assertEqual(['neutral', 'positive'], pesquisa['expressions'])
+        self.assertEqual([], pesquisa['scenePaths'])
+        bia = characters['st_estudante']
+        self.assertEqual({'original', 'retorno'}, {w['id'] for w in bia['wardrobes']})
+        self.assertEqual(1, len(bia['outfitAssetIds']))
+        self.assertTrue(all(a['category'] == 'sprite' for a in data['assets'] if '/harmonizacao/' in a['path']))
+
+    def test_named_legacy_costumes_remain_additional_after_alias_changes(self):
+        for path in ('game/images/evolucao/figurinos/emily_campo_neutral.png',
+                     'game/images/evolucao/figurinos/jorge_arquivo_thinking.png'):
+            self.assertTrue(catalog.is_additional_outfit(path))
 
     def test_text_source_hash_ignores_checkout_newlines_but_media_hash_does_not(self):
         source = self.repo / "game/demo.rpy"

@@ -248,14 +248,7 @@ init 2 python:
                    if a["pedagogica"] and getattr(store, a["var"]))
 
     def st_final_grade():
-        """Resultado da rota: "excelente", "bom" ou "ok" (bíblia, seção 6)."""
-        amizade = st_amizade_equipe()
-        conquistas = st_conquistas()
-        if amizade >= 20 and conquistas >= 5:
-            return "excelente"
-        if amizade >= 15 or conquistas >= 5:
-            return "bom"
-        return "ok"
+        return projeto_nota_compat("startup")
 
     def st_checar_conquistas(final=False):
         """Libera as conquistas cujas condições já valem e avisa o jogador.

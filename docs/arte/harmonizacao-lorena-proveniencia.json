@@ -1,0 +1,578 @@
+{
+  "tool": "builtin:image_gen",
+  "date": "2026-11-09",
+  "status": "arte_revisada_composicao_sdk_pendente",
+  "scope": "Lorena somente; duas roupas preservadas, sete sprites e um retrato. Nao comprova uniformidade de todo o elenco.",
+  "skill": "C:/Users/Felipe/.codex/skills/.system/imagegen/SKILL.md",
+  "assets": [
+    {
+      "id": "lorena_original_neutral",
+      "prompt": "Use case: identity-preserve, moderate style-transfer. Create ONE finished full-body transparent visual-novel sprite of LORENA from image 1 (exact identity/outfit edit target). Image 2 (Joana) is ONLY reference for moderately richer anatomical volume, fine varied linework, hair strands and restrained cloth rendering; DO NOT copy Joana's face/body/clothes or background. Preserve Lorena exactly: round soft face, large round petrol-green glasses, brown eyes, freckles over cheeks/nose, short wavy copper-red bob, small branch tattoo on forearm, original body proportions/age/skin tone. ORIGINAL OUTFIT unchanged: dark indigo denim overalls over cream-and-navy striped short-sleeve tee, brown crossbody satchel with brass buckle, orange tablet cradled in tattooed arm, mustard-yellow canvas sneakers, rolled cuffs. Neutral friendly attentive expression, slight closed-mouth smile, same gentle thumbs-up pose. Harmonize rendering only: modest dimensional shadows on nose, cheeks, neck, forearms; finer hair layering and denim/leather structure. Retain the approachable 2D anime illustration; NOT photorealistic, NOT a new face, NOT elongated/glamour body. Complete head-to-toe figure centered on portrait 1024x1536, feet entirely inside, 40px minimum clear margin above head and below soles. REAL transparent background: every pixel outside the silhouette alpha=0; clean antialiased edges only. NO glow, NO bloom, NO diffuse halo, NO colored aura, NO gradient, NO floor or cast shadow, NO background, NO text. Do NOT preserve the reference preview's surrounding colors. Output only one character.",
+      "sources": [
+        "game/images/characters/st_qualidade/neutral.png",
+        "game/images/characters/st_npc_joana/retorno_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-1247b75f-bca9-4e77-8966-f2dc0ac9811a.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
+      "source_sha256": {
+        "game/images/characters/st_qualidade/neutral.png": "583e845d5e616f7a5251289152c6893bc5eb99890b15029d568e08f5c8d5b280",
+        "game/images/characters/st_npc_joana/retorno_neutral.png": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1115767,
+        "alpha_1_to_3": 16967,
+        "alpha_4_to_239": 15366,
+        "alpha_above_239": 424764,
+        "alpha_bbox": [
+          0,
+          9,
+          980,
+          1522
+        ],
+        "alpha_128_bbox": [
+          280,
+          17,
+          744,
+          1515
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          7,
+          5,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          55,
+          40,
+          31,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_pesquisa_neutral",
+      "prompt": "Use case: identity-preserve. Image 1 is Lorena's approved harmonized face/body/rendering; image 2 is the exact RESEARCH OUTFIT reference, not a background reference. Make ONE full-body neutral sprite of the SAME Lorena wearing image 2 clothes with image 1 finish. Preserve round soft face, teal/petrol-green round glasses, brown eyes, freckles, short wavy copper-red bob, branch forearm tattoo, original height/build/proportions. Clothing exactly image2: open muted blue-gray jacket with rolled sleeves, plain cream tee, blue jeans with rolled cuffs, mustard yellow canvas sneakers, brown crossbody satchel, orange tablet in tattooed arm; friendly closed-mouth smile and gentle thumbs-up. Moderate richer volume in face/hands/hair/materials, warm 2D anime linework, no glamour redesign. Match image1 framing/head/feet placement and scale, full body in 1024x1536, all shoes visible. REAL transparent background with clean antialiased silhouette; opaque character; NO aura/glow/gradient/floor/cast shadow, no text. Do not copy any surrounding diffuse color from either reference.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+        "game/images/evolucao/figurinos/lorena_pesquisa_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-35f8f4d8-3b2a-4399-9072-8c759119799d.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
+        "game/images/evolucao/figurinos/lorena_pesquisa_neutral.png": "aa540f7193318c02704d468f721b031331a0d481b812bb9584f40963d034321a"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1112228,
+        "alpha_1_to_3": 16765,
+        "alpha_4_to_239": 14486,
+        "alpha_above_239": 429385,
+        "alpha_bbox": [
+          0,
+          14,
+          1004,
+          1519
+        ],
+        "alpha_128_bbox": [
+          277,
+          17,
+          746,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          8,
+          6,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          53,
+          40,
+          32,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_original_thinking",
+      "prompt": "Use case: identity-preserve. Image1 is the approved Lorena sprite, exact identity, outfit and finish reference. Produce ONE expression variant. Preserve round soft face, petrol-green round glasses, brown eyes, cheek/nose freckles, short copper-red wavy bob, branch tattoo, age and original body proportions. Preserve EVERY clothing item/color, bag, orange tablet, shoes and accessories. Preserve moderate dimensional warm 2D anime rendering, fine varied lines and cloth texture. Change only expression and small arm gesture; keep torso and feet in the same place and same scale, full head-to-toe 1024x1536 portrait. Tablet remains held by tattooed arm. THINKING state: attentive reflective face, gently drawn brows, mouth closed without smile, head tilted just a little. Replace thumbs-up with free hand lightly touching chin; natural five fingers, glasses unobstructed. Keep visible branch tattoo on tablet arm.  REAL transparent background, clean silhouette, no glow/aura/gradient/floor/shadow/backdrop/text. Opaque figure; all pixels beyond silhouette alpha0 except narrow antialias. No new person, no outfit swap, no face redesign.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-b94e1cee-a539-429b-b772-18d00ebf9d7c.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_original_thinking.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "dd9c86e234b16eb1fd285216f5d65e4ab3d832de79ef95a6d64a19cd7e378144",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1120150,
+        "alpha_1_to_3": 16240,
+        "alpha_4_to_239": 15415,
+        "alpha_above_239": 421059,
+        "alpha_bbox": [
+          21,
+          8,
+          1010,
+          1520
+        ],
+        "alpha_128_bbox": [
+          278,
+          14,
+          703,
+          1515
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          8,
+          6,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          57,
+          41,
+          31,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_original_serious",
+      "prompt": "Use case: identity-preserve. Image1 is the approved Lorena sprite, exact identity, outfit and finish reference. Produce ONE expression variant. Preserve round soft face, petrol-green round glasses, brown eyes, cheek/nose freckles, short copper-red wavy bob, branch tattoo, age and original body proportions. Preserve EVERY clothing item/color, bag, orange tablet, shoes and accessories. Preserve moderate dimensional warm 2D anime rendering, fine varied lines and cloth texture. Change only expression and small arm gesture; keep torso and feet in the same place and same scale, full head-to-toe 1024x1536 portrait. Tablet remains held by tattooed arm. SERIOUS state: level attentive gaze toward viewer, brows gently drawn down, mouth closed and straight, calm firm professional concentration (not angry). Replace thumbs-up with the free hand relaxed near waist beside tablet; no pointing, no grin. Keep all original overalls, stripes, satchel/tablet and branch tattoo visible.  REAL transparent background, clean silhouette, no glow/aura/gradient/floor/shadow/backdrop/text. Opaque figure; all pixels beyond silhouette alpha0 except narrow antialias. No new person, no outfit swap, no face redesign.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-63c03651-bc55-4173-ba79-4a2cb282a349.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_original_serious.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "9792178a604df3f9128ce336397ac8fb17c4daf084eda55429a98108b713497b",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1115538,
+        "alpha_1_to_3": 19391,
+        "alpha_4_to_239": 15804,
+        "alpha_above_239": 422131,
+        "alpha_bbox": [
+          0,
+          12,
+          1008,
+          1520
+        ],
+        "alpha_128_bbox": [
+          279,
+          16,
+          715,
+          1515
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          7,
+          5,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          53,
+          38,
+          30,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_original_positive",
+      "prompt": "Use case: identity-preserve. Image1 is the approved Lorena sprite, exact identity, outfit and finish reference. Produce ONE expression variant. Preserve round soft face, petrol-green round glasses, brown eyes, cheek/nose freckles, short copper-red wavy bob, branch tattoo, age and original body proportions. Preserve EVERY clothing item/color, bag, orange tablet, shoes and accessories. Preserve moderate dimensional warm 2D anime rendering, fine varied lines and cloth texture. Change only expression and small arm gesture; keep torso and feet in the same place and same scale, full head-to-toe 1024x1536 portrait. Tablet remains held by tattooed arm. POSITIVE state: warm genuinely happy smile showing a little upper teeth, cheeks raised, eyes relaxed but open and recognizable, brows relaxed. Replace thumbs-up with a small welcoming open-palm conversational gesture beside torso, natural five fingers. Do not stretch arm wide or change body width/height; no laughing head tilt. Original indigo overalls/striped tee unchanged.  REAL transparent background, clean silhouette, no glow/aura/gradient/floor/shadow/backdrop/text. Opaque figure; all pixels beyond silhouette alpha0 except narrow antialias. No new person, no outfit swap, no face redesign.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-38ac558a-2dd8-4825-91de-18dc1205e0d7.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_original_positive.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "9843346cc938c691f82e97b3cd20a3984e61058979b07550bfa4205cafd9b25a",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1119087,
+        "alpha_1_to_3": 14525,
+        "alpha_4_to_239": 14731,
+        "alpha_above_239": 424521,
+        "alpha_bbox": [
+          49,
+          15,
+          1010,
+          1520
+        ],
+        "alpha_128_bbox": [
+          279,
+          18,
+          801,
+          1516
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          9,
+          6,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          61,
+          44,
+          33,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_pesquisa_thinking",
+      "prompt": "Use case: identity-preserve. Image1 is the approved Lorena sprite, exact identity, outfit and finish reference. Produce ONE expression variant. Preserve round soft face, petrol-green round glasses, brown eyes, cheek/nose freckles, short copper-red wavy bob, branch tattoo, age and original body proportions. Preserve EVERY clothing item/color, bag, orange tablet, shoes and accessories. Preserve moderate dimensional warm 2D anime rendering, fine varied lines and cloth texture. Change only expression and small arm gesture; keep torso and feet in the same place and same scale, full head-to-toe 1024x1536 portrait. Tablet remains held by tattooed arm. THINKING state: attentive reflective face, gently drawn brows, mouth closed without smile, head tilted a little. Replace thumbs-up with free hand lightly touching chin; natural five fingers, glasses unobstructed. Keep visible branch tattoo on tablet arm. RESEARCH clothes unchanged: muted blue-gray open jacket/cream tee/blue jeans, never overalls or stripes.  REAL transparent background, clean silhouette, no glow/aura/gradient/floor/shadow/backdrop/text. Opaque figure; all pixels beyond silhouette alpha0 except narrow antialias. No new person, no outfit swap, no face redesign.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-d4b8b080-9c98-4c71-8dfa-219b87dfdfe4.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "42ae8b7acde9f68c40073aefe57d730085ce3fd3e325a27c24bc738e5154e884",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1120323,
+        "alpha_1_to_3": 12979,
+        "alpha_4_to_239": 13788,
+        "alpha_above_239": 425774,
+        "alpha_bbox": [
+          39,
+          12,
+          980,
+          1520
+        ],
+        "alpha_128_bbox": [
+          274,
+          14,
+          705,
+          1517
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          8,
+          6,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          55,
+          41,
+          33,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_pesquisa_positive",
+      "prompt": "Use case: identity-preserve. Image1 is the approved Lorena sprite, exact identity, outfit and finish reference. Produce ONE expression variant. Preserve round soft face, petrol-green round glasses, brown eyes, cheek/nose freckles, short copper-red wavy bob, branch tattoo, age and original body proportions. Preserve EVERY clothing item/color, bag, orange tablet, shoes and accessories. Preserve moderate dimensional warm 2D anime rendering, fine varied lines and cloth texture. Change only expression and small arm gesture; keep torso and feet in the same place and same scale, full head-to-toe 1024x1536 portrait. Tablet remains held by tattooed arm. POSITIVE state: warm happy smile showing a little upper teeth, cheeks raised, eyes relaxed but open and recognizable, brows relaxed. Replace thumbs-up with a small welcoming open-palm conversational gesture beside torso, natural five fingers. Do not stretch arm wide or change body width/height. RESEARCH clothes unchanged: muted blue-gray open jacket/cream tee/blue jeans, never overalls or stripes.  REAL transparent background, clean silhouette, no glow/aura/gradient/floor/shadow/backdrop/text. Opaque figure; all pixels beyond silhouette alpha0 except narrow antialias. No new person, no outfit swap, no face redesign.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-7935e6be-fbb0-4c30-8758-62b0c17e7285.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "dd0f4152199ab69b3c60af8a2c04928b8df9cdab9d849bb4abf889f22e199456",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1109285,
+        "alpha_1_to_3": 17149,
+        "alpha_4_to_239": 15352,
+        "alpha_above_239": 431078,
+        "alpha_bbox": [
+          39,
+          0,
+          994,
+          1520
+        ],
+        "alpha_128_bbox": [
+          276,
+          14,
+          802,
+          1517
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "(100, 500)": [
+          7,
+          5,
+          4,
+          0
+        ],
+        "(200, 500)": [
+          52,
+          38,
+          31,
+          0
+        ],
+        "(900, 1000)": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lorena_portrait",
+      "prompt": "Use case: identity-preserve. Make ONE square 1024x1024 transparent bust portrait for a visual novel contacts menu. Image1 is Lorena's approved harmonized character and determines exact facial identity, rendering and clothing. Image2 is only the previous portrait's identity/composition reference. Preserve round soft face, petrol-green round glasses, warm brown eyes, freckles on cheeks/nose, short wavy copper-red bob, age and body proportions. Friendly small closed-mouth smile, direct relaxed gaze. Original outfit: cream/navy striped tee and indigo denim overall straps with brass fasteners, brown bag strap. Frame complete hair and head with generous 80px transparent margin above; shoulders and upper chest visible, lower edge at mid-bust, face centered, no hand/thumb-up in frame, no new jewelry. Same moderately dimensional warm 2D anime finish as image1, retain recognizable face. REAL clean transparent background, no glow/aura/gradient/floor/shadow/text/backdrop; no opaque colored halo outside silhouette.",
+      "sources": [
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+        "game/images/characters/st_qualidade/portrait.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-61e8287c-ba4e-454f-b048-3203eff908f1.png",
+      "asset": "game/images/evolucao/harmonizacao/lorena_portrait.png",
+      "review": "Identidade, roupa, proporcoes, rosto, gesto e enquadramento inspecionados no output. Alpha preservado sem edicao; RGB em pixels de alpha0 nao e halo composto. Composicao no SDK pelo coordenador.",
+      "sha256": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c",
+      "source_sha256": {
+        "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
+        "game/images/characters/st_qualidade/portrait.png": "d392618e012209ff33b49bc3dc361249c01ea0df486e787e3cd6594cac75caa0"
+      },
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 763153,
+        "alpha_1_to_3": 20749,
+        "alpha_4_to_239": 28813,
+        "alpha_above_239": 759801,
+        "alpha_bbox": [
+          91,
+          40,
+          1204,
+          1241
+        ],
+        "alpha_128_bbox": [
+          94,
+          58,
+          1150,
+          1233
+        ],
+        "max_alpha_beyond_12px_from_alpha128": 1,
+        "pixels_alpha_above3_beyond_12px_from_alpha128": 0
+      },
+      "alpha_samples": {
+        "(0, 0)": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "(100, 500)": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "(200, 500)": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "(900, 1000)": [
+          54,
+          53,
+          76,
+          253
+        ]
+      }
+    }
+  ],
+  "unselected_attempts": [
+    {
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-fd7124e1-acbd-4e3c-97c6-3869652489bf.png",
+      "prompt": "Use case: background-extraction. Image 1 is the approved character artwork; preserve her entire drawing exactly, including round face, glasses, freckles, copper bob, branch tattoo, indigo overalls, striped shirt, orange tablet, brown bag, yellow shoes, friendly face and pose. ONLY refine the transparent cutout. Remove all diffuse colored glow, fog, blurred shadow, aura and stray translucent pixels beyond the character silhouette. Every background pixel must have alpha exactly 0; the body/interior of clothing/face should be fully opaque. Only the narrow clean antialiased edge may be partially transparent. No floor shadow. Do not repaint or restyle the character. Portrait full-body PNG, same dimensions and figure scale, feet and head completely visible. Transparent background.",
+      "sources": [
+        "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-1247b75f-bca9-4e77-8966-f2dc0ac9811a.png"
+      ],
+      "reason": "Tentativa de limpeza iniciada antes de confirmar que a aura do preview continha RGB invisivel em alpha0. Primeira base preferida pela proximidade ao original. Nao copiada para o jogo.",
+      "sha256": "67d2d1e82970f914c92b143d49bb8086b0be7e19525238750f4999fbe2c08030"
+    }
+  ]
+}

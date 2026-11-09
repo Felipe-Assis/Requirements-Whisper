@@ -5,11 +5,8 @@
 # Os 5 encontros (docs/design/intermissoes-saude.md §5). O motor chama
 # im_saude_mentoria_<k> em qualquer semana a partir de semana_min, e depois
 # aplica a amizade, a pista do passo e, no 5º, a conquista. Aqui só há falas.
-# Pacientes e recepcionista não têm sprite.
+# Pacientes e recepcionista usam as definições centrais do elenco.
 
-define saude_npc_recepcao = Character(_("Sônia"), color="#8FA3B8")
-define saude_npc_ivo = Character(_("Seu Ivo"), color="#C49A6C")
-define saude_npc_celia = Character(_("Dona Célia"), color="#C58DBF")
 
 
 # 1 · Triagem e escala no papel (pista saude_p_had, só até a semana 2).
@@ -49,17 +46,22 @@ label im_saude_mentoria_2:
     with dissolve
     doutora_2 "Hoje é dia de retorno. Vou te apresentar o paciente mais teimoso e mais querido do programa."
     "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
+    $ npc_encontro_registrar("saude_npc_ivo")
+    show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at left_zoom
     saude_npc_ivo "Da turma do computador? Então senta aí e aprende comigo o que não fazer. (risos)"
     "{i}É o terceiro retorno dele. A [NOME_DOUTORA_2] abre a pasta e espalha três fichas na mesa: a do primeiro atendimento, a do primeiro retorno e a do segundo.{/i}"
     "{i}Ela passa o dedo pela linha de cigarros por dia em cada uma. Vinte. Oito. Três. Depois, levanta os olhos.{/i}"
     doutora_2 "E agora, Seu Ivo?"
+    show expression npc_sprite("saude_npc_ivo", "thinking") as saude_npc_ivo
     saude_npc_ivo "Voltei pros vinte, doutora. Meu irmão faleceu mês passado. No velório todo mundo fumando lá fora... eu fui junto."
     "{i}Silêncio. Você espera um sermão, mas ele não vem.{/i}"
     doutora_2 "Sinto muito pelo seu irmão. E obrigada por me contar. Muita gente some quando recai."
     doutora_2 "Vamos ver onde o senhor está agora, então. Não onde estava."
     "{i}Ela pergunta sobre a vontade de parar hoje, não sobre a culpa. Anota o estágio de motivação numa ficha nova e compara com as outras três, folheando para frente e para trás.{/i}"
+    show expression npc_sprite("saude_npc_ivo", "neutral") as saude_npc_ivo
     saude_npc_ivo "Da outra vez a senhora disse que eu tava quase lá."
     doutora_2 "E o senhor estava. Quem chegou a três por dia uma vez conhece o caminho."
+    hide saude_npc_ivo
     "{i}Seu Ivo sai com o retorno marcado para dali a duas semanas e uma piada sobre o time dele.{/i}"
     doutora_2 "Viu o que eu fiz com as fichas?"
     "{i}Você diz que ela passou quase tanto tempo procurando números quanto conversando com ele.{/i}"
@@ -75,6 +77,7 @@ label im_saude_mentoria_2:
     "{i}Você lembra do aviso de falta ao retorno que ela pediu pelo app. Agora o pedido tem um rosto, e um boné de time.{/i}"
     hide doutora_2
     with dissolve
+    hide saude_npc_ivo
     return
 
 
@@ -100,10 +103,14 @@ label im_saude_mentoria_3:
     "{i}Na volta, vocês passam de novo pela recepção. Sônia está no computador do balcão, com a agenda da semana aberta.{/i}"
     "{i}No canto de cima da tela, o nome de quem está logado: [NOME_DOUTORA_2].{/i}"
     "{i}Você pergunta, com cuidado, por que o sistema está aberto com o login da doutora.{/i}"
+    $ npc_encontro_registrar("saude_npc_recepcao")
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at left_zoom
     saude_npc_recepcao "Ah, é que o meu perfil não abre a agenda."
+    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
     saude_npc_recepcao "Sem agenda eu não marco retorno. Aí a doutora me passou a senha dela. Faz tempo já."
     show doutora_2 serious at right_zoom
     doutora_2 "Eu sei, eu sei."
+    hide saude_npc_recepcao
     "{i}Ela fica vermelha e puxa você de volta para o corredor.{/i}"
     doutora_2 "Ninguém aqui quer burlar nada. A senha emprestada é o jeito que a gente achou de trabalhar."
     doutora_2 "Pedi três vezes para o perfil da recepção abrir a agenda. Nunca veio."
@@ -114,6 +121,7 @@ label im_saude_mentoria_3:
     doutora_2 "Então pode contar. Se for para a Sônia ter a agenda dela, eu mesma levo o café na reunião."
     hide doutora_2
     with dissolve
+    hide saude_npc_recepcao
     return
 
 
@@ -168,18 +176,26 @@ label im_saude_mentoria_5:
     hide doutora_2
     with dissolve
     "{i}Dona Célia senta, ajeita os óculos e segura o tablet com as duas mãos, longe do rosto.{/i}"
+    $ npc_encontro_registrar("saude_npc_celia")
+    show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia at left_zoom
     saude_npc_celia "Bom. Vamos ver. Pergunta um... 'Eu me sinto tensa ou contraída.' Às vezes, né? Esse aqui."
     "{i}Ela toca na resposta. Nada parece acontecer. Procura um botão para seguir, aproxima o tablet do rosto, afasta de novo.{/i}"
+    show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia
     saude_npc_celia "Cadê o próximo? A letra é tão pequenininha..."
     "{i}Você morde a língua. O botão 'Próximo' está no rodapé e só aparece se ela rolar a tela. Você anota: 'não achou o Próximo; letra pequena'.{/i}"
     "{i}Quase um minuto depois, ela arrasta a tela sem querer, e o botão aparece.{/i}"
+    show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia
     saude_npc_celia "Ah! Estava escondido. Por que esconderam?"
     "{i}Daí em diante ela vai mais rápido. Na pergunta sobre o interesse pela aparência, para.{/i}"
+    show expression npc_sprite("saude_npc_celia", "neutral") as saude_npc_celia
     saude_npc_celia "Essa eu não vou responder, não. Pula."
     "{i}Ela toca em 'Próximo' sem escolher nada. No fim, a tela não dá erro nem fica vermelha. Mostra uma frase só: 'Faltam 2 respostas. Você pode voltar ou salvar e continuar depois.'{/i}"
+    show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia
     saude_npc_celia "Olha que educado. Nem brigou comigo."
     "{i}Ela sorri, volta numa pergunta que tinha pulado sem perceber, responde e salva o resto para a consulta.{/i}"
+    show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia
     saude_npc_celia "Se até eu consegui, qualquer um consegue."
+    hide saude_npc_celia
     "{i}Quando ela entra para a consulta, você mostra as anotações para a [NOME_DOUTORA_2]: onde travou, quanto tempo levou, o que disse em voz alta.{/i}"
     show doutora_2 neutral at right_zoom
     with dissolve
@@ -191,4 +207,5 @@ label im_saude_mentoria_5:
     doutora_2 "Agora você sabe olhar um ambulatório."
     hide doutora_2
     with dissolve
+    hide saude_npc_celia
     return

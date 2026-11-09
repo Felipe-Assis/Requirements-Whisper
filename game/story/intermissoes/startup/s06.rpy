@@ -122,15 +122,22 @@ label im_startup_s6_conversar_st_estudante:
         st_estudante "Olha quem chegou! Você já conhece a Joana e a Rayane. Hoje a gente veio testar a versão nova antes de todo mundo."
     else:
         st_estudante "Deixa eu te apresentar. Essa é a Joana, de Letras. Essa é a Rayane, de Educação Física. Minhas colegas de república."
+        $ npc_encontro_registrar("st_npc_joana")
+        show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom
         st_npc_joana "E testers oficiais da Trocado. Sem crachá, mas com opinião."
     st_estudante "A gente começou ajudando a Lorena e agora não para mais."
     show st_estudante thinking at left_zoom
     st_estudante "Égua, a gente virou equipe de qualidade sem salário."
+    $ npc_encontro_registrar("st_npc_rayane")
+    hide st_npc_joana
+    show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom
     st_npc_rayane "Salário não. Mas o pão de queijo daqui conta como benefício."
     show st_estudante neutral at left_zoom
     st_estudante "Sexta tem teste do clube, com os calouros. Tipo assim: tem cadeira pra você, se quiser vir."
     hide st_estudante
     with dissolve
+    hide st_npc_joana
+    hide st_npc_rayane
     return
 
 
@@ -144,11 +151,18 @@ label im_startup_s6_observar_cafe:
         st_estudante "Pode olhar à vontade. A gente finge que você é a parede."
     "{i}A Joana usa o celular com a fonte enorme e o leitor de tela ligado. Ela passa o dedo pela lista, e uma voz rápida lê cada linha.{/i}"
     "{i}Ela para na lixeira ao lado de um gasto. A voz diz: “Excluir Xerox, R$ 2,40”.{/i}"
+    $ npc_encontro_registrar("st_npc_joana")
+    show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom
     st_npc_joana "Olha só. Agora ele diz o nome. Antes era só “botão”, e eu tinha que adivinhar."
+    show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
     st_npc_joana "O leitor de tela não tem paciência. Nem eu. Mas esse aqui eu aprovo."
     "{i}A Rayane está na janela, onde o 4G dela pega pela metade. Ela toca em Excluir num café de R$ 3,50.{/i}"
     "{i}A confirmação aparece. Ela toca em Cancelar. Depois desce a lista inteira, devagar, e confere o total duas vezes.{/i}"
+    $ npc_encontro_registrar("st_npc_rayane")
+    hide st_npc_joana
+    show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom
     st_npc_rayane "Ficou. O café ficou, o total ficou. Nada mudou."
+    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
     st_npc_rayane "Com internet ruim e tudo. Antes eu não confiava nem com internet boa."
     show st_estudante thinking at left_zoom
     "{i}A Bia lança o bandejão do dia, R$ 4,50, e fica olhando o total por um tempo, sem dizer nada.{/i}"
@@ -158,6 +172,8 @@ label im_startup_s6_observar_cafe:
     hide st_estudante
     with dissolve
     "{i}No seu caderno, três linhas: o rótulo da lixeira funcionou com o leitor de tela; cancelar no 4G fraco não mudou nada; a Bia confia no total.{/i}"
+    hide st_npc_joana
+    hide st_npc_rayane
     return
 
 

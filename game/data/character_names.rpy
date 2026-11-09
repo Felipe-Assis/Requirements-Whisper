@@ -57,3 +57,11 @@ define COR_CO_DEV = "#8FD14F"
 define COR_CO_QUALIDADE = "#9BB8F0"
 define COR_CO_SUPERVISORA = "#D98FD0"
 define COR_CO_SOLICITANTE = "#F0C987"
+
+# Pessoas encontradas no ambulatório e no Clube das Testers.
+define NOME_SAUDE_NPC_RECEPCAO = _("Sônia")
+define NOME_SAUDE_NPC_IVO = _("Seu Ivo")
+define NOME_SAUDE_NPC_CELIA = _("Dona Célia")
+define NOME_ST_NPC_JOANA = _("Joana")
+define NOME_ST_NPC_RAYANE = _("Rayane")
+define NOME_ST_NPC_ITALO = _("Ítalo")

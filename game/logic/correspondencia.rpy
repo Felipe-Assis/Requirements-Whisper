@@ -102,6 +102,11 @@ init python:
                 "corpo": escapar_texto(co_farol_documento()),
             })
         documentos.extend(interior_documentos(rota))
+        documentos.extend(agenda_documentos(rota))
+        documentos.extend(universidade_documentos(rota))
+        documentos.extend(joice_previa_documentos(rota))
+        if _notebook_recebimento(rota):
+            documentos.extend(projeto_documentos(rota))
         return documentos
 
     def notebook_documento(documento_id):
@@ -144,7 +149,7 @@ init python:
     def notebook_mensagens(rota=None):
         """Mensagens recebidas no marco do roteiro, sem chamar o chat externo."""
         rota = rota or current_route()
-        oficinas = _notebook_mensagens_oficinas(rota)
+        oficinas = _notebook_mensagens_oficinas(rota) + agenda_mensagens(rota)
         if not _notebook_recebimento(rota):
             return oficinas
         if rota == "saude":

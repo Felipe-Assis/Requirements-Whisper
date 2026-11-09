@@ -123,8 +123,8 @@ init python:
             total = sum(l["valor"] for l in copia["linhas"])
             esperado = [l for l in st_gastos_fixture() if caso != "confirmar" or l["id"] != "AL-18"]
             casos[caso] = {"ok": executado and copia["linhas"] == esperado,
-                "total": total, "rastro": rastro}
-        relatorio = {"revisao": estado["revisao"], "patch": estado["patch"], "casos": casos}
+                "total": total, "rastro": rastro, "antes": deepcopy(estado["linhas"]), "depois": deepcopy(copia["linhas"])}
+        relatorio = {"revisao": estado["revisao"], "patch": estado["patch"], "amostra": deepcopy(estado["linhas"]), "casos": casos}
         if estado["patch"] == "abrir":
             estado["antes"] = deepcopy(relatorio)
         estado["testes"] = relatorio
@@ -133,6 +133,10 @@ init python:
             if estado["linhas"] == st_gastos_fixture() else
             _("A amostra mudou. Os casos ainda esperam R$ 100,00; desfaça ou reponha antes de comparar."))
         store.st_oficina_gastos = estado
+        projeto_registrar_ensaio("startup")
+        if "universidade_registrar_operacao" in globals():
+            universidade_registrar_operacao("startup", "ensaio", {"revisao": estado["revisao"], "patch": estado["patch"],
+                "casos": {c: r["ok"] for c, r in casos.items()}})
         return True
 
     def st_gastos_pronto():
@@ -162,7 +166,15 @@ init python:
             return False
         anterior = ordem.index(modulo)
         ordem[anterior], ordem[posicao] = ordem[posicao], ordem[anterior]
+        if ordem != store.st_interface_ordem and store.st_oficina_gastos:
+            estado = deepcopy(store.st_oficina_gastos)
+            _st_gastos_invalidar(estado)
+            store.st_oficina_gastos = estado
+        mudou = ordem != store.st_interface_ordem
         store.st_interface_ordem = ordem
+        if mudou and "universidade_registrar_operacao" in globals():
+            universidade_registrar_operacao("startup", "organizar", {"ordem": list(ordem),
+                "revisao": store.st_oficina_gastos.get("revisao", 0)})
         return True
 
     def st_gastos_documentos():

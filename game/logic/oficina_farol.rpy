@@ -4,6 +4,8 @@ default co_farol_perfis_abertos = False
 default co_farol_patch = "tela"
 default co_farol_registros = {}
 default co_farol_testes = {}
+default co_farol_revisao = 0
+default co_farol_evidencias = {}
 default co_farol_auditoria = []
 default co_farol_amostra = {}
 default co_farol_reproduzido = False
@@ -61,6 +63,8 @@ init python:
         co_farol_iniciar()
         if patch != store.co_farol_patch:
             store.co_farol_testes = {}
+            store.co_farol_evidencias = {}
+            store.co_farol_revisao += 1
         store.co_farol_patch = patch
         store.co_farol_feedback = "Mudança selecionada. Execute os casos desta versão; testes anteriores não comprovam esta mudança."
         return True
@@ -104,6 +108,9 @@ init python:
             "reaberto": "Reaberto: Em atendimento. Solução anterior preservada; a central precisa investigar o motivo.",
             "consultado": "Consulta autorizada.", "trilha": "Trilha autorizada para supervisão.",
         }[resultado]
+        if "universidade_registrar_operacao" in globals():
+            universidade_registrar_operacao("corporativo", "operacao", {"operacao": operacao, "chamado": chamado_id,
+                "resultado": resultado, "revisao": store.co_farol_revisao})
         if resultado not in ("negado", "recusado"):
             store.co_farol_registros = alterados
             return True
@@ -147,7 +154,15 @@ init python:
             store.co_farol_reproduzido = True
         else:
             store.co_farol_testes = dict(store.co_farol_testes, **{caso: resultado})
+            evidencia = {"revisao": store.co_farol_revisao, "patch": patch,
+                "descricao": store.co_farol_descricao, "resultado": resultado,
+                "resposta": resposta, "antes": copy.deepcopy(antes), "depois": copy.deepcopy(depois)}
+            store.co_farol_evidencias = dict(store.co_farol_evidencias, **{caso: evidencia})
+            projeto_registrar_ensaio("corporativo")
         store.co_farol_feedback = ("Legado: " if legado else "Mudança: ") + dict(CO_FAROL_CASOS + CO_FAROL_PERFIS)[caso] + " — " + resultado + "."
+        if "universidade_registrar_operacao" in globals():
+            universidade_registrar_operacao("corporativo", "ensaio", {"caso": caso, "resultado": resultado,
+                "revisao": store.co_farol_revisao, "patch": patch, "legado": bool(legado)})
         return resultado
 
     def _co_farol_casos_atuais_prontos():

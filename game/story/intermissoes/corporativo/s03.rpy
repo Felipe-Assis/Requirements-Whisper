@@ -77,11 +77,11 @@ label im_corporativo_s3_conversar_co_solicitante:
     with dissolve
     "{i}[NOME_CO_SOLICITANTE] está sentado numa cadeira emprestada perto da mesa da supervisora, com o capacete no colo.{/i}"
     co_solicitante "Fala! O [NOME_CO_DEV] me mandou um print da tela nova. Mandei na hora para o Wellington."
-    show co_solicitante retorno at center_zoom
+    show co_solicitante retorno_thinking at center_zoom
     co_solicitante "O Wellington olhou dois segundos e perguntou: e se não resolver de novo?"
     co_solicitante "Nem perguntou da cor, do tamanho da letra. Foi direto no botão de reabrir. Quer saber o que acontece depois que aperta: a solução velha some? Precisa explicar por quê?"
     "{i}Você conta que a inspeção de ontem fez essas mesmas perguntas sobre a reabertura.{/i}"
-    show co_solicitante retorno at center_zoom
+    show co_solicitante retorno_positive at center_zoom
     co_solicitante "Olha só. Então vocês já estavam pensando nisso antes de ele perguntar."
     co_solicitante "É por isso que eu gosto de ver tela. No quadro eu concordo com tudo. Na tela eu vejo o que falta."
     co_solicitante "Quando tiver o botão, manda outro print. O Wellington vira testador oficial."

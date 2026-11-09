@@ -64,7 +64,9 @@ label st_03_casa_sem1:
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     with dissolve
     npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
+    show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"
+    show npc_roommate retorno_positive
     npc_roommate "Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu."
     "{i}Ele mostra a planilha: uma aba por mês, cores para cada categoria e uma fórmula só para dividir o aluguel da república.{/i}"
     "{i}Você pensa nos 800 estudantes do beta. Quantos deles mantêm uma planilha escondida porque não confiam no total?{/i}"

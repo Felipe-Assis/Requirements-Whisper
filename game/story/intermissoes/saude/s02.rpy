@@ -74,18 +74,23 @@ label im_saude_s2_observar_ambulatorio:
     # A recepção às quatro (pista saude_p_cpf, dada pelo motor)
     "{i}A sala de espera do ambulatório tem cadeiras azuis, um bebedouro e uma televisão sem som. Você se senta perto do balcão da recepção, com o caderno no colo.{/i}"
     "{i}Atrás do balcão, a recepcionista, Sônia, atende o telefone com o ombro e digita com as duas mãos.{/i}"
+    $ npc_encontro_registrar("saude_npc_recepcao")
+    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at left_zoom
     saude_npc_recepcao "Instituto, boa tarde. Retorno? Só um minutinho, que o sistema está pensando."
     "{i}O sistema pensa por quase um minuto. Ela aproveita para entregar uma senha a quem acabou de chegar.{/i}"
     "{i}Um senhor se aproxima do balcão, meio sem jeito, com uma sacola de farmácia na mão.{/i}"
     "Paciente" "Boa tarde. A doutora mandou eu vir hoje. Mas esqueci a carteira em casa."
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
     saude_npc_recepcao "Sem documento eu não consigo abrir a ficha, senhor. O sistema não deixa salvar sem CPF."
     "Paciente" "Eu moro longe. Se eu voltar para buscar, não chego mais hoje."
     "{i}Sônia olha para a fila, depois para ele. Pega um papel de rascunho e escreve o nome dele em letra de forma.{/i}"
+    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
     saude_npc_recepcao "Faz assim: o senhor é atendido, e eu cadastro depois. Na próxima vez, traz o documento, tá?"
     "{i}Ela escreve 'cadastrar depois' embaixo do nome e prende o papel com um clipe na borda do monitor.{/i}"
     "{i}Você conta: já são três papéis assim, presos em volta da tela. Um deles está amarelado.{/i}"
     menu (tipo="conversa"):
         "Perguntar à Sônia o que acontece com esses papéis":
+            show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
             saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa."
         "Só observar e anotar":
             "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}"
@@ -99,6 +104,9 @@ label im_saude_s2_observar_ambulatorio:
     hide doutora_2
     "{i}No caderno, você escreve: 'Paciente sem documento: a recepção anota no papel e o cadastro fica para depois. Três papéis no monitor.' Sem o nome de ninguém.{/i}"
     "{i}Na entrevista, ninguém falou desses papéis. Eles só aparecem para quem fica olhando.{/i}"
+    show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao
+    saude_npc_recepcao "Se encontrarem um jeito de não perder esses papéis, me chamem para testar."
+    hide saude_npc_recepcao
     return
 
 

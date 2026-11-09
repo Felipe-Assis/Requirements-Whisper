@@ -128,6 +128,7 @@ label im_corporativo_s2_conversar_co_solicitante:
     show co_solicitante neutral at center_zoom
     co_solicitante "E aí, quando eu vejo uma tela de verdade? Desenho no quadro eu entendo pouco."
     "{i}Você conta que o [NOME_CO_DEV] tem um protótipo e que ainda estão escrevendo o que ele precisa fazer.{/i}"
+    show co_solicitante base_positive at center_zoom
     co_solicitante "Se for para testar, me chama. Se for para imaginar, chama a diretoria."
     "{i}Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.{/i}"
     hide co_solicitante

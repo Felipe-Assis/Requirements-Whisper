@@ -16,8 +16,8 @@ label st_oficina_interface:
     return
 
 # A mesma composição reaparece na conversa com Bia e na bancada funcional.
-screen st_interface_cartao(modulo, tam):
-    $ linhas = st_oficina_gastos.get("linhas", st_gastos_fixture())
+screen st_interface_cartao(modulo, tam, linhas=None):
+    $ linhas = linhas if linhas is not None else st_oficina_gastos.get("linhas", st_gastos_fixture())
     vbox:
         spacing 8
         if modulo == "total":
@@ -36,7 +36,10 @@ screen st_interface_cartao(modulo, tam):
             text _("Corrigir valor     ·     Excluir") style "st_app_texto" size (tam - 4)
             text _("Desfazer última alteração") style "nb_documento_meta" size (tam - 6)
 
-screen st_interface_previa(tam, editavel=False, selecionado="total"):
+screen st_interface_previa(tam, editavel=False, selecionado="total", entrega=False, copia=None):
+    $ snapshot = copia if copia is not None else (projeto_entrega("startup") if entrega else None)
+    $ ordem = snapshot["configuracao"]["ordem"] if snapshot else st_interface_ordem
+    $ linhas = snapshot["configuracao"]["linhas"] if snapshot else None
     frame:
         background Solid("#dce8e1")
         padding (22, 18)
@@ -51,7 +54,7 @@ screen st_interface_previa(tam, editavel=False, selecionado="total"):
                     spacing 24
                     text "trocado" color "#ffffff" size (tam + 8) bold True
                     text _("Prévia · dados de ensaio") color "#e2eee7" size (tam - 10) yalign 0.5
-            for posicao, modulo in enumerate(st_interface_ordem):
+            for posicao, modulo in enumerate(ordem):
                 if editavel:
                     button:
                         id ("st_interface_posicao_" + str(posicao))
@@ -61,13 +64,13 @@ screen st_interface_previa(tam, editavel=False, selecionado="total"):
                         xfill True
                         action Function(ui_manter_tela, st_interface_colocar, selecionado, posicao)
                         alt (_("Posição {n}: {nome}. Colocar o módulo selecionado aqui.").format(n=posicao + 1, nome=ST_INTERFACE_MODULOS[modulo]))
-                        use st_interface_cartao(modulo, tam)
+                        use st_interface_cartao(modulo, tam, linhas)
                 else:
                     frame:
                         background Solid("#fffdf7")
                         padding (22, 14)
                         xfill True
-                        use st_interface_cartao(modulo, tam)
+                        use st_interface_cartao(modulo, tam, linhas)
 
 screen st_produto_previa():
     modal True
@@ -80,8 +83,11 @@ screen st_produto_previa():
         vbox:
             spacing 18
             text _("Composição atual do Trocado") style "nb_titulo"
-            use st_interface_previa(34 if texto_maior_ativo() else 30)
-            text _("Esta prévia usa a ordem guardada nesta partida.") style "nb_dica"
+            if projeto_entrega("startup"):
+                use st_interface_previa(34 if texto_maior_ativo() else 30, entrega=True)
+                text _("Cópia incorporada à demonstração. Alterações posteriores na bancada ficam separadas.") style "nb_dica"
+            else:
+                text _("Ainda não há revisão incorporada à demonstração.") style "nb_texto"
             textbutton _("Voltar à conversa"):
                 id "st_produto_voltar"
                 style "nb_botao"
@@ -173,7 +179,19 @@ screen st_gastos_tela(em_cena=True):
             ysize 1020
             vbox:
                 spacing 12
-                text _("Trocado · bancada de exclusão") style "nb_titulo"
+                hbox:
+                    spacing 24
+                    text _("Trocado · bancada de exclusão") style "nb_titulo" xsize 1060
+                    textbutton _("Revisar entrega"):
+                        style "nb_botao"
+                        text_size tam
+                        action Show("projeto_painel", rota="startup", publicar=True)
+                        id "st_gastos_entrega"
+                    textbutton _("Ideias da aula"):
+                        style "nb_botao"
+                        text_size 24
+                        id "st_gastos_universidade"
+                        action Show("universidade_apoio", rota="startup")
                 text _("Recibo C-071: um almoço. AL-18 repetiu AL-17; TR-09 é outra compra de mesmo valor.") style "nb_texto" size 28
                 hbox:
                     spacing 28
@@ -280,7 +298,14 @@ screen st_interface_tela():
         padding (38, 28)
         vbox:
             spacing 18
-            text _("Trocado · organizar a lista") style "nb_titulo"
+            hbox:
+                spacing 28
+                text _("Trocado · organizar a lista") style "nb_titulo"
+                textbutton _("Ideias da aula"):
+                    style "nb_botao"
+                    text_size 24
+                    id "st_interface_universidade"
+                    action Show("universidade_apoio", rota="startup")
             text _("Escolha um módulo e depois sua posição. Os dois módulos trocam de lugar.") style "nb_texto" size tam
             hbox:
                 spacing 38

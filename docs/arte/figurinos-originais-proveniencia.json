@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-09",
+  "tool": "builtin:image_gen",
+  "status": "arte_revisada_verificacao_motor_pendente",
+  "assets": [
+    {
+      "id": "developer_management",
+      "attr": "base_positive",
+      "reference": "game/images/characters/developer_management/serious.png",
+      "asset": "game/images/evolucao/figurinos/developer_management_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-c97f9010-b0d9-407b-ba80-bbfde3334085.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Restrained approving agreement: relax eyebrows, add a small visibly warm closed-mouth smile, uncross one arm into a modest open-palm explanatory gesture while holding clipboard. Preserve dark buzz cut, moustache, navy-and-white striped tee, tan trousers, brown shoes and ID badge. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "5cf84d875cddfe66e17883f56de9866450cef6d55138bf66ba39fa6fe6966c3e",
+      "reference_sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1177477,
+        "alpha_above_239": 374016
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "label": "scene_16_reuniao_gerenciamento",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "developer_security",
+      "attr": "base_positive",
+      "reference": "game/images/characters/developer_security/serious.png",
+      "asset": "game/images/evolucao/figurinos/developer_security_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-6be6529d-e699-4bb4-9450-380110e1a443.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Quiet reassuring approval: a distinct small closed-mouth warm smile and relaxed brow, uncross one arm into a small open palm. Preserve short black hair, charcoal button-up overshirt over black tee, pale-gray trousers, clipped badge, belt and brown boots. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53",
+      "reference_sha256": "91fca18b9d4f377403211bdbe06113eb212ed4174969d96df51ccfac21a08f78",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1200139,
+        "alpha_above_239": 349629
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "label": "scene_15_aniversario_surpresa",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "st_ceo",
+      "attr": "base_positive",
+      "reference": "game/images/characters/st_ceo/neutral.png",
+      "asset": "game/images/evolucao/figurinos/st_ceo_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-0401335b-7a10-46ab-a04c-1a931ba816e1.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Celebratory delighted energy: big open joyous smile, lifted eyebrows and open hands in a modest celebration. Preserve tousled brown hair, light beard stubble, teal quilted sleeveless vest, white rolled-sleeve shirt, charcoal trousers, white sneakers and black watch. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "0e4d94ef7742e38a8359275d77207086c29e6c96e6d07f77f3950e4d109e265b",
+      "reference_sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1062948,
+        "alpha_above_239": 384823
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/intermissoes/startup/s01.rpy",
+          "label": "im_startup_s1_conversar_st_ceo",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "id": "st_estudante",
+      "attr": "base_positive",
+      "reference": "game/images/characters/st_estudante/neutral.png",
+      "asset": "game/images/evolucao/figurinos/st_estudante_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-02e0a29d-6cce-45ec-8c2f-3c289540913c.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Happy relieved discovery: bright open smile and soft smiling eyes, small welcoming gesture while holding phone. Preserve exact long black hair and fringe, earrings, mustard-yellow sunset tee, pale-blue jeans, white sneakers, bracelet, phone and backpack with water bottle and pink dolphin charm. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "6900f87e7855c0d47a2e1df9f6f5161846bc38db6b33655f6ab190cb1a6396f2",
+      "reference_sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1097601,
+        "alpha_above_239": 447956
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/intermissoes/startup/s02.rpy",
+          "label": "im_startup_s2_conversar_st_estudante",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora",
+      "attr": "base_positive",
+      "reference": "game/images/characters/co_supervisora/neutral.png",
+      "asset": "game/images/evolucao/figurinos/co_supervisora_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-9b2a4da2-d58e-4333-bd25-fe6149aee409.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Satisfied practical relief: warm broad smile and relaxed eyebrows, free hand makes a small open-palm gesture while keeping folders. Preserve long wavy brown hair, gold hoops, forest-green rolled-sleeve blouse, charcoal trousers, dark heels, neck headset, wristwatch and folders. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "2416b444934fd27a76ff834d285ab32438c8dd3eaebabe69c71e5019d288aa3d",
+      "reference_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1129326,
+        "alpha_above_239": 420057
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/intermissoes/corporativo/s05.rpy",
+          "label": "im_corporativo_s5_conversar_co_supervisora",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "co_solicitante",
+      "attr": "base_positive",
+      "reference": "game/images/characters/co_solicitante/neutral.png",
+      "asset": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-1a86dbe0-5f89-4fbd-9167-1be8d032cbf4.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Quiet satisfied approval: visibly different closed-eye amused broad smile, small nod while still holding phone and hardhat. Preserve bald head, neat dark beard, medium-brown skin, navy short-sleeve polo, orange reflective vest, blue jeans, brown work boots and white hardhat. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "f07985321fb3b070c9505ebc338600f356a04426aafd8d4ba0d7a2e09e297e5e",
+      "reference_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1108694,
+        "alpha_above_239": 444197
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/intermissoes/corporativo/s02.rpy",
+          "label": "im_corporativo_s2_conversar_co_solicitante",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate",
+      "attr": "base_thinking",
+      "reference": "game/images/characters/amigo/base.png",
+      "asset": "game/images/evolucao/figurinos/npc_roommate_base_thinking.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-cc9f5d5c-e487-4601-8891-81d407319b83.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Sleepy curious reflection: eyes open but tired, closed lips and slightly furrowed brows, free hand at chin while holding mug. Preserve tousled brown hair, oversized navy football-emblem tee, pale-blue and white striped pajama trousers, gray headphones, navy flip-flops and white mug. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "14966258d89ea29f96f4d826f4bd521e2083db844ae9777a39340b80ad455314",
+      "reference_sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 1150999,
+        "alpha_above_239": 398864
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "label": "co_03_casa_sem1",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate",
+      "attr": "base_positive",
+      "reference": "game/images/characters/amigo/base.png",
+      "asset": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-bbc31d1e-7d78-4d7a-a8c9-ea885799b4ca.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, sole exact edit target, into ONE full-body visual-novel sprite. Acting: Sleepy amused teasing: eyes open and relaxed lopsided grin, small open-palm conversational gesture while holding mug. Preserve tousled brown hair, oversized navy football-emblem tee, pale-blue and white striped pajama trousers, gray headphones, navy flip-flops and white mug. Preserve EXACT facial identity, age, skin tone, hairstyle, proportions, every garment/color/material, shoes and accessories. Reference is ORIGINAL outfit; do not use any alternative outfit from this conversation. Match warm clean anime line art and shading. Full head-to-toe 1024x1536 portrait framing; head and feet inside frame, same scale and placement. Change only face and subtle conversational gesture. True transparent empty background, clean alpha edges, no glow, no floor, no shadows, no text, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "22dc123ec766dc5ff41e72a7522531b9b8a928a84bf1c4eb856b33d08a92b33e",
+      "reference_sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1141263,
+        "alpha_above_239": 403429
+      },
+      "review": "Identidade, roupa, rosto, gesto e corpo inteiro revistos; alpha gerado preservado sem edicao. Verificacao de composicao no motor coordenada separadamente.",
+      "usage": [
+        {
+          "scene": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "label": "co_03_casa_sem1",
+          "line": 31
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "date": "2026-11-09",
+  "status": "arte_revisada_composicoes_representativas_verificadas",
+  "authorization": "referência pessoal fornecida pelo usuário",
+  "assets": [
+    {
+      "id": "joice",
+      "attr": "campus_neutral",
+      "asset": "game/images/characters/joice/campus_neutral.png",
+      "reference": "referência pessoal fornecida pelo usuário",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-2afcd005-bbe6-4b9e-9687-395443cd417e.png",
+      "prompt": "Create ONE full-body character sprite of Joice for the Brazilian visual novel Requirements Whisper. The FIRST TWO references are the same adult woman, supplied with permission as the likeness reference; carefully preserve her recognizable face, warm medium skin, almond brown eyes with eyeliner, thick arched brows, full smiling lips, elegant small nose and abundant long dark defined curls. The THIRD reference is ONLY the game's illustration style and proportions, NOT the person's identity or outfit. Match its professional hand-drawn 2D animation sprite linework, soft warm cel shading and lightly textured fabric; no photorealistic face. Joice is an adult university student, affectionate, clever, fashionable and attentive to design. Campus outfit inspired by ref2: cocoa-brown high-neck knit top, open cropped charcoal denim jacket, straight high-waisted blue jeans, clean cream sneakers, small hoop earrings and subtle silver heart pendant, burgundy manicure. Natural welcoming gentle smile with eyes open, posture relaxed, holding a closed sage-green sketchbook under one arm, other hand relaxed. Full head-to-toe body including both feet, portrait 1024x1536, same centered composition and margins as third ref, transparent background, crisp clean alpha without glow or colored fringe. No social-media interface, no phone, no readable text, no watermark, no labels, no extra people. Do not make her a copy of the third reference character. Beautiful thoughtful facial likeness and coherent anatomy.",
+      "sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "review": "Base ilustrada revisada antes de produzir as variações; identidade e composição verificadas no motor.",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1120723,
+        "alpha_above_239": 417285
+      },
+      "runtime_attribute": "joice campus_neutral",
+      "kind": "sprite"
+    },
+    {
+      "id": "joice",
+      "attr": "campus_thinking",
+      "asset": "game/images/characters/joice/campus_thinking.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-d2654991-7541-4845-8ad6-9786c47a2199.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. The exact campus outfit remains cocoa high-neck knit top, open cropped charcoal denim jacket, straight blue jeans, cream sneakers, silver hoops and silver heart pendant, burgundy manicure, closed sage sketchbook. New expression: thoughtful attentive listening, mouth CLOSED, subtly knitted brows, look gently aside, free hand touches chin while other hand holds sketchbook. Preserve long abundant defined black curls loose over one shoulder. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "859aac87a8c2f7bf55365c6f5a346aa1fc7c6d27741f2c283f8d50752e39fcd0",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1130093,
+        "alpha_above_239": 409385
+      },
+      "runtime_attribute": "joice campus_thinking",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_positive",
+      "asset": "game/images/characters/joice/campus_positive.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-1592a11a-cde5-4f25-bb06-a8000fadd3c8.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Keep exact campus outfit: cocoa high-neck knit, cropped charcoal denim jacket, blue jeans, cream sneakers, silver hoop earrings, heart pendant, burgundy manicure, sage sketchbook. New state: cheerful confident discovery, lifted brows, bright open eyes, delighted smile, free hand makes small thumbs-up while sketchbook stays secure. Preserve long abundant defined black curls. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "4dd4d296f9c380cbad34bc90b2e99c504fb469de68f385e4c7051efbcc11454c",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1133182,
+        "alpha_above_239": 411935
+      },
+      "runtime_attribute": "joice campus_positive",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_caring",
+      "asset": "game/images/characters/joice/campus_caring.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-bb9e7f0e-d489-4d95-a683-3fdb93f3dea6.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Keep exact campus outfit: cocoa high-neck knit, cropped charcoal denim jacket, blue jeans, cream sneakers, silver hoop earrings, heart pendant, burgundy manicure, sage sketchbook. New acting: affectionate thoughtful care for a dear friend, head inclined gently, softly raised inner brows, warm CLOSED-MOUTH sympathetic smile, free hand rests lightly near heart while other hand holds sketchbook. Warm platonic kindness, no romance props. Preserve long abundant defined black curls. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "4c5763e1f2c14082c7475a34c2aeae9746ac044cea0e3f1ab119f6c18797dd9a",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1122874,
+        "alpha_above_239": 419914
+      },
+      "runtime_attribute": "joice campus_caring",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_laugh",
+      "asset": "game/images/characters/joice/campus_laugh.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-c07adf35-c459-4dec-a894-f333fe7fb7cd.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Keep exact campus outfit: cocoa high-neck knit, cropped charcoal denim jacket, blue jeans, cream sneakers, silver hoop earrings, heart pendant, burgundy manicure, sage sketchbook. New acting: natural spontaneous laugh at a friend's joke, eyes CLOSED with joyful crescent shape, mouth open laughing, free hand lightly covers side of smile, shoulders relaxed. Preserve long abundant defined black curls. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "986c366110c966a72deb1e16e0ba5f3f8c7f5a86fb9ebf68998e85b97beba658",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1134375,
+        "alpha_above_239": 410795
+      },
+      "runtime_attribute": "joice campus_laugh",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_neutral",
+      "asset": "game/images/characters/joice/casa_neutral.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-65627afc-9264-421f-8358-e3d5f82adaeb.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Change outfit ONLY to home leisure wear: soft muted SAGE GREEN open knitted cardigan over plain ivory crewneck tee, comfortable loose TERRACOTTA ankle-length trousers, simple cream open-toe house slippers. Hair HALF-UP with upper curls tied loosely back; retain same long abundant defined black curls flowing below shoulders. Same silver hoop earrings and small silver heart pendant, burgundy manicure. Relaxed welcoming gentle closed-mouth smile, one hand loosely near cardigan edge, other arm relaxed. No sketchbook or bag or phone. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "eae9721d554653607b0d9ff23a7a8a00ffabd3c373c8c0faf5348048065237e6",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1101387,
+        "alpha_above_239": 437742
+      },
+      "runtime_attribute": "joice casa_neutral",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_neutral",
+      "asset": "game/images/characters/joice/passeio_neutral.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "personal_reference": "referência pessoal fornecida pelo usuário",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-798234cd-dd49-4930-a33c-6caa982f838d.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Change outfit ONLY to tasteful warm OCHRE midi halter-neck dress, fitted waist and gently flared skirt ending mid-calf, thin tan belt with small round buckle and flat tan sandals. The SECOND photo is only the clothing silhouette/color inspiration, never copy its photo style, pose, phone, room or social media UI. Keep original long abundant defined black curls loose, same silver hoops and heart pendant, burgundy manicure. Relaxed open-eyed gentle closed-mouth smile, one hand lightly at waist, other relaxed; no sketchbook, no bag, no phone. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "2eac0462de1bce7a77995a345e267421968844ddb7a5ecaf89727c6816e5233c",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1081752,
+        "alpha_above_239": 459051
+      },
+      "runtime_attribute": "joice passeio_neutral",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_neutral",
+      "asset": "game/images/characters/joice/chuva_neutral.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-1c38cc85-c524-4995-b0e1-35dd42ac6995.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Change outfit ONLY to dusty PETROL BLUE lightweight rain jacket worn OPEN over plain cream top, dark indigo straight jeans and simple dark ankle boots. Hair remains original long abundant defined black curls, same silver hoops and heart pendant, burgundy manicure. Hold ONE CLOSED folded dark teal umbrella vertically downward in one hand by handle, tip inside frame beside feet, free hand relaxed. Gentle open-eyed closed-mouth welcoming smile. No rain, no water, no puddles, no outdoor scenery, no sketchbook or phone. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "36744dad80791b8608e9dad4237ab395bb1de1871eb78e4e3a3b839dce5fddce",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1083265,
+        "alpha_above_239": 451043
+      },
+      "runtime_attribute": "joice chuva_neutral",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_neutral",
+      "asset": "game/images/characters/joice/celebracao_neutral.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "personal_reference": "referência pessoal fornecida pelo usuário",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-03d8266c-1a20-44e5-8056-9db0302acbd2.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Change outfit ONLY to elegant PLUM-FUCHSIA floor-length celebration dress with clean asymmetric shoulder line and ONE sculptural fabric flower at one shoulder, matching refined low heels visible below hem. The SECOND personal reference is only clothing/hairstyle inspiration, never reproduce its photo style or location. Hair in elegant CURLY UPDO with a few defined loose dark curls framing the face; keep same facial identity. Same delicate silver earrings and small heart pendant, burgundy manicure. Warm open-eyed poised gentle closed-mouth smile, relaxed elegant stance, hands lightly resting in front. No sketchbook or phone. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Full head-to-toe portrait sprite, 1024x1536 canvas, same body scale and placement as image1, complete hair and both feet with margins, correct hands and anatomy. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "5e34e90d4f1d170fa793c738350283eb40a90ad924d97e97575d759c7778c0f5",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1085265,
+        "alpha_above_239": 460534
+      },
+      "runtime_attribute": "joice celebracao_neutral",
+      "kind": "sprite",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "portrait",
+      "asset": "game/images/characters/joice/portrait.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-092dbe82-dc74-43bb-b8ab-c00e357acc3e.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Create a head-and-shoulders contact portrait of the EXACT SAME illustrated adult woman Joice. Keep exact campus outfit visible at shoulders: cocoa high-neck knit, charcoal denim jacket, silver hoops, small heart pendant. Frame head with abundant long defined black curls, recognizable warm medium skin, thick arched brows, almond brown eyes, elegant small nose and full smiling lips exactly as reference. Warm friendly gentle smile, open eyes, gaze toward viewer. Square 1024x1024 composition, whole crown of curls and shoulders inside frame. Transparent background. No frame, badge, caption or circle crop. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Square head-and-shoulders portrait. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "a1c5e9c31440bbda89555e2e930df5019d3967c69674845906222ae5a5d75c09",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 523620,
+        "alpha_above_239": 1012977
+      },
+      "runtime_attribute": "joice portrait",
+      "kind": "portrait",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_thinking",
+      "asset": "game/images/characters/joice/casa_thinking.png",
+      "reference": "game/images/characters/joice/casa_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-ad92a6e7-d042-42e5-a096-0b2d436173e2.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved casa outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state thinking. Thoughtful attentive reflection: mouth CLOSED, gently knitted brows, eyes glance subtly aside, free hand lightly touches chin or makes a small questioning gesture. Calm intelligent consideration, not anger. Keep EXACT outfit construction and colors: sage-green cable-knit cardigan open over plain ivory tee, loose terracotta ankle trousers, cream open-toe house slippers, HALF-UP long dark curls, silver hoops, silver heart pendant, burgundy manicure; no props. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "1ea0dffb14134036482bb5e6b16de3bd8d9f5111fc9370dbdb91a663d4a5a7b8",
+      "runtime_attribute": "joice casa_thinking",
+      "kind": "sprite",
+      "reference_sha256": "eae9721d554653607b0d9ff23a7a8a00ffabd3c373c8c0faf5348048065237e6",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1106179,
+        "alpha_above_239": 435624
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_positive",
+      "asset": "game/images/characters/joice/casa_positive.png",
+      "reference": "game/images/characters/joice/casa_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-7a8cd9b0-199c-4f4f-acdd-bfa67f020d65.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved casa outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state positive. Clearly cheerful delighted agreement: broad warm open smile, lifted relaxed brows, happy gently closed eyes, free hand makes a modest open-palm welcoming gesture. Natural conversational pleasure. Keep EXACT outfit construction and colors: sage-green cable-knit cardigan open over plain ivory tee, loose terracotta ankle trousers, cream open-toe house slippers, HALF-UP long dark curls, silver hoops, silver heart pendant, burgundy manicure; no props. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "fd7a8402f36e117c43060b2e746bc1b45ecc93b30e8b82fa577ce100a51560a8",
+      "runtime_attribute": "joice casa_positive",
+      "kind": "sprite",
+      "reference_sha256": "eae9721d554653607b0d9ff23a7a8a00ffabd3c373c8c0faf5348048065237e6",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1099415,
+        "alpha_above_239": 441891
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_thinking",
+      "asset": "game/images/characters/joice/passeio_thinking.png",
+      "reference": "game/images/characters/joice/passeio_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-6fec20f1-2b86-4a38-b273-b5b8c830c193.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved passeio outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state thinking. Thoughtful attentive reflection: mouth CLOSED, gently knitted brows, eyes glance subtly aside, free hand lightly touches chin or makes a small questioning gesture. Calm intelligent consideration, not anger. Keep EXACT outfit construction and colors: ochre HALTER midi dress, thin tan belt with small round buckle, flat tan sandals, long loose dark defined curls, silver hoop earrings, heart pendant, burgundy manicure; no props. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "9c01ba44247b625c54edd0772dffa7f6b608d67bca093732e80a0502be4783fc",
+      "runtime_attribute": "joice passeio_thinking",
+      "kind": "sprite",
+      "reference_sha256": "2eac0462de1bce7a77995a345e267421968844ddb7a5ecaf89727c6816e5233c",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1089379,
+        "alpha_above_239": 458239
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_positive",
+      "asset": "game/images/characters/joice/passeio_positive.png",
+      "reference": "game/images/characters/joice/passeio_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-dba3a0a0-1b32-4aee-97e1-e92162b6e363.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved passeio outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state positive. Clearly cheerful delighted agreement: broad warm open smile, lifted relaxed brows, happy gently closed eyes, free hand makes a modest open-palm welcoming gesture. Natural conversational pleasure. Keep EXACT outfit construction and colors: ochre HALTER midi dress, thin tan belt with small round buckle, flat tan sandals, long loose dark defined curls, silver hoop earrings, heart pendant, burgundy manicure; no props. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "91486ade561c55e4495d035fc9a16956a1fc5cac62f87460412503add2f2da23",
+      "runtime_attribute": "joice passeio_positive",
+      "kind": "sprite",
+      "reference_sha256": "2eac0462de1bce7a77995a345e267421968844ddb7a5ecaf89727c6816e5233c",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1078269,
+        "alpha_above_239": 465111
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_thinking",
+      "asset": "game/images/characters/joice/chuva_thinking.png",
+      "reference": "game/images/characters/joice/chuva_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-6a859fa9-79e6-47ac-b4fe-d9a5eb26a41e.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved chuva outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state thinking. Thoughtful attentive reflection: mouth CLOSED, gently knitted brows, eyes glance subtly aside, free hand lightly touches chin or makes a small questioning gesture. Calm intelligent consideration, not anger. Keep EXACT outfit construction and colors: open dusty-petrol blue rain jacket over cream top, dark indigo straight jeans, dark ankle boots, long loose dark curls, silver hoops and heart pendant, burgundy manicure; ONE closed dark teal umbrella held vertically down beside her feet. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "ee42097c2832a86b98e914392c4d2c7a1abe89e189ed7d9ff7a05ec96df8488f",
+      "runtime_attribute": "joice chuva_thinking",
+      "kind": "sprite",
+      "reference_sha256": "36744dad80791b8608e9dad4237ab395bb1de1871eb78e4e3a3b839dce5fddce",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1095391,
+        "alpha_above_239": 442808
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_positive",
+      "asset": "game/images/characters/joice/chuva_positive.png",
+      "reference": "game/images/characters/joice/chuva_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-28df8101-72a6-4b21-9d12-a4d0c4a11712.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved chuva outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state positive. Clearly cheerful delighted agreement: broad warm open smile, lifted relaxed brows, happy gently closed eyes, free hand makes a modest open-palm welcoming gesture. Natural conversational pleasure. Keep EXACT outfit construction and colors: open dusty-petrol blue rain jacket over cream top, dark indigo straight jeans, dark ankle boots, long loose dark curls, silver hoops and heart pendant, burgundy manicure; ONE closed dark teal umbrella held vertically down beside her feet. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "1acf9728261fd6cbdcbc3ada55b06242d0cbf3f23cd5d719a96934fb25294af6",
+      "runtime_attribute": "joice chuva_positive",
+      "kind": "sprite",
+      "reference_sha256": "36744dad80791b8608e9dad4237ab395bb1de1871eb78e4e3a3b839dce5fddce",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1084779,
+        "alpha_above_239": 453240
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_thinking",
+      "asset": "game/images/characters/joice/celebracao_thinking.png",
+      "reference": "game/images/characters/joice/celebracao_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-c7372fac-f805-46fb-b0ea-a935afee3b3f.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved celebracao outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state thinking. Thoughtful attentive reflection: mouth CLOSED, gently knitted brows, eyes glance subtly aside, free hand lightly touches chin or makes a small questioning gesture. Calm intelligent consideration, not anger. Keep EXACT outfit construction and colors: plum-fuchsia floor-length asymmetrical celebration dress with ONE large sculptural flower at the left shoulder as in reference, matching low heels visible below hem, CURLY UPDO with face-framing tendrils, silver hoops and heart pendant, burgundy manicure. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "b84bc45b29cbdfa71a4c2c5dff284af559041dee2fe097d9eafbd396efd6c1d3",
+      "runtime_attribute": "joice celebracao_thinking",
+      "kind": "sprite",
+      "reference_sha256": "5e34e90d4f1d170fa793c738350283eb40a90ad924d97e97575d759c7778c0f5",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1086487,
+        "alpha_above_239": 464976
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_positive",
+      "asset": "game/images/characters/joice/celebracao_positive.png",
+      "reference": "game/images/characters/joice/celebracao_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-27de65c9-8fc2-4162-ad21-235b420332bc.png",
+      "prompt": "Use case: identity-preserve. Edit attached image 1, the approved celebracao outfit of Joice, into ONE new full-body illustrated visual-novel sprite. Change ONLY face and small conversational hand gesture for acting state positive. Clearly cheerful delighted agreement: broad warm open smile, lifted relaxed brows, happy gently closed eyes, free hand makes a modest open-palm welcoming gesture. Natural conversational pleasure. Keep EXACT outfit construction and colors: plum-fuchsia floor-length asymmetrical celebration dress with ONE large sculptural flower at the left shoulder as in reference, matching low heels visible below hem, CURLY UPDO with face-framing tendrils, silver hoops and heart pendant, burgundy manicure. Preserve EXACT illustrated facial identity, warm medium skin, face shape, full lips, elegant small nose, thick brows, almond brown eyes and eyeliner, age, body proportions and the reference hairstyle. Preserve accessories and props; if umbrella present it stays CLOSED and in same hand, tip fully within canvas. Match reference professional warm 2D hand-drawn animation linework, soft cel shading and fabric texture. Exact same full-body head-to-toe framing, scale and foot/head placement, 1024x1536 portrait canvas with margin. No redesign, no photorealism, no new garments, no missing feet or fingers. Genuine transparent background with clean alpha, no glow, no floor/shadow, no scenery, no text, no watermark, no extra figures.",
+      "generator": "built-in image_gen",
+      "sha256": "c654d8b10b08bbe2b8b4fc0cd4879cad2865bdbbd5f26437a73bfd97a12e4b60",
+      "runtime_attribute": "joice celebracao_positive",
+      "kind": "sprite",
+      "reference_sha256": "5e34e90d4f1d170fa793c738350283eb40a90ad924d97e97575d759c7778c0f5",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1074581,
+        "alpha_above_239": 474333
+      },
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    }
+  ],
+  "count": 18
+}

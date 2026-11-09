@@ -63,7 +63,7 @@ label st_07_social:
     st_qualidade "Anota essa, [player_name]. Ele mesmo vai esquecer daqui a duas semanas."
 
     show st_mobile thinking at left_zoom
-    st_mobile "Outra coisa que aprendi aqui: testo tudo no celular mais barato da loja. Se roda nele, roda em qualquer um."
+    st_mobile "Outra coisa que aprendi aqui: testo também no celular mais barato da loja. É nele que os engasgos aparecem primeiro."
     st_mobile "O meu celular é rápido demais. Ele mente para mim."
     st_qualidade "A [NOME_ST_ESTUDANTE] usa um de 2019. É nele que a gente tem que pensar."
 

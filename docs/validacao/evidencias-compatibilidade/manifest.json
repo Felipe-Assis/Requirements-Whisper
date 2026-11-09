@@ -1,0 +1,42 @@
+{
+  "canonical-statements-before-merge.json": {
+    "sha256": "51d974a759bcba04b83c0e51e3945b88aa59fff41250d8bcb5d0d4c8d404e2f9",
+    "bytes": 5096
+  },
+  "compat-atual2.stderr.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "compat-atual2.stdout.txt": {
+    "sha256": "0a6e1fee981f08a0260d0a78bc4d4ffd07ba7e2995acff53c532153748c26505",
+    "bytes": 1799
+  },
+  "compat-base9.stderr.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "compat-base9.stdout.txt": {
+    "sha256": "2b4eafe9b5bb5e0197f27fd7c19f8750cc6b7213fd783ff39c613e4ff805fb8f",
+    "bytes": 1764
+  },
+  "fala_saude.json": {
+    "sha256": "7ece3294bf6d3e00ca6a0b343ef4bb7b9b3c4e80288834a36cb6143e8d73fc6a",
+    "bytes": 1687
+  },
+  "identidades-compiladas.json": {
+    "sha256": "eeab5772861dca414b08a4bfc5c7a481d54a4df783f850d93b7d954adeb72888",
+    "bytes": 1038
+  },
+  "mapa_corporativo.json": {
+    "sha256": "3ddd4090bbcc9a8508666641daaa4881ca52433e7e867259f7e874665774df70",
+    "bytes": 1667
+  },
+  "mapa_saude.json": {
+    "sha256": "d90eb8d9ccc452ff81bd24bc641feb6eaa674c976f7cd0691395a4a0d7af6d83",
+    "bytes": 1677
+  },
+  "mapa_startup.json": {
+    "sha256": "51026f641d6c8b72143930fcbfff24ef7e3407bc412485788f8c4d643664ea1a",
+    "bytes": 1652
+  }
+}

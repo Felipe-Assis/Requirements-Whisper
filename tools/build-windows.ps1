@@ -61,6 +61,7 @@ try {
         }
         # So pastas do projeto (raiz ou game/); bibliotecas do motor ficam de fora da regra.
         $unwanted = @($entries -match '^[^/]+/(?:game/)?(?:tests|docs|tools|saves|dist|\.test-saves|\.git)/')
+        $unwanted += @($entries -match '^[^/]+/(?:[^/]+\.(?:png|md)|project\.json|Jogar\.cmd)$')
         if ($unwanted.Count -gt 0) {
             throw ('O pacote incluiu material fora da entrega: ' + (($unwanted | Select-Object -First 20) -join ', '))
         }

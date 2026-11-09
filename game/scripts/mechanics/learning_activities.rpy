@@ -98,6 +98,9 @@ init python:
             "total": len(idx),
             "primeira_cobertura": anterior["primeira_cobertura"] if anterior else cobertura,
         }
+        if hasattr(store, "universidade_registrar_operacao"):
+            universidade_registrar_operacao(current_route(), "planejamento", {
+                "plano": pid, "selecionados": sel, "cobertura": cobertura, "total": len(idx)})
         return {"cobertura": cobertura, "total": len(idx), "faltando": ", ".join(faltando)}
 
 

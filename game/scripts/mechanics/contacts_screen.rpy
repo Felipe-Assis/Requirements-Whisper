@@ -33,12 +33,14 @@ style contato_tile_text is nb_texto:
 screen contact_tile(cid):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
+        $ _maior = texto_maior_ativo()
         $ _disponivel = getattr(store, "disponivel_" + cid)
         $ _amizade = getattr(store, "amizade_" + cid)
         $ _nome = AMIGOS_DATA[cid]["name"]
         $ _desc = AMIGOS_DATA[cid]["desc"]
         button:
             style "contato_tile"
+            id ("contato_" + cid)
             alt (_nome if _disponivel else __("{nome}, indisponível agora").format(nome=_nome))
             if _disponivel:
                 hovered [SetVariable("selected_contact_description", "{b}%s{/b}\n%s" % (_nome, _desc))]
@@ -56,11 +58,11 @@ screen contact_tile(cid):
                     add ("%s portrait" % cid) at contact_icon xalign 0.5
                 else:
                     add ("%s portrait" % cid) at contact_icon, grayscale_icon xalign 0.5
-                text _nome style "contato_tile_text" bold True
+                text _nome style "contato_tile_text" size (28 if _maior else 22) bold True
                 if _disponivel:
-                    text _("Disponível") style "contato_tile_text" size 20
+                    text _("Disponível") style "contato_tile_text" size (24 if _maior else 20)
                 else:
-                    text _("Indisponível agora") style "contato_tile_text" size 20 color "#c0c8d0"
+                    text _("Indisponível agora") style "contato_tile_text" size (24 if _maior else 20) color "#c0c8d0"
                 hbox:
                     spacing 6
                     xalign 0.5
@@ -74,7 +76,7 @@ screen contact_tile(cid):
                         right_bar "#55606b"
                         thumb None
                         yalign 0.5
-                    text ("%d/10" % round(_amizade)) style "contato_tile_text" size 18 yalign 0.5
+                    text ("%d/10" % round(_amizade)) style "contato_tile_text" size (22 if _maior else 18) yalign 0.5
 
 
 screen contacts_screen():
@@ -82,10 +84,11 @@ screen contacts_screen():
     modal True
     zorder 110
 
-    $ ordem = route_contacts_order()
-    # 3 colunas para as rotas de 6 contatos; 5 para a saúde (10 contatos).
+    $ ordem = [cid for cid in route_contacts_order() if getattr(store, "contato_" + cid, False)]
+    $ maior = texto_maior_ativo()
     $ colunas = 3 if len(ordem) <= 6 else 5
-    $ largura = colunas * 210 + (colunas - 1) * 20
+    $ linhas = max(1, (len(ordem) + colunas - 1) // colunas)
+    $ largura = colunas * 210 + (colunas - 1) * 20 + 28
 
     key "game_menu" action Return()
 
@@ -94,6 +97,7 @@ screen contacts_screen():
     frame:
         style "nb_painel"
         align (0.5, 0.5)
+        ysize 1000
 
         vbox:
             spacing 18
@@ -104,25 +108,37 @@ screen contacts_screen():
                 text _("Contatos") style "nb_titulo" yalign 0.5
                 textbutton _("Fechar"):
                     style "nb_botao"
+                    text_size (32 if maior else 28)
                     xalign 1.0
                     id "contatos_fechar"
                     action Return()
 
-            hbox:
-                box_wrap True
-                spacing 20
-                box_wrap_spacing 20
+            viewport:
+                id "contatos_rolagem"
+                style_prefix "nb"
                 xsize largura
-                for cid in ordem:
-                    use contact_tile(cid)
+                ysize 550
+                mousewheel True
+                draggable True
+                pagekeys True
+                scrollbars "vertical"
+                vscrollbar_keyboard_focus True
+                grid colunas linhas:
+                    spacing 20
+                    xsize (largura - 28)
+                    for cid in ordem:
+                        use contact_tile(cid)
+                    for vazio in range(colunas * linhas - len(ordem)):
+                        null width 210
 
             frame:
                 style "nb_cartao"
-                ysize 110
+                ysize 150
                 if selected_contact_description:
-                    text "[selected_contact_description]" style "nb_texto" size 22
+                    text "[selected_contact_description]" style "nb_texto" size (28 if maior else 22)
                 else:
-                    text _("Escolha alguém disponível para conversar. Quem está indisponível não pode receber mensagem agora.") style "nb_texto" size 22 color "#c0c8d0"
+                    text _("Escolha alguém disponível para conversar. Quem está indisponível não pode receber mensagem agora.") style "nb_texto" size (28 if maior else 22) color "#c0c8d0"
 
-            text _("Setas escolhem, Enter abre a conversa, Esc fecha."):
+            text _("Setas escolhem · Enter conversa · PgUp/PgDn rolam · Esc fecha."):
                 style "nb_dica"
+                size (26 if maior else 22)

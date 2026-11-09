@@ -31,7 +31,8 @@ testsuite correspondencia:
         assert eval notebook_mensagens() == []
         $ registros.add("st_reg_mvp")
         assert eval [m["id"] for m in notebook_mensagens()] == ["st_msg_beta"]
-        assert eval [d["id"] for d in notebook_documentos()] == ["st_doc_beta"]
+        assert eval [d["id"] for d in notebook_documentos()] == ["st_doc_beta", "startup_doc_entrega"]
+        assert eval notebook_documento("startup_doc_entrega")["estado"] == projeto_status_texto("nao_avaliado")
         assert eval notebook_mensagens("corporativo") == []
 
     testcase ler_so_recebida_sem_recompensa:
@@ -43,6 +44,20 @@ testsuite correspondencia:
         assert eval notebook_ler_mensagem("st_msg_beta")
         assert eval notebook_mensagens_lidas == {"st_msg_beta"}
         assert eval notebook_antes == (dict(aprendizagem), set(registros), amizade_st_mentora, energia_semana)
+
+    testcase agenda_mensagem_e_documento_leem_o_mesmo_acordo:
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", "aula")
+        $ agenda_confirmar(3)
+        $ agenda_liberar(3, "quinta")
+        $ notebook_agenda_doc = notebook_documento("agenda_startup_3")
+        $ notebook_agenda_msgs = [m for m in notebook_mensagens() if m.get("anexo_id") == "agenda_startup_3"]
+        assert eval len(notebook_agenda_msgs) == 1
+        assert eval notebook_agenda_doc["corpo"] in notebook_agenda_msgs[0]["corpo"]
+        assert eval agenda_pendente(3) and agenda_estado(3)["acordo"] == {"quinta": "aula"}
+        $ chosen_job = "corporativo"
+        assert eval notebook_documento("agenda_startup_3") is None
+        assert eval not any(m.get("anexo_id") == "agenda_startup_3" for m in notebook_mensagens())
 
     testcase save_antigo_nao_inventa_oficina:
         $ contato_st_mentora = True

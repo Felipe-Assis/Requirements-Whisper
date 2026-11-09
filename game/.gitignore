@@ -242,7 +242,12 @@ traceback.txt
 renpy.log
 
 # Translations and caches
-tl/
+# Fontes de tradução versionados; compilados e caches continuam ignorados.
+tl/*
+!tl/english/
+tl/english/**
+!tl/english/**/
+!tl/english/**/*.rpy
 *.rpa
 *.rpo
 

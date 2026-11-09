@@ -18,16 +18,19 @@ init python:
         d = im_dados(semana, rota)
         if not d:
             return []
-        reg = im_registro_semana(semana, rota, criar=False)
+        # O total semanal também inclui outras noites; a janela é deste bloco.
+        reg = im_registro_bloco(semana, rota, criar=False)
         inicio = d["inicio"]
         if reg and reg.get("bloco") and semana == store.im_semana_atual and im_rota(rota) == current_route():
             inicio = _im_hm(_im_minutos_do_dia(store.im_fim) - reg["bloco"])
         inicio = im_hora_texto(inicio)
         fim = im_hora_texto(store.im_fim)
+        acoes = {op["acao"] for op in im_opcoes(semana, todas=True, rota=rota)
+                 if op["poi"] == "campus_sala"}
         return [{"acao": acao, "titulo": __(IM_ACOES[acao]["nome"]),
                  "janela": inicio + "–" + fim, "minutos": IM_ACOES[acao]["min"],
                  "feita": im_ja_feita(semana, acao, "campus_sala", "campus_sala", rota)}
-                for acao in ("aula", "grupo")]
+                for acao in ("aula", "grupo") if acao in acoes]
 
     def mundo_progresso():
         feitos, total = registros_contagem()

@@ -1,0 +1,199 @@
+{
+  "tipo": "Capturas do motor em fixtures reproduzíveis; não são uma partida humana.",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "capturas": [
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_saude_npc_recepcao_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "551b1dbd5c04da5af123a387829837e34326975dd5e4120576f59c87257057af"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_saude_npc_ivo_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "771364a83f95fb064edfa271da195ff835cfa7659133652ea3e27565249e8989"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_saude_npc_celia_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "10028b8a2262849e330ec4823da530f60608e647b407d2f6faa4136dff2c2047"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_st_npc_joana_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "2bfdef02964099dfd0921d28af3f89427f34394336140ea089e5903badca57b8"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_st_npc_rayane_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "1d6b3a90b30d7d040db73c6b269a75269b4081344d63c5730ee362f3a5fb5783"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/encontro_st_npc_italo_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "ab1ec455cacd78747fd8f871341d48589caf78729c50fa8dd78e738452e0c7a8"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/agenda_planejada_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "4a1b665f7ec7276ab3e343fc24e74ee69d27d2db9896355103fa87005dac0316"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/entrega_saude_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "e30288b72220e5cf89c97c2a545aa6f817e28eb06e8417be66428f598a6fc675"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/entrega_startup_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "fdae41eb4b4c0f851c38a32902b7572e05dcea9f194a31ff91896fc4f30fbaba"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/entrega_corporativo_maior.png",
+      "ciclo": "ciclo9",
+      "sha256": "a99422451a38de67141d5d4fcee8bd5ee28f10744d2e7083580636b5f1d1358a"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_campus_positive_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "9b94bcee1e276bc2066d159fa2b5e2de931a6ea67838740d77f5c296b5bda4fd"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_casa_neutral_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "c26e4c9d1cbf4577b92666299dabe43df6254044bd145b235df09e4175d48e91"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_passeio_neutral_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "ca9073d816732d2241fb20631e752ab8aa82acd7ac1114aa3aefea4534899384"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_chuva_thinking_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "b1af776809fc6980171cb3f4a17d33f28bc51979d346270b1aa0cccdc7c62924"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_celebracao_positive_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "14658d65d6ccfd9105d16e17357e1683302001bbe860a9a8b27d57924aaa7c1a"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_caderno_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "e2b41bf656187e8bf42d0a1289685bda7555ab5a08f53feb958f143befdd58fe"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/faculdade_hierarquia_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "c4ed1bda06cb1521658e08091e181fad0dbc16d1c74f89667447d32bb304f340"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/faculdade_criterio_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "3dd0b4c1167035836305f765673fb3b052e4bb863290c2d6e90cf60a6f52e9f1"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/faculdade_capacidade_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "d1fc0234777eb79b53a7a056aecd1fd6f559bd6e39aca1d80a63a2467b73ac92"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/mapa_casa_joice_startup_9h.png",
+      "ciclo": "ciclo12",
+      "sha256": "be9dde6d638b91b60ad84b378459ed34c38e83a8c490ae37471cf17fcb69081c"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/mapa_casa_joice_startup_15h.png",
+      "ciclo": "ciclo12",
+      "sha256": "39dd9e1c873227cbe8007cce1cd06f93b5ae9ceb4b53c0f88bf2a1a4254b2428"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/mapa_casa_joice_startup_19h.png",
+      "ciclo": "ciclo12",
+      "sha256": "ce77bfc95ba5d0fb9e0431384405f3558a8da0762934d09fc45cf3981b615ed5"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_previa_saude_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "341581b30754e321832f283b0efc7237903ba62772c818b2f27dbb1c150108cd"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_previa_startup_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "7d893d9303dba2d609e819c2778e3d78f4acd4e8e54a2347864a6be1fabef9e8"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_previa_corporativo_maior.png",
+      "ciclo": "ciclo12",
+      "sha256": "495765adc252fdbf73dec3e344af3b25395dcdec850ea99e31c9ac8cdd14aa79"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/harmonizacao_trio_original_neutral_claro.png",
+      "ciclo": "ciclo14",
+      "sha256": "50245878899b252955a04819bcf79d12d6cb18a1f0263fb72fd7c6671f6df14b"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/harmonizacao_trio_alternativa_thinking_escuro.png",
+      "ciclo": "ciclo14",
+      "sha256": "90bd10cb08f8abf96a76fa6fd316f010a597778abae39558accc0f100816d30b"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/harmonizacao_contatos_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "26a1e403f19fcc467c41b53ac0775532e94496aa2965784bdc8113c7fc657596"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/contatos_completos_saude_maior.png",
+      "ciclo": "contatos-final",
+      "sha256": "b36d44d1664ccabac796a6dc76c4f66f7f4031aa5fdbdc34e298c713a4e3d4f7"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/contatos_completos_startup_maior.png",
+      "ciclo": "contatos-final",
+      "sha256": "69408b0c280af451294322ab92d727e5b488c4e424cd13b772863887df24b6a2"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/contatos_completos_corporativo_maior.png",
+      "ciclo": "contatos-final",
+      "sha256": "64b29f0647e0f3715155300c883adb60b8995fb8d9634831fca5b3fd8ec81059"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/contatos_so_joice_startup_maior.png",
+      "ciclo": "contatos-final",
+      "sha256": "210313bbf42689aefec08623bf739684107f0a1178de5e1c13240a47d2cb7d36"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/contatos_fim_saude_maior.png",
+      "ciclo": "contatos-final",
+      "sha256": "0f922024e0764779f6f5fa38c23e38ea2860342494f2b3160c2c0c3f7988421f"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/faculdade_capacidade_excedente_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "c043a47dcb428d059bb28c59d1f017d8002014e2426d2572d778f1531c47b08d"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_casa_props_dia_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "263ff62dfe7280a35f2a89860fc4f2109a753ef61db42aa493007d6b87628fc7"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_casa_props_noite_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "26695e762a9067d8e056195a53dafc3ca96eabb927c6b98f03848dba3513849f"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_casa_referencias_chuva_maior.png",
+      "ciclo": "ciclo14",
+      "sha256": "12ae39a7409cbd27ce276546b14936582704ed0d3f9d6c8c71a3c09808ddf85e"
+    },
+    {
+      "arquivo": "docs/validacao/capturas/continuidade/joice_mensagem_abertura.png",
+      "ciclo": "ciclo15",
+      "sha256": "f6a08c2c82ccc03ffe6d1dcd21f5aa27c9bcfe4853d58914803d75c98529c20f"
+    }
+  ]
+}

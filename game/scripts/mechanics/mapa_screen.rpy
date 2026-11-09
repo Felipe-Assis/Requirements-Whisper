@@ -107,6 +107,12 @@ init python:
             return {"x": x, "y": y, "w": w, "h": int(ih * z), "img": img, "zoom": z}
         return {"x": x, "y": y, "w": w, "h": int(w * 0.45), "img": None, "zoom": 1.0}
 
+    def _im_rotulo_lugar(lid, cx):
+        L = MAPA_LUGARES[lid]
+        dx, dy = L.get("rotulo_deslocamento", (0, 0))
+        s = _im_escala()
+        return __(L.get("rotulo", L["nome"])), (cx["x"] + int(dx * s), cx["y"] + 4 + int(dy * s))
+
     def _im_pos_balao(cx, lado, n_linhas, expandido):
         """
         Posição, âncora do balão e posição relativa da ponta, a partir do lado
@@ -552,9 +558,12 @@ screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
                     if not cx["img"]:
                         add Solid("#3c4b57")
                     use im_lugar_desenho(lg)
-            # Nome embaixo do lote (só com a arte; o retângulo já tem o nome).
+        # Nomes depois dos prédios: a arte vizinha não pode cobrir o texto.
+        for lg in est["focaveis"]:
+            $ cx = lg["cx"]
             if cx["img"]:
-                text lg["nome"] style "im_nome_lugar" pos (cx["x"], cx["y"] + 4) xanchor 0.5
+                $ nome_lugar, pos_nome = _im_rotulo_lugar(lg["id"], cx)
+                text nome_lugar style "im_nome_lugar" pos pos_nome xanchor 0.5
 
         # Marcador "Você".
         if desl is not None and desl.get("marcador") and desl["de"] in est["lugares"] and desl["para"] in est["lugares"]:

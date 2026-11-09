@@ -198,3 +198,11 @@ init 3 python:
          "title": _("Clube das Testers"),
          "desc": _("Concluiu os cinco encontros do clube de testers com a Lorena e a Bia.")},
     ]
+
+# Retornos opcionais durante a observação; presença inicial é obrigatória.
+init 4 python:
+    ROUTES["startup"]["retornos_pessoas"] = {
+        6: {"cafe": ['st_npc_italo']},
+        7: {"bandejao": ['st_npc_italo']},
+        8: {"bandejao": ['st_npc_italo']},
+    }

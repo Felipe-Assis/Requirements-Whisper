@@ -28,3 +28,9 @@ Usar nomes reais das rotas e NPCs. Não anunciar testes, integração bancária,
 As bancadas mantêm os controles e a evidência em áreas com rolagem própria. Saúde usa três colunas: sequência e casos, ficha fictícia e rastro do ensaio. Farol mantém operações à esquerda e o painel SGC à direita, com seleção de chamado e alternância entre gestão e consulta pública. O rodapé de retorno fica fora dessas rolagens. A folha clara e os botões `nb_*` continuam como fontes de contraste e foco; a fonte maior usa 34 px no conteúdo funcional.
 
 Inspecionar capturas reais em 1920×1080 e fonte maior, além de mouse/teclado. Confirmar nomes inteiros, leitura, foco, rolagem, retorno à cena, estado após salvar/carregar e alinhamento dos objetos. O verificador de frontend HTML não valida screens Ren’Py; lint também não comprova legibilidade.
+
+## Agenda e autoria dos estilos
+
+O calendário do campus usa duas páginas de papel, uma por noite disponível, com régua derivada da janela real da agenda (normalmente 18h30–20h). A extensão do bloco representa duração reservada, nunca presença nem tempo já gasto. Reserva, última combinação com a mentoria e presença são informações distintas. O rodapé de retorno permanece acessível fora da rolagem.
+
+Os estilos em `game/scripts/mechanics/notebook_screen.rpy` são a fonte de papel, tinta, títulos, foco e rolagem (`nb_documento*`, `nb_botao*`, `nb_vscrollbar`). A agenda e o painel de entrega herdam esses estilos. A faixa de duração usa as cores do produto já estabelecidas acima; não cria um segundo calendário nem relógio.

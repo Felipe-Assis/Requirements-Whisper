@@ -621,6 +621,8 @@ init 999 python in autopiloto:
         elif renpy.get_screen("interior_observar"):
             _tela("interior_observar")
             valor = "seguir"
+        elif renpy.get_screen("projeto_painel"):
+            _tela("projeto_painel")
         elif renpy.get_screen("sa_oficina_cadastro_tela"):
             # O percurso cobre o retorno pendente. Os ensaios completos são
             # exercitados nas suítes próprias, sem fabricar evidências aqui.
@@ -634,6 +636,30 @@ init 999 python in autopiloto:
         elif renpy.get_screen("co_oficina_farol"):
             _tela("co_oficina_farol")
             valor = "pendente"
+        elif renpy.get_screen("joice_caderno"):
+            _tela("joice_caderno")
+        elif renpy.get_screen("joice_previa_projeto"):
+            _tela("joice_previa_projeto")
+            previa = renpy.get_screen("joice_previa_projeto").scope.get("recorte")
+            valor = False if ap.modo == "ultima" else bool(store.joice_previa_confirmar(previa))
+        elif renpy.get_screen("universidade_aula"):
+            _tela("universidade_aula")
+            valor = "adiada"
+        elif renpy.get_screen("universidade_apoio"):
+            _tela("universidade_apoio")
+            renpy.hide_screen("universidade_apoio")
+            valor = None
+        elif renpy.get_screen("agenda_semanal"):
+            agenda_chamada = renpy.get_screen("agenda_semanal").scope.get("fechar_com_return", False)
+            _tela("agenda_semanal")
+            if agenda_chamada:
+                renpy.end_interaction(True)
+            else:
+                renpy.hide_screen("agenda_semanal")
+            valor = None
+        elif renpy.get_screen("im_noite_escolha"):
+            _tela("im_noite_escolha")
+            valor = "encerrar"
         elif renpy.get_screen("im_abertura_cartao"):
             _tela("im_abertura_cartao")
             valor = "pular" if ap.mapa == "pular" else "mapa"

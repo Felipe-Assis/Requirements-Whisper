@@ -48,7 +48,7 @@ label scene_8_cafe_informal:
         "Conto um perrengue engraçado que vivi em outro estágio.":
             $ add_friendship_point("developer_test", 1)
             show developer_test enthusiastic at right_zoom
-            developer_test "Hahaha, todo dev já passou por isso! Um dia deletei a base de dados de teste achando que era produção!"
+            developer_test "Um dia rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
             show developer_coding neutral at left_zoom
             developer_coding "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!"
 

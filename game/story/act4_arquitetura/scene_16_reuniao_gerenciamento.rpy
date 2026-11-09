@@ -59,7 +59,7 @@ label scene_16_reuniao_gerenciamento:
         "Ainda está sob controle, mas precisamos de atenção redobrada.":
             show developer_ai positive at left_zoom_2
             developer_ai "Se quiserem, posso ajudar automatizando alertas de progresso ou pendências."
-            show developer_management positive at left_zoom
+            show developer_management base_positive at left_zoom
             developer_management "Bom! Manter vigilância evita surpresas. Qualquer dúvida, tragam antes de virar urgência."
         "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time.":
             show developer_test enthusiastic at right_zoom2

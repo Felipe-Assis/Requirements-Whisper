@@ -114,8 +114,13 @@ init python:
         resultados = {caso: relatorio for caso, relatorio in store.sa_cadastro_resultados.items()
                       if sa_cadastro_evidencia_atual(relatorio)}
         resultados[caso_id] = sa_cadastro_executar(store.sa_cadastro_ordem, caso_id, sa_cadastro_provisorio_confirmado())
+        resultados[caso_id]["revisao"] = store.sa_cadastro_revisao
         store.sa_cadastro_resultados = resultados
         store.sa_cadastro_caso = caso_id
+        projeto_registrar_ensaio("saude")
+        if "universidade_registrar_operacao" in globals():
+            universidade_registrar_operacao("saude", "ensaio", {"caso": caso_id, "revisao": store.sa_cadastro_revisao,
+                "resultado": resultados[caso_id]["resultado"], "indevida": resultados[caso_id]["indevida"]})
         return True
 
     def sa_cadastro_pronto():

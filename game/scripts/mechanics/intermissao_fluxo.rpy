@@ -26,7 +26,10 @@ label im_intermissao(semana):
         return
     $ renpy.dynamic("im_musica_antes")
     $ im_musica_antes = renpy.music.get_playing()
+    if im_bloco_concluido(semana, "principal"):
+        return
     $ im_iniciar(semana)
+    $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)
         $ im_encerrar(semana)
@@ -38,6 +41,7 @@ label im_intermissao(semana):
         $ im_encerrar(semana)
         $ im_restaurar_musica(im_musica_antes)
         return
+    call joice_convite_legado(semana) from _joice_convite_legado
     call expression im_label_abertura(semana) from _im_abertura_conteudo
     $ im_avisar_novos(semana)
 
@@ -86,7 +90,11 @@ label im_executar(semana, valor):
     $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
+    call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
+    call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ im_aplicar_recompensa(im_op)
+    if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
+        call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
     return
 
 
@@ -146,6 +154,7 @@ label im_trajeto_telas(desl):
 label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
+    call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
     $ renpy.force_autosave()

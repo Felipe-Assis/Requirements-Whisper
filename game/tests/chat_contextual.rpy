@@ -11,6 +11,7 @@ testsuite chat_contextual:
         pause until screen "say"
         $ chosen_job = "startup"
         $ amigo_selecionado = "st_mentora"
+        $ contato_st_mentora = True
 
     after testcase:
         python hide:
@@ -73,6 +74,27 @@ testsuite chat_contextual:
         assert screen "chat_with_backend"
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
+
+    testcase marco_explicito_e_conhecimento_do_contato:
+        $ registros = set()
+        $ im_semana_atual = 8
+        assert eval chat_contexto_publico("st_mentora")["fatos"] == []
+        $ registrar("st_reg_elicitacao")
+        assert eval chat_contexto_publico("st_mentora")["marco"] == "st_reg_elicitacao"
+        $ contato_st_mobile = True
+        assert eval chat_contexto_publico("st_mobile")["fatos"] == []
+        assert eval chat_contexto_publico("co_mentora")["fatos"] == []
+        $ contato_st_mentora = False
+        assert eval chat_contexto_publico("st_mentora")["fatos"] == []
+
+    testcase acordo_confirmado_nao_vira_reserva_nova:
+        $ agenda_semanas = {"startup": {2: {"reservas": {"quinta": "aula"}, "acordo": {"terca": "grupo"}, "realizadas": {}, "pedido_quinta": True}}}
+        $ rw_chat_antes = dict(agenda_semanas["startup"][2]["acordo"])
+        assert eval chat_contexto_publico("st_mentora")["compromissos"] == [{"semana": 2, "noites": {"terca": "grupo"}}]
+        $ rw_chat_resposta = chat_resposta_local("st_mentora", "Como ficou a agenda?")
+        assert eval "confirmado" in rw_chat_resposta and "curso aberto" not in rw_chat_resposta
+        assert eval agenda_semanas["startup"][2]["acordo"] == rw_chat_antes
+        assert eval chat_contexto_publico("st_mobile")["compromissos"] == []
 
     testcase tags_completas_e_incompletas_sao_texto_literal:
         $ texto = "{b}oi{/b} [player_name] {color"

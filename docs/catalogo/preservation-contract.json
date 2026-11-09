@@ -265,7 +265,22 @@
     "game/images/evolucao/objetos/notebook.png": "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
     "game/images/evolucao/ui/dialogue_frame.png": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502",
     "game/images/mapa/cidade_noite.png": "784e76cb8ff5a8a26be43543e7b5220ee0c8c4c91127c296562702bb533d0103",
-    "game/images/mapa/cidade_tarde.png": "5326e39a45ccb5d6877c3f1f120813bd771c39e764587bb5a4ab7af265a40131"
+    "game/images/mapa/cidade_tarde.png": "5326e39a45ccb5d6877c3f1f120813bd771c39e764587bb5a4ab7af265a40131",
+    "game/images/evolucao/harmonizacao/bia_base_neutral.png": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774",
+    "game/images/evolucao/harmonizacao/bia_base_positive.png": "4bfd6638497e82b671185fc4007fa47bb7d6d97558f67b431254da321bd7d312",
+    "game/images/evolucao/harmonizacao/bia_base_thinking.png": "72c1483fea1b1cb1730c9ea16ace53a286084ffdfaff332a134a59d3319085af",
+    "game/images/evolucao/harmonizacao/bia_portrait.png": "635d3d20f63a298501adc5362484b411d28fb9e0e74ae795aa13925388f9f7c3",
+    "game/images/evolucao/harmonizacao/bia_retorno_neutral.png": "11673cf94b723ea640077e891c47c0d46e7b4716c127cba67d86df69f6daca7c",
+    "game/images/evolucao/harmonizacao/bia_retorno_positive.png": "634e5265b4cb6cb9535a8427890b03a48ed5266ee5b7c83840772c0742e3f612",
+    "game/images/evolucao/harmonizacao/bia_retorno_thinking.png": "26201cfb2afa92c112fe0dc7cf3b1b75ac0f3aac922c2992bc8be4fcafc81451",
+    "game/images/evolucao/harmonizacao/lorena_original_neutral.png": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
+    "game/images/evolucao/harmonizacao/lorena_original_positive.png": "9843346cc938c691f82e97b3cd20a3984e61058979b07550bfa4205cafd9b25a",
+    "game/images/evolucao/harmonizacao/lorena_original_serious.png": "9792178a604df3f9128ce336397ac8fb17c4daf084eda55429a98108b713497b",
+    "game/images/evolucao/harmonizacao/lorena_original_thinking.png": "dd9c86e234b16eb1fd285216f5d65e4ab3d832de79ef95a6d64a19cd7e378144",
+    "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a",
+    "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png": "dd0f4152199ab69b3c60af8a2c04928b8df9cdab9d849bb4abf889f22e199456",
+    "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png": "42ae8b7acde9f68c40073aefe57d730085ce3fd3e325a27c24bc738e5154e884",
+    "game/images/evolucao/harmonizacao/lorena_portrait.png": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c"
   },
   "alias_groups": [
     {
@@ -357,14 +372,23 @@
       ]
     },
     {
-      "path": "game/images/characters/st_qualidade/neutral.png",
+      "path": "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
       "tags": [
         "st_qualidade neutral",
-        "st_qualidade positive",
-        "st_qualidade enthusiastic",
         "st_qualidade confident",
         "st_qualidade concentrated"
-      ]
+      ],
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_path": "game/images/characters/st_qualidade/neutral.png"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_original_positive.png",
+      "tags": [
+        "st_qualidade positive",
+        "st_qualidade enthusiastic"
+      ],
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_path": "game/images/characters/st_qualidade/neutral.png"
     },
     {
       "path": "game/images/characters/st_ceo/neutral.png",
@@ -384,21 +408,32 @@
       ]
     },
     {
-      "path": "game/images/characters/st_estudante/neutral.png",
+      "path": "game/images/evolucao/harmonizacao/bia_base_neutral.png",
       "tags": [
         "st_estudante neutral",
-        "st_estudante positive",
-        "st_estudante enthusiastic",
         "st_estudante confident",
         "st_estudante concentrated"
-      ]
+      ],
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_path": "game/images/characters/st_estudante/neutral.png"
     },
     {
-      "path": "game/images/characters/st_estudante/thinking.png",
+      "path": "game/images/evolucao/harmonizacao/bia_base_positive.png",
+      "tags": [
+        "st_estudante positive",
+        "st_estudante enthusiastic"
+      ],
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_path": "game/images/characters/st_estudante/neutral.png"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_base_thinking.png",
       "tags": [
         "st_estudante thinking",
         "st_estudante serious"
-      ]
+      ],
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_path": "game/images/characters/st_estudante/thinking.png"
     },
     {
       "path": "game/images/characters/co_mentora/neutral.png",
@@ -852,15 +887,29 @@
     },
     "game/data/intermissoes_saude.rpy": {
       "original_sha256": "0d585f00c957bde5ca730b76a26146326bed9b66a5191f8d75fa037047b55780",
-      "reviewed_sha256": "e42096487a1a2dd085efc39743d39141107fa2589ad8452007647e4c90152b42",
-      "justification": "Variante noturna do mesmo POI ambulatório, sem mudar semana de abertura, local ou ações.",
-      "review_document": "docs/validacao/integracao-preservacao.md"
+      "reviewed_sha256": "93f995ad0a58340787c5b62a14494d7da8ece1389bb93c856f4b9539262eff19",
+      "justification": "Retornos opcionais de Ivo e Célia; conteúdo anterior preservado integralmente.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "e42096487a1a2dd085efc39743d39141107fa2589ad8452007647e4c90152b42",
+          "justification": "Variante noturna do mesmo POI ambulatório, sem mudar semana de abertura, local ou ações.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        }
+      ]
     },
     "game/data/intermissoes_startup.rpy": {
       "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
-      "reviewed_sha256": "6ffa0c23a4ee236eb2c890403b31ec9e94d78d0302fd88f35ce2ae1b2ee0ae85",
-      "justification": "Sala de vidro própria do segundo andar do casarão, com variante noturna; agenda e ações preservadas.",
-      "review_document": "docs/validacao/integracao-preservacao.md"
+      "reviewed_sha256": "84ace380ac331db863429d7edf95630f5f8157e2e5030cae740c0e306672e993",
+      "justification": "Retornos opcionais de Ítalo; conteúdo e clube anteriores preservados.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "6ffa0c23a4ee236eb2c890403b31ec9e94d78d0302fd88f35ce2ae1b2ee0ae85",
+          "justification": "Sala de vidro própria do segundo andar do casarão, com variante noturna; agenda e ações preservadas.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        }
+      ]
     },
     "game/data/intermissoes_corporativo.rpy": {
       "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
@@ -870,15 +919,105 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
-      "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
-      "review_document": "docs/validacao/evolucao-integrada.md"
+      "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
+      "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
+          "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
+          "review_document": "docs/validacao/evolucao-integrada.md"
+        }
+      ]
     },
     "game/data/items.rpy": {
       "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
       "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
       "justification": "Objetos detalhados em caminhos novos; aliases/inventário preservados, escala própria evita notebook no chão.",
       "review_document": "docs/validacao/evolucao-integrada.md"
+    },
+    "game/data/character_names.rpy": {
+      "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
+      "reviewed_sha256": "d454214596ce89ef0f470a506240964913acaf646b05148c1aaecc7ed30efc69",
+      "justification": "Nomes centralizados dos seis participantes antes somente por fala; definições antigas preservadas.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+    },
+    "game/data/characters.rpy": {
+      "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
+      "reviewed_sha256": "97b59fb9765c141f8672d1b9f8ae5338fe35aabc2e271f204967eddb5412c8fd",
+      "justification": "Acabamento de Bia e Lorena e expressões positivas próprias, com identidades, atributos e PNGs anteriores preservados.",
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "8a8f272963a47c2a41643ef690fef572dee183ad9259922820d4a858c92da957",
+          "justification": "Sprites e expressões dos seis participantes acrescentados sem substituir os anteriores.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        }
+      ]
+    },
+    "game/data/routes.rpy": {
+      "original_sha256": "3f78a015987420a668c96c8fe53e8384db85bdea0b0d938495bf838eefcd00b9",
+      "reviewed_sha256": "510690ea238368a1dc45e0fae15d447c9de3a0eb80d948fba44fbe5ce8d7f5ee",
+      "justification": "Avaliação técnica do projeto separada da amizade; identificadores e entradas preservados.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+    },
+    "game/story/intermissoes/startup/mentoria.rpy": {
+      "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
+      "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
+      "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+    },
+    "game/story/intermissoes/saude/mentoria_encontros.rpy": {
+      "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
+      "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
+      "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
+      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+    },
+    "game/data/friends_data.rpy": {
+      "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
+      "reviewed_sha256": "5d3ae53d95361667b9d8fea2770b91b580c83767f8f1254b23c6b568a78c78cd",
+      "justification": "Retratos atuais de Bia e Lorena nos mesmos contatos.",
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+    },
+    "game/data/mapa_cidade.rpy": {
+      "original_sha256": "1b7a84c59f8486f69412cbf3199c353b7c04f4a29e35519e74542e0a8edf48a3",
+      "reviewed_sha256": "078acce6bf8624727bf272e2321ec08d4e0e212c394075b05663ca1107590e58",
+      "justification": "Nomes curtos e deslocamento visual de três rótulos; posições e áreas de clique preservadas.",
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
     }
-  }
+  },
+  "previous_alias_reviews": [
+    {
+      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "groups": [
+        {
+          "path": "game/images/characters/st_qualidade/neutral.png",
+          "tags": [
+            "st_qualidade neutral",
+            "st_qualidade positive",
+            "st_qualidade enthusiastic",
+            "st_qualidade confident",
+            "st_qualidade concentrated"
+          ]
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "tags": [
+            "st_estudante neutral",
+            "st_estudante positive",
+            "st_estudante enthusiastic",
+            "st_estudante confident",
+            "st_estudante concentrated"
+          ]
+        },
+        {
+          "path": "game/images/characters/st_estudante/thinking.png",
+          "tags": [
+            "st_estudante thinking",
+            "st_estudante serious"
+          ]
+        }
+      ]
+    }
+  ]
 }

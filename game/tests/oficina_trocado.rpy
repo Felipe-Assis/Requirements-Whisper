@@ -127,17 +127,22 @@ testsuite oficina_trocado:
         $ st_gastos_ensaiar()
         $ st_gastos_patch("confirmar")
         $ st_gastos_ensaiar()
-        $ rw_antes = repr(st_oficina_gastos)
+        assert eval st_gastos_pronto()
+        $ rw_trocado_layout_antes = st_gastos_relatorio()
         $ rw_acao_resultado = st_interface_colocar("acoes", 0)
         assert eval rw_acao_resultado
         assert eval st_interface_ordem == ["acoes", "lancamentos", "total"]
+        # Outra composição é outra revisão: conserva dados, mas exige novo ensaio.
+        assert eval st_oficina_gastos == dict(rw_trocado_layout_antes, revisao=rw_trocado_layout_antes["revisao"] + 1, testes={}, concluido=False)
+        assert eval not st_gastos_pronto()
+        $ rw_trocado_layout_depois = st_gastos_relatorio()
         $ rw_acao_resultado = not st_interface_colocar("total", True)
         assert eval rw_acao_resultado
         $ rw_acao_resultado = not st_interface_colocar("total", 3)
         assert eval rw_acao_resultado
         $ rw_acao_resultado = not st_interface_colocar("outro", 0)
         assert eval rw_acao_resultado
-        assert eval repr(st_oficina_gastos) == rw_antes
+        assert eval st_oficina_gastos == rw_trocado_layout_depois
         run Jump("rw_teste_trocado_layout_save")
         advance until "Layout Trocado pronto para salvar."
         run FileSave("rw_trocado_layout", confirm=False)
@@ -146,6 +151,7 @@ testsuite oficina_trocado:
         run FileLoad("rw_trocado_layout", confirm=False)
         pause until screen "say"
         assert eval st_interface_ordem == ["acoes", "lancamentos", "total"]
+        assert eval st_oficina_gastos == rw_trocado_layout_depois
 
     testcase pendente_e_repeticao_retornam_sem_recompensa:
         $ rw_antes = (amizade_st_mobile, amizade_st_qualidade, dict(aprendizagem), st_final_grade())

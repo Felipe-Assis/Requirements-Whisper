@@ -230,7 +230,7 @@ label im_startup_s1_conversar_st_ceo:
     show st_ceo thinking at center_zoom
     st_ceo "Sabe meu primeiro investidor? Disse não em quatro minutos. Cronometrados."
     st_ceo "Ele fez uma pergunta só: quem voltava a usar o app. Eu fiquei olhando para ele, sorrindo, sem número nenhum."
-    show st_ceo neutral at center_zoom
+    show st_ceo base_positive at center_zoom
     st_ceo "Ele perguntou quem voltava a usar. Eu não sabia. Nunca mais vou não saber!"
     "{i}Ele volta para os vasos e recomeça do início. Desta vez, a parte da moeda dura um pouco mais.{/i}"
     hide st_ceo

@@ -61,7 +61,7 @@ label im_corporativo_s5_conversar_co_supervisora:
     co_supervisora "Vinte e oito segundos. Passou de vinte, tem que reescrever."
     co_supervisora "Neusa, corta o \"prezado colaborador\". Ninguém fala assim com a fila cheia."
     "{i}A Neusa risca a linha. Você lê de novo. Dezenove segundos.{/i}"
-    show co_supervisora neutral at center_zoom
+    show co_supervisora base_positive at center_zoom
     co_supervisora "Agora sim. Modelo bom cabe numa respiração. O resto é romance."
     hide co_supervisora
     with dissolve
@@ -153,7 +153,7 @@ label im_corporativo_s5_conversar_co_legado:
         co_legado "Escrever um documento gigante? Ninguém lê. Gravar vídeo? Ninguém acha depois."
         co_legado "Ainda não sei o jeito certo. Mas sei que não dá para deixar para fevereiro."
     "{i}Ele levanta uma caixa com a etiqueta \"SGC 2010\" e sopra a poeira da tampa.{/i}"
-    show co_legado arquivo_neutral at center_zoom
+    show co_legado arquivo_positive at center_zoom
     co_legado "Isso aí tem história. Tudo aqui tem. O problema é saber qual vale a pena contar primeiro."
     hide co_legado
     with dissolve

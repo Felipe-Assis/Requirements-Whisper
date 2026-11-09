@@ -52,7 +52,7 @@ label st_10_almoco:
                 "Davi, você usaria SMS banking hoje?":
                     $ add_friendship_point("st_mobile", 1)
                     st_mobile "Só se o meu celular virasse um tijolo. Mas pensa: rodava em qualquer aparelho, sem internet boa."
-                    st_mobile "É o que eu tento fazer no Trocado. Se roda no celular mais barato da loja, roda em qualquer um."
+                    st_mobile "É o que eu tento fazer no Trocado. Quero ver como ele se sai no aparelho mais simples, com a conexão falhando."
 
             if get_friendship_point("st_techlead") >= 4:
                 show st_techlead neutral at left_zoom

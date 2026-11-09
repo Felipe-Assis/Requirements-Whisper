@@ -102,6 +102,7 @@ label scene_1_quarto:
 #     $ advance_minutes(3)
 #     # ----------------------
 
+    call joice_apresentacao from _joice_antes_vagas
     "Após alguns minutos navegando pelos principais sites de recrutamento, três oportunidades chamam sua atenção:"
     with dissolve
     $ advance_minutes(4)

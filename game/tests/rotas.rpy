@@ -36,16 +36,27 @@ testsuite rotas:
         assert eval len(route_achievements(rota)) > 0
         assert eval all(("var" in a) != ("inv" in a) for a in route_achievements(rota))
         assert eval all(hasattr(store, a["var"]) for a in route_achievements(rota) if "var" in a)
-        assert eval route_final_grade(rota) in ("excelente", "bom", "ok")
+        assert eval route_final_grade(rota) in ("excelente", "bom", "ok", None)
 
     testcase final_saude_segue_scene_21:
         $ chosen_job = "saude"
-        assert eval route_final_grade() == "ok"
+        assert eval route_final_grade() is None
         python:
             for cid in DEVELOPERS:
                 setattr(store, "amizade_" + cid, 5.0)
-        assert eval route_final_grade() == "bom"
         $ inventario.extend(["selo_codigo_sem_bugs", "conquista_bug_vuln"])
+        assert eval route_final_grade() is None
+        $ sa_cadastro_aberta = True
+        $ sa_cadastro_ensaiar("nome_ausente")
+        $ projeto_publicar("saude")
+        assert eval route_final_grade() == "ok"
+        $ sa_cadastro_selecionar("gravar")
+        $ sa_cadastro_posicionar(2)
+        $ pistas_usadas.add("saude_p_cpf")
+        python:
+            for caso in SA_CADASTRO_CASOS:
+                sa_cadastro_ensaiar(caso)
+        $ projeto_publicar("saude")
         assert eval route_final_grade() == "excelente"
 
     testcase set_available_por_rota:

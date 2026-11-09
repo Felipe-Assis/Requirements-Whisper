@@ -1,0 +1,39 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.compatibilidade_base
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.3-integrada
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + compatibilidade_base
+[rpytest] [exc]     - base_mapa(rota='saude')
+[rpytest] [exc]     - base_mapa(rota='saude') (2.039 s)
+[rpytest] [exc]     - base_mapa(rota='startup')
+[rpytest] [exc]     - base_mapa(rota='startup') (1.726 s)
+[rpytest] [exc]     - base_mapa(rota='corporativo')
+[rpytest] [exc]     - base_mapa(rota='corporativo') (1.626 s)
+[rpytest] [exc]     - base_fala_paga
+[rpytest] [exc]     - base_fala_paga (1.894 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (8.818 s)
+[rpytest]   PASSED  compatibilidade_base - (7.574 s)
+[rpytest]     PASSED  base_mapa(rota='saude') - (2.039 s)
+[rpytest]     PASSED  base_mapa(rota='startup') - (1.726 s)
+[rpytest]     PASSED  base_mapa(rota='corporativo') - (1.626 s)
+[rpytest]     PASSED  base_fala_paga       - (1.894 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:    29 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |    27 skipped |     0 not run
+[rpytest] Test cases :   326 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |   322 skipped |     0 not run
+[rpytest] Test hooks :     9 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 8.823 s
+[rpytest] Status: PASSED 
+

@@ -1,0 +1,35 @@
+{
+  "continuidade-compat-base": {
+    "source_sha256": "635d7adf543f13b54b65c4bc0fd43e0fffe9ef537d244a2f137040c95627c8ef",
+    "rpyc_sha256": "ec362ed0f6da360f8c8e475f51d3943da4165b41ea6edb0584df5ef8069293ca",
+    "statements": [
+      {
+        "line": 55,
+        "name_version": 1185082018,
+        "name_serial": 7407
+      },
+      {
+        "line": 57,
+        "name_version": 1185082018,
+        "name_serial": 7409
+      }
+    ]
+  },
+  "continuidade-visual": {
+    "source_sha256": "635d7adf543f13b54b65c4bc0fd43e0fffe9ef537d244a2f137040c95627c8ef",
+    "rpyc_sha256": "c310297fcc6114b97ef4eb631a58dbca01bdaa41d5cab38bad7fdd366cd5e9bc",
+    "statements": [
+      {
+        "line": 55,
+        "name_version": 1184314669,
+        "name_serial": 7565
+      },
+      {
+        "line": 57,
+        "name_version": 1184314669,
+        "name_serial": 7567
+      }
+    ]
+  },
+  "method": "Leitura estática do slot 1 RPYC2 via struct+zlib+pickletools.genops, sem executar pickle nem importar o motor."
+}

@@ -59,7 +59,7 @@ label im_saude_s4_conversar_doutora_1:
         doutora_1 "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera."
     else:
         doutora_1 "Mas vocês me ouviram sem prometer nada no impulso. Isso já é mais do que eu costumo ter."
-    show doutora_1 retorno at right_zoom
+    show doutora_1 retorno_thinking at right_zoom
     doutora_1 "Já ouvi muito 'sim' de fornecedor. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."
     doutora_1 "Prefiro ouvir 'ainda não sei' a ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):
@@ -69,6 +69,7 @@ label im_saude_s4_conversar_doutora_1:
         "Comentar que copiar tudo à mão deve tomar muito tempo":
             doutora_1 "Duas horas toda sexta. Oito horas por mês em que eu não atendo ninguém."
             doutora_1 "Por isso eu pedi a integração. Não é capricho, é tempo de consulta."
+    show doutora_1 retorno_positive
     doutora_1 "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero ser a culpada pela sua fome."
     hide doutora_1
     with dissolve

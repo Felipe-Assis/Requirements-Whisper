@@ -894,7 +894,8 @@ screen preferences():
                     style_prefix "radio"
                     label _("Idioma")
                     textbutton _("Português") action Language(None)
-                    textbutton _("English") action Language("english")
+                    textbutton _("English (parcial)") action Language("english")
+                    text _("As três rotas ainda não foram revisadas em inglês.") size 22 xmaximum 410
 
                 ## Acessibilidade: o estado vem escrito no botão, não só na cor.
                 ## A explicação fica ao lado dos botões, visível sem rolar.
@@ -1465,13 +1466,19 @@ style notify_frame is empty
 style notify_text is gui_text
 
 style notify_frame:
-    ypos gui.notify_ypos
-
-    background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
-    padding gui.notify_frame_borders.padding
+    # O centro deixa livres a mochila/progresso à esquerda e o relógio à direita.
+    xalign 0.5
+    ypos 152
+    xmaximum 960
+    background Solid("#15363df2")
+    padding (26, 16)
 
 style notify_text:
     properties gui.text_properties("notify")
+    color "#fff6df"
+    size 26
+    textalign 0.5
+    xmaximum 908
 
 
 ## NVL screen ##################################################################
