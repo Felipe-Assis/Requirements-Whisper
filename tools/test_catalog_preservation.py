@@ -20,12 +20,22 @@ class CatalogPreservationTests(unittest.TestCase):
         SPEC.loader.exec_module(CHECKER)
         cls.contract = json.loads((REPO / "docs/catalogo/preservation-contract.json").read_text(encoding="utf-8"))
         cls.temp_root = Path("X:/dev-tmp/Requirements-Whisper/atlas-original/preservation-tests")
-        if not cls.temp_root.parent.is_dir():
+        if not Path("X:/").is_dir():
             raise RuntimeError("O X: precisa estar disponível para os temporários dos testes.")
-        cls.temp_root.mkdir(exist_ok=True)
+        cls.temp_root.mkdir(parents=True, exist_ok=True)
+        cls.addClassCleanup(cls.cleanup_temp_root)
+        cls.asset_temp = tempfile.TemporaryDirectory(prefix="assets-", dir=cls.temp_root)
+        cls.addClassCleanup(cls.asset_temp.cleanup)
+        cls.asset_root = Path(cls.asset_temp.name)
+        # A main fica no C: e as fixtures no X:. Copiar os assets uma vez
+        # permite reutilizá-los por hardlink entre casos no mesmo volume.
+        for relative in cls.contract["assets"]:
+            target = cls.asset_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / relative, target)
 
     @classmethod
-    def tearDownClass(cls):
+    def cleanup_temp_root(cls):
         if cls.temp_root.is_dir() and not any(cls.temp_root.iterdir()):
             cls.temp_root.rmdir()
 
@@ -45,7 +55,7 @@ class CatalogPreservationTests(unittest.TestCase):
         for relative in self.contract["assets"]:
             target = self.repo / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            os.link(REPO / relative, target)
+            os.link(self.asset_root / relative, target)
 
     def findings(self):
         return CHECKER.check_repository(self.repo)["findings"]
