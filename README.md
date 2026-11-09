@@ -1,5 +1,7 @@
 # The Requirements Whisperer
 
+**[Abrir o catálogo visual do jogo](docs/catalogo/index.html)** — apresentação offline das três rotas, mapa, NPCs, artes e mecânicas, com demonstrações documentais e critérios para preservar a experiência. [Como revisar e manter](docs/catalogo/LEIA-ME.md).
+
 Visual novel educacional (Ren'Py, PT-BR) desenvolvida na disciplina de Projeto de Jogos (UFRJ).
 Você é estagiário e passa 8 semanas vivendo o ciclo de vida de um software: requisitos, especificação,
 arquitetura, codificação, testes e implantação. As escolhas mexem nas amizades, nos registros do

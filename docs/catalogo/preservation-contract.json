@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
+  "description": "Sentinelas de preservacao do catalogo original. Novos commits sao permitidos; mudancas intencionais pedem revisao explicita dos documentos e deste contrato. O verificador nao atualiza referencias.",
+  "scope": "static_only",
+  "limitations": [
+    "Nao substitui RenPy lint, playtest, save/load real ou teste da API.",
+    "Presenca de declaracoes nao prova que o jogador consegue alcancar todos os caminhos.",
+    "Aliases do mesmo PNG nao representam arte nem roupa nova."
+  ],
+  "source_files": [
+    "game/data/backgrounds.rpy",
+    "game/data/character_names.rpy",
+    "game/data/characters.rpy",
+    "game/data/friends_data.rpy",
+    "game/data/intermissoes_corporativo.rpy",
+    "game/data/intermissoes_saude.rpy",
+    "game/data/intermissoes_startup.rpy",
+    "game/data/items.rpy",
+    "game/data/mapa_cidade.rpy",
+    "game/data/routes.rpy",
+    "game/logic/energia.rpy",
+    "game/logic/intermissao.rpy",
+    "game/logic/learning.rpy",
+    "game/python/chat_backend.rpy",
+    "game/script.rpy",
+    "game/scripts/mechanics/chat_screen.rpy",
+    "game/scripts/mechanics/contacts_screen.rpy",
+    "game/scripts/mechanics/intermissao_fluxo.rpy",
+    "game/scripts/mechanics/inventory_screen.rpy",
+    "game/scripts/mechanics/mapa_screen.rpy",
+    "game/scripts/mechanics/notebook_screen.rpy",
+    "game/story/act1_descoberta/scene_1_quarto.rpy",
+    "game/story/intermissoes/saude/mentoria_encontros.rpy",
+    "game/story/intermissoes/startup/mentoria.rpy",
+    "game/story/rota_corporativo/estado_corporativo.rpy",
+    "game/story/rota_corporativo/rota_corporativo.rpy",
+    "game/story/rota_startup/estado_startup.rpy",
+    "game/story/rota_startup/rota_startup.rpy"
+  ],
+  "documents": {
+    "docs/catalogo/visual-manifest.json": "69bc24beb9c25f37ca445675d86440534a2938abc1e7fb92eb3115f5104881f3",
+    "docs/catalogo/map-manifest.json": "ed2d00dd92cd7c2030fcb09c0779e27a6abe86e67aa222fa29b9b5cc5f3a44e1"
+  },
+  "assets": {
+    "game/audio/effects/ambiente_reuniao.ogg": "8eda93daef11f0a73f49c7fa7f3b27cb793ac525edc879bff583a8c5b15a0345",
+    "game/audio/effects/bus.ogg": "7697f286da73bd8520a6820d266fd3f5752ebb75affbb288fb5ad37fca70e42c",
+    "game/audio/effects/passos.ogg": "5cc1ed4c5b310a8b5c09e638245afed1f3b5ab6b47b7f195f31210851b84c43b",
+    "game/audio/effects/steps.ogg": "5cc1ed4c5b310a8b5c09e638245afed1f3b5ab6b47b7f195f31210851b84c43b",
+    "game/images/bg/central_atendimento_manha.png": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
+    "game/images/bg/central_atendimento_tarde.png": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
+    "game/images/bg/cozinha_noite.png": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+    "game/images/bg/demo_day_auditorio.png": "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea",
+    "game/images/bg/empresa_cafe_manha.png": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3",
+    "game/images/bg/empresa_cafe_tarde.png": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556",
+    "game/images/bg/empresa_exterior_manha.png": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
+    "game/images/bg/empresa_exterior_noite.png": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614",
+    "game/images/bg/escritorio_festa.png": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
+    "game/images/bg/escritorio_interior_festa.png": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+    "game/images/bg/escritorio_interior_manha.png": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+    "game/images/bg/escritorio_interior_noite.png": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d",
+    "game/images/bg/escritorio_interior_tarde.png": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+    "game/images/bg/escritorio_interior_vazio.png": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf",
+    "game/images/bg/escritorio_medica.png": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
+    "game/images/bg/fachada_instituto_tarde.png": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b",
+    "game/images/bg/quarto_manha.png": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
+    "game/images/bg/quarto_noite.png": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
+    "game/images/bg/refeitorio_tarde.png": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b",
+    "game/images/bg/sala_arquivo_tarde.png": "651365c8a60dacc7e74cab26594e20cd125e5660a2319a00e2a72801841e8a47",
+    "game/images/bg/sala_reunioes_manha.png": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
+    "game/images/bg/sala_reunioes_tarde.png": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
+    "game/images/bg/sala_servidores.png": "5ea60f07394358ce2b71f77317228cf8218e9c8d4244aad84b2b37d8af9d55ed",
+    "game/images/bg/startup_coworking_manha.png": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c",
+    "game/images/bg/startup_coworking_noite.png": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8",
+    "game/images/bg/startup_coworking_tarde.png": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+    "game/images/bg/startup_terraco_noite.png": "7938c9321537fcd5b9edddc20e7f4810af29e1e74df1de1f0cfeb9d4e3b13cce",
+    "game/images/bg/tela_conquistas.png": "d06451cb2aa6520dff2f9c6c4d31a4deebb7104bf365147c3b702f9d0a450302",
+    "game/images/bg/transicao_calcada.png": "e5205f5f9d9d23eeb457db9dc37061e7890702381c4ebc4b5e58dc45d2eedeaa",
+    "game/images/bg/transicao_campus.png": "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+    "game/images/bg/transicao_elevador.png": "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
+    "game/images/bg/transicao_escada.png": "b833e103e4866ef26b610a86b0699d70e765a8736efe2c1ecd7a860d876ea442",
+    "game/images/bg/transicao_metro.png": "fdcf2026a9d50d3ef3f6f0836f61ebbce0138c4cbbaca080c0fddaf24b961193",
+    "game/images/bg/transicao_onibus.png": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8",
+    "game/images/bg/transito_dia.png": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
+    "game/images/bg/transito_manha.png": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22",
+    "game/images/bg/transito_noite.png": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a",
+    "game/images/bg/transito_tarde.png": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec",
+    "game/images/characters/amigo/base.png": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+    "game/images/characters/amigo/portrait.png": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c",
+    "game/images/characters/co_dev/neutral.png": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712",
+    "game/images/characters/co_dev/portrait.png": "4cb8344ca0efe962936a84546e58687014023dfa6e17f3c6291a9a9135627118",
+    "game/images/characters/co_dev/serious.png": "aa0a7243ee1f47d59b83f12c066b056408847c7dbb35a16a62806b5593128dc6",
+    "game/images/characters/co_dev/thinking.png": "69edad16de760873a93337d26945e7539910f7299810670793e189e21d93252b",
+    "game/images/characters/co_legado/neutral.png": "7e9035bc18d178e00bde2f2101a84a62d680bf19e77285544b06a89d29cbc924",
+    "game/images/characters/co_legado/portrait.png": "9c6bd76a33779e46107a1d0d97ccd50a2c1652f18b1e3d9935f965ae7e8bbd32",
+    "game/images/characters/co_legado/serious.png": "a0d8a6bed6552ab8cf271d5256b493e4787ad5ea96550b5e08c47a0d7678f313",
+    "game/images/characters/co_legado/thinking.png": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f",
+    "game/images/characters/co_mentora/neutral.png": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286",
+    "game/images/characters/co_mentora/portrait.png": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814",
+    "game/images/characters/co_mentora/serious.png": "40a440a9f0fe265453c39f712537f8c26e64b94cfce0b988658e79cbe63fc29d",
+    "game/images/characters/co_mentora/thinking.png": "6d49e3479d086a4b8d11cbf0b481f85e647831e7f0ff377673aaf3e856c5e319",
+    "game/images/characters/co_qualidade/neutral.png": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+    "game/images/characters/co_qualidade/portrait.png": "fb4a2fa03b47bd0cc7be0bb20707b43eaad73357937cc4335e64932e99533796",
+    "game/images/characters/co_qualidade/serious.png": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc",
+    "game/images/characters/co_qualidade/thinking.png": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782",
+    "game/images/characters/co_solicitante/neutral.png": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+    "game/images/characters/co_solicitante/portrait.png": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+    "game/images/characters/co_solicitante/thinking.png": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+    "game/images/characters/co_supervisora/neutral.png": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+    "game/images/characters/co_supervisora/portrait.png": "dcbd4f080452f64f031e9c81107a6f4ea0cf5953f4671b1403774c0d3342ddbf",
+    "game/images/characters/co_supervisora/thinking.png": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
+    "game/images/characters/developer_ai/concentrated.png": "383b0b539a548b94ae6722c33903962fac228e67b8a3163176433e2aff8379df",
+    "game/images/characters/developer_ai/portrait.png": "7b028bed440bfb8c7e17e9ed674e34b6434136b8c6722745ccb557ecb3e19704",
+    "game/images/characters/developer_ai/positive.png": "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e",
+    "game/images/characters/developer_ai/thinking.png": "1a8fe512490014da94f4a212834775e5cccd86bb942ebc9079fad12f38a38f2b",
+    "game/images/characters/developer_coding/neutral.png": "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+    "game/images/characters/developer_coding/portrait.png": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929",
+    "game/images/characters/developer_coding/serious.png": "265cface91f822f76f6d8182089f146c78f000434993dc4ce85c9f92de39fd26",
+    "game/images/characters/developer_coding/thinking.png": "8c790a2e7c02eafcf952f6ee6829d6f25a789b928d269cbde86aaeedaef8d38f",
+    "game/images/characters/developer_management/portrait.png": "a0d64e4bcc9a9aac66fc74a576d22ae5b174c052e2b7135aecc554aadf173fc1",
+    "game/images/characters/developer_management/serious.png": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+    "game/images/characters/developer_management/thinking.png": "7a88eb1ffbb1ad0c4631b81d8e63c341b9e89c7714fe8f7670ff1cc6e950e777",
+    "game/images/characters/developer_project/confident.png": "5e4933ea70ad93b1ac2e029c78970faaa4cdd1870e7c8f7d359fe0acaac4155b",
+    "game/images/characters/developer_project/portrait.png": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a",
+    "game/images/characters/developer_project/serious.png": "2e7b57aae6a164c6adaebf10c678d33068de99777fa57c173cab7a3463274b5a",
+    "game/images/characters/developer_project/thinking.png": "330d65fe241363e4a3d2fc5d387f6db4d231175f77bffd70620218c25558172a",
+    "game/images/characters/developer_quality/portrait.png": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5",
+    "game/images/characters/developer_quality/positive.png": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+    "game/images/characters/developer_quality/serious.png": "244674b00b2bcdaf8f5e35d0a8719588225e9383b274fa671434f2687a2b2be8",
+    "game/images/characters/developer_quality/thinking.png": "e5d343a1ae222bef711446f5a4a372b8a20ff33284e8bcc19d7939fc099c2a16",
+    "game/images/characters/developer_requirements/enthusiastic.png": "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+    "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+    "game/images/characters/developer_requirements/portrait.png": "5846f5a36350c76a8e517ea6d522d8e1e95ba94c72de575b0c1d3f28b65c6b25",
+    "game/images/characters/developer_requirements/serious.png": "9748c58e7a47ebed57448acefd62c92f798ec32fb2d3bfa146d571fda06fb62a",
+    "game/images/characters/developer_requirements/thinking.png": "e5f5a85326789d542a0614bf3cc9bc293bc56a8e7645d255c2b21db2ab26bc98",
+    "game/images/characters/developer_security/portrait.png": "ffecb888f777d9312eaad025cc67f0e4290ab719ccc5b9984593d29b26dd7301",
+    "game/images/characters/developer_security/serious.png": "91fca18b9d4f377403211bdbe06113eb212ed4174969d96df51ccfac21a08f78",
+    "game/images/characters/developer_security/thinking.png": "8ced56e89ef09f7bd24569b86a67795c4acc8813d48666fc749b3f3e85c15c21",
+    "game/images/characters/developer_test/confident.png": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+    "game/images/characters/developer_test/enthusiastic.png": "74147a4ab4c29fe0c4ac37a248d426819cd313d060ef8e0c875bca98b200e006",
+    "game/images/characters/developer_test/portrait.png": "6b8d63d2757e731493e2b99ab9f5889f37439ebee0b93df00125951702129f18",
+    "game/images/characters/developer_test/serious.png": "99cbef64e7bd4d14288f84d9a0d94b0205d4b8dfde57e8c0ad01ffa618754c49",
+    "game/images/characters/developer_test/thinking.png": "9b576a4291442e71a9056ba13f6dbffd435a3b4ba9e48317fccc443d61b837ba",
+    "game/images/characters/doutora_1/neutral.png": "b581d167e2d06265341dbe191d191aa0c9879fa9131f7da38c613ff8889ece2e",
+    "game/images/characters/doutora_1/portrait.png": "197d724a5637eb00d2f075bda805f493afd47e1b48047cdacfa888d5937bb67e",
+    "game/images/characters/doutora_1/positive.png": "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+    "game/images/characters/doutora_1/serious.png": "435314497bedb6266cdebcec1eb35c2c54c50d5e9b39bf0082b5cb9b6a92b08f",
+    "game/images/characters/doutora_1/thinking.png": "a69c7a35bed54219731bf1924949332e83d1d01a2e2dd32fb32238c71277aa6c",
+    "game/images/characters/doutora_2/neutral.png": "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+    "game/images/characters/doutora_2/portrait.png": "90efa26e7525f31ac0816bdbbd7f98df83bb4fd39ca84241034368e6e8eb576b",
+    "game/images/characters/doutora_2/positive.png": "ae91801374ff92cf06b4a69aec5bb833044a5a3bed8479ffd55e8626c0c06696",
+    "game/images/characters/doutora_2/serious.png": "cc7b1f0aa0ecbdb5cbe1e8c3ebd40c6b825f5b723e1494413e03a163ea90d0b2",
+    "game/images/characters/doutora_2/thinking.png": "fbcc37014ef921ff63bcf367a808c9ca6b1e5d42ddd186007d2b4517b5b3bf68",
+    "game/images/characters/st_ceo/neutral.png": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+    "game/images/characters/st_ceo/portrait.png": "9beafc61370b52f3891e94ecd0bb99b3aa218604cc7c058a6b387c1f5744c0b8",
+    "game/images/characters/st_ceo/thinking.png": "3e1390f9ce998328a8b37a2eb68b460bfe6777ea4c2a99bca5f58602267ffcbb",
+    "game/images/characters/st_estudante/neutral.png": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4",
+    "game/images/characters/st_estudante/portrait.png": "de3753d74905244e891624ed31e7b879c349613b75314c9a8842b55a0ed5ccc2",
+    "game/images/characters/st_estudante/thinking.png": "6e24f2f1c7a058a009b1a9bec5535f4e91735c1246bd45725e74059c89012219",
+    "game/images/characters/st_mentora/neutral.png": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+    "game/images/characters/st_mentora/portrait.png": "e6ab64d818714c13dbf804f814784c13bba8d2a3a03ed4a5f840f5b17cfd822e",
+    "game/images/characters/st_mentora/serious.png": "554e82b49bbe6832abfa4e0369e0d4fddca109db87319afcedc293d4ddb7c489",
+    "game/images/characters/st_mentora/thinking.png": "a136078cce945b5cc6bfa7d44f40fce0ea1a4af691aea0cf3c32433f9958c2eb",
+    "game/images/characters/st_mobile/neutral.png": "bbe72116334beb2ac493f06fb0f530376135faceeae71759f5acae1dacda0263",
+    "game/images/characters/st_mobile/portrait.png": "1649dbb77bda7fec49451a107ba10d5e4c2323aa37c17f057d1ed16cbec81ccc",
+    "game/images/characters/st_mobile/serious.png": "6fdadb80e8a4f86340a8be9b27d6055c9d7aa394c94fb7915bb2bd7489174542",
+    "game/images/characters/st_mobile/thinking.png": "0690739649cdb21e082e6e558511b149d9b47ab8c3ed005bf120dc9f7e8c3b61",
+    "game/images/characters/st_qualidade/neutral.png": "583e845d5e616f7a5251289152c6893bc5eb99890b15029d568e08f5c8d5b280",
+    "game/images/characters/st_qualidade/portrait.png": "d392618e012209ff33b49bc3dc361249c01ea0df486e787e3cd6594cac75caa0",
+    "game/images/characters/st_qualidade/serious.png": "1ab98c1c2187bad81bc3100cef0156b043f53d077a1c46bcfa8f8d1050feaf7b",
+    "game/images/characters/st_qualidade/thinking.png": "7c34fb41b5e86ea86765781d98e8e963337b2fe5cd95f46f6fa1e801ea5d0a6f",
+    "game/images/characters/st_techlead/neutral.png": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+    "game/images/characters/st_techlead/portrait.png": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+    "game/images/characters/st_techlead/serious.png": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+    "game/images/characters/st_techlead/thinking.png": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+    "game/images/items/alarme.png": "d83ae8273760d7cc59bf2138b42b87db6ecb8c77268861d8e5b9fe80e8225ada",
+    "game/images/items/armario.png": "fa5196251cd6633d594806eef03000530367900d1badabeacbe38b77355c5b5e",
+    "game/images/items/bloco_de_notas.png": "ea79b2c52f1ac54600bfb2547dc54005d8e4b40bf8047260722282066293e6be",
+    "game/images/items/caneta.png": "ab597bfb0c4314cf317a60cab7cbdf14737ecb05414957a6b865dd3dd20d98c8",
+    "game/images/items/celular.png": "fd318829297422baccc92f18ba880f6ba1c9690b35f262887f44f217ed71c78e",
+    "game/images/items/clock.png": "df1db3d2f7cea09cd0ac3c5850f467f7e1d8f28b42eaa495458e647fe09c674b",
+    "game/images/items/garrafinha.png": "9b1474d091e5ca57b6192564b15df889d8356fc45561c20e655ccb090598d218",
+    "game/images/items/mochila.png": "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4",
+    "game/images/items/mochila_aberta_vazia.png": "0313d8699ee47656434b5731e014b8b1577a8ff29703dd9c42f86b55bd533bba",
+    "game/images/items/mochila_com_agua.png": "98907fdf394fe4ab85fb796dafcedaef075d3609280297b054a35a6af2cc8ffc",
+    "game/images/items/mochila_com_notebook.png": "fbe14e9beb6e6bdb24d145c1c59e01887bae2e667674cbd4a142fd0dc8ecccab",
+    "game/images/items/notebook_aberto.png": "e8a57acc8b78e23f221308f1fc22d334d524ead56cb0d1ea8181042190046287",
+    "game/images/items/notebook_fechado.png": "d7dfcfafbcb8aaa9edb7b5c4c5c8eb739ee73b18fefa1e16b014dc489b8b495d",
+    "game/images/mapa/cidade_base.png": "dcc33221104299a3fbc3884400e7f2f1123057dcc2923e4789254ff69835f71f",
+    "game/images/mapa/icones/cafe.png": "f8403a946c6eec519cf9f293876fe42645e4e4d3e480c5c7a9c88727002be52d",
+    "game/images/mapa/icones/celular.png": "9c998b3f7b307c8dc4ee517dac222c8fe0b7232db14c76cd6a82c9c42de50cbf",
+    "game/images/mapa/icones/conversando.png": "1a482db1fdbe264a2b72ba60dd9466e30e39ee9e909582e6c9ef426a21db01b4",
+    "game/images/mapa/icones/descansando.png": "664b6354b7653fe238a88134b12308ee97b22819a07eaaf3f4498a60600977c4",
+    "game/images/mapa/icones/estudando.png": "9688aa18fd49a3510a42279401f5799063af84994c05eed14fdbec863ff17286",
+    "game/images/mapa/icones/observando.png": "adad94d5e87517c03d28a942b7d3b8310a10a2aff71df96e413dca29e8bf644d",
+    "game/images/mapa/icones/programando.png": "8bf5fa697bf770a0e87c663569e4169ecc51a0b11a1f188676894d002fb219dd",
+    "game/images/mapa/icones/reuniao.png": "63fb1d21ae33ba569a0e4c520aa49c44d9da0091e24b7dfa8331ce39b7467964",
+    "game/images/mapa/lugares/aceleradora.png": "d2048dfe64b909c5a331de806056bcca00ca058543f0c8fcc38a8e485e3faa3a",
+    "game/images/mapa/lugares/aterro.png": "1816f304582b91ff814ea1dd1be4b2616ea2c8bb4c5ab7a28ce550c18df4617d",
+    "game/images/mapa/lugares/bandejao.png": "51e9744fbcc5e1160978f76a7a8d6895c4dd883df75fa0c1eea1d788d73f11e5",
+    "game/images/mapa/lugares/cafe_esquina.png": "594ce0969627da85c21bd8c56ba2a9afaa735428d4cecfe0896afbf34647cdb9",
+    "game/images/mapa/lugares/casarao.png": "5d64d091425e94e819d86aeb051634dca9ca277383554754efc7cb25f0627473",
+    "game/images/mapa/lugares/instituto.png": "df7e1856772198db08ac1f32e7f75435f6c0f947d158ea875ce47b1ce2695e1f",
+    "game/images/mapa/lugares/orla.png": "88195a6b28160dfa32f3288a1a288b0ddf44ee0ff80ec1e7118c62fc47e1c476",
+    "game/images/mapa/lugares/praca_campus.png": "ff19ae4876b9170d21acf23c149c32c0b364e371c3e83c9d3a5ce9e17e5a9905",
+    "game/images/mapa/lugares/predio_projeto.png": "dd1edbfbf370f674fdd95de2b4fc838ae8b990d146e8528a0769ae6365ecb5f6",
+    "game/images/mapa/lugares/republica.png": "44f615f94e8eda31174fc4745cbb04be2f54df79a766524a8202a368ec82cc84",
+    "game/images/mapa/lugares/subestacao.png": "f97abcddd3091e32a8af7ec8813a76167b39e822798fc21179305b2db65eb3e4",
+    "game/images/mapa/lugares/torre_vertice.png": "cbb42426eac90233d5af4a79f346c25219a011d37cdd3ecf05d16ea86ce0e409",
+    "game/images/mapa/voce.png": "29d644d1f98c38a18eb9f2c184449a9fd200b39f455f5b72e3c57595531d10e9"
+  },
+  "alias_groups": [
+    {
+      "path": "game/images/characters/developer_test/confident.png",
+      "tags": [
+        "developer_test confident",
+        "developer_test positive"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_coding/neutral.png",
+      "tags": [
+        "developer_coding neutral",
+        "developer_coding positive"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_management/thinking.png",
+      "tags": [
+        "developer_management thinking",
+        "developer_management positive",
+        "developer_management enthusiastic"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_requirements/enthusiastic.png",
+      "tags": [
+        "developer_requirements enthusiastic",
+        "developer_requirements positive"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_ai/positive.png",
+      "tags": [
+        "developer_ai positive",
+        "developer_ai enthusiastic"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_quality/positive.png",
+      "tags": [
+        "developer_quality positive",
+        "developer_quality enthusiastic"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_project/confident.png",
+      "tags": [
+        "developer_project confident",
+        "developer_project neutral",
+        "developer_project positive"
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_security/thinking.png",
+      "tags": [
+        "developer_security thinking",
+        "developer_security enthusiastic"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_mentora/neutral.png",
+      "tags": [
+        "st_mentora neutral",
+        "st_mentora positive",
+        "st_mentora enthusiastic",
+        "st_mentora confident",
+        "st_mentora concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "tags": [
+        "st_techlead neutral",
+        "st_techlead positive",
+        "st_techlead enthusiastic",
+        "st_techlead confident",
+        "st_techlead concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_mobile/neutral.png",
+      "tags": [
+        "st_mobile neutral",
+        "st_mobile positive",
+        "st_mobile enthusiastic",
+        "st_mobile confident",
+        "st_mobile concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_qualidade/neutral.png",
+      "tags": [
+        "st_qualidade neutral",
+        "st_qualidade positive",
+        "st_qualidade enthusiastic",
+        "st_qualidade confident",
+        "st_qualidade concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_ceo/neutral.png",
+      "tags": [
+        "st_ceo neutral",
+        "st_ceo positive",
+        "st_ceo enthusiastic",
+        "st_ceo confident",
+        "st_ceo concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_ceo/thinking.png",
+      "tags": [
+        "st_ceo thinking",
+        "st_ceo serious"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_estudante/neutral.png",
+      "tags": [
+        "st_estudante neutral",
+        "st_estudante positive",
+        "st_estudante enthusiastic",
+        "st_estudante confident",
+        "st_estudante concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/st_estudante/thinking.png",
+      "tags": [
+        "st_estudante thinking",
+        "st_estudante serious"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_mentora/neutral.png",
+      "tags": [
+        "co_mentora neutral",
+        "co_mentora positive",
+        "co_mentora enthusiastic",
+        "co_mentora confident",
+        "co_mentora concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_legado/neutral.png",
+      "tags": [
+        "co_legado neutral",
+        "co_legado positive",
+        "co_legado enthusiastic",
+        "co_legado confident",
+        "co_legado concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_dev/neutral.png",
+      "tags": [
+        "co_dev neutral",
+        "co_dev positive",
+        "co_dev enthusiastic",
+        "co_dev confident",
+        "co_dev concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "tags": [
+        "co_qualidade neutral",
+        "co_qualidade positive",
+        "co_qualidade enthusiastic",
+        "co_qualidade confident",
+        "co_qualidade concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_supervisora/neutral.png",
+      "tags": [
+        "co_supervisora neutral",
+        "co_supervisora positive",
+        "co_supervisora enthusiastic",
+        "co_supervisora confident",
+        "co_supervisora concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_supervisora/thinking.png",
+      "tags": [
+        "co_supervisora thinking",
+        "co_supervisora serious"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "tags": [
+        "co_solicitante neutral",
+        "co_solicitante positive",
+        "co_solicitante enthusiastic",
+        "co_solicitante confident",
+        "co_solicitante concentrated"
+      ]
+    },
+    {
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "tags": [
+        "co_solicitante thinking",
+        "co_solicitante serious"
+      ]
+    }
+  ],
+  "text_rules": [
+    {
+      "id": "entry.intro",
+      "path": "game/script.rpy",
+      "description": "O novo jogo precisa chamar a introducao antes de entrar numa rota.",
+      "patterns": [
+        "^\\s*call scene_1_quarto\\b"
+      ],
+      "scope": "label start:",
+      "first_transfer": [
+        "call",
+        "scene_1_quarto"
+      ]
+    },
+    {
+      "id": "entry.startup",
+      "path": "game/script.rpy",
+      "description": "A escolha precisa continuar ligada a sua rota.",
+      "patterns": [
+        "(?:if|elif) chosen_job == \"startup\":\\s*call rota_startup\\b"
+      ],
+      "scope": "label start:"
+    },
+    {
+      "id": "entry.corporativo",
+      "path": "game/script.rpy",
+      "description": "A escolha precisa continuar ligada a sua rota.",
+      "patterns": [
+        "(?:if|elif) chosen_job == \"corporativo\":\\s*call rota_corporativo\\b"
+      ],
+      "scope": "label start:"
+    },
+    {
+      "id": "intro.inventory",
+      "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "description": "A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.",
+      "patterns": [
+        "show screen inventory_button",
+        "jump scene_2_escritorio",
+        "chosen_job = \"saude\"",
+        "chosen_job = \"startup\"",
+        "chosen_job = \"corporativo\"",
+        "add_to_inventory\\(\"notebook\"\\)",
+        "add_to_inventory\\(\"celular\"\\)",
+        "add_to_inventory\\(\"bloco_de_notas\"\\)",
+        "add_to_inventory\\(\"caneta\"\\)",
+        "add_to_inventory\\(\"mochila\"\\)",
+        "add_to_inventory\\(\"garrafinha\"\\)"
+      ],
+      "scope": "label scene_1_quarto:"
+    },
+    {
+      "id": "inventory.hover",
+      "path": "game/scripts/mechanics/inventory_screen.rpy",
+      "description": "O botao da mochila precisa manter PNG normal, PNG aberta ao foco e acesso ao inventario.",
+      "patterns": [
+        "idle \"item mochila_idle\"",
+        "hover \"item mochila_aberta_vazia_idle\"",
+        "action ShowMenu\\(\"inventory_screen\"\\)",
+        "xpos 30\\b",
+        "ypos 30\\b",
+        "focus_mask True"
+      ],
+      "scope": "screen inventory_button():"
+    },
+    {
+      "id": "inventory.phone",
+      "path": "game/scripts/mechanics/inventory_screen.rpy",
+      "description": "Celular precisa abrir contatos e notebook precisa abrir os registros.",
+      "patterns": [
+        "if item_id == \"celular\":\\s*action .*Show\\(\"contacts_screen\"\\)",
+        "elif item_id == \"notebook\":\\s*action .*Show\\(\"notebook_registros\"\\)"
+      ],
+      "scope": "screen inventory_tile("
+    },
+    {
+      "id": "contacts.flags",
+      "path": "game/scripts/mechanics/contacts_screen.rpy",
+      "description": "Contatos precisam continuar separados de disponibilidade e o chat deve voltar a cena com Call.",
+      "patterns": [
+        "getattr\\(store, \"contato_\" \\+ cid\\)",
+        "if _contato:",
+        "getattr\\(store, \"disponivel_\" \\+ cid\\)",
+        "if _disponivel:",
+        "Call\\(\"chat_amigo\"\\)"
+      ],
+      "scope": "screen contact_tile("
+    },
+    {
+      "id": "chat.return",
+      "path": "game/scripts/mechanics/chat_screen.rpy",
+      "description": "A conversa precisa abrir a tela e devolver o controle a cena.",
+      "patterns": [
+        "call screen chat_with_backend\\(",
+        "^\\s*return\\s*$"
+      ],
+      "scope": "label chat_amigo:"
+    },
+    {
+      "id": "chat.after_load",
+      "path": "game/python/chat_backend.rpy",
+      "description": "O reset transitorio do chat precisa continuar registrado apos carregar save.",
+      "patterns": [
+        "def __reset_chat_transient\\(\\):",
+        "store\\.is_waiting = False",
+        "store\\.pending_response = None",
+        "config\\.after_load_callbacks\\s*=.*\\[__reset_chat_transient\\]"
+      ]
+    },
+    {
+      "id": "notebook.screen",
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "description": "Notebook precisa consultar os registros da rota e sua contagem.",
+      "patterns": [
+        "dados = registros_rota\\(\\)",
+        "descobertos, total = registros_contagem\\(\\)"
+      ],
+      "scope": "screen notebook_registros():"
+    },
+    {
+      "id": "notebook.storage",
+      "path": "game/logic/learning.rpy",
+      "description": "Registros precisam manter gravacao e consulta por rota.",
+      "patterns": [
+        "def registrar\\(rid\\):",
+        "store\\.registros\\.add\\(rid\\)",
+        "def registros_rota\\(route=None\\):",
+        "for rec in route_records\\(route\\)"
+      ]
+    },
+    {
+      "id": "map.screen",
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "description": "As telas do mapa e de transicao precisam continuar declaradas.",
+      "patterns": [
+        "^screen im_mapa\\(",
+        "^screen im_transicao\\("
+      ]
+    },
+    {
+      "id": "map.flow",
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+      "description": "O fluxo precisa continuar abrindo o mapa e a transicao.",
+      "patterns": [
+        "call screen im_mapa\\(",
+        "call screen im_transicao\\("
+      ]
+    },
+    {
+      "id": "route.chain.startup",
+      "path": "game/story/rota_startup/rota_startup.rpy",
+      "description": "A cadeia da rota precisa continuar declarada e manter os pontos de parada.",
+      "patterns": [
+        "^label rota_startup:",
+        "call im_ponto_parada\\(1\\)",
+        "call im_ponto_parada\\(2\\)",
+        "call im_ponto_parada\\(3\\)",
+        "call im_ponto_parada\\(4\\)",
+        "call im_ponto_parada\\(5\\)",
+        "call im_ponto_parada\\(6\\)",
+        "call im_ponto_parada\\(7\\)"
+      ]
+    },
+    {
+      "id": "route.chain.corporativo",
+      "path": "game/story/rota_corporativo/rota_corporativo.rpy",
+      "description": "A cadeia da rota precisa continuar declarada e manter os pontos de parada.",
+      "patterns": [
+        "^label rota_corporativo:",
+        "call im_ponto_parada\\(1\\)",
+        "call im_ponto_parada\\(2\\)",
+        "call im_ponto_parada\\(3\\)",
+        "call im_ponto_parada\\(4\\)",
+        "call im_ponto_parada\\(5\\)",
+        "call im_ponto_parada\\(6\\)",
+        "call im_ponto_parada\\(7\\)"
+      ]
+    }
+  ],
+  "literal_rules": [
+    {
+      "id": "routes.registry",
+      "path": "game/data/routes.rpy",
+      "target": "ROUTES",
+      "description": "As tres rotas precisam continuar registradas.",
+      "required_members": [
+        "saude",
+        "startup",
+        "corporativo"
+      ]
+    },
+    {
+      "id": "intermissions.saude",
+      "path": "game/data/intermissoes_saude.rpy",
+      "target": "ROUTES/saude/intermissoes",
+      "description": "A rota precisa preservar as oito semanas de intermissao.",
+      "required_members": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "records.saude",
+      "path": "game/data/routes.rpy",
+      "target": "ROUTES/saude/records",
+      "description": "A rota precisa preservar os oito registros documentados.",
+      "required_members": [
+        "saude_reg_ciclo",
+        "saude_reg_entrevista",
+        "saude_reg_classificacao",
+        "saude_reg_casos_uso",
+        "saude_reg_inspecao",
+        "saude_reg_arquitetura",
+        "saude_reg_testes",
+        "saude_reg_implantacao"
+      ],
+      "minimum_unique": 8
+    },
+    {
+      "id": "intermissions.startup",
+      "path": "game/data/intermissoes_startup.rpy",
+      "target": "ROUTES/startup/intermissoes",
+      "description": "A rota precisa preservar as oito semanas de intermissao.",
+      "required_members": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "records.startup",
+      "path": "game/story/rota_startup/estado_startup.rpy",
+      "target": "ROUTES/startup/records",
+      "description": "A rota precisa preservar os oito registros documentados.",
+      "required_members": [
+        "st_reg_mvp",
+        "st_reg_elicitacao",
+        "st_reg_tipos",
+        "st_reg_criterio",
+        "st_reg_inspecao",
+        "st_reg_mudanca",
+        "st_reg_metricas",
+        "st_reg_lgpd"
+      ],
+      "minimum_unique": 8
+    },
+    {
+      "id": "intermissions.corporativo",
+      "path": "game/data/intermissoes_corporativo.rpy",
+      "target": "ROUTES/corporativo/intermissoes",
+      "description": "A rota precisa preservar as oito semanas de intermissao.",
+      "required_members": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "records.corporativo",
+      "path": "game/story/rota_corporativo/estado_corporativo.rpy",
+      "target": "ROUTES/corporativo/records",
+      "description": "A rota precisa preservar os oito registros documentados.",
+      "required_members": [
+        "co_reg_manutencao",
+        "co_reg_legado",
+        "co_reg_elicitacao",
+        "co_reg_classificacao",
+        "co_reg_criterio",
+        "co_reg_inspecao",
+        "co_reg_transicao",
+        "co_reg_verificacao"
+      ],
+      "minimum_unique": 8
+    },
+    {
+      "id": "map.places",
+      "path": "game/data/mapa_cidade.rpy",
+      "target": "MAPA_LUGARES",
+      "description": "Os doze lugares documentados precisam continuar presentes.",
+      "required_members": [
+        "republica",
+        "predio_projeto",
+        "praca_campus",
+        "instituto",
+        "bandejao",
+        "casarao",
+        "cafe_esquina",
+        "orla",
+        "aterro",
+        "torre_vertice",
+        "aceleradora",
+        "subestacao"
+      ]
+    },
+    {
+      "id": "map.neighborhoods",
+      "path": "game/data/mapa_cidade.rpy",
+      "target": "MAPA_BAIRROS",
+      "description": "Os sete bairros documentados precisam continuar presentes.",
+      "required_members": [
+        "laranjeiras",
+        "botafogo",
+        "aterro",
+        "centro",
+        "cais_mare",
+        "cidade_universitaria",
+        "caju"
+      ]
+    },
+    {
+      "id": "map.icons",
+      "path": "game/data/mapa_cidade.rpy",
+      "target": "MAPA_ICONES",
+      "description": "Os oito icones documentados precisam continuar presentes.",
+      "required_members": [
+        "conversando",
+        "estudando",
+        "reuniao",
+        "celular",
+        "descansando",
+        "observando",
+        "programando",
+        "cafe"
+      ]
+    },
+    {
+      "id": "map.transport",
+      "path": "game/data/mapa_cidade.rpy",
+      "target": "MAPA_MEIOS",
+      "description": "Os seis meios de deslocamento precisam continuar presentes.",
+      "required_members": [
+        "onibus",
+        "metro",
+        "calcada",
+        "campus",
+        "elevador",
+        "escada"
+      ]
+    }
+  ]
+}
