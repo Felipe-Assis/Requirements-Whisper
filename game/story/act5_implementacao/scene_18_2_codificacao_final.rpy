@@ -146,18 +146,19 @@ label scene_18_2_codificacao_final:
     hide developer_ai
 
     play sound "audio/effects/feedback_positive.ogg"
+    $ time_at_least(15, 0)
+    $ advance_minutes(17)
     scene bg escritorio_interior_tarde
     with fade
-    $ advance_minutes(17)
 
     "Módulo entregue, bugs corrigidos e feedbacks recebidos: sensação de evolução profissional e de equipe."
     "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
 
     # Fechamento da semana
     play music music_home_reflecting fadein 1.2
-    scene bg quarto_noite
-    with fade
     $ advance_minutes(12)
+    scene expression interior_exploracao_fundo("quarto") as bg
+    with fade
 
     $ set_available('all')
     "{i}Em casa, você reflete sobre como descansar, planejar e revisar cada parte do código mudou a forma de encarar o projeto.{/i}"

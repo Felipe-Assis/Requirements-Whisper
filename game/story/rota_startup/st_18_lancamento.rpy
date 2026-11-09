@@ -327,9 +327,9 @@ label st_18_lancamento:
 
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
+    $ set_time(22, 0)
     scene bg quarto_noite
     with fade
-    $ set_time(22, 0)
     $ set_available("all")
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"

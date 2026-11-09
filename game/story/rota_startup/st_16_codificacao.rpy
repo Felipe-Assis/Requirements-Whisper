@@ -273,9 +273,9 @@ label st_16_codificacao:
 
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
+    $ set_time(21, 30)
     scene bg quarto_noite
     with fade
-    $ set_time(21, 30)
     $ set_available("all")
 
     "{i}Em casa, você deixa a mochila na cadeira e abre o beta no celular.{/i}"

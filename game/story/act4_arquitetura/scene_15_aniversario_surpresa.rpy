@@ -125,11 +125,12 @@ label scene_15_aniversario_surpresa:
     $ flag_festa_seguranca = True
 
     play music music_home_dreamy fadein 1.2
+    $ time_at_least(18, 0)
     scene bg escritorio_interior_noite
     with fade
     "{i}No fim do dia, todos se despedem com abraços e sorrisos. Você percebe que celebrar juntos é tão importante quanto entregar bons resultados técnicos.{/i}"
 
-    scene bg quarto_noite
+    scene expression interior_exploracao_fundo("quarto") as bg
     with fade
     "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
     "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"

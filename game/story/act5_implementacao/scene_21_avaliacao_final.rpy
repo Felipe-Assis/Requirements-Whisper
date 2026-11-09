@@ -148,7 +148,7 @@ label scene_21_avaliacao_final:
     # Reflexão e aprendizado final
     "{i}No ônibus, a cidade passa pela janela. Você pensa em tudo que viveu: erros, acertos, amizades, superações, aprendizado e, principalmente, a confiança que foi ganhando pelo caminho.{/i}"
 
-    scene bg quarto_noite
+    scene expression interior_exploracao_fundo("quarto") as bg
     with dissolve
     "{i}De volta ao quarto, fecha o notebook e sente um misto de alívio, orgulho e vontade de recomeçar — já imaginando o próximo projeto.{/i}"
 
