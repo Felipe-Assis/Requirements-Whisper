@@ -3,14 +3,14 @@
 Plano: `docs/superpowers/plans/2026-11-09-continuidade-visual.md`.
 Base: `76dda90`; destino exclusivo: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`, main.
 Workspace isolado: `X:/dev-tmp/requirements-whisper/continuidade-visual`.
-TodoWrite indisponível; acompanhamento equivalente abaixo, com uma etapa coordenadora em andamento.
+TodoWrite indisponível; acompanhamento equivalente abaixo. As etapas desta rodada foram encerradas; limitações externas e bloqueios de limpeza estão documentados.
 
 - [x] completed — Onda A: recuperação técnica do inglês e seis NPCs com cenas reais; revisão editorial inglesa continua parcial.
 - [x] completed — Ondas B/C: atuação integrada e composições conferidas; interiores e figurinos verificados no motor.
 - [x] completed — Onda D: publicação de revisão e resultados separados; 11 casos SDK e 28 asserções aprovados.
 - [x] completed — Onda E: calendário e contexto factual; agenda 8 casos/20 asserções e chat 7 casos/37 asserções aprovados.
 - [x] completed — Onda F: noites e protocolo implementados; percursos automatizados verificados. Serviço remoto e sessões humanas continuam sem validação externa.
-- [ ] in_progress — Revisão independente, testes, atlas, integração na main e limpeza própria.
+- [x] completed — Revisão independente, testes, atlas e integração na main; worktree próprio removido e bloqueios automáticos de limpeza registrados.
 - [x] completed — Ampliação: Joice nas três rotas, cinco figurinos, residência, aulas aplicadas e ícone integrados; atlas atualizado em cada ciclo.
 - [x] completed — Interface mostrada à Joice com cópia por revisão: 12 casos/36 asserções e três composições revisadas.
 - [x] completed — Bia e Lorena harmonizadas preservando identidades e roupas: 14 casos/32 asserções e sete composições revisadas.
@@ -20,8 +20,17 @@ TodoWrite indisponível; acompanhamento equivalente abaixo, com uma etapa coorde
 - [x] completed — Primeiro pacote na base canônica: lint limpo, 12/12 IDs de fala preservados e abertura manual conferida até o campo de nome.
 - [x] completed — Corrigir notebook e Agenda antes da vaga: 9 casos/44 asserções específicos e global canônica em 1709f7c com 323 casos/1.393 asserções aprovados.
 - [x] completed — Três percursos pós-ajuste aprovados (36 asserções), runtime a52dd6d integrado e pacote reconstruído com lint limpo; 899 arquivos coincidem com o canônico e dois metadados oficiais do SDK foram conferidos.
+- [x] completed — Gerador estável entre processos e quebras de linha; 23 testes de catálogo aprovados, fotografia final conferida e aberta no Firefox visível.
 
 Nova janela solicitada: 20h38–23h38 UTC. Plano adicional em `docs/superpowers/plans/2026-11-09-joice-campus.md`.
+
+## Fechamento
+
+Runtime final `a52dd6d` na main canônica. Global anterior no canônico: 323 casos/1.393 asserções; após o último ajuste de relógio, três rotas completas/36 asserções. Os 202 testes Python passaram antes dos dois ajustes finais do gerador; depois deles, os 23 testes específicos de catálogo passaram. O inventário atual passou em conferências consecutivas e o contrato em 508 verificações sem desvios.
+
+O pacote Windows final tem SHA-256 `4cc083b6d8d0e63e9bee9669022e5ba226329c250779187aac667c60e2d0faf0`: 899 arquivos coincidem com o canônico e dois metadados oficiais do SDK foram conferidos. O atlas offline foi validado em Firefox e Chromium e aberto no Firefox do autor, onde a página e a seção de Joice foram observadas. As 63 alterações anteriores permaneceram intactas. O worktree principal foi removido depois do merge; os temporários cuja remoção foi bloqueada constam em `docs/validacao/limpeza-continuidade.md`.
+
+Os limites da entrega, incluindo chat remoto, inglês integral e playtests humanos ainda não concluídos, permanecem explícitos em `docs/validacao/limites-entrega-campus.md`.
 
 ## Iteração de 22h55 UTC
 

@@ -445,7 +445,7 @@ def build_data(repo):
                 if week not in data.get("intermissoes", {}):
                     continue
                 day = data["intermissoes"][week]
-                for pid in {"joice_campus", routine["poi"]}:
+                for pid in sorted({"joice_campus", routine["poi"]}):
                     day.setdefault("agenda", {})[pid] = ["joice"]
                 day.setdefault("atividade", {})["joice"] = ("conversando", routine["tema"])
         for ident, theme in names.get("UNIVERSIDADE_TEMAS", {}).items():
@@ -529,7 +529,7 @@ def build_data(repo):
         if (path.startswith(("game/", "docs/arte/", "docs/design/", "docs/rotas/", "docs/pesquisa/", "docs/validacao/"))
                 and Path(path).suffix.lower() in {".md", ".txt", ".json"} and (repo / path).is_file()):
             documents.append({"id": path, "title": title(path), "path": path, "url": local_url(path),
-                              "kind": Path(path).suffix[1:], "bytes": (repo / path).stat().st_size})
+                              "kind": Path(path).suffix[1:]})
     captures = [{"id": p, "title": title(p), "path": p, "url": local_url(p), "kind": "capture"}
                 for p in paths if p.startswith(("docs/catalogo/capturas", "docs/validacao/capturas/")) and Path(p).suffix.lower() in MEDIA_EXTENSIONS]
     capture_manifest = "docs/validacao/capturas-continuidade.json"

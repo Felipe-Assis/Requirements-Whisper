@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from urllib.parse import unquote
@@ -139,6 +140,36 @@ class IsolatedSourceTests(unittest.TestCase):
         self.assertEqual(["demo neutral"], asset["aliases"])
         self.assertEqual(["literal", "alias em comando"], [r["kind"] for r in asset["references"]])
         self.assertNotIn("reachable", asset)
+
+    def test_document_checkout_line_endings_do_not_change_serialized_inventory(self):
+        doc = self.repo / 'docs/validacao/a.md'
+        doc.parent.mkdir(parents=True)
+        doc.write_bytes(b'# Documento\n\nUma linha.\n')
+        self.command('add', 'docs/validacao/a.md')
+        before = catalog.serialize(catalog.build_data(self.repo))
+        doc.write_bytes(doc.read_bytes().replace(b'\n', b'\r\n'))
+        self.assertEqual(before, catalog.serialize(catalog.build_data(self.repo)))
+
+    def test_shared_schedule_is_identical_across_process_hash_seeds(self):
+        script = self.repo / 'game/demo.rpy'
+        script.write_text(script.read_text(encoding='utf-8') + '''
+define joice = Character("Joice", image="joice")
+init python:
+    ROUTES = {"saude": {"intermissoes": {1: {"agenda": {}}}}}
+    JOICE_POIS = [{"id": "joice_campus"}, {"id": "joice_cafe"}]
+    JOICE_ROTINA = {1: {"poi": "joice_cafe", "roupa": "campus", "tema": "Pausa"}}
+''', encoding='utf-8')
+        agenda = catalog.build_data(self.repo)['maps']['weeks'][0]['agenda']
+        self.assertEqual({'joice_campus', 'joice_cafe'}, set(agenda))
+        code = ('import importlib.util,sys;from pathlib import Path;'
+            's=importlib.util.spec_from_file_location("catalog",sys.argv[1]);'
+            'm=importlib.util.module_from_spec(s);s.loader.exec_module(m);'
+            'print(m.serialize(m.build_data(Path(sys.argv[2]))))')
+        outputs = [subprocess.check_output([sys.executable, '-B', '-c', code,
+            str(ROOT / 'tools/build_full_catalog.py'), str(self.repo)],
+            env=dict(os.environ, PYTHONHASHSEED=str(seed))) for seed in (1, 2, 3)]
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(outputs[0], outputs[2])
 
     def test_image_loader_prefers_exact_game_path_then_images_directory(self):
         paths = ['game/items/mochila.png', 'game/images/items/mochila.png']

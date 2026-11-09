@@ -282,7 +282,7 @@
     {
       "category": "violation",
       "file": "integral.js",
-      "line": 144,
+      "line": 147,
       "message": "Enabled literal button has no detectable action or submit behavior.",
       "remediation": "Connect the button to a real action, make it a submit button, or disable/remove it.",
       "ruleId": "affordance.actionless-button",
@@ -291,7 +291,7 @@
     {
       "category": "violation",
       "file": "integral.js",
-      "line": 148,
+      "line": 151,
       "message": "Enabled literal button has no detectable action or submit behavior.",
       "remediation": "Connect the button to a real action, make it a submit button, or disable/remove it.",
       "ruleId": "affordance.actionless-button",
@@ -434,7 +434,7 @@
     }
   ],
   "mode": "strict",
-  "projectRoot": "X:\\dev-tmp\\requirements-whisper\\continuidade-visual\\docs\\catalogo",
+  "projectRoot": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\catalogo",
   "schemaVersion": 1,
   "summary": {
     "errors": 48,
