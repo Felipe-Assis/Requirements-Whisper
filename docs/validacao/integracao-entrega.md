@@ -36,6 +36,10 @@ A compatibilidade de um save original da abertura tem uma fixture própria de QA
 
 ## Integração e limpeza
 
-O fechamento na main local, a preservação das alterações preexistentes e a limpeza dos temporários são registrados após os últimos checks. O SDK e a cópia doadora são preexistentes e devem permanecer. Nenhum Docker foi usado e nenhum push foi solicitado.
+A implementação foi integrada por fast-forward à `main` da cópia completa: `c081680` contém o jogo e `012b56d` contém catálogo, arte documentada e verificações. O verificador voltou a passar na main: 389 verificações, zero falhas e divergências. O diff preexistente foi comparado byte a byte antes/depois, e os hashes dos 46 arquivos não rastreados preexistentes permaneceram iguais.
+
+O worktree `integra-mundo-original` estava limpo e seu HEAD era ancestral de main; ele foi removido pelo Git, seguido de prune e exclusão da branch já integrada. O servidor HTTP temporário foi encerrado e nenhum processo SDK da tarefa ficou ativo. O SDK e a cópia doadora preexistentes permanecem. Nenhum Docker foi usado e nenhum push foi feito.
+
+A política automática rejeitou a remoção nativa de `X:/dev-tmp/Requirements-Whisper/integracao-original` com `blocked by policy`, antes da execução. Restam nessa pasta logs, saves de QA, scripts de teste extraídos e capturas intermediárias. As fontes do jogo, os 19 PNGs, a seleção de capturas do catálogo, os relatórios e a fixture antiga já estão preservados na main. Pequenos snapshots/logs do navegador também permanecem em `.playwright-mcp/` da cópia curta. Não houve tentativa de contornar o bloqueio usando outra API.
 
 Verificação final de fonte: `lint --compile` passou sem erros ou avisos em 09/11/2026 às 14:17:40, com 5.358 blocos de diálogo, 277 menus, 242 imagens e 71 telas. As seleções temporárias de testes foram retiradas. Os três casos finais passaram juntos, e não restou processo SDK desta tarefa.

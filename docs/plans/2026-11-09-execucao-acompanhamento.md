@@ -16,7 +16,8 @@ TodoWrite não está disponível nesta sessão. Manter uma etapa em andamento.
 - [completed] Ampliar escolhas persistentes, retornos dos NPCs e apresentação dos documentos.
 - [completed] Integrar o primeiro lote de expansão: três interiores dia/noite, três objetos de evidência e três figurinos com duas poses, com revisão no motor.
 - [pending] Ampliar o restante do elenco, clima, outros interiores e atividades da cidade; completar drag/drop e gestos sociais previstos nas próximas fatias.
-- [in_progress] Revisar percursos, atualizar catálogo com capturas reais, integrar main local e limpar o worktree desta fatia.
+- [completed] Revisar percursos, atualizar catálogo com capturas reais, integrar main local e remover o worktree desta fatia.
+- [in_progress] Limpar logs e capturas intermediárias no X:; bloqueado pela política de execução, conforme fechamento abaixo.
 
 ## Ordem e dependências
 
@@ -96,3 +97,4 @@ O HTML diferencia implementação, demonstração e proposta. Novas artes só ap
 - A execução global percorreu as três rotas com tempo livre normal e pulado, além de descanso/noite da Saúde. Cinco falhas de preparação de save no harness estão em reexecução agrupada; o relatório não apresenta o global como verde. Um save original serializado e um save durante a oficina alcançada pelo roteiro serão conferidos separadamente.
 - A revisão independente corrigiu a fonte maior na prévia final Trocado e retirou uma lembrança que não era segura em saves antigos. Farol exige comparar o legado antes de marcar o ensaio completo; a mudança desse marco gera uma revisão não lida da mensagem.
 - Fechamento de persistência: o percurso real descobriu perda de cliques no load dentro da bancada. Ações passaram a reter edições até o próximo checkpoint, e o input Farol retém desde a abertura. O mesmo teste real passou na rodada de 70 casos; os três casos finais de texto/leitura/migração passaram juntos em 22 asserções. O save antigo validado é da abertura, não de pontos avançados.
+- Integração local concluída por fast-forward: c081680 (jogo) e 012b56d (documentação/verificador). Main passou nas 389 verificações; diff preexistente e 46 arquivos não rastreados conferidos intactos. Worktree e branch removidos pelo Git. A política automática bloqueou a remoção da pasta temporária restante no X:; ver `docs/validacao/integracao-entrega.md`. SDK e doador preservados, sem push.
