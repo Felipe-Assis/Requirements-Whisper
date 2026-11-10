@@ -12,7 +12,7 @@ label co_13_arquitetura:
     scene bg sala_reunioes_manha
     with fade
 
-    "{i}Semana 4, terça-feira. No quadro da sala de reuniões, alguém escreveu em letras grandes: ARQUITETURA DO FAROL.{/i}"
+    "{i}Semana 4, terça-feira. No quadro da sala de reuniões, alguém escreveu em letras grandes: ARQUITETURA DO COMPASSO.{/i}"
     "{i}[NOME_CO_DEV] já está de pé ao lado da tela, com o notebook cheio de adesivos aberto e a cara de quem dormiu pouco.{/i}"
 
     show co_dev neutral at right_zoom
@@ -30,11 +30,11 @@ label co_13_arquitetura:
     show co_mentora neutral at center_zoom
     with dissolve
     co_mentora "Vamos por partes. Ninguém aqui discorda de que o SGC precisa mudar. A pergunta é como mudar sem parar a central."
-    co_mentora "[player_name], você ouviu os dois. Qual estratégia faz sentido para o Farol?"
+    co_mentora "[player_name], você ouviu os dois. Qual estratégia faz sentido para o Compasso?"
 
     menu (tipo="trabalho"):
-        "Qual estratégia para o Farol?"
-        "Construir o Farol dentro do SGC, acrescentando telas no JSF antigo.":
+        "Qual estratégia para o Compasso?"
+        "Construir o Compasso dentro do SGC, acrescentando telas no JSF antigo.":
             $ co_erro("co_ok_arquitetura")
             hide co_mentora
             show co_qualidade serious at center_zoom
@@ -44,7 +44,7 @@ label co_13_arquitetura:
             hide co_qualidade
             show co_mentora neutral at center_zoom
             with dissolve
-        "Construir o Farol ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez.":
+        "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez.":
             $ co_acerto("co_ok_arquitetura")
             show co_legado neutral at left_zoom
             co_legado "A figueira mata-pau. Agora tem nome técnico: estrangulamento."
@@ -62,12 +62,12 @@ label co_13_arquitetura:
             "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio.":
                 show co_legado neutral at left_zoom
                 co_legado "Isso. Lembra da figueira mata-pau? Agora tem nome técnico: estrangulamento."
-                co_mentora "O Farol cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre."
+                co_mentora "O Compasso cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre."
 
     show co_dev thinking at right_zoom
     co_dev "Tá, e esse tradutor no meio?"
-    co_mentora "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega para o Farol os dados já arrumados."
-    co_dev "Nome de série policial. Mas entendi: o Farol nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
+    co_mentora "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega para o Compasso os dados já arrumados."
+    co_dev "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
     $ advance_minutes(25)
 
     hide co_legado
@@ -76,14 +76,14 @@ label co_13_arquitetura:
     with dissolve
     show expression "images/artifacts/co_farol_arquitetura.png" as co_diagrama at artefato_tela
     with dissolve
-    "{i}[NOME_CO_MENTORA] projeta o diagrama. À esquerda, o SGC com o JSF e o Oracle. No meio, a camada anticorrupção e a API de chamados. À direita, o módulo Farol.{/i}"
+    "{i}[NOME_CO_MENTORA] projeta o diagrama. À esquerda, o SGC com o JSF e o Oracle. No meio, a camada anticorrupção e a API de chamados. À direita, o módulo Compasso.{/i}"
     "{i}Uma seta tracejada leva ao aviso por WhatsApp, o desejo do [NOME_CO_SOLICITANTE] que ficou registrado sem data. Embaixo, uma tabela nova: historico_chamado.{/i}"
     hide co_diagrama
     with dissolve
 
     show co_qualidade thinking at left_zoom
     with dissolve
-    co_qualidade "Agora os dados. O chamado vem do SGC e, no Farol, é só leitura. Ninguém escreve nele por fora."
+    co_qualidade "Agora os dados. O chamado vem do SGC e, no Compasso, é só leitura. Ninguém escreve nele por fora."
     co_qualidade "Depois vêm solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova de histórico."
     co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado. A auditoria interna também. Como a gente guarda isso?"
 
@@ -186,7 +186,7 @@ label .negociar:
             jump .negociar
         "Investigar o WhatsApp agora e renegociar a data de liberação.":
             $ co_negociacao_opcao = "investigar_agora"
-            $ co_negociacao_acordo = __("{dev} investiga agora o aviso por WhatsApp. Na janela da semana 8, o Farol entra para a central e para o piloto da equipe de {solicitante}; a liberação para todos fica para a janela seguinte, preservando a consulta e o bloqueio.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
+            $ co_negociacao_acordo = __("{dev} investiga agora o aviso por WhatsApp. Na janela da semana 8, o Compasso entra para a central e para o piloto da equipe de {solicitante}; a liberação para todos fica para a janela seguinte, preservando a consulta e o bloqueio.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
             co_solicitante "Piloto com a minha equipe? Melhor ainda. A gente testa na rua, não na imaginação."
             co_dev "E a consulta e o bloqueio continuam no plano. Só a liberação para todos espera uma janela."
 
@@ -202,7 +202,7 @@ label .negociar:
             show co_solicitante neutral at left_zoom
             co_solicitante "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não."
             show co_dev neutral at right_zoom
-            co_dev "Vou colar esse texto na página do Farol no wiki. A [NOME_CO_QUALIDADE] vai gostar: está registrado."
+            co_dev "Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai gostar: está registrado."
             $ co_conceder("co_conq_acordo")
 
     $ advance_minutes(90)
@@ -210,7 +210,7 @@ label .negociar:
     hide co_dev
     with dissolve
 
-    "{i}Perto das 17h, você abre o notebook e resume o dia: o Farol cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
+    "{i}Perto das 17h, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
     "{i}A trilha é uma tabela só de inclusão. E pedido novo no meio do caminho se trata assim: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ co_registrar("co_reg_transicao")
     $ co_conceder("co_conq_transicao")

@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-10",
+  "generator": "built-in image_gen",
+  "request": "Atualizar a identidade dos artefatos de Miúdo e Compasso, preservando dados, diagramas e estados demonstrativos.",
+  "image_processing": "Edição pelo image_gen integrado, uma geração por artefato. Cópia direta dos PNGs gerados, preservando o alpha; sem recorte, escala ou reencodificação local.",
+  "review": "Todos os textos, números, relações e estados listados no prompt foram conferidos visualmente nas sete saídas. SGC continua identificado como legado; WhatsApp continua indicado como próxima rodada. Os checks e resultados históricos presentes nas entradas foram preservados sem introduzir novas conclusões.",
+  "assets": [
+    {
+      "id": "st_app_gastos",
+      "brand": "Miúdo",
+      "asset": "game/images/artifacts/st_app_gastos.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_app_gastos.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target is the exact two-phone Portuguese expense app demonstration. Image2 is supporting product logo for Miúdo. Update ONLY branding and visual palette: small pocket logo from Image2 plus wordmark spelled EXACTLY 'Miúdo' in the top area of BOTH phones; keep 'Outubro' visible as month. Use warm cream #FFF8EE surfaces, terracotta #A2442F header/buttons, brown #382B25 text, restrained original UI cleanliness. Preserve the TWO side-by-side phones and rightphone dimmed deletion confirmation exactly. ALL original content must remain accurate: 'Outubro'; 'R$ 100,00'; 'Almoço' 'R$ 20,00'; 'Bandejão' 'R$ 4,50'; 'Ônibus' 'R$ 4,30'; 'Café' 'R$ 5,00'; dialog 'Excluir Almoço, R$ 20,00?'; buttons 'Cancelar' and 'Excluir'. Preserve four rows, icons, delete affordances and all numeric values; do not invent transactions, statuses or completed tasks. Keep original canvas1536x1024 landscape and phone framing, all complete phone edges inside canvas. Background OUTSIDE the two phone devices must remain genuinely transparent alpha, no glow, haze, backdrop or shadows. Crisp readable PT-BR typography, exact accents. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-f38456e8-2017-43db-ab8f-d523d17f9b05.png",
+      "adopted": true,
+      "generated_sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 478806,
+        "solid_pixels": 1063913,
+        "solid_bbox": [
+          201,
+          17,
+          1333,
+          1007
+        ]
+      },
+      "previous_sha256": "31d71ff5a5850e9b2c788e19111f26fe38f5422989c9993d23b64ebb1ab16663",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 490384,
+        "solid_pixels": 1053750,
+        "solid_bbox": [
+          205,
+          18,
+          1332,
+          1006
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b"
+    },
+    {
+      "id": "st_quadro_kanban",
+      "brand": "Miúdo",
+      "asset": "game/images/artifacts/st_quadro_kanban.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_quadro_kanban.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese Kanban board. Image2 supporting Miúdo pocket+coins logo. Add a compact readable top header with Image2 logo and exact brand 'Miúdo', warm cream #FFF8EE board, terracotta #A2442F accents and dark brown #382B25 headings. Preserve all five columns and EXACT existing card placement and texts, avatar identities: column 'Descoberta' has 'Excluir gasto com confirmação'; 'Pronto para desenvolver' has 'Total recalculado após sincronizar' and 'Gasto duplicado no offline'; 'Fazendo (limite 2)' has 'Importação bancária (investigar)'; 'Revisão' has 'Medalhas'; 'Pronto' has 'Revisar textos de privacidade'. Do NOT move tasks, mark tasks done, add checkmarks, invent testing results, delete cards or add cards. Keep same friendly crisp illustrated UI, readable accents and all original portraits. All board edges complete within generous margin. Match original landscape aspect and transparent alpha outside physical board, no added background or shadow/glow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-6a7d34bf-9138-4ae2-8eac-b2b1baf7ce73.png",
+      "adopted": true,
+      "generated_sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 107249,
+        "solid_pixels": 1450470,
+        "solid_bbox": [
+          22,
+          24,
+          1731,
+          874
+        ]
+      },
+      "previous_sha256": "f690773ee53f52fe3617d70d89d3e09f64068fd2ac25f7b5e624981d56048229",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 98303,
+        "solid_pixels": 1103892,
+        "solid_bbox": [
+          26,
+          52,
+          1574,
+          767
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe"
+    },
+    {
+      "id": "st_painel_metricas",
+      "brand": "Miúdo",
+      "asset": "game/images/artifacts/st_painel_metricas.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_painel_metricas.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese product metrics panel. Image2 supporting Miúdo logo. Update branding only, compact logo+wordmark 'Miúdo' next to heading 'Métricas do produto'; warm cream #FFF8EE surface, terracotta #A2442F and brown #382B25 typography. Preserve EXACT data labels and values: 'Cadastros' '1.000'; 'Retenção 30 dias' '22%'; 'Nota na loja' '3,4'; 'Sessões sem falha' '98,7%'. Preserve lower chart headings 'Cadastros' and 'Retenção', annotation 'Início do semestre' and exact SHAPES of plotted trends (registrations rise with central spike; retention declines then slightly recovers). Do not change any numbers, percentages, data, chart history, axes or imply new success. Existing success shield check may remain as original metric icon only. Same four upper cards/two lower charts, crisp readable PT-BR. Entire panel landscape, complete edges inside canvas, genuine transparent alpha outside panel with no backdrop haze or glow/shadow. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-fb283b59-586e-4f0b-b697-6cfd089dac69.png",
+      "adopted": true,
+      "generated_sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 417167,
+        "solid_pixels": 1141394,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          898
+        ]
+      },
+      "previous_sha256": "b795c58f63784a1c5f12ae0f676b4e8cf0aeca32ec0ef32d03c48f3706fa0da4",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 368978,
+        "solid_pixels": 1140596,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          897
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051"
+    },
+    {
+      "id": "st_diagrama_arquitetura",
+      "brand": "Miúdo",
+      "asset": "game/images/artifacts/st_diagrama_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_diagrama_arquitetura.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact software architecture diagram. Image2 supporting Miúdo pocket+coins logo. Add a compact upper-left header logo+wordmark spelled EXACTLY 'Miúdo', keeping all existing diagram elements and relationships unchanged. Recolor panel warm cream #FFF8EE with terracotta #A2442F and brown #382B25 accents, original diagram crispness. Preserve complete information EXACT text: phone boxes 'Banco local' and 'Fila de sincronização'; arrow 'HTTPS + id único'; cloud 'Funções da API'; cylinder 'Banco relacional'; dashed partner box 'Instituição parceira (Open Finance)' with dotted connection labelled 'consentimento'. Right four schema tables EXACT: 'Estudante': id, nome, email, senha_hash, criado_em; 'Gasto': id, valor_centavos, data, categoria, origem, excluido_em; 'Categoria': id, nome, cor, ordem; 'Consentimento': id, escopos, validade, revogado_em. Preserve every field, underscores, arrows and topology. No new services, no new capabilities, no completed tests or checkmarks. Entire diagram on landscape panel, no clipping, readable PT-BR. Genuinely transparent alpha outside panel, no halo, haze, background or shadow. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-93fb5f90-59d0-4431-ad1c-6eb33916f31f.png",
+      "adopted": true,
+      "generated_sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 378559,
+        "solid_pixels": 1171849,
+        "solid_bbox": [
+          16,
+          122,
+          1521,
+          902
+        ]
+      },
+      "previous_sha256": "c927ca91d1a17afd958d4d8a951c085af8b4733c688eca3e4bc47666e6d65bda",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 376011,
+        "solid_pixels": 1173997,
+        "solid_bbox": [
+          15,
+          122,
+          1522,
+          902
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35"
+    },
+    {
+      "id": "co_farol_consulta",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_consulta.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_consulta.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese support ticket portal screen. Image2 supporting new Compasso angular three-waypoints logo. Replace ONLY product identity and palette: 'Farol' becomes EXACT 'Compasso' with small logo from Image2 in header; plum #42283F header and primary button, copper #A85532 accents, clean off-white content. Preserve exact information and resolved sample status already present: 'Solicitante'; 'Chamado 48213'; progress labels 'Aberto', 'Em atendimento', 'Resolvido' with same original completed markers; user 'Marina Costa'; box 'Solução registrada'; exact message 'Acesso restabelecido. Teste realizado com sucesso.'; button 'Reabrir chamado'. Do not change ticket number or sample state or add tasks/tests: resolved and test text already belong to original sample. All content readable, same layout and hierarchy, no checkmark in Compasso LOGO itself; progress checkmarks stay. Entire original panel inside transparent safe margins. Genuine transparent alpha outside panel, no new background shadow glow or haze. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-fa6b624b-06ac-4acd-83ea-142bdcab7300.png",
+      "adopted": true,
+      "generated_sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 187131,
+        "solid_pixels": 1369797,
+        "solid_bbox": [
+          44,
+          36,
+          1242,
+          1183
+        ]
+      },
+      "previous_sha256": "392239e9c4445d820e08601a6368fdc873599697ad13dad04678b283785bdd12",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 191158,
+        "solid_pixels": 1365361,
+        "solid_bbox": [
+          46,
+          38,
+          1241,
+          1184
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7"
+    },
+    {
+      "id": "co_farol_auditoria",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_auditoria.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_auditoria.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese audit table. Image2 supporting Compasso angular three-waypoints logo. Add small brand 'Compasso' and its logo beside title 'Trilha de auditoria'; recolor ONLY current navy/teal branded header and accents to plum #42283F and copper #A85532 with off-white content. Preserve ALL table rows and permission matrix EXACTLY. Top badge 'Registro imutável'. Left columns: 'Data e hora', 'Usuário', 'Perfil', 'Ação', 'Valor anterior', 'Valor novo'. Row1: '24/01/2025' '10:24:31' | 'ana.souza' | 'Operador' | 'Editar status' | 'Em andamento' | 'Concluído'. Row2: '24/01/2025' '13:15:02' | 'sistema' | 'Auditor' | 'Encerrado automaticamente após 72 h' | 'Em andamento' | 'Encerrado'. Row3: '24/01/2025' '13:20:18' | 'marcos.lima' | 'Admin' | 'Exportar relatório' | dash | 'auditoria.pdf'. Right heading 'Perfis'; columns 'Ver', 'Editar', 'Exportar'; Admin has check/check/check; Auditor has check/dash/check; Operador has check/check/dash. Preserve exact dates/times/usernames, actions, original checks/dashes and historical sample states. Do not invent successful tests or new completion marks. No checkmark in product LOGO. Maintain readable Portuguese accents, full table and original landscape aspect. Genuine transparent alpha outside entire panel, complete edges within margins; no added background glow haze or shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-482bd6c7-c181-41e5-802b-8ea47e40bd23.png",
+      "adopted": true,
+      "generated_sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 508778,
+        "solid_pixels": 1049904,
+        "solid_bbox": [
+          11,
+          178,
+          1577,
+          849
+        ]
+      },
+      "previous_sha256": "450b6cee755af133ad01d9fcee63e68c042a95926daa33ac469c78248f3acaf1",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 498607,
+        "solid_pixels": 1054490,
+        "solid_bbox": [
+          10,
+          177,
+          1577,
+          851
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9"
+    },
+    {
+      "id": "co_farol_arquitetura",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_arquitetura.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact architecture diagram. Image2 supporting Compasso angular three-waypoints logo. Change old product name ONLY: 'Módulo Farol' becomes exact 'Módulo Compasso'; add compact header logo+wordmark 'Compasso' in unused top margin if space, no overlap. Apply plum #42283F and copper #A85532 to current module/modern branding. Preserve legacy source box 'SGC (JSF + Oracle)' unchanged in text and blue legacy appearance. Preserve exact nodes/arrows/topology and all labels: 'Camada anticorrupção / API de chamados'; 'historico_chamado (somente inclusão)' cylinder; 'Aviso WhatsApp (próxima rodada)' box connected by dashed arrow from module, preserving this future/planned state, NOT completed. Preserve roles bottom 'Solicitante', 'Atendente', 'Supervisor', 'Admin' and their icons. All arrows same direction: SGC to API to module, API down to history, module dotted/dashed to future WhatsApp. No new services or completion checkmarks, do not imply WhatsApp implemented or tests passed. Same clear landscape panel, readable PT-BR and exact accents/underscores. Entire diagram inside safe margins, genuine transparent alpha outside panel, no new background glow haze shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-ca95f99b-c21b-4a16-9bd9-477c56ff15c4.png",
+      "adopted": true,
+      "generated_sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 93206,
+        "solid_pixels": 1459501,
+        "solid_bbox": [
+          22,
+          21,
+          1730,
+          877
+        ]
+      },
+      "previous_sha256": "1157a89962459de90b890579efe1a023e4d9ab7d1a4cbba1bfcd4be31c60f634",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 141739,
+        "solid_pixels": 1153490,
+        "solid_bbox": [
+          24,
+          46,
+          1575,
+          791
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908"
+    }
+  ],
+  "validation": {
+    "images": "7 RGBA com alpha transparente, dados e rótulos inspecionados visualmente, hashes de originais e saídas conferidos.",
+    "command": "python -m unittest tools.test_full_catalog tools.test_catalog_preservation",
+    "tests_run": 39,
+    "failures": 2,
+    "failure_reason": "source.review_drift em seis fontes de código editadas na integração; nenhuma falha nos artefatos de imagem. O coordenador foi informado para registrar a revisão dessas fontes.",
+    "diff_check": "passou"
+  }
+}

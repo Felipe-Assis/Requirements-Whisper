@@ -1,0 +1,34 @@
+{
+    "date":  "2026-11-10",
+    "generator":  "image_gen built-in",
+    "scope":  "Identidade visual do ByeByeFumo nas três ilustrações. main_screen_old.png permanece histórico.",
+    "assets":  [
+                   {
+                       "path":  "game/images/artifacts/cadastro_screen.png",
+                       "previous":  "docs/arte/referencias-produtos-saude-2026-11-10/cadastro_screen.png",
+                       "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-0a6066b5-555c-43d0-8de0-c15270fa5ba8.png",
+                       "prompt":  "Edit the FIRST image, a detailed software UI screenshot used as an educational visual novel prop. Change ONLY its top-left brand identity: replace the current small no-smoking icon with the provided SECOND image blue heart/no-smoking symbol, legibly placed on a small white or pale-blue tile. Set adjacent brand text to exactly \u0027ByeByeFumo\u0027 and the subtitle \u0027Gestão clínica\u0027. Preserve the entire rest of the screenshot composition, Portuguese form field labels, headings, all values, blank inputs, sidebar navigation, dimensions/aspect ratio, white and clinical-blue palette (#2563EB). No new fields, no data changes, no added success claims. This is the existing \u0027Novo Paciente\u0027 registration form, preserve its clinical document appearance. Flat sharp real software screenshot, not a photo of a monitor, no outer frame. Keep all detailed UI readable and no cropping of existing content. Input1 edit target, input2 brand-symbol reference.",
+                       "review":  "Marca e composição conferidas visualmente; dados de exemplo mantidos. Ilustração estática, não resultado da partida.",
+                       "sha256":  "51705bb674c984aa8250a6791e05be2e89bcf6efea3ac49f530eaa8856228049",
+                       "previous_sha256":  "07f12414206fa7acebc070ac9fb50c8a8952640656a8ab1820f2dd821136f897"
+                   },
+                   {
+                       "path":  "game/images/artifacts/main_screen.png",
+                       "previous":  "docs/arte/referencias-produtos-saude-2026-11-10/main_screen.png",
+                       "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-c623568f-2d22-496d-9039-8f86fafe1bdb.png",
+                       "prompt":  "Edit FIRST image only in top-left brand identity. Replace small no-smoking icon with SECOND image blue heart/no-smoking symbol on small white tile. Brand text exactly \u0027ByeByeFumo\u0027, subtitle \u0027Gestão clínica\u0027. Preserve ALL OTHER dashboard content, sample names, numbers, Portuguese labels, sidebar, charts, card positions, dimensions/aspect ratio, blue #2563EB and white palette. Preserve 4 patients, 2 treatments, 18 reports, 50% success shown in existing sample screenshot, no new claims/data/fields. Flat sharp real software screenshot educational prop, no monitor/frame, no crop. Input1 dashboard edit target, input2 brand icon reference. Small brand-only edit, preserve detailed UI readability.",
+                       "review":  "Marca e composição conferidas visualmente; dados de exemplo mantidos. Ilustração estática, não resultado da partida.",
+                       "sha256":  "ff0bbc6b24360345355ba700d74a522fb3a49657539aa4e1c45c31146e8ac58e",
+                       "previous_sha256":  "cf4a4a7c7830f661411c0edbb727e4b5201531dc259de42eb3a422b74c91ae09"
+                   },
+                   {
+                       "path":  "game/images/artifacts/listagem_screen.png",
+                       "previous":  "docs/arte/referencias-produtos-saude-2026-11-10/listagem_screen.png",
+                       "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-9363ec25-a466-4849-90f9-f726fa14c0a3.png",
+                       "prompt":  "Edit FIRST image only in top-left brand identity. Replace small no-smoking icon with SECOND image blue heart/no-smoking symbol on small white tile. Brand text exactly \u0027ByeByeFumo\u0027, subtitle \u0027Gestão clínica\u0027. Preserve ALL OTHER audit log screenshot content, names/dates/action labels, filters, eventrows, sidebar, dimensions/aspect ratio, blue #2563EB and white palette. Keep title \u0027Logs de Auditoria\u0027 and subtitle, never turn into patient list. No new rows, no changes to data or claims. Flat sharp real software screenshot educational prop, no monitor/frame, no crop. Input1 auditlog edit target, input2 brand icon reference. Small brand-only edit, preserve detailed UI readability.",
+                       "review":  "Marca e composição conferidas visualmente; dados de exemplo mantidos. Ilustração estática, não resultado da partida.",
+                       "sha256":  "d4931cc36a969f79d2e2c3e3d4e367eb3326046a2370d7507d7efc400ea64f3c",
+                       "previous_sha256":  "f020b68c53560b46e7f2a906be38b50227d9b0ad87ef688a3f26c5271b3eac51"
+                   }
+               ]
+}

@@ -48,7 +48,7 @@ label vn_reacao_startup:
     show st_qualidade thinking
     show st_mentora neutral
     with vn_reacao_suave
-    show screen vn_folha(_("RF05 · exclusão de gasto"), _("Se confirmar: tirar o gasto e recalcular o total.\n\nSe cancelar: manter a lista e o total."), _("Especificação Trocado 1.0 · revisão"))
+    show screen vn_folha(_("RF05 · exclusão de gasto"), _("Se confirmar: tirar o gasto e recalcular o total.\n\nSe cancelar: manter a lista e o total."), _("Especificação GranaGo 1.0 · revisão"))
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_ST_QUALIDADE] acompanha as linhas do documento com o dedo. [NOME_ST_MENTORA] relê a última e confirma com a cabeça.{/i}"

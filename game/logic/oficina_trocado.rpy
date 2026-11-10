@@ -190,7 +190,7 @@ init python:
             for caso, resultado in rel.get("casos", {}).items():
                 corpo += caso + (__(" · passou\n") if resultado["ok"] else __(" · falhou\n"))
                 corpo += "\n".join(resultado["rastro"]) + "\n"
-        return [{"id": "st_doc_oficina_gastos", "titulo": _("Trocado · ensaio de exclusão"),
+        return [{"id": "st_doc_oficina_gastos", "titulo": _("GranaGo · ensaio de exclusão"),
             "origem": _("Bancada com Davi e Lorena"),
             "estado": (_("Ensaio concluído") if estado["concluido"] and st_gastos_pronto() else _("Ensaio pendente")), "corpo": corpo}]
 
@@ -199,7 +199,7 @@ init python:
         if not estado or not (estado["antes"] or estado["testes"]):
             return []
         return [{"id": "st_msg_oficina_gastos_r%d" % estado["revisao"],
-            "remetente": AMIGOS_DATA["st_qualidade"]["name"], "assunto": _("Rastro do ensaio da Trocado"),
+            "remetente": AMIGOS_DATA["st_qualidade"]["name"], "assunto": _("Rastro do ensaio da GranaGo"),
             "corpo": (_("Cancelar, confirmar e desfazer passaram na amostra desta revisão. O rastro está no anexo; isso não substitui os testes de sincronização e segurança.")
                 if st_gastos_pronto() else _("O ensaio ainda tem pendências. Confira a revisão e os casos no anexo antes de apresentar uma conclusão.")),
             "anexo_id": "st_doc_oficina_gastos"}]

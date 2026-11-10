@@ -25,7 +25,7 @@ label im_corporativo_abertura_2:
 
 
 # -------------------------------
-# Baia do Farol
+# Baia do Compasso
 # -------------------------------
 label im_corporativo_s2_conversar_co_dev:
     show co_dev neutral at center_zoom
@@ -36,7 +36,7 @@ label im_corporativo_s2_conversar_co_dev:
     co_dev "Verdade! Plaquinha embaixo: \"Patrimônio tombado\". Vou pedir para a [NOME_CO_QUALIDADE] registrar como ativo."
     show co_dev thinking at center_zoom
     co_dev "Sabe por que eu gosto daqui? Todo arquivo do SGC tem um mistério. Você abre achando que é uma consulta e descobre uma greve de 2013."
-    co_dev "No Farol tudo faz sentido. No SGC tudo faz sentido para alguém que já saiu da empresa."
+    co_dev "No Compasso tudo faz sentido. No SGC tudo faz sentido para alguém que já saiu da empresa."
     show co_dev neutral at center_zoom
     co_dev "Patrimônio tombado. Hoje à noite eu te mando, pode esperar."
     hide co_dev

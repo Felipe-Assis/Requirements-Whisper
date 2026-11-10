@@ -24,7 +24,7 @@ init 5 python:
     UNIVERSIDADE_APOIO = {
         "saude": _("Na ficha de demonstração, observe a ordem da validação e o que ficou gravado depois da resposta. Escolha um caso e execute-o; abrir esta nota não altera a ficha."),
         "startup": _("No organizador, mova um módulo para conferir a hierarquia. Na exclusão, execute um caso e compare lista e total. A nota não escolhe o patch nem reorganiza o produto por você."),
-        "corporativo": _("No Farol, execute uma operação e compare estado interno, estado público e histórico. Escolher uma aparência ou ler uma mensagem não comprova o comportamento do chamado."),
+        "corporativo": _("No Compasso, execute uma operação e compare estado interno, estado público e histórico. Escolher uma aparência ou ler uma mensagem não comprova o comportamento do chamado."),
     }
     for _universidade_rota in ("saude", "startup", "corporativo"):
         for _universidade_tema, _universidade_dado in UNIVERSIDADE_TEMAS.items():

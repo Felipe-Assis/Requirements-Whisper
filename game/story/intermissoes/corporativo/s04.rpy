@@ -26,10 +26,10 @@ label im_corporativo_abertura_4:
         with dissolve
     return
 
-# ---------------- Baia do Farol ----------------
+# ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s4_conversar_co_legado:
-    "{i}Na baia do Farol, [NOME_CO_LEGADO] tira uma folha da impressora, lê a primeira linha e vira o papel para baixo quando você chega.{/i}"
+    "{i}Na baia do Compasso, [NOME_CO_LEGADO] tira uma folha da impressora, lê a primeira linha e vira o papel para baixo quando você chega.{/i}"
     show co_legado neutral at center_zoom
     with dissolve
     co_legado "Papelada do RH. Coisa chata, não repara."
@@ -83,7 +83,7 @@ label im_corporativo_s4_observar_central:
     "{i}Você anota no caderno: mudou a escala, mudou a espera. Sem tela nova, sem sistema novo.{/i}"
     show co_supervisora neutral at right_zoom
     co_supervisora "Ninguém trabalhou mais rápido. Eu só mudei quem senta onde, e quando."
-    co_supervisora "Quando o Farol entrar, quero ver se ele me ajuda nisso ou se é só mais uma aba para abrir."
+    co_supervisora "Quando o Compasso entrar, quero ver se ele me ajuda nisso ou se é só mais uma aba para abrir."
     co_supervisora "Hora do almoço é quando o SLA mostra quem planejou e quem torceu."
     hide co_supervisora
     with dissolve
@@ -120,7 +120,7 @@ label im_corporativo_s4_conversar_co_qualidade:
     show co_qualidade retorno at center_zoom
     "{i}[NOME_CO_QUALIDADE] está com um colete de bolsos sobre a camiseta clara, tablet e caneta já na mão.{/i}"
     with dissolve
-    co_qualidade "Já abri a RFC do Farol. Preenchi o título. É um começo."
+    co_qualidade "Já abri a RFC do Compasso. Preenchi o título. É um começo."
     co_qualidade "Semana que vem é semana de calendário: janela, CAB, quem fica de plantão. Eu chamo de semana de agenda cheia e unha roída."
     "{i}Você pergunta por onde ela começaria, se a RFC fosse dela sozinha.{/i}"
     show co_qualidade retorno_thinking at center_zoom
@@ -150,7 +150,7 @@ label im_corporativo_s4_conversar_co_dev:
     co_dev "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro."
     "{i}Você pergunta o que ele vai fazer primeiro na camada.{/i}"
     show co_dev retorno_positive at center_zoom
-    co_dev "Traduzir estado. O SGC fala código 3, o Farol fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs."
+    co_dev "Traduzir estado. O SGC fala código 3, o Compasso fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs."
     co_dev "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial."
     hide co_dev
     with dissolve
@@ -162,9 +162,9 @@ label im_corporativo_s4_conversar_co_dev:
 label im_corporativo_s4_estudar_arquivo:
     "{i}A sala do arquivo está vazia. Na mesa, alguém esqueceu uma impressão do diagrama de terça, com uma mancha de café no canto do SGC.{/i}"
     "{i}Na estante ao lado, um relatório encadernado de 2014. Na coluna de estado, só números: 1, 2, 3, 5, 7.{/i}"
-    "{i}Você abre o caderno e faz duas colunas. À esquerda, o código do SGC. À direita, o que o Farol mostraria para o [NOME_CO_SOLICITANTE].{/i}"
+    "{i}Você abre o caderno e faz duas colunas. À esquerda, o código do SGC. À direita, o que o Compasso mostraria para o [NOME_CO_SOLICITANTE].{/i}"
     "{i}O 3 vira Em atendimento. O 5 vira Resolvido. O 7 você não sabe, e escreve isso mesmo: perguntar ao [NOME_CO_LEGADO].{/i}"
-    "{i}Fica claro para que serve a camada do meio. O Farol nunca precisa saber que existe um código 7. Se um dia o SGC mudar a tabela, só a tradução muda.{/i}"
+    "{i}Fica claro para que serve a camada do meio. O Compasso nunca precisa saber que existe um código 7. Se um dia o SGC mudar a tabela, só a tradução muda.{/i}"
     "{i}E é ali que dá para barrar o que chega torto, como uma descrição vazia vinda da integração.{/i}"
     "{i}Você escreve no alto da página: camada anticorrupção. Um tradutor com regras e com teste.{/i}"
     return

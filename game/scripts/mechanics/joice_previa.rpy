@@ -1,73 +1,59 @@
 # As ações ficam fora da prévia: olhar não executa operação de oficina.
 screen joice_previa_cadastro(dados, tam):
     frame:
-        style "nb_documento"
+        style "byebyefumo_documento"
         xsize 760
         padding (26, 22)
         vbox:
             spacing 18
-            frame:
-                background Solid("#265d61")
-                padding (18, 14)
-                xfill True
-                vbox:
-                    spacing 4
-                    text "ByeByeFumo" color "#ffffff" size (tam + 6) bold True
-                    text _("Cadastro / ficha de demonstração") color "#e4f1ee" size (tam - 4)
+            use produto_assinatura("saude", _("Cadastro · ficha de demonstração"), tam)
             if dados["caso"]:
-                text __(SA_CADASTRO_CASOS[dados["caso"]]) style "nb_documento_titulo" size tam
-                text _("Amostra registrada · valores pessoais omitidos") style "nb_documento_meta" size (tam - 2)
+                text __(SA_CADASTRO_CASOS[dados["caso"]]) style "byebyefumo_titulo" size tam
+                text _("Amostra registrada · valores pessoais omitidos") style "byebyefumo_meta" size (tam - 2)
                 for campo, titulo in (("nome", _("Nome")), ("documento", _("Documento")), ("nascimento", _("Data de nascimento")), ("mae", _("Nome da mãe"))):
                     vbox:
                         spacing 6
-                        text titulo style "nb_documento_texto" size (tam - 2) bold True
+                        text titulo style "byebyefumo_texto" size (tam - 2) bold True
                         frame:
-                            background Solid("#c9d8d1" if dados["campos"][campo] else "#dec9b5")
+                            background Solid("#9db6dd" if dados["campos"][campo] else "#d6e0ec")
                             padding (2, 2)
                             xfill True
                             frame:
-                                background Solid("#fffdf8")
+                                background Solid("#ffffff")
                                 padding (16, 12)
                                 xfill True
-                                text (_("Preenchido · conteúdo oculto") if dados["campos"][campo] else _("Em branco")) style "nb_documento_texto" size tam
+                                text (_("Preenchido · conteúdo oculto") if dados["campos"][campo] else _("Em branco")) style "byebyefumo_texto" size tam
             else:
-                text _("Nenhum caso já registrado está selecionado nesta cópia. Nenhuma ficha foi criada para esta conversa.") style "nb_documento_texto" size tam
-            text _("Fluxo configurado") style "nb_documento_texto" size tam bold True
+                text _("Nenhum caso já registrado está selecionado nesta cópia. Nenhuma ficha foi criada para esta conversa.") style "byebyefumo_texto" size tam
+            text _("Fluxo configurado") style "byebyefumo_texto" size tam bold True
             for posicao, passo in enumerate(dados["ordem"], 1):
-                text (str(posicao) + ". " + __(SA_CADASTRO_PASSOS[passo])) style "nb_documento_texto" size tam
-            text (_("Alternativa sem documento: acordo registrado") if dados["provisorio"] else _("Alternativa sem documento: acordo pendente")) style "nb_documento_meta" size tam
+                text (str(posicao) + ". " + __(SA_CADASTRO_PASSOS[passo])) style "byebyefumo_texto" size tam
+            text (_("Alternativa sem documento: acordo registrado") if dados["provisorio"] else _("Alternativa sem documento: acordo pendente")) style "byebyefumo_meta" size tam
 
 screen joice_previa_farol(dados, tam):
     vbox:
         xsize 760
         spacing 18
-        frame:
-            background Solid("#344e73")
-            padding (22, 16)
-            xfill True
-            vbox:
-                spacing 4
-                text "FAROL" color "#ffffff" size (tam + 8) bold True
-                text _("Portal / meus chamados") color "#e3eafa" size (tam - 2)
+        use produto_assinatura("corporativo", _("Portal · meus chamados"), tam)
         for chamado in dados["chamados"]:
             frame:
-                style "nb_documento"
+                style "compasso_documento"
                 padding (26, 22)
                 xfill True
                 vbox:
                     spacing 14
-                    text (_("Chamado de demonstração #") + chamado["id"]) style "nb_documento_texto" size tam bold True
+                    text (_("Chamado de demonstração #") + chamado["id"]) style "compasso_texto" size tam bold True
                     frame:
                         background Solid("#c4dacb" if chamado["estado"] == "Resolvido" else "#e8d7b7")
                         padding (14, 8)
-                        text __(chamado["estado"]) style "nb_documento_texto" size (tam - 2) bold True
-                    text _("Resposta ao solicitante") style "nb_documento_titulo" size tam
+                        text __(chamado["estado"]) style "compasso_texto" size (tam - 2) bold True
+                    text _("Resposta ao solicitante") style "compasso_titulo" size tam
                     frame:
                         background Solid("#ffffff")
                         padding (18, 14)
                         xfill True
-                        text (_("Descrição registrada · texto omitido nesta cópia") if chamado["tem_solucao"] else _("Ainda sem descrição de solução.")) style "nb_documento_texto" size tam
-                    text (_("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else _("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "nb_documento_meta" size (tam - 2)
+                        text (_("Descrição registrada · texto omitido nesta cópia") if chamado["tem_solucao"] else _("Ainda sem descrição de solução.")) style "compasso_texto" size tam
+                    text (_("Histórico · 1 atualização registrada") if chamado["eventos"] == 1 else _("Histórico · {n} atualizações registradas").format(n=chamado["eventos"])) style "compasso_meta" size (tam - 2)
 
 screen joice_previa_projeto(previa=None):
     modal True

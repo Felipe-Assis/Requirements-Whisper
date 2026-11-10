@@ -81,7 +81,7 @@ init 3 python:
                 _(", "), ("vaga", "sem_perder", _("sem perder dados")), _("."),
             ],
             "iscas": {
-                "total": _("\"Total do mês\" está definido no glossário da Trocado: a soma dos gastos do mês corrente. Dá para conferir com uma conta."),
+                "total": _("\"Total do mês\" está definido no glossário da GranaGo: a soma dos gastos do mês corrente. Dá para conferir com uma conta."),
                 "gastos": _("\"Gasto\" é termo do domínio, com campos definidos: valor, data e categoria. Todo mundo na equipe entende a mesma coisa."),
             },
             "vagas": {
@@ -122,7 +122,7 @@ init 3 python:
 
     ROUTES["corporativo"]["ambiguidades"] = {
         "co_amb_termo": {
-            "contexto": _("Termo de abertura do Projeto Farol, escrito pela diretoria em janeiro."),
+            "contexto": _("Termo de abertura do Projeto Compasso, escrito pela diretoria em janeiro."),
             "segmentos": [
                 _("A consulta deve ser "), ("vaga", "rapida", _("rápida")),
                 _(" e mostrar informações "), ("vaga", "completas", _("completas")),

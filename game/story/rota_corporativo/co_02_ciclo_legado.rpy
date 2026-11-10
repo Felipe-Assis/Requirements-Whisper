@@ -25,8 +25,8 @@ label co_02_ciclo_legado:
 
     co_mentora "Manutenção também tem tipos. Corretiva conserta defeito. Adaptativa acompanha uma mudança de ambiente, como uma versão nova do banco de dados."
     co_mentora "Evolutiva acrescenta ou melhora uma função. Preventiva reduz um risco antes que ele vire defeito."
-    co_mentora "E o Farol, [player_name]? Em qual delas você acha que ele entra?"
-    "{i}Você pensa no chamado 48213. Ninguém está consertando um defeito do SGC. O Farol acrescenta uma coisa que não existia: acompanhar o chamado.{/i}"
+    co_mentora "E o Compasso, [player_name]? Em qual delas você acha que ele entra?"
+    "{i}Você pensa no chamado 48213. Ninguém está consertando um defeito do SGC. O Compasso acrescenta uma coisa que não existia: acompanhar o chamado.{/i}"
     "\"Evolutiva\", você responde."
     co_mentora "Isso. O SGC continua fazendo o que faz. A gente acrescenta uma função ao lado dele."
     $ advance_minutes(15)
@@ -56,7 +56,7 @@ label co_02_ciclo_legado:
 
     show co_qualidade thinking at center_zoom
     with dissolve
-    co_mentora "[player_name], o Farol vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
+    co_mentora "[player_name], o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
     $ advance_minutes(10)
 
     menu (tipo="trabalho"):
@@ -67,7 +67,7 @@ label co_02_ciclo_legado:
             co_legado "A gente herdaria o pior problema: não saber o que o velho fazia. Tem regra lá dentro que nenhum documento cita."
             co_legado "Foi isso que matou a reescrita de 2016."
 
-        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Farol vai tocar.":
+        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar.":
             $ co_acerto("co_ok_manutencao")
             co_mentora "Mudar sem saber o que existe é apostar. Primeiro a gente conhece, depois a gente protege, aí sim a gente muda."
             co_mentora "E a regressão avisa se algo que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."

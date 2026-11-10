@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-10",
+  "generator": "built-in image_gen",
+  "request": "Miúdo, Compasso e ByeByeFumo: identidades distintas para software simulado; ícones sem texto.",
+  "image_processing": "PNGs nativos 1254 x 1254 aceitos após a ferramenta manter esse tamanho apesar do pedido de 1024 x 1024. Cópia direta sem recorte, escala ou reencodificação, preservando alpha. A interface dimensiona os arquivos ao exibir.",
+  "assets": [
+    {
+      "id": "miudo",
+      "asset": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: logo-brand. Asset type: production software product icon, no wordmark. Design a single polished flat vector-like icon for a Brazilian personal budgeting product called Miúdo; DO NOT include any text, letters, numbers or currency symbols. Symbol: a compact OPEN POCKET with TWO simple visible coins peeking from the open top. Strong rounded friendly silhouette, pocket body with softly rounded lower corners, simple open lip. Exactly two flat circles as coins, restrained natural overlap. Clean geometric bold shapes and spacious negative space so the pocket+coins remains recognizable at48px. Palette strictly warm terracotta #A2442F main pocket, cream #FFF8EE coins/negative inner detail, dark brown #382B25 small structural accent. Balanced substantial standalone mark centered on exactly1024x1024 square canvas, roughly720px wide with generous empty transparent margin. Entire outside must be real transparent alpha, no colored square/tile/background/circle enclosure, no border/frame. Flat solid colors, crisp smooth antialiased edges, no gradients, no texture, no3D, no shadow/glow, no fine line ornament, no characters or mascots. Just the original pocket-and-two-coins icon; no text or watermark.\n\nNext edit:\nUse case: style-transfer. Edit target is this exact pocket-and-two-coins symbol. Deliver output at EXACTLY1024x1024 pixels, square PNG. Convert it into a truly FLAT TWO-DIMENSIONAL solid-color product logo: remove all gradients, paper texture, volume lighting and 3D shading. Keep just crisp geometric filled shapes: terracotta #A2442F rounded-bottom pocket, cream #FFF8EE exactly two coins and thin rim, dark brown #382B25 simple pocket opening. No simulated cylinder/bowl; pocket body flat front view, no depth. Preserve recognizable pocket+two-coins silhouette. Center the complete icon with generous transparent safe margin; do not crop. Completely transparent alpha outside mark, no background, glow or shadow, no text or watermark. Clean polished minimal original software logo readable at48px.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-28b918ce-b064-46c0-b779-69d1346997a9.png",
+      "description": "Bolso aberto com duas moedas; silhueta arredondada.",
+      "sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "transparent_pixels": 1035457,
+        "solid_pixels": 527015,
+        "solid_bbox": [
+          229,
+          245,
+          998,
+          1058
+        ]
+      },
+      "requested_palette": [
+        "#A2442F",
+        "#FFF8EE",
+        "#382B25"
+      ],
+      "adopted": true
+    },
+    {
+      "id": "compasso",
+      "asset": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: logo-brand. Create ONE original standalone minimalist SOFTWARE PRODUCT ICON, no text, for task planning product Compasso. EXACT square1024x1024 PNG, genuine transparent alpha background. Extremely clean 2D graphic: a bold thick angular PLUM #42283F path traversing THREE distinct circular waypoints, moving from lower-left via center-left corner to upper-right, with a short OPEN END continuing beyond final waypoint. Three clear circular nodes; one small COPPER #A85532 node accent. Geometric zigzag/stepped path with elbows at90degrees, calm purposeful planning symbol. ABSOLUTELY NO checkmark, no tick, no V-shaped rising stroke, no completed-state badge; icon should communicate an unfolding path and waypoints. Strong asymmetric angular silhouette, balanced mark occupying roughly70percent of square with clear safe margins. EXACTLY flat SOLID COLOR fills and evenly weighted lines, NO gradients, NO texture, NO volume, NO3D, NO lighting, NO shadows, no glow. Palette plum #42283F plus copper #A85532, optional pure white tiny negative detail only. All negative space and outside mark fully TRANSPARENT, no background tile, frame, circle enclosure or border. Recognizable at48px. No characters, no lettering, no numbers, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-46921bd1-1e2e-46c6-9d40-7ccfc1941b9c.png",
+      "description": "Caminho angular com três pontos e ponta aberta; sem marca de conclusão.",
+      "sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "transparent_pixels": 1382075,
+        "solid_pixels": 178629,
+        "solid_bbox": [
+          100,
+          199,
+          1149,
+          1102
+        ]
+      },
+      "requested_palette": [
+        "#42283F",
+        "#A85532",
+        "#FFFFFF"
+      ],
+      "adopted": true
+    },
+    {
+      "id": "byebyefumo",
+      "asset": "game/images/brands/byebyefumo_icon.png",
+      "prompt": "Use case: logo-brand. Asset type: original professional healthcare SOFTWARE PRODUCT ICON, no wordmark. Create one single clean 2D flat polished logo for smoking cessation care, called ByeByeFumo but include NO TEXT whatsoever. Main symbol a bold recognizable HEART with soft rounded top lobes and tapered lower point, royal blue #2563EB with dark navy #173B74 accent. Integrate a subtle small NO-SMOKING cue: a simple tiny cigarette with one diagonal slash in the lower right of the heart, or a clean white negative-space cigarette crossed by a blue diagonal; restrained and immediately legible, not a separate badge. A very simple flowing BREATH curve can be incorporated above the cigarette as negative space, keep whole mark uncluttered. Clinical clear friendly trustworthy. No red, no medical cross, no red cross, no lungs diagram, no complex linework, no circular enclosing prohibition frame. Strong broad curving heart silhouette clearly distinct from pocket or angular path marks. Center complete mark on EXACT1024x1024 square PNG with generous fully transparent margins, roughly70percent canvas width. Flat solid geometric colors only: blue #2563EB, navy #173B74, white #FFFFFF for internal detail. NO gradients, textures,3D, lighting, shadows or glows. Background genuinely fully TRANSPARENT alpha, no tile/backplate/frame/border, no decorative elements. Readable at48px, no text letters numbers watermark or characters.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-92c1ba27-f035-4edc-95a9-dc587e6e9294.png",
+      "description": "Coração azul com cigarro riscado e curva de respiração; sem cruz.",
+      "sha256": "c3a58f2532701829ed1815a4939cee39a79e2c2c6ebd2f7c024f17442c424b68",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "transparent_pixels": 1014830,
+        "solid_pixels": 546215,
+        "solid_bbox": [
+          142,
+          241,
+          1103,
+          1056
+        ]
+      },
+      "requested_palette": [
+        "#2563EB",
+        "#173B74",
+        "#FFFFFF"
+      ],
+      "adopted": true
+    }
+  ],
+  "generation_history": [
+    {
+      "id": "miudo",
+      "prompt": "Use case: logo-brand. Asset type: production software product icon, no wordmark. Design a single polished flat vector-like icon for a Brazilian personal budgeting product called Miúdo; DO NOT include any text, letters, numbers or currency symbols. Symbol: a compact OPEN POCKET with TWO simple visible coins peeking from the open top. Strong rounded friendly silhouette, pocket body with softly rounded lower corners, simple open lip. Exactly two flat circles as coins, restrained natural overlap. Clean geometric bold shapes and spacious negative space so the pocket+coins remains recognizable at48px. Palette strictly warm terracotta #A2442F main pocket, cream #FFF8EE coins/negative inner detail, dark brown #382B25 small structural accent. Balanced substantial standalone mark centered on exactly1024x1024 square canvas, roughly720px wide with generous empty transparent margin. Entire outside must be real transparent alpha, no colored square/tile/background/circle enclosure, no border/frame. Flat solid colors, crisp smooth antialiased edges, no gradients, no texture, no3D, no shadow/glow, no fine line ornament, no characters or mascots. Just the original pocket-and-two-coins icon; no text or watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-8a90665a-f53c-49b5-b42e-af6a4f951996.png",
+      "adopted": false,
+      "status": "substituído por segunda passagem solicitando aparência plana e1024x1024",
+      "generated_sha256": "4d9283786a7b2ec837b90b71b5a9f0725f7524d8d7ba8b6da0ffec247ba319c1"
+    },
+    {
+      "id": "miudo",
+      "prompt": "Use case: logo-brand. Asset type: production software product icon, no wordmark. Design a single polished flat vector-like icon for a Brazilian personal budgeting product called Miúdo; DO NOT include any text, letters, numbers or currency symbols. Symbol: a compact OPEN POCKET with TWO simple visible coins peeking from the open top. Strong rounded friendly silhouette, pocket body with softly rounded lower corners, simple open lip. Exactly two flat circles as coins, restrained natural overlap. Clean geometric bold shapes and spacious negative space so the pocket+coins remains recognizable at48px. Palette strictly warm terracotta #A2442F main pocket, cream #FFF8EE coins/negative inner detail, dark brown #382B25 small structural accent. Balanced substantial standalone mark centered on exactly1024x1024 square canvas, roughly720px wide with generous empty transparent margin. Entire outside must be real transparent alpha, no colored square/tile/background/circle enclosure, no border/frame. Flat solid colors, crisp smooth antialiased edges, no gradients, no texture, no3D, no shadow/glow, no fine line ornament, no characters or mascots. Just the original pocket-and-two-coins icon; no text or watermark.\n\nNext edit:\nUse case: style-transfer. Edit target is this exact pocket-and-two-coins symbol. Deliver output at EXACTLY1024x1024 pixels, square PNG. Convert it into a truly FLAT TWO-DIMENSIONAL solid-color product logo: remove all gradients, paper texture, volume lighting and 3D shading. Keep just crisp geometric filled shapes: terracotta #A2442F rounded-bottom pocket, cream #FFF8EE exactly two coins and thin rim, dark brown #382B25 simple pocket opening. No simulated cylinder/bowl; pocket body flat front view, no depth. Preserve recognizable pocket+two-coins silhouette. Center the complete icon with generous transparent safe margin; do not crop. Completely transparent alpha outside mark, no background, glow or shadow, no text or watermark. Clean polished minimal original software logo readable at48px.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-28b918ce-b064-46c0-b779-69d1346997a9.png",
+      "adopted": true,
+      "generated_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440"
+    },
+    {
+      "id": "compasso",
+      "prompt": "Use case: logo-brand. Create ONE original standalone minimalist SOFTWARE PRODUCT ICON, no text, for task planning product Compasso. EXACT square1024x1024 PNG, genuine transparent alpha background. Extremely clean 2D graphic: a bold thick angular PLUM #42283F path traversing THREE distinct circular waypoints, moving from lower-left via center-left corner to upper-right, with a short OPEN END continuing beyond final waypoint. Three clear circular nodes; one small COPPER #A85532 node accent. Geometric zigzag/stepped path with elbows at90degrees, calm purposeful planning symbol. ABSOLUTELY NO checkmark, no tick, no V-shaped rising stroke, no completed-state badge; icon should communicate an unfolding path and waypoints. Strong asymmetric angular silhouette, balanced mark occupying roughly70percent of square with clear safe margins. EXACTLY flat SOLID COLOR fills and evenly weighted lines, NO gradients, NO texture, NO volume, NO3D, NO lighting, NO shadows, no glow. Palette plum #42283F plus copper #A85532, optional pure white tiny negative detail only. All negative space and outside mark fully TRANSPARENT, no background tile, frame, circle enclosure or border. Recognizable at48px. No characters, no lettering, no numbers, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-46921bd1-1e2e-46c6-9d40-7ccfc1941b9c.png",
+      "adopted": true,
+      "generated_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd"
+    },
+    {
+      "id": "byebyefumo",
+      "prompt": "Use case: logo-brand. Asset type: original professional healthcare SOFTWARE PRODUCT ICON, no wordmark. Create one single clean 2D flat polished logo for smoking cessation care, called ByeByeFumo but include NO TEXT whatsoever. Main symbol a bold recognizable HEART with soft rounded top lobes and tapered lower point, royal blue #2563EB with dark navy #173B74 accent. Integrate a subtle small NO-SMOKING cue: a simple tiny cigarette with one diagonal slash in the lower right of the heart, or a clean white negative-space cigarette crossed by a blue diagonal; restrained and immediately legible, not a separate badge. A very simple flowing BREATH curve can be incorporated above the cigarette as negative space, keep whole mark uncluttered. Clinical clear friendly trustworthy. No red, no medical cross, no red cross, no lungs diagram, no complex linework, no circular enclosing prohibition frame. Strong broad curving heart silhouette clearly distinct from pocket or angular path marks. Center complete mark on EXACT1024x1024 square PNG with generous fully transparent margins, roughly70percent canvas width. Flat solid geometric colors only: blue #2563EB, navy #173B74, white #FFFFFF for internal detail. NO gradients, textures,3D, lighting, shadows or glows. Background genuinely fully TRANSPARENT alpha, no tile/backplate/frame/border, no decorative elements. Readable at48px, no text letters numbers watermark or characters.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-92c1ba27-f035-4edc-95a9-dc587e6e9294.png",
+      "adopted": true,
+      "generated_sha256": "c3a58f2532701829ed1815a4939cee39a79e2c2c6ebd2f7c024f17442c424b68"
+    }
+  ],
+  "reference_inspected": "game/images/artifacts/cadastro_screen.png (marca anterior ByeByeFumo, referência conceitual; não usada como entrada da geração)",
+  "review": "Três silhuetas distintas, sem texto, frame ou fundo. Transparência, margens e leitura a 48 px conferidas em preview de navegador sobre fundo claro e escuro. Há discreta variação tonal própria das saídas raster, apesar dos prompts de cor plana. Compasso usa traço escuro: preferir superfície clara para maior contraste."
+}

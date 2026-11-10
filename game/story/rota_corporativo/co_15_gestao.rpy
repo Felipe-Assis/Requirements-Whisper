@@ -74,7 +74,7 @@ label co_15_gestao:
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
             show co_qualidade serious at right_zoom
-            co_qualidade "O Farol lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado."
+            co_qualidade "O Compasso lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado."
             co_qualidade "Se travar, 140 atendentes param. E um e-mail não pergunta a ninguém se pode."
 
     if not co_ok_cab:
@@ -152,7 +152,7 @@ label co_15_gestao:
     scene bg escritorio_interior_tarde
     with fade
 
-    "{i}À tarde, a equipe escreve a RFC. Você cuida da seção de impacto: quem usa, quais tabelas o Farol lê, o que acontece com a central se algo falhar.{/i}"
+    "{i}À tarde, a equipe escreve a RFC. Você cuida da seção de impacto: quem usa, quais tabelas o Compasso lê, o que acontece com a central se algo falhar.{/i}"
     show expression "images/artifacts/co_farol_arquitetura.png" as co_diagrama at artefato_tela
     with dissolve
     "{i}O diagrama da semana passada vai como anexo. Cada caixa ganha um responsável e um teste.{/i}"

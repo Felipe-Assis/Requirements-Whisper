@@ -21,7 +21,7 @@ init 3 python:
         "lugares_fechados": {"subestacao": _("Área restrita: só equipe de campo")},
         "longe": {"co_solicitante": ("subestacao", "celular", _("em campo, sem sinal"))},
         "pois": [
-            {"id": "baia", "nome": _("Baia do Farol"), "lugar": "torre_vertice", "sub": _("12º andar · baia do Farol"),
+            {"id": "baia", "nome": _("Baia do Compasso"), "lugar": "torre_vertice", "sub": _("12º andar · baia do Compasso"),
              "bg": "escritorio_interior_tarde",
              "bg_semana": {8: "escritorio_interior_noite"}, "abre": 1, "acoes": [], "icone": "programando"},
             {"id": "central", "nome": _("Central de atendimento"), "lugar": "torre_vertice", "sub": _("3º andar · central de atendimento"),
@@ -136,7 +136,7 @@ init 3 python:
         {"id": "co_extra_casos_uso", "title": _("Caso de uso ou história?"),
          "text": _("História de usuário cabe num cartão: quem, o quê e para quê. Ela abre a conversa e se fecha com critérios de aceitação. Caso de uso descreve o diálogo entre ator e sistema passo a passo, com fluxo principal, alternativos e exceções (SGC fora do ar, chamado de outra pessoa). Use história para priorizar e conversar; use caso de uso quando o fluxo tem muitos desvios ou depende de outro sistema. Os dois convivem: o UC01 detalha a história do Edson.")},
         {"id": "co_extra_anticorrupcao", "title": _("Camada anticorrupção"),
-         "text": _("Quando um sistema novo conversa com um antigo, um tradutor no meio impede que o modelo velho contamine o novo. No Farol, a camada recebe o código de estado do SGC e entrega 'Resolvido'; recebe texto com acentos de 2008 e entrega texto legível. Regras: o Farol não lê tabela do SGC direto; toda tradução tem teste; se o SGC mudar, só a camada muda. É também o lugar certo para validar o que entra, como a descrição vazia vinda da integração.")},
+         "text": _("Quando um sistema novo conversa com um antigo, um tradutor no meio impede que o modelo velho contamine o novo. No Compasso, a camada recebe o código de estado do SGC e entrega 'Resolvido'; recebe texto com acentos de 2008 e entrega texto legível. Regras: o Compasso não lê tabela do SGC direto; toda tradução tem teste; se o SGC mudar, só a camada muda. É também o lugar certo para validar o que entra, como a descrição vazia vinda da integração.")},
         {"id": "co_extra_rfc", "title": _("Anatomia de uma RFC"),
          "text": _("Uma RFC responde: o que muda e o que não muda; por quê; impacto (quem usa, quais tabelas, o que para se falhar); quando (janela); como foi testado (regressão, ensaio); como voltar (plano de rollback com tempo estimado e critério de parada); quem responde por cada passo e quem fica de plantão. Diz também se a mudança é padrão, normal ou emergencial. O CAB não aprova intenção, aprova evidência.")},
         {"id": "co_extra_caracterizacao", "title": _("Teste de caracterização"),

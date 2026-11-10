@@ -36,7 +36,7 @@ label co_09_historias:
     co_dev "Bom dia! Cheguei na parte boa? Ouvi falar em história. Tô dentro."
     co_mentora "Chegou na hora dos casos de uso. Puxa uma cadeira, [NOME_CO_DEV]."
 
-    "{i}[NOME_CO_MENTORA] lista os casos de uso do Farol. Ao lado de cada um, o ator que faz a ação:{/i}"
+    "{i}[NOME_CO_MENTORA] lista os casos de uso do Compasso. Ao lado de cada um, o ator que faz a ação:{/i}"
     "UC01 Consultar chamado (solicitante)\nUC02 Registrar solução e resolver (atendente)\nUC03 Reabrir chamado (solicitante)"
     "UC04 Consultar trilha de auditoria (supervisor)\nUC05 Gerenciar perfis (admin)"
 
@@ -50,7 +50,7 @@ label co_09_historias:
 
     # Caça à ambiguidade (docs/design/intermissoes-corporativo.md, seção 6).
     show co_mentora thinking at left_zoom
-    co_mentora "Antes do critério, olha como o pedido chegou da diretoria. É o texto do termo de abertura do Farol."
+    co_mentora "Antes do critério, olha como o pedido chegou da diretoria. É o texto do termo de abertura do Compasso."
     show co_dev neutral at right_zoom
     co_dev "Parece ótimo. Eu assinaria embaixo."
     co_mentora "Por isso mesmo. Marca as palavras que cada pessoa leria de um jeito."

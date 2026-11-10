@@ -28,7 +28,7 @@ label co_05_entrevista:
     "{i}[NOME_CO_SOLICITANTE] entra logo depois, de colete refletivo e capacete debaixo do braço.{/i}"
     co_solicitante "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu."
 
-    co_mentora "[player_name] está no estágio do Projeto Farol e vai conduzir a conversa de hoje. Pode começar, [player_name]."
+    co_mentora "[player_name] está no estágio do Projeto Compasso e vai conduzir a conversa de hoje. Pode começar, [player_name]."
     "{i}Três pares de olhos se viram para você.{/i}"
 
     menu (tipo="trabalho"):
@@ -168,7 +168,7 @@ label co_05_entrevista:
     co_supervisora "E a consulta tem que aguentar as nove da manhã. É quando todo mundo liga ao mesmo tempo."
     show co_solicitante thinking at right_zoom
     co_solicitante "Ah, e se der: aviso pelo WhatsApp. Técnico de campo não abre intranet. Abre o celular."
-    co_mentora "Tudo anotado. Uma coisa importante: o SGC continua sendo o sistema de registro. O Farol mostra o que está nele, não substitui."
+    co_mentora "Tudo anotado. Uma coisa importante: o SGC continua sendo o sistema de registro. O Compasso mostra o que está nele, não substitui."
 
     $ set_time(11, 50)
     co_supervisora "Bom. Meio-dia eu preciso estar na fila."

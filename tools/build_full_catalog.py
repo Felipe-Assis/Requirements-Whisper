@@ -28,7 +28,7 @@ CHARACTER_NOTES = {
     "saude_npc_recepcao": ("recepção do ambulatório", "Sônia conhece a rotina da recepção e participa da conversa sobre acesso e recuperação do atendimento."),
     "saude_npc_ivo": ("participante do atendimento", "Seu Ivo traz a experiência de quem responde às perguntas no ambulatório e volta para conferir o atendimento."),
     "saude_npc_celia": ("participante da revisão clínica", "Dona Célia experimenta o preenchimento e ajuda a equipe a perceber dúvidas e barreiras de uso."),
-    "st_npc_joana": ("participante do Clube das Testers", "Joana usa leitor de tela e ajuda a equipe a observar acessibilidade no app Trocado."),
+    "st_npc_joana": ("participante do Clube das Testers", "Joana usa leitor de tela e ajuda a equipe a observar acessibilidade no app GranaGo."),
     "st_npc_rayane": ("participante do Clube das Testers", "Rayane traz o primeiro uso do app no celular e as condições reais da rotina de estudante."),
     "st_npc_italo": ("participante do Clube das Testers", "Ítalo participa das tarefas do beta e volta com um relato de bug que a equipe pode reproduzir."),
 }

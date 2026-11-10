@@ -23,7 +23,7 @@ label st_12_casa_sem3:
 
     "{i}Em casa, você larga a mochila na cadeira e abre a especificação no notebook. Dois requisitos corrigidos, um bloqueado esperando o Otávio, dois critérios com valores.{/i}"
     "{i}Na disciplina, inspeção parecia burocracia: uma lista de defeitos para decorar antes da prova.{/i}"
-    "{i}Na Trocado, cada defeito tinha um rosto. O \"muito\" do alerta era a bolsa da Bia. O RF05 incompleto era o almoço que sumia sem confirmar.{/i}"
+    "{i}Na GranaGo, cada defeito tinha um rosto. O \"muito\" do alerta era a bolsa da Bia. O RF05 incompleto era o almoço que sumia sem confirmar.{/i}"
 
     if st_escrita_concluida:
         "{i}No fim do documento está o seu rascunho, do jeito que ficou na quarta. Você relê devagar.{/i}"

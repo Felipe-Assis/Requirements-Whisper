@@ -15,7 +15,7 @@ label st_11_inspecao:
 
     show st_mentora neutral at left_zoom
     with dissolve
-    st_mentora "Juntei tudo num documento só: \"Especificação Trocado 1.0\". Histórias, regras, os critérios de segunda."
+    st_mentora "Juntei tudo num documento só: \"Especificação GranaGo 1.0\". Histórias, regras, os critérios de segunda."
     st_mentora "Antes de passar para o Davi e o Otávio, a Lorena vai conduzir uma inspeção. Me conta o que você achar, sem dó."
 
     show st_qualidade thinking at right_zoom

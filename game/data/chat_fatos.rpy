@@ -23,7 +23,7 @@ init python:
         ],
         "startup": [
             {"id": "st_reg_mvp", "contatos": ("st_mentora", "st_techlead", "st_mobile", "st_qualidade"),
-             "titulo": _("MVP e voltas curtas"), "texto": _("Já conversamos na equipe sobre o escopo inicial do app Trocado e o ciclo de trabalho.")},
+             "titulo": _("MVP e voltas curtas"), "texto": _("Já conversamos na equipe sobre o escopo inicial do app GranaGo e o ciclo de trabalho.")},
             {"id": "st_reg_elicitacao", "contatos": ("st_mentora", "st_estudante", "st_ceo"),
              "titulo": _("Da queixa ao requisito"), "texto": _("A entrevista sobre o uso do app já aconteceu. Podemos retomar os episódios de gastos e as necessidades trazidas naquela conversa.")},
             {"id": "st_reg_tipos", "contatos": ("st_mentora", "st_qualidade"),
@@ -41,7 +41,7 @@ init python:
         ],
         "corporativo": [
             {"id": "co_reg_manutencao", "contatos": ("co_mentora", "co_legado", "co_dev", "co_qualidade"),
-             "titulo": _("Manutenção e mudança controlada"), "texto": _("Já conversamos sobre o trabalho de manutenção do SGC e a proposta do Farol.")},
+             "titulo": _("Manutenção e mudança controlada"), "texto": _("Já conversamos sobre o trabalho de manutenção do SGC e a proposta do Compasso.")},
             {"id": "co_reg_legado", "contatos": ("co_mentora", "co_legado"),
              "titulo": _("Ler o legado antes de mudar"), "texto": _("A leitura da rotina existente já aconteceu. Podemos retomar o que encontramos no legado.")},
             {"id": "co_reg_elicitacao", "contatos": ("co_mentora", "co_supervisora", "co_solicitante"),
@@ -51,10 +51,10 @@ init python:
             {"id": "co_reg_criterio", "contatos": ("co_mentora", "co_dev"),
              "titulo": _("História, critério e caso limite"), "texto": _("Já discutimos a história de consulta do chamado e seus critérios. Podemos retomar a tarefa descrita.")},
             {"id": "co_reg_inspecao", "contatos": ("co_mentora", "co_qualidade"),
-             "titulo": _("Inspeção de requisitos"), "texto": _("A inspeção dos requisitos do Farol já aconteceu. Podemos retomar uma dúvida daquela revisão.")},
+             "titulo": _("Inspeção de requisitos"), "texto": _("A inspeção dos requisitos do Compasso já aconteceu. Podemos retomar uma dúvida daquela revisão.")},
             {"id": "co_reg_transicao", "contatos": ("co_mentora", "co_legado", "co_dev"),
-             "titulo": _("Transição do legado"), "texto": _("A discussão de transição entre o SGC e o Farol já aconteceu. Isso não comprova uma implantação aprovada.")},
+             "titulo": _("Transição do legado"), "texto": _("A discussão de transição entre o SGC e o Compasso já aconteceu. Isso não comprova uma implantação aprovada.")},
             {"id": "co_reg_verificacao", "contatos": ("co_qualidade", "co_dev"),
-             "titulo": _("Regressão, perfis e trilha"), "texto": _("A conversa de verificação do Farol já aconteceu. A situação de cada caso depende da evidência da entrega.")},
+             "titulo": _("Regressão, perfis e trilha"), "texto": _("A conversa de verificação do Compasso já aconteceu. A situação de cada caso depende da evidência da entrega.")},
         ],
     }

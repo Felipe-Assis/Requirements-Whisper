@@ -1,5 +1,5 @@
 # estado_startup.rpy
-# Estado da rota Startup (Trocado). Fonte: docs/rotas/startup.md.
+# Estado da rota Startup (GranaGo). Fonte: docs/rotas/startup.md.
 #
 # API para as cenas st_01..st_18:
 # - Decisão pedagógica (seções 3 e 7 da bíblia): na opção escolhida chame
@@ -165,7 +165,7 @@ init 2 python:
          "title": _("Lançamento gradual"),
          "desc": _("Liberou a 1.0 em etapas antes do feedback.")},
         {"id": "st_conq_equipe", "var": "st_conq_equipe", "pedagogica": False,
-         "title": _("Time Trocado"),
+         "title": _("Time GranaGo"),
          "desc": _("Amizade 5 ou mais com Tainá, Otávio, Davi e Lorena.")},
     ]
 

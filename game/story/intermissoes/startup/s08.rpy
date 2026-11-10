@@ -123,10 +123,10 @@ label im_startup_s8_observar_bandejao:
     show st_estudante thinking at right_zoom
     with dissolve
     st_estudante "Ele vai perguntar pra mim. Eu sei que vai."
-    "{i}E pergunta. Bia só responde: \"Usa o que você quiser. Eu uso o Trocado porque o total não mente.\"{/i}"
+    "{i}E pergunta. Bia só responde: \"Usa o que você quiser. Eu uso o GranaGo porque o total não mente.\"{/i}"
     hide st_estudante
     with dissolve
-    "{i}O calouro abre o Trocado. Você acompanha cada toque, do cadastro ao primeiro gasto.{/i}"
+    "{i}O calouro abre o GranaGo. Você acompanha cada toque, do cadastro ao primeiro gasto.{/i}"
     "{i}E-mail e senha. Uma tela explicando o que o app guarda e como apagar. Ele lê a frase curta da Tainá até o fim.{/i}"
     "{i}Na tela principal, ele procura alguma coisa com o dedo no ar. Você anota: parou quatro segundos no total do mês, como quem procura um saldo.{/i}"
     "{i}Depois toca no botão de novo gasto. Digita 4,50. Escolhe \"Alimentação\". Salvar.{/i}"
@@ -166,7 +166,7 @@ label im_startup_s8_conversar_st_qualidade:
 # ---------------- aceleradora ----------------
 
 label im_startup_s8_ajudar_st_ceo:
-    "{i}Ensaio geral na Aceleradora Maré. Hoje o telão está ligado de verdade, e a logo da Trocado ocupa a parede inteira.{/i}"
+    "{i}Ensaio geral na Aceleradora Maré. Hoje o telão está ligado de verdade, e a logo da GranaGo ocupa a parede inteira.{/i}"
     show st_ceo neutral at center_zoom
     with dissolve
     st_ceo "Que bom que você veio! Preciso de alguém que não tenha medo de me corrigir."

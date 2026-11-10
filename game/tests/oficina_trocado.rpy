@@ -2,24 +2,24 @@
 # O runner avalia assert eval duas vezes; ações são executadas antes da asserção.
 label rw_teste_oficina_trocado:
     call st_oficina_exclusao
-    "Retorno da bancada Trocado."
+    "Retorno da bancada GranaGo."
     return
 
 label rw_teste_trocado_confirmacao_save:
     $ st_gastos_patch("confirmar")
     $ st_gastos_acao("abrir", "AL-18")
     "Há uma exclusão aguardando confirmação."
-    "Confirmação Trocado pronta para salvar."
+    "Confirmação GranaGo pronta para salvar."
     return
 
 label rw_teste_trocado_layout_save:
     "A organização da lista foi preparada."
-    "Layout Trocado pronto para salvar."
+    "Layout GranaGo pronto para salvar."
     return
 
 label rw_teste_trocado_interface:
     call st_oficina_interface
-    "Retorno da organização Trocado."
+    "Retorno da organização GranaGo."
     return
 
 testsuite oficina_trocado:
@@ -112,7 +112,7 @@ testsuite oficina_trocado:
 
     testcase save_durante_confirmacao_retoma_mesmo_id:
         run Jump("rw_teste_trocado_confirmacao_save")
-        advance until "Confirmação Trocado pronta para salvar."
+        advance until "Confirmação GranaGo pronta para salvar."
         run FileSave("rw_trocado_confirmacao", confirm=False)
         pause 0.3
         $ st_gastos_acao("cancelar")
@@ -144,7 +144,7 @@ testsuite oficina_trocado:
         assert eval rw_acao_resultado
         assert eval st_oficina_gastos == rw_trocado_layout_depois
         run Jump("rw_teste_trocado_layout_save")
-        advance until "Layout Trocado pronto para salvar."
+        advance until "Layout GranaGo pronto para salvar."
         run FileSave("rw_trocado_layout", confirm=False)
         pause 0.3
         $ st_interface_colocar("total", 0)
@@ -173,7 +173,7 @@ testsuite oficina_trocado:
         assert screen "st_interface_tela"
         assert eval st_interface_ordem[0] == "acoes"
         keysym "K_ESCAPE"
-        pause until "Retorno da organização Trocado."
+        pause until "Retorno da organização GranaGo."
         run Call("rw_teste_oficina_trocado")
         advance until screen "st_gastos_tela"
         assert eval renpy.get_widget("st_gastos_tela", "st_gastos_feedback").style.size == 34

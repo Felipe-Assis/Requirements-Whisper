@@ -46,7 +46,7 @@ label st_14_comemoracao:
         "Preparo o guaraná com gelo e os copos para todo mundo.":
             $ add_friendship_point("st_mentora", 1)
             st_mentora "Salvou a festa. Sabe que no banco a gente comemorava meta com bolo seco na copa? Isso aqui é outro nível."
-            "{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da Trocado foi numa mesa de bar, com o app desenhado num guardanapo.{/i}"
+            "{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da GranaGo foi numa mesa de bar, com o app desenhado num guardanapo.{/i}"
 
     hide st_ceo
     hide st_mobile

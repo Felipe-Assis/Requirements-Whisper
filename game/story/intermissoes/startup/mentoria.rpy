@@ -19,7 +19,7 @@ label im_startup_mentoria_1:
     show st_qualidade neutral at left_zoom
     show st_estudante neutral at right_zoom
     with dissolve
-    st_estudante "Gente, essa é a Lorena, da Trocado. E [player_name], que trabalha com ela. Lorena, essas são a Joana e a Rayane."
+    st_estudante "Gente, essa é a Lorena, da GranaGo. E [player_name], que trabalha com ela. Lorena, essas são a Joana e a Rayane."
     $ npc_encontro_registrar("st_npc_joana")
     show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom
     st_npc_joana "Oi. Joana, Letras. Tenho baixa visão, então uso leitor de tela e fonte gigante."
@@ -29,7 +29,7 @@ label im_startup_mentoria_1:
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom
     st_npc_rayane "Rayane, Educação Física. Faço entrega de bicicleta no sábado. Celular de 2018, tela trincada, e o plano acaba todo dia 20."
-    st_qualidade "Oxe, perfeito. Vocês usam o celular de jeitos que ninguém na mesa da Trocado usa."
+    st_qualidade "Oxe, perfeito. Vocês usam o celular de jeitos que ninguém na mesa da GranaGo usa."
     st_qualidade "Primeiro, o combinado: um teste curto toda semana, uns vinte minutos. Vocês usam o app, a gente observa."
     st_qualidade "Segundo: antes de cada teste, um termo simples. Diz o que a gente observa, que só a tela é gravada, nunca o rosto, e que os gastos são de mentira."
     st_qualidade "Terceiro: dá pra parar quando quiser, sem explicar por quê."
@@ -141,7 +141,7 @@ label im_startup_mentoria_3:
     "{i}Ela liga o leitor de tela. A voz sai tão rápida que você entende uma palavra em cada três.{/i}"
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
     st_npc_joana "Se for na velocidade normal, eu durmo."
-    "{i}Ela abre o Trocado. O leitor fala o total do mês certinho, com reais e centavos. Depois passa pelo ícone de categoria do primeiro gasto e diz só: \"imagem\".{/i}"
+    "{i}Ela abre o GranaGo. O leitor fala o total do mês certinho, com reais e centavos. Depois passa pelo ícone de categoria do primeiro gasto e diz só: \"imagem\".{/i}"
     show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana
     st_npc_joana "Imagem de quê? Se é a categoria, diz a categoria. Alimentação. Transporte. Não é segredo."
     if im_semana_atual <= 5:
@@ -217,7 +217,7 @@ label im_startup_mentoria_4:
     if im_semana_atual >= 8:
         st_estudante "E hoje foi o primeiro dia de aula. Vocês viram? O bandejão abriu às 11h30 e a fila foi até a escada."
         show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
-        st_npc_rayane "Todo mundo lançou o almoço no mesmo minuto. Eu vi três celulares do meu lado com o Trocado aberto."
+        st_npc_rayane "Todo mundo lançou o almoço no mesmo minuto. Eu vi três celulares do meu lado com o GranaGo aberto."
     else:
         st_estudante "Agora imagina o primeiro dia de aula. O bandejão abre às 11h30 e a fila vai até a escada."
         show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
@@ -296,7 +296,7 @@ label im_startup_mentoria_5:
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom
     st_npc_rayane "FINALMENTE."
-    "{i}Você olha para a mesa: um guardanapo com uma receita de relato, um caderno passando de mão e três pessoas que agora testam sem precisar de ninguém da Trocado do lado.{/i}"
+    "{i}Você olha para a mesa: um guardanapo com uma receita de relato, um caderno passando de mão e três pessoas que agora testam sem precisar de ninguém da GranaGo do lado.{/i}"
     hide st_qualidade
     hide st_estudante
     with dissolve

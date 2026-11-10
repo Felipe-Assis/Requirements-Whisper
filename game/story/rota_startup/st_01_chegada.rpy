@@ -8,7 +8,7 @@ label st_01_chegada:
     with fade
 
     "{i}Segunda-feira, nove da manhã. O ônibus avança devagar pelas ruas de Botafogo, parando em cada ponto.{/i}"
-    "{i}No celular, o e-mail da Trocado: “Segundo andar do casarão amarelo. Pode subir direto, a gente te espera.”{/i}"
+    "{i}No celular, o e-mail da GranaGo: “Segundo andar do casarão amarelo. Pode subir direto, a gente te espera.”{/i}"
     "{i}Você desce perto do metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
     play sound "audio/effects/steps.ogg"
     $ advance_minutes(5)
@@ -21,7 +21,7 @@ label st_01_chegada:
 
     show st_mentora neutral at center_zoom
     with dissolve
-    st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à Trocado!"
+    st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!"
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
     st_mentora "A gente é sete pessoas. Aqui todo mundo faz um pouco de tudo."
@@ -73,7 +73,7 @@ label st_01_chegada:
     show st_mobile thinking at right_zoom
     with dissolve
     st_mentora "Davi, mostra o app? Melhor que qualquer apresentação."
-    st_mobile "Bora. O Trocado é simples: você lança um gasto, ele entra na lista do mês e o total sobe."
+    st_mobile "Bora. O GranaGo é simples: você lança um gasto, ele entra na lista do mês e o total sobe."
 
     show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela
     with dissolve
@@ -115,11 +115,11 @@ label st_01_chegada:
     # O desafio das oito semanas
     show st_mentora serious at left_zoom
     st_mentora "Agora o desafio. Daqui a oito semanas começa o semestre. Os calouros chegam, procuram um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma."
-    st_mentora "A gente precisa publicar a versão 1.0 antes disso. E, na mesma semana, o Vinícius, nosso CEO, apresenta a Trocado no demo day da Aceleradora Maré, para investidores."
+    st_mentora "A gente precisa publicar a versão 1.0 antes disso. E, na mesma semana, o Vinícius, nosso CEO, apresenta a GranaGo no demo day da Aceleradora Maré, para investidores."
     show st_mobile neutral at right_zoom
     with dissolve
     st_mobile "Oito semanas, sete pessoas e um celular que trava. Tranquilo."
-    st_mobile "Relaxa, o app chama Trocado, mas o prazo a gente não troca. Desculpa, saiu."
+    st_mobile "O app é Go. O celular é que ainda tá no loading."
     show st_mentora neutral at left_zoom
     st_mentora "Ignora o Davi. Ou não, às vezes ele acerta."
     $ advance_minutes(20)
@@ -150,7 +150,7 @@ label st_01_chegada:
     # Repositório e beta no celular
     show st_mobile neutral at right_zoom
     st_mobile "Já te mandei o convite do repositório. E instala o beta no seu celular. Melhor teste que existe é usar no dia a dia."
-    "{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no Trocado: o café da padaria, R$ 5.{/i}"
+    "{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no GranaGo: o café da padaria, R$ 5.{/i}"
     "{i}Aparece na lista. O total marca R$ 5,00. Por enquanto, tudo certo.{/i}"
     st_mentora "Lança tudo que gastar essa semana. E se algo estranho acontecer, anota: hora, lugar e o que você fez. Isso vale ouro."
     st_mentora "Quarta tem reunião com o time inteiro. Até lá, explora o app e lê as avaliações com a Lorena."

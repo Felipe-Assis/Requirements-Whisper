@@ -27,7 +27,7 @@ label im_corporativo_abertura_6:
     return
 
 
-# ---------------- Baia do Farol ----------------
+# ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s6_conversar_co_dev:
     "{i}[NOME_CO_DEV] está de fone, balançando a cabeça no ritmo de alguma coisa. Tira um lado quando vê você.{/i}"
@@ -38,7 +38,7 @@ label im_corporativo_s6_conversar_co_dev:
     show co_dev thinking at center_zoom
     if co_ok_review:
         co_dev "E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta."
-        co_dev "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto para o Farol. Na frente do CAB."
+        co_dev "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto para o Compasso. Na frente do CAB."
     else:
         co_dev "Sobre segunda: a gente chegou lá junto, e foi isso que importou. Eu também não vi a API na primeira olhada."
         co_dev "Revisão é isso. Dois olhando, um pergunta, o outro descobre."
@@ -54,9 +54,9 @@ label im_corporativo_s6_ajudar_co_dev:
     show co_dev thinking at center_zoom
     with dissolve
     co_dev "Me ajuda numa coisa chata? A configuração da integração para os testes de segunda. Sozinho eu esqueço metade."
-    co_dev "A credencial nova do Farol já está no cofre de segredos da homologação. Ninguém vê a senha. Nem eu."
+    co_dev "A credencial nova do Compasso já está no cofre de segredos da homologação. Ninguém vê a senha. Nem eu."
     co_dev "Falta conferir se o build pega tudo do lugar certo. Você lê, eu explico."
-    "{i}Vocês abrem o script de build da integração. Você lê em voz alta, linha por linha: compila, roda os testes, copia os arquivos, carrega a configuração do Farol.{/i}"
+    "{i}Vocês abrem o script de build da integração. Você lê em voz alta, linha por linha: compila, roda os testes, copia os arquivos, carrega a configuração do Compasso.{/i}"
     "{i}Mais abaixo, uma linha carrega outro arquivo: config/sgc-integracao.properties. Do lado, um comentário antigo.{/i}"
     "{i}\"senha provisória - 2012\".{/i}"
     co_dev "Peraí. Lê de novo."
@@ -105,7 +105,7 @@ label im_corporativo_s6_conversar_co_supervisora:
     with dissolve
     co_supervisora "Aprovados. Os três modelos. A equipe votou ontem, e a Neusa ganhou: ficou a versão dela."
     show co_supervisora thinking at center_zoom
-    co_supervisora "Agora a minha pergunta. Quanto o Farol vai somar no meu TMA? E não me responde \"pouco\"."
+    co_supervisora "Agora a minha pergunta. Quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"."
     "{i}Você explica o que sabe: com modelo pronto, a descrição deve levar segundos, não minutos. O número de verdade vem do teste de aceitação.{/i}"
     co_supervisora "Semana passada a Neusa fez em vinte e poucos segundos. Vinte segundos eu aguento. Mas eu quero ver com a fila cheia, não com o andar vazio."
     show co_supervisora neutral at center_zoom
@@ -146,7 +146,7 @@ label im_corporativo_s6_conversar_co_solicitante:
     "{i}No café do térreo, [NOME_CO_SOLICITANTE] toma um café em pé, com o capacete branco embaixo do braço.{/i}"
     show co_solicitante neutral at center_zoom
     with dissolve
-    co_solicitante "Fala! Passei na diretoria e me disseram que o Farol já roda na homologação. Quero testar."
+    co_solicitante "Fala! Passei na diretoria e me disseram que o Compasso já roda na homologação. Quero testar."
     "{i}Você explica que o teste de aceitação da semana que vem é com a central: são os atendentes que vão escrever as descrições.{/i}"
     show co_solicitante thinking at center_zoom
     if co_negociacao_opcao == "investigar_agora":
@@ -224,7 +224,7 @@ label im_corporativo_s6_ajudar_co_qualidade:
     "{i}[NOME_CO_QUALIDADE] fecha as persianas até a metade e aponta a cadeira da cabeceira para você.{/i}"
     show co_qualidade neutral at center_zoom
     with dissolve
-    co_qualidade "Ensaio. Você é o CAB. Eu apresento a RFC do Farol, você me faz as perguntas que eu não quero ouvir."
+    co_qualidade "Ensaio. Você é o CAB. Eu apresento a RFC do Compasso, você me faz as perguntas que eu não quero ouvir."
     co_qualidade "Sem dó. Se o comitê achar um buraco que você não achou, eu volto aqui e te cobro."
     "{i}Ela apresenta: o que muda, o impacto, a janela de sábado, o ensaio da carga, o plano de volta. Leva doze minutos. Você anota três perguntas.{/i}"
     menu (tipo="conversa"):
@@ -233,8 +233,8 @@ label im_corporativo_s6_ajudar_co_qualidade:
             co_qualidade "Boa. Tem plano de volta, mas sem tempo medido. Vou cronometrar cada volta antes da janela e mostrar o número na tela."
         "\"Quem decide parar a carga, e até que horas dá para tentar?\"":
             co_qualidade "Boa. O critério está escrito, mas o nome de quem decide estava só na minha cabeça. Vou pôr no slide."
-        "\"O que acontece com a central se o Farol travar no pico das nove?\"":
-            co_qualidade "Boa. O Farol só lê. Se travar, a central segue no SGC. Mas eu tenho que dizer isso logo no começo, não no fim."
+        "\"O que acontece com a central se o Compasso travar no pico das nove?\"":
+            co_qualidade "Boa. O Compasso só lê. Se travar, a central segue no SGC. Mas eu tenho que dizer isso logo no começo, não no fim."
     show co_qualidade thinking at center_zoom
     co_qualidade "Agora a parte de perfis. Pergunta."
     "{i}Você pergunta como ela sabe que um atendente não consegue mexer em chamado de outro setor.{/i}"

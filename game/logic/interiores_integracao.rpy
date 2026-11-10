@@ -14,13 +14,13 @@ init python:
             "rota": "startup", "nome": _("Pasta da entrevista"),
             "titulo": _("Roteiro de entrevista · episódio e opinião"),
             "origem": _("Sala de vidro · estudo da semana 2"),
-            "corpo": _("TROCADO / REVISÃO DO ROTEIRO\n\nPergunta aberta\n“Me conta a última vez em que isso aconteceu?”\nBusca um episódio: contexto, ação e consequência. Na entrevista, apareceram o ônibus, o almoço repetido e os dias sem usar o app.\n\nPergunta que induz\n“Você usaria mais se a tela tivesse menos botões?”\nPede aprovação de uma solução nossa. Um sim não explica o problema.\n\nPróxima conversa\nPeça um exemplo recente, acompanhe o caminho e confirme o que entendeu antes de sugerir uma funcionalidade."),
+            "corpo": _("GRANAGO / REVISÃO DO ROTEIRO\n\nPergunta aberta\n“Me conta a última vez em que isso aconteceu?”\nBusca um episódio: contexto, ação e consequência. Na entrevista, apareceram o ônibus, o almoço repetido e os dias sem usar o app.\n\nPergunta que induz\n“Você usaria mais se a tela tivesse menos botões?”\nPede aprovação de uma solução nossa. Um sim não explica o problema.\n\nPróxima conversa\nPeça um exemplo recente, acompanhe o caminho e confirme o que entendeu antes de sugerir uma funcionalidade."),
         },
         "farol_atendimento": {
             "rota": "corporativo", "nome": _("Terminal de demonstração"),
             "titulo": _("Observação · três ligações de acompanhamento"),
             "origem": _("Central · observação da semana 1"),
-            "corpo": _("CENTRAL / REGISTRO SEM DADOS PESSOAIS\n\nJanela observada\n20 minutos; três ligações pedindo andamento de demandas já abertas.\n\nCaminho do atendente\nChamado → histórico → fila técnica → e-mail de suporte. Quatro abas para uma resposta.\n\nContradição observada\nUm chamado estava Resolvido, mas a solução não estava descrita e a pessoa ainda não tinha recebido o equipamento.\n\nPergunta para o Farol\nQue informação permite acompanhar a demanda sem outra ligação?\n\nLimite da evidência\nTrês observações não são uma taxa de toda a central. O total precisa de medição antes de ser generalizado."),
+            "corpo": _("CENTRAL / REGISTRO SEM DADOS PESSOAIS\n\nJanela observada\n20 minutos; três ligações pedindo andamento de demandas já abertas.\n\nCaminho do atendente\nChamado → histórico → fila técnica → e-mail de suporte. Quatro abas para uma resposta.\n\nContradição observada\nUm chamado estava Resolvido, mas a solução não estava descrita e a pessoa ainda não tinha recebido o equipamento.\n\nPergunta para o Compasso\nQue informação permite acompanhar a demanda sem outra ligação?\n\nLimite da evidência\nTrês observações não são uma taxa de toda a central. O total precisa de medição antes de ser generalizado."),
         },
     }
 

@@ -22,10 +22,10 @@ label co_16_codificacao:
     co_legado "Mentira. Tem pressão, sim. Mas a gente divide."
     if energia_cansaco():
         co_legado "E você chegou com cara de quem não descansou no fim de semana. Café primeiro, código depois. Código com sono vira incidente."
-    co_dev "Bora! A camada já recebe os chamados do SGC e traduz para o modelo do Farol. Falta a regra de verdade."
+    co_dev "Bora! A camada já recebe os chamados do SGC e traduz para o modelo do Compasso. Falta a regra de verdade."
     co_dev "Você implementa a validação da descrição e a exceção da rotina das 72 h. Eu sigo na tela de consulta."
 
-    "{i}Você abre o código. De um lado, o Farol, novo e com testes. Do outro, a ponte para o SGC e dezesseis anos de regras espalhadas.{/i}"
+    "{i}Você abre o código. De um lado, o Compasso, novo e com testes. Do outro, a ponte para o SGC e dezesseis anos de regras espalhadas.{/i}"
 
     show co_legado thinking at left_zoom
     with dissolve
@@ -129,7 +129,7 @@ label co_16_codificacao:
 
     show expression "images/artifacts/co_farol_consulta.png" as tela_farol at artefato_tela
     with dissolve
-    "{i}Na homologação, o Farol mostra o chamado 48213: linha do tempo, nome do atendente, caixa de solução registrada e o botão Reabrir chamado.{/i}"
+    "{i}Na homologação, o Compasso mostra o chamado 48213: linha do tempo, nome do atendente, caixa de solução registrada e o botão Reabrir chamado.{/i}"
     "{i}O título do pull request diz: \"Exibir estado e solução; desabilitar Resolver com descrição vazia.\" Todos os testes estão verdes.{/i}"
     hide tela_farol
     with dissolve

@@ -27,7 +27,7 @@ label im_corporativo_abertura_7:
         with dissolve
     return
 
-# ---------------- Baia do Farol ----------------
+# ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s7_conversar_co_dev:
     show co_dev neutral at center_zoom
@@ -66,7 +66,7 @@ label im_corporativo_s7_conversar_co_supervisora:
     "{i}Ela aponta a última linha da planilha. Turno da noite: em branco.{/i}"
     show co_supervisora thinking at center_zoom
     co_supervisora "São doze atendentes. Entram às seis, e às seis eu estou presa no trânsito da Presidente Vargas."
-    co_supervisora "Se eles pegarem o Farol sem ter visto, quem atende é a confusão. E quem leva a culpa é a ferramenta."
+    co_supervisora "Se eles pegarem o Compasso sem ter visto, quem atende é a confusão. E quem leva a culpa é a ferramenta."
     co_supervisora "Vou tentar uma sessão por vídeo amanhã, às seis e meia. Se a VPN deixar."
     co_supervisora "Anota aí, [player_name]: se a noite ficar sem treino, eu vou falar disso na reunião de segunda."
     if energia_cansaco():
@@ -77,14 +77,14 @@ label im_corporativo_s7_conversar_co_supervisora:
 
 label im_corporativo_s7_observar_central:
     "{i}Meio da tarde na central. A fila está baixa, e metade das cadeiras gira para o lado da janela na pausa.{/i}"
-    "{i}Neusa não gira. Ela abriu a homologação do Farol numa aba e treina sozinha, chamado por chamado.{/i}"
+    "{i}Neusa não gira. Ela abriu a homologação do Compasso numa aba e treina sozinha, chamado por chamado.{/i}"
     "{i}Você puxa uma cadeira ao lado, como da primeira vez, e observa sem interromper.{/i}"
     "Neusa" "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo."
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
     "Neusa" "Esses três estão lindos. Vinte segundos cada, no máximo."
     "{i}Ela abre a fila real em outra aba e conta os chamados de hoje com a ponta da caneta.{/i}"
     "Neusa" "Senha, VPN, notebook. E a impressora, que é metade da minha fila de sexta?"
-    "{i}Você olha a lista de modelos do Farol. Não tem impressora.{/i}"
+    "{i}Você olha a lista de modelos do Compasso. Não tem impressora.{/i}"
     "Neusa" "Sexta à tarde todo mundo quer imprimir relatório. A do quarto andar trava, a do sexto come papel."
     "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com modelo, era um clique e duas palavras."
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
@@ -139,7 +139,7 @@ label im_corporativo_s7_conversar_co_solicitante:
     with dissolve
     if co_negociacao_opcao == "investigar_agora":
         "{i}[NOME_CO_SOLICITANTE] está no refeitório com a botina ainda suja de barro e um café de máquina. Veio para a conversa do piloto da equipe dele.{/i}"
-        co_solicitante "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Farol no sábado."
+        co_solicitante "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado."
         co_solicitante "Já avisei o pessoal: achou problema, abre chamado. Nada de me ligar. Quero ver o sistema funcionando."
     else:
         "{i}[NOME_CO_SOLICITANTE] está no refeitório de camisa social e botina, uma combinação que só ele usa. Veio a uma reunião na diretoria.{/i}"
@@ -149,7 +149,7 @@ label im_corporativo_s7_conversar_co_solicitante:
     co_solicitante "O chamado está Resolvido, com a solução escrita. Mas o notebook não leu a solução."
     show co_solicitante thinking at center_zoom
     co_solicitante "O notebook do Wellington tem personalidade. Se voltar a dar problema, eu vou querer reabrir."
-    co_solicitante "Com o Farol dá, né? Reabrir com motivo, sem ligar para ninguém."
+    co_solicitante "Com o Compasso dá, né? Reabrir com motivo, sem ligar para ninguém."
     "{i}Você confirma: dá para reabrir com o motivo escrito, e a solução anterior fica guardada no histórico.{/i}"
     show co_solicitante neutral at center_zoom
     co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua. Valeu."
@@ -194,7 +194,7 @@ label im_corporativo_s7_estudar_arquivo:
     "{i}Na sala do arquivo, você abre o roteiro aprovado no CAB. Seis passos, cada um com dono e horário.{/i}"
     "{i}Ao lado de cada passo, você escreve duas perguntas: o que faria voltar? E quem decide?{/i}"
     "{i}Passo um, backup verificado. Volta se a restauração de teste não bater. Quem decide: [NOME_CO_LEGADO].{/i}"
-    "{i}Passos dois e três, Farol desligado, camada e regra. Volta se a leitura em produção falhar. Quem decide: [NOME_CO_DEV], com a [NOME_CO_QUALIDADE].{/i}"
+    "{i}Passos dois e três, Compasso desligado, camada e regra. Volta se a leitura em produção falhar. Quem decide: [NOME_CO_DEV], com a [NOME_CO_QUALIDADE].{/i}"
     "{i}Passo quatro, carga do histórico. A RFC já diz: zero registro corrompido. Quem decide: a [NOME_CO_QUALIDADE], dona do roteiro.{/i}"
     "{i}Passos cinco e seis, testes de fumaça e liberação. Volta se um teste de fumaça falhar. Quem decide: a [NOME_CO_MENTORA].{/i}"
     "{i}Duas coisas o roteiro ainda não diz em minutos: até que horas dá para tentar e quanto tempo leva cada volta.{/i}"

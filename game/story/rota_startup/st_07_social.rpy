@@ -104,6 +104,6 @@ label st_07_social:
 
     $ advance_minutes(10)
     "{i}Você sobe a rua até o ponto de ônibus. A semana foi de post-its, entrevista e números, mas o que fica na cabeça é a risada dos dois na mesinha da janela.{/i}"
-    "{i}Na Trocado, pelo jeito, a equipe também se constrói no intervalo.{/i}"
+    "{i}Na GranaGo, pelo jeito, a equipe também se constrói no intervalo.{/i}"
 
     return

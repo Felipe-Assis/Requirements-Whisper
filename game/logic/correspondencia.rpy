@@ -38,17 +38,17 @@ init python:
                 })
             elif rota == "startup":
                 documentos.append({
-                    "id": "st_doc_beta", "titulo": _("Trocado · caderno do beta"),
+                    "id": "st_doc_beta", "titulo": _("GranaGo · caderno do beta"),
                     "origem": AMIGOS_DATA["st_mentora"]["name"],
                     "estado": _("Observação do beta"),
-                    "corpo": _("Trocado / beta com 800 estudantes\n\nNo beta apresentado pela equipe, o app registra gastos e mostra o total do mês, mas a lista ainda não permite apagar um lançamento incorreto.\n\nO que observar\nQuando o total não bater, anotar o que aconteceu e o caminho percorrido. Duas despesas de mesmo valor não provam, por si só, que uma delas é duplicada.\n\nCritério de trabalho\nO MVP resolve um problema real com qualidade e permite aprender com estudantes. As entrevistas e os critérios vêm antes da implementação."),
+                    "corpo": _("GranaGo / beta com 800 estudantes\n\nNo beta apresentado pela equipe, o app registra gastos e mostra o total do mês, mas a lista ainda não permite apagar um lançamento incorreto.\n\nO que observar\nQuando o total não bater, anotar o que aconteceu e o caminho percorrido. Duas despesas de mesmo valor não provam, por si só, que uma delas é duplicada.\n\nCritério de trabalho\nO MVP resolve um problema real com qualidade e permite aprender com estudantes. As entrevistas e os critérios vêm antes da implementação."),
                 })
             elif rota == "corporativo":
                 documentos.append({
-                    "id": "co_doc_acesso", "titulo": _("SGC / Farol · orientação de acesso"),
+                    "id": "co_doc_acesso", "titulo": _("SGC / Compasso · orientação de acesso"),
                     "origem": AMIGOS_DATA["co_mentora"]["name"],
                     "estado": _("Material de acompanhamento"),
-                    "corpo": _("Grupo Vértice / Projeto Farol\n\nO Farol nasce ao lado do SGC para permitir que a pessoa solicitante consulte o andamento do chamado. O sistema legado continua em operação.\n\nPonto de partida\nO chamado 48213 foi apresentado com estado Resolvido e sem descrição da solução. O levantamento deve esclarecer como o atendimento e a pessoa solicitante acompanham esse histórico.\n\nCuidado com os dados\nAs informações de funcionários e chamados ficam no ambiente da empresa. Acesso não autoriza retirar dados nem aprovar mudanças em produção; a implantação passa pela gestão de mudanças."),
+                    "corpo": _("Grupo Vértice / Projeto Compasso\n\nO Compasso nasce ao lado do SGC para permitir que a pessoa solicitante consulte o andamento do chamado. O sistema legado continua em operação.\n\nPonto de partida\nO chamado 48213 foi apresentado com estado Resolvido e sem descrição da solução. O levantamento deve esclarecer como o atendimento e a pessoa solicitante acompanham esse histórico.\n\nCuidado com os dados\nAs informações de funcionários e chamados ficam no ambiente da empresa. Acesso não autoriza retirar dados nem aprovar mudanças em produção; a implantação passa pela gestão de mudanças."),
                 })
 
         if rota == "saude" and "saude_reg_casos_uso" in store.registros:
@@ -81,13 +81,13 @@ init python:
 
         if rota == "startup" and getattr(store, "st_acordo_confirmado", False):
             documentos.append({
-                "id": "st_doc_acordo", "titulo": _("Trocado · acordo de escopo"),
+                "id": "st_doc_acordo", "titulo": _("GranaGo · acordo de escopo"),
                 "origem": _("Reunião de arquitetura"), "estado": _("Acordo registrado"),
                 "corpo": escapar_texto(store.st_acordo_texto) + __("\n\nO acordo registra a decisão da equipe. Investigar Open Finance não significa que a integração bancária foi entregue."),
             })
         if rota == "corporativo" and getattr(store, "co_negociacao_completa", False):
             documentos.append({
-                "id": "co_doc_acordo", "titulo": _("Farol · acordo de escopo"),
+                "id": "co_doc_acordo", "titulo": _("Compasso · acordo de escopo"),
                 "origem": _("Reunião de arquitetura"), "estado": _("Acordo registrado"),
                 "corpo": escapar_texto(store.co_negociacao_acordo) + __("\n\nA combinação de escopo não substitui a aprovação da mudança nem comprova implantação."),
             })
@@ -104,8 +104,8 @@ init python:
         elif rota == "corporativo" and co_farol_resumo()["iniciado"]:
             resumo = co_farol_resumo()
             documentos.append({
-                "id": "co_doc_oficina_farol", "titulo": _("Farol · evidências do ensaio"),
-                "origem": _("Bancada do Farol"),
+                "id": "co_doc_oficina_farol", "titulo": _("Compasso · evidências do ensaio"),
+                "origem": _("Bancada do Compasso"),
                 "estado": (_("Casos básicos conferidos") if resumo["pronto"] else _("Ensaio pendente")),
                 # O histórico pode incluir o motivo livre da reabertura.
                 "corpo": escapar_texto(co_farol_documento()),
@@ -151,7 +151,7 @@ init python:
             # Comparar o legado muda a evidência mesmo sem mudar o candidato.
             return [{"id": "co_msg_farol_%s_%s_l%d_h%d" % (resumo["patch"], marco, store.co_farol_reproduzido, len(resumo["historico"])),
                 "remetente": AMIGOS_DATA["co_qualidade"]["name"],
-                "assunto": _("Evidências da mudança no Farol"),
+                "assunto": _("Evidências da mudança no Compasso"),
                 "corpo": __("O anexo reúne os casos executados e o histórico da amostra. ") + __(resumo["pendencia"]),
                 "anexo_id": "co_doc_oficina_farol"}]
         return []
@@ -173,8 +173,8 @@ init python:
                 "corpo": _("Separei a orientação do beta em anexo. Usa o app e anota quando alguma coisa não fizer sentido. Depois a gente compara com as avaliações e com o que os estudantes contarem. Primeiro entender, depois construir."),
                 "anexo_id": "st_doc_beta"}] + oficinas
         return [{"id": "co_msg_acesso", "remetente": AMIGOS_DATA["co_mentora"]["name"],
-            "assunto": _("Referências para começar no Farol"),
-            "corpo": _("Deixei as orientações de acesso e o ponto de partida do Farol em anexo. O SGC continua funcionando durante nosso trabalho. Vamos levantar as regras com a central e manter as decisões registradas."),
+            "assunto": _("Referências para começar no Compasso"),
+            "corpo": _("Deixei as orientações de acesso e o ponto de partida do Compasso em anexo. O SGC continua funcionando durante nosso trabalho. Vamos levantar as regras com a central e manter as decisões registradas."),
             "anexo_id": "co_doc_acesso"}] + oficinas
 
     def notebook_ler_mensagem(mensagem_id):

@@ -1,9 +1,9 @@
-# Os mesmos casos são executados pelo motor; dados fictícios do Farol.
+# Os mesmos casos são executados pelo motor; dados fictícios do Compasso.
 # O runner avalia assert eval duas vezes; ações são executadas antes da asserção.
 label rw_teste_oficina_farol:
     "A reabertura está preparada na bancada."
     call screen co_oficina_farol("reabertura")
-    "Retorno ao mesmo roteiro após a bancada do Farol."
+    "Retorno ao mesmo roteiro após a bancada do Compasso."
     return
 
 testsuite oficina_farol:
@@ -151,5 +151,5 @@ testsuite oficina_farol:
         assert screen "co_oficina_farol"
         assert eval co_farol_resumo()["reaberto"]
         click id "co_farol_sair"
-        pause until "Retorno ao mesmo roteiro após a bancada do Farol."
+        pause until "Retorno ao mesmo roteiro após a bancada do Compasso."
         assert not screen "co_oficina_farol"

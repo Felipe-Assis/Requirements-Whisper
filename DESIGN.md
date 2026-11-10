@@ -13,9 +13,17 @@ O mundo e as identidades do jogo completo são a referência. A arte nova melhor
 
 As estruturas existentes `nb_*` organizam navegação e foco. Documentos usam superfície de papel claro, tinta escura, título, origem e estado; requisitos, critérios e revisão têm hierarquia própria. A área pode rolar e deve abrir pelo topo. Não comprimir texto para caber.
 
-Oficinas representam instrumentos utilizáveis: aplicativo Trocado, formulário clínico e painel de chamados Farol. Botões e dados pertencem à interface simulada; orientação pedagógica fica fora dela. Mudanças no candidato afetam o resultado observado e invalidam evidência anterior.
+Oficinas representam instrumentos utilizáveis: aplicativo GranaGo, formulário clínico ByeByeFumo e painel de chamados Compasso. Botões e dados pertencem à interface simulada; orientação pedagógica fica fora dela. Mudanças no candidato afetam o resultado observado e invalidam evidência anterior.
 
-A prévia da Trocado usa verde de produto (`#235949`), suporte `#dce8e1` e cartões claros `#fffdf7`. O componente `st_interface_previa` é a fonte dessa composição no organizador e na conversa final com Bia. A ordem usa `st_interface_ordem`; valores vêm da amostra atual. Não desenhar uma segunda versão estática que ignore as decisões.
+A identidade dos produtos fica em `game/ui/styles/produtos.rpy`; a moldura externa continua no notebook. As marcas são texto nativo em DejaVu Sans, com símbolos transparentes em 48 × 48 px sobre uma pequena superfície branca.
+
+| Produto | Cores e tipografia | Composição |
+| --- | --- | --- |
+| GranaGo | Violeta `#5b3bc4`, seleção lima `#c9f27a`, papel quase branco `#f7f5ff`, tinta `#241b3d`; marca em caixa mista | Lista vertical de gastos, total destacado e cartões claros. O lima indica seleção, sem significar lucro ou ensaio aprovado. |
+| Compasso | Ameixa `#42283f`, cobre `#a85532`, papel `#f4f1f4`, tinta `#29232c`; marca em maiúsculas | Identificação, estado, solução e histórico com marcas de cobre para eventos existentes. SGC continua sendo o legado. |
+| ByeByeFumo | Azul `#2563eb`, título `#173b74`, papel frio `#f3f6fa`, tinta `#203044`; marca em caixa mista | Campos clínicos alinhados, ficha e rastro separados. |
+
+O componente `st_interface_previa` é a fonte da composição do GranaGo no organizador, nos artefatos e nas cópias para Bia ou Joice. A ordem usa `st_interface_ordem`; valores vêm da amostra atual. `co_farol_chamado` conserva a mesma identidade Compasso na bancada e no antes/depois. Estilos e IDs internos anteriores continuam válidos. Não desenhar outra versão estática que ignore as decisões.
 
 ## Feedback e limites
 
@@ -25,7 +33,7 @@ Usar nomes reais das rotas e NPCs. Não anunciar testes, integração bancária,
 
 ## Aceitação visual
 
-As bancadas mantêm os controles e a evidência em áreas com rolagem própria. Saúde usa três colunas: sequência e casos, ficha fictícia e rastro do ensaio. Farol mantém operações à esquerda e o painel SGC à direita, com seleção de chamado e alternância entre gestão e consulta pública. O rodapé de retorno fica fora dessas rolagens. A folha clara e os botões `nb_*` continuam como fontes de contraste e foco; a fonte maior usa 34 px no conteúdo funcional.
+As bancadas mantêm os controles e a evidência em áreas com rolagem própria. Saúde usa três colunas: sequência e casos, ficha fictícia e rastro do ensaio. Compasso mantém operações à esquerda e o painel SGC à direita, com seleção de chamado e alternância entre gestão e consulta pública. O rodapé de retorno fica fora dessas rolagens. A moldura `nb_*` mantém navegação e rolagem; as superfícies e os botões dos produtos têm contraste e foco próprios. A fonte maior usa 34 px no conteúdo funcional.
 
 Inspecionar capturas reais em 1920×1080 e fonte maior, além de mouse/teclado. Confirmar nomes inteiros, leitura, foco, rolagem, retorno à cena, estado após salvar/carregar e alinhamento dos objetos. O verificador de frontend HTML não valida screens Ren’Py; lint também não comprova legibilidade.
 
@@ -33,6 +41,6 @@ Inspecionar capturas reais em 1920×1080 e fonte maior, além de mouse/teclado. 
 
 O calendário do campus usa duas páginas de papel, uma por noite disponível, com régua derivada da janela real da agenda (normalmente 18h30–20h). A extensão do bloco representa duração reservada, nunca presença nem tempo já gasto. Reserva, última combinação com a mentoria e presença são informações distintas. O rodapé de retorno permanece acessível fora da rolagem.
 
-As consultas de artefatos vivos herdam os estilos `nb_*`. O Kanban separa escolhas do ciclo, itens adiados e evidências do ensaio. Cadastro e Farol mostram antes/depois somente quando a evidência corresponde à revisão e à amostra. Abrir o documento não executa teste, não publica uma entrega e não altera o estado do projeto.
+As consultas de artefatos vivos usam a moldura `nb_*` e os estilos do produto por dentro. O Kanban separa escolhas do ciclo, itens adiados e evidências do ensaio. Cadastro e Compasso mostram antes/depois somente quando a evidência corresponde à revisão e à amostra. Abrir o documento não executa teste, não publica uma entrega e não altera o estado do projeto.
 
 Os estilos em `game/scripts/mechanics/notebook_screen.rpy` são a fonte de papel, tinta, títulos, foco e rolagem (`nb_documento*`, `nb_botao*`, `nb_vscrollbar`). A agenda e o painel de entrega herdam esses estilos. A faixa de duração usa as cores do produto já estabelecidas acima; não cria um segundo calendário nem relógio.

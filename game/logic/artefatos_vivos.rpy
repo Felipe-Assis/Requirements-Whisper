@@ -50,9 +50,9 @@ init python:
         dados = artefato_vivo(rota)
         if not dados:
             return []
-        titulo = {"startup": _("Trocado · quadro do ciclo"),
+        titulo = {"startup": _("GranaGo · quadro do ciclo"),
             "saude": _("ByeByeFumo · cadastro antes e depois"),
-            "corporativo": _("Farol · evolução da consulta")}[dados["rota"]]
+            "corporativo": _("Compasso · evolução da consulta")}[dados["rota"]]
         return [{"id": dados["rota"] + "_doc_artefato", "titulo": titulo,
             "origem": _("Consulta visual do trabalho na partida"), "estado": _("Estado atual · somente leitura"),
             "corpo": _("Abra o artefato para comparar as escolhas e os efeitos já registrados nesta partida. A consulta acompanha o estado atual da bancada; a cópia incorporada à entrega continua separada no painel da entrega.")}]

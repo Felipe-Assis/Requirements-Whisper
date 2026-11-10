@@ -2,15 +2,17 @@
 
 **Brainstorming e plano proposto — nenhuma sidequest deste documento está implementada.**
 
-10 de novembro de 2026. Base consultada: `082bc2a`. Síntese de duas leituras independentes, uma com Sol e outra com Astra, seguida de revisão do coordenador. Sonnet não foi utilizado. Os nomes, custos e semanas abaixo são propostas, não compromissos já aprovados.
+10 de novembro de 2026. Base da síntese inicial: `082bc2a`; leitura adicional do elenco, arco de Joice, notebook e inventário na revisão de identidades da cidade. Síntese inicial de duas leituras independentes, uma com Sol e outra com Astra, seguida de revisão do coordenador. Sonnet não foi utilizado. Os nomes dos novos personagens e lugares, custos e semanas abaixo são propostas, não compromissos já aprovados.
 
 ## Direção recomendada
 
-O protagonista precisa ter uma vida que valha a pena acompanhar, mesmo quando o notebook está fechado. Proponho oito histórias opcionais, com uma prova, uma apresentação, um concurso e cinco experiências de convivência e descoberta. Não lançar todas de uma vez: começar com uma história completa e testar seu ritmo.
+O protagonista precisa ter uma vida que valha a pena acompanhar, mesmo quando o notebook está fechado. As oito histórias iniciais permanecem como opções. Esta revisão acrescenta um favor pessoal pedido por Joice e cinco projetos pequenos de pessoas e instituições da cidade: **14 propostas, nenhuma implementada**. Não lançar todas de uma vez: escolher uma história completa e testar seu ritmo.
 
 O centro de cada história é uma situação humana: alguém ficou sobrecarregado, uma apresentação não saiu como esperado, um objeto tem uma história, uma peça bonita não está confortável. O aprendizado surge ao observar, perguntar, experimentar e negociar. A prova é explicitamente uma prova; passeios e amizades não escondem uma resposta moralmente correta.
 
 Recomendação de primeiro lote: **Mostra dos três minutos**, **Prova de consulta** e **Feira das coisas que ainda servem**. A mostra testa a cadeia inteira de consequências; a prova dá presença real à faculdade; a feira aproveita uma vontade já expressa por Joice e oferece descanso. O **concurso de moda** vem em seguida, porque merece novas artes e mais espaço narrativo do que uma atividade curta.
+
+Essa ordem é flexível: **Uma foto só minha** pode anteceder a mostra por usar lugares e uma personagem existentes. Para experimentar um projeto menor de software, selecionar apenas **Uma vitrine, duas histórias** depois de validar o primeiro retorno. As demais propostas formam um repertório editorial, não uma sequência obrigatória de entregas.
 
 Todas devem funcionar nas três rotas. Saúde, Startup e Corporativo mudam exemplos, interlocutores e lembranças disponíveis; não mudam o direito de visitar um espaço público. Não é necessário terminar uma missão para prosseguir com o estágio.
 
@@ -36,6 +38,9 @@ Hoje Daiana aparece como convidada nas aulas/oficina. **Não existe a professora
 | Biblioteca das Palmeiras | Campus; encontro de estudo e descoberta silenciosa | Fachada, mesa coletiva e mural; sala de prova pode continuar no campus existente | Segunda etapa; a prova inicial pode reutilizar a sala atual |
 | Mercado das Oficinas | Botafogo; tecidos, consertos, pequenos criadores e concurso de Joice | Fachada, banca/ateliê compartilhado; provar a peça no mesmo interior | Etapa do concurso |
 | Cineclube do Centro | Centro; programação comunitária e histórias do bairro | Foyer e sala com parede de projeção | Expansão posterior |
+| Galeria Estação | Centro; pequeno shopping de bairro, com loja e espaço de artistas compartilhando circulação | Uma base de corredor e balcão, variando obras e produtos | Somente com o primeiro projeto de portfólio ou catálogo |
+| Academia Passo Livre | Laranjeiras; convivência perto da República, fora do circuito do estágio | Recepção e quadro de horários no mesmo interior | Projeto de agendamento, se selecionado |
+| Centro Comunitário Pontes | Caju; projeto social e plantão de uma ONG de cuidado animal em dias diferentes | Uma sala com mural e mesa; materiais trocados por atividade | Projeto social ou animal, escolhendo um primeiro |
 
 Localizar os novos ícones depois de inspecionar a arte do mapa em escala real. Não fixar coordenadas ainda: preservar prédios, balões de NPCs, rotas de ônibus/metrô e legibilidade. A proposta é acrescentar lugares nos bairros atuais, sem aumentar o mapa por preenchimento.
 
@@ -141,14 +146,93 @@ Em vez de minijogo de reflexo, selecionar enquadramentos em cenários conhecidos
 
 O mural mostra a série escolhida e um colega comenta uma imagem concreta. **Prioridade posterior ou alternativa ao concurso de moda**, para não colocar duas competições grandes na mesma partida. Dois passeios de 30 minutos e seleção de 15, em semanas diferentes.
 
+## 9. Uma foto só minha — Joice pede um favor
+
+**Pedido que parte dela:** “Tenho um monte de foto dos meus trabalhos e quase nenhuma minha que eu goste. Você topa passear comigo e tirar umas? Sem transformar isso numa produção.” Ela quer uma lembrança para perto da mesa, não uma imagem para competir ou divulgar a coleção. O favor não repete o teste de conforto da semana 3, a revisão da semana 6, a feira ou o concurso fotográfico.
+
+**Disponibilidade proposta:** entre semanas 4–7, depois de dois encontros realmente realizados. Reconciliar com a agenda existente; ter contato não comprova esses encontros. Convite pelo celular ou campus, sem exigir entrada na casa, romance ou pontuação alta de amizade. O jogador pode aceitar, combinar uma saída curta ou adiar sem perder amizade.
+
+**Uma visita:** Orla de Botafogo como destino principal; Café da esquina como alternativa anunciada se houver chuva roteirizada. São lugares existentes, mas sua presença no mapa deve ser disponibilizada às três rotas para esta missão. Selecionar entre banco, mureta e reflexo, pedir licença para fotografar e escolher o enquadramento. Joice decide onde se sente confortável. Três pontos clicáveis e duas versões de foto bastam; não criar um simulador de câmera.
+
+**Virada e escolhas:** a fotografia mais polida não parece com o que Joice queria guardar; uma risada entre poses agrada a ela. Perguntar, refazer ou guardar duas opções são caminhos válidos, e ela pode descartar qualquer retrato. A resposta não mede autoestima nem transforma o protagonista em terapeuta. Se o jogador tentar dirigir tudo, ela pode dizer: “Hoje eu só queria uma foto, lembra?” O protagonista também pode limitar seu tempo.
+
+**Consequência e reciprocidade:** foto escolhida aparece perto da mesa de Joice, com a permissão dela. Quem prefere encontros públicos recebe a mesma lembrança por mensagem, sem precisar aceitar uma visita. Ela oferece ajudar a escolher uma lembrança do protagonista numa próxima conversa; nada pressupõe corpo, gênero ou romance. Descartar todas as fotos preserva a memória da tarde em texto, sem conceder uma foto inexistente. Nenhuma imagem é publicada em rede externa.
+
+**Custo proposto:** 45 minutos, energia neutra, mais trajeto; retorno por mensagem ou conversa existente. Fotografias são ilustrações ficcionais novas, não fotos pessoais de referência. A variante chuvosa oferece café ou remarcação, sem inventar um sistema meteorológico global.
+
+## Projetos pequenos de uma cidade habitada — propostas 10–14
+
+Estas cinco histórias acrescentam pessoas com interesses próprios em academia, shopping, loja, arte, projeto social e ONG. **Todos os nomes, personagens, organizações e ambientes abaixo são propostos e ainda não existem no jogo.** Os nomes evitam repetir o elenco atual. Antes de criar sprites, confirmar a necessidade de reaparição e a identidade de cada personagem.
+
+São projetos menores que ByeByeFumo, GranaGo ou Compasso: uma página ou um fluxo, uma decisão principal, uma ou duas visitas, até três elementos manipuláveis e um retorno. O artefato aparece dentro do jogo como rascunho navegável, com texto legível e escolhas locais; não abre um editor de código nem publica um serviço real. Uma versão revisada é uma entrega específica, não um certificado de domínio técnico. A campanha principal continua se nenhuma dessas propostas for aceita.
+
+### 10. Uma vitrine, duas histórias — portfólio de uma artista
+
+**Pessoa e lugar:** Nara, ilustradora que também faz zines, expõe num corredor da Galeria Estação, no Centro. Ela fala baixo sobre o trabalho mais pessoal e se anima ao contar como imprime as páginas. A galeria é um pequeno shopping compartilhado, não outro campus ou incubadora.
+
+**Pedido e conflito:** montar uma página para mostrar sua arte e apresentar um pequeno caderno digital à venda. A peça que mais chama atenção não é a que ela quer usar para se apresentar. Ela quer ser encontrada sem parecer que só produz encomendas.
+
+**Interação e escolha:** examinar três obras autorizadas, uma legenda e um marcador de amostra; compor a abertura por tema ou processo e escolher quanto do caderno pode ser visto antes do aviso de conteúdo pago. Nara aprova créditos e limite da amostra; o jogador não entrega o arquivo inteiro sem autorização. O protótipo simula a apresentação de venda, sem checkout, pagamento, download ou publicação externos.
+
+**O que muda:** portfólio na tela e pequena placa da exposição passam a mostrar a obra escolhida. Na volta, Nara conta uma pergunta que recebeu e pode pedir uma legenda mais clara; não inventar vendas ou aumento de renda. **45 min + retorno de 15, −1 energia apenas na primeira visita.** Identidade proposta: violeta e creme, marca pequena de dobra de zine; distinto das marcas das três rotas.
+
+### 11. O catálogo que ficou grande demais — uma loja de bairro
+
+**Pessoa e lugar:** Sérgio cuida de uma loja de presentes e reparos na mesma Galeria Estação. Lembra quem consertou cada objeto, mas quer colocar tudo na primeira página. O shopping não requer uma fachada por loja: corredor e balcão compartilham a base.
+
+**Pedido e conflito:** organizar um catálogo simples. A foto de um item único continua exposta depois de ele ser reservado; quem chega à loja se frustra. Sérgio prefere explicar pessoalmente, mas não consegue atender o telefone e o balcão ao mesmo tempo.
+
+**Interação e escolha:** comparar três cartões de produto, etiqueta de condição e bilhete de reserva; escolher catálogo de itens disponíveis ou vitrine de exemplos com disponibilidade claramente escrita. O mesmo botão não pode prometer compra imediata quando a loja só aceita consulta. Sérgio escolhe como manter as informações atualizadas.
+
+**O que muda:** um cartão troca de estado e a placa de contato deixa claro o próximo passo. O retorno mostra Sérgio corrigindo um item sozinho, ou pedindo simplificação. Não adicionar estoque, pagamento ou logística reais. **45 min + 15 de retorno, −1 energia na primeira visita.** Identidade: terracota e papel claro, marca de etiqueta; sem copiar a marca do GranaGo.
+
+### 12. Tem lugar para mim nessa aula? — agenda da academia
+
+**Pessoa e lugar:** Malu, instrutora da Academia Passo Livre, em Laranjeiras, gosta de adaptar aulas e detesta que a recepção prometa uma adaptação sem conversar com ela. Uma pessoa que chega pela primeira vez não sabe distinguir horário, disponibilidade e condições de acesso.
+
+**Pedido e conflito:** ajudar com uma página curta de horários e pedido de vaga. Uma turma parece disponível no mural, mas a confirmação só acontece por conversa. A página precisa informar o que é conhecido e o que ainda precisa ser combinado.
+
+**Interação e escolha:** observar quadro, entrada e cartão de confirmação; testar o percurso por teclado e texto ampliado. Escolher entre publicar apenas horários com contato ou solicitar uma vaga com estado “aguardando confirmação”. Não apresentar recursos de acessibilidade como garantidos sem verificação; a personagem pode apontar o que ainda precisa ser descrito.
+
+**O que muda:** quadro e tela passam a usar a mesma condição de vaga; no retorno, Malu lembra um pedido que pôde responder melhor. Sem prescrição de exercício, diagnóstico ou coleta de saúde. **45 min + retorno opcional de 15, −1 energia inicial.** Identidade: verde-folha e areia, marca de banco de apoio; instrutora não vira médica nem gerente do estágio.
+
+### 13. Sábado não tem gente infinita — calendário de voluntariado
+
+**Pessoa e lugar:** Aline organiza o projeto social Janela Aberta no Centro Comunitário Pontes, no Caju. Gosta de preparar uma mesa acolhedora, mas costuma dizer “a gente dá um jeito” antes de verificar quem pode vir.
+
+**Pedido e conflito:** montar uma agenda de voluntários para uma pequena oficina comunitária. Duas pessoas foram contadas em horários incompatíveis; Aline precisa reduzir o que prometeu sem transferir tudo para quem já participa.
+
+**Interação e escolha:** examinar três cartões de disponibilidade e quadro de atividades; montar dois turnos ou reduzir a oficina. Confirmação explícita da pessoa vale mais que preencher uma vaga no desenho. Ninguém é inscrito em nome de outra pessoa. Aline mantém a decisão sobre a atividade oferecida.
+
+**O que muda:** calendário simples exibe vagas confirmadas e pendentes; a sala da segunda visita segue o arranjo escolhido. Mensagem posterior conta o que aconteceu, inclusive um adiamento. Usar nomes fictícios, sem lista pública de contatos ou presença de menores. **45 min + 30 de retorno, −1 energia na preparação.** Identidade: azul-cobalto e amarelo quente, marca de mesa; não reutilizar os sinais de estado do Compasso como marca da ONG.
+
+### 14. Conhecer antes de levar — cuidado animal
+
+**Pessoa e lugar:** Bento é voluntário da ONG fictícia Pátio Animal. Ele usa o Centro Comunitário Pontes em outro horário para apresentar o trabalho e conversar com interessados. A sala é um ponto de informação; não se transforma automaticamente em abrigo com animais expostos ao público.
+
+**Pedido e conflito:** preparar uma página de apresentação de um animal fictício acompanhado pela equipe. Uma foto simpática oculta informações de convivência; um texto pesado de advertências também não ajuda a conhecê-lo. Bento quer despertar interesse sem prometer uma adoção imediata.
+
+**Interação e escolha:** comparar foto autorizada, descrição revisada pela equipe e cartão “como conhecer”; ordenar informações observadas e dúvidas a conversar. Escolher apresentação centrada na rotina ou no encontro acompanhado, mantendo as condições relevantes em ambos os caminhos. Nenhuma escolha garante compatibilidade, tratamento ou adoção.
+
+**O que muda:** página e cartaz encaminham a uma conversa com responsável da ONG, sem botão de “levar agora”. O retorno pode ser uma pergunta respondida ou um encontro combinado; não precisa terminar em adoção. Não publicar endereço de acolhimento, dados de adotantes ou imagens sem autorização. Sem doação real, cobrança, resgate jogável ou cuidados veterinários executados pelo protagonista. **45 min + retorno de 15, −1 energia inicial.** Identidade: ameixa e pêssego claro, marca de tigela; animal não é prêmio colecionável.
+
+### Distribuição, tamanho e convivência
+
+Laranjeiras ganha uma atividade perto da República e da casa de Joice. O Centro recebe arte e comércio na mesma galeria, em vez de concentrar todos os conhecidos no campus. O Caju ganha convivência além da subestação, com uma sala comunitária compartilhada. Botafogo já reúne café, orla e o futuro Mercado das Oficinas: não precisa receber também todos os novos projetos. Cidade Universitária e Cais da Maré continuam servidos pela sala e pela Aceleradora existentes.
+
+Os bairros e trajetos já existem; os três novos destinos deste conjunto precisam de ícones, POIs e posição revisada sobre o mapa. Mesmo bairro continua custando 10 minutos; salas no mesmo prédio não cobram outra viagem. Exemplo de checagem: campus → Centro (30 min) + projeto (45 min) = 75 min antes de qualquer outra atividade, usando o custo atual. Não criar desconto secreto para uma sidequest caber. Calendário de uma instituição não substitui a agenda do protagonista.
+
+Começar por um pedido, uma versão do artefato e um retorno por missão. Personagens comuns às três rotas não dependem de conhecer uma equipe específica. Colegas existentes podem sugerir uma observação baseada em algo já vivido; a pessoa solicitante permanece responsável pelo resultado. Trocar perguntas técnicas por uma conversa pessoal no retorno ajuda a construir vínculos, sem transformar todas as pessoas em clientes.
+
 ## Como as três rotas aparecem sem dominar o passeio
 
-| História | Saúde — ByeByeFumo | Startup — Trocado | Corporativo — Farol |
+| História | Saúde — ByeByeFumo | Startup — GranaGo | Corporativo — Compasso |
 | --- | --- | --- | --- |
 | Prova | Exemplo fictício de recepção e continuidade de atendimento; César na revisão | Despesas de uma república; Bia na revisão | Pedidos de manutenção; Kauã na revisão |
 | Mostra | Ficha ou fluxo já experimentado; nunca dados de pacientes | Organização ou comportamento já observado no protótipo | Consulta pública/estado já observado, sem notas internas |
 | Concurso de Joice | Recordar diferença entre aparência e uso no atendimento, se vivida | Recordar diversidade de hábitos de estudantes, se vivida | Recordar condições reais de quem usa a central, se vividas |
 | Feira, refeição, cinema e exposição | Histórias pessoais de um contato já conhecido | Histórias pessoais de um contato já conhecido | Histórias pessoais de um contato já conhecido |
+| Foto de Joice e projetos pequenos da cidade | Mesmo favor e mesmos personagens comuns; comentário de saúde só se vivido | Mesmo favor e mesmos personagens comuns; comentário de startup só se vivido | Mesmo favor e mesmos personagens comuns; comentário de corporativo só se vivido |
 
 Cada variante tem um caso comum do campus quando o contato ou a evidência ainda não existe. O jogador pode mencionar uma experiência; a missão não revela equipe, conversa, documento ou resultado futuro. Nada copia dados entre saves/rotas. Joice pode responder "entendi, mas agora me ajuda a segurar isso" e devolver a cena ao seu próprio interesse.
 
@@ -167,7 +251,7 @@ Primeiro pacote de arte: uma roupa de aula, uma alternativa de apresentação; t
 - Registrar convite, etapa, escolha, compromisso, objeto e retorno. Save/load e rollback devem preservar isso; abrir uma foto não executa a missão novamente.
 - Distinguir uma escolha lembrada de uma promessa cumprida. Mensagens mencionam o que aconteceu, e não um resultado genérico positivo.
 - Evitar ícones de todos os NPCs em todos os lugares. Exibir quem está realmente presente, a atividade atual e uma marca discreta de novidade que desaparece após a leitura.
-- Reservar no máximo um evento longo por bloco. Na primeira versão, o jogador escolhe o que acompanha; não existe uma lista de oito obrigações para "zerar" a vida universitária.
+- Reservar no máximo um evento longo por bloco. Na primeira versão, o jogador escolhe o que acompanha; a lista de propostas não é uma obrigação para "zerar" a vida universitária.
 - Durações em minutos acima são do relógio do jogo. Metas iniciais de leitura/jogo humano: 10–20 minutos por história curta e 20–30 pelo concurso, a medir em playtest.
 
 ## Direção visual e interações
@@ -191,9 +275,20 @@ Não gerar aulas inteiras como PNGs: papel, moldura, objetos e ilustrações pod
 | 4 — Projeto de Joice | Mercado, concurso, roupas/peça e três finais próprios | Joice conserva agência; resultado visual distinto, sem "resposta correta" escondida |
 | 5 — Expansão seletiva | Cozinha, cineclube, varal ou concurso fotográfico, escolhidos após playtest | Cada adição oferece uma experiência diferente, não só mais conteúdo |
 
+**Alternativas à ordem acima:** após a etapa editorial, a foto de Joice pode ser o primeiro teste de um favor pessoal. Em seguida, escolher só um entre portfólio, catálogo, academia, voluntariado e cuidado animal. Um pacote de cidade não exige executar os outros quatro. Os lugares compartilhados só recebem arte quando a história que os usa for selecionada. A ordem antiga permanece referência, não bloqueio de prioridade.
+
+| Fase adicional proposta | Entrega futura | Aceitação antes de ampliar |
+| --- | --- | --- |
+| Favor pessoal | Foto de Joice, consentimento, escolha e retorno | Funciona sem casa, concurso, romance ou retrato escolhido; não repete semanas 3/6 |
+| Um projeto pequeno | Uma pessoa, uma página/fluxo e uma revisão, em uma ou duas visitas | Artefato mostra a decisão; a personagem consegue discordar; não produz automaticamente vendas, vagas ou adoções |
+| Novos conhecidos | Segunda história no espaço compartilhado, se o primeiro retorno funcionar | Presença e assunto distintos, sem reutilizar uma mesma personalidade com outro nome |
+| Memórias da cidade | Seção proposta no notebook, acessível pela Mochila | Registra apenas ações realmente realizadas, sem pontuar a capacidade técnica ou revelar encontros secretos |
+
 Para cada etapa: roteiro e continuidade → lista de assets e poses → protótipo de interação → integração ao mapa/agenda → teste nas três rotas → revisão visual → atualização do atlas. Não implementar um sistema genérico de missões, reputação ou moeda antes de uma necessidade concreta; reutilizar padrões de estado e chamadas do jogo.
 
 **Verificações futuras:** primeira visita e retorno; aceita/recusa/adiamento; tempo/energia insuficientes; escolha feita e não feita; contato conhecido e desconhecido; troca/devolução de item; evidência antiga e atual; entrada por notebook/mapa; save/load e rollback; fonte maior, teclado e saída da tela. Provar que completar uma sidequest não altera automaticamente a entrega técnica nem desbloqueia outra rota. Fazer também uma partida ignorando todas elas.
+
+Para o conjunto novo, testar também foto descartada versus foto guardada; ausência de Joice; chuva com remarcação; versão inicial e revisada de página; vaga pendente versus confirmada; atividade adiada versus realizada; contato com ONG versus adoção. Validar que textos ficcionais não iniciem rede, pagamento, publicação ou envio de dados. Os novos personagens, marcas e emblemas precisam de nomes, formas e textos legíveis, sem depender só de cor. As conquistas propostas estão detalhadas em [Memórias da cidade](../design/conquistas-cidade-proposta.md).
 
 O atlas deve distinguir sempre proposta, implementado e observado no motor. Mostrar antes/depois do lugar e a lembrança posterior junto à missão, não apenas uma galeria de assets soltos.
 
@@ -202,3 +297,5 @@ O atlas deve distinguir sempre proposta, implementado e observado no motor. Most
 Leitura Sol: foco em prova, mostra, feira já mencionada por Joice, fotografia, receitas e sarau. Leitura Astra: foco em concurso de Joice, biblioteca, cozinha, cineclube e exposição após chuva. A síntese selecionou oito propostas; caderno de receitas pode ser parte do jantar e sarau fica fora do lote para evitar repetição com a mostra. Não são tarefas implementadas nem estimativas já validadas.
 
 Fontes locais: `game/data/mapa_cidade.rpy`; `game/data/campus_rotina.rpy`; `game/data/cidade_aberta.rpy`; `game/data/joice.rpy`; `game/story/joice.rpy`; `game/logic/agenda_semanal.rpy`; `game/logic/intermissao.rpy`; `game/data/intermissoes_saude.rpy`, `intermissoes_startup.rpy`, `intermissoes_corporativo.rpy`; `docs/design/cronologia-semanal.md`; `docs/design/aulas-universidade.md`; `docs/design/cidade-aberta-nov10.md`.
+
+Revisão adicional de 10/11: favor iniciado por Joice, cinco pedidos menores e memórias da cidade, solicitados após a primeira síntese. Fontes adicionais consultadas: `game/data/character_names.rpy` e `game/data/characters.rpy` (elenco existente); `game/scripts/mechanics/notebook_screen.rpy` (notebook aberto pela Mochila); `game/scripts/mechanics/inventory_screen.rpy` e `game/logic/inventory.rpy` (itens); `game/logic/learning.rpy` e `game/logic/intermissao.rpy` (distinção entre conquistas técnicas e extras). Nenhuma dessas fontes já implementa as novas missões ou a seção de memórias proposta. GranaGo e Compasso são os nomes públicos adotados na revisão de identidade; os ids internos de rota permanecem `startup` e `corporativo`.

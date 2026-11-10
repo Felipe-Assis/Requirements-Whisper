@@ -45,7 +45,7 @@ label co_01_chegada:
     hide co_legado
     show co_dev neutral at right_zoom
     with dissolve
-    co_dev "E aí! Eu sou o [NOME_CO_DEV]. Cuido do módulo novo, o Farol. Bora, que tem muita coisa pra te mostrar."
+    co_dev "E aí! Eu sou o [NOME_CO_DEV]. Cuido do módulo novo, o Compasso. Bora, que tem muita coisa pra te mostrar."
     $ add_contact("co_dev")
     $ add_friendship_point("co_dev", 1)
 
@@ -77,7 +77,7 @@ label co_01_chegada:
     $ advance_minutes(15)
     show co_mentora neutral at left_zoom
     with dissolve
-    co_mentora "É para isso que existe o Projeto Farol. Um módulo novo, construído ao lado do SGC."
+    co_mentora "É para isso que existe o Projeto Compasso. Um módulo novo, construído ao lado do SGC."
     co_mentora "Quem abre chamado vai consultar pelo número e ver o estado, quem está atendendo e o que foi feito. Sem precisar ligar."
     co_mentora "Temos oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central fechada."
 
@@ -116,7 +116,7 @@ label co_01_chegada:
             hide co_legado
             with dissolve
 
-        "\"[NOME_CO_DEV], o que já existe do Farol?\"":
+        "\"[NOME_CO_DEV], o que já existe do Compasso?\"":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at center_zoom
             with dissolve

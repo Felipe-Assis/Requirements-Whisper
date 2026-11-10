@@ -11,7 +11,7 @@
 label im_corporativo_abertura_8:
     $ im_mostrar_local({"poi": im_local})
     with dissolve
-    "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Farol continua acesa.{/i}"
+    "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
     "{i}Até as nove, o tempo é seu. Às onze e meia, a janela.{/i}"
     if energia_exaustao():
         show co_mentora serious at center_zoom
@@ -27,7 +27,7 @@ label im_corporativo_abertura_8:
         with dissolve
     return
 
-# ---------------- Baia do Farol ----------------
+# ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s8_conversar_co_dev:
     show co_dev neutral at center_zoom
@@ -75,13 +75,13 @@ label im_corporativo_s8_conversar_co_qualidade:
 label im_corporativo_s8_observar_central:
     "{i}Noite no terceiro andar. Metade das luzes está apagada. O turno da noite tem doze pessoas e um painel de fila que quase ninguém olha.{/i}"
     "{i}Você senta numa baia vazia e observa uma hora de atendimento: VPN de quem trabalha de casa, uma impressora, duas senhas.{/i}"
-    "{i}Na baia da janela, um atendente pergunta baixinho para a colega: \"Esse Farol começa hoje mesmo?\"{/i}"
+    "{i}Na baia da janela, um atendente pergunta baixinho para a colega: \"Esse Compasso começa hoje mesmo?\"{/i}"
     "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite seria por vídeo, no começo do turno. A VPN caiu duas vezes no fim da tarde, e a [NOME_CO_SUPERVISORA] desmarcou a sessão.{/i}"
     "{i}Um supervisor da noite, de colete e caneca térmica, para do seu lado. Ele não sabe seu nome, mas reconhece o crachá.{/i}"
-    "Supervisor da noite" "Você é da equipe do Farol, né?"
-    "Supervisor da noite" "Esse Farol muda o quê para a gente?"
+    "Supervisor da noite" "Você é da equipe do Compasso, né?"
+    "Supervisor da noite" "Esse Compasso muda o quê para a gente?"
     "{i}Você pensa em tudo que poderia dizer: camada, trilha, CAB. Escolhe duas frases.{/i}"
-    "{i}\"Para resolver um chamado, o Farol pede uma descrição do que foi feito, e tem modelo pronto para os casos comuns. E quem abriu o chamado consegue ver isso sozinho, sem ligar para cá.\"{/i}"
+    "{i}\"Para resolver um chamado, o Compasso pede uma descrição do que foi feito, e tem modelo pronto para os casos comuns. E quem abriu o chamado consegue ver isso sozinho, sem ligar para cá.\"{/i}"
     "Supervisor da noite" "Então é menos gente ligando para perguntar do chamado."
     "Supervisor da noite" "E uns segundos a mais para mim na hora de fechar. Justo."
     "Supervisor da noite" "Só que ninguém aqui viu esses modelos. Às quatro da manhã, quem cai na tela nova é a gente."

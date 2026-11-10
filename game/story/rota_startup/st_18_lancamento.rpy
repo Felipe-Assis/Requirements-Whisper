@@ -215,7 +215,7 @@ label st_18_lancamento:
     show st_ceo neutral at center_zoom
     with dissolve
 
-    st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A Trocado é o app que eu queria ter tido."
+    st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido."
     st_ceo "Poderia mostrar cadastros. Hoje são mais de três mil, depois de ontem. Mas número de cadastro sobe com festa e com anúncio."
     st_ceo "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41%% para 57%%. E 312 estudantes fecharam o último mês com o total conferido."
 
@@ -231,7 +231,7 @@ label st_18_lancamento:
     else:
         st_ceo "Próximo passo: importação bancária via Open Finance. Hoje mostro só o protótipo do consentimento, sem dados reais. Data? Quando estiver redondo."
 
-    st_ceo "Mas quem melhor explica a Trocado não sou eu."
+    st_ceo "Mas quem melhor explica a GranaGo não sou eu."
 
     hide st_ceo
     show st_estudante neutral at center_zoom

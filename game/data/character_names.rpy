@@ -28,7 +28,7 @@ define COR_DEVELOPER_QUALITY = "#F3C262"
 define COR_DEVELOPER_PROJECT = "#A377FF"
 define COR_DEVELOPER_SECURITY = "#7E9B8A"
 
-# --- Rota Startup (Trocado) ---
+# --- Rota Startup (GranaGo) ---
 define NOME_ST_MENTORA = _("Tainá")       # st_mentora
 define NOME_ST_TECHLEAD = _("Otávio")      # st_techlead
 define NOME_ST_MOBILE = _("Davi")        # st_mobile

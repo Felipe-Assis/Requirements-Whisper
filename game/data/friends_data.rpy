@@ -140,7 +140,7 @@ init python:
             "name": NOME_ST_CEO,
             "portrait": "images/characters/st_ceo/portrait.png",
             "assistant_id": None,
-            "desc": _("CEO da Trocado. Sempre com um investidor na outra linha."),
+            "desc": _("CEO da GranaGo. Sempre com um investidor na outra linha."),
             "offline": [
                 _("Fala! Saindo de uma reunião com fundo agora. O que manda?"),
                 _("Investidor não quer só número grande. Quer ver gente voltando a usar."),
@@ -172,7 +172,7 @@ init python:
             "name": NOME_CO_MENTORA,
             "portrait": "images/characters/co_mentora/portrait.png",
             "assistant_id": None,
-            "desc": _("Analista sênior de requisitos. Sua mentora no Projeto Farol. Começou atendendo telefone na central."),
+            "desc": _("Analista sênior de requisitos. Sua mentora no Projeto Compasso. Começou atendendo telefone na central."),
             "offline": [
                 _("Oi! Tô fechando uma ata aqui. Vamos por partes: o que te deixou com dúvida hoje?"),
                 _("Dica de quem começou atendendo telefone: antes de propor solução, pergunta \"quando foi a última vez que isso aconteceu?\"."),
@@ -204,7 +204,7 @@ init python:
             "name": NOME_CO_DEV,
             "portrait": "images/characters/co_dev/portrait.png",
             "assistant_id": None,
-            "desc": _("Dev do módulo Farol. Fã de código novo, aprendendo a respeitar o velho. Topa pair a qualquer hora."),
+            "desc": _("Dev do módulo Compasso. Fã de código novo, aprendendo a respeitar o velho. Topa pair a qualquer hora."),
             "offline": [
                 _("Bora! Tô com três abas de documentação do Oracle abertas e nenhuma me ajudando kkk"),
                 _("Confesso: se dependesse de mim, eu reescrevia o SGC inteiro. O Jorge vive dizendo que não é tão simples."),

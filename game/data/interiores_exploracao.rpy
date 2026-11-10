@@ -10,7 +10,7 @@ init 2 python:
             "resposta": _("Essa pergunta separa duas coisas: continuar o atendimento e confiar no que voltou depois. Vamos conferir as duas; a anotação sozinha ainda não prova a solução."),
         },
         "sala_vidro": {
-            "nome": _("Sala de vidro da Trocado"), "rota": "startup", "fonte": "trocado_roteiro",
+            "nome": _("Sala de vidro da GranaGo"), "rota": "startup", "fonte": "trocado_roteiro",
             "evento_fonte": (2, "sala_vidro", "estudar"),
             "objetos": ["fonte", "bloco", "caneta"], "acoes": ["examinar", "anotar", "emprestar", "devolver"],
             "nota_titulo": _("Minha próxima pergunta · episódio antes da solução"),
@@ -18,7 +18,7 @@ init 2 python:
             "resposta": _("Agora dá para a pessoa contar o que aconteceu, sem escolher entre as nossas soluções. Quando formos conversar, vamos ouvir a resposta antes de propor outro botão."),
         },
         "central": {
-            "nome": _("Central de atendimento do Farol"), "rota": "corporativo", "fonte": "farol_atendimento",
+            "nome": _("Central de atendimento do Compasso"), "rota": "corporativo", "fonte": "farol_atendimento",
             "evento_fonte": (1, "central", "observar"),
             "objetos": ["fonte", "bloco", "garrafa"], "acoes": ["examinar", "anotar", "beber"],
             "nota_titulo": _("Pergunta de campo · resolvido para quem?"),

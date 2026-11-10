@@ -913,9 +913,16 @@
     },
     "game/data/intermissoes_corporativo.rpy": {
       "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
-      "reviewed_sha256": "b648123154840a280a5dec526cc466ec8843e9d003d109f62ef5567268b051ed",
-      "justification": "Variante noturna da central do terceiro andar, com agenda e ações preservadas.",
-      "review_document": "docs/validacao/integracao-preservacao.md"
+      "reviewed_sha256": "36d05c1cbfb24335cb00ec17473520f4b3b23ddb92240e888c3f5b2b26ba2e74",
+      "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "b648123154840a280a5dec526cc466ec8843e9d003d109f62ef5567268b051ed",
+          "justification": "Variante noturna da central do terceiro andar, com agenda e ações preservadas.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        }
+      ]
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
@@ -943,9 +950,21 @@
     },
     "game/data/character_names.rpy": {
       "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
-      "reviewed_sha256": "d454214596ce89ef0f470a506240964913acaf646b05148c1aaecc7ed30efc69",
-      "justification": "Nomes centralizados dos seis participantes antes somente por fala; definições antigas preservadas.",
-      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+      "reviewed_sha256": "ca46845565ac7773ce53814b45e0482e36d2785c46f0d179d03e5093804f60eb",
+      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "d454214596ce89ef0f470a506240964913acaf646b05148c1aaecc7ed30efc69",
+          "justification": "Nomes centralizados dos seis participantes antes somente por fala; definições antigas preservadas.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "0a6d8f2d0f6b68a13f57df01c84dc46b7442f249d7f0023aedabee922d46b091",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
     },
     "game/data/characters.rpy": {
       "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
@@ -962,15 +981,39 @@
     },
     "game/data/routes.rpy": {
       "original_sha256": "3f78a015987420a668c96c8fe53e8384db85bdea0b0d938495bf838eefcd00b9",
-      "reviewed_sha256": "510690ea238368a1dc45e0fae15d447c9de3a0eb80d948fba44fbe5ce8d7f5ee",
-      "justification": "Avaliação técnica do projeto separada da amizade; identificadores e entradas preservados.",
-      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+      "reviewed_sha256": "c6737eafea727a4cf20529bc2b7351492ecb260b05aadb6c55d9169c38389e6b",
+      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "510690ea238368a1dc45e0fae15d447c9de3a0eb80d948fba44fbe5ce8d7f5ee",
+          "justification": "Avaliação técnica do projeto separada da amizade; identificadores e entradas preservados.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "22680a43fed06835d092475604d5a5a7eca5b91fda8b695c29ec8158967df73a",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
     },
     "game/story/intermissoes/startup/mentoria.rpy": {
       "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
-      "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
-      "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
-      "review_document": "docs/validacao/revisao-continuidade-joice.md"
+      "reviewed_sha256": "f9908fc53c8ff310d0c5df16f2cec78e9ea04abdeb81945d3d392ee5020f6940",
+      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
+          "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "caf9adabf3e7bc302cd2803334e946ef1fe93f93adeda52eb2d435dec1919119",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
     },
     "game/story/intermissoes/saude/mentoria_encontros.rpy": {
       "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
@@ -980,15 +1023,39 @@
     },
     "game/data/friends_data.rpy": {
       "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
-      "reviewed_sha256": "5d3ae53d95361667b9d8fea2770b91b580c83767f8f1254b23c6b568a78c78cd",
-      "justification": "Retratos atuais de Bia e Lorena nos mesmos contatos.",
-      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+      "reviewed_sha256": "8eba19bc00b5fde866d94dd89b3df40c24e876928cdb81a8d38be8554660b783",
+      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "5d3ae53d95361667b9d8fea2770b91b580c83767f8f1254b23c6b568a78c78cd",
+          "justification": "Retratos atuais de Bia e Lorena nos mesmos contatos.",
+          "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+        },
+        {
+          "reviewed_sha256": "f6052c6397f25b37f02c31add7c14b0b92e73e86d4702b336d70ff418a51351f",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
     },
     "game/data/mapa_cidade.rpy": {
       "original_sha256": "1b7a84c59f8486f69412cbf3199c353b7c04f4a29e35519e74542e0a8edf48a3",
-      "reviewed_sha256": "078acce6bf8624727bf272e2321ec08d4e0e212c394075b05663ca1107590e58",
-      "justification": "Nomes curtos e deslocamento visual de três rótulos; posições e áreas de clique preservadas.",
-      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+      "reviewed_sha256": "97acf1bf767fa5b7857b97408d621961953805c5d2f5e167b44a4b8f966feafa",
+      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "078acce6bf8624727bf272e2321ec08d4e0e212c394075b05663ca1107590e58",
+          "justification": "Nomes curtos e deslocamento visual de três rótulos; posições e áreas de clique preservadas.",
+          "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+        },
+        {
+          "reviewed_sha256": "2f5d93861df7386e8d0329b88ac30171efd3c73202e702d48b9cacc134140af4",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
     }
   },
   "previous_alias_reviews": [

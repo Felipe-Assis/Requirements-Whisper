@@ -12,7 +12,7 @@ label co_17_testes_seguranca:
     scene bg escritorio_interior_manha
     with fade
 
-    "{i}Semana 7, segunda-feira. Na quinta, a RFC do Farol vai ao CAB. Até lá, tudo precisa estar testado e registrado.{/i}"
+    "{i}Semana 7, segunda-feira. Na quinta, a RFC do Compasso vai ao CAB. Até lá, tudo precisa estar testado e registrado.{/i}"
 
     show co_qualidade neutral at left_zoom
     show co_dev neutral at right_zoom
@@ -100,17 +100,17 @@ label co_17_testes_seguranca:
     menu (tipo="trabalho"):
         "O que entra na suíte de regressão antes do CAB?"
 
-        "Só os testes do Farol; o SGC não foi alterado.":
+        "Só os testes do Compasso; o SGC não foi alterado.":
             $ co_erro("co_ok_regressao")
             show co_dev serious at right_zoom
             with dissolve
-            co_dev "O Farol grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
+            co_dev "O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
 
-        "Os fluxos do SGC que o Farol toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos.":
+        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos.":
             $ co_acerto("co_ok_regressao")
             show co_qualidade neutral at left_zoom
             with dissolve
-            co_qualidade "Isso. Regressão olha para o que já funcionava, inclusive o que o Farol só toca de leve."
+            co_qualidade "Isso. Regressão olha para o que já funcionava, inclusive o que o Compasso só toca de leve."
             co_qualidade "E os testes de caracterização da semana passada entram direto. Já estão prontos."
 
         "Testar manualmente em produção depois da janela.":
@@ -208,10 +208,10 @@ label co_17_testes_seguranca:
     show co_qualidade neutral at right_zoom
     with dissolve
 
-    co_supervisora "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Farol."
+    co_supervisora "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso."
     co_qualidade "Três roteiros: bloqueio da descrição vazia, modelos de descrição e trilha."
 
-    "{i}Paulo tenta resolver um chamado de VPN sem escrever nada. O Farol mantém Em atendimento e mostra: \"Descreva o que foi feito. Se quiser, use um modelo.\"{/i}"
+    "{i}Paulo tenta resolver um chamado de VPN sem escrever nada. O Compasso mantém Em atendimento e mostra: \"Descreva o que foi feito. Se quiser, use um modelo.\"{/i}"
     "{i}Neusa escolhe o modelo de Reset de senha, ajusta duas palavras e resolve em menos de vinte segundos.{/i}"
 
     show co_supervisora thinking at left_zoom

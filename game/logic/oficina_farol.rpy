@@ -1,4 +1,4 @@
-# Ensaio local da camada do Farol; não altera o SGC nem as decisões da rota.
+# Ensaio local da camada do Compasso; não altera o SGC nem as decisões da rota.
 default co_farol_iniciado = False
 default co_farol_perfis_abertos = False
 default co_farol_patch = "tela"
@@ -192,7 +192,7 @@ init python:
 
     def co_farol_documento():
         resumo = co_farol_resumo()
-        linhas = ["Farol / Grupo Vértice — ensaio local do chamado 48213", "Mudança: " + dict(CO_FAROL_PATCHES)[resumo["patch"]]]
+        linhas = ["Compasso / Grupo Vértice — ensaio local do chamado 48213", "Mudança: " + dict(CO_FAROL_PATCHES)[resumo["patch"]]]
         linhas += [titulo + ": " + resumo["testes"].get(caso, "pendente") for caso, titulo in CO_FAROL_CASOS + CO_FAROL_PERFIS]
         linhas.append(resumo["pendencia"])
         for evento in resumo["historico"]:

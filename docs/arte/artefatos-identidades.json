@@ -1,0 +1,988 @@
+{
+  "date": "2026-11-10",
+  "generator": "built-in image_gen",
+  "request": "Atualizar a startup para GranaGo, preservando dados, diagramas e estados demonstrativos. Compasso permanece como na revisão anterior.",
+  "image_processing": "Edição pelo image_gen integrado, uma geração por artefato. Cópia direta dos PNGs gerados, preservando o alpha; sem recorte, escala ou reencodificação local.",
+  "review": "Quatro artefatos GranaGo inspecionados visualmente: textos, números, cartões, campos e relações preservados. Uma passagem adicional melhorou o contraste do wordmark nas métricas. Compasso e os originais anteriores não foram alterados.",
+  "assets": [
+    {
+      "id": "st_app_gastos",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_app_gastos.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_app_gastos.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact two-phone expense demonstration. Image2 supporting NEW GranaGo wallet+forward-arrow logo. REBRAND ONLY: replace every 'Miúdo' wordmark and old pocket logo with exact spelling 'GranaGo' and Image2 icon on BOTH phone headers. New identity: bold modern rounded young finance UI, rich VIOLET #5B3BC4 headers and primary buttons, LIME #C9F27A balance/card accents, OFF-WHITE #F7F5FF surfaces, dark INK #241B3D readable text. Remove terracotta/cream/brown old branding. Preserve both complete phones side-by-side, left normal list and right dimmed deletion dialog, all original content EXACT: month 'Outubro'; balance 'R$ 100,00'; 'Almoço' 'R$ 20,00'; 'Bandejão' 'R$ 4,50'; 'Ônibus' 'R$ 4,30'; 'Café' 'R$ 5,00'; dialog 'Excluir Almoço, R$ 20,00?'; buttons 'Cancelar' and 'Excluir'. Same four rows and icons/delete affordances. No new transactions, tasks, checkmarks or success claims. Exactly1536x1024 landscape, same framing and margins. Genuine transparent alpha outside phones, no background glow haze shadow. Crisp Portuguese readable typography with correct accents, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-1304a6d3-67ca-4d87-b401-71279728eafd.png",
+      "adopted": true,
+      "generated_sha256": "e9ba04de30430131e32d1257acdca67a76d23078abec45820a85002136d1823f",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 474827,
+        "solid_pixels": 1071605,
+        "solid_bbox": [
+          198,
+          16,
+          1335,
+          1008
+        ]
+      },
+      "previous_sha256": "31d71ff5a5850e9b2c788e19111f26fe38f5422989c9993d23b64ebb1ab16663",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 490384,
+        "solid_pixels": 1053750,
+        "solid_bbox": [
+          205,
+          18,
+          1332,
+          1006
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "e9ba04de30430131e32d1257acdca67a76d23078abec45820a85002136d1823f",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_app_gastos.png",
+      "intermediate_sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 478806,
+        "solid_pixels": 1063913,
+        "solid_bbox": [
+          201,
+          17,
+          1333,
+          1007
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json"
+    },
+    {
+      "id": "st_quadro_kanban",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_quadro_kanban.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_quadro_kanban.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Kanban board. Image2 supporting NEW GranaGo wallet with forward-arrow icon. Replace all old Miúdo name and pocketlogo with exact 'GranaGo' and Image2 icon. NEW palette only for UI: rich VIOLET #5B3BC4 header/borders, LIME #C9F27A selected column accents, OFF-WHITE #F7F5FF surface, dark INK #241B3D legible text; softer violet tints for column headings, no terracotta/brown/cream old branding. Preserve every card text, original avatar identity, five columns and card placement EXACTLY: 'Descoberta' contains 'Excluir gasto com confirmação'; 'Pronto para desenvolver' contains 'Total recalculado após sincronizar' and 'Gasto duplicado no offline'; 'Fazendo (limite 2)' contains 'Importação bancária (investigar)'; 'Revisão' contains 'Medalhas'; 'Pronto' contains 'Revisar textos de privacidade'. Keep all six cards in those precise columns, no extra cards, no moving completed states, no added checkmarks or results. Modern rounded polished UI but same illustrated board/card composition. Landscape canvas same aspect ratio, entire board edges within clear margins. Genuinely transparent alpha outside board, no background glow haze shadow or watermark. Exact readable Portuguese accents.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-2c409121-0f42-4988-ab02-7e6a0525a3cf.png",
+      "adopted": true,
+      "generated_sha256": "ea2a1cd28a4c3a44b02f4fbad9ea7f7047896c6d76886ed7d392aa3819f50e09",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1754,
+          897
+        ],
+        "transparent_pixels": 100352,
+        "solid_pixels": 1458806,
+        "solid_bbox": [
+          21,
+          22,
+          1734,
+          875
+        ]
+      },
+      "previous_sha256": "f690773ee53f52fe3617d70d89d3e09f64068fd2ac25f7b5e624981d56048229",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 98303,
+        "solid_pixels": 1103892,
+        "solid_bbox": [
+          26,
+          52,
+          1574,
+          767
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "ea2a1cd28a4c3a44b02f4fbad9ea7f7047896c6d76886ed7d392aa3819f50e09",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_quadro_kanban.png",
+      "intermediate_sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 107249,
+        "solid_pixels": 1450470,
+        "solid_bbox": [
+          22,
+          24,
+          1731,
+          874
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json"
+    },
+    {
+      "id": "st_painel_metricas",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_painel_metricas.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_painel_metricas.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact product metrics panel; Image2 supporting NEW GranaGo wallet+forward-arrow logo. REBRAND ONLY: replace old Miúdo wordmark/pocket logo with exact 'GranaGo' and Image2 icon. Modern bold rounded youth finance identity palette VIOLET #5B3BC4, LIME #C9F27A, OFF-WHITE #F7F5FF, dark INK #241B3D. Replace old cream/brown/terracotta surface and typography; maintain strong readable contrast, use violet/ink chart lines with restrained lime fills/accent. Preserve ALL original text and data EXACT: heading 'Métricas do produto'; four cards 'Cadastros' '1.000', 'Retenção 30 dias' '22%', 'Nota na loja' '3,4', 'Sessões sem falha' '98,7%'. Lower chart headings 'Cadastros' and 'Retenção', callout 'Início do semestre'. Preserve EXACT plotted history shapes: registrations rising with sharp central spike and continued rise; retention drops then slightly recovers. Same axis ticks, four top cards, two bottom charts. Keep existing original metricicons (user,loop,star,shieldcheck); no additional checkmarks, data, success/test claims. Entire panel1536x1024 landscape with same placement/margins, genuinely transparent alpha outside panel, no glow haze shadow or background. Exact accents and crisp typography. No watermark.\n\nNext edit:\nUse case: precise-object-edit. Edit target this EXACT GranaGo metrics panel. Make ONLY ONE tiny typography color correction: the wordmark 'GranaGo' at top-left must be ENTIRELY DARK VIOLET #5B3BC4 / dark ink #241B3D, including the final 'Go'. The final 'Go' is currently lime on pale background with poor contrast; change ONLY those letters to the same dark violet as 'Grana'. Keep spelling GranaGo EXACT, same logo, same letter size and layout. Preserve ALL other pixels/content as closely as possible: heading 'Métricas do produto', Cadastros1.000, Retenção30dias22%, Nota na loja3,4, Sessões sem falha98,7%, chart shapes/axes/callout 'Início do semestre', icons, colors, panel size1536x1024 and exact alpha background. DO NOT change any text, numerical value, graphs or framing, no new checkmarks. Transparent alpha outside panel, no glow/backdrop/shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-dc150187-e76a-47b5-bc8b-03bd28b14188.png",
+      "adopted": true,
+      "generated_sha256": "50fb642ab6882b58e54ba88a608fab108df2792a1f10110b8f60ecb2a986449a",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 405154,
+        "solid_pixels": 1147836,
+        "solid_bbox": [
+          24,
+          126,
+          1512,
+          899
+        ]
+      },
+      "previous_sha256": "b795c58f63784a1c5f12ae0f676b4e8cf0aeca32ec0ef32d03c48f3706fa0da4",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 368978,
+        "solid_pixels": 1140596,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          897
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "50fb642ab6882b58e54ba88a608fab108df2792a1f10110b8f60ecb2a986449a",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_painel_metricas.png",
+      "intermediate_sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 417167,
+        "solid_pixels": 1141394,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          898
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json"
+    },
+    {
+      "id": "st_diagrama_arquitetura",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_diagrama_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_diagrama_arquitetura.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact startup architecture diagram; Image2 NEW GranaGo wallet/forward-arrow logo. REBRAND ONLY: replace old Miúdo name and pocketicon with exact spelling 'GranaGo' and Image2 icon. Brandwordmark entirely DARK VIOLET for contrast. New palette VIOLET #5B3BC4 headers/borders, LIME #C9F27A accent fills, OFF-WHITE #F7F5FF panel, INK #241B3D readable text. Remove old terracotta/brown/cream branding. Preserve all technical information EXACT, no missing/added fields: phone 'Banco local', 'Fila de sincronização'; arrow 'HTTPS + id único'; cloud 'Funções da API'; cylinder 'Banco relacional'; partner box 'Instituição parceira (Open Finance)' connected by dotted 'consentimento'. Right tables 'Estudante': id, nome, email, senha_hash, criado_em; 'Gasto': id, valor_centavos, data, categoria, origem, excluido_em; 'Categoria': id, nome, cor, ordem; 'Consentimento': id, escopos, validade, revogado_em. Preserve underscores and exact arrows/topology; no new infrastructure or completions/checkmarks. Keep same layout and1536x1024 landscape framing, entire panel within margins. All PT-BR technicaltext crisp and readable. Genuine transparent alpha outside panel, no background haze glow shadow or watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49ad9922-786f-49c2-a769-65ca10797c2b.png",
+      "adopted": true,
+      "generated_sha256": "f5998dfd484efa7887f08b8d1905d55d47ed04e6f443b299e135a134bfb550da",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 383680,
+        "solid_pixels": 1171506,
+        "solid_bbox": [
+          17,
+          122,
+          1522,
+          902
+        ]
+      },
+      "previous_sha256": "c927ca91d1a17afd958d4d8a951c085af8b4733c688eca3e4bc47666e6d65bda",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 376011,
+        "solid_pixels": 1173997,
+        "solid_bbox": [
+          15,
+          122,
+          1522,
+          902
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "f5998dfd484efa7887f08b8d1905d55d47ed04e6f443b299e135a134bfb550da",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_diagrama_arquitetura.png",
+      "intermediate_sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 378559,
+        "solid_pixels": 1171849,
+        "solid_bbox": [
+          16,
+          122,
+          1521,
+          902
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json"
+    },
+    {
+      "id": "co_farol_consulta",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_consulta.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_consulta.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese support ticket portal screen. Image2 supporting new Compasso angular three-waypoints logo. Replace ONLY product identity and palette: 'Farol' becomes EXACT 'Compasso' with small logo from Image2 in header; plum #42283F header and primary button, copper #A85532 accents, clean off-white content. Preserve exact information and resolved sample status already present: 'Solicitante'; 'Chamado 48213'; progress labels 'Aberto', 'Em atendimento', 'Resolvido' with same original completed markers; user 'Marina Costa'; box 'Solução registrada'; exact message 'Acesso restabelecido. Teste realizado com sucesso.'; button 'Reabrir chamado'. Do not change ticket number or sample state or add tasks/tests: resolved and test text already belong to original sample. All content readable, same layout and hierarchy, no checkmark in Compasso LOGO itself; progress checkmarks stay. Entire original panel inside transparent safe margins. Genuine transparent alpha outside panel, no new background shadow glow or haze. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-fa6b624b-06ac-4acd-83ea-142bdcab7300.png",
+      "adopted": true,
+      "generated_sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 187131,
+        "solid_pixels": 1369797,
+        "solid_bbox": [
+          44,
+          36,
+          1242,
+          1183
+        ]
+      },
+      "previous_sha256": "392239e9c4445d820e08601a6368fdc873599697ad13dad04678b283785bdd12",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 191158,
+        "solid_pixels": 1365361,
+        "solid_bbox": [
+          46,
+          38,
+          1241,
+          1184
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7"
+    },
+    {
+      "id": "co_farol_auditoria",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_auditoria.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_auditoria.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese audit table. Image2 supporting Compasso angular three-waypoints logo. Add small brand 'Compasso' and its logo beside title 'Trilha de auditoria'; recolor ONLY current navy/teal branded header and accents to plum #42283F and copper #A85532 with off-white content. Preserve ALL table rows and permission matrix EXACTLY. Top badge 'Registro imutável'. Left columns: 'Data e hora', 'Usuário', 'Perfil', 'Ação', 'Valor anterior', 'Valor novo'. Row1: '24/01/2025' '10:24:31' | 'ana.souza' | 'Operador' | 'Editar status' | 'Em andamento' | 'Concluído'. Row2: '24/01/2025' '13:15:02' | 'sistema' | 'Auditor' | 'Encerrado automaticamente após 72 h' | 'Em andamento' | 'Encerrado'. Row3: '24/01/2025' '13:20:18' | 'marcos.lima' | 'Admin' | 'Exportar relatório' | dash | 'auditoria.pdf'. Right heading 'Perfis'; columns 'Ver', 'Editar', 'Exportar'; Admin has check/check/check; Auditor has check/dash/check; Operador has check/check/dash. Preserve exact dates/times/usernames, actions, original checks/dashes and historical sample states. Do not invent successful tests or new completion marks. No checkmark in product LOGO. Maintain readable Portuguese accents, full table and original landscape aspect. Genuine transparent alpha outside entire panel, complete edges within margins; no added background glow haze or shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-482bd6c7-c181-41e5-802b-8ea47e40bd23.png",
+      "adopted": true,
+      "generated_sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 508778,
+        "solid_pixels": 1049904,
+        "solid_bbox": [
+          11,
+          178,
+          1577,
+          849
+        ]
+      },
+      "previous_sha256": "450b6cee755af133ad01d9fcee63e68c042a95926daa33ac469c78248f3acaf1",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 498607,
+        "solid_pixels": 1054490,
+        "solid_bbox": [
+          10,
+          177,
+          1577,
+          851
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9"
+    },
+    {
+      "id": "co_farol_arquitetura",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_arquitetura.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact architecture diagram. Image2 supporting Compasso angular three-waypoints logo. Change old product name ONLY: 'Módulo Farol' becomes exact 'Módulo Compasso'; add compact header logo+wordmark 'Compasso' in unused top margin if space, no overlap. Apply plum #42283F and copper #A85532 to current module/modern branding. Preserve legacy source box 'SGC (JSF + Oracle)' unchanged in text and blue legacy appearance. Preserve exact nodes/arrows/topology and all labels: 'Camada anticorrupção / API de chamados'; 'historico_chamado (somente inclusão)' cylinder; 'Aviso WhatsApp (próxima rodada)' box connected by dashed arrow from module, preserving this future/planned state, NOT completed. Preserve roles bottom 'Solicitante', 'Atendente', 'Supervisor', 'Admin' and their icons. All arrows same direction: SGC to API to module, API down to history, module dotted/dashed to future WhatsApp. No new services or completion checkmarks, do not imply WhatsApp implemented or tests passed. Same clear landscape panel, readable PT-BR and exact accents/underscores. Entire diagram inside safe margins, genuine transparent alpha outside panel, no new background glow haze shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-ca95f99b-c21b-4a16-9bd9-477c56ff15c4.png",
+      "adopted": true,
+      "generated_sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 93206,
+        "solid_pixels": 1459501,
+        "solid_bbox": [
+          22,
+          21,
+          1730,
+          877
+        ]
+      },
+      "previous_sha256": "1157a89962459de90b890579efe1a023e4d9ab7d1a4cbba1bfcd4be31c60f634",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 141739,
+        "solid_pixels": 1153490,
+        "solid_bbox": [
+          24,
+          46,
+          1575,
+          791
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908"
+    }
+  ],
+  "validation": {
+    "images": "GranaGo: logo e quatro PNGs RGBA com alpha, margens, hashes e conteúdo conferidos.",
+    "scope": "Verificação de assets desta etapa; nenhum resultado global de testes é declarado.",
+    "diff_check": "passou",
+    "logo_48px": "Conferência na UI coordenada com os outros workers; preview próprio não abriu porque o navegador compartilhado estava em uso."
+  },
+  "generation_history": [
+    {
+      "id": "st_app_gastos",
+      "brand": "Miúdo",
+      "asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_app_gastos.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_app_gastos.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target is the exact two-phone Portuguese expense app demonstration. Image2 is supporting product logo for Miúdo. Update ONLY branding and visual palette: small pocket logo from Image2 plus wordmark spelled EXACTLY 'Miúdo' in the top area of BOTH phones; keep 'Outubro' visible as month. Use warm cream #FFF8EE surfaces, terracotta #A2442F header/buttons, brown #382B25 text, restrained original UI cleanliness. Preserve the TWO side-by-side phones and rightphone dimmed deletion confirmation exactly. ALL original content must remain accurate: 'Outubro'; 'R$ 100,00'; 'Almoço' 'R$ 20,00'; 'Bandejão' 'R$ 4,50'; 'Ônibus' 'R$ 4,30'; 'Café' 'R$ 5,00'; dialog 'Excluir Almoço, R$ 20,00?'; buttons 'Cancelar' and 'Excluir'. Preserve four rows, icons, delete affordances and all numeric values; do not invent transactions, statuses or completed tasks. Keep original canvas1536x1024 landscape and phone framing, all complete phone edges inside canvas. Background OUTSIDE the two phone devices must remain genuinely transparent alpha, no glow, haze, backdrop or shadows. Crisp readable PT-BR typography, exact accents. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-f38456e8-2017-43db-ab8f-d523d17f9b05.png",
+      "adopted": false,
+      "generated_sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 478806,
+        "solid_pixels": 1063913,
+        "solid_bbox": [
+          201,
+          17,
+          1333,
+          1007
+        ]
+      },
+      "previous_sha256": "31d71ff5a5850e9b2c788e19111f26fe38f5422989c9993d23b64ebb1ab16663",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 490384,
+        "solid_pixels": 1053750,
+        "solid_bbox": [
+          205,
+          18,
+          1332,
+          1006
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b",
+      "status": "Identidade Miúdo intermediária arquivada; substituída por GranaGo.",
+      "historical_active_asset": "game/images/artifacts/st_app_gastos.png"
+    },
+    {
+      "id": "st_quadro_kanban",
+      "brand": "Miúdo",
+      "asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_quadro_kanban.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_quadro_kanban.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese Kanban board. Image2 supporting Miúdo pocket+coins logo. Add a compact readable top header with Image2 logo and exact brand 'Miúdo', warm cream #FFF8EE board, terracotta #A2442F accents and dark brown #382B25 headings. Preserve all five columns and EXACT existing card placement and texts, avatar identities: column 'Descoberta' has 'Excluir gasto com confirmação'; 'Pronto para desenvolver' has 'Total recalculado após sincronizar' and 'Gasto duplicado no offline'; 'Fazendo (limite 2)' has 'Importação bancária (investigar)'; 'Revisão' has 'Medalhas'; 'Pronto' has 'Revisar textos de privacidade'. Do NOT move tasks, mark tasks done, add checkmarks, invent testing results, delete cards or add cards. Keep same friendly crisp illustrated UI, readable accents and all original portraits. All board edges complete within generous margin. Match original landscape aspect and transparent alpha outside physical board, no added background or shadow/glow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-6a7d34bf-9138-4ae2-8eac-b2b1baf7ce73.png",
+      "adopted": false,
+      "generated_sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 107249,
+        "solid_pixels": 1450470,
+        "solid_bbox": [
+          22,
+          24,
+          1731,
+          874
+        ]
+      },
+      "previous_sha256": "f690773ee53f52fe3617d70d89d3e09f64068fd2ac25f7b5e624981d56048229",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 98303,
+        "solid_pixels": 1103892,
+        "solid_bbox": [
+          26,
+          52,
+          1574,
+          767
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe",
+      "status": "Identidade Miúdo intermediária arquivada; substituída por GranaGo.",
+      "historical_active_asset": "game/images/artifacts/st_quadro_kanban.png"
+    },
+    {
+      "id": "st_painel_metricas",
+      "brand": "Miúdo",
+      "asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_painel_metricas.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_painel_metricas.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese product metrics panel. Image2 supporting Miúdo logo. Update branding only, compact logo+wordmark 'Miúdo' next to heading 'Métricas do produto'; warm cream #FFF8EE surface, terracotta #A2442F and brown #382B25 typography. Preserve EXACT data labels and values: 'Cadastros' '1.000'; 'Retenção 30 dias' '22%'; 'Nota na loja' '3,4'; 'Sessões sem falha' '98,7%'. Preserve lower chart headings 'Cadastros' and 'Retenção', annotation 'Início do semestre' and exact SHAPES of plotted trends (registrations rise with central spike; retention declines then slightly recovers). Do not change any numbers, percentages, data, chart history, axes or imply new success. Existing success shield check may remain as original metric icon only. Same four upper cards/two lower charts, crisp readable PT-BR. Entire panel landscape, complete edges inside canvas, genuine transparent alpha outside panel with no backdrop haze or glow/shadow. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-fb283b59-586e-4f0b-b697-6cfd089dac69.png",
+      "adopted": false,
+      "generated_sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 417167,
+        "solid_pixels": 1141394,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          898
+        ]
+      },
+      "previous_sha256": "b795c58f63784a1c5f12ae0f676b4e8cf0aeca32ec0ef32d03c48f3706fa0da4",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 368978,
+        "solid_pixels": 1140596,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          897
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051",
+      "status": "Identidade Miúdo intermediária arquivada; substituída por GranaGo.",
+      "historical_active_asset": "game/images/artifacts/st_painel_metricas.png"
+    },
+    {
+      "id": "st_diagrama_arquitetura",
+      "brand": "Miúdo",
+      "asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_diagrama_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_diagrama_arquitetura.png",
+      "logo_reference": "game/images/brands/miudo_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact software architecture diagram. Image2 supporting Miúdo pocket+coins logo. Add a compact upper-left header logo+wordmark spelled EXACTLY 'Miúdo', keeping all existing diagram elements and relationships unchanged. Recolor panel warm cream #FFF8EE with terracotta #A2442F and brown #382B25 accents, original diagram crispness. Preserve complete information EXACT text: phone boxes 'Banco local' and 'Fila de sincronização'; arrow 'HTTPS + id único'; cloud 'Funções da API'; cylinder 'Banco relacional'; dashed partner box 'Instituição parceira (Open Finance)' with dotted connection labelled 'consentimento'. Right four schema tables EXACT: 'Estudante': id, nome, email, senha_hash, criado_em; 'Gasto': id, valor_centavos, data, categoria, origem, excluido_em; 'Categoria': id, nome, cor, ordem; 'Consentimento': id, escopos, validade, revogado_em. Preserve every field, underscores, arrows and topology. No new services, no new capabilities, no completed tests or checkmarks. Entire diagram on landscape panel, no clipping, readable PT-BR. Genuinely transparent alpha outside panel, no halo, haze, background or shadow. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-93fb5f90-59d0-4431-ad1c-6eb33916f31f.png",
+      "adopted": false,
+      "generated_sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 378559,
+        "solid_pixels": 1171849,
+        "solid_bbox": [
+          16,
+          122,
+          1521,
+          902
+        ]
+      },
+      "previous_sha256": "c927ca91d1a17afd958d4d8a951c085af8b4733c688eca3e4bc47666e6d65bda",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 376011,
+        "solid_pixels": 1173997,
+        "solid_bbox": [
+          15,
+          122,
+          1522,
+          902
+        ]
+      },
+      "logo_sha256": "87c3644cd889b1c413b754e75cb464d9c344a5194f6600d688a81786c3d67440",
+      "sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35",
+      "status": "Identidade Miúdo intermediária arquivada; substituída por GranaGo.",
+      "historical_active_asset": "game/images/artifacts/st_diagrama_arquitetura.png"
+    },
+    {
+      "id": "co_farol_consulta",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_consulta.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_consulta.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese support ticket portal screen. Image2 supporting new Compasso angular three-waypoints logo. Replace ONLY product identity and palette: 'Farol' becomes EXACT 'Compasso' with small logo from Image2 in header; plum #42283F header and primary button, copper #A85532 accents, clean off-white content. Preserve exact information and resolved sample status already present: 'Solicitante'; 'Chamado 48213'; progress labels 'Aberto', 'Em atendimento', 'Resolvido' with same original completed markers; user 'Marina Costa'; box 'Solução registrada'; exact message 'Acesso restabelecido. Teste realizado com sucesso.'; button 'Reabrir chamado'. Do not change ticket number or sample state or add tasks/tests: resolved and test text already belong to original sample. All content readable, same layout and hierarchy, no checkmark in Compasso LOGO itself; progress checkmarks stay. Entire original panel inside transparent safe margins. Genuine transparent alpha outside panel, no new background shadow glow or haze. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-fa6b624b-06ac-4acd-83ea-142bdcab7300.png",
+      "adopted": true,
+      "generated_sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 187131,
+        "solid_pixels": 1369797,
+        "solid_bbox": [
+          44,
+          36,
+          1242,
+          1183
+        ]
+      },
+      "previous_sha256": "392239e9c4445d820e08601a6368fdc873599697ad13dad04678b283785bdd12",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1286,
+          1223
+        ],
+        "transparent_pixels": 191158,
+        "solid_pixels": 1365361,
+        "solid_bbox": [
+          46,
+          38,
+          1241,
+          1184
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7"
+    },
+    {
+      "id": "co_farol_auditoria",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_auditoria.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_auditoria.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Portuguese audit table. Image2 supporting Compasso angular three-waypoints logo. Add small brand 'Compasso' and its logo beside title 'Trilha de auditoria'; recolor ONLY current navy/teal branded header and accents to plum #42283F and copper #A85532 with off-white content. Preserve ALL table rows and permission matrix EXACTLY. Top badge 'Registro imutável'. Left columns: 'Data e hora', 'Usuário', 'Perfil', 'Ação', 'Valor anterior', 'Valor novo'. Row1: '24/01/2025' '10:24:31' | 'ana.souza' | 'Operador' | 'Editar status' | 'Em andamento' | 'Concluído'. Row2: '24/01/2025' '13:15:02' | 'sistema' | 'Auditor' | 'Encerrado automaticamente após 72 h' | 'Em andamento' | 'Encerrado'. Row3: '24/01/2025' '13:20:18' | 'marcos.lima' | 'Admin' | 'Exportar relatório' | dash | 'auditoria.pdf'. Right heading 'Perfis'; columns 'Ver', 'Editar', 'Exportar'; Admin has check/check/check; Auditor has check/dash/check; Operador has check/check/dash. Preserve exact dates/times/usernames, actions, original checks/dashes and historical sample states. Do not invent successful tests or new completion marks. No checkmark in product LOGO. Maintain readable Portuguese accents, full table and original landscape aspect. Genuine transparent alpha outside entire panel, complete edges within margins; no added background glow haze or shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-482bd6c7-c181-41e5-802b-8ea47e40bd23.png",
+      "adopted": true,
+      "generated_sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 508778,
+        "solid_pixels": 1049904,
+        "solid_bbox": [
+          11,
+          178,
+          1577,
+          849
+        ]
+      },
+      "previous_sha256": "450b6cee755af133ad01d9fcee63e68c042a95926daa33ac469c78248f3acaf1",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1587,
+          991
+        ],
+        "transparent_pixels": 498607,
+        "solid_pixels": 1054490,
+        "solid_bbox": [
+          10,
+          177,
+          1577,
+          851
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9"
+    },
+    {
+      "id": "co_farol_arquitetura",
+      "brand": "Compasso",
+      "asset": "game/images/artifacts/co_farol_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/co_farol_arquitetura.png",
+      "logo_reference": "game/images/brands/compasso_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact architecture diagram. Image2 supporting Compasso angular three-waypoints logo. Change old product name ONLY: 'Módulo Farol' becomes exact 'Módulo Compasso'; add compact header logo+wordmark 'Compasso' in unused top margin if space, no overlap. Apply plum #42283F and copper #A85532 to current module/modern branding. Preserve legacy source box 'SGC (JSF + Oracle)' unchanged in text and blue legacy appearance. Preserve exact nodes/arrows/topology and all labels: 'Camada anticorrupção / API de chamados'; 'historico_chamado (somente inclusão)' cylinder; 'Aviso WhatsApp (próxima rodada)' box connected by dashed arrow from module, preserving this future/planned state, NOT completed. Preserve roles bottom 'Solicitante', 'Atendente', 'Supervisor', 'Admin' and their icons. All arrows same direction: SGC to API to module, API down to history, module dotted/dashed to future WhatsApp. No new services or completion checkmarks, do not imply WhatsApp implemented or tests passed. Same clear landscape panel, readable PT-BR and exact accents/underscores. Entire diagram inside safe margins, genuine transparent alpha outside panel, no new background glow haze shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-ca95f99b-c21b-4a16-9bd9-477c56ff15c4.png",
+      "adopted": true,
+      "generated_sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 93206,
+        "solid_pixels": 1459501,
+        "solid_bbox": [
+          22,
+          21,
+          1730,
+          877
+        ]
+      },
+      "previous_sha256": "1157a89962459de90b890579efe1a023e4d9ab7d1a4cbba1bfcd4be31c60f634",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 141739,
+        "solid_pixels": 1153490,
+        "solid_bbox": [
+          24,
+          46,
+          1575,
+          791
+        ]
+      },
+      "logo_sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd",
+      "sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908"
+    },
+    {
+      "id": "st_app_gastos",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_app_gastos.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_app_gastos.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact two-phone expense demonstration. Image2 supporting NEW GranaGo wallet+forward-arrow logo. REBRAND ONLY: replace every 'Miúdo' wordmark and old pocket logo with exact spelling 'GranaGo' and Image2 icon on BOTH phone headers. New identity: bold modern rounded young finance UI, rich VIOLET #5B3BC4 headers and primary buttons, LIME #C9F27A balance/card accents, OFF-WHITE #F7F5FF surfaces, dark INK #241B3D readable text. Remove terracotta/cream/brown old branding. Preserve both complete phones side-by-side, left normal list and right dimmed deletion dialog, all original content EXACT: month 'Outubro'; balance 'R$ 100,00'; 'Almoço' 'R$ 20,00'; 'Bandejão' 'R$ 4,50'; 'Ônibus' 'R$ 4,30'; 'Café' 'R$ 5,00'; dialog 'Excluir Almoço, R$ 20,00?'; buttons 'Cancelar' and 'Excluir'. Same four rows and icons/delete affordances. No new transactions, tasks, checkmarks or success claims. Exactly1536x1024 landscape, same framing and margins. Genuine transparent alpha outside phones, no background glow haze shadow. Crisp Portuguese readable typography with correct accents, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-1304a6d3-67ca-4d87-b401-71279728eafd.png",
+      "adopted": true,
+      "generated_sha256": "e9ba04de30430131e32d1257acdca67a76d23078abec45820a85002136d1823f",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 474827,
+        "solid_pixels": 1071605,
+        "solid_bbox": [
+          198,
+          16,
+          1335,
+          1008
+        ]
+      },
+      "previous_sha256": "31d71ff5a5850e9b2c788e19111f26fe38f5422989c9993d23b64ebb1ab16663",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 490384,
+        "solid_pixels": 1053750,
+        "solid_bbox": [
+          205,
+          18,
+          1332,
+          1006
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "e9ba04de30430131e32d1257acdca67a76d23078abec45820a85002136d1823f",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_app_gastos.png",
+      "intermediate_sha256": "97a4afeafcc53b0b86d46fec5723be73b1a740701b3d6ca88c1a965782f6c81b",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 478806,
+        "solid_pixels": 1063913,
+        "solid_bbox": [
+          201,
+          17,
+          1333,
+          1007
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json",
+      "status": "Identidade GranaGo adotada."
+    },
+    {
+      "id": "st_quadro_kanban",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_quadro_kanban.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_quadro_kanban.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact Kanban board. Image2 supporting NEW GranaGo wallet with forward-arrow icon. Replace all old Miúdo name and pocketlogo with exact 'GranaGo' and Image2 icon. NEW palette only for UI: rich VIOLET #5B3BC4 header/borders, LIME #C9F27A selected column accents, OFF-WHITE #F7F5FF surface, dark INK #241B3D legible text; softer violet tints for column headings, no terracotta/brown/cream old branding. Preserve every card text, original avatar identity, five columns and card placement EXACTLY: 'Descoberta' contains 'Excluir gasto com confirmação'; 'Pronto para desenvolver' contains 'Total recalculado após sincronizar' and 'Gasto duplicado no offline'; 'Fazendo (limite 2)' contains 'Importação bancária (investigar)'; 'Revisão' contains 'Medalhas'; 'Pronto' contains 'Revisar textos de privacidade'. Keep all six cards in those precise columns, no extra cards, no moving completed states, no added checkmarks or results. Modern rounded polished UI but same illustrated board/card composition. Landscape canvas same aspect ratio, entire board edges within clear margins. Genuinely transparent alpha outside board, no background glow haze shadow or watermark. Exact readable Portuguese accents.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-2c409121-0f42-4988-ab02-7e6a0525a3cf.png",
+      "adopted": true,
+      "generated_sha256": "ea2a1cd28a4c3a44b02f4fbad9ea7f7047896c6d76886ed7d392aa3819f50e09",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1754,
+          897
+        ],
+        "transparent_pixels": 100352,
+        "solid_pixels": 1458806,
+        "solid_bbox": [
+          21,
+          22,
+          1734,
+          875
+        ]
+      },
+      "previous_sha256": "f690773ee53f52fe3617d70d89d3e09f64068fd2ac25f7b5e624981d56048229",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1600,
+          819
+        ],
+        "transparent_pixels": 98303,
+        "solid_pixels": 1103892,
+        "solid_bbox": [
+          26,
+          52,
+          1574,
+          767
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "ea2a1cd28a4c3a44b02f4fbad9ea7f7047896c6d76886ed7d392aa3819f50e09",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_quadro_kanban.png",
+      "intermediate_sha256": "35db28d8337ce6b32ceb31b634dc870ee155f112dd8e329e81e7d8142b53adbe",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1752,
+          897
+        ],
+        "transparent_pixels": 107249,
+        "solid_pixels": 1450470,
+        "solid_bbox": [
+          22,
+          24,
+          1731,
+          874
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json",
+      "status": "Identidade GranaGo adotada."
+    },
+    {
+      "id": "st_painel_metricas",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_painel_metricas.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_painel_metricas.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact product metrics panel; Image2 supporting NEW GranaGo wallet+forward-arrow logo. REBRAND ONLY: replace old Miúdo wordmark/pocket logo with exact 'GranaGo' and Image2 icon. Modern bold rounded youth finance identity palette VIOLET #5B3BC4, LIME #C9F27A, OFF-WHITE #F7F5FF, dark INK #241B3D. Replace old cream/brown/terracotta surface and typography; maintain strong readable contrast, use violet/ink chart lines with restrained lime fills/accent. Preserve ALL original text and data EXACT: heading 'Métricas do produto'; four cards 'Cadastros' '1.000', 'Retenção 30 dias' '22%', 'Nota na loja' '3,4', 'Sessões sem falha' '98,7%'. Lower chart headings 'Cadastros' and 'Retenção', callout 'Início do semestre'. Preserve EXACT plotted history shapes: registrations rising with sharp central spike and continued rise; retention drops then slightly recovers. Same axis ticks, four top cards, two bottom charts. Keep existing original metricicons (user,loop,star,shieldcheck); no additional checkmarks, data, success/test claims. Entire panel1536x1024 landscape with same placement/margins, genuinely transparent alpha outside panel, no glow haze shadow or background. Exact accents and crisp typography. No watermark.\n\nNext edit:\nUse case: precise-object-edit. Edit target this EXACT GranaGo metrics panel. Make ONLY ONE tiny typography color correction: the wordmark 'GranaGo' at top-left must be ENTIRELY DARK VIOLET #5B3BC4 / dark ink #241B3D, including the final 'Go'. The final 'Go' is currently lime on pale background with poor contrast; change ONLY those letters to the same dark violet as 'Grana'. Keep spelling GranaGo EXACT, same logo, same letter size and layout. Preserve ALL other pixels/content as closely as possible: heading 'Métricas do produto', Cadastros1.000, Retenção30dias22%, Nota na loja3,4, Sessões sem falha98,7%, chart shapes/axes/callout 'Início do semestre', icons, colors, panel size1536x1024 and exact alpha background. DO NOT change any text, numerical value, graphs or framing, no new checkmarks. Transparent alpha outside panel, no glow/backdrop/shadow, no watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-dc150187-e76a-47b5-bc8b-03bd28b14188.png",
+      "adopted": true,
+      "generated_sha256": "50fb642ab6882b58e54ba88a608fab108df2792a1f10110b8f60ecb2a986449a",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 405154,
+        "solid_pixels": 1147836,
+        "solid_bbox": [
+          24,
+          126,
+          1512,
+          899
+        ]
+      },
+      "previous_sha256": "b795c58f63784a1c5f12ae0f676b4e8cf0aeca32ec0ef32d03c48f3706fa0da4",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 368978,
+        "solid_pixels": 1140596,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          897
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "50fb642ab6882b58e54ba88a608fab108df2792a1f10110b8f60ecb2a986449a",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_painel_metricas.png",
+      "intermediate_sha256": "d5c5ac098e72a9584f2a7bc34a621ed2b576c179077e40b9f281c053eb465051",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 417167,
+        "solid_pixels": 1141394,
+        "solid_bbox": [
+          25,
+          128,
+          1511,
+          898
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json",
+      "status": "Identidade GranaGo adotada."
+    },
+    {
+      "id": "st_diagrama_arquitetura",
+      "brand": "GranaGo",
+      "asset": "game/images/artifacts/st_diagrama_arquitetura.png",
+      "previous_asset": "docs/arte/referencias-produtos-2026-11-10/st_diagrama_arquitetura.png",
+      "logo_reference": "game/images/brands/granago_icon.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact startup architecture diagram; Image2 NEW GranaGo wallet/forward-arrow logo. REBRAND ONLY: replace old Miúdo name and pocketicon with exact spelling 'GranaGo' and Image2 icon. Brandwordmark entirely DARK VIOLET for contrast. New palette VIOLET #5B3BC4 headers/borders, LIME #C9F27A accent fills, OFF-WHITE #F7F5FF panel, INK #241B3D readable text. Remove old terracotta/brown/cream branding. Preserve all technical information EXACT, no missing/added fields: phone 'Banco local', 'Fila de sincronização'; arrow 'HTTPS + id único'; cloud 'Funções da API'; cylinder 'Banco relacional'; partner box 'Instituição parceira (Open Finance)' connected by dotted 'consentimento'. Right tables 'Estudante': id, nome, email, senha_hash, criado_em; 'Gasto': id, valor_centavos, data, categoria, origem, excluido_em; 'Categoria': id, nome, cor, ordem; 'Consentimento': id, escopos, validade, revogado_em. Preserve underscores and exact arrows/topology; no new infrastructure or completions/checkmarks. Keep same layout and1536x1024 landscape framing, entire panel within margins. All PT-BR technicaltext crisp and readable. Genuine transparent alpha outside panel, no background haze glow shadow or watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49ad9922-786f-49c2-a769-65ca10797c2b.png",
+      "adopted": true,
+      "generated_sha256": "f5998dfd484efa7887f08b8d1905d55d47ed04e6f443b299e135a134bfb550da",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 383680,
+        "solid_pixels": 1171506,
+        "solid_bbox": [
+          17,
+          122,
+          1522,
+          902
+        ]
+      },
+      "previous_sha256": "c927ca91d1a17afd958d4d8a951c085af8b4733c688eca3e4bc47666e6d65bda",
+      "previous_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 376011,
+        "solid_pixels": 1173997,
+        "solid_bbox": [
+          15,
+          122,
+          1522,
+          902
+        ]
+      },
+      "logo_sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177",
+      "sha256": "f5998dfd484efa7887f08b8d1905d55d47ed04e6f443b299e135a134bfb550da",
+      "intermediate_asset": "docs/arte/referencias-miudo-2026-11-10/artifacts/st_diagrama_arquitetura.png",
+      "intermediate_sha256": "d58367165a06937fa24fcbfcdbd7bbfe40040048886639e113972355d8271f35",
+      "intermediate_image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 378559,
+        "solid_pixels": 1171849,
+        "solid_bbox": [
+          16,
+          122,
+          1521,
+          902
+        ]
+      },
+      "intermediate_manifest": "docs/arte/referencias-miudo-2026-11-10/artefatos-identidades.json",
+      "status": "Identidade GranaGo adotada."
+    },
+    {
+      "id": "st_painel_metricas",
+      "prompt": "Use case: identity-preserve. Image1 edit target exact product metrics panel; Image2 supporting NEW GranaGo wallet+forward-arrow logo. REBRAND ONLY: replace old Miúdo wordmark/pocket logo with exact 'GranaGo' and Image2 icon. Modern bold rounded youth finance identity palette VIOLET #5B3BC4, LIME #C9F27A, OFF-WHITE #F7F5FF, dark INK #241B3D. Replace old cream/brown/terracotta surface and typography; maintain strong readable contrast, use violet/ink chart lines with restrained lime fills/accent. Preserve ALL original text and data EXACT: heading 'Métricas do produto'; four cards 'Cadastros' '1.000', 'Retenção 30 dias' '22%', 'Nota na loja' '3,4', 'Sessões sem falha' '98,7%'. Lower chart headings 'Cadastros' and 'Retenção', callout 'Início do semestre'. Preserve EXACT plotted history shapes: registrations rising with sharp central spike and continued rise; retention drops then slightly recovers. Same axis ticks, four top cards, two bottom charts. Keep existing original metricicons (user,loop,star,shieldcheck); no additional checkmarks, data, success/test claims. Entire panel1536x1024 landscape with same placement/margins, genuinely transparent alpha outside panel, no glow haze shadow or background. Exact accents and crisp typography. No watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-d450e136-9c25-46cc-bb5d-be1962492083.png",
+      "adopted": false,
+      "status": "Substituído para melhorar o contraste de Go sobre fundo claro.",
+      "generated_sha256": "ab314ce5dd4c8bafc4fe25e9698c20a6e59428e90c7572f276b52b85cce92df9",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1536,
+          1024
+        ],
+        "transparent_pixels": 407866,
+        "solid_pixels": 1146256,
+        "solid_bbox": [
+          24,
+          127,
+          1513,
+          899
+        ]
+      }
+    }
+  ]
+}

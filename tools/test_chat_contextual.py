@@ -18,7 +18,7 @@ class ChatTests(unittest.TestCase):
         self.store.contato_developer_requirements = True
         self.store.agenda_semanas = {}
         self.rota = 'startup'
-        self.route = {'produto': 'app Trocado', 'contacts_order': ['st_mentora', 'st_mobile', 'st_estudante'], 'records': [{'id': 'st_reg_mvp', 'title': 'MVP', 'text': 'SOLUCAO PRIVADA DO NOTEBOOK'}, {'id': 'st_reg_elicitacao', 'title': 'Entrevista', 'text': 'OUTRA SOLUCAO PRIVADA'}]}
+        self.route = {'produto': 'app GranaGo', 'contacts_order': ['st_mentora', 'st_mobile', 'st_estudante'], 'records': [{'id': 'st_reg_mvp', 'title': 'MVP', 'text': 'SOLUCAO PRIVADA DO NOTEBOOK'}, {'id': 'st_reg_elicitacao', 'title': 'Entrevista', 'text': 'OUTRA SOLUCAO PRIVADA'}]}
         self.network = SimpleNamespace(post=Mock())
         self.ns = {'store': self.store, '_': lambda s: s, '__': lambda s: s,
                    'renpy': SimpleNamespace(store=self.store, variant=lambda kind: False, restart_interaction=lambda: None, retain_after_load=lambda: None, translate_string=lambda s: s),
@@ -88,7 +88,7 @@ class ChatTests(unittest.TestCase):
         context = self.ns['chat_contexto_publico']('co_mentora')
         self.assertEqual('corporativo', context['rota'])
         self.assertEqual(['co_reg_legado'], [f['id'] for f in context['fatos']])
-        self.assertNotIn('Trocado', str(context))
+        self.assertNotIn('GranaGo', str(context))
         self.assertNotIn('co_reg_verificacao', str(context))
         self.assertEqual([], self.ns['chat_contexto_publico']('st_mentora')['fatos'])
 

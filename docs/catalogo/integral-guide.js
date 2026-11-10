@@ -175,8 +175,8 @@ window.RW_FULL_GUIDE = {
     {
       "id": "startup",
       "name": "Startup",
-      "project": "Trocado · app de gastos para universitários",
-      "summary": "No segundo andar de um casarão em Botafogo, a Trocado prepara a versão 1.0 antes da chegada dos calouros e do demo day da Aceleradora Maré. O beta tem cerca de 800 estudantes, nota 3,4 e retenção de 30 dias caindo de 40% para 22%. Bia precisa confiar no total do mês; Vinícius quer tração e importação bancária. Um almoço duplicado liga a rotina de quem usa a decisões de produto, sincronização, privacidade e escopo.",
+      "project": "GranaGo · app de gastos para universitários",
+      "summary": "No segundo andar de um casarão em Botafogo, a GranaGo prepara a versão 1.0 antes da chegada dos calouros e do demo day da Aceleradora Maré. O beta tem cerca de 800 estudantes, nota 3,4 e retenção de 30 dias caindo de 40% para 22%. Bia precisa confiar no total do mês; Vinícius quer tração e importação bancária. Um almoço duplicado liga a rotina de quem usa a decisões de produto, sincronização, privacidade e escopo.",
       "arc": [
         {
           "title": "Semana 1 · Ato 1 · st_01_chegada — o beta tem um problema",
@@ -278,7 +278,7 @@ window.RW_FULL_GUIDE = {
         "Rollout, teste de carga, revisão de loja, acessibilidade, logs e retenção deixam retornos narrativos no lançamento. A amizade participa da despedida; a avaliação técnica vem da entrega demonstrada."
       ],
       "endings": [
-        "Trocado: conferir cancelar, confirmar e desfazer na mesma revisão, incluindo lançamentos e total. Perder um lançamento ao cancelar é falha crítica observada.",
+        "GranaGo: conferir cancelar, confirmar e desfazer na mesma revisão, incluindo lançamentos e total. Perder um lançamento ao cancelar é falha crítica observada.",
         "Entrega consistente: todos os casos obrigatórios aprovados na revisão demonstrada. Com pendências: faltas, falhas não críticas, acordo ausente ou evidência desatualizada. Requer revisão: falha crítica observada. Ainda sem avaliação: nenhuma entrega incorporada.",
         "Aprendizagem conserva a primeira decisão e distingue operações demonstradas. Corrigir depois não transforma a primeira tentativa em acerto sem apoio.",
         "Relações mudam a despedida e a convivência; equipe próxima ou distante não altera a classificação técnica.",
@@ -308,12 +308,12 @@ window.RW_FULL_GUIDE = {
     {
       "id": "corporativo",
       "name": "Corporativo",
-      "project": "Grupo Vértice · SGC e Projeto Farol",
-      "summary": "Uma distribuidora de energia mantém o SGC desde 2008. O chamado 48213 aparece Resolvido, mas sem solução descrita, e Edson ainda precisa telefonar para saber do equipamento. O Farol nasce ao lado do legado para mostrar o acompanhamento e registrar mudanças sem interromper o atendimento. A rota une entrevistas, regras antigas, memória de Jorge, transição gradual e uma janela de implantação que precisa saber parar e voltar.",
+      "project": "Grupo Vértice · SGC e Projeto Compasso",
+      "summary": "Uma distribuidora de energia mantém o SGC desde 2008. O chamado 48213 aparece Resolvido, mas sem solução descrita, e Edson ainda precisa telefonar para saber do equipamento. O Compasso nasce ao lado do legado para mostrar o acompanhamento e registrar mudanças sem interromper o atendimento. A rota une entrevistas, regras antigas, memória de Jorge, transição gradual e uma janela de implantação que precisa saber parar e voltar.",
       "arc": [
         {
           "title": "Semana 1 · Ato 1 · co_01_chegada — o chamado 48213",
-          "description": "Valéria apresenta Jorge, Kauã e Ingrid na torre do Grupo Vértice. O SGC antigo continua em operação; o Farol não recebe uma folha em branco. A tela com chamado resolvido e solução vazia estabelece o problema. Conversar com o legado, desenvolvimento ou qualidade oferece primeiros vínculos e perguntas.",
+          "description": "Valéria apresenta Jorge, Kauã e Ingrid na torre do Grupo Vértice. O SGC antigo continua em operação; o Compasso não recebe uma folha em branco. A tela com chamado resolvido e solução vazia estabelece o problema. Conversar com o legado, desenvolvimento ou qualidade oferece primeiros vínculos e perguntas.",
           "source": "game/story/rota_corporativo/co_01_chegada.rpy"
         },
         {
@@ -353,7 +353,7 @@ window.RW_FULL_GUIDE = {
         },
         {
           "title": "Semana 3 · Ato 3 · co_09_historias — estado e solução juntos",
-          "description": "O critério liga a ação do suporte à consulta pública: Resolvido e o texto da solução aparecem juntos. Sem descrição, o chamado deve continuar Em atendimento e orientar o preenchimento. A ambiguidade é trabalhada antes do código. A prévia do Farol mostra o fluxo proposto, ainda sem equivaler a implantação.",
+          "description": "O critério liga a ação do suporte à consulta pública: Resolvido e o texto da solução aparecem juntos. Sem descrição, o chamado deve continuar Em atendimento e orientar o preenchimento. A ambiguidade é trabalhada antes do código. A prévia do Compasso mostra o fluxo proposto, ainda sem equivaler a implantação.",
           "source": "game/story/rota_corporativo/co_09_historias.rpy"
         },
         {
@@ -373,7 +373,7 @@ window.RW_FULL_GUIDE = {
         },
         {
           "title": "Semana 4 · Ato 4 · co_13_arquitetura — conviver e negociar",
-          "description": "O Farol cresce ao lado do SGC por uma camada de tradução e assume funções aos poucos. A trilha guarda inclusões com quem, perfil, quando e valores antes/depois. O pedido de WhatsApp pode ficar para investigação posterior ou ser investigado agora com data renegociada; o acordo precisa ser lido e confirmado com ambos.",
+          "description": "O Compasso cresce ao lado do SGC por uma camada de tradução e assume funções aos poucos. A trilha guarda inclusões com quem, perfil, quando e valores antes/depois. O pedido de WhatsApp pode ficar para investigação posterior ou ser investigado agora com data renegociada; o acordo precisa ser lido e confirmado com ambos.",
           "source": "game/story/rota_corporativo/co_13_arquitetura.rpy"
         },
         {
@@ -393,7 +393,7 @@ window.RW_FULL_GUIDE = {
         },
         {
           "title": "Semana 7 · Ato 5 · co_17_testes_seguranca — tentar o acesso proibido",
-          "description": "O quadro de rastreabilidade e a oficina de perfis verificam solicitante em chamado alheio, atendente em outro setor e atendente na trilha. A recusa deve acontecer na operação e deixar registro. Regressão cobre o SGC atingido pelo Farol, incluindo RN-07 e relatório mensal. A senha no repositório deve ser relatada sem expor ou culpar colegas.",
+          "description": "O quadro de rastreabilidade e a oficina de perfis verificam solicitante em chamado alheio, atendente em outro setor e atendente na trilha. A recusa deve acontecer na operação e deixar registro. Regressão cobre o SGC atingido pelo Compasso, incluindo RN-07 e relatório mensal. A senha no repositório deve ser relatada sem expor ou culpar colegas.",
           "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy"
         },
         {
@@ -412,7 +412,7 @@ window.RW_FULL_GUIDE = {
         "Homenagem e mentoria: gravar Causos do SGC pode gerar Memória Viva e a entrega da caneca de 2008. Esse arco social não entra no total de conquistas pedagógicas do final."
       ],
       "endings": [
-        "Farol: conferir os quatro casos de resolução/RN-07 e os três de perfis na mesma revisão. Acesso indevido e perda de histórico são falhas críticas observadas.",
+        "Compasso: conferir os quatro casos de resolução/RN-07 e os três de perfis na mesma revisão. Acesso indevido e perda de histórico são falhas críticas observadas.",
         "Entrega consistente: todos os casos obrigatórios aprovados na revisão demonstrada. Com pendências: faltas, falhas não críticas, acordo ausente ou evidência desatualizada. Requer revisão: falha crítica observada. Ainda sem avaliação: nenhuma entrega incorporada.",
         "Aprendizagem conserva a primeira decisão e distingue operações demonstradas. Corrigir depois não transforma a primeira tentativa em acerto sem apoio.",
         "Relações mudam a despedida e a convivência; equipe próxima ou distante não altera a classificação técnica.",
@@ -475,7 +475,7 @@ window.RW_FULL_GUIDE = {
         "Use a alternativa em lista ou volte ao mapa por Esc. Encerrar o tempo livre conserva a saída para casa."
       ],
       "persistence": "im_feitas guarda ações e minutos por semana; im_local e im_minutos representam o bloco atual. A preferência de mapa em lista fica fora do save.",
-      "visual": "Laranjeiras, Botafogo, Aterro, Centro, Cais da Maré, Cidade Universitária e Caju. Lugares: república, prédio do projeto, praça, Instituto, bandejão, casarão Trocado, café, orla, parque, torre Vértice, aceleradora e subestação. A base da manhã conserva o traçado original; tarde e noite usam artes próprias. A suíte de mundo verificou circulação, saldo zero, teclado, fonte maior e save/load. A inspeção de arte registrou manhã, tarde e noite, além do campus normal e maior.",
+      "visual": "Laranjeiras, Botafogo, Aterro, Centro, Cais da Maré, Cidade Universitária e Caju. Lugares: república, prédio do projeto, praça, Instituto, bandejão, casarão GranaGo, café, orla, parque, torre Vértice, aceleradora e subestação. A base da manhã conserva o traçado original; tarde e noite usam artes próprias. A suíte de mundo verificou circulação, saldo zero, teclado, fonte maior e save/load. A inspeção de arte registrou manhã, tarde e noite, além do campus normal e maior.",
       "assets": [
         "game/images/mapa/cidade_base.png",
         "game/images/mapa/cidade_tarde.png",
@@ -665,7 +665,7 @@ window.RW_FULL_GUIDE = {
     },
     {
       "id": "oficina-trocado",
-      "title": "Oficina Trocado: excluir só ao confirmar",
+      "title": "Oficina GranaGo: excluir só ao confirmar",
       "status": "Funcional no runtime",
       "description": "Uma amostra de quatro lançamentos soma R$ 100. AL-17 e AL-18 apontam ao mesmo recibo; TR-09 custa o mesmo mas é outra compra. O patch inicial remove AL-18 ao abrir a pergunta. O jogador observa a falha no cancelamento, muda o momento da exclusão e testa a nova revisão.",
       "how": [
@@ -690,7 +690,7 @@ window.RW_FULL_GUIDE = {
     },
     {
       "id": "oficina-farol",
-      "title": "Oficina Farol: resolução, perfil e reabertura",
+      "title": "Oficina Compasso: resolução, perfil e reabertura",
       "status": "Funcional no runtime em três etapas",
       "description": "A bancada acompanha o chamado 48213 e dois controles. Resolver precisa publicar estado e solução juntos, preservar outros chamados e cobrir a RN-07 das 72 horas. A etapa de perfis tenta acessos indevidos; a reabertura exige motivo e mantém solução anterior, histórico e nota interna.",
       "how": [
@@ -924,12 +924,12 @@ window.RW_FULL_GUIDE = {
       "description": "Uma escolha opcional nos encontros abre um recorte da bancada disponível ou da cópia demonstrada. Origem e revisão ficam visíveis. Só o clique Mostrar a Joice compartilha; abrir, rolar, salvar ou cancelar não compartilha nada.",
       "how": [
         "A prévia só existe quando há bancada iniciada e disponível ou entrega incorporada. A conversa não inicializa uma oficina.",
-        "Saúde mostra sequência e presença dos campos de um caso já registrado. Trocado reutiliza a composição real com ordem e valores atuais. Farol mostra estados públicos, presença de descrição e contagem de eventos.",
+        "Saúde mostra sequência e presença dos campos de um caso já registrado. GranaGo reutiliza a composição real com ordem e valores atuais. Compasso mostra estados públicos, presença de descrição e contagem de eventos.",
         "Nomes, valores de campos pessoais, notas internas e textos livres ficam fora do recorte. Não há ações de editar, executar, publicar ou corrigir nessa tela.",
         "Depois de Mostrar, Joice comenta a leitura do que viu. O notebook e o telefone retomam a revisão e o comentário daquela conversa, sem acompanhar alterações posteriores automaticamente."
       ],
       "persistence": "A memória guarda semana, rota, origem, revisão, recorte e comentário. Repetir a mesma confirmação é idempotente; uma nova confirmação explícita na mesma semana pode substituir aquela lembrança. O estado técnico e as recompensas não mudam.",
-      "visual": "Papel do notebook, leitura com fonte ampliada e o mesmo protótipo da Trocado. Saúde e Farol usam recortes pequenos de leitura para não expor campos privados ou controles de oficina. Esc fecha sem compartilhar.",
+      "visual": "Papel do notebook, leitura com fonte ampliada e o mesmo protótipo da GranaGo. Saúde e Compasso usam recortes pequenos de leitura para não expor campos privados ou controles de oficina. Esc fecha sem compartilhar.",
       "assets": [],
       "sources": [
         "game/logic/joice_previa.rpy",
@@ -963,12 +963,12 @@ window.RW_FULL_GUIDE = {
       "status": "Validado no motor · seis casos preparados",
       "description": "Documentos do notebook abrem uma consulta visual do estado atual, separada da cópia incorporada à entrega. O Kanban reaparece também na cena do quadro atualizado.",
       "how": [
-        "Na Trocado, compare os cartões escolhidos e adiados, a capacidade e os casos da revisão/amostra atuais.",
+        "Na GranaGo, compare os cartões escolhidos e adiados, a capacidade e os casos da revisão/amostra atuais.",
         "Na Saúde, confira o fluxo e as fichas antes/depois de uma tentativa já executada.",
-        "No Farol, compare o caso cuja evidência corresponde à mudança atual; a divergência entre SGC e portal continua visível."
+        "No Compasso, compare o caso cuja evidência corresponde à mudança atual; a divergência entre SGC e portal continua visível."
       ],
       "persistence": "A consulta deriva do estado existente. Não cria novas decisões, não executa casos e não publica a revisão. Alterar fluxo, patch ou amostra invalida a evidência anterior.",
-      "visual": "Screens reutilizam os estilos do notebook e os componentes reais do Trocado e do Farol. Texto é renderizado pelo jogo, sem gravar estados dinâmicos em PNG.",
+      "visual": "Screens reutilizam os estilos do notebook e os componentes reais do GranaGo e do Compasso. Texto é renderizado pelo jogo, sem gravar estados dinâmicos em PNG.",
       "sources": [
         "docs/validacao/artefatos-vivos-nov10.md",
         "game/scripts/mechanics/artefatos_vivos.rpy",
@@ -981,7 +981,7 @@ window.RW_FULL_GUIDE = {
       "id": "inicio-projetos",
       "title": "Orientações iniciais dos três projetos",
       "route": "todas",
-      "description": "ByeByeFumo: percurso do sistema clínico; Trocado: caderno de observação do beta; Farol: orientação de acesso e problema do 48213. Cada folha apresenta o ponto de partida e a próxima pergunta, sem fingir uma entrega pronta.",
+      "description": "ByeByeFumo: percurso do sistema clínico; GranaGo: caderno de observação do beta; Compasso: orientação de acesso e problema do 48213. Cada folha apresenta o ponto de partida e a próxima pergunta, sem fingir uma entrega pronta.",
       "unlock": "Contato da mentora conhecido e primeiro registro do ciclo descoberto na rota.",
       "revisit": "Notebook → Mensagens da mentora → anexo, ou Documentos.",
       "source": "game/logic/correspondencia.rpy",
@@ -1005,7 +1005,7 @@ window.RW_FULL_GUIDE = {
       "id": "rascunho",
       "title": "Meu requisito e critério",
       "route": "todas",
-      "description": "O texto que o jogador escreveu, com sua revisão confirmada ou pendente. Na Saúde a escrita trata o contexto clínico; na Trocado, corrigir gasto; no Farol, reabrir chamado. A folha não reavalia o conteúdo ao ser lida.",
+      "description": "O texto que o jogador escreveu, com sua revisão confirmada ou pendente. Na Saúde a escrita trata o contexto clínico; na GranaGo, corrigir gasto; no Compasso, reabrir chamado. A folha não reavalia o conteúdo ao ser lida.",
       "unlock": "Iniciar o exercício de escrita da rota.",
       "revisit": "Notebook → Documentos e exercício quando o roteiro o retoma.",
       "source": "game/logic/correspondencia.rpy",
@@ -1016,7 +1016,7 @@ window.RW_FULL_GUIDE = {
       "id": "acordos",
       "title": "Acordos de escopo confirmados",
       "route": "startup e corporativo",
-      "description": "Acordo da Trocado conserva a escolha sobre Open Finance; acordo Farol conserva a escolha sobre WhatsApp. O texto mantém impacto em prazo, escopo e investigação, sem transformar pesquisa em integração entregue.",
+      "description": "Acordo da GranaGo conserva a escolha sobre Open Finance; acordo Compasso conserva a escolha sobre WhatsApp. O texto mantém impacto em prazo, escopo e investigação, sem transformar pesquisa em integração entregue.",
       "unlock": "Confirmar a negociação da cena 13 da rota.",
       "revisit": "Notebook → Documentos. A Saúde retoma o seu acordo do Adeus Cigarro no diálogo final.",
       "source": "game/logic/correspondencia.rpy",
@@ -1027,7 +1027,7 @@ window.RW_FULL_GUIDE = {
       "id": "relatorios-oficinas",
       "title": "Relatórios vivos das três oficinas",
       "route": "todas",
-      "description": "Saúde conserva ordem, casos e fichas indevidas; Trocado compara versão anterior e revisão atual; Farol reúne testes, permissões e histórico com motivo da reabertura. As mensagens de César, Lorena ou Ingrid apontam para o anexo e suas pendências.",
+      "description": "Saúde conserva ordem, casos e fichas indevidas; GranaGo compara versão anterior e revisão atual; Compasso reúne testes, permissões e histórico com motivo da reabertura. As mensagens de César, Lorena ou Ingrid apontam para o anexo e suas pendências.",
       "unlock": "Abrir a bancada e executar os marcos relevantes; mensagens também exigem o contato do colega correspondente.",
       "revisit": "Notebook → Documentos ou Mensagens → anexo → bancada disponível.",
       "source": "game/logic/correspondencia.rpy",
@@ -1077,10 +1077,10 @@ window.RW_FULL_GUIDE = {
       "id": "telas-saude",
       "title": "Interfaces do ByeByeFumo",
       "route": "saude",
-      "description": "cadastro_screen aparece como desafio do módulo; main_screen mostra a interface após a revisão; main_screen_old aparece no ramo auxiliar da manhã. São imagens exibidas no roteiro, distintas do ensaio operável. listagem_screen existe no acervo, sem chamada localizada nos roteiros consultados.",
+      "description": "cadastro_screen aparece como desafio do módulo; main_screen mostra a interface após a revisão; main_screen_old aparece no ramo auxiliar da manhã. Cadastro, dashboard e listagem receberam o símbolo atual e o cabeçalho ByeByeFumo · Gestão clínica, mantendo os campos, indicadores e registros demonstrativos. São ilustrações estáticas revisadas, distintas das capturas nativas e do ensaio operável. main_screen_old permanece histórico; listagem_screen existe no acervo, sem chamada localizada nos roteiros consultados.",
       "unlock": "Cenas de codificação; a tela antiga depende do ramo scene_18_2.",
       "revisit": "A bancada é retomável pelos documentos; as imagens ilustradas reaparecem nas cenas correspondentes ao rejogar.",
-      "source": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "source": ["game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy", "docs/arte/saude-identidade-proveniencia.json"],
       "assets": [
         "game/images/artifacts/cadastro_screen.png",
         "game/images/artifacts/main_screen.png",
@@ -1179,7 +1179,7 @@ window.RW_FULL_GUIDE = {
       "assets": []
     },
     {
-      "title": "Trocado · quadro do ciclo",
+      "title": "GranaGo · quadro do ciclo",
       "route": "startup",
       "kind": "Consulta visual da partida",
       "description": "Duas vagas, cartões escolhidos e adiados, evidência dos casos válidos e composição atual do app. Reservar trabalho não significa que ele foi implementado.",
@@ -1203,7 +1203,7 @@ window.RW_FULL_GUIDE = {
       ]
     },
     {
-      "title": "Farol · evolução da consulta",
+      "title": "Compasso · evolução da consulta",
       "route": "corporativo",
       "kind": "Consulta visual da partida",
       "description": "O antes/depois vem da evidência correspondente à revisão, mudança, descrição e amostra. Retorno de uso é uma cópia separada.",
@@ -1296,7 +1296,7 @@ window.RW_FULL_GUIDE = {
     {
       "title": "Artefatos vivos",
       "status": "Validado no motor",
-      "reason": "Seis casos normal/maior e 46 asserções verificam escolha de cartões, sequência de cadastro, publicação do Farol, consulta pelo notebook e persistência."
+      "reason": "Seis casos normal/maior e 46 asserções verificam escolha de cartões, sequência de cadastro, publicação do Compasso, consulta pelo notebook e persistência."
     }
   ],
   "review": {
@@ -1318,6 +1318,20 @@ window.RW_FULL_GUIDE = {
     ]
   },
   "evidence": [
+    {
+      "id": "identidades-produtos",
+      "state": "validado",
+      "title": "GranaGo, Compasso e ByeByeFumo no motor",
+      "detail": "A rodada GranaGo de 10/11 passou 45 casos e 216 asserções nas cinco suítes principais, além de oito casos de captura e seis asserções. Os 33 testes Python direcionados e o lint também passaram após a troca da paleta. Vinte capturas nativas em 1920 × 1080 documentam a versão 1.4.3-identidades: oito GranaGo e doze Compasso/ByeByeFumo atualizadas. As oito capturas Miúdo continuam históricas. Não é suíte global, playtest humano nem validação de todas as ilustrações estáticas.",
+      "sources": ["docs/validacao/identidades-produtos.md", "docs/design/identidades-produtos.md", "docs/arte/identidades-produtos.json"]
+    },
+    {
+      "id": "historias-cidade-propostas",
+      "state": "conceito",
+      "title": "14 histórias opcionais e memórias da cidade",
+      "detail": "Oito ideias iniciais, o favor pessoal de Joice e cinco projetos menores de moradores compõem um plano para as três rotas. Novos personagens, lugares, missões e conquistas NÃO estão implementados. As memórias propostas separam ação, artefato e retorno de validação técnica.",
+      "sources": ["docs/catalogo/sidequests.html", "docs/plans/2026-11-10-sidequests-cidade-campus.md", "docs/design/conquistas-cidade-proposta.md"]
+    },
     {
       "id": "joice-convivencia",
       "state": "validado",
@@ -1513,7 +1527,7 @@ window.RW_FULL_GUIDE = {
     {
       "id": "artefatos-vivos-nov10",
       "state": "validado",
-      "title": "Escolhas visíveis no Kanban, cadastro e Farol",
+      "title": "Escolhas visíveis no Kanban, cadastro e Compasso",
       "detail": "A suíte artefatos_vivos passou seis casos, 46 asserções e 13 hooks. As capturas mostram os planos, a gravação indevida, a ordem revisada e a diferença do portal após uma mudança. Essa cobertura é de estados preparados e não de todo o roteiro ou de jogadores humanos.",
       "sources": [
         "docs/validacao/artefatos-vivos-nov10.md",
@@ -1521,7 +1535,78 @@ window.RW_FULL_GUIDE = {
       ]
     }
   ],
-  "iteration": "10 de novembro de 2026 · Rayane com pele clara · sidequests em proposta, sem implementação",
+  "iteration": "10 de novembro de 2026 · GranaGo, Compasso e ByeByeFumo · 14 sidequests em proposta",
+  "productIdentities": {
+    "status": "Três identidades observadas no motor · versão 1.4.3-identidades",
+    "summary": "GranaGo usa violeta, lima e papel claro; Compasso conserva ameixa e cobre; ByeByeFumo mantém azul clínico. As capturas atuais vêm do Ren’Py em 1920 × 1080, sem redimensionamento dos arquivos, com fonte normal e maior. As imagens das marcas anteriores permanecem identificadas como históricas. São estados preparados de teste, não uma partida humana completa; ilustrações estáticas têm procedência separada.",
+    "historicalNotice": "Captura histórica de uma identidade anterior. Pode mostrar Trocado, Miúdo ou Farol e paletas substituídas; documenta aquela rodada, não a apresentação atual de GranaGo ou Compasso. O estado de revisão de cada produto está indicado no respectivo cartão.",
+    "historicalCapturePaths": [
+      "docs/validacao/capturas/artefatos-vivos/av_cadastro_gravacao_prematura_abaixo_maior.png",
+      "docs/validacao/capturas/artefatos-vivos/av_cadastro_ordem_corrigida.png",
+      "docs/validacao/capturas/artefatos-vivos/av_farol_divergente.png",
+      "docs/validacao/capturas/artefatos-vivos/av_farol_publicado_maior.png",
+      "docs/validacao/capturas/artefatos-vivos/av_kanban_extras.png",
+      "docs/validacao/capturas/artefatos-vivos/av_kanban_revisado.png",
+      "docs/validacao/capturas/continuidade/entrega_corporativo_maior.png",
+      "docs/validacao/capturas/continuidade/entrega_saude_maior.png",
+      "docs/validacao/capturas/continuidade/entrega_startup_maior.png",
+      "docs/validacao/capturas/continuidade/joice_previa_corporativo_maior.png",
+      "docs/validacao/capturas/continuidade/joice_previa_saude_maior.png",
+      "docs/validacao/capturas/continuidade/joice_previa_startup_maior.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-organizador.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-organizador_maior.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-oficina.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-oficina_maior.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-quadro.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-quadro_maior.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-previa-joice.png",
+      "docs/validacao/capturas/identidades-produtos/miudo-previa-joice_maior.png"
+    ],
+    "cards": [
+      {
+        "id": "granago", "name": "GranaGo", "route": "startup",
+        "icon": "game/images/brands/granago_icon.png",
+        "status": "Interface GranaGo observada no motor · fonte normal e maior",
+        "palette": [{"name": "Violeta", "value": "#5B3BC4"}, {"name": "Lima", "value": "#C9F27A"}, {"name": "Papel claro", "value": "#F7F5FF"}, {"name": "Tinta", "value": "#241B3D"}],
+        "description": "Carteira violeta com aba lima e seta horizontal, marca GranaGo e identidade jovem para o aplicativo financeiro. O organizador, a bancada e a prévia de Joice preservam a ordem escolhida e os valores da amostra. Lima indica seleção, sem representar dinheiro ganho ou evidência de trabalho concluído.",
+        "captures": [
+          {"path": "docs/validacao/capturas/identidades-produtos/granago-organizador.png", "title": "GranaGo · organizar a lista · fonte normal", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/granago-organizador_maior.png", "title": "GranaGo · organizar a lista · fonte maior", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/granago-oficina.png", "title": "GranaGo · bancada de exclusão · fonte normal", "width": 1920, "height": 1080}
+        ],
+        "sources": ["docs/design/identidades-produtos.md", "docs/validacao/identidades-produtos.md", "docs/arte/identidades-produtos.json"]
+      },
+      {
+        "id": "compasso", "name": "Compasso", "route": "corporativo",
+        "icon": "game/images/brands/compasso_icon.png",
+        "palette": [{"name": "Ameixa", "value": "#42283f"}, {"name": "Papel", "value": "#f4f1f4"}, {"name": "Tinta", "value": "#29232c"}, {"name": "Cobre", "value": "#a85532"}],
+        "description": "Trajeto angular com três nós e ponta aberta, marca em maiúsculas e separação entre identificação, estado, solução e histórico. O cobre acompanha eventos já registrados. A consulta pública continua distinguível da gestão interna e preserva divergências observadas.",
+        "captures": [
+          {"path": "docs/validacao/capturas/identidades-produtos/compasso-antes-depois.png", "title": "Compasso · consulta antes/depois · fonte normal", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/compasso-antes-depois_maior.png", "title": "Compasso · consulta antes/depois · fonte maior", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/compasso-oficina.png", "title": "Compasso · bancada · fonte normal", "width": 1920, "height": 1080}
+        ],
+        "sources": ["docs/design/identidades-produtos.md", "docs/validacao/identidades-produtos.md", "docs/arte/identidades-produtos.json"]
+      },
+      {
+        "id": "byebyefumo", "name": "ByeByeFumo", "route": "saude",
+        "icon": "game/images/brands/byebyefumo_icon.png",
+        "palette": [{"name": "Azul clínico", "value": "#2563eb"}, {"name": "Título", "value": "#173b74"}, {"name": "Papel frio", "value": "#f3f6fa"}, {"name": "Tinta", "value": "#203044"}],
+        "description": "Coração azul com sinal sem fumo, marca em caixa mista e campos clínicos alinhados. Sequência, ficha e rastro permanecem separados; uma ficha gravada antes da recusa continua visível. A prévia compartilhada omite o conteúdo dos campos pessoais.",
+        "captures": [
+          {"path": "docs/validacao/capturas/identidades-produtos/byebyefumo-fichas.png", "title": "ByeByeFumo · fichas antes/depois · fonte normal", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/byebyefumo-fichas_maior.png", "title": "ByeByeFumo · fichas antes/depois · fonte maior", "width": 1920, "height": 1080},
+          {"path": "docs/validacao/capturas/identidades-produtos/byebyefumo-oficina.png", "title": "ByeByeFumo · bancada clínica · fonte normal", "width": 1920, "height": 1080}
+        ],
+        "sources": ["docs/design/identidades-produtos.md", "docs/validacao/identidades-produtos.md", "docs/arte/identidades-produtos.json"]
+      }
+    ],
+    "proposalLinks": [
+      {"title": "14 histórias além do estágio", "path": "docs/catalogo/sidequests.html", "status": "Propostas · não implementadas"},
+      {"title": "Plano completo das histórias", "path": "docs/plans/2026-11-10-sidequests-cidade-campus.md", "status": "Planejamento para implementação futura"},
+      {"title": "Memórias da cidade pelo notebook", "path": "docs/design/conquistas-cidade-proposta.md", "status": "Conquistas propostas · não implementadas"}
+    ]
+  },
   "revision10": {
     "cards": [
       {
@@ -1542,7 +1627,7 @@ window.RW_FULL_GUIDE = {
       },
       {
         "title": "O projeto muda diante dos olhos",
-        "description": "O notebook mostra o Kanban conforme o plano, fichas antes/depois conforme a sequência de cadastro e a consulta do Farol conforme a evidência da bancada. Abrir a consulta não testa, publica nem aprova o produto.",
+        "description": "O notebook mostra o Kanban conforme o plano, fichas antes/depois conforme a sequência de cadastro e a consulta do Compasso conforme a evidência da bancada. Abrir a consulta não testa, publica nem aprova o produto.",
         "sources": [
           "docs/validacao/artefatos-vivos-nov10.md",
           "game/logic/artefatos_vivos.rpy"

@@ -62,7 +62,7 @@ init python:
                      "rotulo": _("Bandejão"),
                      "ancora": (2370, 700), "largura": 230, "balao": "abaixo", "voce": "esquerda",
                      "interno": None, "predio": True},
-        "casarao": {"nome": _("Casarão amarelo (Trocado)"), "bairro": "botafogo",
+        "casarao": {"nome": _("Casarão amarelo (GranaGo)"), "bairro": "botafogo",
                     "ancora": (1000, 1090), "largura": 330, "balao": "acima", "voce": "esquerda",
                     "interno": "escada", "predio": True},
         "cafe_esquina": {"nome": _("Café da esquina"), "bairro": "botafogo",

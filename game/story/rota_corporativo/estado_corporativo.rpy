@@ -1,5 +1,5 @@
 # estado_corporativo.rpy
-# Estado da rota Corporativo (Grupo Vértice / Projeto Farol). Fonte: docs/rotas/corporativo.md.
+# Estado da rota Corporativo (Grupo Vértice / Projeto Compasso). Fonte: docs/rotas/corporativo.md.
 #
 # API para as cenas co_01..co_18:
 # - Decisão pedagógica (bíblia §3 e §4), sempre dentro do bloco do menu:
@@ -101,7 +101,7 @@ init 2 python:
         {
             "id": "co_reg_manutencao",
             "title": _("Manutenção e mudança controlada"),
-            "text": _("Manutenção corretiva conserta defeito; adaptativa acompanha mudança de ambiente; evolutiva acrescenta ou melhora uma função; preventiva reduz risco futuro. O Farol é evolutiva. Em produção, toda mudança segue um caminho: RFC, avaliação do CAB, janela combinada, plano de volta e revisão depois da implantação. Incidente restaura o serviço; problema investiga a causa."),
+            "text": _("Manutenção corretiva conserta defeito; adaptativa acompanha mudança de ambiente; evolutiva acrescenta ou melhora uma função; preventiva reduz risco futuro. O Compasso é evolutiva. Em produção, toda mudança segue um caminho: RFC, avaliação do CAB, janela combinada, plano de volta e revisão depois da implantação. Incidente restaura o serviço; problema investiga a causa."),
         },
         {
             "id": "co_reg_legado",
@@ -131,12 +131,12 @@ init 2 python:
         {
             "id": "co_reg_transicao",
             "title": _("Trocar o motor com o avião voando"),
-            "text": _("O Farol cresce ao lado do SGC, atrás de uma camada que traduz os dados, e assume uma função por vez. A trilha de auditoria é uma tabela só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Pedido novo no meio do caminho: mostrar o impacto, combinar a prioridade e registrar o acordo."),
+            "text": _("O Compasso cresce ao lado do SGC, atrás de uma camada que traduz os dados, e assume uma função por vez. A trilha de auditoria é uma tabela só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Pedido novo no meio do caminho: mostrar o impacto, combinar a prioridade e registrar o acordo."),
         },
         {
             "id": "co_reg_verificacao",
             "title": _("Regressão, perfis e trilha"),
-            "text": _("Regressão confirma que o que já funcionava continua funcionando, inclusive o que o Farol só toca de leve. Perfil se testa pelo \"não\": cada um tenta o que não pode e recebe acesso negado, registrado na trilha. Botão escondido não é controle de acesso. Senha não fica em arquivo do repositório: vai para o cofre, é trocada e o caso é registrado sem procurar culpados."),
+            "text": _("Regressão confirma que o que já funcionava continua funcionando, inclusive o que o Compasso só toca de leve. Perfil se testa pelo \"não\": cada um tenta o que não pode e recebe acesso negado, registrado na trilha. Botão escondido não é controle de acesso. Senha não fica em arquivo do repositório: vai para o cofre, é trocada e o caso é registrado sem procurar culpados."),
         },
     ]
 

@@ -11,7 +11,7 @@
 
 label im_corporativo_mentoria_1:
     if im_semana_atual == 4:
-        "{i}Na baia do Farol, [NOME_CO_LEGADO] ocupa a cadeira de visita, com a caneca de 2008 numa mão e um fichário no colo.{/i}"
+        "{i}Na baia do Compasso, [NOME_CO_LEGADO] ocupa a cadeira de visita, com a caneca de 2008 numa mão e um fichário no colo.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] tira a poeira de uma caixa com a manga da camisa. A caneca de 2008 está na mesa, longe dos papéis.{/i}"
     show co_legado neutral at center_zoom
@@ -52,7 +52,7 @@ label im_corporativo_mentoria_1:
 
 label im_corporativo_mentoria_2:
     if im_semana_atual == 4:
-        "{i}Na baia do Farol, [NOME_CO_LEGADO] chega com uma pasta de plástico amarelada debaixo do braço e a abre em cima do teclado de ninguém.{/i}"
+        "{i}Na baia do Compasso, [NOME_CO_LEGADO] chega com uma pasta de plástico amarelada debaixo do braço e a abre em cima do teclado de ninguém.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] está numa escadinha, puxando uma caixa da prateleira mais alta.{/i}"
     show co_legado neutral at center_zoom
@@ -91,7 +91,7 @@ label im_corporativo_mentoria_2:
 
 label im_corporativo_mentoria_3:
     if im_semana_atual == 4:
-        "{i}Na baia do Farol, [NOME_CO_LEGADO] puxa uma cadeira para perto do monitor e abre um fichário de capa verde, escrito à mão: \"Relatórios Norte\".{/i}"
+        "{i}Na baia do Compasso, [NOME_CO_LEGADO] puxa uma cadeira para perto do monitor e abre um fichário de capa verde, escrito à mão: \"Relatórios Norte\".{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] abre na mesa um fichário de capa verde, escrito à mão: \"Relatórios Norte\".{/i}"
     show co_legado neutral at center_zoom
@@ -133,7 +133,7 @@ label im_corporativo_mentoria_3:
 
 label im_corporativo_mentoria_4:
     if im_semana_atual == 4:
-        "{i}Na baia do Farol, [NOME_CO_LEGADO] já arrumou a mesa: dois cafés, o notebook aberto numa página em branco do wiki e um bloco de papel.{/i}"
+        "{i}Na baia do Compasso, [NOME_CO_LEGADO] já arrumou a mesa: dois cafés, o notebook aberto numa página em branco do wiki e um bloco de papel.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] já arrumou a mesa: dois cafés, o notebook aberto numa página em branco do wiki e um bloco de papel.{/i}"
     show co_legado neutral at center_zoom
@@ -176,7 +176,7 @@ label im_corporativo_mentoria_4:
 
 label im_corporativo_mentoria_5:
     if im_semana_atual == 4:
-        "{i}Na baia do Farol, [NOME_CO_LEGADO] abre uma folha de papel grande sobre duas mesas juntas.{/i}"
+        "{i}Na baia do Compasso, [NOME_CO_LEGADO] abre uma folha de papel grande sobre duas mesas juntas.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] abriu uma folha de papel grande na mesa, presa nas pontas por quatro fichários.{/i}"
     show co_legado neutral at center_zoom

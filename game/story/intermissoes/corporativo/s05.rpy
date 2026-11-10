@@ -27,7 +27,7 @@ label im_corporativo_abertura_5:
         with dissolve
     return
 
-# ---------------- Baia do Farol ----------------
+# ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s5_conversar_co_dev:
     "{i}Na baia, [NOME_CO_DEV] está com o script da carga aberto em uma tela e o relatório do ensaio na outra.{/i}"
@@ -71,7 +71,7 @@ label im_corporativo_s5_conversar_co_solicitante:
     "{i}Encostado numa pilastra da central, [NOME_CO_SOLICITANTE] mostra alguma coisa no celular para quem passa. O colete refletivo está dobrado no braço.{/i}"
     show co_solicitante neutral at center_zoom
     with dissolve
-    co_solicitante "Fala! Olha aqui. O Wellington pegou aquele print do Farol e mostrou para dois colegas na base."
+    co_solicitante "Fala! Olha aqui. O Wellington pegou aquele print do Compasso e mostrou para dois colegas na base."
     co_solicitante "Um perguntou se dava para ver quem atendeu. Dava. O outro perguntou se dava para reclamar. Aí eu disse que era para isso o Reabrir."
     show co_solicitante thinking at center_zoom
     if co_negociacao_opcao == "investigar_agora":
@@ -178,11 +178,11 @@ label im_corporativo_s5_conversar_co_qualidade:
     show co_qualidade neutral at center_zoom
     with dissolve
     co_qualidade "Boas-vindas ao templo. Brincadeira. É só uma sala com mesa comprida e café ruim."
-    co_qualidade "A RFC do Farol entra na quinta da semana 7. Hoje eu monto a pauta das outras."
+    co_qualidade "A RFC do Compasso entra na quinta da semana 7. Hoje eu monto a pauta das outras."
     "{i}Você pergunta como o comitê separa uma mudança da outra.{/i}"
     show co_qualidade thinking at center_zoom
     co_qualidade "Três tipos. Padrão: trocar a senha de um usuário de integração. Risco baixo, passo a passo aprovado uma vez, vale para as próximas."
-    co_qualidade "Normal: o Farol. Passa por aqui, com evidência, e espera a janela."
+    co_qualidade "Normal: o Compasso. Passa por aqui, com evidência, e espera a janela."
     co_qualidade "Emergencial: o SGC caiu às dez da manhã e a correção precisa subir hoje para a central voltar a atender. Aí não dá para esperar quinta."
     show co_qualidade serious at center_zoom
     co_qualidade "Emergencial é para restaurar serviço. Pressa não é emergência."
@@ -195,7 +195,7 @@ label im_corporativo_s5_ajudar_co_qualidade:
     "{i}[NOME_CO_QUALIDADE] gira o tablet para você. A seção da RFC chamada Perfis e acessos está em branco.{/i}"
     show co_qualidade thinking at center_zoom
     with dissolve
-    co_qualidade "Antes de escrever como o Farol controla acesso, eu quero ver como o SGC faz hoje. De verdade, não pelo manual."
+    co_qualidade "Antes de escrever como o Compasso controla acesso, eu quero ver como o SGC faz hoje. De verdade, não pelo manual."
     co_qualidade "Tem um usuário de teste na homologação, perfil atendente. Entra com ele e me mostra o que um atendente vê."
     "{i}Você entra. A tela cinza do SGC, as abas em degradê. A lista mostra chamados de vários setores.{/i}"
     "{i}Você abre um chamado da própria central. Lá embaixo, o botão Reabrir.{/i}"

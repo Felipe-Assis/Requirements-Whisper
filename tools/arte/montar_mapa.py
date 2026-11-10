@@ -109,7 +109,7 @@ LUGARES = [
      "prédio baixo de concreto aparente sobre pilotis, com um painel de azulejos azuis geométricos na fachada, fila de "
      "estudantes de mochila até a porta (minúsculos, de costas), bicicletário, um ipê-amarelo no gramado e uma escada "
      "lateral que desce para o subsolo", []),
-    ("casarao", "Casarão amarelo (Trocado)", "Botafogo", 330,
+    ("casarao", "Casarão amarelo (GranaGo)", "Botafogo", 330,
      "casarão de dois andares do início do século XX, fachada amarelo-ocre desbotada com frisos brancos, janelas altas "
      "em arco com venezianas verde-garrafa abertas; pelas janelas do segundo andar aparecem uma mesa comprida de "
      "madeira clara com notebooks e uma parede de vidro com post-its coral, menta e amarelo; portão de ferro com uma "

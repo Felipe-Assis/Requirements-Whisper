@@ -76,7 +76,7 @@ label im_startup_s7_ajudar_st_mobile:
 label im_startup_s7_conversar_st_mobile:
     show st_mobile thinking at center_zoom
     with dissolve
-    st_mobile "Fala! Vou ser sincero: tô nervoso. É a primeira versão grande que eu mando pra loja aqui na Trocado."
+    st_mobile "Fala! Vou ser sincero: tô nervoso. É a primeira versão grande que eu mando pra loja aqui na GranaGo."
     st_mobile "Site você conserta e dá F5. App, não. Quem instalou fica com o que a gente mandou até a próxima passar na revisão."
     "{i}Ele gira o Tijolo na mão, o celular de teste mais antigo da mesa.{/i}"
     st_mobile "E se a loja rejeitar?"
@@ -152,7 +152,7 @@ label im_startup_s7_observar_bandejao:
     with dissolve
     st_estudante "Senta aqui, dá pra ver a fila inteira daqui. É o melhor camarote do campus."
     "{i}Você observa sem atrapalhar. Quase todo mundo segura o celular enquanto anda com a bandeja.{/i}"
-    "{i}Na saída do caixa, um grupo de cinco paga e, um atrás do outro, lança o almoço no Trocado. Quarenta pessoas fazem o mesmo nos dez minutos seguintes.{/i}"
+    "{i}Na saída do caixa, um grupo de cinco paga e, um atrás do outro, lança o almoço no GranaGo. Quarenta pessoas fazem o mesmo nos dez minutos seguintes.{/i}"
     if st_d17_carga:
         "{i}É o horário que você simulou de manhã. Agora ele tem rosto, bandeja e pressa.{/i}"
     else:
@@ -236,7 +236,7 @@ label im_startup_s7_conversar_st_ceo:
     st_ceo "E já avisou o grupo da família inteira. Tem tia que vai assistir pela transmissão e comentar em tempo real!"
     show st_ceo neutral
     st_ceo "Quando eu quase larguei a faculdade, foi ela que fez a conta do que faltava no mês. Num caderno, à mão."
-    st_ceo "No fundo, o Trocado é aquele caderno. Só que não perde a página!"
+    st_ceo "No fundo, o GranaGo é aquele caderno. Só que não perde a página!"
     hide st_ceo
     with dissolve
     return

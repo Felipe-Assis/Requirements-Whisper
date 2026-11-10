@@ -21,8 +21,8 @@ init 1 python:
             "stakeholders_manuais": True,
         },
         "startup": {
-            "empresa": _("Trocado"),
-            "produto": _("app Trocado"),
+            "empresa": _("GranaGo"),
+            "produto": _("app GranaGo"),
             "team": ["st_mentora", "st_techlead", "st_mobile", "st_qualidade"],
             "stakeholders": ["st_ceo", "st_estudante"],
             "contacts_order": [

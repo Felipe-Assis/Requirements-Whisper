@@ -1,11 +1,9 @@
 # A ficha ocupa o papel do notebook; o rastro mostra os efeitos da sequência.
-style sa_cadastro_botao is nb_botao:
-    background Solid("#ded9cc")
-    selected_background Solid("#b7c9bf")
-    padding (18, 14)
+style sa_cadastro_botao is byebyefumo_botao:
+    xfill True
 
-style sa_cadastro_botao_text is nb_botao_text:
-    color "#202d33"
+style sa_cadastro_botao_text is byebyefumo_botao_text:
+    size 28
 
 label sa_oficina_cadastro:
     $ sa_cadastro_aberta = True
@@ -47,7 +45,9 @@ screen sa_oficina_cadastro_tela(em_cena=False):
             spacing 14
             hbox:
                 spacing 24
-                text _("ByeByeFumo · bancada de cadastro") style "nb_titulo" xsize 1100
+                vbox:
+                    xsize 1100
+                    use produto_assinatura("saude", _("Bancada de cadastro"), tam)
                 textbutton _("Revisar entrega"):
                     style "nb_botao"
                     text_size tam
@@ -112,7 +112,7 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                     action Function(ui_manter_tela, sa_cadastro_ensaiar, caso_id)
                                     id ("sa_cadastro_teste_" + caso_id)
                 frame:
-                    style "nb_documento"
+                    style "byebyefumo_documento"
                     xsize 500
                     ysize 640
                     padding (24, 22)
@@ -130,20 +130,20 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                         vbox:
                             xsize 425
                             spacing 14
-                            text _("Ficha da tentativa") style "nb_documento_titulo" size (tam + 4)
-                            text SA_CADASTRO_CASOS[caso] style "nb_documento_texto" size tam bold True
+                            text _("Ficha da tentativa") style "byebyefumo_titulo" size (tam + 4)
+                            text SA_CADASTRO_CASOS[caso] style "byebyefumo_texto" size tam bold True
                             for campo, titulo in (("nome", _("Nome")), ("documento", _("Documento de demonstração")), ("nascimento", _("Data de nascimento")), ("mae", _("Nome da mãe"))):
-                                text titulo style "nb_documento_meta" size tam
-                                text (candidato[campo] if candidato[campo].strip() else _("(em branco)")) style "nb_documento_texto" size tam
-                                add Solid("#b3b8ad") xysize (425, 2)
-                            text (_("CPF pendente: alternativa confirmada; exige os três dados.") if sa_cadastro_provisorio_confirmado() else _("CPF pendente: requisito ainda não confirmado.")) style "nb_documento_meta" size tam
+                                text titulo style "byebyefumo_meta" size tam
+                                text (candidato[campo] if candidato[campo].strip() else _("(em branco)")) style "byebyefumo_texto" size tam
+                                add Solid("#d6e0ec") xysize (425, 2)
+                            text (_("CPF pendente: alternativa confirmada; exige os três dados.") if sa_cadastro_provisorio_confirmado() else _("CPF pendente: requisito ainda não confirmado.")) style "byebyefumo_meta" size tam
                             null height 12
-                            text _("Antes do teste") style "nb_documento_titulo" size (tam + 4)
+                            text _("Antes do teste") style "byebyefumo_titulo" size (tam + 4)
                             for ficha in antes:
-                                text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento"))) style "nb_documento_texto" size tam
-                            text _("Identificadores DEMO são fictícios. Ausência de documento não é duplicidade.") style "nb_documento_meta" size tam
+                                text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento"))) style "byebyefumo_texto" size tam
+                            text _("Identificadores DEMO são fictícios. Ausência de documento não é duplicidade.") style "byebyefumo_meta" size tam
                 frame:
-                    style "nb_documento"
+                    style "byebyefumo_documento"
                     xsize 768
                     ysize 640
                     padding (26, 22)
@@ -161,20 +161,20 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                         vbox:
                             xsize 690
                             spacing 16
-                            text _("Rastro do ensaio") style "nb_documento_titulo" size (tam + 4)
+                            text _("Rastro do ensaio") style "byebyefumo_titulo" size (tam + 4)
                             if atual:
-                                text SA_CADASTRO_SITUACOES[relatorio["resultado"]] style "nb_documento_texto" size tam bold True id "sa_cadastro_resultado"
+                                text SA_CADASTRO_SITUACOES[relatorio["resultado"]] style "byebyefumo_texto" size tam bold True id "sa_cadastro_resultado"
                                 for indice, linha in enumerate(relatorio["rastro"], 1):
-                                    text (str(indice) + ". " + linha) style "nb_documento_texto" size tam
-                                add Solid("#b3b8ad") xysize (690, 2)
-                                text _("Depois do teste") style "nb_documento_titulo" size (tam + 4)
+                                    text (str(indice) + ". " + linha) style "byebyefumo_texto" size tam
+                                add Solid("#d6e0ec") xysize (690, 2)
+                                text _("Depois do teste") style "byebyefumo_titulo" size (tam + 4)
                                 for ficha in relatorio["depois"]:
-                                    text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento")) + (_(" · tentativa") if ficha["id"] == "F-DEMO-03" else _(" · preservada"))) style "nb_documento_texto" size tam
-                                text (_("ATENÇÃO: a recusa chegou depois da gravação. A ficha indevida continua na cópia.") if relatorio["indevida"] else _("As fichas anteriores foram preservadas. Confira se a tentativa deveria ter entrado.")) style "nb_documento_texto" size tam bold True
+                                    text (ficha["id"] + " · " + (ficha["documento"] or _("sem documento")) + (_(" · tentativa") if ficha["id"] == "F-DEMO-03" else _(" · preservada"))) style "byebyefumo_texto" size tam
+                                text (_("ATENÇÃO: a recusa chegou depois da gravação. A ficha indevida continua na cópia.") if relatorio["indevida"] else _("As fichas anteriores foram preservadas. Confira se a tentativa deveria ter entrado.")) style "byebyefumo_texto" size tam bold True
                             else:
-                                text _("Execute um caso à esquerda. Aqui você confere cada etapa e as fichas que ficaram na cópia.") style "nb_documento_texto" size tam
+                                text _("Execute um caso à esquerda. Aqui você confere cada etapa e as fichas que ficaram na cópia.") style "byebyefumo_texto" size tam
                                 if relatorio:
-                                    text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "nb_documento_meta" size tam
+                                    text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "byebyefumo_meta" size tam
             hbox:
                 spacing 24
                 text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 1180

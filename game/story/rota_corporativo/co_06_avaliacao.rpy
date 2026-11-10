@@ -74,7 +74,7 @@ label co_06_avaliacao:
     $ advance_minutes(25)
     show co_qualidade thinking at right_zoom
     co_qualidade "Próximo. Este é meu, confesso."
-    "\"O Farol não pode alterar tabelas do SGC sem aprovação do CAB; os dados continuam no Oracle.\""
+    "\"O Compasso não pode alterar tabelas do SGC sem aprovação do CAB; os dados continuam no Oracle.\""
 
     menu (tipo="trabalho"):
         "Que tipo de requisito é esse?"
@@ -84,7 +84,7 @@ label co_06_avaliacao:
             show co_qualidade neutral at right_zoom
             co_qualidade "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir."
 
-        "Requisito funcional do Farol.":
+        "Requisito funcional do Compasso.":
             $ co_erro("co_ok_class_restricao")
             show co_qualidade serious at right_zoom
             co_qualidade "Não descreve nada que o usuário faz. Limita como a gente pode construir. Funcional sem usuário é sinal de coluna errada."

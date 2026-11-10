@@ -26,7 +26,7 @@ label im_corporativo_abertura_3:
 
 
 # -------------------------------
-# Baia do Farol
+# Baia do Compasso
 # -------------------------------
 label im_corporativo_s3_conversar_co_mentora:
     show co_mentora neutral at center_zoom
@@ -44,7 +44,7 @@ label im_corporativo_s3_conversar_co_mentora:
         co_mentora "Pendência registrada não se perde. Pendência esquecida, sim. A sua está anotada, com dono e assunto."
     show co_mentora neutral at center_zoom
     co_mentora "Ninguém escreve requisito bom sozinho. A gente escreve, o outro lê, a gente reescreve."
-    co_mentora "Terça tem reunião de arquitetura. Vamos decidir como o Farol conversa com o SGC."
+    co_mentora "Terça tem reunião de arquitetura. Vamos decidir como o Compasso conversa com o SGC."
     co_mentora "E o [NOME_CO_DEV] vai chegar com slide. Já estou avisando."
     hide co_mentora
     with dissolve
@@ -118,7 +118,7 @@ label im_corporativo_s3_observar_central:
     if energia_cansaco():
         "{i}Você sai da central com a cabeça pesada, mas com uma frase anotada que vale a semana.{/i}"
     else:
-        "{i}Você anota a frase no caderno. Parece pouco. É exatamente o que o Farol tenta fazer.{/i}"
+        "{i}Você anota a frase no caderno. Parece pouco. É exatamente o que o Compasso tenta fazer.{/i}"
     hide co_supervisora
     hide co_solicitante
     with dissolve

@@ -60,7 +60,7 @@ label co_11_inspecao:
             co_qualidade "Continua sem número. Como alguém reprova esse teste? Para o [NOME_CO_DEV], dez segundos é rápido. Para o atendente com cliente na linha, não é."
         "Tirar o requisito; desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
-            co_qualidade "O Farol lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
+            co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
         "Definir tempo, percentual, carga e onde medir, como fizemos na classificação.":
             $ co_acerto("co_ok_insp_ambiguo")
             show co_qualidade neutral at right_zoom
@@ -127,7 +127,7 @@ label co_11_inspecao:
     $ advance_minutes(30)
     show co_qualidade thinking at right_zoom
     co_qualidade "Último, e esse é bônus. Apareceu no documento ontem à noite:"
-    "\"RF-12: O Farol deve ter um chatbot com avatar 3D para receber o solicitante.\""
+    "\"RF-12: O Compasso deve ter um chatbot com avatar 3D para receber o solicitante.\""
     co_qualidade "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado."
     co_mentora "Ele vai reclamar no café."
     co_qualidade "Vou registrar a reclamação. Prioridade baixa."

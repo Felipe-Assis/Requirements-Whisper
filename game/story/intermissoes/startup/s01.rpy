@@ -119,7 +119,7 @@ label im_startup_s1_ajudar_st_mobile:
     st_mobile "Bora para o seu primeiro commit? Achei uma coisa do seu tamanho."
     "{i}Na tela de lançamento, o botão diz \"Salva\". [NOME_ST_MOBILE] aponta e espera.{/i}"
     "{i}Você troca para \"Salvar\", escreve a mensagem do commit e envia. Uma letra.{/i}"
-    st_mobile "Pronto, você já está no histórico do Trocado. Agora roda de novo para conferir."
+    st_mobile "Pronto, você já está no histórico do GranaGo. Agora roda de novo para conferir."
     "{i}Mais seis minutos. O botão aparece certo no Tijolo, e vocês comemoram como se fosse gol.{/i}"
     show st_mobile thinking at left_zoom
     st_mobile "Repara no que aconteceu: seis minutos para ver uma letra mudar."
@@ -140,7 +140,7 @@ label im_startup_s1_conversar_st_techlead:
     st_techlead "Presente da minha primeira equipe, em 1998. Sistema de folha de pagamento, servidor numa sala sem janela."
     st_techlead "É a única coisa daquela época que nunca deu bug."
     show st_techlead neutral at right_zoom
-    st_techlead "E você? Já entendeu como o Trocado funciona por dentro? Me explica."
+    st_techlead "E você? Já entendeu como o GranaGo funciona por dentro? Me explica."
     "{i}Você tenta. Fala de tela, de banco, de nuvem, de sincronizar. A explicação dá voltas.{/i}"
     "{i}Ele puxa um guardanapo do pote e desenha três caixas: celular, nuvem, banco. Duas setas entre elas.{/i}"
     st_techlead "O gasto nasce aqui, no celular. Vai para a nuvem quando tem sinal. Mora no banco."
@@ -215,7 +215,7 @@ label im_startup_s1_conversar_st_ceo:
     show st_ceo neutral at center_zoom
     with dissolve
     "{i}No terraço, [NOME_ST_CEO] fala para os vasos de manjericão, com o celular na mão marcando o tempo.{/i}"
-    st_ceo "...e por isso o Trocado vai ser o app de dinheiro de um milhão de estudantes! Obrigado!"
+    st_ceo "...e por isso o GranaGo vai ser o app de dinheiro de um milhão de estudantes! Obrigado!"
     st_ceo "Ah! [player_name]! Plateia de verdade, finalmente. Os vasos não reagem muito."
     menu (tipo="conversa"):
         st_ceo "Três minutos de pitch. Diz com sinceridade: o que ficou na cabeça?"

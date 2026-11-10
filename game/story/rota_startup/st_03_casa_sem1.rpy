@@ -10,7 +10,7 @@ label st_03_casa_sem1:
     "{i}Sexta-feira, sete e meia da noite. O ônibus de volta está cheio, mas você consegue um lugar na janela.{/i}"
     "{i}No colo, um pacote de biscoito comprado na saída do coworking: R$ 7. Hora de cumprir o combinado com a Tainá e lançar tudo no beta.{/i}"
     $ advance_minutes(10)
-    "{i}Você abre o Trocado, toca no mais, digita 7,00, escolhe Lanche e toca em Salvar.{/i}"
+    "{i}Você abre o GranaGo, toca no mais, digita 7,00, escolhe Lanche e toca em Salvar.{/i}"
     play sound "audio/effects/bus.ogg"
     "{i}O ônibus entra no túnel. A tela congela, com a rodinha girando.{/i}"
     "{i}Cinco segundos. Dez. Nada. Você toca em Salvar de novo.{/i}"

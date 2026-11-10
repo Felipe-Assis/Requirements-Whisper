@@ -27,7 +27,7 @@ label im_corporativo_abertura_1:
 
 
 # -------------------------------
-# Baia do Farol
+# Baia do Compasso
 # -------------------------------
 label im_corporativo_s1_conversar_co_dev:
     show co_dev neutral at center_zoom
@@ -55,7 +55,7 @@ label im_corporativo_s1_ajudar_co_dev:
     "{i}Vocês puxam duas cadeiras para a mesa dele. A caixa do notebook ainda tem cheiro de plástico.{/i}"
     co_dev "Primeiro o acesso ao repositório. Depois o banco de teste. Depois a parte divertida."
     "{i}Ele abre duas pastas lado a lado. Uma se chama farol: arquivos novos, nomes claros e uma pasta de testes cheia.{/i}"
-    co_dev "Esse é o Farol. Tudo com teste. Se alguém quebrar alguma coisa, a tela fica vermelha antes do café esfriar."
+    co_dev "Esse é o Compasso. Tudo com teste. Se alguém quebrar alguma coisa, a tela fica vermelha antes do café esfriar."
     show co_dev thinking at center_zoom
     "{i}A outra pasta se chama sgc-ponte. Tem arquivos com nomes como ajuste_final_2.sql e ajuste_final_2_agora_vai.sql.{/i}"
     co_dev "E aqui mora o mistério. É o código que conversa com o SGC. Quem escreveu metade disso já saiu da empresa."
@@ -70,7 +70,7 @@ label im_corporativo_s1_ajudar_co_dev:
     show co_dev neutral at center_zoom
     "{i}Ele abre o wiki da equipe e acrescenta o passo que faltava, com um exemplo e o nome do arquivo.{/i}"
     co_dev "Pronto. Agora existe. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
-    "{i}No fim da tarde, o Farol roda na sua máquina pela primeira vez. A tela de consulta abre, ainda sem dados, com um chamado de exemplo.{/i}"
+    "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. A tela de consulta abre, ainda sem dados, com um chamado de exemplo.{/i}"
     co_dev "Pair é isso: um digita, o outro pergunta. Quem pergunta acha os bugs."
     co_dev "Valeu, sério. Você me poupou de explicar esse erro para a próxima pessoa que chegar."
     hide co_dev
@@ -85,7 +85,7 @@ label im_corporativo_s1_conversar_co_supervisora:
     show co_supervisora neutral at center_zoom
     with dissolve
     "{i}Ao lado do painel de filas, uma mulher de headset no pescoço confere as barras na TV e anota alguma coisa num relatório impresso.{/i}"
-    co_supervisora "Você é da equipe do Farol? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Fala rápido, que a fila não espera."
+    co_supervisora "Você é da equipe do Compasso? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Fala rápido, que a fila não espera."
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
     show co_supervisora thinking at center_zoom
     co_supervisora "Meu tempo médio de atendimento está em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."

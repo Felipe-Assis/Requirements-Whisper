@@ -159,7 +159,7 @@ testsuite intermissoes:
         assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus.png", "audio/effects/bus.ogg")
         assert eval [d for lim, d in MAPA_TEMPO_TRANSICAO] == [1.0, 1.5, 1.8, 2.0]
         assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.0 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 1.8
-        assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (Trocado) → Bandejão da universidade · 30 min"
+        assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (GranaGo) → Bandejão da universidade · 30 min"
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
         assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador.png", "audio/effects/ambiente_reuniao.ogg", 1.0, MAPA_SOM_CAFE)
@@ -171,7 +171,7 @@ testsuite intermissoes:
         $ im_iniciar(2)
         $ rw_antes = im_deslocamento_casa_info()
         assert eval (rw_antes["de"], rw_antes["para"], rw_antes["meio"], rw_antes["minutos"], rw_antes["relogio"]) == ("casarao", "republica", "onibus", 0, False)
-        assert eval rw_antes["texto"] == "Ônibus · Casarão amarelo (Trocado) → República das Amendoeiras · 15 min"
+        assert eval rw_antes["texto"] == "Ônibus · Casarão amarelo (GranaGo) → República das Amendoeiras · 15 min"
         assert eval rw_antes["som_chegada"] == MAPA_SOM_PORTA and rw_antes["hora_fim"] == rw_antes["hora_ini"]
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
@@ -390,7 +390,7 @@ testsuite intermissoes:
         pause until screen "choice"
         click "Continuar com a agenda atual."
         pause until screen "im_parada"
-        assert eval save_name == "Semana 3 · Trocado"
+        assert eval save_name == "Semana 3 · GranaGo"
         click id "im_parada_continuar"
         pause until eval not renpy.get_screen("im_parada")
 

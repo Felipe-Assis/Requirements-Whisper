@@ -46,13 +46,13 @@ label im_startup_s4_conversar_st_ceo:
     # A notícia dos mil corre às 15h (st_14): antes disso o contador ainda não virou.
     if game_hour < 15:
         st_ceo "Você chegou na hora certa! Faltam seis cadastros para mil. Seis!"
-        st_ceo "O post já está pronto, só falta o número virar. Escuta: “Mil estudantes confiam na Trocado para cuidar do dinheiro!” Forte, né?"
+        st_ceo "O post já está pronto, só falta o número virar. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     else:
         st_ceo "Você viu? Mil! Bateu às três em ponto, e eu ainda não parei de olhar o contador."
-        st_ceo "O post sai daqui a pouco. Escuta: “Mil estudantes confiam na Trocado para cuidar do dinheiro!” Forte, né?"
+        st_ceo "O post sai daqui a pouco. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     menu (tipo="conversa"):
         "Ajudo a deixar o texto mais simples.":
-            "{i}Você troca “confiam na Trocado para cuidar do dinheiro” por “mil estudantes já entraram na Trocado”. Entrar é fato; confiar ainda precisa de número.{/i}"
+            "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}"
             st_ceo "Mais curto e mais verdadeiro. Detesto quando isso acontece. Fica assim!"
         "Pergunto quantos desses mil voltam a usar.":
             show st_ceo retorno_thinking at right_zoom

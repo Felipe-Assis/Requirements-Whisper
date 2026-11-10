@@ -124,7 +124,7 @@ label im_startup_s6_conversar_st_estudante:
         st_estudante "Deixa eu te apresentar. Essa é a Joana, de Letras. Essa é a Rayane, de Educação Física. Minhas colegas de república."
         $ npc_encontro_registrar("st_npc_joana")
         show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom
-        st_npc_joana "E testers oficiais da Trocado. Sem crachá, mas com opinião."
+        st_npc_joana "E testers oficiais da GranaGo. Sem crachá, mas com opinião."
     st_estudante "A gente começou ajudando a Lorena e agora não para mais."
     show st_estudante thinking at left_zoom
     st_estudante "Égua, a gente virou equipe de qualidade sem salário."
@@ -222,7 +222,7 @@ label im_startup_s6_ajudar_st_ceo:
     st_ceo "Você veio! Preciso de alguém com cronômetro e coragem. O pitch tem que caber em três minutos."
     st_ceo "A mentora da aceleradora vai assistir. Ela foi investidora por dez anos. Ninguém sai igual de um ensaio com ela."
     "{i}O auditório do galpão está quase vazio. Na terceira fila, uma mulher de cabelo grisalho e caderno fechado no colo. Você senta duas cadeiras ao lado e prepara o cronômetro.{/i}"
-    "{i}Vinícius sobe ao palco. Mil estudantes, festa, curva de cadastros, mercado, concorrentes, a história da mãe e uma lista de tudo o que a Trocado ainda vai fazer.{/i}"
+    "{i}Vinícius sobe ao palco. Mil estudantes, festa, curva de cadastros, mercado, concorrentes, a história da mãe e uma lista de tudo o que a GranaGo ainda vai fazer.{/i}"
     "{i}O cronômetro passa de três minutos. Você levanta a mão, como combinaram. Ele não vê.{/i}"
     "{i}Quatro minutos e quarenta segundos.{/i}"
     show st_ceo thinking at right_zoom

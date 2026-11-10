@@ -10,7 +10,7 @@ init python:
     def projeto_escopo(rota):
         return {"saude": _("Escopo: cinco casos de cadastro fictício e acordo provisório. Não avalia toda a segurança clínica."),
                 "startup": _("Escopo: cancelar, confirmar e desfazer na amostra de lançamentos. Não avalia sincronização nem lojas."),
-                "corporativo": _("Escopo: resolução, RN-07 e três recusas de perfil na amostra do Farol. Não avalia toda a produção.")}[rota]
+                "corporativo": _("Escopo: resolução, RN-07 e três recusas de perfil na amostra do Compasso. Não avalia toda a produção.")}[rota]
 
     def projeto_avaliar(rota=None, candidato=False):
         rota = rota or current_route()

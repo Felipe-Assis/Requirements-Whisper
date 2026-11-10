@@ -1,35 +1,40 @@
 # Papel claro para o chamado; navegação e foco seguem o notebook.
 screen co_farol_chamado(registro, visao, tam):
     frame:
-        style "nb_documento"
+        style "compasso_documento"
         vbox:
             spacing 12
-            text ("Central / gestão interna" if visao == "interna" else "Portal / consulta do solicitante") style "nb_documento_titulo" size tam
-            text registro["titulo"] style "nb_documento_texto" size tam
+            use produto_assinatura("corporativo", _("Gestão interna") if visao == "interna" else _("Consulta do solicitante"), tam)
+            text registro["titulo"] style "compasso_texto" size tam
             $ estado_visivel = registro["estado"] if visao == "interna" else registro["estado_publico"]
-            text _("Estado: [estado_visivel]") style "nb_documento_texto" size tam
-            text _("Atendente: [registro['atendente']]") style "nb_documento_texto" size tam
-            text _("Solução: [registro['solucao']!q]") style "nb_documento_texto" size tam
+            text _("Estado: [estado_visivel]") style "compasso_texto" size tam
+            text _("Atendente: [registro['atendente']]") style "compasso_texto" size tam
+            text _("Solução: [registro['solucao']!q]") style "compasso_texto" size tam
             if visao == "interna":
-                text _("Nota restrita: [registro['nota_interna']!q]") style "nb_documento_meta" size (tam - 3)
+                text _("Nota restrita: [registro['nota_interna']!q]") style "compasso_meta" size (tam - 3)
             else:
-                text _("A nota interna não faz parte da consulta pública.") style "nb_documento_meta" size (tam - 3)
-            text _("Histórico do chamado") style "nb_documento_texto" size tam bold True
+                text _("A nota interna não faz parte da consulta pública.") style "compasso_meta" size (tam - 3)
+            text _("Histórico do chamado") style "compasso_texto" size tam bold True
             for evento in registro["historico"]:
-                text (evento["autor"] + ": " + evento["evento"]) style "nb_documento_meta" size (tam - 3)
-                if "motivo" in evento:
-                    $ motivo_literal = evento["motivo"]
-                    text _("Motivo: [motivo_literal!q]") style "nb_documento_texto" size tam
-                if evento.get("solucao"):
-                    $ solucao_literal = evento["solucao"]
-                    text _("Solução registrada: [solucao_literal!q]") style "nb_documento_meta" size (tam - 3)
-                if evento.get("solucao_anterior"):
-                    $ anterior_literal = evento["solucao_anterior"]
-                    text _("Solução anterior: [anterior_literal!q]") style "nb_documento_meta" size (tam - 3)
+                hbox:
+                    spacing 14
+                    add Solid("#a85532") xysize (4, tam)
+                    vbox:
+                        spacing 6
+                        text (evento["autor"] + ": " + evento["evento"]) style "compasso_meta" size (tam - 3)
+                        if "motivo" in evento:
+                            $ motivo_literal = evento["motivo"]
+                            text _("Motivo: [motivo_literal!q]") style "compasso_texto" size tam
+                        if evento.get("solucao"):
+                            $ solucao_literal = evento["solucao"]
+                            text _("Solução registrada: [solucao_literal!q]") style "compasso_meta" size (tam - 3)
+                        if evento.get("solucao_anterior"):
+                            $ anterior_literal = evento["solucao_anterior"]
+                            text _("Solução anterior: [anterior_literal!q]") style "compasso_meta" size (tam - 3)
 
-style co_farol_linha is nb_botao:
-    background Solid("#e7ebe9")
-    selected_background Solid("#c8dcd5")
+style co_farol_linha is compasso_botao:
+    hover_background Solid("#ebd6cc")
+    selected_hover_background Solid("#d5b4cb")
     padding (14, 10)
     xfill True
 
@@ -55,14 +60,14 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
             spacing 14
             hbox:
                 spacing 24
-                text _("Farol · bancada do Grupo Vértice") style "nb_titulo" xsize 1110
+                text _("Compasso · bancada do Grupo Vértice") style "nb_titulo" xsize 1110
                 textbutton _("Revisar entrega"):
-                    style "nb_botao"
+                    style "compasso_botao"
                     text_size tam
                     action Show("projeto_painel", rota="corporativo", publicar=True)
                     id "co_farol_entrega"
                 textbutton _("Ideias da aula"):
-                    style "nb_botao"
+                    style "compasso_botao"
                     text_size 24
                     id "co_farol_universidade"
                     action Show("universidade_apoio", rota="corporativo")
@@ -95,7 +100,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                     for patch, titulo in CO_FAROL_PATCHES:
                                         textbutton titulo:
                                             id ("co_farol_patch_" + patch)
-                                            style "nb_botao"
+                                            style "compasso_botao"
                                             text_size tam
                                             xfill True
                                             selected co_farol_patch == patch
@@ -103,7 +108,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                     if etapa == "resolucao":
                                         textbutton _("Executar o fechamento antigo"):
                                             id "co_farol_legado"
-                                            style "nb_botao"
+                                            style "compasso_botao"
                                             text_size tam
                                             xfill True
                                             action Function(ui_manter_tela, co_farol_ensaiar, "normal", legado=True)
@@ -116,7 +121,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                         $ prova = co_farol_testes.get(caso, "pendente")
                                         textbutton (titulo + " · " + prova):
                                             id ("co_farol_caso_" + caso)
-                                            style "nb_botao"
+                                            style "compasso_botao"
                                             text_size tam
                                             xfill True
                                             action Function(ui_manter_tela, co_farol_ensaiar, caso)
@@ -124,25 +129,25 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                     text _("Edson / solicitante · #48213") style "nb_texto" size tam bold True
                                     text _("Descreva o que continua impedindo o uso. O motivo não comprova reparo.") style "nb_texto" size tam
                                     frame:
-                                        style "nb_documento"
+                                        style "compasso_documento"
                                         padding (18, 16)
                                         input:
                                             id "co_farol_motivo"
                                             value VariableInputValue("co_farol_motivo")
                                             length 500
                                             multiline True
-                                            style "nb_documento_texto"
+                                            style "compasso_texto"
                                             size tam
                                             xmaximum 440
                                     textbutton _("Reabrir com este motivo"):
                                         id "co_farol_reabrir"
-                                        style "nb_botao"
+                                        style "compasso_botao"
                                         text_size tam
                                         xfill True
                                         action Function(ui_manter_tela, co_farol_operar, "reabrir", "48213", "solicitante", "Campo", "Edson", co_farol_motivo)
                                     textbutton _("Limpar motivo"):
                                         id "co_farol_limpar_motivo"
-                                        style "nb_botao"
+                                        style "compasso_botao"
                                         text_size tam
                                         xfill True
                                         action SetVariable("co_farol_motivo", "")
@@ -157,14 +162,14 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                             vscrollbar_keyboard_focus False
                             text co_farol_feedback style "nb_texto" size tam xmaximum 500
                 frame:
-                    style "nb_documento"
+                    style "compasso_documento"
                     xsize 1182
                     ysize 750
                     padding (24, 18)
                     vbox:
                         spacing 10
-                        text _("SGC / Farol · chamados") style "nb_documento_titulo" size (tam + 4)
-                        text _("Escolha um chamado e compare as visões.") style "nb_documento_meta" size tam
+                        text _("SGC / Compasso · chamados") style "compasso_titulo" size (tam + 4)
+                        text _("Escolha um chamado e compare as visões.") style "compasso_meta" size tam
                         for numero, registro in registros.items():
                             button:
                                 id ("co_farol_chamado_" + numero)
@@ -173,20 +178,20 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 action SetScreenVariable("chamado_id", numero)
                                 hbox:
                                     spacing 14
-                                    text ("#" + numero) style "nb_documento_texto" size tam xsize 135 bold True
-                                    text registro["titulo"] style "nb_documento_texto" size tam xsize 550
-                                    text (registro["estado"] if visao == "interna" else registro["estado_publico"]) style "nb_documento_texto" size tam xsize 345
+                                    text ("#" + numero) style "compasso_texto" size tam xsize 135 bold True
+                                    text registro["titulo"] style "compasso_texto" size tam xsize 550
+                                    text (registro["estado"] if visao == "interna" else registro["estado_publico"]) style "compasso_texto" size tam xsize 345
                         hbox:
                             spacing 14
                             textbutton _("Gestão interna"):
                                 id "co_farol_visao_interna"
-                                style "nb_botao"
+                                style "compasso_botao"
                                 text_size tam
                                 selected visao == "interna"
                                 action SetScreenVariable("visao", "interna")
                             textbutton _("Consulta pública"):
                                 id "co_farol_visao_publica"
-                                style "nb_botao"
+                                style "compasso_botao"
                                 text_size tam
                                 selected visao == "publica"
                                 action SetScreenVariable("visao", "publica")
@@ -205,13 +210,13 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 xsize 1100
                                 use co_farol_chamado(registros[chamado_id], visao, tam)
                                 if etapa == "perfis":
-                                    text _("Tentativas na trilha de ensaio") style "nb_documento_titulo" size tam
+                                    text _("Tentativas na trilha de ensaio") style "compasso_titulo" size tam
                                     for evento in co_farol_auditoria[-8:]:
-                                        text (evento["momento"] + " / " + evento["autor"] + " / " + evento["perfil"] + " / #" + evento["chamado"] + " / " + evento["operacao"] + ": " + evento["resultado"]) style "nb_documento_texto" size tam
-                                text co_farol_resumo()["pendencia"] style "nb_documento_meta" size tam
+                                        text (evento["momento"] + " / " + evento["autor"] + " / " + evento["perfil"] + " / #" + evento["chamado"] + " / " + evento["operacao"] + ": " + evento["resultado"]) style "compasso_texto" size tam
+                                text co_farol_resumo()["pendencia"] style "compasso_meta" size tam
             textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
                 id "co_farol_sair"
-                style "nb_botao"
+                style "compasso_botao"
                 text_size tam
                 action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
 

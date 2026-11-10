@@ -3,7 +3,7 @@
 # histórico, rollback parcial e avaliação com os stakeholders.
 # Bíblia: docs/rotas/corporativo.md, co_18. Decisão 21 (co_ok_janela);
 # conquista co_conq_janela; final por co_calcular_final().
-# A janela vai da 0h às 4h de sábado: o Farol é ligado antes das 4h e às 4h15
+# A janela vai da 0h às 4h de sábado: o Compasso é ligado antes das 4h e às 4h15
 # a equipe fecha o registro da mudança.
 
 label co_18_implantacao_avaliacao:
@@ -22,8 +22,8 @@ label co_18_implantacao_avaliacao:
     with dissolve
 
     co_mentora "Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum."
-    co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Farol desligado. Três: ativar a camada e a regra."
-    co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Farol para os usuários."
+    co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra."
+    co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários."
     co_qualidade "Critério de parada da carga: zero registro corrompido. Está na RFC, assinado."
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone. Ela disse que vai dormir de headset."
     if energia_cansaco():
@@ -45,7 +45,7 @@ label co_18_implantacao_avaliacao:
     scene bg escritorio_interior_noite
     with fade
 
-    "{i}Passo dois: o Farol sobe desligado. Passo três: a camada e a regra entram. [NOME_CO_DEV] roda as verificações de leitura em produção: consulta pelo número e conexão com o SGC. Tudo verde.{/i}"
+    "{i}Passo dois: o Compasso sobe desligado. Passo três: a camada e a regra entram. [NOME_CO_DEV] roda as verificações de leitura em produção: consulta pelo número e conexão com o SGC. Tudo verde.{/i}"
 
     $ set_time(1, 20)
     "{i}Passo quatro: começa a carga das 200 mil descrições históricas. A barra de progresso anda devagar.{/i}"
@@ -82,7 +82,7 @@ label co_18_implantacao_avaliacao:
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, não temos como explicar o que mudou."
             co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
 
-        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Farol com o que passou nos testes, registrar um problema e reagendar a carga.":
+        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga.":
             $ co_acerto("co_ok_janela")
             hide co_dev
             show co_mentora neutral at right_zoom
@@ -113,7 +113,7 @@ label co_18_implantacao_avaliacao:
 
     co_qualidade "Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma."
     co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
-    "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Farol continua no lugar.{/i}"
+    "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
 
     $ set_time(2, 30)
     hide co_legado
@@ -139,7 +139,7 @@ label co_18_implantacao_avaliacao:
             show co_mentora neutral at left_zoom
             with dissolve
             co_mentora "Texto curto e sem sigla: o que entrou, o que ficou para depois e quando."
-            "{i}Vocês escrevem juntos: \"O Farol entra hoje com consulta e bloqueio. As descrições antigas entram numa próxima janela. Nenhum dado foi perdido.\"{/i}"
+            "{i}Vocês escrevem juntos: \"O Compasso entra hoje com consulta e bloqueio. As descrições antigas entram numa próxima janela. Nenhum dado foi perdido.\"{/i}"
             "{i}Enquanto isso, [NOME_CO_DEV] respira fundo e volta para o terminal.{/i}"
             hide co_mentora
             with dissolve
@@ -154,9 +154,9 @@ label co_18_implantacao_avaliacao:
     "{i}Passo cinco: testes de fumaça. Consulta pelo número, bloqueio sem descrição, acesso negado por perfil, linha \"sistema\" na trilha. Tudo passa.{/i}"
 
     if co_negociacao_opcao == "investigar_agora":
-        "{i}Passo seis: às 3h52, o Farol é ligado para a central e para o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte, como combinado.{/i}"
+        "{i}Passo seis: às 3h52, o Compasso é ligado para a central e para o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte, como combinado.{/i}"
     else:
-        "{i}Passo seis: às 3h52, o Farol é ligado para todos os funcionários do Grupo Vértice.{/i}"
+        "{i}Passo seis: às 3h52, o Compasso é ligado para todos os funcionários do Grupo Vértice.{/i}"
 
     $ set_time(4, 15)
     show co_qualidade neutral at left_zoom
@@ -182,7 +182,7 @@ label co_18_implantacao_avaliacao:
     if energia_cansaco():
         "{i}[NOME_CO_MENTORA] chega perto e fala baixo: \"Dormiu pouco, eu sei. Começa pelo número da [NOME_CO_SUPERVISORA] e vai devagar.\"{/i}"
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
-    co_supervisora "Número é comigo. Ligação de cobrança de andamento era 18\% da central. Em dois dias de Farol, caiu para 11\%."
+    co_supervisora "Número é comigo. Ligação de cobrança de andamento era 18\% da central. Em dois dias de Compasso, caiu para 11\%."
     co_supervisora "Em dois dias. Minha equipe percebeu antes do relatório."
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."
     co_solicitante "O chamado dizia Resolvido, com a solução escrita. Só que não resolveu. Reabri pelo celular, na porta da subestação, com o motivo."
@@ -262,7 +262,7 @@ label co_18_implantacao_avaliacao:
         show co_dev neutral at center_zoom
         show co_qualidade neutral at right_zoom
         with dissolve
-        co_mentora "A gente conversou entre nós. Vai ter uma próxima rodada do Farol, e queremos você nela."
+        co_mentora "A gente conversou entre nós. Vai ter uma próxima rodada do Compasso, e queremos você nela."
         co_dev "Bora!"
         co_qualidade "Convite registrado. Agora aconteceu."
         hide co_mentora
