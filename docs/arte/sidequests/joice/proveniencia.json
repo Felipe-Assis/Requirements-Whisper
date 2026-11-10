@@ -1,61 +1,91 @@
 {
   "data": "2026-11-10",
   "status": "conceito proposto; não implementado no runtime",
+  "revisao": "cabelo preto consistente e remoção do halo",
   "ferramenta": "image_gen.imagegen integrada",
-  "modo": "geração com referências locais; variantes de expressão e de calçado editadas a partir das bases geradas",
+  "modo": "edição com alvo local e sprite do campus como referência de identidade",
   "transparent_background": true,
-  "personagem": "Joice adulta; identidade e proporções guiadas pelos sprites atuais",
+  "personagem": "Joice adulta; rosto, curvas, roupas, poses e expressões preservados",
   "referencias_pessoais": {
     "pasta_original_preservada": "C:/Users/Felipe/Downloads/Joice/",
     "praia": "joice 8.png",
     "casual": "joice 5.png",
     "expressao_chiclete": "joice 4.png",
-    "observacao": "Fotos inspecionadas antes da geração; não copiadas para o catálogo. A foto 8 não mostra o look inferior completo."
+    "observacao": "Fotos guiaram os estudos anteriores; não copiadas para o catálogo. A revisão usa as artes anteriores e o sprite atual como referências."
   },
   "referencias_identidade": [
-    "game/images/characters/joice/campus_neutral.png",
-    "game/images/characters/joice/casa_neutral.png",
-    "game/images/characters/joice/passeio_neutral.png",
-    "game/images/characters/joice/chuva_neutral.png",
-    "game/images/characters/joice/celebracao_neutral.png"
+    "game/images/characters/joice/campus_neutral.png"
   ],
-  "instrucoes_de_geracao": "README.md#geração-e-instruções-usadas",
-  "prompt_edicao_praia_chinelos": "TARGETED IMAGE EDIT. Use the supplied Joice beach-look concept as the exact base. CHANGE ONLY HER FOOTWEAR: replace both existing tan strapped sandals with simple flat casual beach flip-flops (Brazilian chinelos de dedo), light slim tan rubber soles and a single blue Y-shaped thong strap between the big toe and second toe, NO heel straps, NO ankle straps, NO buckle, NO heel. Preserve the exact adult woman's identity, face, warm brown skin, long dark curly hair, sunglasses in hair, silver hoop earrings, blue necklaces, expression, adult body proportions, blue-and-white striped loose open overshirt, black tank top, ivory shorts, hands, entire full-body pose, leg and foot placement, framing and native portrait aspect ratio. Keep the soft outlined visual-novel illustration style. Preserve existing transparent background and subtle concept glow. Do not add text, scenes, objects, symbols or watermarks. Keep whole head and both feet fully visible. This is a minimal footwear correction, not a character redesign.",
+  "historico": {
+    "manifesto": "revisao-anterior/manifesto.json",
+    "proveniencia_original": "revisao-anterior/proveniencia.json",
+    "observacao": "Artes e documentação anteriores preservadas byte a byte antes das substituições. O primeiro estudo de sandálias permanece histórico."
+  },
   "artefatos": [
     {
       "arquivo": "praia.png",
-      "dimensoes": [1024, 1536],
+      "dimensoes": [
+        1024,
+        1536
+      ],
       "modo_png": "RGBA",
-      "sha256": "018f62afe99d5546e97f7c5b3f88311cf38f8d1087c0ae9753842468d23da780",
-      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-82958830-7e81-4d0d-a433-763ac47d1460.png",
-      "derivada_de": "praia-estudo-sandalias.png",
-      "nota": "Versão atual com chinelos de dedo conforme pedido explícito; shorts completam a referência cortada."
-    },
-    {
-      "arquivo": "praia-estudo-sandalias.png",
-      "dimensoes": [1024, 1536],
-      "modo_png": "RGBA",
-      "sha256": "50f3105cd0bfd6cef67dca45964fd3b04f529545074b85967e409fd9bd083e30",
-      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-d1674047-dc3a-4af0-9138-dad615bffd75.png",
-      "nota": "Estudo histórico com sandálias; preservado como referência, substituído por praia.png com chinelos."
+      "alpha_extremos": [
+        0,
+        254
+      ],
+      "sha256": "63d4597a8b8eddfa7aaff241d87c2e8342f573fb2d23e02b4e3e074bcb918b0a",
+      "verificacao_fundos": "verificacao/praia-fundos.png",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-9e1b3c74-f277-4081-863b-b42a865a610a.png",
+      "derivada_de": "revisao-anterior/praia.png",
+      "prompt_final": "Use case: background-extraction + identity-preserve. Asset type: full-body visual-novel character PNG cutout. Image1 is the EDIT TARGET. Image2 is Joice's existing campus sprite used ONLY to preserve adult face/body identity, not its background. Correct ONLY two defects in image1: remove ALL surrounding background/halo/glow and make her hair unmistakably BLACK, with restrained cool charcoal highlights, never brown, reddish, taupe or warm highlights. Preserve the exact adult identity, face, warm brown skin, curvy adult build and proportions, nose, eyes, long dense curly hairstyle, hoop earrings, hands, pose, outfit, shoes, expression and full-body framing. Do NOT slim or redesign her. TRANSPARENCY IS CRITICAL: output isolated character with genuine transparent alpha outside the actual silhouette, including clean holes between arm and torso and between the legs. Remove the large black, white, gray and orange blurry aura presently surrounding the figure. NO glow, NO rim bloom, NO shadow, NO color wash, NO gradient, NO vignette, NO solid background, NO checkerboard drawing. Outside the cutout silhouette should be alpha0 immediately after a minimal antialiased edge. Do not paint gray/white matte into the hair edge. Preserve delicate curls without a blurred cloud. Keep subject opaque except real translucent accessory such as a gum bubble. Image2 has a halo too: do NOT reproduce it. Preserve line-art and soft character shading inside the figure. Do not add text, props or watermark. Keep whole head and both feet visible; portrait aspect ratio.\nSpecific invariants: blue-and-white striped loose open overshirt, black tank, ivory shorts, blue Y-strap flat flip-flops WITHOUT ankle/heel strap, sunglasses in hair, blue necklaces; same relaxed smiling expression."
     },
     {
       "arquivo": "casual-preto.png",
-      "dimensoes": [1024, 1536],
+      "dimensoes": [
+        1024,
+        1536
+      ],
       "modo_png": "RGBA",
-      "sha256": "cc0d2fa60d6b6eb798374ca43691c58bf058b055ba53e32f1b3a4c7c7d6b1ae7",
-      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-69f71681-1d77-4239-b506-ac8137745a7d.png"
+      "alpha_extremos": [
+        0,
+        254
+      ],
+      "sha256": "9b0f3a59585de298813cb449520511782abecef0b6b65f929e7561ca73c31826",
+      "verificacao_fundos": "verificacao/casual-preto-fundos.png",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-db8d14ca-059d-48ff-9e03-c086497f07e5.png",
+      "derivada_de": "revisao-anterior/casual-preto.png",
+      "prompt_final": "Use case: background-extraction + identity-preserve. Asset type: full-body visual-novel character PNG cutout. Image1 is the EDIT TARGET. Image2 is Joice's existing campus sprite used ONLY to preserve adult face/body identity, not its background. Correct ONLY two defects in image1: remove ALL surrounding background/halo/glow and make her hair unmistakably BLACK, with restrained cool charcoal highlights, never brown, reddish, taupe or warm highlights. Preserve the exact adult identity, face, warm brown skin, curvy adult build and proportions, nose, eyes, long dense curly hairstyle, hoop earrings, hands, pose, outfit, shoes, expression and full-body framing. Do NOT slim or redesign her. TRANSPARENCY IS CRITICAL: output isolated character with genuine transparent alpha outside the actual silhouette, including clean holes between arm and torso and between the legs. Remove the large black, white, gray and orange blurry aura presently surrounding the figure. NO glow, NO rim bloom, NO shadow, NO color wash, NO gradient, NO vignette, NO solid background, NO checkerboard drawing. Outside the cutout silhouette should be alpha0 immediately after a minimal antialiased edge. Do not paint gray/white matte into the hair edge. Preserve delicate curls without a blurred cloud. Keep subject opaque except real translucent accessory such as a gum bubble. Image2 has a halo too: do NOT reproduce it. Preserve line-art and soft character shading inside the figure. Do not add text, props or watermark. Keep whole head and both feet visible; portrait aspect ratio.\nSpecific invariants: black asymmetric sleeveless dress with narrow black neck band and pleated short skirt, black ankle-strap low-heeled sandals, one hand on waist, no gum bubble; same friendly closed-mouth smile."
     },
     {
       "arquivo": "casual-preto-chiclete.png",
-      "dimensoes": [1024, 1536],
+      "dimensoes": [
+        1024,
+        1536
+      ],
       "modo_png": "RGBA",
-      "sha256": "ba7725798d2593a8f79cf3cb763bee7798af61ee9a4006e3f29b88ce80a0832c",
-      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-38b276bb-dfe0-4c89-b402-e541487c7530.png",
-      "derivada_de": "casual-preto.png",
-      "nota": "Expressão estática do mesmo look; não é animação."
+      "alpha_extremos": [
+        0,
+        254
+      ],
+      "sha256": "043a234bb45c1961665d52abc33f4a06eea9352f6b4a0909105912d7d2e57756",
+      "verificacao_fundos": "verificacao/casual-preto-chiclete-fundos.png",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-3371ec3a-730b-4599-891d-7d372435ffb0.png",
+      "derivada_de": "revisao-anterior/casual-preto-chiclete.png",
+      "prompt_final": "Use case: background-extraction + identity-preserve. Asset type: full-body visual-novel character PNG cutout. Image1 is the EDIT TARGET. Image2 is Joice's existing campus sprite used ONLY to preserve adult face/body identity, not its background. Correct ONLY two defects in image1: remove ALL surrounding background/halo/glow and make her hair unmistakably BLACK, with restrained cool charcoal highlights, never brown, reddish, taupe or warm highlights. Preserve the exact adult identity, face, warm brown skin, curvy adult build and proportions, nose, eyes, long dense curly hairstyle, hoop earrings, hands, pose, outfit, shoes, expression and full-body framing. Do NOT slim or redesign her. TRANSPARENCY IS CRITICAL: output isolated character with genuine transparent alpha outside the actual silhouette, including clean holes between arm and torso and between the legs. Remove the large black, white, gray and orange blurry aura presently surrounding the figure. NO glow, NO rim bloom, NO shadow, NO color wash, NO gradient, NO vignette, NO solid background, NO checkerboard drawing. Outside the cutout silhouette should be alpha0 immediately after a minimal antialiased edge. Do not paint gray/white matte into the hair edge. Preserve delicate curls without a blurred cloud. Keep subject opaque except real translucent accessory such as a gum bubble. Image2 has a halo too: do NOT reproduce it. Preserve line-art and soft character shading inside the figure. Do not add text, props or watermark. Keep whole head and both feet visible; portrait aspect ratio.\nSpecific invariants: black asymmetric sleeveless dress with narrow black neck band and pleated short skirt, black ankle-strap low-heeled sandals, one hand on waist, existing SMALL pale pink gum bubble centered on lips BELOW NOSE. Preserve that bubble and puffing expression."
     }
   ],
   "integracao_runtime": false,
-  "verificacao": "Prévia visual das três artes atuais e do estudo histórico; arquivos locais conferidos por dimensão, RGBA, alpha e SHA-256."
+  "verificacao": {
+    "navegador": "Microsoft Edge headless",
+    "fundos": [
+      "#faf8f2",
+      "#18232f"
+    ],
+    "dimensoes_captura": [
+      1050,
+      850
+    ],
+    "criterios": "Inspeção visual das três composições: sem halo difuso, manchas externas ou matte largo; cabelo preto de reflexos frios; pés, chinelos e bolha preservados. Alpha/dimensões/hash complementam a inspeção, não a substituem.",
+    "edicao_posterior_png": false
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "data": "2026-11-10",
+  "status": "conceito proposto; não implementado no runtime",
+  "ferramenta": "image_gen.imagegen integrada",
+  "modo": "geração com referências locais; variantes de expressão e de calçado editadas a partir das bases geradas",
+  "transparent_background": true,
+  "personagem": "Joice adulta; identidade e proporções guiadas pelos sprites atuais",
+  "referencias_pessoais": {
+    "pasta_original_preservada": "C:/Users/Felipe/Downloads/Joice/",
+    "praia": "joice 8.png",
+    "casual": "joice 5.png",
+    "expressao_chiclete": "joice 4.png",
+    "observacao": "Fotos inspecionadas antes da geração; não copiadas para o catálogo. A foto 8 não mostra o look inferior completo."
+  },
+  "referencias_identidade": [
+    "game/images/characters/joice/campus_neutral.png",
+    "game/images/characters/joice/casa_neutral.png",
+    "game/images/characters/joice/passeio_neutral.png",
+    "game/images/characters/joice/chuva_neutral.png",
+    "game/images/characters/joice/celebracao_neutral.png"
+  ],
+  "instrucoes_de_geracao": "README.md#geração-e-instruções-usadas",
+  "prompt_edicao_praia_chinelos": "TARGETED IMAGE EDIT. Use the supplied Joice beach-look concept as the exact base. CHANGE ONLY HER FOOTWEAR: replace both existing tan strapped sandals with simple flat casual beach flip-flops (Brazilian chinelos de dedo), light slim tan rubber soles and a single blue Y-shaped thong strap between the big toe and second toe, NO heel straps, NO ankle straps, NO buckle, NO heel. Preserve the exact adult woman's identity, face, warm brown skin, long dark curly hair, sunglasses in hair, silver hoop earrings, blue necklaces, expression, adult body proportions, blue-and-white striped loose open overshirt, black tank top, ivory shorts, hands, entire full-body pose, leg and foot placement, framing and native portrait aspect ratio. Keep the soft outlined visual-novel illustration style. Preserve existing transparent background and subtle concept glow. Do not add text, scenes, objects, symbols or watermarks. Keep whole head and both feet fully visible. This is a minimal footwear correction, not a character redesign.",
+  "artefatos": [
+    {
+      "arquivo": "praia.png",
+      "dimensoes": [1024, 1536],
+      "modo_png": "RGBA",
+      "sha256": "018f62afe99d5546e97f7c5b3f88311cf38f8d1087c0ae9753842468d23da780",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-82958830-7e81-4d0d-a433-763ac47d1460.png",
+      "derivada_de": "praia-estudo-sandalias.png",
+      "nota": "Versão atual com chinelos de dedo conforme pedido explícito; shorts completam a referência cortada."
+    },
+    {
+      "arquivo": "praia-estudo-sandalias.png",
+      "dimensoes": [1024, 1536],
+      "modo_png": "RGBA",
+      "sha256": "50f3105cd0bfd6cef67dca45964fd3b04f529545074b85967e409fd9bd083e30",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-d1674047-dc3a-4af0-9138-dad615bffd75.png",
+      "nota": "Estudo histórico com sandálias; preservado como referência, substituído por praia.png com chinelos."
+    },
+    {
+      "arquivo": "casual-preto.png",
+      "dimensoes": [1024, 1536],
+      "modo_png": "RGBA",
+      "sha256": "cc0d2fa60d6b6eb798374ca43691c58bf058b055ba53e32f1b3a4c7c7d6b1ae7",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-69f71681-1d77-4239-b506-ac8137745a7d.png"
+    },
+    {
+      "arquivo": "casual-preto-chiclete.png",
+      "dimensoes": [1024, 1536],
+      "modo_png": "RGBA",
+      "sha256": "ba7725798d2593a8f79cf3cb763bee7798af61ee9a4006e3f29b88ce80a0832c",
+      "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-38b276bb-dfe0-4c89-b402-e541487c7530.png",
+      "derivada_de": "casual-preto.png",
+      "nota": "Expressão estática do mesmo look; não é animação."
+    }
+  ],
+  "integracao_runtime": false,
+  "verificacao": "Prévia visual das três artes atuais e do estudo histórico; arquivos locais conferidos por dimensão, RGBA, alpha e SHA-256."
+}

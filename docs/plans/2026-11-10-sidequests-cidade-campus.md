@@ -188,13 +188,13 @@ São projetos menores que ByeByeFumo, GranaGo ou Compasso: uma página ou um flu
 
 ### 12. Tem lugar para mim nessa aula? — agenda da academia
 
-**Pessoa e lugar:** Malu, instrutora da Academia Passo Livre, em Laranjeiras, gosta de adaptar aulas e detesta que a recepção prometa uma adaptação sem conversar com ela. Uma pessoa que chega pela primeira vez não sabe distinguir horário, disponibilidade e condições de acesso.
+**Pessoa e lugar:** Malu, instrutor da Academia Passo Livre, em Laranjeiras, gosta de adaptar aulas e detesta que a recepção prometa uma adaptação sem conversar com ele. Uma pessoa que chega pela primeira vez não sabe distinguir horário, disponibilidade e condições de acesso.
 
 **Pedido e conflito:** ajudar com uma página curta de horários e pedido de vaga. Uma turma parece disponível no mural, mas a confirmação só acontece por conversa. A página precisa informar o que é conhecido e o que ainda precisa ser combinado.
 
 **Interação e escolha:** observar quadro, entrada e cartão de confirmação; testar o percurso por teclado e texto ampliado. Escolher entre publicar apenas horários com contato ou solicitar uma vaga com estado “aguardando confirmação”. Não apresentar recursos de acessibilidade como garantidos sem verificação; a personagem pode apontar o que ainda precisa ser descrito.
 
-**O que muda:** quadro e tela passam a usar a mesma condição de vaga; no retorno, Malu lembra um pedido que pôde responder melhor. Sem prescrição de exercício, diagnóstico ou coleta de saúde. **45 min + retorno opcional de 15, −1 energia inicial.** Identidade: verde-folha e areia, marca de banco de apoio; instrutora não vira médica nem gerente do estágio.
+**O que muda:** quadro e tela passam a usar a mesma condição de vaga; no retorno, Malu lembra um pedido que pôde responder melhor. Sem prescrição de exercício, diagnóstico ou coleta de saúde. **45 min + retorno opcional de 15, −1 energia inicial.** Identidade: verde-folha e areia, marca de banco de apoio; instrutor não vira médico nem gerente do estágio.
 
 ### 13. Sábado não tem gente infinita — calendário de voluntariado
 
@@ -212,11 +212,15 @@ São projetos menores que ByeByeFumo, GranaGo ou Compasso: uma página ou um flu
 
 **Pedido e conflito:** preparar uma página de apresentação de um animal fictício acompanhado pela equipe. Uma foto simpática oculta informações de convivência; um texto pesado de advertências também não ajuda a conhecê-lo. Bento quer despertar interesse sem prometer uma adoção imediata.
 
+**Companhia opcional — Pingo:** cachorro de Bento, já acolhido por ele, pode acompanhá-lo em alguns encontros. Não é o animal anunciado para adoção. Na hora de guardar a sala, deita perto da cadeira; Bento para um instante para lhe dar espaço. O protagonista pode observar à distância, perguntar pela água ou combinar uma foto; Bento acompanha e pode preferir outro momento. Deixar Pingo descansar é uma escolha completa. No retorno, Bento conta que ele dormiu enquanto os folhetos eram guardados. Só guardar foto se combinada; a lembrança pode registrar uma pausa respeitada. Sem nova missão obrigatória, bônus automático de amizade ou animal como item. Arte conceitual: `docs/arte/sidequests/animais/pingo.png`.
+
 **Interação e escolha:** comparar foto autorizada, descrição revisada pela equipe e cartão “como conhecer”; ordenar informações observadas e dúvidas a conversar. Escolher apresentação centrada na rotina ou no encontro acompanhado, mantendo as condições relevantes em ambos os caminhos. Nenhuma escolha garante compatibilidade, tratamento ou adoção.
 
 **O que muda:** página e cartaz encaminham a uma conversa com responsável da ONG, sem botão de “levar agora”. O retorno pode ser uma pergunta respondida ou um encontro combinado; não precisa terminar em adoção. Não publicar endereço de acolhimento, dados de adotantes ou imagens sem autorização. Sem doação real, cobrança, resgate jogável ou cuidados veterinários executados pelo protagonista. **45 min + retorno de 15, −1 energia inicial.** Identidade: ameixa e pêssego claro, marca de tigela; animal não é prêmio colecionável.
 
 ### Distribuição, tamanho e convivência
+
+**Companhia ligada a Joice, em outro lugar:** um gato preto sem nome fixo aparece no jardim do prédio dela. Joice já o conhece e há pessoas responsáveis pelo cuidado. Ela e o protagonista escolhem juntos um apelido — Nori, Café, Eclipse ou nome próprio na prévia documental — ou deixam para outro encontro. Nomear não define posse ou adoção. No retorno, Joice retoma o nome realmente combinado; sem escolha, não inventar um nome. O jardim continua proposto, com a ilustração existente do prédio apenas como referência. Esta cena complementa a convivência, sem aumentar o pacote para 15 missões obrigatórias. Imagem: `docs/arte/sidequests/animais/gato-preto.png`.
 
 Laranjeiras ganha uma atividade perto da República e da casa de Joice. O Centro recebe arte e comércio na mesma galeria, em vez de concentrar todos os conhecidos no campus. O Caju ganha convivência além da subestação, com uma sala comunitária compartilhada. Botafogo já reúne café, orla e o futuro Mercado das Oficinas: não precisa receber também todos os novos projetos. Cidade Universitária e Cais da Maré continuam servidos pela sala e pela Aceleradora existentes.
 

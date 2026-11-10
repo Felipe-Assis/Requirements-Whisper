@@ -1,0 +1,30 @@
+{
+  "data": "2026-11-10",
+  "motivo": "Preservar vers?es anteriores ? corre??o do halo e do cabelo castanho. N?o usar como artes atuais.",
+  "artefatos": [
+    {
+      "arquivo": "praia.png",
+      "sha256": "018f62afe99d5546e97f7c5b3f88311cf38f8d1087c0ae9753842468d23da780"
+    },
+    {
+      "arquivo": "casual-preto.png",
+      "sha256": "cc0d2fa60d6b6eb798374ca43691c58bf058b055ba53e32f1b3a4c7c7d6b1ae7"
+    },
+    {
+      "arquivo": "casual-preto-chiclete.png",
+      "sha256": "ba7725798d2593a8f79cf3cb763bee7798af61ee9a4006e3f29b88ce80a0832c"
+    },
+    {
+      "arquivo": "praia-estudo-sandalias.png",
+      "sha256": "50f3105cd0bfd6cef67dca45964fd3b04f529545074b85967e409fd9bd083e30"
+    },
+    {
+      "arquivo": "README.md",
+      "sha256": "b08dac5f70e210bd2d1e8b0173ace47776fcde6771a331a8aa44abd46167a701"
+    },
+    {
+      "arquivo": "proveniencia.json",
+      "sha256": "d69bacc75dcd824050bafe87ae98ff65a3302c632031f254534cf40bc22e8e2b"
+    }
+  ]
+}

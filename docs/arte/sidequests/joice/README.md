@@ -8,9 +8,19 @@ Artes de conceito geradas em 10/11/2026, por pedido do usuário. **Não implemen
 | [casual-preto.png](casual-preto.png) | Vestido preto casual com decote assimétrico e faixa no pescoço, saia com pregas e sandálias de tira. | Foto `joice 5.png`, com identidade e proporções dos sprites atuais. |
 | [casual-preto-chiclete.png](casual-preto-chiclete.png) | O mesmo look casual, com uma pequena bolha rosa na boca. É uma expressão adicional, não um terceiro look. | Edição da arte casual acima, usando `joice 4.png` para o gesto com chiclete. |
 
-As três imagens são PNG RGBA de 1024 × 1536, com canal alpha e personagem de corpo inteiro. Mantêm Joice adulta, pele morena, cachos longos escuros, argolas e proporções próximas às artes atuais. O brilho suave residual ao redor da figura faz parte deste estudo; composição e recorte precisam de revisão antes de eventual adoção como sprite. A bolha é uma imagem estática, sem animação de mastigação.
+As três imagens atuais são PNG RGBA de 1024 × 1536, com personagem de corpo inteiro. A revisão removeu o halo das primeiras versões e deixou o cabelo preto, com reflexos frios. Mantém Joice adulta, pele morena, cachos longos, argolas, curvas, roupas e expressões. A bolha é uma imagem estática, sem animação de mastigação. São conceitos documentais; não passaram a integrar os sprites do jogo.
 
-O primeiro estudo de praia usava sandálias rasteiras. Ele foi preservado em [praia-estudo-sandalias.png](praia-estudo-sandalias.png), como histórico, e substituído na apresentação pela edição com chinelos. Não representa um terceiro look novo.
+O primeiro estudo de praia usava sandálias rasteiras e continua preservado como histórico em [praia-estudo-sandalias.png](revisao-anterior/praia-estudo-sandalias.png). As três versões imediatamente anteriores, ainda com halo, e sua documentação estão em [revisao-anterior](revisao-anterior/manifesto.json), com hashes. Não representam looks adicionais.
+
+## Verificação do recorte
+
+As três artes foram renderizadas no Edge sobre fundo claro `#faf8f2` e escuro `#18232f`. A inspeção visual confirmou a retirada da mancha difusa ao redor da figura e a continuidade do cabelo preto. Conferir apenas a existência de alpha havia deixado passar o defeito nas versões anteriores.
+
+- [Praia sobre os dois fundos](verificacao/praia-fundos.png): camisa listrada, shorts e chinelos de dedo preservados.
+- [Vestido preto sobre os dois fundos](verificacao/casual-preto-fundos.png): decote, pregas, pose e sandálias preservados.
+- [Chiclete sobre os dois fundos](verificacao/casual-preto-chiclete-fundos.png): mesma roupa e pequena bolha preservadas.
+
+As capturas são composições de QA, não cenas do jogo. Os PNGs finais foram copiados diretamente das saídas da ferramenta, sem redimensionamento, recorte ou edição de pixels por script.
 
 ## Continuidade
 
@@ -21,6 +31,10 @@ As fotos originais ficaram em `C:/Users/Felipe/Downloads/Joice/`, sem remoção 
 ## Geração e instruções usadas
 
 Ferramenta: `image_gen.imagegen` integrada, com `transparent_background: true`, referências locais e geração/edição orientada por imagem. Não foi usada API paga por script nem pós-processamento gráfico por Python.
+
+**Revisão atual — direção dos três prompts:** editar cada arte anterior; usar o sprite do campus somente como referência da identidade adulta. Corrigir o cabelo para preto com reflexos frios e remover o fundo inteiro, inclusive halo preto, branco e alaranjado. Pedir alpha transparente fora da silhueta, sem gradiente, vinheta, sombra ou matte pintado. Preservar rosto, tom de pele, curvas, cabelo cacheado, roupa, pose, mãos, calçado e expressão de cada alvo. Na praia, manter os chinelos de dedo; na variante de chiclete, manter a bolha pequena. Os três prompts finais completos estão em [proveniencia.json](proveniencia.json).
+
+Os parágrafos abaixo registram a direção dos estudos anteriores; os arquivos atuais foram corrigidos pela revisão descrita acima.
 
 **Praia — direção do primeiro estudo:** criar uma única figura de corpo inteiro para visual novel, preservando a identidade adulta, rosto, tom de pele, cachos e proporções de Joice dos sprites atuais. Usar a foto 8 para camisa azul e branca listrada, folgada e aberta, top preto, óculos no cabelo e acessórios azuis. Completar a parte inferior não visível com shorts claros simples e sandálias baixas. Pose relaxada, anatomia adulta, mãos e pés visíveis, mesma linguagem de linhas limpas e sombras suaves, sem telefone, texto, cenário ou marca d'água; fundo transparente. Esse resultado ficou apenas como histórico.
 

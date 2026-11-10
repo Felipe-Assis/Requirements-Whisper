@@ -1,0 +1,30 @@
+{
+  "data": "2026-11-10",
+  "status": "conceito proposto; não implementado no runtime",
+  "arquivo": "gato-preto.png",
+  "ferramenta": "image_gen.imagegen integrada",
+  "modo": "geração nova com direção de estilo após inspeção do sprite existente",
+  "transparent_background": true,
+  "dimensoes": [
+    1024,
+    1536
+  ],
+  "modo_png": "RGBA",
+  "sha256": "c454f1e1df6a9a4f4ccd4981ecfbc25f9689478a97270780516ce4352b2424b4",
+  "original_gerado_preservado": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-1603-7f93-afcd-e48a56e484b1/exec-33b1fde1-d9c5-458a-89b6-478350679144.png",
+  "referencia_de_estilo_inspecionada": "game/images/characters/joice/campus_neutral.png",
+  "descricao": "Gato preto adulto sentado, curioso, olhos âmbar e cauda enrolada em volta das patas. Sem roupas humanas, coleira ou nome pintado.",
+  "contexto_proposto": "Jardim do prédio de Joice, como lugar distinto da casa dela. Joice e o jogador podem escolher o nome juntos.",
+  "nome_fixo": null,
+  "integracao_runtime": false,
+  "prompt_final": "Use case: illustration-story. Asset type: isolated full-body cat concept sprite for the Brazilian visual novel The Requirements Whisperer. Create ONE adult black domestic short-haired cat sitting naturally, curious and quietly friendly, head slightly turned toward the viewer, ears alert, long tail curled around the front paws. Grounded adult feline anatomy and proportions, not a kitten, not an anthropomorphic mascot. Warm amber eyes, black nose, subtle whiskers, rich unmistakably BLACK fur with restrained cool charcoal highlights, no brown fur or white patches. Style: clean expressive dark linework and soft cel/painterly shading consistent with a polished 2D visual-novel character illustration, gentle readable volumes and natural detail; not photorealistic, not chibi. Entire cat including ears, paws and curved tail fully visible, centered with comfortable margin. This unnamed cat may appear later in the garden of Joice's apartment building; DO NOT include Joice, any human, garden, floor or scenery in this asset. No human clothing, collar, bow, label, name, text, logo or watermark. Real transparent background: isolated silhouette, alpha0 outside the cat, clean antialiased edges, no glow, halo, drop shadow, reflection, white/black matte, gradient, vignette, checkerboard drawing or colored aura. The fur itself must remain opaque. The name is intentionally undecided and must not appear in the image.",
+  "verificacao": {
+    "navegador": "Microsoft Edge headless",
+    "fundos": [
+      "#faf8f2",
+      "#18232f"
+    ],
+    "inspecao_visual": "Gato inteiro visível, sem halo difuso ou fundo pintado. Cauda, orelhas e bigodes preservados; pelagem preta legível sobre ambos os fundos. Alpha e hash foram conferidos como complemento.",
+    "edicao_posterior_png": false
+  }
+}

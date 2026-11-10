@@ -46,6 +46,8 @@ As posições indicam regiões de estudo, sem alterar `MAPA_LUGARES` ou definir 
 
 Seis conceitos de corpo inteiro em `docs/arte/sidequests/npcs/{helena,nara,sergio,malu,aline,bento}.png`. Helena coordena a optativa; Nara mostra arte; Sérgio mantém a loja; Malu recebe na academia; Aline coordena a oficina social; Bento orienta interessados no cuidado animal. Joice, César, Bia, Kauã e Daiana são reaproveitados conforme encontro, rota e presença — não substituídos por personagens novos.
 
+A revisão posterior mantém Malu como nome de um instrutor, homem branco de estilo esportivo, e aproxima as proporções dos seis NPCs do elenco existente. Pingo, cachorro já acolhido de Bento, acompanha alguns encontros sem ser item nem animal anunciado para adoção. A revisão e seus limites estão em `2026-11-10-revisao-elenco-sidequests.md`; imagens anteriores são preservadas como histórico pelos responsáveis pelas artes.
+
 Joice ganha estudos em `docs/arte/sidequests/joice/praia.png`, `casual-preto.png` e `casual-preto-chiclete.png`: dois figurinos e uma variação de gesto, sem afirmação de animação pronta. As três bases compartilhadas ficam em `docs/arte/sidequests/cenarios/{galeria,academia,centro-comunitario}.png`; a prancha de objetos em `docs/arte/sidequests/objetos.png`. A procedência fica com os respectivos responsáveis pelas gerações.
 
 ## Navegação atual e evolução proposta
