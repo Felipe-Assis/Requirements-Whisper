@@ -3,7 +3,7 @@ window.RW_FULL_GUIDE = {
   "overview": {
     "premise": "Requirements Whisper acompanha um estágio de oito semanas em engenharia de software. A escolha da vaga leva a um projeto clínico, a um aplicativo financeiro ou à manutenção de um sistema corporativo. O trabalho passa por descoberta, entrevistas, especificação, arquitetura, planejamento, código, testes e entrega; café, ônibus, festas e conversas mostram as pessoas por trás das decisões.",
     "opening": "O despertador toca na República das Amendoeiras. No quarto, o jogador pega o notebook na escrivaninha e o celular no criado-mudo por clique ou Enter; bloco, caneta, mochila e garrafa completam o kit. Atualiza o currículo com nome opcional (Alex se ficar vazio) e gênero, lê três vagas e envia a candidatura. Não há seleção por idade nem sorteio de aprovação: a vaga escolhida determina a rota. A chegada da Saúde acontece em scene_2_escritorio; nas outras vagas, a apresentação começa na primeira cena própria.",
-    "loop": "As cenas de trabalho alternam conversas, revisão e oficinas com tempo livre na cidade. O mapa conserva seus custos e o relógio do jogo. A agenda permite combinar estudo ou curso com a mentoria; as semanas 2, 3 e 4 têm blocos de terça e quinta previstos na cronologia. Um save antigo no meio da semana continua pelo fluxo legado até a próxima semana completa. Reserva não marca presença. O notebook reúne Registros, Documentos e Mensagens, incluindo agenda e entrega demonstrada. Joice participa das três rotas com uma rotina própria, visitas por convite e conversas que não substituem o trabalho da equipe. A aula aberta oferece hierarquia e feedback, critério observável e capacidade, com uma ideia que pode ser aplicada voluntariamente no instrumento do estágio.",
+    "loop": "As cenas de trabalho alternam conversas, revisão e oficinas com tempo livre na cidade. O mapa conserva seus custos e o relógio do jogo. A agenda permite combinar estudo ou curso com a mentoria; as semanas 2, 3 e 4 têm blocos de terça e quinta previstos na cronologia. Um save antigo no meio da semana continua pelo fluxo legado até a próxima semana completa. Reserva não marca presença. O notebook reúne Registros, Documentos e Mensagens, incluindo agenda e entrega demonstrada. Joice participa das três rotas com uma rotina própria, visitas por convite e conversas que não substituem o trabalho da equipe. A aula aberta oferece hierarquia e feedback, critério observável e capacidade, com uma ideia que pode ser aplicada voluntariamente no instrumento do estágio. Entradas públicas do Instituto, Casarão e Torre Vértice podem ser visitadas nas três rotas. A Aceleradora oferece uma oficina aberta com Daiana como facilitadora convidada a partir da semana 2, sem abrir o trabalho privado da Startup. Os artefatos do notebook acompanham escolhas e casos já executados.",
     "duration": "São oito semanas narrativas por partida, com sete pontos de parada intermediários e epílogo. A estimativa de projeto é de 140–155 minutos por rota com tempo livre, ou 95–110 com a preferência de pular intermissões; esses valores vêm de docs/design/sistemas-intermissoes.md e não são uma medição de leitura desta entrega. Escolhas, rolagem, chat e atividades mudam o tempo real. Três rotas significam três partidas para conhecer os projetos completos.",
     "progress": "O save conserva amizade, registros, primeira tentativa das decisões, rascunhos, energia, oficinas, acordos e histórico por noite. A revisão de uma bancada só entra na entrega quando o jogador escolhe incorporá-la. O painel final separa comportamento observado da entrega, percurso de aprendizagem e relações. Amizade não compensa falha técnica; conversar ou marcar autoavaliação não equivale a demonstrar o produto.",
     "limitations": [
@@ -937,6 +937,43 @@ window.RW_FULL_GUIDE = {
         "game/story/joice.rpy",
         "docs/design/joice-previa-projeto.md"
       ]
+    },
+    {
+      "id": "cidade-publica",
+      "title": "Visitas públicas e oficina do bairro",
+      "status": "Implementado · cenários verificados",
+      "description": "A escolha do emprego define o projeto, mas não impede conhecer espaços públicos da cidade. O mapa conserva o relógio, trajetos, energia e ações semanais.",
+      "how": [
+        "Visite a entrada pública do Instituto, a mesa do Casarão ou o café da Torre: 15 minutos mais o trajeto.",
+        "Na semana 2 ou depois, reserve 45 minutos e 1 energia para a oficina da Aceleradora no bloco principal.",
+        "Escolha ouvir uma dúvida ou experimentar dois cartazes. Daiana é facilitadora convidada, sem novo contato liberado em outra rota."
+      ],
+      "persistence": "A memória guarda a escolha por rota e semana; o controle semanal existente impede repetir a recompensa. A atividade não ocupa as noites já reservadas.",
+      "visual": "Os três espaços reaproveitam cenários existentes com texto e ações próprios. A oficina coloca Daiana no auditório; não cria uma professora permanente.",
+      "sources": [
+        "docs/design/cidade-aberta-nov10.md",
+        "game/data/cidade_aberta.rpy",
+        "game/logic/cidade_aberta.rpy",
+        "game/story/interiores/cidade_aberta.rpy"
+      ]
+    },
+    {
+      "id": "artefatos-vivos",
+      "title": "Consultar os artefatos que acompanham as escolhas",
+      "status": "Validado no motor · seis casos preparados",
+      "description": "Documentos do notebook abrem uma consulta visual do estado atual, separada da cópia incorporada à entrega. O Kanban reaparece também na cena do quadro atualizado.",
+      "how": [
+        "Na Trocado, compare os cartões escolhidos e adiados, a capacidade e os casos da revisão/amostra atuais.",
+        "Na Saúde, confira o fluxo e as fichas antes/depois de uma tentativa já executada.",
+        "No Farol, compare o caso cuja evidência corresponde à mudança atual; a divergência entre SGC e portal continua visível."
+      ],
+      "persistence": "A consulta deriva do estado existente. Não cria novas decisões, não executa casos e não publica a revisão. Alterar fluxo, patch ou amostra invalida a evidência anterior.",
+      "visual": "Screens reutilizam os estilos do notebook e os componentes reais do Trocado e do Farol. Texto é renderizado pelo jogo, sem gravar estados dinâmicos em PNG.",
+      "sources": [
+        "docs/validacao/artefatos-vivos-nov10.md",
+        "game/scripts/mechanics/artefatos_vivos.rpy",
+        "game/logic/artefatos_vivos.rpy"
+      ]
     }
   ],
   "artifacts": [
@@ -1140,12 +1177,48 @@ window.RW_FULL_GUIDE = {
       "revisit": "Notebook → Documentos. No telefone, perguntar por interface, tela, design ou visual retoma a memória da rota atual.",
       "source": "game/logic/joice_previa.rpy",
       "assets": []
+    },
+    {
+      "title": "Trocado · quadro do ciclo",
+      "route": "startup",
+      "kind": "Consulta visual da partida",
+      "description": "Duas vagas, cartões escolhidos e adiados, evidência dos casos válidos e composição atual do app. Reservar trabalho não significa que ele foi implementado.",
+      "unlock": "Conferir o plano st_plano; a prévia do app depende da bancada já aberta.",
+      "revisit": "Notebook → Documentos → artefato da rota → Ver artefato.",
+      "source": [
+        "game/logic/artefatos_vivos.rpy",
+        "docs/validacao/artefatos-vivos-nov10.md"
+      ]
+    },
+    {
+      "title": "ByeByeFumo · cadastro antes e depois",
+      "route": "saude",
+      "kind": "Consulta visual da partida",
+      "description": "A sequência escolhida e o acordo sobre CPF acompanham a última tentativa válida. Uma ficha gravada antes da recusa continua visível na comparação.",
+      "unlock": "Abrir a bancada de cadastro; comparar resultados exige um caso já executado.",
+      "revisit": "Notebook → Documentos → artefato da rota → Ver artefato.",
+      "source": [
+        "game/logic/artefatos_vivos.rpy",
+        "docs/validacao/artefatos-vivos-nov10.md"
+      ]
+    },
+    {
+      "title": "Farol · evolução da consulta",
+      "route": "corporativo",
+      "kind": "Consulta visual da partida",
+      "description": "O antes/depois vem da evidência correspondente à revisão, mudança, descrição e amostra. Retorno de uso é uma cópia separada.",
+      "unlock": "Iniciar a bancada; comparar resultados exige evidência correspondente ao caso atual.",
+      "revisit": "Notebook → Documentos → artefato da rota → Ver artefato.",
+      "source": [
+        "game/logic/artefatos_vivos.rpy",
+        "docs/validacao/artefatos-vivos-nov10.md"
+      ]
     }
   ],
   "artDirection": {
-    "summary": "A identidade continua a do jogo: pessoas, cidade e arquitetura reconhecíveis. Às 29 pessoas anteriores soma-se Joice, amiga do campus nas três rotas. A matriz distingue arquivos, roupas, expressões, usos estáticos e capturas; a cobertura de composição e de cenário está documentada por lote.",
+    "summary": "A identidade continua a do jogo: pessoas, cidade e arquitetura reconhecíveis. Às 29 pessoas anteriores soma-se Joice, amiga do campus nas três rotas. A matriz distingue arquivos, roupas, expressões, usos estáticos e capturas; a cobertura de composição e de cenário está documentada por lote. A revisão de 10/11 oferece comparação de Joice, Rayane e Ítalo com os originais preservados, sem contar esse material de referência como arquivos novos do jogo.",
     "wardrobe": "As seis pessoas das mentorias têm 36 imagens: duas roupas com três estados para cada uma. As 29 identidades anteriores conservam seus conjuntos; Joice acrescenta cinco roupas e 18 arquivos: campus com cinco expressões, casa, passeio, chuva e celebração com três estados, além do retrato. Um alias do mesmo PNG não é outro desenho. A roupa de chuva é uma ocasião narrada, sem sistema novo de clima.",
-    "lighting": "A casa de Joice acrescenta dia, tarde, noite e chuva como variantes do mesmo cenário ficcional, sem endereço ou reprodução de uma residência pessoal. O mapa mantém o relógio existente. Pares de luz do quarto e dos interiores permanecem no acervo; as capturas de rodadas anteriores não certificam automaticamente esta iteração.",
+    "lighting": "A casa de Joice acrescenta dia, tarde, noite e chuva como variantes do mesmo cenário ficcional, sem endereço ou reprodução de uma residência pessoal. O mapa mantém o relógio existente. Pares de luz do quarto e dos interiores permanecem no acervo; as capturas de rodadas anteriores não certificam automaticamente esta iteração. A ocasião narrada de chuva pertence a Joice na semana 5; não é clima compartilhado da cidade.",
     "limits": [
       "Arquivo ou alias não demonstra alcance em partida. Uso narrativo abaixo é referência estática com fonte consultável.",
       "Captura de uma expressão não valida todas as roupas, expressões ou ramos. Sem identificação, a matriz informa Sem captura associada.",
@@ -1214,6 +1287,16 @@ window.RW_FULL_GUIDE = {
       "title": "Harmonização de Bia e Lorena",
       "status": "Integrado · composições observadas",
       "reason": "Oito arquivos de Lorena e sete de Bia revisam o acabamento de roupas e retratos existentes. Aliases e contatos foram integrados; 14 casos e 32 asserções verificaram a composição preparada no motor. Os originais permanecem no acervo. Não é uma validação de todo o elenco."
+    },
+    {
+      "title": "Cidade pública nas três rotas",
+      "status": "Implementado · cenários definidos",
+      "reason": "Quatro POIs compartilhados: três visitas públicas e a oficina aberta. Acesso, custo único, memória, retorno e save/load têm verificação própria; não se afirma caminhada livre por todos os ambientes."
+    },
+    {
+      "title": "Artefatos vivos",
+      "status": "Validado no motor",
+      "reason": "Seis casos normal/maior e 46 asserções verificam escolha de cartões, sequência de cadastro, publicação do Farol, consulta pelo notebook e persistência."
     }
   ],
   "review": {
@@ -1227,7 +1310,7 @@ window.RW_FULL_GUIDE = {
     ],
     "gaps": [
       "O inglês permanece parcial: 554 blocos ativos ainda em português e 174 arquivados, sem tradução e revisão integral das três rotas.",
-      "A exploração de ambientes ainda está em ampliação; três evidências anteriores não representam a cidade inteira.",
+      "A cidade ganhou entradas públicas e oficina, mas não oferece caminhada livre por todos os cenários. As capturas verificam os espaços e ações preparados, não a exploração completa de uma partida.",
       "O contexto factual não foi negociado nem validado no serviço remoto.",
       "O protocolo de playtest não foi executado: ritmo, duração, compreensão e diversão continuam sem observação humana.",
       "A presença de arquivo ou chamada estática não comprova composição no motor. A matriz mostra roupas e expressões sem captura associada.",
@@ -1379,8 +1462,8 @@ window.RW_FULL_GUIDE = {
     {
       "id": "build-campus",
       "state": "validado",
-      "title": "Pacote final Windows verificado",
-      "detail": "Runtime a52dd6d: lint limpo, ZIP validado e 899 arquivos de jogo idênticos ao canônico, além dos dois metadados oficiais do SDK. O consolidado registra o SHA-256 definitivo; o pacote anterior foi substituído.",
+      "title": "Pacote Windows 1.4 de 9/11 · histórico",
+      "detail": "A entrega histórica de runtime a52dd6d passou lint e conferência do ZIP: 899 arquivos de jogo idênticos ao canônico daquela revisão, mais dois metadados oficiais do SDK. Esta evidência não valida nem inclui automaticamente as mudanças de 10/11 no checkout. Um novo pacote exige build e verificação próprios.",
       "sources": [
         "docs/validacao/entrega-campus-1.4.md",
         "docs/validacao/compatibilidade-saves.md",
@@ -1406,7 +1489,62 @@ window.RW_FULL_GUIDE = {
         "docs/validacao/relogio-retornos.md",
         "docs/validacao/limites-entrega-campus.md"
       ]
+    },
+    {
+      "id": "cidade-publica-nov10",
+      "state": "validado",
+      "title": "Cidade pública e oficina com Daiana",
+      "detail": "Na rodada de 10/11, cidade_aberta passou 6 casos/51 asserções; universidade 6/21; mundo_rotina 20/92. Sete capturas mostram as três entradas públicas em fonte normal/maior e a oficina no auditório. Os 27 testes Python desses assuntos passaram. Daiana é convidada, sem contato novo ou função permanente de professora.",
+      "sources": [
+        "docs/design/cidade-aberta-nov10.md",
+        "game/tests/cidade_aberta.rpy"
+      ]
+    },
+    {
+      "id": "artefatos-vivos-nov10",
+      "state": "validado",
+      "title": "Escolhas visíveis no Kanban, cadastro e Farol",
+      "detail": "A suíte artefatos_vivos passou seis casos, 46 asserções e 13 hooks. As capturas mostram os planos, a gravação indevida, a ordem revisada e a diferença do portal após uma mudança. Essa cobertura é de estados preparados e não de todo o roteiro ou de jogadores humanos.",
+      "sources": [
+        "docs/validacao/artefatos-vivos-nov10.md",
+        "game/tests/artefatos_vivos.rpy"
+      ]
     }
   ],
-  "iteration": "9 de novembro de 2026 · runtime a52dd6d · pacote final verificado"
+  "iteration": "10 de novembro de 2026 · cidade pública, artefatos vivos e revisão do elenco · checkout local",
+  "revision10": {
+    "cards": [
+      {
+        "title": "Entrar sem mudar de estágio",
+        "description": "Instituto, Casarão e Torre Vértice têm espaços públicos com ações próprias nas três rotas. Cada visita custa 15 minutos, além do trajeto. Consultórios, reuniões e dados de outra rota continuam reservados.",
+        "sources": [
+          "game/data/cidade_aberta.rpy",
+          "game/story/interiores/cidade_aberta.rpy"
+        ]
+      },
+      {
+        "title": "Uma oficina com memória",
+        "description": "A partir da semana 2, Daiana conduz uma oficina aberta na Aceleradora como convidada. Ouvir uma dúvida ou experimentar dois cartazes custa 45 minutos e 1 energia. A escolha fica na semana e pode ser lembrada na próxima visita; repetir não duplica a ação.",
+        "sources": [
+          "docs/design/cidade-aberta-nov10.md",
+          "game/logic/cidade_aberta.rpy"
+        ]
+      },
+      {
+        "title": "O projeto muda diante dos olhos",
+        "description": "O notebook mostra o Kanban conforme o plano, fichas antes/depois conforme a sequência de cadastro e a consulta do Farol conforme a evidência da bancada. Abrir a consulta não testa, publica nem aprova o produto.",
+        "sources": [
+          "docs/validacao/artefatos-vivos-nov10.md",
+          "game/logic/artefatos_vivos.rpy"
+        ]
+      }
+    ],
+    "questions": [
+      "Uma pessoa que ainda não viu o jogo distingue uma entrada pública das salas privadas do estágio?",
+      "As duas opções da oficina ajudam a formar uma pergunta que a pessoa gostaria de investigar em outra visita?",
+      "Ao comparar as fichas ou o portal, o jogador identifica o efeito da escolha sem confundir ensaio com entrega aprovada?",
+      "As artes revisadas preservam a identidade de cada pessoa em fundos claros, escuros e em diálogos? A comparação isolada não responde por toda a composição.",
+      "O tempo de leitura e a exploração cabem no ritmo esperado? Essa resposta ainda depende de playtest humano."
+    ]
+  }
 };

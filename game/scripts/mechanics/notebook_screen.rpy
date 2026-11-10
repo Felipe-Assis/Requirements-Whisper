@@ -174,7 +174,12 @@ screen notebook_registros():
                             style "nb_botao"
                             id "notebook_documento_voltar"
                             action [SetScreenVariable("documento_id", None), Function(rolagem.change, 0)]
-                        if documento_id == current_route() + "_doc_entrega":
+                        if documento_id == current_route() + "_doc_artefato":
+                            textbutton _("Ver artefato"):
+                                style "nb_botao"
+                                id "notebook_ver_artefato"
+                                action Show("artefatos_vivos_tela", rota=current_route())
+                        elif documento_id == current_route() + "_doc_entrega":
                             textbutton _("Abrir painel da entrega"):
                                 style "nb_botao"
                                 id "notebook_painel_entrega"

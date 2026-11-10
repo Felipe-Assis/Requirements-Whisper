@@ -110,6 +110,7 @@ init python:
                 # O histórico pode incluir o motivo livre da reabertura.
                 "corpo": escapar_texto(co_farol_documento()),
             })
+        documentos.extend(artefatos_vivos_documentos(rota))
         documentos.extend(interior_documentos(rota))
         documentos.extend(agenda_documentos(rota))
         documentos.extend(universidade_documentos(rota))

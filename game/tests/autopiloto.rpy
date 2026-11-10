@@ -65,7 +65,7 @@ init 999 python in autopiloto:
     LIMITE_INTERACOES = 40000
     LIMITE_ERROS = 40
     LIMITE_VOLTAS_MAPA = 20
-    PRIORIDADE_MAPA = ["mentoria", "observar", "ajudar", "estudar", "conversar", "descansar", "aula", "grupo"]
+    PRIORIDADE_MAPA = ["mentoria", "observar", "ajudar", "estudar", "conversar", "descansar", "aula", "grupo", "visita_publica", "oficina"]
 
     # Índice da vaga no menu de scene_1 ("1. ...", "2. ...", "3. ...").
     VAGA = {"saude": "1. ", "startup": "2. ", "corporativo": "3. "}
@@ -633,6 +633,8 @@ init 999 python in autopiloto:
             _tela("st_interface_tela")
         elif renpy.get_screen("st_produto_previa"):
             _tela("st_produto_previa")
+        elif renpy.get_screen("artefatos_vivos_tela"):
+            _tela("artefatos_vivos_tela")
         elif renpy.get_screen("co_oficina_farol"):
             _tela("co_oficina_farol")
             valor = "pendente"

@@ -50,9 +50,12 @@ testsuite mundo_rotina:
         $ rw_mundo_antes = (game_hour, game_minute, im_minutos, energia_semana, set(registros))
         run Jump("rw_teste_mundo_interior")
         pause until screen "im_interior"
-        keysym "alt_K_DOWN"
-        keysym "K_LALT"
-        pause 0.1
+        # A fonte maior exige rolagem para revelar Café; na normal,
+        # o mesmo deslocamento o recorta acima do viewport.
+        if eval maior:
+            keysym "alt_K_DOWN"
+            keysym "K_LALT"
+            pause 0.1
         click id "im_sala_cafe"
         pause until eval im_local == "cafe" and renpy.get_screen("im_interior")
         assert eval (game_hour, game_minute, im_minutos, energia_semana, set(registros)) == rw_mundo_antes

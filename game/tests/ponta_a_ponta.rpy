@@ -29,6 +29,8 @@ testsuite ponta_a_ponta:
         assert eval autopiloto.relatorio()["imagens_nao_encontradas"] == []
         assert eval autopiloto.relatorio()["audios_ausentes"] == []
         assert eval [i["arquivo"] for i in autopiloto.relatorio()["imagens_ausentes"]] == []
+        if eval rota == "startup":
+            assert eval autopiloto.relatorio()["telas"].get("artefatos_vivos_tela", 0) > 0
 
     # Pulando todo tempo livre, o caminho principal ainda dá os 8 registros:
     # nada obrigatório para aprender depende das intermissões.

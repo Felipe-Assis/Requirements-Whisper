@@ -90,6 +90,59 @@ class CurrentCheckoutTests(unittest.TestCase):
 
 
 class IsolatedSourceTests(unittest.TestCase):
+    def test_literal_dictionary_updates_preserve_base_without_executing_calls(self):
+        names, evidence = catalog.declarations({'game/data/publico.rpy': '''init python:
+    IM_ACOES = {"descansar": {"min": 20}}
+    IM_ACOES.update({"oficina": {"min": 45, "energia": -1}})
+    IM_ACOES.update(__import__("not_a_real_module"))
+'''})
+        self.assertEqual({'descansar', 'oficina'}, set(names['IM_ACOES']))
+        self.assertEqual(45, names['IM_ACOES']['oficina']['min'])
+        self.assertEqual('game/data/publico.rpy', evidence['IM_ACOES']['path'])
+
+    def test_public_city_points_keep_shared_source_and_costs_without_execution(self):
+        source = self.repo / 'game/data/cidade_aberta.rpy'
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text('''init 4 python:
+    CIDADE_POIS_PUBLICOS = [{"id": "cidade_oficina", "nome": "Oficina", "lugar": "aceleradora", "abre": 2, "acoes": ["oficina"]}]
+    IM_ACOES = {"oficina": {"min": 45, "energia": -1, "nome": "Oficina aberta"}}
+    ROUTES = {"saude": {"mapa": {"pois": []}}, "startup": {"mapa": {"pois": []}}, "corporativo": {"mapa": {"pois": []}}}
+    for rota in ROUTES:
+        raise RuntimeError("O gerador não executa este init")
+''', encoding='utf-8')
+        self.command('add', 'game')
+        maps = catalog.build_data(self.repo)['maps']
+        self.assertEqual(3, len(maps['pois']))
+        self.assertEqual({'saude', 'startup', 'corporativo'}, {p['route'] for p in maps['pois']})
+        self.assertTrue(all(p['public'] and p['source']['path'] == 'game/data/cidade_aberta.rpy' for p in maps['pois']))
+        self.assertEqual(45, maps['actions']['oficina']['min'])
+        self.assertEqual(-1, maps['actions']['oficina']['energia'])
+
+    def test_art_comparisons_pair_exact_tracked_files_and_keep_references_outside_assets(self):
+        for rel in ('docs/arte/referencias-2026-11-10/joice/sprites/campus_neutral.png',
+                    'docs/arte/referencias-2026-11-10/joice/sprites/portrait.png',
+                    'docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png',
+                    'game/images/characters/joice/campus_neutral.png',
+                    'game/images/characters/joice/portrait.png'):
+            path = self.repo / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((self.repo / 'game/images/a.png').read_bytes())
+        (self.repo / 'game/images/characters/joice/campus_neutral.png').write_bytes((self.repo / 'game/images/a.png').read_bytes() + b'revised')
+        self.command('add', 'game', 'docs/arte')
+        data = catalog.build_data(self.repo)
+        revisions = data['artRevisions']
+        self.assertEqual(['joice'], [r['id'] for r in revisions])
+        poses = revisions[0]['poses']
+        self.assertEqual(['campus_neutral', 'portrait'], [p['id'] for p in poses])
+        self.assertTrue(poses[0]['changed'])
+        self.assertFalse(poses[1]['changed'])
+        self.assertEqual('game/images/characters/joice/campus_neutral.png', poses[0]['afterAssetId'])
+        self.assertNotIn(poses[0]['before']['id'], {a['id'] for a in data['assets']})
+        self.assertTrue(all(not a['path'].startswith('docs/') for a in data['assets']))
+        self.assertIn(poses[0]['before']['path'], data['meta']['generatedFrom'])
+        self.assertEqual((self.repo / poses[0]['before']['path']).resolve(),
+            (self.repo / 'docs/catalogo' / unquote(poses[0]['before']['url'])).resolve())
+
     def setUp(self):
         # Todo conteúdo descartável fica no X:, inclusive as fixtures Git.
         temporary_root = Path("X:/dev-tmp/Requirements-Whisper/atlas-integral/tests")

@@ -1,4 +1,8 @@
 label universidade_aula_aberta:
+    "{i}[NOME_DEVELOPER_QUALITY] conduz a atividade como convidada da aula aberta. A experiência dela com qualidade ajuda a propor os exemplos de hoje.{/i}"
+    show developer_quality positive at right_zoom
+    developer_quality "Escolha uma folha para experimentar. Os exemplos são fictícios: você pode testar uma ideia sem expor o projeto do estágio."
+    hide developer_quality
     "{i}Na mesa da aula aberta, três folhas convidam você a comparar, experimentar e escolher. Uma delas cabe na hora de hoje.{/i}"
     $ universidade_iniciar(universidade_tema_sugerido())
     call screen universidade_aula

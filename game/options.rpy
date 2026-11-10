@@ -23,7 +23,7 @@ define gui.show_name = False
 
 ## The version of the game.
 
-define config.version = "1.4-campus"
+define config.version = "1.4.1-cidade"
 define config.window_title = "The Requirements Whisperer · Joice e campus · 1.4"
 
 ## Migração 8.5.3: preserva o comportamento de render do 8.3.7 EXPLICITAMENTE

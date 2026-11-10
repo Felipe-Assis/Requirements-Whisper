@@ -919,10 +919,15 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
-      "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
-      "review_document": "docs/validacao/revisao-continuidade-joice.md",
+        "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
+        "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
+        "review_document": "docs/validacao/revisao-cruzada-nov10.md",
       "previous_reviews": [
+          {
+            "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
+            "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
+            "review_document": "docs/validacao/revisao-continuidade-joice.md"
+          },
         {
           "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
           "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",

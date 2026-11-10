@@ -1,5 +1,15 @@
 # Direção visual da Joice
 
+## Revisão de 10 de novembro
+
+Os 17 sprites de corpo inteiro foram editados pelo gerador integrado, mantendo rosto, cinco roupas, acessórios, expressões e gestos. A cintura ficou menos estreita, com quadril e busto discretamente mais cheios. O retrato foi preservado, pois o ajuste solicitado é de proporções corporais.
+
+Os 18 arquivos anteriores continuam em `referencias-2026-11-10/joice/sprites/`, acompanhados de uma cópia do manifesto original. O atlas oferece comparação por roupa e expressão. `joice-proveniencia.json` descreve agora os arquivos ativos e aponta os anteriores com seus hashes. Nenhum PNG foi esticado, recortado ou reencodificado por script.
+
+O registro de 9 de novembro abaixo descreve a criação original; as capturas daquela data são históricas. A revisão atual tem comparação no motor com Emily, além da inspeção individual dos sprites. Joice conserva maior detalhamento de cabelo e tecidos; isso não implica acabamento idêntico ao de todo o elenco antigo.
+
+## Registro original
+
 Data: 2026-11-09. Foram preservados a base de campus aprovada e seus traços de identidade: rosto, pele, sobrancelhas, olhos, sorriso e cachos escuros abundantes. As referências pessoais foram fornecidas pelo usuário para orientar a semelhança; fotos e caminhos de fotos não foram copiados para o repositório. Os figurinos são escolhas artísticas para as ocasiões da personagem.
 
 ## Conjunto entregue

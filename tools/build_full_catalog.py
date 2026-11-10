@@ -225,6 +225,7 @@ def target_parts(node):
 
 def declarations(sources):
     pending = []
+    updates = []
     for path, text in sources.items():
         lines = text.splitlines()
         for index, line in enumerate(lines):
@@ -246,6 +247,11 @@ def declarations(sources):
             except SyntaxError:
                 continue
             for node in nodes:
+                if (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                        and isinstance(node.value.func, ast.Attribute) and node.value.func.attr == "update"
+                        and isinstance(node.value.func.value, ast.Name)
+                        and len(node.value.args) == 1 and not node.value.keywords):
+                    updates.append((node.value.func.value.id, node.value.args[0], path, index + 1 + node.lineno))
                 if isinstance(node, ast.Assign):
                     for target in node.targets:
                         try:
@@ -272,7 +278,39 @@ def declarations(sources):
         if len(unresolved) == len(pending):
             break
         pending = unresolved
+    for ident, node, path, line in updates:
+        try:
+            value = safe_value(node, names)
+            if isinstance(names.get(ident), dict) and isinstance(value, dict):
+                names[ident].update(value)
+                evidence[ident] = {"path": path, "line": line}
+        except (ValueError, KeyError, TypeError):
+            pass
     return names, evidence
+
+
+def art_revisions(repo, paths, asset_by_path):
+    """Pares exatos; referências editoriais não entram nas mídias de game/."""
+    revisions = []
+    for ident, name, folder in (("joice", "Joice", "joice/sprites"),
+            ("st_npc_rayane", "Rayane", "st_npc_rayane"), ("st_npc_italo", "Ítalo", "st_npc_italo")):
+        prefix = "docs/arte/referencias-2026-11-10/" + folder + "/"
+        poses = []
+        for before in sorted(p for p in paths if p.startswith(prefix) and Path(p).suffix == ".png"):
+            # Só arquivos diretamente na pasta acordada; estudos e subpastas
+            # não podem aparecer como arte anterior/final por coincidência.
+            if "/" in before[len(prefix):]:
+                continue
+            after = "game/images/characters/" + ident + "/" + Path(before).name
+            if after not in asset_by_path:
+                continue
+            digest = digest_file(repo / before)
+            poses.append({"id": Path(before).stem,
+                "before": {"id": before, "path": before, "url": local_url(before), "sha256": digest},
+                "afterAssetId": after, "changed": digest != asset_by_path[after]["sha256"]})
+        if poses:
+            revisions.append({"id": ident, "name": name, "date": "2026-11-10", "poses": poses})
+    return revisions
 
 
 def json_safe(value):
@@ -432,6 +470,10 @@ def build_data(repo):
     routes = deepcopy(names.get("ROUTES", {}))
     shared_joice = bool(names.get("JOICE_POIS") and any(c["id"] == "joice" for c in characters))
     for route, data in routes.items():
+        if route in ("saude", "startup", "corporativo"):
+            pois = data.setdefault("mapa", {}).setdefault("pois", [])
+            ids = {p["id"] for p in pois}
+            pois.extend(deepcopy(p) for p in names.get("CIDADE_POIS_PUBLICOS", []) if p["id"] not in ids)
         if shared_joice and route in ("saude", "startup", "corporativo"):
             for field in ("contacts_order", "contatos_comuns"):
                 if "joice" not in data.setdefault(field, []):
@@ -492,7 +534,7 @@ def build_data(repo):
     maps = {"base": names.get("MAPA_CIDADE", {}), "neighborhoods": names.get("MAPA_BAIRROS", {}),
             "locations": [], "pois": [], "weeks": [], "journeys": [],
             "modes": names.get("MAPA_MEIOS", {}), "activityTypes": names.get("MAPA_ATIVIDADES", {}),
-            "actionIcons": names.get("MAPA_ICONE_ACAO", {}), "source": "game/data/mapa_cidade.rpy",
+            "actionIcons": names.get("MAPA_ICONE_ACAO", {}), "actions": names.get("IM_ACOES", {}), "source": "game/data/mapa_cidade.rpy",
             "transitionDurations": names.get("MAPA_TEMPO_TRANSICAO", []),
             "sameNeighborhoodMinutes": names.get("MAPA_MINUTOS_BAIRRO"),
             "placeJourneys": json_safe(names.get("MAPA_TRAJETOS_LUGAR", {}))}
@@ -502,7 +544,9 @@ def build_data(repo):
         maps["journeys"].append({"from": pair[0], "to": pair[1], "minutes": data[0], "mode": data[1]})
     for route, data in routes.items():
         for poi in data.get("mapa", {}).get("pois", []):
-            maps["pois"].append({**poi, "route": route, "source": evidence.get("JOICE_POIS" if poi["id"].startswith("joice_") else "ROUTES/" + route + "/mapa", {})})
+            public = poi["id"] in {p["id"] for p in names.get("CIDADE_POIS_PUBLICOS", [])}
+            key = "CIDADE_POIS_PUBLICOS" if public else "JOICE_POIS" if poi["id"].startswith("joice_") else "ROUTES/" + route + "/mapa"
+            maps["pois"].append({**poi, "route": route, "public": public, "source": evidence.get(key, {})})
         # O motor acrescenta a mesma sala às três rotas em init 4. Ler o
         # literal compartilhado mantém a fonte única, sem executar Ren'Py.
         campus = names.get("CAMPUS_POI")
@@ -549,7 +593,9 @@ def build_data(repo):
         asset["sameContentAssetIds"] = sorted(p for p in same_content[asset["sha256"]] if p != asset["id"])
     for character in characters:
         character_coverage(character, assets, captures)
-    inputs = sorted(set(rpy_paths + media_paths(paths) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures]))
+    revisions = art_revisions(repo, paths, asset_by_path)
+    reference_paths = [p["before"]["path"] for r in revisions for p in r["poses"]]
+    inputs = sorted(set(rpy_paths + media_paths(paths) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures] + reference_paths))
     source_hash = hashlib.sha256()
     for path in inputs:
         source_hash.update((path + "\0" + source_file_digest(repo / path) + "\n").encode("utf-8"))
@@ -580,7 +626,7 @@ def build_data(repo):
                      "historicalSources": [{"path": p, "sha256": digest_file(repo / p)} for p in HISTORICAL]},
             "stats": stats, "assets": assets, "characters": characters, "scenes": scenes, "screens": screens,
             "transitions": transitions, "aliases": aliases, "maps": maps, "routes": routes,
-            "documents": documents, "captures": captures,
+            "documents": documents, "captures": captures, "artRevisions": revisions,
             "companion": {"id": "joice", "routine": [{"week": week, **routine} for week, routine in sorted(names.get("JOICE_ROTINA", {}).items())],
                 "source": evidence.get("JOICE_ROTINA", {}), "homeFictional": True} if shared_joice else None,
             "education": {"themes": names.get("UNIVERSIDADE_TEMAS", {}), "modes": names.get("UNIVERSIDADE_MODOS", []),

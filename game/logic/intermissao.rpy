@@ -260,7 +260,7 @@ init python:
         # 1 por local; estudar, descansar e mentoria, 1 no total.
         if acao in ("conversar", "ajudar"):
             return (acao, alvo)
-        if acao == "observar":
+        if acao in ("observar", "visita_publica"):
             return (acao, poi)
         return (acao,)
 
@@ -668,6 +668,9 @@ init python:
                 pares.append(("estudar", pid))
             if "descansar" in poi.get("acoes", []):
                 pares.append(("descansar", pid))
+            for publica in ("visita_publica", "oficina"):
+                if publica in poi.get("acoes", []):
+                    pares.append((publica, pid))
             for compromisso in ("aula", "grupo"):
                 if compromisso in poi.get("acoes", []):
                     noite = getattr(store, "im_bloco_atual", "principal")
@@ -792,6 +795,10 @@ init python:
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
         acao, alvo = op["acao"], op["alvo"]
+        if acao == "visita_publica":
+            return "cidade_visita_" + op["poi"]
+        if acao == "oficina":
+            return "cidade_oficina"
         if acao == "conversar" and alvo == "joice":
             return "joice_encontro"
         if acao in ("aula", "grupo"):

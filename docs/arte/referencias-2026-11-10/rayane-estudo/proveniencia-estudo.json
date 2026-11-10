@@ -1,0 +1,301 @@
+{
+  "date": "2026-11-10",
+  "generator": "built-in image_gen",
+  "status": "estudo nao adotado",
+  "reason": "O usuario escolheu cabelo loiro escuro para a direcao final de Rayane depois deste estudo.",
+  "assets": [
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
+      "previous_sha256": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
+      "sha256": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-440d4263-4625-4dd4-88d4-fe52e12affbd.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
+      "source_sha256": {
+        "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-67ced32f-8a04-4187-acb8-fbf8abc32f03.png": "8686eef5d27bce110d41527ec07fb616cb8d16aafec85a426781ef8eebe863a7"
+      },
+      "prompt": "Use case: identity-preserve. Edit target Image 1: Rayane university student sprite. Image 2: supporting reference for the original game's clean drawn finish and comfortably compact adult anatomy, do not copy that man's clothing or face. Redesign Rayane to be clearly a distinct Afro-Brazilian adult woman age 21, deep rich dark brown skin, short rounded natural tightly coiled black afro, broad softly rounded nose, full lips, brown eyes, confident sporty presence. Replace the original high ponytail and lighter complexion completely. Preserve her adult athletic body, silver small hoop earrings, olive green sports T-shirt, dark navy joggers, white trainers with burnt orange details, old small black smartphone at waist in right hand, other hand on hip, frontal slight three-quarter stance. Neutral attentive friendly closed-mouth expression. Match original Brazilian hand-drawn anime visual novel style with crisp dark contours and softly textured cel shading. Harmonize face and anatomy with Image 2: expressive sizeable head, about 6.5 heads tall adult, no long model legs, no tiny head. Full body including all hair and both shoes, canvas exactly 1024x1536 portrait, safe 30px top/bottom margins, same central placement. Transparent background with genuine clean alpha, no glow or colored halo or gradient outside silhouette, no shadow, no text, no watermark. Exactly one woman.\n\nNext edit:\nUse case: background-extraction. Edit target: this exact full-body illustrated character sprite. Preserve the entire character exactly: same face, hair, dark outlines, colors, clothing, body proportions, hands, props, stance and expression, 1024x1536 canvas. REMOVE the soft brown/olive/white aura and haze surrounding the entire silhouette, including around hair, shoulders, sides and shoes. Everything beyond the actual outlined character must be fully transparent alpha=0, with only narrow natural antialiasing at the drawn edge. This is a crisp character cutout for a game, no ambient glow, no vignette, no halo, no ground shadow. Keep every part of the figure, no cropping; preserve enough clear margin around hair and shoes.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1108884,
+        "opaque_pixels": 442388,
+        "solid_bbox": [
+          269,
+          12,
+          790,
+          1527
+        ]
+      },
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "positive",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
+      "previous_sha256": "bb156c8649ac408b275bfb4989365ec49d5b0e7ae09be1a46759011942b0873d",
+      "sha256": "f45e097f47596aa466afa611dcd994772e63b75ff59bacd67174903c3bd06886",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-7801f9a5-3cf1-4e39-8fbd-f5e3bd5e6b64.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
+      "source_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
+      },
+      "prompt": "Use case: identity-preserve. Edit this exact Afro-Brazilian adult woman game sprite, ONLY facial expression changes. Make her visibly happy with a warm confident open-mouth smile showing a little upper teeth, gently raised cheeks and bright brown eyes. Preserve EXACT facial identity, deep rich dark brown skin tone, short rounded tightly coiled black natural afro, small silver hoop earrings, adult athletic body proportions and sizeable expressive head. Keep all other pixels/composition as close as possible: olive green sports T-shirt, dark navy joggers, white/orange running sneakers, cracked small phone in right hand at waist, left hand on hip, same pose, same stance. Same crisp hand-drawn Brazilian anime visual novel lines and softly textured cel shading. Exactly1024x1536 portrait, full hair and both shoes visible with safe margin, same character size/alignment. Genuine transparent alpha background, crisp antialiased silhouette. No halo, glow, aura, ground, shadow, text or watermark.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1106598,
+        "opaque_pixels": 446824,
+        "solid_bbox": [
+          268,
+          11,
+          791,
+          1527
+        ]
+      },
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_neutral",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
+      "previous_sha256": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123",
+      "sha256": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-f0dffaa6-8163-4117-aa88-5b4b107e3fe7.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
+      "source_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9",
+        "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123"
+      },
+      "prompt": "Use case: identity-preserve. Image 1 is the EXACT character identity, anatomy, hair, skin and rendering to preserve: adult Afro-Brazilian woman with deep dark brown skin and short rounded tightly coiled black natural afro, small silver hoops. Image 2 is ONLY wardrobe reference, ignore her old face, skin and ponytail. Create one full-body game sprite of Image1 woman in Image2 outfit: burnt orange zip front track jacket open over plain off-white T-shirt, charcoal joggers, white running sneakers with orange details. Same phone held at waist in right hand, left hand on hip, same stance, same sizeable adult head and compact athletic body proportions, same hairstyle and facial features as Image1. Friendly attentive closed-mouth neutral expression. Crisp hand-drawn Brazilian anime visual novel dark lines and soft textured cel shading matching Image1. Exactly1024x1536 portrait, entire hair and both shoes visible with 20px safe margin, same canvas alignment. Genuine transparent alpha outside character with NO background, glow, aura, vignette or ground shadow. Do not transfer the old lighter complexion or high ponytail from Image2. No text or watermark.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1104973,
+        "opaque_pixels": 448438,
+        "solid_bbox": [
+          267,
+          12,
+          787,
+          1526
+        ]
+      },
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_positive",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
+      "previous_sha256": "b4f3bc4d094715aa5062b1ef888425d52862696ea427c709c71fdb49f9a81f32",
+      "sha256": "0c81acbcb222b199dafa36cabff1fa9971c12723d77df8d1c9d4086540e6f993",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-f702e44f-28c8-42f2-87f9-f4a925ebd728.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
+      "source_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870"
+      },
+      "prompt": "Use case: identity-preserve. Edit this EXACT full-body Afro-Brazilian adult woman game sprite. Change ONLY expression to warm visibly happy confident open-mouth smile with a little upper teeth showing, gently raised cheeks and bright brown eyes. Preserve EXACT same identity, deep rich dark brown skin tone, short rounded tightly coiled black natural afro, broad rounded nose, full lips and small hoop earrings. Keep burnt orange zip-up track jacket open over plain off-white T-shirt, charcoal joggers, white/orange running sneakers, old small phone at waist in right hand, left hand on hip. Same athletic adult body, same sizeable head and compact proportions, exact stance, placement and scale. Same crisp hand-drawn Brazilian anime visual novel lines and soft textured cel shading. Exactly1024x1536 portrait, entire hair and both shoes safely inside canvas, fully transparent alpha outside silhouette. No background, glow, halo, aura, ground shadow, text or watermark. Do not change wardrobe, hair or skin color.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1101678,
+        "opaque_pixels": 452160,
+        "solid_bbox": [
+          266,
+          11,
+          788,
+          1526
+        ]
+      },
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_thinking",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
+      "previous_sha256": "2d315d2c491317d01c26223b0f9aa4d45058420d6a835bf78df2ef5961d7006b",
+      "sha256": "abedaf95ccf2575089489aeff78600450eac0012ee8f55f7a61c80bf9d32d5d6",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-a2eac1c7-2091-4d9d-8577-9a64accf53a3.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
+      "source_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870"
+      },
+      "prompt": "Use case: identity-preserve. Edit this EXACT full-body character game sprite. Change ONLY her face to thoughtfully questioning and mildly concerned: inner eyebrows raised, lips gently pressed and slightly asymmetric, eyes looking slightly upward toward viewer's right. Preserve her SAME identity as adult Afro-Brazilian woman, EXACT deep rich dark brown skin tone, broad rounded nose, full lips, short rounded tightly coiled black afro, small hoop earrings. Keep the burnt orange open track jacket over off-white T-shirt, charcoal joggers, white orange trainers, old small phone in right hand, left hand on hip, same body/head proportions, same pose, same size and alignment, same crisp dark outlines and soft textured cel shading. Exactly1024x1536 portrait, entire hair and both shoes with safe margin, fully transparent alpha outside silhouette. Do not change hairstyle, outfit, body or skin color. No text, watermark, glow, background or ground shadow.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1103416,
+        "opaque_pixels": 452557,
+        "solid_bbox": [
+          266,
+          11,
+          788,
+          1526
+        ]
+      },
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "thinking",
+      "asset": "docs/arte/referencias-2026-11-10/rayane-estudo/thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
+      "previous_sha256": "6b61b22e35519a279ab0b3062e6448fd6b6e8d4c6f8b9010b17f6b0d4a87ab62",
+      "sha256": "b911d0ca47a9977e68e602b4fdca69451759d30adc26a73ab0dfb42c58e49dcf",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-b050c9a5-5fb3-4709-b009-f56e288c525a.png",
+      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
+      "source_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
+      },
+      "prompt": "Use case: identity-preserve. Edit this exact full-body Afro-Brazilian woman game sprite. Change ONLY facial expression to thoughtful, slightly concerned and questioning: eyebrows raised at inner ends, lips lightly pressed asymmetrically, brown eyes look slightly upward toward viewer's right. Preserve exact deep dark brown skin, short rounded natural tightly coiled black afro, adult face identity, earrings, olive sports T-shirt, navy joggers, sneakers, phone, same standing pose with hand on hip, head-to-body proportions, body size, location and entire silhouette. Do not change clothes or hairstyle or head shape. Preserve1024x1536 portrait canvas, all hair and both shoes with20px clear margin. Crisp illustrated anime visual novel style, same rendering. Real transparent alpha outside figure, no glow, haze, halo or shadow or background. Exactly one sprite, no text or watermark.",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1103868,
+        "opaque_pixels": 446297,
+        "solid_bbox": [
+          269,
+          11,
+          791,
+          1527
+        ]
+      },
+      "adopted": false
+    }
+  ],
+  "generation_history": [
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
+        "game/images/characters/developer_test/confident.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit target Image 1: Rayane university student sprite. Image 2: supporting reference for the original game's clean drawn finish and comfortably compact adult anatomy, do not copy that man's clothing or face. Redesign Rayane to be clearly a distinct Afro-Brazilian adult woman age 21, deep rich dark brown skin, short rounded natural tightly coiled black afro, broad softly rounded nose, full lips, brown eyes, confident sporty presence. Replace the original high ponytail and lighter complexion completely. Preserve her adult athletic body, silver small hoop earrings, olive green sports T-shirt, dark navy joggers, white trainers with burnt orange details, old small black smartphone at waist in right hand, other hand on hip, frontal slight three-quarter stance. Neutral attentive friendly closed-mouth expression. Match original Brazilian hand-drawn anime visual novel style with crisp dark contours and softly textured cel shading. Harmonize face and anatomy with Image 2: expressive sizeable head, about 6.5 heads tall adult, no long model legs, no tiny head. Full body including all hair and both shoes, canvas exactly 1024x1536 portrait, safe 30px top/bottom margins, same central placement. Transparent background with genuine clean alpha, no glow or colored halo or gradient outside silhouette, no shadow, no text, no watermark. Exactly one woman.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-67ced32f-8a04-4187-acb8-fbf8abc32f03.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
+        "game/images/characters/developer_test/confident.png": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09"
+      },
+      "generated_sha256": "8686eef5d27bce110d41527ec07fb616cb8d16aafec85a426781ef8eebe863a7",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "stage": "alpha_cleanup",
+      "refs": [
+        "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-67ced32f-8a04-4187-acb8-fbf8abc32f03.png"
+      ],
+      "prompt": "Use case: background-extraction. Edit target: this exact full-body illustrated character sprite. Preserve the entire character exactly: same face, hair, dark outlines, colors, clothing, body proportions, hands, props, stance and expression, 1024x1536 canvas. REMOVE the soft brown/olive/white aura and haze surrounding the entire silhouette, including around hair, shoulders, sides and shoes. Everything beyond the actual outlined character must be fully transparent alpha=0, with only narrow natural antialiasing at the drawn edge. This is a crisp character cutout for a game, no ambient glow, no vignette, no halo, no ground shadow. Keep every part of the figure, no cropping; preserve enough clear margin around hair and shoes.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-440d4263-4625-4dd4-88d4-fe52e12affbd.png",
+      "reference_sha256": {
+        "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-67ced32f-8a04-4187-acb8-fbf8abc32f03.png": "8686eef5d27bce110d41527ec07fb616cb8d16aafec85a426781ef8eebe863a7"
+      },
+      "generated_sha256": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_neutral",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png",
+        "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Image 1 is the EXACT character identity, anatomy, hair, skin and rendering to preserve: adult Afro-Brazilian woman with deep dark brown skin and short rounded tightly coiled black natural afro, small silver hoops. Image 2 is ONLY wardrobe reference, ignore her old face, skin and ponytail. Create one full-body game sprite of Image1 woman in Image2 outfit: burnt orange zip front track jacket open over plain off-white T-shirt, charcoal joggers, white running sneakers with orange details. Same phone held at waist in right hand, left hand on hip, same stance, same sizeable adult head and compact athletic body proportions, same hairstyle and facial features as Image1. Friendly attentive closed-mouth neutral expression. Crisp hand-drawn Brazilian anime visual novel dark lines and soft textured cel shading matching Image1. Exactly1024x1536 portrait, entire hair and both shoes visible with 20px safe margin, same canvas alignment. Genuine transparent alpha outside character with NO background, glow, aura, vignette or ground shadow. Do not transfer the old lighter complexion or high ponytail from Image2. No text or watermark.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-f0dffaa6-8163-4117-aa88-5b4b107e3fe7.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9",
+        "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123"
+      },
+      "generated_sha256": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "thinking",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit this exact full-body Afro-Brazilian woman game sprite. Change ONLY facial expression to thoughtful, slightly concerned and questioning: eyebrows raised at inner ends, lips lightly pressed asymmetrically, brown eyes look slightly upward toward viewer's right. Preserve exact deep dark brown skin, short rounded natural tightly coiled black afro, adult face identity, earrings, olive sports T-shirt, navy joggers, sneakers, phone, same standing pose with hand on hip, head-to-body proportions, body size, location and entire silhouette. Do not change clothes or hairstyle or head shape. Preserve1024x1536 portrait canvas, all hair and both shoes with20px clear margin. Crisp illustrated anime visual novel style, same rendering. Real transparent alpha outside figure, no glow, haze, halo or shadow or background. Exactly one sprite, no text or watermark.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-b050c9a5-5fb3-4709-b009-f56e288c525a.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
+      },
+      "generated_sha256": "b911d0ca47a9977e68e602b4fdca69451759d30adc26a73ab0dfb42c58e49dcf",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "positive",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit this exact Afro-Brazilian adult woman game sprite, ONLY facial expression changes. Make her visibly happy with a warm confident open-mouth smile showing a little upper teeth, gently raised cheeks and bright brown eyes. Preserve EXACT facial identity, deep rich dark brown skin tone, short rounded tightly coiled black natural afro, small silver hoop earrings, adult athletic body proportions and sizeable expressive head. Keep all other pixels/composition as close as possible: olive green sports T-shirt, dark navy joggers, white/orange running sneakers, cracked small phone in right hand at waist, left hand on hip, same pose, same stance. Same crisp hand-drawn Brazilian anime visual novel lines and softly textured cel shading. Exactly1024x1536 portrait, full hair and both shoes visible with safe margin, same character size/alignment. Genuine transparent alpha background, crisp antialiased silhouette. No halo, glow, aura, ground, shadow, text or watermark.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-7801f9a5-3cf1-4e39-8fbd-f5e3bd5e6b64.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
+      },
+      "generated_sha256": "f45e097f47596aa466afa611dcd994772e63b75ff59bacd67174903c3bd06886",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_thinking",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit this EXACT full-body character game sprite. Change ONLY her face to thoughtfully questioning and mildly concerned: inner eyebrows raised, lips gently pressed and slightly asymmetric, eyes looking slightly upward toward viewer's right. Preserve her SAME identity as adult Afro-Brazilian woman, EXACT deep rich dark brown skin tone, broad rounded nose, full lips, short rounded tightly coiled black afro, small hoop earrings. Keep the burnt orange open track jacket over off-white T-shirt, charcoal joggers, white orange trainers, old small phone in right hand, left hand on hip, same body/head proportions, same pose, same size and alignment, same crisp dark outlines and soft textured cel shading. Exactly1024x1536 portrait, entire hair and both shoes with safe margin, fully transparent alpha outside silhouette. Do not change hairstyle, outfit, body or skin color. No text, watermark, glow, background or ground shadow.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-a2eac1c7-2091-4d9d-8577-9a64accf53a3.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870"
+      },
+      "generated_sha256": "abedaf95ccf2575089489aeff78600450eac0012ee8f55f7a61c80bf9d32d5d6",
+      "adopted": false
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_positive",
+      "refs": [
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit this EXACT full-body Afro-Brazilian adult woman game sprite. Change ONLY expression to warm visibly happy confident open-mouth smile with a little upper teeth showing, gently raised cheeks and bright brown eyes. Preserve EXACT same identity, deep rich dark brown skin tone, short rounded tightly coiled black natural afro, broad rounded nose, full lips and small hoop earrings. Keep burnt orange zip-up track jacket open over plain off-white T-shirt, charcoal joggers, white/orange running sneakers, old small phone at waist in right hand, left hand on hip. Same athletic adult body, same sizeable head and compact proportions, exact stance, placement and scale. Same crisp hand-drawn Brazilian anime visual novel lines and soft textured cel shading. Exactly1024x1536 portrait, entire hair and both shoes safely inside canvas, fully transparent alpha outside silhouette. No background, glow, halo, aura, ground shadow, text or watermark. Do not change wardrobe, hair or skin color.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-f702e44f-28c8-42f2-87f9-f4a925ebd728.png",
+      "reference_sha256": {
+        "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png": "2cd45ca6b412a452ec1dcc2685126a6858795ef92d1a43b6d44a9e9dad7c3870"
+      },
+      "generated_sha256": "0c81acbcb222b199dafa36cabff1fa9971c12723d77df8d1c9d4086540e6f993",
+      "adopted": false
+    }
+  ],
+  "final_revision": "docs/arte/rayane-italo-revisao-2026-11-10.json"
+}

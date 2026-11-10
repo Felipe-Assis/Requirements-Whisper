@@ -215,6 +215,7 @@ label .feedback_plano:
     with fade
 
     "{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}"
+    call screen artefatos_vivos_tela(rota="startup", em_cena=True)
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
 
     show st_mentora thinking at center_zoom

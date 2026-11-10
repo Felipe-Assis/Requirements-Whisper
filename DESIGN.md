@@ -33,4 +33,6 @@ Inspecionar capturas reais em 1920×1080 e fonte maior, além de mouse/teclado. 
 
 O calendário do campus usa duas páginas de papel, uma por noite disponível, com régua derivada da janela real da agenda (normalmente 18h30–20h). A extensão do bloco representa duração reservada, nunca presença nem tempo já gasto. Reserva, última combinação com a mentoria e presença são informações distintas. O rodapé de retorno permanece acessível fora da rolagem.
 
+As consultas de artefatos vivos herdam os estilos `nb_*`. O Kanban separa escolhas do ciclo, itens adiados e evidências do ensaio. Cadastro e Farol mostram antes/depois somente quando a evidência corresponde à revisão e à amostra. Abrir o documento não executa teste, não publica uma entrega e não altera o estado do projeto.
+
 Os estilos em `game/scripts/mechanics/notebook_screen.rpy` são a fonte de papel, tinta, títulos, foco e rolagem (`nb_documento*`, `nb_botao*`, `nb_vscrollbar`). A agenda e o painel de entrega herdam esses estilos. A faixa de duração usa as cores do produto já estabelecidas acima; não cria um segundo calendário nem relógio.
