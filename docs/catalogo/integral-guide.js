@@ -1491,6 +1491,16 @@ window.RW_FULL_GUIDE = {
       ]
     },
     {
+      "id": "entrega-cidade-nov10",
+      "state": "validado",
+      "title": "Entrega 1.4.1-cidade · runtime cc72dc4",
+      "detail": "Integrada na pasta principal em 10/11. Os 219 testes Python passaram; as três rotas chegaram ao epílogo (37 asserções), incluindo a nova consulta da startup. O pacote Windows passou lint e conferência do ZIP: 909 arquivos do jogo idênticos ao canônico, mais dois metadados do SDK. A chuva continua localizada e o chat remoto não foi validado.",
+      "sources": [
+        "docs/validacao/entrega-cidade-1.4.1.md",
+        "docs/validacao/revisao-cruzada-nov10.md"
+      ]
+    },
+    {
       "id": "cidade-publica-nov10",
       "state": "validado",
       "title": "Cidade pública e oficina com Daiana",

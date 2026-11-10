@@ -11,7 +11,7 @@ TodoWrite não está disponível nesta sessão. Esta lista mantém um único pas
 2. Concluído: revisar Rayane, Ítalo e proporções de Joice, sem perder figurinos ou expressões.
 3. Concluído: integrar visitas públicas entre rotas, workshop e evolução visual dos artefatos.
 4. Concluído: atualizar atlas com comparação antes/depois, alcance real e limitações.
-5. **Em andamento:** testar, revisar composições, corrigir achados e integrar na main local.
+5. Concluído: testar, revisar composições, corrigir achados e integrar na main local. Runtime `a8189b8`; 219 testes Python, três percursos completos e build 1.4.1-cidade aprovados. [Entrega e limites](../validacao/entrega-cidade-1.4.1.md).
 
 ## Direção
 
