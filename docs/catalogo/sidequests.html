@@ -7,6 +7,8 @@
 <title>Histórias além do estágio — propostas para The Requirements Whisperer</title>
 <link rel="icon" href="../../game/gui/window_icon.png">
 <link rel="stylesheet" href="integral.css">
+<link rel="stylesheet" href="sidequests.css">
+<script src="sidequests.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -19,6 +21,11 @@
 <nav class="chapters" aria-label="Neste caderno">
   <p>Histórias propostas</p>
   <a href="#inicio">Direção e prioridades</a>
+  <a href="#mapa-proposto">Onde a cidade cresce</a>
+  <a href="#elenco-proposto">Pessoas e figurinos</a>
+  <a href="#cenas-propostas">Experimentar uma cena</a>
+  <a href="#objetos-propostos">Objetos e devoluções</a>
+  <a href="#producao-visual">Arte para as 14 histórias</a>
   <a href="#mostra">Mostra dos três minutos</a>
   <a href="#prova">Prova de consulta</a>
   <a href="#concurso">Concurso de Joice</a>
@@ -39,11 +46,92 @@
 <main id="conteudo">
 <section id="inicio" class="opening">
   <div class="section-heading"><p class="eyebrow">Vida de estudante, amizade e cidade</p><h1>Histórias além<br>do estágio.</h1><p class="lead">Uma prova que dá frio na barriga. Uma apresentação que muda de formato. Uma feira onde sair sem comprar também rende uma boa tarde.</p></div>
-  <aside class="notice"><strong>Propostas — NÃO IMPLEMENTADAS</strong><p>As oito histórias iniciais, o favor de Joice e cinco projetos pequenos somam 14 propostas. Novos personagens, lugares e memórias também são propostas. Custos, semanas e consequências precisam de definição e teste antes da implementação. Esta página não executa missões, não altera saves e não apresenta capturas dessas histórias.</p></aside>
+  <aside class="notice"><strong>Desenvolvimento visual — NÃO IMPLEMENTADO NO JOGO</strong><p>São 14 propostas, com estudos de personagens, cenários e objetos. O mapa anotado e a cena clicável abaixo são demonstrações deste caderno: não executam missões, não alteram saves e não são capturas de uma partida. Pessoas e artes novas permanecem conceitos para uma implementação futura.</p></aside>
   <p>O convite é acompanhar pessoas que têm vida própria. Joice cria, discorda, pede ajuda e também quer passear. A faculdade tem estudo e devolutiva; a cidade oferece encontros que não precisam terminar numa lição sobre software.</p>
   <article class="route-banner"><p class="eyebrow">Prioridades flexíveis</p><h2>Uma história completa antes de ampliar a cidade.</h2><p>A <a href="#mostra">Mostra dos três minutos</a> continua uma boa primeira história. <a href="#favor-joice">Uma foto só minha</a> pode vir antes por usar Joice e lugares existentes. Depois, escolher entre <a href="#prova">Prova de consulta</a>, <a href="#feira">Feira</a> e um dos <a href="#projetos-cidade">projetos pequenos</a>, conforme o ritmo observado.</p></article>
   <p>O concurso de Joice vem na etapa seguinte, com espaço para sua peça e novas artes. Cozinha, cineclube, exposição e fotografia ficam para uma expansão seletiva após playtest. São opções de vida na cidade; a campanha deve continuar mesmo que o jogador recuse todas.</p>
   <p class="source-links"><a href="../plans/2026-11-10-sidequests-cidade-campus.md">Ler o plano completo e suas fontes</a><a href="integral.html#mundo">Consultar a cidade já existente</a></p>
+</section>
+
+<section id="mapa-proposto">
+  <div class="section-heading"><p class="eyebrow">Mapa existente · seis lugares em estudo</p><h2>A cidade cresce<br>onde já existe vida.</h2><p>Escolha um número no mapa ou na lista. Edifícios atuais aparecem como referência; os círculos tracejados são posições propostas, sem alterar o mapa do jogo.</p></div>
+  <p class="sq-map-help">No celular, o mapa pode ser rolado na horizontal. A lista abaixo oferece os mesmos destinos sem precisar localizar um ponto pequeno.</p>
+  <div class="sq-map-scroll" tabindex="0" aria-label="Mapa ilustrado de propostas; use a lista de destinos como alternativa">
+    <div class="sq-map" id="sq-map">
+      <img class="sq-map-base" src="../../game/images/mapa/cidade_base.png" alt="Base ilustrada atual da cidade, com bairros residenciais à esquerda, Centro ao meio, Caju ao norte e campus à direita" width="2560" height="1440">
+      <div id="sq-existing-buildings" aria-hidden="true"></div>
+      <div id="sq-map-pins"></div>
+      <span class="sq-map-stamp">Estudo de localização · mapa não alterado</span>
+    </div>
+  </div>
+  <div class="sq-map-legend"><span><i class="sq-legend-existing" aria-hidden="true"></i>Prédio atual</span><span><i class="sq-legend-proposal" aria-hidden="true"></i>Posição proposta</span></div>
+  <div class="sq-place-buttons" id="sq-place-buttons" aria-label="Destinos propostos"></div>
+  <article class="sq-place-detail" aria-live="polite" aria-atomic="true">
+    <div><p class="eyebrow" id="sq-place-region">Centro · proposta</p><h3 id="sq-place-title">Galeria Estação</h3><p id="sq-place-copy">Um pequeno shopping reúne exposição e balcão: duas pessoas, uma base de cenário e motivos diferentes para voltar.</p><p id="sq-place-budget" class="small">Começar por um corredor compartilhado.</p><div class="source-links" id="sq-place-links"></div></div>
+    <div><p class="eyebrow">Percurso de interiores proposto</p><ol class="sq-interior-flow" id="sq-place-flow"></ol><p class="small" id="sq-place-rule">Trocar de sala no mesmo prédio não cobra outra viagem. O trajeto entre bairros continua separado.</p></div>
+  </article>
+  <div class="sq-navigation-note"><div><h3>O que já acontece no jogo</h3><p>POIs abertos do mesmo prédio aparecem em “Outras salas · sem gastar minutos”. Mapa da cidade/Esc volta ao mapa; Encerrar tempo livre termina o bloco. Isso não é caminhada livre em 360 graus nem torna todo objeto clicável.</p></div><div><h3>O que esta proposta acrescenta</h3><p>Entradas e salas com funções reconhecíveis, objetos que revelam algo e retornos que lembram escolhas. A galeria compartilha corredor e balcão; o centro comunitário recebe atividades em horários distintos.</p><p class="source-links"><a href="../design/sidequests-navegacao.md">Ler a auditoria de navegação atual</a></p></div></div>
+</section>
+
+<section id="elenco-proposto">
+  <div class="section-heading"><p class="eyebrow">Seis pessoas novas · estudos conceituais</p><h2>Antes de uma missão,<br>uma pessoa.</h2><p>Helena, Nara, Sérgio, Malu, Aline e Bento ainda não fazem parte do elenco jogável. Estes estudos exploram presença, roupa e personalidade; não são seis personagens já integrados.</p></div>
+  <div class="sq-cast-grid" id="sq-new-cast"></div>
+  <aside class="notice"><strong>Quem o jogo já conhece</strong><p>Joice continua amiga das três rotas. César, Bia e Kauã podem acompanhar o estudo conforme o estágio escolhido; Daiana continua facilitadora convidada. A nova professora Helena complementa essa presença. O colega de República pode participar da cozinha sem inventar outra equipe inteira.</p></aside>
+  <h3>Joice: dois figurinos e um gesto</h3>
+  <p>O conjunto atual é a referência de identidade. Praia e casual preto são novos estudos; o chiclete é uma variação de expressão do casual, sem animação implementada. O estudo de praia usa chinelos de dedo com tiras azuis. As propostas não exigem romance ou uma visita à casa.</p>
+  <div class="sq-joice-grid">
+    <figure class="sq-person"><a href="../../game/images/characters/joice/campus_neutral.png"><img src="../../game/images/characters/joice/campus_neutral.png" alt="Joice com seu figurino atual do campus" width="1024" height="1536" loading="lazy"></a><figcaption><span class="sq-label">Existe no jogo</span><h4>Campus</h4><p>Referência de rosto, cabelo e proporção.</p></figcaption></figure>
+    <figure class="sq-person"><a href="../arte/sidequests/joice/praia.png"><img src="../arte/sidequests/joice/praia.png" alt="Estudo de novo figurino de praia para Joice" width="1024" height="1536" loading="lazy"></a><figcaption><span class="sq-label sq-label-new">Conceito novo</span><h4>Praia</h4><p>Possível passeio na orla, com tempo combinado.</p></figcaption></figure>
+    <figure class="sq-person"><a href="../arte/sidequests/joice/casual-preto.png"><img src="../arte/sidequests/joice/casual-preto.png" alt="Estudo de novo figurino casual preto para Joice" width="1024" height="1536" loading="lazy"></a><figcaption><span class="sq-label sq-label-new">Conceito novo</span><h4>Casual preto</h4><p>Outra ocasião de encontro, mantendo a mesma pessoa.</p></figcaption></figure>
+    <figure class="sq-person"><a href="../arte/sidequests/joice/casual-preto-chiclete.png"><img src="../arte/sidequests/joice/casual-preto-chiclete.png" alt="Estudo de Joice com o figurino casual e gesto com chiclete" width="1024" height="1536" loading="lazy"></a><figcaption><span class="sq-label sq-label-new">Gesto em estudo</span><h4>Chiclete</h4><p>Uma variação de atuação; não é um terceiro figurino.</p></figcaption></figure>
+  </div>
+</section>
+
+<section id="cenas-propostas">
+  <div class="section-heading"><p class="eyebrow">Protótipo documental · clique ou use Tab e Enter</p><h2>Entrar, observar<br>e ter o que contar.</h2><p>Três cenários compartilhados evitam um prédio novo para cada pessoa. Escolha uma base e examine os pontos numerados. Tudo acontece apenas nesta página.</p></div>
+  <div class="sq-scene-tabs" id="sq-scene-tabs" aria-label="Cenários conceituais"></div>
+  <div class="sq-scene-layout">
+    <div>
+      <div class="sq-scene" id="sq-scene">
+        <img class="sq-scene-bg" id="sq-scene-bg" src="../arte/sidequests/cenarios/galeria.png" alt="Conceito do corredor da Galeria Estação" width="1536" height="1024">
+        <img class="sq-scene-person" id="sq-scene-person" src="../arte/sidequests/npcs/nara.png" alt="Estudo da ilustradora Nara no cenário proposto" width="1024" height="1536">
+        <img class="sq-scene-pen" id="sq-scene-pen" src="../../game/images/items/caneta.png" alt="Caneta emprestada sobre a bancada nesta simulação" hidden>
+        <span class="sq-scene-watermark">Composição de estudo · fora do jogo</span>
+        <div id="sq-scene-hotspots"></div>
+      </div>
+      <div class="sq-hotspot-list" id="sq-hotspot-list" aria-label="Objetos desta cena"></div>
+    </div>
+    <aside class="sq-inspection" aria-label="Observação do objeto selecionado">
+      <p class="eyebrow" id="sq-scene-location">Galeria Estação · corredor</p>
+      <h3 id="sq-inspect-title">Olhe a bancada.</h3><p id="sq-inspect-copy">Nara trouxe suas obras e um zine. Examine um ponto para descobrir o que ela quer apresentar.</p>
+      <div id="sq-inspect-actions" class="sq-actions"></div>
+      <p id="sq-demo-feedback" class="sq-demo-feedback" role="status" aria-live="polite">Demonstração pronta. Nenhum estado do jogo é lido ou alterado.</p>
+      <button type="button" id="sq-demo-reset" class="sq-secondary">Recomeçar a demonstração</button>
+    </aside>
+  </div>
+  <div class="sq-demo-bag"><div><p class="eyebrow">Mochila fictícia desta prévia</p><h3>O objeto precisa estar em algum lugar.</h3><p>Emprestar não cria uma cópia. O retorno recupera o mesmo item; recusar também é uma escolha válida.</p></div><div class="sq-bag-item"><img src="../../game/images/items/caneta.png" alt="Ilustração existente de uma caneta" width="100" height="100"><div><strong>Caneta</strong><p id="sq-pen-state">Na mochila</p></div></div><div class="sq-bag-item"><img src="../../game/images/items/bloco_de_notas.png" alt="Ilustração existente do bloco de notas" width="100" height="100"><div><strong>Bloco de notas</strong><p>Na mochila · não é consumido ao observar</p></div></div></div>
+  <p class="small">O cenário e o sprite foram compostos para explorar enquadramento. Não representam posicionamento aprovado no Ren’Py. Nenhuma atividade é concluída por abrir esta prévia.</p>
+</section>
+
+<section id="objetos-propostos">
+  <div class="section-heading"><p class="eyebrow">Prancha conceitual · decisões visíveis</p><h2>Pequenas coisas<br>que continuam depois.</h2><p>Um objeto pode ficar no cenário, entrar na mochila ou existir apenas como anotação. Cada história precisa dizer de quem ele é, quando muda de lugar e como retorna.</p></div>
+  <figure class="sq-object-sheet"><a href="../arte/sidequests/objetos.png"><img src="../arte/sidequests/objetos.png" alt="Prancha de estudos de objetos para as histórias opcionais" width="1536" height="1024" loading="lazy"></a><figcaption>Prancha conceitual com fundo ilustrado. Não contém sprites recortados para produção nem itens já disponíveis na mochila.</figcaption></figure>
+  <p class="source-links"><a href="../arte/sidequests/cenarios-proveniencia.json">Procedência de cenários e objetos</a><a href="../arte/sidequests/npcs/manifest.json">Procedência dos seis NPCs</a><a href="../arte/sidequests/joice/proveniencia.json">Procedência dos figurinos de Joice</a></p>
+  <div class="table-wrap"><table class="source-table"><caption>Entrada, saída e permanência propostas</caption><thead><tr><th scope="col">Objeto</th><th scope="col">De quem / onde</th><th scope="col">Mudança e retorno</th></tr></thead><tbody>
+    <tr><th scope="row">Caneta</th><td>Item do protagonista, já existente.</td><td>Sai da mochila ao emprestar; volta quando a pessoa devolve. A demonstração acima encena esse contrato.</td></tr>
+    <tr><th scope="row">Foto de Joice</th><td>Imagem consentida, ainda proposta.</td><td>Só vira lembrança se ela escolher guardá-la. Foto descartada não reaparece em coleção ou recompensa.</td></tr>
+    <tr><th scope="row">Zine e amostra de obra</th><td>Continuam pertencendo a Nara.</td><td>Uma amostra autorizada entra no portfólio; olhar não transfere propriedade nem libera um download completo.</td></tr>
+    <tr><th scope="row">Panela emprestada</th><td>Outro morador da República.</td><td>Entra durante o jantar e sai ao devolver; a cozinha e a conversa lembram a devolução.</td></tr>
+    <tr><th scope="row">Calendário / ficha de contato</th><td>Instituição responsável.</td><td>O notebook guarda o combinado. Uma vaga pendente não vira confirmação; contato com ONG não vira adoção.</td></tr>
+    <tr><th scope="row">Tecido, molde e peça</th><td>Projeto de Joice.</td><td>Mudam de composição no ateliê; não são saque nem ingredientes consumidos automaticamente.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="producao-visual">
+  <div class="section-heading"><p class="eyebrow">Escopo de arte · 14 propostas, produção seletiva</p><h2>O que reaproveitar.<br>O que ainda desenhar.</h2><p>As artes desta página são estudos. Novos sprites, estados de objetos, poses e variações de luz só entram no jogo após roteiro, integração e verificação próprios.</p></div>
+  <div class="table-wrap"><table class="source-table"><caption>Base visual de cada história</caption><thead><tr><th scope="col">História</th><th scope="col">Reaproveitar</th><th scope="col">Pessoas propostas / conhecidas</th><th scope="col">Arte ainda necessária</th></tr></thead><tbody id="sq-production-rows"></tbody></table></div>
+  <p>Primeiro lote visual: um favor de Joice e um pedido na galeria. Biblioteca, Mercado e Cineclube ficam como destinos estudados; não é necessário produzir seis fachadas e 14 missões ao mesmo tempo. As plantas acima descrevem uma evolução possível da navegação existente.</p>
+  <p class="source-links"><a href="../plans/2026-11-10-sidequests-visuais.md">Plano e acompanhamento visual</a><a href="../plans/2026-11-10-sidequests-cidade-campus.md">Plano narrativo completo</a><a href="../design/conquistas-cidade-proposta.md">Memórias propostas</a></p>
 </section>
 
 <section id="mostra">
@@ -178,7 +266,7 @@
 </section>
 
 <section id="lugares">
-  <div class="section-heading"><p class="eyebrow">Lugares propostos · não implementados</p><h2>Compartilhar espaços, espalhar encontros.</h2><p>Seis destinos possíveis nos bairros atuais, selecionados conforme as histórias. Não há ícones, fachadas ou coordenadas produzidos para eles nesta etapa.</p></div>
+  <div class="section-heading"><p class="eyebrow">Lugares propostos · não implementados</p><h2>Compartilhar espaços, espalhar encontros.</h2><p>Seis destinos possíveis nos bairros atuais, selecionados conforme as histórias. As posições no mapa acima são estudos; ícones e fachadas para o jogo ainda não foram produzidos, e nenhuma coordenada nova foi integrada ao runtime.</p></div>
   <div class="table-wrap"><table class="source-table"><caption>Espaços novos e sua prioridade</caption><thead><tr><th scope="col">Lugar proposto</th><th scope="col">Região e ambientes</th><th scope="col">Por que retornar</th><th scope="col">Quando considerar</th></tr></thead><tbody>
     <tr><th scope="row">Biblioteca das Palmeiras</th><td>Campus. Fachada, mesa coletiva e mural.</td><td>Devolutiva, anotações e mural que muda.</td><td>Segunda etapa; a prova pode começar na sala atual.</td></tr>
     <tr><th scope="row">Mercado das Oficinas</th><td>Botafogo. Fachada e banca/ateliê compartilhado.</td><td>A peça de Joice em outra etapa e a foto do evento.</td><td>Junto do concurso, após reconciliar seu arco.</td></tr>

@@ -1,0 +1,33 @@
+{
+  "generator": "image_gen built-in",
+  "assets": [
+    {
+      "id": "galeria",
+      "path": "docs/arte/sidequests/cenarios/galeria.png",
+      "prompt": "Create a NEW wide visual novel background concept, match reference illustration's clean anime linework, painted warm materials, proportions and detailed Brazilian architecture, not its room layout. Small Brazilian downtown covered shopping arcade: left independent art/zine gallery with prints on racks, right small neighborhood clothes/book gift shop with counter and stock shelf, central corridor leading to visible street exit. Afternoon diffuse daylight under skylights. No people, no text/UI. Clear uncluttered foreground space for NPC sprites. Three useful interaction landmarks: left portfolio display, right catalogue counter, rear community noticeboard. 16:9 landscape. Not photorealistic. This is a proposed explorable small shopping gallery, welcoming and believable.",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-d2a0c95d-2dc0-467a-9637-de59508ebfdf.png",
+      "status": "Cenário conceitual, não integrado."
+    },
+    {
+      "id": "academia",
+      "path": "docs/arte/sidequests/cenarios/academia.png",
+      "prompt": "NEW 16:9 visual novel background Brazilian neighborhood accessible gym reception and group exercise studio, match attachedref cleananime linework paintedmaterialswarm detailedarchitecture NOTlayout. Foregroundleft receptiondesk with blank classschedule clipboard, waterrefillstation right, doublewide doorwaycenter leads to bright exercise studio with mats/lowbench/handrail. Large window tropicalcitytrees, coolmorninglight, sagegreen walls, lightwood, cobalt equipment, level floor, no steps. No people, no text/UI. SpaceforNPCforeground. Believable smallfriendlygym, notluxuryspa. Clearclicklandmarks clipboard,water,doorway.",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-53cb34e1-2372-4e7f-921c-a08ec6af4d61.png",
+      "status": "Cenário conceitual, não integrado."
+    },
+    {
+      "id": "centro-comunitario",
+      "path": "docs/arte/sidequests/cenarios/centro-comunitario.png",
+      "prompt": "NEW 16:9 visual novel background Brazilian community centre multipurpose room and animalcare outreach courtyard, match refcleananime detailedpaintedarchitecture but differentlayout. Modest wellkept Caju neighborhood building, teal plasterwalls redtile veranda. Left foreground volunteer rota pinboard and communal table with craftboxes; right openwide doorway to shaded animalcare courtyard with emptywashable bowls and folded blankets separatefromfoodprep. Backgrounddoor to workshop/classroom. No people or animals. Accessibleleveldoorways, clearroomroutes. Warm daytime after rain, puddles onlyoutside. Plenty foregroundspaceNPCs. No legibletextUI. Storyfulnonluxury, no stereotyped neglect.",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-5054fbf3-f62b-4468-b530-88b6848bdcee.png",
+      "status": "Cenário conceitual, não integrado."
+    },
+    {
+      "id": "objetos",
+      "path": "docs/arte/sidequests/objetos.png",
+      "prompt": "Transparent background visualnovel game prop concept sheet, 6separated objects in2rows3columns generousgaps nooverlap no labels/text. Match reference cleananime handpainted materials. Objects: artist's violet portfolio with illustratedprint peekingout; terracotta shopstock catalogue with blanklabeltags; sagegreen reusablewaterbottle; cobaltblank volunteerrota clipboard with simplegrid; peachpetcarekit containingfoldedblanket andsteelbowl; smallcreaminstantcamera withphoto. Each standaloneobject threequarterview, consistentlineweight lighting, noticons, notphotoreal. Noenvironment, noframe. Preliminaryspritesforexploration.",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-f52a166c-71e3-43bf-8e7a-95089e5ea2c2.png",
+      "status": "Prancha conceitual; fundo visível, não sprites recortados de produção."
+    }
+  ]
+}
