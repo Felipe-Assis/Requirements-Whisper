@@ -1,9 +1,9 @@
 {
   "date": "2026-11-10",
   "generator": "built-in image_gen",
-  "review": "Os seis sprites finais de Rayane loira escura e os seis de Ítalo foram inspecionados visualmente. Testes conferem dimensões, alpha, margens sólidas, hashes, referências originais e separação entre estudo e versão adotada; a revisão no motor é separada.",
+  "review": "Os seis sprites de Rayane com pele clara foram inspecionados visualmente. Cabelo loiro escuro, identidade, expressões, poses, dois figurinos e acessórios preservados. PNGs RGBA 1024x1536 copiados da ferramenta, sem recorte, escala ou reencodificação. A revisão de Ítalo permanece preservada.",
   "changes": {
-    "st_npc_rayane": "Direção final escolhida pelo usuário: Rayane adulta com cabelo loiro escuro ondulado até os ombros e pele morena clara natural. Figurinos, celular, brincos, postura e papel de estudante preservados. O estudo anterior de pele negra e cabelo crespo curto foi arquivado e não é a versão adotada.",
+    "st_npc_rayane": "Pele clara solicitada pelo usuário aplicada aos seis estados, preservando o cabelo loiro escuro ondulado e a identidade adulta da versão anterior. Os seis sprites loiros de pele morena clara e seu manifesto foram arquivados antes da edição; o estudo mais antigo continua não adotado.",
     "st_npc_italo": "Anatomia redesenhada com cabeça maior em relação ao corpo e pernas/torso proporcionais ao elenco developer_test/developer_ai. As duas roupas, mochila e identidade facial foram preservadas; não houve redução por escala do sprite."
   },
   "historical_manifest": "docs/arte/elenco-continuidade-proveniencia.json",
@@ -204,30 +204,33 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
       "previous_sha256": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png",
-      "sha256": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
+      "sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-5dc2a650-cb8e-4337-bf1c-00cdf64d5ce7.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49c69140-6961-4b18-976d-4743f2a87658.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
       "source_sha256": {
-        "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
+        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png": "1fb342528c1965cb5d01785658a858ba96c8006b6d8f3f925afc181b1a819e09"
       },
-      "prompt": "Use case: identity-preserve. Edit target: the full-body game character sprite shown. New FINAL art direction for adult Brazilian university sports student Rayane age21: natural DARK BLONDE hair, a softly wavy shoulder-length bob with a side part and light loose curls at the ends, slightly darker blonde roots and muted honey/ash blonde highlights. Hair must read clearly as dark blonde, not brunette, not platinum, no black afro and no ponytail. Warm natural light-medium tan skin. Distinct friendly rounded adult face with a softly broad nose, fuller lips, warm brown eyes, expressive medium brown eyebrows; self-assured sporty young adult, not child. Keep small silver hoop earrings. Preserve the EXACT olive green sports T-shirt, dark navy jogger pants, white running sneakers with burnt orange details, old small cracked black smartphone held at waist in right hand, other hand on hip, same frontal three-quarter standing pose and adult athletic body proportions with sizeable expressive head. Neutral attentive friendly closed-mouth smile. Preserve Brazilian hand-drawn 2D anime visual novel style, crisp warm dark contours and softly textured cel shading, same level of illustration detail. Entire full body including all hair and both shoes, exactly1024x1536 portrait canvas, centered with safe clear margin at top and bottom. Real transparent alpha background outside character silhouette, no scene, glow, halo, ground shadow, text or watermark. Exactly one woman.",
+      "prompt": "Use case: identity-preserve. Edit target Image 1 is the exact adult woman Rayane full-body visual novel sprite. Change ONLY her skin color from the current tan complexion to clearly LIGHT / FAIR SKIN: natural light ivory-peach complexion, pale warm beige highlights with subtle rose undertones and gentle light warm shadow, visibly fair rather than tan or bronze. Apply this consistent fair skin to face, ears, neck, all exposed arms and hands and ankles. Preserve her EXACT face identity, face shape/features, brown eyes, neutral friendly closed-mouth expression, wavy DARK BLONDE shoulder-length bob with dark roots and honey/ash highlights, silver hoop earrings, athletic adult proportions, olive green sports T-shirt, navy joggers, white orange sneakers, cracked black phone at waist, other hand on hip. Keep same pose, line art, cel shading, character position and size, entire hair and both complete shoes. Exactly 1024x1536 portrait. Genuine TRANSPARENT alpha background outside character, clean narrow antialiased contour with no colored haze or halo, no glow, ground or shadow. Do not alter hair, expression, clothes, body shape, props or illustration style. No text or watermark.\n\nNext edit:\nUse case: background-extraction. Edit this exact fair-skinned dark-blonde full-body Rayane sprite. Preserve the entire character drawing exactly: same LIGHT ivory-peach FAIR skin, face, expression, brown eyes, dark blonde wavy hair, pose, all clothing, phone, proportions, shoes, sharp dark lines, shading and 1024x1536 canvas alignment. REMOVE EVERY background pixel outside the actual outlined woman. Remove the brown/green haze, broad glow and dark background near the silhouette and shoes; outside the woman must be real fully transparent alpha=0, including every canvas edge and corners. Only narrow antialiasing on the character contour. Keep full hair and both complete shoes within clear margins at least 8 pixels from every canvas edge. No floor, contact shadow, colored aura, gradient or background color. Do not crop or resize or redraw any character details.\n\nNext edit:\nUse case: background-extraction. Produce a clean transparent game sprite cutout of this exact character, remove all background. Keep her same fair ivory peach skin, dark blonde hair, neutral face, clothing, phone, pose, head/body proportions and artistic style. Character must fit safely inside exactly 1024x1536 canvas: shrink overall framing very slightly if needed to provide a generous completely EMPTY transparent border of at least 24 pixels below soles and above hair and at least 100 pixels at left and right. ALL pixels outside the actual character silhouette must be fully transparent, especially stray specks or residual pixels near edges. No glow, no haze, no floor, no shadow, no colored background, no borders. Full character from top of hair to bottom of complete shoes, crisp clean alpha contour.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1100136,
-        "opaque_pixels": 446878,
+        "transparent_pixels": 1111133,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          268,
-          29,
-          792,
-          1527
+          272,
+          47,
+          782,
+          1516
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
+      "intermediate_sha256": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     },
     {
       "id": "st_npc_rayane",
@@ -236,30 +239,34 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
       "previous_sha256": "bb156c8649ac408b275bfb4989365ec49d5b0e7ae09be1a46759011942b0873d",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/positive.png",
-      "sha256": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+      "sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-2d7d9b8e-c2ea-4594-9c80-560bb6ba8980.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-58152adb-52ac-410d-98e4-c2e697392802.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
       "source_sha256": {
-        "game/images/characters/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098"
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT FINAL dark-blonde Rayane full-body game sprite. Change ONLY facial expression to warm visibly happy and confident: open-mouth smile with a little upper teeth showing, lifted cheeks and bright brown eyes. Preserve EXACT adult face identity, warm natural light-medium tan skin, natural DARK BLONDE wavy shoulder-length bob with darker blonde roots and muted honey highlights, side part, silver hoop earrings, athletic adult body and sizeable expressive head. Keep olive sports T-shirt, dark navy joggers, white/orange running sneakers, old cracked small phone in right hand at waist, left hand on hip. Keep exact standing pose, body proportions, silhouette, sprite size/alignment and crisp hand-drawn 2D anime visual novel rendering with softly textured cel shading. Exactly1024x1536 portrait, all hair and both entire shoes safely inside canvas, real transparent alpha outside silhouette. No clothing/hair/skin changes, no glow halo background ground shadow text or watermark.",
+      "prompt": "Use case: identity-preserve. Input Image1 is edit target Rayane happy sprite. Image2 is supporting reference ONLY for accepted FAIR SKIN color and clean transparent framing. Change ONLY Image1 skin to the same LIGHT ivory-peach fair skin as Image2, natural pale warm beige highlights and subtle rose undertones; apply uniformly to face ears neck hands arms and ankles. Preserve Image1 EXACT happy open-mouth smile, upper teeth, eyes, face features, dark blonde wavy bob hair and silver hoops, olive T-shirt, navy joggers, white orange trainers, cracked phone, pose, hand on hip and adult anatomy. Same crisp dark lines and cel shading. Match Image2 safe framing, all hair to complete shoes comfortably inside exactly1024x1536 portrait canvas, at least24px empty transparent margin above hair/below shoes, at least100px side margins. Output genuine transparent alpha outside silhouette, no haze/glow/halo, stray background pixels, shadows or floor. No text watermark. Do not change face identity or clothing.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1097693,
-        "opaque_pixels": 451617,
+        "transparent_pixels": 1091020,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          267,
-          28,
-          792,
+          265,
+          25,
+          794,
           1527
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
+      "intermediate_sha256": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     },
     {
       "id": "st_npc_rayane",
@@ -268,31 +275,34 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
       "previous_sha256": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png",
-      "sha256": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+      "sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-1b3f53fb-0c9c-46e9-8fe0-2b6b2d50cf25.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-079ab2cd-8620-4a9c-8e8b-2c18cbb65b70.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
       "source_sha256": {
-        "game/images/characters/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
-        "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123"
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
       },
-      "prompt": "Use case: identity-preserve. Image1 is the EXACT FINAL adult Rayane identity, hair, skin, face, body and drawing style to preserve: warm light-medium tan skin, natural dark blonde wavy shoulder-length bob with darker blonde roots and muted honey highlights, side part, brown eyes, silver hoop earrings, athletic adult woman age21. Image2 is ONLY wardrobe reference, do not transfer its ponytail, face or old hair color. Change ONLY Image1 clothing to Image2 outfit: burnt orange track jacket open over a plain off-white T-shirt, charcoal joggers, same white running sneakers with orange accents. Keep exact Image1 face, dark blonde wavy shoulder-length hairstyle, skin color, neutral friendly closed-mouth expression, adult proportions, pose, smartphone in right hand at waist and left hand on hip. Same crisp hand-drawn 2D Brazilian anime visual novel line art and soft textured cel shading. Exactly1024x1536 portrait, entire hair and both shoes with safe clear margin, same size and alignment. Real transparent alpha outside silhouette, no background, glow, halo, ground shadow, text or watermark. Exactly one sprite.",
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane neutral full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT neutral closed-mouth friendly expression and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1094285,
-        "opaque_pixels": 452322,
+        "transparent_pixels": 1092159,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          267,
-          28,
-          791,
+          266,
+          26,
+          792,
           1527
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
+      "intermediate_sha256": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     },
     {
       "id": "st_npc_rayane",
@@ -301,30 +311,34 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
       "previous_sha256": "b4f3bc4d094715aa5062b1ef888425d52862696ea427c709c71fdb49f9a81f32",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_positive.png",
-      "sha256": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+      "sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-c0966f20-e178-4bcf-bd16-5fa21d9f3b19.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-4ce7bef7-819f-4a5c-97d8-483f593eb480.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
       "source_sha256": {
-        "game/images/characters/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780"
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT FINAL dark-blonde Rayane full-body sprite. Change ONLY the facial expression to warm visibly happy confident open-mouth smile with a little upper teeth showing, lifted cheeks and bright brown eyes. Preserve EXACT same adult face identity, warm natural light-medium tan skin, natural DARK BLONDE wavy shoulder-length bob with darker blonde roots and muted honey highlights, side part and silver hoop earrings. Keep burnt orange track jacket open over plain off-white T-shirt, charcoal joggers, white/orange running sneakers, old small phone in right hand at waist, left hand on hip. Same athletic adult21-year-old body, same sizeable expressive head, exact standing pose, body proportions, silhouette, sprite placement and scale. Preserve crisp hand-drawn 2D Brazilian anime visual novel dark outlines and softly textured cel shading. Exactly1024x1536 portrait, entire hair and both entire shoes safely inside canvas, genuine transparent alpha outside silhouette. No clothing/hair/skin changes, no background, glow, halo, ground shadow, text or watermark.",
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane happy full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT happy open-mouth smile with teeth and lifted cheeks and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1093327,
-        "opaque_pixels": 457212,
+        "transparent_pixels": 1087144,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          266,
-          27,
-          791,
+          264,
+          23,
+          792,
           1527
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
+      "intermediate_sha256": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     },
     {
       "id": "st_npc_rayane",
@@ -333,30 +347,34 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
       "previous_sha256": "2d315d2c491317d01c26223b0f9aa4d45058420d6a835bf78df2ef5961d7006b",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_thinking.png",
-      "sha256": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+      "sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-111a7c16-017b-4524-b6eb-232d78f45c2f.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-286139be-3960-4cf3-ad77-17033f9114ad.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
       "source_sha256": {
-        "game/images/characters/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780"
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT FINAL dark-blonde Rayane full-body sprite. Change ONLY the facial expression to thoughtful and mildly questioning, inner eyebrows raised, lips lightly pressed asymmetrically, brown eyes looking slightly upward toward viewer's right. Preserve EXACT same adult face identity, warm natural light-medium tan skin, natural DARK BLONDE wavy shoulder-length bob with darker blonde roots and muted honey highlights, side part and silver hoop earrings. Keep burnt orange track jacket open over plain off-white T-shirt, charcoal joggers, white/orange running sneakers, old small phone in right hand at waist, left hand on hip. Same athletic adult21-year-old body, same sizeable expressive head, exact standing pose, body proportions, silhouette, sprite placement and scale. Preserve crisp hand-drawn 2D Brazilian anime visual novel dark outlines and softly textured cel shading. Exactly1024x1536 portrait, entire hair and both entire shoes safely inside canvas, genuine transparent alpha outside silhouette. No clothing/hair/skin changes, no background, glow, halo, ground shadow, text or watermark.",
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT thoughtful mildly worried expression, inner brows lifted, brown eyes looking slightly upward toward viewer left, asymmetric gently pressed lips and facial identity; same dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1096313,
-        "opaque_pixels": 454996,
+        "transparent_pixels": 1090338,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          268,
-          28,
-          791,
-          1526
+          266,
+          26,
+          792,
+          1527
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
+      "intermediate_sha256": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     },
     {
       "id": "st_npc_rayane",
@@ -365,30 +383,34 @@
       "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
       "previous_sha256": "6b61b22e35519a279ab0b3062e6448fd6b6e8d4c6f8b9010b17f6b0d4a87ab62",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/thinking.png",
-      "sha256": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+      "sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-37c18fab-74aa-4086-b014-6ba2fcab8fae.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-620ba7d8-3e61-4437-a343-174cf2038654.png",
+      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
       "source_sha256": {
-        "game/images/characters/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098"
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT FINAL dark-blonde Rayane full-body game sprite. Change ONLY facial expression to thoughtful and mildly questioning: inner eyebrows raised, lips lightly pressed asymmetrically, brown eyes look slightly upward toward viewer's right. Preserve EXACT adult face identity, warm light-medium tan skin, natural DARK BLONDE wavy shoulder-length bob with darker blonde roots and muted honey highlights, side part, hoop earrings, athletic adult body and sizeable expressive head. Keep olive sports T-shirt, dark navy joggers, white/orange sneakers, old cracked small phone in right hand at waist, left hand on hip. Keep exact standing pose, body proportions, silhouette, sprite size/alignment and crisp hand-drawn 2D anime visual novel rendering. Exactly1024x1536 portrait, all hair and both shoes safely inside canvas, genuine transparent alpha outside silhouette. No clothing/hair/skin changes, no glow halo background ground shadow text or watermark.",
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck exposed arms hands and ankles. Preserve exact thoughtful mildly worried expression, inner brows lifted, eyes glancing up toward viewer right, asymmetric closed lips; same facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep olive sports T-shirt, navy joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft cel shading. Exactly1024x1536 portrait, entire hair and both complete shoes inside clear margin of24px top/bottom. Output actual transparent alpha outside character, no stray opaque specks, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, identity, clothes, body or props.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1099387,
-        "opaque_pixels": 450214,
+        "transparent_pixels": 1091293,
+        "opaque_pixels": 0,
         "solid_bbox": [
-          267,
+          265,
           27,
-          793,
+          794,
           1527
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
+      "intermediate_sha256": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
     }
   ],
   "generation_history": [
@@ -626,8 +648,8 @@
         "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png": "f35cff61655aa8445382e9b4f7e3fed0af06c519fe8b314470543f04e11f0fd9"
       },
       "generated_sha256": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
     },
     {
       "id": "st_npc_rayane",
@@ -641,8 +663,8 @@
         "game/images/characters/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098"
       },
       "generated_sha256": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
     },
     {
       "id": "st_npc_rayane",
@@ -656,8 +678,8 @@
         "game/images/characters/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098"
       },
       "generated_sha256": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
     },
     {
       "id": "st_npc_rayane",
@@ -673,8 +695,8 @@
         "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123"
       },
       "generated_sha256": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
     },
     {
       "id": "st_npc_rayane",
@@ -688,8 +710,8 @@
         "game/images/characters/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780"
       },
       "generated_sha256": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
     },
     {
       "id": "st_npc_rayane",
@@ -703,8 +725,146 @@
         "game/images/characters/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780"
       },
       "generated_sha256": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+      "adopted": false,
+      "status": "versão loira de pele morena clara arquivada; substituída pela pele clara solicitada"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Edit target Image 1 is the exact adult woman Rayane full-body visual novel sprite. Change ONLY her skin color from the current tan complexion to clearly LIGHT / FAIR SKIN: natural light ivory-peach complexion, pale warm beige highlights with subtle rose undertones and gentle light warm shadow, visibly fair rather than tan or bronze. Apply this consistent fair skin to face, ears, neck, all exposed arms and hands and ankles. Preserve her EXACT face identity, face shape/features, brown eyes, neutral friendly closed-mouth expression, wavy DARK BLONDE shoulder-length bob with dark roots and honey/ash highlights, silver hoop earrings, athletic adult proportions, olive green sports T-shirt, navy joggers, white orange sneakers, cracked black phone at waist, other hand on hip. Keep same pose, line art, cel shading, character position and size, entire hair and both complete shoes. Exactly 1024x1536 portrait. Genuine TRANSPARENT alpha background outside character, clean narrow antialiased contour with no colored haze or halo, no glow, ground or shadow. Do not alter hair, expression, clothes, body shape, props or illustration style. No text or watermark.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-d5ac3db9-03c9-4474-8413-b94667ed1d4f.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098"
+      },
+      "generated_sha256": "b53e60186c8b587d2650bea21ba9185874ccf338d2f14515c48bb5ffac11d7b8",
+      "generator": "built-in image_gen",
+      "adopted": false,
+      "status": "substituído para corrigir pixels alpha nas bordas"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-d5ac3db9-03c9-4474-8413-b94667ed1d4f.png"
+      ],
+      "prompt": "Use case: background-extraction. Edit this exact fair-skinned dark-blonde full-body Rayane sprite. Preserve the entire character drawing exactly: same LIGHT ivory-peach FAIR skin, face, expression, brown eyes, dark blonde wavy hair, pose, all clothing, phone, proportions, shoes, sharp dark lines, shading and 1024x1536 canvas alignment. REMOVE EVERY background pixel outside the actual outlined woman. Remove the brown/green haze, broad glow and dark background near the silhouette and shoes; outside the woman must be real fully transparent alpha=0, including every canvas edge and corners. Only narrow antialiasing on the character contour. Keep full hair and both complete shoes within clear margins at least 8 pixels from every canvas edge. No floor, contact shadow, colored aura, gradient or background color. Do not crop or resize or redraw any character details.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png",
+      "reference_sha256": {
+        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-d5ac3db9-03c9-4474-8413-b94667ed1d4f.png": "b53e60186c8b587d2650bea21ba9185874ccf338d2f14515c48bb5ffac11d7b8"
+      },
+      "generated_sha256": "1fb342528c1965cb5d01785658a858ba96c8006b6d8f3f925afc181b1a819e09",
+      "generator": "built-in image_gen",
+      "adopted": false,
+      "status": "substituído para corrigir pixels alpha na margem inferior"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png"
+      ],
+      "prompt": "Use case: background-extraction. Produce a clean transparent game sprite cutout of this exact character, remove all background. Keep her same fair ivory peach skin, dark blonde hair, neutral face, clothing, phone, pose, head/body proportions and artistic style. Character must fit safely inside exactly 1024x1536 canvas: shrink overall framing very slightly if needed to provide a generous completely EMPTY transparent border of at least 24 pixels below soles and above hair and at least 100 pixels at left and right. ALL pixels outside the actual character silhouette must be fully transparent, especially stray specks or residual pixels near edges. No glow, no haze, no floor, no shadow, no colored background, no borders. Full character from top of hair to bottom of complete shoes, crisp clean alpha contour.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49c69140-6961-4b18-976d-4743f2a87658.png",
+      "reference_sha256": {
+        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png": "1fb342528c1965cb5d01785658a858ba96c8006b6d8f3f925afc181b1a819e09"
+      },
+      "generated_sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+      "generator": "built-in image_gen",
       "adopted": true,
-      "status": "adotado"
+      "status": "adotado: pele clara"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "positive",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
+        "game/images/characters/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Input Image1 is edit target Rayane happy sprite. Image2 is supporting reference ONLY for accepted FAIR SKIN color and clean transparent framing. Change ONLY Image1 skin to the same LIGHT ivory-peach fair skin as Image2, natural pale warm beige highlights and subtle rose undertones; apply uniformly to face ears neck hands arms and ankles. Preserve Image1 EXACT happy open-mouth smile, upper teeth, eyes, face features, dark blonde wavy bob hair and silver hoops, olive T-shirt, navy joggers, white orange trainers, cracked phone, pose, hand on hip and adult anatomy. Same crisp dark lines and cel shading. Match Image2 safe framing, all hair to complete shoes comfortably inside exactly1024x1536 portrait canvas, at least24px empty transparent margin above hair/below shoes, at least100px side margins. Output genuine transparent alpha outside silhouette, no haze/glow/halo, stray background pixels, shadows or floor. No text watermark. Do not change face identity or clothing.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-58152adb-52ac-410d-98e4-c2e697392802.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+      },
+      "generated_sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+      "generator": "built-in image_gen",
+      "adopted": true,
+      "status": "adotado: pele clara"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "thinking",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
+        "game/images/characters/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck exposed arms hands and ankles. Preserve exact thoughtful mildly worried expression, inner brows lifted, eyes glancing up toward viewer right, asymmetric closed lips; same facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep olive sports T-shirt, navy joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft cel shading. Exactly1024x1536 portrait, entire hair and both complete shoes inside clear margin of24px top/bottom. Output actual transparent alpha outside character, no stray opaque specks, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, identity, clothes, body or props.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-620ba7d8-3e61-4437-a343-174cf2038654.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+      },
+      "generated_sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+      "generator": "built-in image_gen",
+      "adopted": true,
+      "status": "adotado: pele clara"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_neutral",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
+        "game/images/characters/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane neutral full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT neutral closed-mouth friendly expression and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-079ab2cd-8620-4a9c-8e8b-2c18cbb65b70.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+      },
+      "generated_sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+      "generator": "built-in image_gen",
+      "adopted": true,
+      "status": "adotado: pele clara"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_positive",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
+        "game/images/characters/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane happy full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT happy open-mouth smile with teeth and lifted cheeks and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-4ce7bef7-819f-4a5c-97d8-483f593eb480.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+      },
+      "generated_sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+      "generator": "built-in image_gen",
+      "adopted": true,
+      "status": "adotado: pele clara"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_thinking",
+      "refs": [
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
+        "game/images/characters/st_npc_rayane/neutral.png"
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT thoughtful mildly worried expression, inner brows lifted, brown eyes looking slightly upward toward viewer left, asymmetric gently pressed lips and facial identity; same dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-286139be-3960-4cf3-ad77-17033f9114ad.png",
+      "reference_sha256": {
+        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+      },
+      "generated_sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+      "generator": "built-in image_gen",
+      "adopted": true,
+      "status": "adotado: pele clara"
     }
   ],
   "study_assets": [
@@ -901,10 +1061,12 @@
     "st_npc_rayane": {
       "hair": "loiro escuro",
       "style": "bob ondulado até os ombros, raízes escuras e mechas mel discretas",
-      "decision": "Escolha explícita do usuário depois do estudo de pele negra/cabelo crespo curto."
+      "decision": "Pedido explícito do usuário para clarear a pele da versão loira, preservando cabelo, identidade, expressões, poses e figurinos.",
+      "skin": "clara, marfim-pêssego natural com subtom rosado discreto"
     },
     "st_npc_italo": {
       "decision": "Redesenho proporcional anterior mantido sem novas alterações."
     }
-  }
+  },
+  "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
 }

@@ -1521,7 +1521,7 @@ window.RW_FULL_GUIDE = {
       ]
     }
   ],
-  "iteration": "10 de novembro de 2026 · cidade pública, artefatos vivos e revisão do elenco · checkout local",
+  "iteration": "10 de novembro de 2026 · Rayane com pele clara · sidequests em proposta, sem implementação",
   "revision10": {
     "cards": [
       {
