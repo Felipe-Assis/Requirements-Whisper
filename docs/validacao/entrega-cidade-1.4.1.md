@@ -43,3 +43,5 @@ Na abertura manual do primeiro pacote, o menu apareceu, mas o título ainda exib
 A chuva continua restrita às situações já previstas de Joice; não há meteorologia dinâmica para toda a cidade. Daiana é facilitadora convidada, não uma nova professora permanente. Os percursos usam uma estratégia automática, sem medir duração humana ou cobrir todas as escolhas. O chat remoto e a revisão editorial integral do inglês continuam fora desta validação. Há interiores e objetos interativos nos ambientes documentados; não em cada prédio da cidade.
 
 Os 63 arquivos com mudanças preexistentes do autor foram conferidos por hash antes e depois da integração, sem alteração. O worktree desta tarefa foi removido após confirmar HEAD integrado e status limpo; os doadores e outros trabalhos foram preservados. Não foi usado Docker. A pasta de entrega no X: permanece para teste do usuário.
+
+A limpeza de `X:/dev-tmp/requirements-whisper/cidade-arte-qa` foi rejeitada pela política de execução (`blocked by policy`). Os temporários dessa revisão permanecem nesse caminho, sob responsabilidade do coordenador; não houve tentativa de contornar o bloqueio.
