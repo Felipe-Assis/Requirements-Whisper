@@ -1,0 +1,698 @@
+{
+  "date": "2026-11-10",
+  "status": "PROPOSTAS VISUAIS — NÃO INTEGRADAS AO JOGO",
+  "generator": "built-in image_gen",
+  "plan": "docs/plans/2026-11-10-sidequests-cidade-campus.md",
+  "scope": "Seis novas pessoas recorrentes para as propostas de sidequests. Joice e os colegas das rotas continuam sendo o elenco existente; não foram redesenhados.",
+  "visual_choices": "Idades e características físicas são escolhas preliminares de desenho, não biografias já aprovadas. Cada pessoa tem somente uma pose neste estudo; roupas adicionais, retratos e expressões ficam para seleção futura.",
+  "style": "Revisão com referências completas de Robert, César, Emily e Daiana: cabeças expressivas em relação ao corpo, pescoços e membros mais compactos, contornos escuros e planos amplos de cel shading, com menos realismo e textura que os primeiros estudos.",
+  "image_processing": "Seis edições somente pelo image_gen integrado, com referências originais incluídas nas chamadas. Cópia direta dos PNGs, sem recorte, escala, reencodificação ou edição local de alpha.",
+  "cast_review": {
+    "method": "Inspeção visual de 20 referências iniciais do elenco e leitura do plano antes da geração. As referências foram usadas para avaliar estilo e evitar semelhanças; não foram passadas como alvo de edição das seis novas pessoas.",
+    "references": [
+      "game/images/characters/joice/campus_neutral.png",
+      "game/images/characters/st_npc_rayane/neutral.png",
+      "game/images/characters/st_mentora/neutral.png",
+      "game/images/characters/co_supervisora/neutral.png",
+      "game/images/characters/co_solicitante/neutral.png",
+      "game/images/characters/co_legado/neutral.png",
+      "game/images/characters/saude_npc_celia/neutral.png",
+      "game/images/characters/saude_npc_ivo/neutral.png",
+      "game/images/characters/st_ceo/portrait.png",
+      "game/images/characters/st_mobile/portrait.png",
+      "game/images/characters/st_qualidade/portrait.png",
+      "game/images/characters/developer_ai/portrait.png",
+      "game/images/characters/developer_security/portrait.png",
+      "game/images/characters/developer_quality/portrait.png",
+      "game/images/characters/co_dev/portrait.png",
+      "game/images/characters/st_estudante/portrait.png",
+      "game/images/characters/developer_requirements/portrait.png",
+      "game/images/characters/doutora_1/portrait.png",
+      "game/images/characters/co_mentora/portrait.png",
+      "game/images/characters/st_npc_joana/neutral.png",
+      "game/images/characters/co_qualidade/portrait.png",
+      "game/images/characters/st_techlead/portrait.png",
+      "game/images/characters/doutora_2/portrait.png",
+      "game/images/characters/developer_coding/portrait.png",
+      "game/images/characters/developer_management/portrait.png",
+      "game/images/characters/developer_project/portrait.png",
+      "game/images/characters/developer_test/portrait.png",
+      "game/images/characters/amigo/portrait.png",
+      "game/images/characters/saude_npc_recepcao/neutral.png",
+      "game/images/characters/st_npc_italo/neutral.png"
+    ],
+    "reference_sha256": {
+      "game/images/characters/joice/campus_neutral.png": "4f51571f527a06e09152d29cc62c42c9c3f04c9db2a57786ff3ebe569174121c",
+      "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+      "game/images/characters/st_mentora/neutral.png": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+      "game/images/characters/co_supervisora/neutral.png": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+      "game/images/characters/co_solicitante/neutral.png": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "game/images/characters/co_legado/neutral.png": "7e9035bc18d178e00bde2f2101a84a62d680bf19e77285544b06a89d29cbc924",
+      "game/images/characters/saude_npc_celia/neutral.png": "06d8f20ceda3562d547cf7647cc114ba8048daae9eadd66936f3201c662c1d0b",
+      "game/images/characters/saude_npc_ivo/neutral.png": "6ff66e1505aa9d1880df107fc9953e740cfefd52bff51d15b0673d1784b44b8b",
+      "game/images/characters/st_ceo/portrait.png": "9beafc61370b52f3891e94ecd0bb99b3aa218604cc7c058a6b387c1f5744c0b8",
+      "game/images/characters/st_mobile/portrait.png": "1649dbb77bda7fec49451a107ba10d5e4c2323aa37c17f057d1ed16cbec81ccc",
+      "game/images/characters/st_qualidade/portrait.png": "d392618e012209ff33b49bc3dc361249c01ea0df486e787e3cd6594cac75caa0",
+      "game/images/characters/developer_ai/portrait.png": "7b028bed440bfb8c7e17e9ed674e34b6434136b8c6722745ccb557ecb3e19704",
+      "game/images/characters/developer_security/portrait.png": "ffecb888f777d9312eaad025cc67f0e4290ab719ccc5b9984593d29b26dd7301",
+      "game/images/characters/developer_quality/portrait.png": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5",
+      "game/images/characters/co_dev/portrait.png": "4cb8344ca0efe962936a84546e58687014023dfa6e17f3c6291a9a9135627118",
+      "game/images/characters/st_estudante/portrait.png": "de3753d74905244e891624ed31e7b879c349613b75314c9a8842b55a0ed5ccc2",
+      "game/images/characters/developer_requirements/portrait.png": "5846f5a36350c76a8e517ea6d522d8e1e95ba94c72de575b0c1d3f28b65c6b25",
+      "game/images/characters/doutora_1/portrait.png": "197d724a5637eb00d2f075bda805f493afd47e1b48047cdacfa888d5937bb67e",
+      "game/images/characters/co_mentora/portrait.png": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814",
+      "game/images/characters/st_npc_joana/neutral.png": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4",
+      "game/images/characters/co_qualidade/portrait.png": "fb4a2fa03b47bd0cc7be0bb20707b43eaad73357937cc4335e64932e99533796",
+      "game/images/characters/st_techlead/portrait.png": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+      "game/images/characters/doutora_2/portrait.png": "90efa26e7525f31ac0816bdbbd7f98df83bb4fd39ca84241034368e6e8eb576b",
+      "game/images/characters/developer_coding/portrait.png": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929",
+      "game/images/characters/developer_management/portrait.png": "a0d64e4bcc9a9aac66fc74a576d22ae5b174c052e2b7135aecc554aadf173fc1",
+      "game/images/characters/developer_project/portrait.png": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a",
+      "game/images/characters/developer_test/portrait.png": "6b8d63d2757e731493e2b99ab9f5889f37439ebee0b93df00125951702129f18",
+      "game/images/characters/amigo/portrait.png": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c",
+      "game/images/characters/saude_npc_recepcao/neutral.png": "4b44da348075c36379192de7babca352fa0ae375ae9b55c517d35309f91d66af",
+      "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+    },
+    "additional_review": "Conferência final com mais dez integrantes do elenco após as seis gerações, sem encontrar repetição de identidade ou figurino completo."
+  },
+  "assets": [
+    {
+      "id": "helena",
+      "name": "Helena Duarte",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 55,
+      "role": "Professora da optativa; mostra e prova",
+      "description": "Cabelo prateado liso, rosto maduro alongado, óculos âmbar, vestido ameixa, botas mostarda e caderno.",
+      "differentiation": "Silhueta esguia e vestido longo; evita o blazer amarelo da mentora corporativa e o cabelo curto crespo grisalho de Célia.",
+      "asset": "docs/arte/sidequests/npcs/helena.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-63aebf06-a971-4deb-b671-9411199cf742.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target Helena Duarte, mature woman55. Preserve her distinctive silver straight chin-length bob, amber rectangular glasses, warm olive skin, long mature face with age lines, teal geometric earrings, plum midi dress, mustard lace-up shoes, open notebook and pencil, same explaining gesture and wry smile. Keep identity recognizable while simplifying details into original-game facial drawing. Images2 Emily and3 Daiana are only original-game style/proportion references. Critical style correction: RE-DRAW Image1 in the ORIGINAL GAME style of Images2/3, which are STYLE/PROPORTION references only, not identities to copy. Match their clearly larger expressive head relative to adult body, shorter neck, compact torso/limbs, simple anime eyes/nose/mouth, crisp dark contours and broad clean cel-shaded planes with very restrained texture. Approx6.5–7 heads tall at most, NOT long nine-head fashion anatomy, not realistic portrait anatomy, no chibi. Do not merely scale the whole old figure down: increase head relative to torso and legs, harmonize the drawing itself. Keep target's adult age and distinctive build. Full body on1024x1536 portrait, all hair and both full shoes safely inside clear20px margins. GENUINELY transparent alpha everywhere outside the actual crisp silhouette. REMOVE all colored glow/halo/haze and any ground shadow; all outside pixels alpha0 except narrow edge antialias. No backdrop, frame, text, watermark or extra character.",
+      "sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1045801,
+        "solid_pixels": 500116,
+        "solid_bbox": [
+          146,
+          13,
+          782,
+          1529
+        ],
+        "minimum_solid_margin": 7
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
+      "previous_sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
+          "sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ]
+    },
+    {
+      "id": "nara",
+      "name": "Nara",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 27,
+      "role": "Ilustradora e autora de zines; Uma vitrine, duas histórias",
+      "description": "Corte pixie preto assimétrico, jaqueta lilás, saia envelope ameixa, meias escuras e zine.",
+      "differentiation": "Cabelo curto liso e roupa de ateliê; evita o macacão com camiseta listrada de st_qualidade e os cachos longos de Joice.",
+      "asset": "docs/arte/sidequests/npcs/nara.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-15918456-fd43-468d-8896-9b71785189f3.png",
+      "prompt": "Use case: identity-preserve. Image1 target Nara age27. Preserve distinct Japanese-Brazilian woman face/identity, warm fair skin, black asymmetric pixie haircut exposing one ear, reserved gentle smile, lilac boxy work jacket, ecru shirt, plum wrap MIDI skirt and tie, dark tights, black lace-up flats, open zine with abstract violet shapes and same fold-explaining hand gesture. Keep adult slender build, but correct long body and small head to match game. Images2 Emily and3 Daiana are style/proportion only. RE-DRAW target in the ORIGINAL GAME visual language of Images2/3, used ONLY as style/head-body reference, never copying their face/clothes. Harmonize adult proportions: modestly larger expressive head, shorter neck, natural compact torso/legs like the references, no elongated fashion anatomy, no tiny head. Maintain adult roughly6.5–7head anatomy, NOT chibi or oversized caricature head; simplify eyes/nose/mouth into clean anime VN shapes. Match their crisp dark outlines, broad cel-shaded color planes and restrained texture instead of detailed realistic skin/fabric. Whole figure on1024x1536portrait, all hair and both full shoes within20px safe margin. GENUINE clean transparent alpha outside actual silhouette, NO colored glow/halo/haze or background/ground shadow, all outside pixels alpha0 except narrow antialias. No text, watermark or extra people.",
+      "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1138238,
+        "solid_pixels": 417318,
+        "solid_bbox": [
+          285,
+          23,
+          759,
+          1519
+        ],
+        "minimum_solid_margin": 17
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/nara.png",
+      "previous_sha256": "12235fa9c15ac8f1ce1b45c14e9a3685b420f9985cd7502a489e27a567486f09",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/nara.png",
+          "sha256": "12235fa9c15ac8f1ce1b45c14e9a3685b420f9985cd7502a489e27a567486f09",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ]
+    },
+    {
+      "id": "sergio",
+      "name": "Sérgio",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 58,
+      "role": "Lojista de presentes e reparos; O catálogo que ficou grande demais",
+      "description": "Corpo baixo e largo, sardas, barba ruiva grisalha, avental petróleo, camisa ferrugem e moldura de madeira.",
+      "differentiation": "Barba cheia ruiva, avental e corpo robusto diferenciam do bigode grisalho/colete do legado e da roupa social de Ivo.",
+      "asset": "docs/arte/sidequests/npcs/sergio.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-3a52bf12-1623-45de-b129-00ea69aa7838.png",
+      "prompt": "Use case: identity-preserve. Image1 target Sérgio58, mature short stocky man, soft belly, fair freckled skin, receding ginger hair and full square ginger-gray beard, broad nose, hazel eyes, amused smile. Keep rust shirt, dark-teal practical apron, sand trousers, brown moccasins, wooden frame in one hand, other hand in apron pocket. Preserve stout mature identity while simplifying beard/hair lines and increasing head modestly to original-game relation. Image2 Robert and3 César are only style and proportions. RE-DRAW Image1 target in the ORIGINAL GAME visual language of Images2/3, used only as style/proportion references, NOT identities or wardrobe. Keep adult build with modestly larger expressive head, shorter neck and compact natural torso/limbs matching reference sprites; around6.5–7head adult proportions, no nine-head fashion body, NO chibi or giant caricature head. Do not just scale entire old figure: harmonize head/body drawing. Simplify face and fabric into original-game anime VN features, crisp dark contours and broad clean cel-shaded planes, very restrained texture; remove detailed realistic portrait rendering. Preserve target's recognizable face/hair, mature age, bodytype, outfit, accessories, pose and colors. Full body1024x1536portrait, hair and both full shoes within20px clear margins. GENUINELY transparent alpha outside actual crisp silhouette, no colored glow/halo/haze, no backdrop/ground shadow; all outside pixels alpha0 except narrow antialias. No text or watermark.",
+      "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 913266,
+        "solid_pixels": 628402,
+        "solid_bbox": [
+          188,
+          28,
+          865,
+          1525
+        ],
+        "minimum_solid_margin": 11
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/sergio.png",
+      "previous_sha256": "b7620fe5502e5587e6bd3aeebe26e72caf28fb5d42e5c7365f42ee068d009755",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/sergio.png",
+          "sha256": "b7620fe5502e5587e6bd3aeebe26e72caf28fb5d42e5c7365f42ee068d009755",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ]
+    },
+    {
+      "id": "malu",
+      "name": "Malu",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 35,
+      "role": "Instrutor; Tem lugar para mim nessa aula?",
+      "description": "Homem branco adulto, cabelo escuro rente, físico forte, colete verde sobre camiseta creme, bermuda carvão, meias brancas, tênis petróleo e horário enrolado.",
+      "differentiation": "Mudança explícita solicitada pelo usuário: homem branco mantendo nome Malu, cabelo rente, figurino esportivo e gesto acolhedor. Não copia rosto, roupa ou acessórios de Robert ou César.",
+      "asset": "docs/arte/sidequests/npcs/malu.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-97a3e2bd-6d7b-4357-9f68-464c7b005180.png",
+      "prompt": "Use case: identity-preserve. Image1 edit target is sports instructor Malu. USER REQUEST: transform this character into an adult WHITE MAN age35, fair natural light peach skin on face/neck/arms/legs, clearly masculine adult facial structure and flat male chest, short close-cropped dark hair, clean-shaven, kind dark eyes, no earrings. Keep name Malu as textless identity only. Preserve the sporty outfit EXACTLY: open forest-green sleeveless sports vest over cream short-sleeve T-shirt, charcoal knee-length shorts, white ankle socks, teal trainers. Same strong sturdy athletic adult build, welcoming open palm, other hand holding rolled schedule, pose and colors. Preserve no other female identity traits. Images2 Robert and3 César are only original-game style/proportion references. Critical style correction: RE-DRAW Image1 in the ORIGINAL GAME style of Images2/3, which are STYLE/PROPORTION references only, not identities to copy. Match their clearly larger expressive head relative to adult body, shorter neck, compact torso/limbs, simple anime eyes/nose/mouth, crisp dark contours and broad clean cel-shaded planes with very restrained texture. Approx6.5–7 heads tall at most, NOT long nine-head fashion anatomy, not realistic portrait anatomy, no chibi. Do not merely scale the whole old figure down: increase head relative to torso and legs, harmonize the drawing itself. Keep target's adult age and distinctive build. Full body on1024x1536 portrait, all hair and both full shoes safely inside clear20px margins. GENUINELY transparent alpha everywhere outside the actual crisp silhouette. REMOVE all colored glow/halo/haze and any ground shadow; all outside pixels alpha0 except narrow edge antialias. No backdrop, frame, text, watermark or extra character.",
+      "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1017802,
+        "solid_pixels": 526478,
+        "solid_bbox": [
+          65,
+          22,
+          848,
+          1520
+        ],
+        "minimum_solid_margin": 16
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/malu.png",
+      "previous_sha256": "7e9ac322419b535a8e08be54d4060348df5492e79deb6a7c4c58806de36e7ee4",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/malu.png",
+          "sha256": "7e9ac322419b535a8e08be54d4060348df5492e79deb6a7c4c58806de36e7ee4",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "proposed_visual_gender": "homem",
+      "skin_direction": "branca, clara natural"
+    },
+    {
+      "id": "aline",
+      "name": "Aline",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 44,
+      "role": "Organizadora do projeto social; Sábado não tem gente infinita",
+      "description": "Corpo amplo, cabelo castanho ondulado curto com presilha, blusa cobalto, saia mostarda, bolsa e cartões de disponibilidade.",
+      "differentiation": "Saia ampla e roupa azul/amarela sem blazer, crachá ou óculos; distingue das mentoras e profissionais de saúde.",
+      "asset": "docs/arte/sidequests/npcs/aline.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-847c4294-235b-4b82-9487-fafb3504c2c3.png",
+      "prompt": "Use case: identity-preserve. Image1 target Aline44, plus-size adult woman with warm brown skin, rounded cheeks, short chestnut wavy sideparted hair, mustard barrette, curious friendly eyebrow/smile. Keep cobalt loose blouse, wide mustard pleated midi skirt, cream espadrille flats and canvas shoulder bag, three blue/yellow scheduling cards and same pointing gesture. Preserve soft broad waist/hips and mature adult identity while harmonizing compact cartoon VN proportions and simplifying texture. Image2 Emily and3 Daiana are only style and proportions. RE-DRAW Image1 target in the ORIGINAL GAME visual language of Images2/3, used only as style/proportion references, NOT identities or wardrobe. Keep adult build with modestly larger expressive head, shorter neck and compact natural torso/limbs matching reference sprites; around6.5–7head adult proportions, no nine-head fashion body, NO chibi or giant caricature head. Do not just scale entire old figure: harmonize head/body drawing. Simplify face and fabric into original-game anime VN features, crisp dark contours and broad clean cel-shaded planes, very restrained texture; remove detailed realistic portrait rendering. Preserve target's recognizable face/hair, mature age, bodytype, outfit, accessories, pose and colors. Full body1024x1536portrait, hair and both full shoes within20px clear margins. GENUINELY transparent alpha outside actual crisp silhouette, no colored glow/halo/haze, no backdrop/ground shadow; all outside pixels alpha0 except narrow antialias. No text or watermark.",
+      "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 921683,
+        "solid_pixels": 627389,
+        "solid_bbox": [
+          161,
+          12,
+          833,
+          1527
+        ],
+        "minimum_solid_margin": 9
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/aline.png",
+      "previous_sha256": "99dece3ee5b7844bdeee4f279c654903c2a07546595c8eae7f56e4f4951ee161",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/aline.png",
+          "sha256": "99dece3ee5b7844bdeee4f279c654903c2a07546595c8eae7f56e4f4951ee161",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ]
+    },
+    {
+      "id": "bento",
+      "name": "Bento",
+      "status": "estudo visual preliminar",
+      "runtime_integrated": false,
+      "selected_for_preview": true,
+      "proposed_visual_age": 38,
+      "role": "Voluntário da ONG; Conhecer antes de levar",
+      "description": "Cabeça raspada, rosto alongado, óculos redondos, camisa pêssego sobre camiseta ameixa, bermuda oliva, bolsa e folheto com pata.",
+      "differentiation": "Sem barba, colete refletivo, roupa médica ou animal como prêmio; rosto, roupa e silhueta distinguem do solicitante e dos jovens de tecnologia. O rosto alongado sem barba, a idade aparente e a roupa casual também o distinguem do tech lead careca com barba grisalha e óculos.",
+      "asset": "docs/arte/sidequests/npcs/bento.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-438a1718-6a7a-41e5-9d1b-7dead228df3d.png",
+      "prompt": "Use case: identity-preserve. Image1 target Bento age38. Preserve same lean adult man identity, warm olive-brown skin, shaved scalp, thin round bronze glasses, prominent ears/arched nose, clean-shaven face and friendly slight tooth-gap smile. Keep peach open short-sleeve shirt, plum T-shirt, olive Bermuda shorts, navy slip-ons, charcoal crossbody bag and paw leaflet, same openhand conversation pose. Correct excessively long neck/body/legs while keeping his lean build. Images2 Robert and3 César are style/proportion only. RE-DRAW target in the ORIGINAL GAME visual language of Images2/3, used ONLY as style/head-body reference, never copying their face/clothes. Harmonize adult proportions: modestly larger expressive head, shorter neck, natural compact torso/legs like the references, no elongated fashion anatomy, no tiny head. Maintain adult roughly6.5–7head anatomy, NOT chibi or oversized caricature head; simplify eyes/nose/mouth into clean anime VN shapes. Match their crisp dark outlines, broad cel-shaded color planes and restrained texture instead of detailed realistic skin/fabric. Whole figure on1024x1536portrait, all hair and both full shoes within20px safe margin. GENUINE clean transparent alpha outside actual silhouette, NO colored glow/halo/haze or background/ground shadow, all outside pixels alpha0 except narrow antialias. No text, watermark or extra people.",
+      "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "image": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "transparent_pixels": 1135241,
+        "solid_pixels": 416102,
+        "solid_bbox": [
+          247,
+          24,
+          847,
+          1516
+        ],
+        "minimum_solid_margin": 20
+      },
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/bento.png",
+      "previous_sha256": "17396254ea2fcf6009e1136bdddd999ae829e77de30209c1ecb2b3604d511ef1",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "reference_inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/bento.png",
+          "sha256": "17396254ea2fcf6009e1136bdddd999ae829e77de30209c1ecb2b3604d511ef1",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ]
+    }
+  ],
+  "generation_history": [
+    {
+      "id": "sergio",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-b8b70b30-7ab7-4d24-ba3d-75fab4565a14.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for a Brazilian2D visual novel. Sérgio,58-year-old friendly gift-and-repair shop owner in a small neighborhood shopping gallery. Exactly ONE man. Distinct identity: short stocky broad body with soft belly, fair warm slightly freckled skin, broad square nose, small hazel eyes with friendly crowfeet, ginger-brown hair receding strongly at forehead, thick square ginger beard streaked with gray, NO glasses. Mature approachable slightly amused closed-mouth expression, not a young handsome startup founder. Clothing unique: brick-rust short-sleeve Cuban-collar shirt, DARK TEAL sturdy canvas repair apron with practical pockets reaching knee, sand loose straight trousers, dark brown closed leather moccasins. No blue office shirt, gray vest, reflective vest, helmet, lanyard or headphones. One hand resting on the apron pocket, other holding a small repaired plain wooden picture frame near waist; no tool weapon and no large prop obscuring body. Front relaxed three-quarter stance, fairly large expressive adult head and compact anatomy about6.5heads tall, not chibi or tiny head/long legs. Crisp dark ink outlined hand-drawn anime-influenced Brazilian visual-novel finish, softly textured cel shading, warm natural fabric folds, no photo realism or3D. Entire character from all hair to both full shoes centered on1024x1536 portrait with safe30px margins, no cropping. GENUINE transparent alpha background outside cutout; no scenery ground shadow halo haze glow. No legible text, logos, watermark, extra people or animals.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "status": "Substituído para dar margem abaixo dos sapatos.",
+      "generated_sha256": "4e2b2f6503e3cd9ec493cda3285656d7c0803bc8d3d8127ef9925910bf4a989e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": []
+    },
+    {
+      "id": "helena",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-5137ee37-604a-4f24-9768-3c47edc7cc3a.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent character sprite for a Brazilian 2D visual novel, original NEW NPC Helena Duarte, proposed university elective professor age55. Exactly ONE woman. Distinct identity: medium warm olive skin, long narrow face with high cheekbones and an elegant slightly hooked nose, subtle age lines, attentive dark eyes, straight silver-gray blunt chin-length bob parted centrally, small amber rectangular glasses. Tall slender mature adult with natural compact VN anatomy around6.5heads tall and an expressive fairly large head, not fashion-model legs or chibi. Wardrobe distinctly NON-corporate: deep plum loose linen midi dress ending above ankles, sleeves rolled to elbows, teal geometric earrings, mustard lace-up ankle shoes, no blazer, lanyard or lab coat. Hold a small opened cream notebook close to waist with one hand, other hand holding pencil in a thoughtful inviting explaining gesture. Warm slight wry closed-mouth smile, relaxed front three-quarter stance, practical approachable teacher with her own personality. Crisp dark ink contours, polished hand-drawn anime-influenced Brazilian visual-novel look, softly textured cel shading, natural fabric folds; no photo realism or3D. Entire body all hair to both complete shoes centered on1024x1536 portrait, at least40px clear top/bottom margins. GENUINE transparent alpha background, no scenery or ground or castshadow, no haze halo glow, only clean antialiased silhouette. No text, labels, logos, watermark or extra characters. This is a distinct NEW character concept; do not reproduce a young curly-haired woman, yellow-blazer mentor or denim outfit.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "nara",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-15349e34-99aa-4036-9e26-6886aa659c92.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for Brazilian2D visual novel. Nara, adult27-year-old Japanese-Brazilian illustrator and zine maker, quiet but animated when explaining her printing. Exactly ONE woman, warm light skin, long oval face, small mole under left eye, narrow thoughtful dark eyes, straight black ASYMMETRIC PIXIE haircut showing one ear, no bob curls or glasses. Tall slim ordinary adult, relaxed slightly inward stance, expressive fairly large head and compact natural VN anatomy about6.5heads tall, no fashion-model proportions/chibi. ORIGINAL outfit distinct from existing cast: short boxy lilac work jacket with large patchpockets, plain ecru crewneck shirt, asymmetrically wrapped dark plum MIDI SKIRT with side tie, charcoal tights, black flat lace-up shoes. Absolutely NO striped shirt, denim overalls, jeans, lanyard, yellow blazer or headphones. One hand showing a small folded zine open at waist, abstract violet print shapes on page with NO legible text, other hand lightly explaining a fold. Gentle reserved smile, curious engaged expression. Crisp dark outlined hand-drawn anime-influenced Brazilian visual-novel style, soft textured cel shading and natural cloth folds, no photo realism or3D. Full body hair to both complete shoes centered on1024x1536 portrait with at least30px empty safe margins. GENUINE transparent alpha outside character, no background scenery, ground, haze, halo, shadow or glow. No labels, watermark, extra people or animals.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "12235fa9c15ac8f1ce1b45c14e9a3685b420f9985cd7502a489e27a567486f09",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "sergio",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-4a030482-2527-4489-95b8-d1a506d13843.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for a Brazilian2D visual novel. Sérgio,58-year-old friendly gift-and-repair shop owner in a small neighborhood shopping gallery. Exactly ONE man. Distinct identity: short stocky broad body with soft belly, fair warm slightly freckled skin, broad square nose, small hazel eyes with friendly crowfeet, ginger-brown hair receding strongly at forehead, thick square ginger beard streaked with gray, NO glasses. Mature approachable slightly amused closed-mouth expression, not a young handsome startup founder. Clothing unique: brick-rust short-sleeve Cuban-collar shirt, DARK TEAL sturdy canvas repair apron with practical pockets reaching knee, sand loose straight trousers, dark brown closed leather moccasins. No blue office shirt, gray vest, reflective vest, helmet, lanyard or headphones. One hand resting on the apron pocket, other holding a small repaired plain wooden picture frame near waist; no tool weapon and no large prop obscuring body. Front relaxed three-quarter stance, fairly large expressive adult head and compact anatomy about6.5heads tall, not chibi or tiny head/long legs. Crisp dark ink outlined hand-drawn anime-influenced Brazilian visual-novel finish, softly textured cel shading, warm natural fabric folds, no photo realism or3D. Entire character from all hair to both full shoes centered on1024x1536 portrait with safe30px margins, no cropping. GENUINE transparent alpha background outside cutout; no scenery ground shadow halo haze glow. No legible text, logos, watermark, extra people or animals.\n\nNext edit:\nUse case: identity-preserve. Edit this EXACT Sérgio full-body character concept. Keep his same mature freckled face, receding ginger hair, gray-streaked ginger beard, stocky body/soft belly, rust shirt, teal canvas apron, sand trousers, wooden picture frame, moccasins, smile and pose EXACTLY. ONLY improve framing: preserve1024x1536 portrait and reduce whole figure slightly within it to leave fully empty transparent safe margin of at least24pixels above hair and below BOTH complete shoes. The shoe at bottom is currently almost touching edge; show every outline safely with no cropping. Keep all hands, prop and silhouette. Preserve crisp dark lineart and textured cel shading with no redesign. Genuinely transparent alpha outside character; no stray opaque pixels at any canvas edge; no ground shadow, background, glow, haze or halo. No text or watermark.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "b7620fe5502e5587e6bd3aeebe26e72caf28fb5d42e5c7365f42ee068d009755",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [
+        {
+          "path": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-b8b70b30-7ab7-4d24-ba3d-75fab4565a14.png",
+          "sha256": "4e2b2f6503e3cd9ec493cda3285656d7c0803bc8d3d8127ef9925910bf4a989e",
+          "role": "alvo do ajuste de enquadramento"
+        }
+      ],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "malu",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-6f153e78-8b8e-4aed-b04a-3872f0c84bbe.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for Brazilian2D visual novel. Malu,35-year-old Afro-Brazilian gym instructor in a neighborhood academy. Exactly ONE woman, rich deep dark-brown skin, SHORT close-cropped natural black hair, square rounded face, broad nose, dark focused kind eyes, small silver stud earrings, no glasses. Strong sturdy athletic adult build with broad shoulders, solid muscular arms and calves, natural relaxed posture; not a skinny model, not sexualized. Distinct outfit: FOREST GREEN sleeveless lightweight zip sportsvest worn open over plain cream highcrewneck short-sleeve T-shirt; charcoal loose knee-length athletic shorts; white low sports socks; teal running shoes with pale soles. NO olive fitted T-shirt with navy joggers, no blonde bob, no long ponytail, no labcoat, lanyard or medical props. Hold a small rolled class schedule in left hand near side, right hand open in a welcoming explaining gesture, shoulders relaxed, no phone and no hand-on-hip pose. Slight confident friendly smile. Adult compact VN anatomy about6.5heads tall with expressive fairly large head, no chibi or tiny head/long legs. Crisp dark outlined hand-drawn anime-influenced Brazilian visual-novel finish, soft textured cel shading and believable sportsfabric folds, no3D or photo realism. Entire body all hair to both full shoes centered on1024x1536 portrait with30px clear margins. GENUINE transparent alpha outside character, no background scenery ground shadow haze halo or glow. No text, logos, watermarks, extra people or animals.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "7e9ac322419b535a8e08be54d4060348df5492e79deb6a7c4c58806de36e7ee4",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "aline",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-25af136b-2584-4387-9f55-3ba4ba7a0127.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for Brazilian2D visual novel. Aline,44-year-old community project organizer who hosts volunteer workshops, exactly ONE Brazilian woman. Distinct warm medium-brown skin, full rounded cheeks, soft broad nose, expressive dark eyes, small natural smile and slightly raised questioning eyebrow. SHORT chestnut-brown softly WAVY hair sideparted and clipped on one side with small mustard barrette, NO gray hair, long curls, high bun or glasses. Plus-size adult body with broad soft waist and hips, comfortable upright stance, expressive fairly large head with compact natural VN anatomy about6.5heads tall, no chibi or fashion-model elongation. Unique outfit: loose COBALT BLUE collarless blouse with elbow sleeves, MUSTARD YELLOW wide A-line pleated MIDI SKIRT, cream closed-toe flat espadrille shoes; small plain cream canvas shoulder bag. No officeblazer, lanyard, labcoat, apron, denim or copied student uniform. Holds three small cream scheduling cards fanned at waist with abstract blue/yellow blocks and no legible writing, other hand lightly indicating a card as if checking what people agreed. Warm welcoming personality, a little amused at revising her own plan, no bossy pose. Crisp dark ink contours and softly textured cel shading in hand-drawn anime-influenced Brazilian visual-novel style, natural fabric folds, no photo realism or3D. Entire figure from all hair to both full shoes centered on1024x1536 portrait with30px clear safe margins, no cropping. GENUINE transparent alpha outside actual character, no scenery ground shadow glow haze halo. No text logos watermark extra people or animals.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "99dece3ee5b7844bdeee4f279c654903c2a07546595c8eae7f56e4f4951ee161",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "bento",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-76f7e66e-89bc-4de7-90b8-81878a74b50e.png",
+      "prompt": "Use case: illustration-story. Asset type: preliminary full-body transparent original NEW NPC for Brazilian2D visual novel. Bento,38-year-old volunteer for a fictional animal-care NGO, at an information meeting rather than doing veterinary work. Exactly ONE Brazilian man, medium warm olive-brown skin, tall lean adult body, long narrow face with prominent ears and gently arched nose, shaved head with extremely short dark stubble, thin round bronze wire glasses, clean-shaven face, no beard. Relaxed slightly shy friendly smile with a tiny gap between upper front teeth, expressive kind dark eyes. Fairly large expressive head and natural compact VN anatomy about6.5heads tall, no tiny head/fashion-model legs or chibi. Unique casual outfit: open PEACH short-sleeve campcollar shirt over plain dark PLUM crewneck T-shirt, olive knee-length casual Bermuda shorts, navy canvas slip-on shoes and no visible tall socks. Small worn charcoal canvas crossbody satchel resting near hip. Holds a simple folded cream information leaflet with ONE small plum paw pictogram and abstract blocks, no legible text; free hand relaxed open in conversation. No animal accompanying him, no stethoscope, labcoat, surgical gloves, badges/lanyards, uniform, rescue equipment or donation box. Crisp dark ink outlined hand-drawn anime-influenced Brazilian visual-novel style with softly textured cel shading, natural fabric folds, no photo realism or3D. Full figure all head to both complete shoes centered on1024x1536 portrait with30px safe empty margins, no cropping. GENUINE transparent alpha outside character, no background ground halo glow haze shadow, no labels logos watermark or extra characters.",
+      "selected_for_preview": false,
+      "runtime_integrated": false,
+      "generated_sha256": "17396254ea2fcf6009e1136bdddd999ae829e77de30209c1ecb2b3604d511ef1",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "inputs": [],
+      "status": "Estudo anterior arquivado; substituído pela revisão de proporção e estilo."
+    },
+    {
+      "id": "malu",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-97a3e2bd-6d7b-4357-9f68-464c7b005180.png",
+      "generated_sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target is sports instructor Malu. USER REQUEST: transform this character into an adult WHITE MAN age35, fair natural light peach skin on face/neck/arms/legs, clearly masculine adult facial structure and flat male chest, short close-cropped dark hair, clean-shaven, kind dark eyes, no earrings. Keep name Malu as textless identity only. Preserve the sporty outfit EXACTLY: open forest-green sleeveless sports vest over cream short-sleeve T-shirt, charcoal knee-length shorts, white ankle socks, teal trainers. Same strong sturdy athletic adult build, welcoming open palm, other hand holding rolled schedule, pose and colors. Preserve no other female identity traits. Images2 Robert and3 César are only original-game style/proportion references. Critical style correction: RE-DRAW Image1 in the ORIGINAL GAME style of Images2/3, which are STYLE/PROPORTION references only, not identities to copy. Match their clearly larger expressive head relative to adult body, shorter neck, compact torso/limbs, simple anime eyes/nose/mouth, crisp dark contours and broad clean cel-shaded planes with very restrained texture. Approx6.5–7 heads tall at most, NOT long nine-head fashion anatomy, not realistic portrait anatomy, no chibi. Do not merely scale the whole old figure down: increase head relative to torso and legs, harmonize the drawing itself. Keep target's adult age and distinctive build. Full body on1024x1536 portrait, all hair and both full shoes safely inside clear20px margins. GENUINELY transparent alpha everywhere outside the actual crisp silhouette. REMOVE all colored glow/halo/haze and any ground shadow; all outside pixels alpha0 except narrow edge antialias. No backdrop, frame, text, watermark or extra character.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/malu.png",
+          "sha256": "7e9ac322419b535a8e08be54d4060348df5492e79deb6a7c4c58806de36e7ee4",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "helena",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-63aebf06-a971-4deb-b671-9411199cf742.png",
+      "generated_sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 edit target Helena Duarte, mature woman55. Preserve her distinctive silver straight chin-length bob, amber rectangular glasses, warm olive skin, long mature face with age lines, teal geometric earrings, plum midi dress, mustard lace-up shoes, open notebook and pencil, same explaining gesture and wry smile. Keep identity recognizable while simplifying details into original-game facial drawing. Images2 Emily and3 Daiana are only original-game style/proportion references. Critical style correction: RE-DRAW Image1 in the ORIGINAL GAME style of Images2/3, which are STYLE/PROPORTION references only, not identities to copy. Match their clearly larger expressive head relative to adult body, shorter neck, compact torso/limbs, simple anime eyes/nose/mouth, crisp dark contours and broad clean cel-shaded planes with very restrained texture. Approx6.5–7 heads tall at most, NOT long nine-head fashion anatomy, not realistic portrait anatomy, no chibi. Do not merely scale the whole old figure down: increase head relative to torso and legs, harmonize the drawing itself. Keep target's adult age and distinctive build. Full body on1024x1536 portrait, all hair and both full shoes safely inside clear20px margins. GENUINELY transparent alpha everywhere outside the actual crisp silhouette. REMOVE all colored glow/halo/haze and any ground shadow; all outside pixels alpha0 except narrow edge antialias. No backdrop, frame, text, watermark or extra character.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
+          "sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "nara",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-15918456-fd43-468d-8896-9b71785189f3.png",
+      "generated_sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 target Nara age27. Preserve distinct Japanese-Brazilian woman face/identity, warm fair skin, black asymmetric pixie haircut exposing one ear, reserved gentle smile, lilac boxy work jacket, ecru shirt, plum wrap MIDI skirt and tie, dark tights, black lace-up flats, open zine with abstract violet shapes and same fold-explaining hand gesture. Keep adult slender build, but correct long body and small head to match game. Images2 Emily and3 Daiana are style/proportion only. RE-DRAW target in the ORIGINAL GAME visual language of Images2/3, used ONLY as style/head-body reference, never copying their face/clothes. Harmonize adult proportions: modestly larger expressive head, shorter neck, natural compact torso/legs like the references, no elongated fashion anatomy, no tiny head. Maintain adult roughly6.5–7head anatomy, NOT chibi or oversized caricature head; simplify eyes/nose/mouth into clean anime VN shapes. Match their crisp dark outlines, broad cel-shaded color planes and restrained texture instead of detailed realistic skin/fabric. Whole figure on1024x1536portrait, all hair and both full shoes within20px safe margin. GENUINE clean transparent alpha outside actual silhouette, NO colored glow/halo/haze or background/ground shadow, all outside pixels alpha0 except narrow antialias. No text, watermark or extra people.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/nara.png",
+          "sha256": "12235fa9c15ac8f1ce1b45c14e9a3685b420f9985cd7502a489e27a567486f09",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "bento",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-438a1718-6a7a-41e5-9d1b-7dead228df3d.png",
+      "generated_sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 target Bento age38. Preserve same lean adult man identity, warm olive-brown skin, shaved scalp, thin round bronze glasses, prominent ears/arched nose, clean-shaven face and friendly slight tooth-gap smile. Keep peach open short-sleeve shirt, plum T-shirt, olive Bermuda shorts, navy slip-ons, charcoal crossbody bag and paw leaflet, same openhand conversation pose. Correct excessively long neck/body/legs while keeping his lean build. Images2 Robert and3 César are style/proportion only. RE-DRAW target in the ORIGINAL GAME visual language of Images2/3, used ONLY as style/head-body reference, never copying their face/clothes. Harmonize adult proportions: modestly larger expressive head, shorter neck, natural compact torso/legs like the references, no elongated fashion anatomy, no tiny head. Maintain adult roughly6.5–7head anatomy, NOT chibi or oversized caricature head; simplify eyes/nose/mouth into clean anime VN shapes. Match their crisp dark outlines, broad cel-shaded color planes and restrained texture instead of detailed realistic skin/fabric. Whole figure on1024x1536portrait, all hair and both full shoes within20px safe margin. GENUINE clean transparent alpha outside actual silhouette, NO colored glow/halo/haze or background/ground shadow, all outside pixels alpha0 except narrow antialias. No text, watermark or extra people.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/bento.png",
+          "sha256": "17396254ea2fcf6009e1136bdddd999ae829e77de30209c1ecb2b3604d511ef1",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "sergio",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-3a52bf12-1623-45de-b129-00ea69aa7838.png",
+      "generated_sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 target Sérgio58, mature short stocky man, soft belly, fair freckled skin, receding ginger hair and full square ginger-gray beard, broad nose, hazel eyes, amused smile. Keep rust shirt, dark-teal practical apron, sand trousers, brown moccasins, wooden frame in one hand, other hand in apron pocket. Preserve stout mature identity while simplifying beard/hair lines and increasing head modestly to original-game relation. Image2 Robert and3 César are only style and proportions. RE-DRAW Image1 target in the ORIGINAL GAME visual language of Images2/3, used only as style/proportion references, NOT identities or wardrobe. Keep adult build with modestly larger expressive head, shorter neck and compact natural torso/limbs matching reference sprites; around6.5–7head adult proportions, no nine-head fashion body, NO chibi or giant caricature head. Do not just scale entire old figure: harmonize head/body drawing. Simplify face and fabric into original-game anime VN features, crisp dark contours and broad clean cel-shaded planes, very restrained texture; remove detailed realistic portrait rendering. Preserve target's recognizable face/hair, mature age, bodytype, outfit, accessories, pose and colors. Full body1024x1536portrait, hair and both full shoes within20px clear margins. GENUINELY transparent alpha outside actual crisp silhouette, no colored glow/halo/haze, no backdrop/ground shadow; all outside pixels alpha0 except narrow antialias. No text or watermark.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/sergio.png",
+          "sha256": "b7620fe5502e5587e6bd3aeebe26e72caf28fb5d42e5c7365f42ee068d009755",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_management/serious.png",
+          "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_test/confident.png",
+          "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "aline",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-847c4294-235b-4b82-9487-fafb3504c2c3.png",
+      "generated_sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: identity-preserve. Image1 target Aline44, plus-size adult woman with warm brown skin, rounded cheeks, short chestnut wavy sideparted hair, mustard barrette, curious friendly eyebrow/smile. Keep cobalt loose blouse, wide mustard pleated midi skirt, cream espadrille flats and canvas shoulder bag, three blue/yellow scheduling cards and same pointing gesture. Preserve soft broad waist/hips and mature adult identity while harmonizing compact cartoon VN proportions and simplifying texture. Image2 Emily and3 Daiana are only style and proportions. RE-DRAW Image1 target in the ORIGINAL GAME visual language of Images2/3, used only as style/proportion references, NOT identities or wardrobe. Keep adult build with modestly larger expressive head, shorter neck and compact natural torso/limbs matching reference sprites; around6.5–7head adult proportions, no nine-head fashion body, NO chibi or giant caricature head. Do not just scale entire old figure: harmonize head/body drawing. Simplify face and fabric into original-game anime VN features, crisp dark contours and broad clean cel-shaded planes, very restrained texture; remove detailed realistic portrait rendering. Preserve target's recognizable face/hair, mature age, bodytype, outfit, accessories, pose and colors. Full body1024x1536portrait, hair and both full shoes within20px clear margins. GENUINELY transparent alpha outside actual crisp silhouette, no colored glow/halo/haze, no backdrop/ground shadow; all outside pixels alpha0 except narrow antialias. No text or watermark.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/aline.png",
+          "sha256": "99dece3ee5b7844bdeee4f279c654903c2a07546595c8eae7f56e4f4951ee161",
+          "role": "alvo de edição; cópia arquivada da entrada"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        },
+        {
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+          "role": "referência de estilo e proporção, sem copiar identidade"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    }
+  ],
+  "validation": {
+    "images": "Seis PNGs distintos RGBA 1024 x 1536; hashes das saídas, originais arquivados, alpha e margens conferidos.",
+    "browser_review": "Agente do HTML conferiu os seis em fundos claros e escuros a 550 px e fichas em 390 px. Malu e Bento também vistos sobre preto puro a 800 px. Nenhum halo largo aparente, corte ou correção adicional solicitado.",
+    "runtime": "Sem integração ao jogo; somente estudos de proposta revisados.",
+    "scope": "Verificação de imagens e manifesto; sem execução da campanha ou testes runtime nesta etapa."
+  },
+  "revision_request": "Malu passa a homem branco, conservando nome, cabelo rente e roupa esportiva. Revisar as proporções dos seis estudos frente ao elenco original, preservando suas identidades e figurinos.",
+  "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
+  "proportion_review": {
+    "references": [
+      "game/images/characters/developer_management/serious.png",
+      "game/images/characters/developer_test/confident.png",
+      "game/images/characters/developer_requirements/neutral.png",
+      "game/images/characters/developer_quality/positive.png"
+    ],
+    "method": "Comparação visual direta dos seis estudos com quatro sprites completos. As referências entraram em cada edição para ajustar cabeça/corpo, pescoço, membros, traço e planos de sombra; não foi apenas redução da figura inteira.",
+    "result": "Seis revisões selecionadas após inspeção visual; Helena, Nara e Bento perderam o aspecto excessivamente longilíneo, e o grupo recebeu acabamento mais próximo do jogo."
+  }
+}

@@ -87,44 +87,41 @@
       "description": "Cabelo prateado liso, rosto maduro alongado, óculos âmbar, vestido ameixa, botas mostarda e caderno.",
       "differentiation": "Silhueta esguia e vestido longo; evita o blazer amarelo da mentora corporativa e o cabelo curto crespo grisalho de Célia.",
       "asset": "docs/arte/sidequests/npcs/helena.png",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-63aebf06-a971-4deb-b671-9411199cf742.png",
-      "prompt": "Use case: identity-preserve. Image1 edit target Helena Duarte, mature woman55. Preserve her distinctive silver straight chin-length bob, amber rectangular glasses, warm olive skin, long mature face with age lines, teal geometric earrings, plum midi dress, mustard lace-up shoes, open notebook and pencil, same explaining gesture and wry smile. Keep identity recognizable while simplifying details into original-game facial drawing. Images2 Emily and3 Daiana are only original-game style/proportion references. Critical style correction: RE-DRAW Image1 in the ORIGINAL GAME style of Images2/3, which are STYLE/PROPORTION references only, not identities to copy. Match their clearly larger expressive head relative to adult body, shorter neck, compact torso/limbs, simple anime eyes/nose/mouth, crisp dark contours and broad clean cel-shaded planes with very restrained texture. Approx6.5–7 heads tall at most, NOT long nine-head fashion anatomy, not realistic portrait anatomy, no chibi. Do not merely scale the whole old figure down: increase head relative to torso and legs, harmonize the drawing itself. Keep target's adult age and distinctive build. Full body on1024x1536 portrait, all hair and both full shoes safely inside clear20px margins. GENUINELY transparent alpha everywhere outside the actual crisp silhouette. REMOVE all colored glow/halo/haze and any ground shadow; all outside pixels alpha0 except narrow edge antialias. No backdrop, frame, text, watermark or extra character.",
-      "sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-3d5ea1c6-ef34-4d38-beff-596ba12b12fb.png",
+      "prompt": "Use case: precise-object-edit. Edit ONLY Helena's HEAD SIZE in this exact current full-body transparent game sprite. The head is a little too big relative to her body. Make a MODEST reduction of the entire head/hair/face/glasses/earrings by approximately12percent (between10and15percent), preserving the SAME facial proportions, mature age55, expression, silver chin-length bob shape, amber rectangular glasses, teal earrings and recognizable identity. Keep her current clean cartoon VN rendering EXACTLY. Preserve body height and width, shoulder position, short natural neck, dress neckline, arms, hands/pencil/notebook, waist, dress length/folds, legs/shoes, pose, colors and all other artwork as close to unchanged as possible. Join the slightly smaller head naturally to the existing neck without making the neck longer. Do NOT shrink the whole character or enlarge the body, do NOT revert to realistic rendering, do NOT change wardrobe/expression/age, do not redesign her. Keep1024x1536 portrait canvas, full hair and both complete shoes within frame. Genuine clean transparent alpha outside actual silhouette; no backdrop, shadow, glow, halo or haze. No text or watermark. This is a subtle head proportion correction only.",
+      "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1045801,
-        "solid_pixels": 500116,
+        "transparent_pixels": 1071924,
+        "solid_pixels": 479080,
         "solid_bbox": [
           146,
-          13,
-          782,
+          38,
+          784,
           1529
         ],
         "minimum_solid_margin": 7
       },
-      "previous_asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
-      "previous_sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
-      "previous_manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json",
-      "revision": "Proporções e acabamento harmonizados com sprites completos do elenco original.",
+      "previous_asset": "docs/arte/sidequests/npcs/referencias-helena-cabeca-2026-11-10/helena.png",
+      "previous_sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+      "previous_manifest": "docs/arte/sidequests/npcs/referencias-helena-cabeca-2026-11-10/manifest.json",
+      "revision": "Correção pontual da cabeça considerada grande pelo usuário: redução discreta solicitada de cerca de10–15%, preservando corpo, identidade e acabamento atual.",
       "reference_inputs": [
         {
-          "path": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
+          "path": "docs/arte/sidequests/npcs/referencias-helena-cabeca-2026-11-10/helena.png",
+          "sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+          "role": "alvo do ajuste discreto de cabeça"
+        }
+      ],
+      "earlier_references": [
+        {
+          "asset": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
           "sha256": "8bf2c14940667f75a9a47321ba14921375ae1f9a6e6cf200c0dba9b9f3dfc4cc",
-          "role": "alvo de edição; cópia arquivada da entrada"
-        },
-        {
-          "path": "game/images/characters/developer_requirements/neutral.png",
-          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
-          "role": "referência de estilo e proporção, sem copiar identidade"
-        },
-        {
-          "path": "game/images/characters/developer_quality/positive.png",
-          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
-          "role": "referência de estilo e proporção, sem copiar identidade"
+          "manifest": "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/manifest.json"
         }
       ]
     },
@@ -552,9 +549,9 @@
           "role": "referência de estilo e proporção, sem copiar identidade"
         }
       ],
-      "selected_for_preview": true,
+      "selected_for_preview": false,
       "runtime_integrated": false,
-      "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+      "status": "Versão anterior arquivada; substituída por redução discreta da cabeça."
     },
     {
       "id": "nara",
@@ -675,6 +672,26 @@
       "selected_for_preview": true,
       "runtime_integrated": false,
       "status": "Revisão selecionada para a prévia; ainda não integrada ao jogo."
+    },
+    {
+      "id": "helena",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-3d5ea1c6-ef34-4d38-beff-596ba12b12fb.png",
+      "generated_sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "prompt": "Use case: precise-object-edit. Edit ONLY Helena's HEAD SIZE in this exact current full-body transparent game sprite. The head is a little too big relative to her body. Make a MODEST reduction of the entire head/hair/face/glasses/earrings by approximately12percent (between10and15percent), preserving the SAME facial proportions, mature age55, expression, silver chin-length bob shape, amber rectangular glasses, teal earrings and recognizable identity. Keep her current clean cartoon VN rendering EXACTLY. Preserve body height and width, shoulder position, short natural neck, dress neckline, arms, hands/pencil/notebook, waist, dress length/folds, legs/shoes, pose, colors and all other artwork as close to unchanged as possible. Join the slightly smaller head naturally to the existing neck without making the neck longer. Do NOT shrink the whole character or enlarge the body, do NOT revert to realistic rendering, do NOT change wardrobe/expression/age, do not redesign her. Keep1024x1536 portrait canvas, full hair and both complete shoes within frame. Genuine clean transparent alpha outside actual silhouette; no backdrop, shadow, glow, halo or haze. No text or watermark. This is a subtle head proportion correction only.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/referencias-helena-cabeca-2026-11-10/helena.png",
+          "sha256": "0549b421640eb9eaac49d57b84c65a5596f43ce2b6158080ba200a55fe9bca67",
+          "role": "alvo do ajuste discreto de cabeça"
+        }
+      ],
+      "selected_for_preview": true,
+      "runtime_integrated": false,
+      "status": "Cabeça discretamente menor; revisão visual aceita."
     }
   ],
   "validation": {
@@ -694,5 +711,16 @@
     ],
     "method": "Comparação visual direta dos seis estudos com quatro sprites completos. As referências entraram em cada edição para ajustar cabeça/corpo, pescoço, membros, traço e planos de sombra; não foi apenas redução da figura inteira.",
     "result": "Seis revisões selecionadas após inspeção visual; Helena, Nara e Bento perderam o aspecto excessivamente longilíneo, e o grupo recebeu acabamento mais próximo do jogo."
+  },
+  "helena_head_revision": {
+    "request": "Reduzir discretamente a cabeça, mantendo altura corporal e identidade.",
+    "previous_manifest": "docs/arte/sidequests/npcs/referencias-helena-cabeca-2026-11-10/manifest.json",
+    "inspected_references": [
+      "docs/arte/sidequests/npcs/referencias-anteriores-2026-11-10/helena.png",
+      "game/images/characters/developer_management/serious.png",
+      "game/images/characters/developer_quality/positive.png"
+    ],
+    "review": "Antes/depois aceito pelo coordenador e conferido pelo agente do HTML em fundos claros e escuros, sem halo amplo aparente. Os outros cinco NPCs não foram alterados.",
+    "image_processing": "Uma edição pelo image_gen integrado; PNG copiado sem recorte, escala, reencodificação ou alteração local do alpha."
   }
 }
