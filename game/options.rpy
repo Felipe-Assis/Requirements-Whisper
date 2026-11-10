@@ -24,7 +24,7 @@ define gui.show_name = False
 ## The version of the game.
 
 define config.version = "1.4.1-cidade"
-define config.window_title = "The Requirements Whisperer · Joice e campus · 1.4"
+define config.window_title = "The Requirements Whisperer · " + config.version
 
 ## Migração 8.5.3: preserva o comportamento de render do 8.3.7 EXPLICITAMENTE
 ## (não depender do parse de config.version pelos shims de compat do 00compat.rpy).
