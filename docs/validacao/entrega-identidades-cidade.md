@@ -30,6 +30,18 @@ Os testes foram focais no motor, não uma nova partida humana completa das três
 
 [Ícones](../arte/identidades-produtos.json), [artefatos GranaGo/Compasso](../arte/artefatos-identidades.json) e [interfaces clínicas](../arte/saude-identidade-proveniencia.json) registram prompts, fontes e hashes. Geração pelo recurso image_gen integrado, sem API externa adicional.
 
+## Pacote e integração
+
+Commits `162a33d` e `01c5726` integrados por fast-forward na main local. O worktree `identidades-cidade-nov10` foi removido pelo Git após conferir estado limpo e ancestralidade; a branch de trabalho foi excluída. As 63 alterações preexistentes do autor continuam com os mesmos hashes.
+
+Executável: `X:/dev-tmp/requirements-whisper/entregas/1.4.3-identidades/TheRequirementsWhisperer-1.4.3-identidades-win/TheRequirementsWhisperer.exe`.
+
+ZIP: `X:/dev-tmp/requirements-whisper/entregas/1.4.3-identidades/TheRequirementsWhisperer-1.4.3-identidades-win.zip`.
+
+SHA-256: `60f8247e73859bf72a847378bf6ff1cf35133d87d49f36c0c8b84d7f9aff5380`.
+
+O build rodou lint limpo e validou a estrutura do ZIP. Após extrair, 914 arquivos de jogo corresponderam byte a byte à pasta principal; somente dois metadados próprios do SDK foram gerados. ZIP e executável extraído ficam no X: como entregáveis para teste, não como temporários descartáveis.
+
 ## Temporários
 
-A revisão automática rejeitou a limpeza de pastas de capturas/logs com “blocked by policy”, sem motivo adicional. Não houve tentativa de contornar o bloqueio. Pastas retidas no X: `identidades-cidade-nov10-qa/ui` e `identidades-atlas-check`, sob `X:/dev-tmp/requirements-whisper`. A integração acompanha o destino do worktree separadamente.
+A revisão automática rejeitou a limpeza de pastas de capturas/logs com “blocked by policy”, sem motivo adicional. Não houve tentativa de contornar o bloqueio. Pastas retidas no X: `identidades-cidade-nov10-qa/ui` e `identidades-atlas-check`, sob `X:/dev-tmp/requirements-whisper`. O worktree foi removido normalmente pelo Git após a integração; o build limpou seu próprio estágio temporário.
