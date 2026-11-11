@@ -22,4 +22,8 @@ O áudio novo ainda será produzido: esta entrega documenta a direção e usa um
 
 ## Limpeza
 
+Integração local concluída na pasta canônica `GitHub/Renpy Projects/Requirements-Whisper`. Commits 7453b6e e 4cd6bd3 integrados; worktree e branch removidos depois de conferir estado limpo e ancestralidade. As 63 alterações preexistentes do autor foram preservadas por hash. ZIP 1.5.0-favores SHA-256: `3e3ef28e27f16399bb8c56b59e8c09ee758c8759b1385b951c67f8c6f47562b6`.
+
+Executável extraído: `X:/dev-tmp/requirements-whisper/entregas/1.5.0-favores/TheRequirementsWhisperer-1.5.0-favores-win/TheRequirementsWhisperer.exe`.
+
 SDK e navegador encerrados após testes, sem Docker. Capturas de evidência foram preservadas. A revisão automática bloqueou limpeza de X:/dev-tmp/requirements-whisper/conquistas-consulta-qa com “blocked by policy”, sem detalhe adicional; não houve tentativa de contornar o bloqueio.
