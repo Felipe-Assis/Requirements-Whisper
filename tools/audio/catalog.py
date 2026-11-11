@@ -55,6 +55,9 @@ def run():
     records = load_records(Path(plan['output']), plan['jobs'])
     original_count = len(records)
     records += load_records(Path(revision['output']), revision['jobs'])
+    runtime_path = REPO/'game/data/audio_local.json'
+    installed = json.loads(runtime_path.read_text(encoding='utf-8'))['files'] if runtime_path.exists() else []
+    installed_ids = {f['source_id'] for f in installed}
     voices = {v['id']: v for v in plan['voices']}
     bank_path = design/'audio-vozes-banco.json'
     recommended = {cell['preferred']['id'] for cell in json.loads(bank_path.read_text(encoding='utf-8'))['cells']} if bank_path.exists() else set()
@@ -82,7 +85,7 @@ def run():
                         'fullSeconds': m['audio']['seconds'], 'src': dest.relative_to(SITE).as_posix(),
                         'source': m['file'], 'sha256': m['sha256'],
                         'description': job.get('prompt') or voices.get(job.get('character'), {}).get('brief', ''),
-                        'model': m['model'], 'integrated': m.get('runtime_integrated', False)})
+                        'model': m['model'], 'integrated': jid in installed_ids})
     preview_path = Path(revision['output'])/'previa-transicoes.json'
     preview = json.loads(preview_path.read_text(encoding='utf-8'))
     if digest(preview['file']) != preview['sha256']:
@@ -131,7 +134,8 @@ def run():
                 'missingPaths': missing_paths, 'insertionRows': len(rows), 'shiftedAnchors': shifted,
                 'unresolvedAnchors': missing_anchors, 'favors': len(favor_stages),
                 'favorStages': sum(len(stages) for stages in favor_stages.values()),
-                'runtimeIntegrated': False, 'artisticReview': 'pending'}
+                'runtimeIntegrated': bool(installed), 'runtimeFiles': len(installed),
+                'artisticReview': 'pending'}
     data = {'samples': samples, 'voices': list(voices.values()), 'selections': choices['selections'],
             'selectionDetails': choices.get('selection_details', {}),
             'coverage': coverage, 'preview': 'amostras-audio/previa_transicoes.ogg',

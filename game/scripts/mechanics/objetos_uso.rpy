@@ -44,12 +44,12 @@ screen objeto_uso(item_id):
                         style "nb_botao"
                         id "objeto_beber"
                         sensitive item_garrafinha and garrafinha_cheia
-                        action Function(ui_manter_tela, beber_agua)
+                        action Function(ui_manter_tela, rw_audio_use, beber_agua, "water_drink")
                     textbutton _("Reabastecer"):
                         style "nb_botao"
                         id "objeto_reabastecer"
                         sensitive pode_reabastecer_garrafinha()
-                        action Function(ui_manter_tela, reabastecer_garrafinha)
+                        action Function(ui_manter_tela, rw_audio_use, reabastecer_garrafinha, "water_fill")
                 if not garrafinha_cheia and not pode_reabastecer_garrafinha():
                     text _("Para reabastecer, visite o café ou a copa durante o tempo livre.") style "nb_dica"
             textbutton _("Voltar à mochila (Esc ou I)"):

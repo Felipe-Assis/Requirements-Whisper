@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-11-11T16:47:18.898922+00:00",
+  "checkedUtc": "2026-11-11T19:26:25.176258+00:00",
   "files": 2017,
   "originalFiles": 1945,
   "revisionFiles": 72,
@@ -25,10 +25,11 @@
   "missingScenarios": [],
   "missingPaths": [],
   "insertionRows": 595,
-  "shiftedAnchors": 64,
+  "shiftedAnchors": 68,
   "unresolvedAnchors": [],
   "favors": 14,
   "favorStages": 49,
-  "runtimeIntegrated": false,
+  "runtimeIntegrated": true,
+  "runtimeFiles": 992,
   "artisticReview": "pending"
 }

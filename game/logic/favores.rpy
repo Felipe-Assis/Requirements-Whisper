@@ -85,7 +85,10 @@ init python:
             _favor_evento("aceito", favor_id, None)
         else:
             renpy.show_screen("favor_aceito_aviso", favor_id=favor_id)
-        renpy.sound.play("audio/effects/feedback_positive.ogg")
+        if "rw_audio_ui" in globals():
+            rw_audio_ui("favor_accept", 3)
+        else:
+            renpy.sound.play("audio/effects/feedback_positive.ogg")
         return True
 
     def favor_iniciar(favor_id):
@@ -125,6 +128,7 @@ init python:
             return False
         registro["etapas"][etapa] = _favor_agora()
         _favor_gravar(favor_id, registro)
+        _favor_evento("atualizado", favor_id, None)
         return True
 
     def favor_concluir(favor_id, resultado):
@@ -141,7 +145,10 @@ init python:
             _favor_evento("concluido", favor_id, None)
         else:
             renpy.show_screen("favor_concluido_aviso", favor_id=favor_id)
-        renpy.sound.play("audio/effects/recompensa.ogg")
+        if "rw_audio_ui" in globals():
+            rw_audio_ui("favor_complete", 3)
+        else:
+            renpy.sound.play("audio/effects/recompensa.ogg")
         return True
 
     # ---------------- itens: posse, empréstimo, troca ----------------
