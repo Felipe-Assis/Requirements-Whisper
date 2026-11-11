@@ -722,7 +722,8 @@ testsuite gestos_figurinos_conversas:
 # Estratégia de mapa de quem quer conhecer a equipe: prefere conversar com quem menos ouviu, a Joice primeiro, e só depois
 # segue a prioridade padrão. É a mesma escolha que o jogador faz no mapa; nada de flag é ligado por fora.
 # Liga só no percurso avulso: RW_GF_MAPA=conversar:<n> (n gira o desempate entre as pessoas).
-init 1000 python in rw_gf:
+# Na mesma prioridade máxima, autopiloto.rpy inicializa antes pela ordem dos arquivos.
+init 999 python in rw_gf:
     import zlib
 
     def mapa_conversar(giro):
