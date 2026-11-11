@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-11",
+  "source": "Escolha explícita do autor na audição A/B; Joice usa a referência que foi proposta como Tainá B.",
+  "future_direction": "Português brasileiro do Rio de Janeiro; sotaque carioca natural e discreto. Preservar contraste de timbre, ritmo e ressonância. Não regenerar os candidatos atuais automaticamente.",
+  "selections": {
+    "joice": "casting__st_mentora__b",
+    "developer_requirements": "casting__developer_requirements__b",
+    "st_mentora": "casting__st_mentora__a",
+    "co_mentora": "casting__co_mentora__a",
+    "co_legado": "casting__co_legado__b",
+    "saude_npc_ivo": "casting__saude_npc_ivo__a"
+  }
+}

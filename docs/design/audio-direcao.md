@@ -18,14 +18,14 @@ Os sintetizadores ficam fora do projeto, em `X:\audio-local`, com um ambiente po
 
 | Material | Ferramenta principal | Uso e limite |
 | --- | --- | --- |
-| Criar a identidade vocal de cada pessoa | Qwen3-TTS 1.7B **VoiceDesign** | Produzir candidatos e escolher uma referência. Checkpoint ainda não baixado; não recriar uma identidade a cada interjeição. |
-| “Ah”, “hum”, “aham”, “uhum”, “sim”, “não”, “certo” | Qwen3-TTS 1.7B **Base**, com a referência do personagem | Preservar o timbre. Checkpoint ainda não baixado; não oferece o mesmo controle por `instruct` do CustomVoice. Pontuação, contexto e referência exigem escuta. |
+| Criar a identidade vocal de cada pessoa | Qwen3-TTS 1.7B **VoiceDesign** | Baixado e testado; primeiro lote de 12 candidatos entregue. Não recriar uma identidade a cada interjeição. |
+| “Ah”, “hum”, “aham”, “uhum”, “sim”, “não”, “certo” | Qwen3-TTS 1.7B **Base**, com a referência do personagem | Checkpoint baixado. Usar a referência escolhida, sem atribuir a Base o controle por `instruct` do CustomVoice. Pontuação, contexto e referência exigem escuta. |
 | Prototipar antes de criar o elenco | Qwen3-TTS 1.7B **CustomVoice** | Já instalado. Comparar vozes predefinidas diferentes; a amostra com Ryan não deve virar a voz de todos. Vozes predefinidas não são uma promessa de sotaque brasileiro. |
 | Risada, suspiro, inspiração de surpresa, pigarro | **Chatterbox Turbo** | Usar a referência do mesmo personagem. Tags como `[chuckle]`, `[laugh]`, `[sigh]`, `[gasp]`. É voltado ao inglês; conferir continuidade de timbre entre motores e não usar para palavras PT-BR sem revisão. |
 | Trilhas, motivos de lugar e pequenas resoluções musicais | **ACE-Step 1.5 2B Turbo** | Instrumental. Começar com 30–60 s e construir loops no editor; mesma identidade musical entre salas relacionadas. |
 | Chuva, vento, trânsito, passos, portas, animais, objetos | **Stable Audio 3 Small-SFX** | Gravar cada camada separada, preferindo eventos isolados ou ambientes sem música/fala inteligível. Recortar e editar. |
-| Cliques, foco, confirmar, erro discreto, avisos e sons de documento | **Audacity: síntese e edição** | Família curta e consistente, com ataque/saída suaves. Small-SFX só como matéria-prima tátil quando necessário. Não gerar um timbre aleatório a cada botão. |
-| Cortes, fades, volume, loops e exportação | **Audacity** ou editor equivalente disponível | Etapa de produção proposta; não se afirma que o editor foi instalado ou que os loops já foram preparados. |
+| Cliques, foco, confirmar, erro discreto, avisos e sons de documento | **Síntese NumPy/SoundFile** | 49 sons produzidos com ataques/saídas suaves e família consistente. Small-SFX como matéria-prima tátil quando necessário. |
+| Cortes, fades, volume, loops e exportação | **Editor reproduzível em Python** | Ferramentas em `tools/audio`; masters WAV preservados, entrega PCM16/OGG. Teste técnico da emenda não substitui escuta musical. |
 
 ElevenLabs fica como alternativa para uma reação difícil depois de comparação auditiva, não como dependência da produção. O jogador recebe arquivos de áudio; nenhum sintetizador, MCP, login ou geração em tempo real é necessário para jogar. A voz de leitura/acessibilidade do Ren'Py continua sendo um recurso separado das reações de personagem.
 

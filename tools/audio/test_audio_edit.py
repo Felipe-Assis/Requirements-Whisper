@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from audio_edit import prepare_one_shot, prepare_loop, tone, inspect_audio
+from audio_edit import prepare_one_shot, prepare_loop, prepare_music_loop, tone, inspect_audio
 
 
 class AudioEditTests(unittest.TestCase):
@@ -32,6 +32,14 @@ class AudioEditTests(unittest.TestCase):
         self.assertAlmostEqual(info["seconds"], 0.15, places=4)
         self.assertLessEqual(info["peak"], 0.31)
         self.assertGreater(info["rms"], 0.01)
+
+    def test_music_loop_keeps_a_whole_number_of_four_beat_bars(self):
+        sr, bpm = 8000, 88
+        y = tone(sr, 16, [220, 330], 0.2)
+        out = prepare_music_loop(y, sr, bpm)
+        bars = len(out) / sr / (240 / bpm)
+        self.assertLess(abs(bars - round(bars)), 2 / sr)
+        self.assertAlmostEqual(float(out[0] - out[-1]), 0, places=6)
 
 
 if __name__ == "__main__":

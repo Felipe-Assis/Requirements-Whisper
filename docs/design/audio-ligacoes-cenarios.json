@@ -1,0 +1,605 @@
+[
+  {
+    "alias": "bg campus_sala_dia",
+    "music": "entrega/music/estudo.ogg",
+    "ambience": "entrega/ambience/estudo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`estudo` — Aula/grupo com espaço para silêncio."
+  },
+  {
+    "alias": "bg campus_sala_noite",
+    "music": "entrega/music/estudo.ogg",
+    "ambience": "entrega/ambience/estudo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`estudo` — Aula/grupo com espaço para silêncio."
+  },
+  {
+    "alias": "bg central_atendimento_manha",
+    "music": "entrega/music/corporativo.ogg",
+    "ambience": "entrega/ambience/corporativo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`corporativo` — Teclado/telefonia distante; madrugada menos densa."
+  },
+  {
+    "alias": "bg central_atendimento_noite",
+    "music": "entrega/music/corporativo.ogg",
+    "ambience": "entrega/ambience/corporativo_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`corporativo` — Teclado/telefonia distante; madrugada menos densa."
+  },
+  {
+    "alias": "bg central_atendimento_tarde",
+    "music": "entrega/music/corporativo.ogg",
+    "ambience": "entrega/ambience/corporativo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`corporativo` — Teclado/telefonia distante; madrugada menos densa."
+  },
+  {
+    "alias": "bg cozinha_noite",
+    "music": "entrega/music/republica.ogg",
+    "ambience": "entrega/ambience/republica.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`republica` — Convívio doméstico; louça pontual, não percussão constante."
+  },
+  {
+    "alias": "bg creditos",
+    "music": "entrega/music/menu.ogg",
+    "ambience": "entrega/ambience/menu.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`menu` — Retomada do tema; sem fanfarra repetitiva."
+  },
+  {
+    "alias": "bg demo_day_auditorio",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup / auditório` — Apresentação ou oficina conforme cena; não projetor de filme automático."
+  },
+  {
+    "alias": "bg empresa_cafe_manha",
+    "music": "entrega/music/cafe.ogg",
+    "ambience": "entrega/ambience/cafe.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cafe` — Café/copa; máquina e xícara apenas conforme ação."
+  },
+  {
+    "alias": "bg empresa_cafe_tarde",
+    "music": "entrega/music/cafe.ogg",
+    "ambience": "entrega/ambience/cafe.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cafe` — Café/copa; máquina e xícara apenas conforme ação."
+  },
+  {
+    "alias": "bg empresa_exterior_manha",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/cidade.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade + motivo da rota` — Fachada externa e trânsito remoto; noite com menor atividade."
+  },
+  {
+    "alias": "bg empresa_exterior_noite",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/cidade_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade + motivo da rota` — Fachada externa e trânsito remoto; noite com menor atividade."
+  },
+  {
+    "alias": "bg escritorio_interior_festa",
+    "music": "entrega/music/saude_escritorio.ogg",
+    "ambience": "entrega/ambience/saude_escritorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`saude_escritorio` — Festa mais social; vazio/noturno menos denso. Sem telefones contínuos."
+  },
+  {
+    "alias": "bg escritorio_interior_manha",
+    "music": "entrega/music/saude_escritorio.ogg",
+    "ambience": "entrega/ambience/saude_escritorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`saude_escritorio` — Festa mais social; vazio/noturno menos denso. Sem telefones contínuos."
+  },
+  {
+    "alias": "bg escritorio_interior_noite",
+    "music": "entrega/music/saude_escritorio.ogg",
+    "ambience": "entrega/ambience/escritorio_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`saude_escritorio` — Festa mais social; vazio/noturno menos denso. Sem telefones contínuos."
+  },
+  {
+    "alias": "bg escritorio_interior_tarde",
+    "music": "entrega/music/saude_escritorio.ogg",
+    "ambience": "entrega/ambience/saude_escritorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`saude_escritorio` — Festa mais social; vazio/noturno menos denso. Sem telefones contínuos."
+  },
+  {
+    "alias": "bg escritorio_interior_vazio",
+    "music": "entrega/music/saude_escritorio.ogg",
+    "ambience": "entrega/ambience/saude_escritorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`saude_escritorio` — Festa mais social; vazio/noturno menos denso. Sem telefones contínuos."
+  },
+  {
+    "alias": "bg escritorio_medica",
+    "music": "entrega/music/ambulatorio.ogg",
+    "ambience": "entrega/ambience/ambulatorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`ambulatorio` — Consultório; sem alarmes clínicos decorativos."
+  },
+  {
+    "alias": "bg fachada_instituto_tarde",
+    "music": "entrega/music/campus.ogg",
+    "ambience": "entrega/ambience/campus.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`campus` — Entrada externa, árvores e passos."
+  },
+  {
+    "alias": "bg joice_casa_chuva",
+    "music": "entrega/music/joice_chuva.ogg",
+    "ambience": "entrega/ambience/joice.ogg",
+    "conditional_layers": [
+      {
+        "path": "entrega/ambience/chuva_janela.ogg",
+        "condition": "chuva presente na cena"
+      }
+    ],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice` — Chuva externa separada quando presente; mesma assinatura da personagem."
+  },
+  {
+    "alias": "bg joice_casa_dia",
+    "music": "entrega/music/joice.ogg",
+    "ambience": "entrega/ambience/joice.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice` — Chuva externa separada quando presente; mesma assinatura da personagem."
+  },
+  {
+    "alias": "bg joice_casa_noite",
+    "music": "entrega/music/joice_noite.ogg",
+    "ambience": "entrega/ambience/casa_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice` — Chuva externa separada quando presente; mesma assinatura da personagem."
+  },
+  {
+    "alias": "bg joice_casa_tarde",
+    "music": "entrega/music/joice.ogg",
+    "ambience": "entrega/ambience/joice.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice` — Chuva externa separada quando presente; mesma assinatura da personagem."
+  },
+  {
+    "alias": "bg quarto_manha",
+    "music": "entrega/music/casa.ogg",
+    "ambience": "entrega/ambience/casa.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`casa` — Rua pela janela; noite menos densa, sem alarme de leitura."
+  },
+  {
+    "alias": "bg quarto_noite",
+    "music": "entrega/music/casa_noite.ogg",
+    "ambience": "entrega/ambience/casa_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`casa` — Rua pela janela; noite menos densa, sem alarme de leitura."
+  },
+  {
+    "alias": "bg refeitorio_tarde",
+    "music": "entrega/music/refeitorio.ogg",
+    "ambience": "entrega/ambience/refeitorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`refeitorio` — Conversa distante e bandejas, sem palavras identificáveis."
+  },
+  {
+    "alias": "bg sala_arquivo_tarde",
+    "music": "entrega/music/arquivo.ogg",
+    "ambience": "entrega/ambience/arquivo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`arquivo` — Silêncio ou motivo mínimo; papéis pontuais."
+  },
+  {
+    "alias": "bg sala_reunioes_manha",
+    "music": null,
+    "ambience": "entrega/ambience/cab.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {
+      "saude": "entrega/music/saude_escritorio.ogg",
+      "startup": "entrega/music/startup.ogg",
+      "corporativo": "entrega/music/cab.ogg"
+    },
+    "note": "`motivo da rota em reunião` — ByeByeFumo, GranaGo ou CAB/Compasso conforme cena, sem impor uma rota pelo alias."
+  },
+  {
+    "alias": "bg sala_reunioes_tarde",
+    "music": null,
+    "ambience": "entrega/ambience/cab.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {
+      "saude": "entrega/music/saude_escritorio.ogg",
+      "startup": "entrega/music/startup.ogg",
+      "corporativo": "entrega/music/cab.ogg"
+    },
+    "note": "`motivo da rota em reunião` — ByeByeFumo, GranaGo ou CAB/Compasso conforme cena, sem impor uma rota pelo alias."
+  },
+  {
+    "alias": "bg sala_servidores",
+    "music": "entrega/music/servidores.ogg",
+    "ambience": "entrega/ambience/servidores.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`servidores` — Hum/ventilação suaves; sem falha inexistente."
+  },
+  {
+    "alias": "bg saude_consultorio_noite",
+    "music": "entrega/music/ambulatorio.ogg",
+    "ambience": "entrega/ambience/ambulatorio.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`ambulatorio` — Consultório; sem alarmes clínicos decorativos."
+  },
+  {
+    "alias": "bg startup_coworking_manha",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup` — Coworking ou sala de vidro com exterior abafado conforme alias."
+  },
+  {
+    "alias": "bg startup_coworking_noite",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup` — Coworking ou sala de vidro com exterior abafado conforme alias."
+  },
+  {
+    "alias": "bg startup_coworking_tarde",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup` — Coworking ou sala de vidro com exterior abafado conforme alias."
+  },
+  {
+    "alias": "bg startup_sala_vidro_dia",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup_vidro.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup` — Coworking ou sala de vidro com exterior abafado conforme alias."
+  },
+  {
+    "alias": "bg startup_sala_vidro_noite",
+    "music": "entrega/music/startup.ogg",
+    "ambience": "entrega/ambience/startup_vidro.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`startup` — Coworking ou sala de vidro com exterior abafado conforme alias."
+  },
+  {
+    "alias": "bg startup_terraco_noite",
+    "music": "entrega/music/terraco.ogg",
+    "ambience": "entrega/ambience/terraco.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`terraco` — Vento moderado e cidade ao fundo."
+  },
+  {
+    "alias": "bg tela_conquistas",
+    "music": "entrega/music/menu.ogg",
+    "ambience": "entrega/ambience/menu.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`menu` — Retomada do tema; sem fanfarra repetitiva."
+  },
+  {
+    "alias": "bg transito_manha",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/cidade.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade + meio confirmado` — Selecionar ônibus/metrô/a pé pelo trajeto, não pelo fundo compartilhado."
+  },
+  {
+    "alias": "bg transito_noite",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/cidade_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade + meio confirmado` — Selecionar ônibus/metrô/a pé pelo trajeto, não pelo fundo compartilhado."
+  },
+  {
+    "alias": "bg transito_tarde",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/cidade.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade + meio confirmado` — Selecionar ônibus/metrô/a pé pelo trajeto, não pelo fundo compartilhado."
+  },
+  {
+    "alias": "bg favor_academia_estudio",
+    "music": "entrega/music/academia.ogg",
+    "ambience": "entrega/ambience/academia.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`academia` / `academia`"
+  },
+  {
+    "alias": "bg favor_academia_recepcao_manha",
+    "music": "entrega/music/academia.ogg",
+    "ambience": "entrega/ambience/academia_recepcao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`academia` / `academia_recepcao`"
+  },
+  {
+    "alias": "bg favor_academia_recepcao_tarde",
+    "music": "entrega/music/academia.ogg",
+    "ambience": "entrega/ambience/academia_recepcao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`academia` / `academia_recepcao`"
+  },
+  {
+    "alias": "bg favor_aterro_abrigo",
+    "music": "entrega/music/varal.ogg",
+    "ambience": "entrega/ambience/chuva_abrigo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`varal` / `chuva_abrigo`"
+  },
+  {
+    "alias": "bg favor_cine_foyer",
+    "music": "entrega/music/cineclube.ogg",
+    "ambience": "entrega/ambience/cine_foyer.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cineclube` / `cine_foyer`"
+  },
+  {
+    "alias": "bg favor_cine_sala_acesa",
+    "music": "entrega/music/cineclube.ogg",
+    "ambience": "entrega/ambience/cineclube.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cineclube` / `cineclube`"
+  },
+  {
+    "alias": "bg favor_cine_sala_escura",
+    "music": null,
+    "ambience": "entrega/ambience/cineclube.ogg",
+    "conditional_layers": [
+      {
+        "path": "entrega/ambience/projector_loop.ogg",
+        "condition": "projecao_ativa confirmada pelo roteiro"
+      }
+    ],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "Silêncio musical / `projector_loop`, somente durante projeção"
+  },
+  {
+    "alias": "bg favor_galeria_balcao",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_balcao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_balcao`"
+  },
+  {
+    "alias": "bg favor_galeria_bancada",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_bancada.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_bancada`"
+  },
+  {
+    "alias": "bg favor_galeria_corredor",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_corredor.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_corredor`"
+  },
+  {
+    "alias": "bg favor_jardim_joice",
+    "music": "entrega/music/jardim.ogg",
+    "ambience": "entrega/ambience/jardim.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`jardim` / `jardim`"
+  },
+  {
+    "alias": "bg favor_mercado_atelie",
+    "music": "entrega/music/joice.ogg",
+    "ambience": "entrega/ambience/mercado_atelie.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice` / `mercado_atelie`"
+  },
+  {
+    "alias": "bg favor_mercado_salao",
+    "music": "entrega/music/feira.ogg",
+    "ambience": "entrega/ambience/mercado_salao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`feira` / `mercado_salao`"
+  },
+  {
+    "alias": "bg favor_orla_manha",
+    "music": "entrega/music/orla_parque.ogg",
+    "ambience": "entrega/ambience/orla_parque.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`orla_parque` / `orla_parque`"
+  },
+  {
+    "alias": "bg favor_orla_tarde",
+    "music": "entrega/music/orla_parque.ogg",
+    "ambience": "entrega/ambience/orla_parque.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`orla_parque` / `orla_parque`"
+  },
+  {
+    "alias": "bg favor_pontes_entrada",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_fazer",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_fazer.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_fazer`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_janela",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_janela.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_janela`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_plantao",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_plantao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_plantao`"
+  },
+  {
+    "alias": "bg favor_praca_feira",
+    "music": "entrega/music/feira.ogg",
+    "ambience": "entrega/ambience/feira.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`feira` / `feira`"
+  },
+  {
+    "alias": "bg favor_praca_manha",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/praca.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade` / `praca`"
+  },
+  {
+    "alias": "bg favor_praca_tarde",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/praca.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade` / `praca`"
+  },
+  {
+    "alias": "bg favor_republica_cozinha",
+    "music": "entrega/music/republica.ogg",
+    "ambience": "entrega/ambience/republica.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`republica` / `republica`"
+  },
+  {
+    "alias": "bg favor_republica_porta",
+    "music": "entrega/music/republica.ogg",
+    "ambience": "entrega/ambience/republica_porta.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`republica` / `republica_porta`"
+  }
+]

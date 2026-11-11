@@ -1,5 +1,18 @@
 """Edição reproduzível dos arquivos de produção, sem dependência do motor."""
 import numpy as np
+import soundfile as sf
+
+
+def write_delivery(path, audio, sample_rate):
+    fmt, subtype = ("OGG", "VORBIS") if path.suffix == ".ogg" else ("WAV", "PCM_16")
+    tmp = path.with_suffix(".tmp")
+    channels = 1 if audio.ndim == 1 else audio.shape[1]
+    # libsndfile no Windows estoura a pilha ao codificar um OGG longo de uma vez.
+    with sf.SoundFile(tmp, mode="w", samplerate=sample_rate, channels=channels,
+                      format=fmt, subtype=subtype) as stream:
+        for start in range(0, len(audio), 8192):
+            stream.write(audio[start:start + 8192])
+    tmp.replace(path)
 
 
 def inspect_audio(audio, sample_rate):
@@ -55,6 +68,15 @@ def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
     out[:edge] -= first_delta * (1 - weight)
     out[-edge:] -= last_delta * weight
     return _limit(out)
+
+
+def prepare_music_loop(audio, sample_rate, bpm):
+    bar_samples = round(sample_rate * 240 / bpm)
+    bars = len(audio) // bar_samples
+    if bars < 3:
+        raise ValueError("Música curta demais para a emenda em compassos")
+    return prepare_loop(audio[:bars * bar_samples], sample_rate,
+                        crossfade_seconds=bar_samples / sample_rate)
 
 
 def tone(sample_rate, seconds, frequencies, peak=0.2):

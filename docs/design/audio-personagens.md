@@ -1,6 +1,6 @@
 # Elenco vocal — identidade, interjeições e poucas palavras
 
-11/11/2026. Complementa a [direção geral](audio-direcao.md) e o [inventário de áudio](audio-inventario.md). Os timbres e interpretações abaixo são **propostas para audição**. O autor aprovou as amostras das ferramentas; este elenco ainda não foi gerado, escutado ou integrado.
+11/11/2026. Complementa a [direção geral](audio-direcao.md) e o [inventário de áudio](audio-inventario.md). Os timbres e interpretações abaixo são **propostas para audição**. O primeiro lote de 12 candidatos foi entregue; o autor escolheu seis referências, registradas em [audio-casting-escolhas.json](audio-casting-escolhas.json). Isso não aprova automaticamente as interjeições nem integra o elenco ao jogo.
 
 ## Fontes e estado
 
@@ -10,7 +10,9 @@ Não confundir esses nomes com Sabrina/Carlos/Júlio do checkout curto. Eles est
 
 ## Como ler as fichas
 
-**V** = Qwen3-TTS 1.7B VoiceDesign para criar a referência → **B** = Qwen3-TTS 1.7B Base para palavras/interjeições → **C** = Chatterbox Turbo para vocalizações não verbais. `V → B/C` em cada ficha significa usar a mesma referência individual nos dois motores, com revisão de continuidade. V e B ainda precisam de download; CustomVoice já instalado serve apenas ao protótipo com vozes predefinidas.
+**V** = Qwen3-TTS 1.7B VoiceDesign para criar a referência → **B** = Qwen3-TTS 1.7B Base para palavras/interjeições → **C** = Chatterbox Turbo para vocalizações não verbais. `V → B/C` em cada ficha significa usar a mesma referência individual nos dois motores, com revisão de continuidade. V e B já foram baixados; CustomVoice serve apenas ao protótipo com vozes predefinidas.
+
+Direção recebida após o primeiro lote: português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, evitando a cadência de português europeu percebida em algumas amostras. Preservar os candidatos atuais e aplicar o ajuste às próximas gerações. Reforçar contraste de timbre, ritmo e ressonância entre pessoas; um pedido no prompt exige confirmação por escuta. Joice usa o candidato originalmente chamado `st_mentora/B`; Tainá usa `st_mentora/A`, portanto são referências diferentes.
 
 O banco comum está na direção geral. As fichas indicam o que priorizar e como interpretar; não obrigam a gerar todos os sons para todos. Não compartilhar a mesma referência entre personagens nomeados. Não tentar separar o elenco apenas com pitch ou velocidade.
 

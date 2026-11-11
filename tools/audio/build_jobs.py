@@ -81,6 +81,22 @@ AMBIENCE = {
     "chuva_janela": "Steady gentle rain outside a closed home window, soft filtered raindrops, no thunder",
     "chuva_abrigo": "Steady rain outside a covered exhibition shelter, delicate roof drops and distant wet street",
     "projector_loop": "Quiet continuous small film projector running indoors, smooth mechanical whirr, no clicks or voices",
+    "academia_recepcao": "Small exercise studio reception, quiet indoor air and very distant muffled movement behind a closed door",
+    "cine_foyer": "Small community cinema entrance foyer, distant street through glass door, subdued indistinct visitors, no film soundtrack",
+    "galeria_balcao": "Quiet small art gallery shop counter, muted visitors and filtered street outside, no close handling sounds",
+    "galeria_bancada": "Quiet indoor craft workroom, close still room tone, faint ventilation and distant workshop activity",
+    "galeria_corredor": "Small gallery entrance corridor, softly reverberant footsteps far away, filtered street through doorway",
+    "mercado_atelie": "Small clothing atelier inside a market, quiet interior air, muffled market chatter beyond walls, no sewing machine foreground",
+    "mercado_salao": "Covered neighborhood indoor market hall, diffuse soft crowd murmur, gentle spacious indoor reverberation",
+    "pontes_sala_fazer": "Small community making workshop indoors, open window to courtyard, faint distant activity, no machinery",
+    "pontes_sala_janela": "Quiet community room beside an open window, leaves and distant residential courtyard filtered indoors",
+    "pontes_sala_plantao": "Quiet small community volunteer desk room, soft indoor air, indistinct visitors far beyond doorway",
+    "republica_porta": "Residential shared house entrance hallway, quiet interior air, distant street beyond a closed front door",
+    "praca": "Small neighborhood square, soft wind in nearby trees, occasional distant pedestrians and sparse city traffic",
+    "escritorio_noite": "Nearly empty software office at night, quiet air conditioning, very faint distant city, no typing or voices",
+    "corporativo_noite": "Quiet customer service office on late shift, low ventilation, extremely distant sparse work activity",
+    "startup_vidro": "Small glass meeting room, quiet close air tone, coworking conversation heavily muffled beyond closed glass",
+    "startup_noite": "Nearly empty small coworking office at night, soft ventilation and distant sparse street, no conversation",
 }
 
 SFX = {
@@ -208,7 +224,7 @@ def build():
         brief = cols[2] if len(cols) == 4 and cols[1].startswith(("Personagem", "Declaração", "Homem", "Participação", "Feira", "Cineclube", "Varal")) else cols[1]
         if vid in {"joice"}: brief = cols[2]
         gender = "Voz feminina adulta." if vid in female else "Voz adulta de gênero vocal não marcado." if vid in neutral else "Voz masculina adulta."
-        prompt = f"{gender} Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. {brief}"
+        prompt = f"{gender} Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: {brief}"
         voices.append({"id": vid, "name": name, "brief": brief, "prompt": prompt})
         for candidate in ("a", "b"):
             jid = f"casting__{vid}__{candidate}"
@@ -217,8 +233,9 @@ def build():
                          "seed": seed(jid), "path": f"audicao/vozes/{vid}/{candidate}.wav"})
     for family, prompt in MUSIC.items():
         jid = f"music__{family}"
+        tempo = re.search(r"(\d+) BPM", prompt)
         jobs.append({"id": jid, "kind": "music", "prompt": prompt + ", instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
-                     "seconds": 64, "bpm": 84, "seed": seed(jid), "loop": True, "path": f"entrega/music/{family}.ogg"})
+                     "seconds": 64, "bpm": int(tempo[1]) if tempo else 72, "seed": seed(jid), "loop": True, "path": f"entrega/music/{family}.ogg"})
     for family, prompt in AMBIENCE.items():
         jid = f"ambience__{family}"
         jobs.append({"id": jid, "kind": "ambience", "prompt": prompt + ", continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",

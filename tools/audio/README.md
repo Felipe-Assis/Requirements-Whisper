@@ -1,0 +1,65 @@
+# Produção local de áudio
+
+Os modelos e seus ambientes ficam em `X:\audio-local`, fora do Git. Os arquivos desta pasta transformam o planejamento em lotes que podem ser retomados. Os resultados ficam em `X:\audio-local\producao\requirements-whisper-20261111`.
+
+## Executar
+
+Abra PowerShell na raiz do projeto completo (`Renpy Projects\Requirements-Whisper`). Antes de gerar, carregue o ambiente:
+
+```powershell
+. 'X:\audio-local\ambiente.ps1'
+$env:ACESTEP_CHECKPOINTS_DIR = 'X:\audio-local\cache\acestep'
+$env:ACESTEP_PROJECT_ROOT = 'X:\audio-local\repos\ACE-Step-1.5'
+$env:PYTHONFAULTHANDLER = '1'
+```
+
+Execute **um comando de geração por vez**, para não disputar a VRAM:
+
+```powershell
+# Novos candidatos A/B; preserva os arquivos já gerados e seus metadados.
+& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind voice_design
+
+# Palavras/interjeições: somente personagens de audio-casting-escolhas.json.
+& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind voice_base
+
+# Risadas e suspiros, com as mesmas referências escolhidas.
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/produce.py --kind vocalization
+
+# Música: processos curtos reduzem o custo de uma interrupção nativa no Windows.
+# Repita até mostrar PENDING music 0.
+& 'X:\audio-local\repos\ACE-Step-1.5\.venv\Scripts\python.exe' tools/audio/produce.py --kind music --limit 4
+
+& 'X:\audio-local\repos\stable-audio-3\.venv\Scripts\python.exe' tools/audio/produce.py --kind ambience
+& 'X:\audio-local\repos\stable-audio-3\.venv\Scripts\python.exe' tools/audio/produce.py --kind sfx
+& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind ui
+```
+
+`--characters joice,st_mentora` filtra o elenco. `--limit 2` limita as tarefas pendentes. Um arquivo só é pulado quando existe e seu SHA-256 corresponde ao metadado. Não sobrescreva manualmente os resultados; guarde revisões com outro nome. Os prompts dos candidatos existentes ficam nos metadados da tomada, mesmo quando a direção para gerações futuras muda.
+
+Depois dos lotes:
+
+```powershell
+# Música -20 LUFS, ambiente -26 LUFS, efeitos físicos em torno de -20 LUFS.
+# Limite de pico tem prioridade; sons <400 ms não recebem normalização LUFS.
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/master_assets.py
+& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/check_assets.py
+
+# Testes sem carregar modelos nem usar GPU.
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' -m unittest discover -s tools/audio -p 'test_*.py'
+```
+
+## Escuta e referências
+
+Abra `AUDICAO.md` na pasta de produção. `raw` preserva as saídas dos modelos; `masters` contém música/ambiente/foley editados em WAV float; `entrega` contém PCM16 ou OGG; `audicao/vozes` contém as referências A/B. A pasta `metadata` registra o prompt, seed, edição, hash e estado de cada tomada. As referências selecionadas não recebem nova normalização depois de usadas no Base.
+
+As seis escolhas iniciais estão em `docs/design/audio-casting-escolhas.json`. Joice utiliza `casting__st_mentora__b`; Tainá utiliza A. Cada pessoa tem uma referência diferente. Acrescentar outra escolha exige comparar os candidatos; um A ainda não ouvido não é aprovação. A direção para os próximos candidatos é português brasileiro do Rio de Janeiro, carioca discreto, preservando os contrastes individuais das fichas.
+
+O Base não recebe `instruct` emocional. Cada reação é uma proposta de interpretação; pontuação não garante diferença entre “ah” de compreensão e surpresa. Chatterbox recebe somente tags não verbais, sem frases em inglês. A continuidade da voz, a emissão correta e o sotaque exigem escuta.
+
+`audio-ligacoes-cenarios.json` propõe arquivos para os 65 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
+
+## Retomar e conferir
+
+Se o processo encerrar, preserve os arquivos completos e repita o comando. A exportação OGG usa blocos curtos para evitar stack overflow observado na libsndfile do Windows. O ACE-Step também teve uma interrupção nativa durante offload depois de várias trilhas; preserve o log, rode em processo novo e não instale dependências por tentativa. O cache de progresso do ACE-Step fica no repositório do sintetizador, fora do jogo.
+
+`verificacao.json` informa contagem gerada e prevista e falhas técnicas. Não comprova que a fala corresponde ao texto, que um ruído representa o objeto correto, que a emenda musical é boa ou que um gatilho do jogo funciona. Esses pontos são conferidos na audição e, após aprovação, no motor. Nenhum serviço precisa rodar durante o jogo.

@@ -1,0 +1,66 @@
+"""Confere arquivos e monta o índice local de audição, sem aprová-los."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from voice_bank import build_voice_jobs
+
+REPO = Path(__file__).resolve().parents[2]
+plan = json.loads((REPO / "docs/design/audio-producao-jobs.json").read_text(encoding="utf-8"))
+choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
+plan["jobs"] += build_voice_jobs(plan, choices)
+root = Path(plan["output"])
+records = []
+errors = []
+for p in sorted((root / "metadata").glob("*.json")):
+    m = json.loads(p.read_text(encoding="utf-8"))
+    path = Path(m["file"])
+    y, sr = sf.read(path)
+    info = sf.info(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != m["sha256"]:
+        errors.append(f"Hash mudou: {path}")
+    if not y.size or not np.isfinite(y).all() or float(np.sqrt(np.mean(y * y))) < 1e-6:
+        errors.append(f"Sinal inválido/silencioso: {path}")
+    if np.max(np.abs(y)) >= 0.999:
+        errors.append(f"Pico sem margem: {path}")
+    if path.suffix == ".wav" and info.subtype != "PCM_16":
+        errors.append(f"WAV de entrega não PCM16: {path}")
+    if m["job"].get("loop") and m["audio"].get("seam_wav_delta", 1) > 1e-6:
+        errors.append(f"Emenda do master: {path}")
+    records.append(m)
+counts = Counter(m["job"]["kind"] for m in records)
+expected = Counter(j["kind"] for j in plan["jobs"])
+report = {"generated": dict(counts), "expected": dict(expected), "errors": errors,
+          "human_review": "pending", "files": [m["file"] for m in records]}
+(root / "verificacao.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+by_id = {m["job"]["id"]: m for m in records}
+lines = ["# Audição da produção", "", "Arquivos gerados e tecnicamente conferidos não são aprovação artística nem integração no jogo.", "",
+         "## Candidatos de voz", "", "Compare A e B da mesma pessoa; depois compare pessoas diferentes. Responda com nome + A/B, ou peça outra tentativa. Uma referência é mantida por personagem.", "",
+         "| Pessoa | A | B |", "| --- | --- | --- |"]
+for voice in plan["voices"]:
+    links = []
+    for candidate in ("a", "b"):
+        m = by_id.get(f"casting__{voice['id']}__{candidate}")
+        links.append(f"[Ouvir {candidate.upper()}]({Path(m['file']).relative_to(root).as_posix()})" if m else "Em produção")
+    if any(x != "Em produção" for x in links):
+        lines.append(f"| {voice['name']} (`{voice['id']}`) | {links[0]} | {links[1]} |")
+lines += ["", "## Referências escolhidas pelo autor", "", "A escolha fixa a identidade; cada reação gerada ainda precisa de escuta.", ""]
+for person, source in choices["selections"].items():
+    m = by_id.get(source)
+    if m:
+        lines.append(f"- {person}: [{source}]({Path(m['file']).relative_to(root).as_posix()})")
+for kind, title in [("voice_base", "Palavras e interjeições"), ("vocalization", "Vocalizações não verbais"), ("ui", "UI, quests e eventos"), ("music", "Trilhas"), ("ambience", "Ambientes"), ("sfx", "Objetos, deslocamentos e animais")]:
+    lines += ["", f"## {title}", ""]
+    for m in records:
+        if m["job"]["kind"] == kind:
+            rel = Path(m["file"]).relative_to(root).as_posix()
+            lines.append(f"- [{m['job']['id']}]({rel}) — {m['audio']['seconds']:.2f} s")
+lines += ["", "## Estado técnico", "", *[f"- {kind}: {counts[kind]}/{expected[kind]}" for kind in expected],
+          f"- Falhas técnicas nesta conferência: {len(errors)}.", "", "Modelos, prompts, seeds e processamento: pasta `metadata`. Originais: `raw`. Só marcar aprovado após escuta e integrado após conferir no motor."]
+(root / "AUDICAO.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+print(json.dumps({"generated": dict(counts), "errors": errors}, ensure_ascii=False))
+raise SystemExit(bool(errors))

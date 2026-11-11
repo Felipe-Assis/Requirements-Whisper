@@ -91,6 +91,37 @@ As linhas desta tabela são conferidas contra as declarações `image bg` das fo
 
 <!-- cobertura-bg-fim -->
 
+Atualização durante a produção: `game/data/favores_mundo.rpy` acrescentou os 24 aliases abaixo. São agora 65 declarações de cenário nas fontes inspecionadas. Música pode compartilhar o motivo da família; ambientes internos distintos têm tomadas próprias.
+
+| Alias declarado | Família musical / ambiente de produção | Ferramentas | Fonte |
+| --- | --- | --- | --- |
+| `bg favor_academia_estudio` | `academia` / `academia` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_academia_recepcao_manha` | `academia` / `academia_recepcao` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_academia_recepcao_tarde` | `academia` / `academia_recepcao` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_aterro_abrigo` | `varal` / `chuva_abrigo` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_cine_foyer` | `cineclube` / `cine_foyer` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_cine_sala_acesa` | `cineclube` / `cineclube` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_cine_sala_escura` | Silêncio musical / `projector_loop`, somente durante projeção | E; A+E | `favores_mundo.rpy` |
+| `bg favor_galeria_balcao` | `galeria` / `galeria_balcao` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_galeria_bancada` | `galeria` / `galeria_bancada` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_galeria_corredor` | `galeria` / `galeria_corredor` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_jardim_joice` | `jardim` / `jardim` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_mercado_atelie` | `joice` / `mercado_atelie` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_mercado_salao` | `feira` / `mercado_salao` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_orla_manha` | `orla_parque` / `orla_parque` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_orla_tarde` | `orla_parque` / `orla_parque` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_pontes_entrada` | `pontes` / `pontes` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_pontes_sala_fazer` | `pontes` / `pontes_sala_fazer` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_pontes_sala_janela` | `pontes` / `pontes_sala_janela` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_pontes_sala_plantao` | `pontes` / `pontes_sala_plantao` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_praca_feira` | `feira` / `feira` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_praca_manha` | `cidade` / `praca` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_praca_tarde` | `cidade` / `praca` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_republica_cozinha` | `republica` / `republica` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_republica_porta` | `republica` / `republica_porta` | M+E; A+E | `favores_mundo.rpy` |
+
+Variações adicionais de ambiente: `escritorio_noite`, `corporativo_noite`, `startup_noite` e `startup_vidro`. A troca para a sala de vidro usa exterior abafado; entrar na sala não reinicia a assinatura musical da rota.
+
 ### Destinos do world map e lugares adicionais
 
 | Destino / contexto | Família de música e ambiente | Travessia / eventos | Estado da cobertura |

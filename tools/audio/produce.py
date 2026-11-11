@@ -8,9 +8,14 @@ import time
 
 import numpy as np
 import soundfile as sf
-from audio_edit import inspect_audio, prepare_loop, prepare_one_shot, tone
+from audio_edit import inspect_audio, prepare_loop, prepare_music_loop, prepare_one_shot, tone, write_delivery
+from voice_bank import build_voice_jobs
 
 REPO = Path(__file__).resolve().parents[2]
+QWEN_REVISIONS = {
+    "VoiceDesign": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "Base": "fd4b254389122332181a7c3db7f27e918eec64e3",
+}
 
 
 def digest(path):
@@ -29,7 +34,12 @@ def write_json(path, data):
 
 
 def run(args):
+    producer_hash = digest(Path(__file__))
+    editor_hash = digest(Path(__file__).with_name("audio_edit.py"))
     plan = json.loads((REPO / "docs/design/audio-producao-jobs.json").read_text(encoding="utf-8"))
+    if args.kind in {"voice_base", "vocalization"}:
+        choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
+        plan["jobs"] += build_voice_jobs(plan, choices)
     root = Path(plan["output"])
     chars = set(filter(None, (args.characters or "").split(",")))
     jobs = [j for j in plan["jobs"] if j["kind"] == args.kind and (not chars or j.get("character") in chars)]
@@ -49,16 +59,26 @@ def run(args):
         return
     model = None
     model_id = "numpy-synthesis"
-    if args.kind == "voice_design":
+    if args.kind in {"voice_design", "voice_base"}:
         import torch
         from qwen_tts import Qwen3TTSModel
-        model_id = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
-        model = Qwen3TTSModel.from_pretrained(model_id, device_map="cuda:0", dtype=torch.bfloat16, attn_implementation="sdpa")
+        torch.set_num_threads(4)
+        variant = "VoiceDesign" if args.kind == "voice_design" else "Base"
+        model_id = "Qwen/Qwen3-TTS-12Hz-1.7B-" + variant
+        model = Qwen3TTSModel.from_pretrained(model_id, revision=QWEN_REVISIONS[variant],
+            device_map="cuda:0", dtype=torch.bfloat16, attn_implementation="sdpa")
+    elif args.kind == "vocalization":
+        import torch
+        from chatterbox.tts_turbo import ChatterboxTurboTTS
+        torch.set_num_threads(4)
+        model_id = "ResembleAI/chatterbox-turbo"
+        model = ChatterboxTurboTTS.from_pretrained(device="cuda")
     elif args.kind in {"sfx", "ambience"}:
         from stable_audio_3 import StableAudioModel
         model_id = "stabilityai/stable-audio-3-small-sfx"
         model = StableAudioModel.from_pretrained("small-sfx", device="cuda", model_half=True)
     elif args.kind == "music":
+        os.environ.setdefault("ACESTEP_PROJECT_ROOT", "X:/audio-local/repos/ACE-Step-1.5")
         from acestep.handler import AceStepHandler
         from acestep.llm_inference import LLMHandler
         from acestep.inference import GenerationParams, GenerationConfig, generate_music
@@ -76,6 +96,8 @@ def run(args):
         )
         if not ok:
             raise RuntimeError(message)
+    reference_cache = {}
+    current_reference = None
     for index, job in enumerate(pending, 1):
         started = time.time()
         print("START", index, len(pending), job["id"], flush=True)
@@ -95,6 +117,26 @@ def run(args):
             wavs, sr = model.generate_voice_design(text=job["text"], language="Portuguese",
                 instruct=job["prompt"], max_new_tokens=384)
             audio = np.asarray(wavs[0])
+        elif args.kind in {"voice_base", "vocalization"}:
+            import torch
+            reference = root / job["reference"]
+            reference_meta = json.loads((root / "metadata" / (job["reference_id"] + ".json")).read_text(encoding="utf-8"))
+            if digest(reference) != reference_meta["sha256"]:
+                raise ValueError(f"Referência modificada: {reference}")
+            torch.manual_seed(job["seed"])
+            if args.kind == "voice_base":
+                if job["reference_id"] not in reference_cache:
+                    reference_cache[job["reference_id"]] = model.create_voice_clone_prompt(
+                        ref_audio=str(reference), ref_text=job["reference_text"])
+                wavs, sr = model.generate_voice_clone(text=job["text"], language="Portuguese",
+                    voice_clone_prompt=reference_cache[job["reference_id"]], max_new_tokens=64)
+                audio = np.asarray(wavs[0])
+            else:
+                if current_reference != job["reference_id"]:
+                    model.prepare_conditionals(str(reference))
+                    current_reference = job["reference_id"]
+                audio = model.generate(job["text"]).detach().float().cpu().numpy().squeeze()
+                sr = model.sr
         elif args.kind in {"sfx", "ambience"}:
             generated = model.generate(prompt=job["prompt"], duration=job["seconds"], steps=8,
                 cfg_scale=1.0, seed=job["seed"], batch_size=1)
@@ -112,7 +154,9 @@ def run(args):
         inspect_audio(audio, sr)
         if args.kind != "music":
             sf.write(raw, audio, sr, subtype="FLOAT")
-        if job.get("loop"):
+        if args.kind == "music":
+            edited = prepare_music_loop(audio, sr, job["bpm"])
+        elif job.get("loop"):
             edited = prepare_loop(audio, sr)
         else:
             edited = prepare_one_shot(audio, sr, fade_seconds=0.003 if args.kind == "ui" else 0.008)
@@ -121,10 +165,7 @@ def run(args):
             edited *= min(0.065 / max(rms, 1e-12), 0.79 / max(float(np.max(np.abs(edited))), 1e-12))
         dest = root / job["path"]
         dest.parent.mkdir(parents=True, exist_ok=True)
-        fmt, subtype = ("OGG", "VORBIS") if dest.suffix == ".ogg" else ("WAV", "PCM_16")
-        tmp = dest.with_suffix(".tmp")
-        sf.write(tmp, edited, sr, format=fmt, subtype=subtype)
-        os.replace(tmp, dest)
+        write_delivery(dest, edited, sr)
         decoded, decoded_sr = sf.read(dest)
         info = inspect_audio(decoded, decoded_sr)
         if job.get("loop"):
@@ -134,13 +175,20 @@ def run(args):
                 "sha256": digest(dest), "audio": info, "editing": "trim+fade" if not job.get("loop") else "overlap crossfade+local seam correction",
                 "human_review": "pending", "runtime_integrated": False,
                 "elapsed_seconds": round(time.time() - started, 2)}
+        if args.kind in {"voice_design", "voice_base"}:
+            meta["model_revision"] = QWEN_REVISIONS[variant]
+        if args.kind in {"voice_base", "vocalization"}:
+            meta["reference_sha256"] = reference_meta["sha256"]
+            meta["reference_selected_by_author"] = True
+        meta["producer_sha256"] = producer_hash
+        meta["editor_sha256"] = editor_hash
         write_json(root / "metadata" / (job["id"] + ".json"), meta)
         print("DONE", job["id"], info["seconds"], "seconds", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kind", required=True, choices=["voice_design", "ui", "music", "ambience", "sfx"])
+    parser.add_argument("--kind", required=True, choices=["voice_design", "voice_base", "vocalization", "ui", "music", "ambience", "sfx"])
     parser.add_argument("--characters")
     parser.add_argument("--limit", type=int)
     run(parser.parse_args())
