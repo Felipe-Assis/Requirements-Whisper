@@ -1,0 +1,38 @@
+import unittest
+import numpy as np
+
+from audio_edit import prepare_one_shot, prepare_loop, tone, inspect_audio
+
+
+class AudioEditTests(unittest.TestCase):
+    def test_silent_take_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "silencioso"):
+            prepare_one_shot(np.zeros(8000), 8000)
+
+    def test_one_shot_trims_silence_and_removes_edge_clicks(self):
+        sr = 8000
+        y = np.r_[np.zeros(1600), np.ones(1600) * 0.3, np.zeros(1600)]
+        out = prepare_one_shot(y, sr)
+        self.assertLess(len(out), len(y))
+        self.assertAlmostEqual(float(out[0]), 0, places=6)
+        self.assertAlmostEqual(float(out[-1]), 0, places=6)
+
+    def test_loop_wrap_is_continuous_even_for_unrelated_edges(self):
+        sr = 8000
+        rng = np.random.default_rng(42)
+        y = rng.normal(0, 0.1, (sr * 4, 2))
+        out = prepare_loop(y, sr, crossfade_seconds=0.5)
+        self.assertEqual(out.shape[1], 2)
+        self.assertLess(float(np.max(np.abs(out[0] - out[-1]))), 1e-6)
+        self.assertGreater(len(out), sr * 2)
+
+    def test_tone_has_expected_duration_and_safe_peak(self):
+        y = tone(48000, 0.15, [440, 660], 0.3)
+        info = inspect_audio(y, 48000)
+        self.assertAlmostEqual(info["seconds"], 0.15, places=4)
+        self.assertLessEqual(info["peak"], 0.31)
+        self.assertGreater(info["rms"], 0.01)
+
+
+if __name__ == "__main__":
+    unittest.main()

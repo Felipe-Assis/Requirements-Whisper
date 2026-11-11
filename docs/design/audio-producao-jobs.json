@@ -1,0 +1,4303 @@
+{
+  "plan": "docs/design/audio-direcao.md",
+  "output": "X:\\audio-local\\producao\\requirements-whisper-20261111",
+  "voices": [
+    {
+      "id": "developer_requirements",
+      "name": "Emily",
+      "brief": "Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar"
+    },
+    {
+      "id": "developer_test",
+      "name": "César",
+      "brief": "Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz"
+    },
+    {
+      "id": "developer_coding",
+      "name": "Joseph",
+      "brief": "Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes"
+    },
+    {
+      "id": "developer_management",
+      "name": "Robert",
+      "brief": "Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar"
+    },
+    {
+      "id": "developer_ai",
+      "name": "Lucas",
+      "brief": "Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação"
+    },
+    {
+      "id": "developer_quality",
+      "name": "Daiana",
+      "brief": "Médio, foco frontal limpo, firmeza suave e terminações estáveis",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, foco frontal limpo, firmeza suave e terminações estáveis"
+    },
+    {
+      "id": "developer_project",
+      "name": "Heitor",
+      "brief": "Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado"
+    },
+    {
+      "id": "developer_security",
+      "name": "Mateus",
+      "brief": "Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos"
+    },
+    {
+      "id": "doutora_1",
+      "name": "Dra. Michelle",
+      "brief": "Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa"
+    },
+    {
+      "id": "doutora_2",
+      "name": "Dra. Nathalia",
+      "brief": "Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle"
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "name": "Sônia",
+      "brief": "Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases"
+    },
+    {
+      "id": "saude_npc_ivo",
+      "name": "Seu Ivo",
+      "brief": "Voz madura, grave redondo e macio, ritmo pausado com articulação natural",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave redondo e macio, ritmo pausado com articulação natural"
+    },
+    {
+      "id": "saude_npc_celia",
+      "name": "Dona Célia",
+      "brief": "Voz madura, médio claro e sonoro, presença direta e final de frase firme",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio claro e sonoro, presença direta e final de frase firme"
+    },
+    {
+      "id": "st_mentora",
+      "name": "Tainá",
+      "brief": "Médio levemente granulado, quente, fala ágil e expressiva",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente granulado, quente, fala ágil e expressiva"
+    },
+    {
+      "id": "st_techlead",
+      "name": "Otávio",
+      "brief": "Médio-grave seco e econômico, pausas curtas, pouca variação de volume",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco e econômico, pausas curtas, pouca variação de volume"
+    },
+    {
+      "id": "st_mobile",
+      "name": "Davi",
+      "brief": "Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações"
+    },
+    {
+      "id": "st_qualidade",
+      "name": "Lorena",
+      "brief": "Médio brilhante, consoantes definidas, cadência rápida e limpa",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio brilhante, consoantes definidas, cadência rápida e limpa"
+    },
+    {
+      "id": "st_ceo",
+      "name": "Vinícius",
+      "brief": "Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio projetado, cheio, fala fluida com energia e aterrissagem firme"
+    },
+    {
+      "id": "st_estudante",
+      "name": "Bia",
+      "brief": "Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento"
+    },
+    {
+      "id": "st_npc_joana",
+      "name": "Joana",
+      "brief": "Médio-grave limpo e aveludado, ritmo estável e escuta presente",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave limpo e aveludado, ritmo estável e escuta presente"
+    },
+    {
+      "id": "st_npc_rayane",
+      "name": "Rayane",
+      "brief": "Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio cheio, textura levemente áspera, fraseado direto com finais móveis"
+    },
+    {
+      "id": "st_npc_italo",
+      "name": "Ítalo",
+      "brief": "Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio leve, ressonância um pouco nasal, ritmo contido e articulado"
+    },
+    {
+      "id": "co_mentora",
+      "name": "Valéria",
+      "brief": "Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave firme, granulação leve, pausas deliberadas e calor contido"
+    },
+    {
+      "id": "co_legado",
+      "name": "Jorge",
+      "brief": "Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas"
+    },
+    {
+      "id": "co_dev",
+      "name": "Kauã",
+      "brief": "Médio claro e frontal, ritmo vivo, finais abertos",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e frontal, ritmo vivo, finais abertos"
+    },
+    {
+      "id": "co_qualidade",
+      "name": "Ingrid",
+      "brief": "Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo fino e limpo, ritmo regular e precisão nas terminações"
+    },
+    {
+      "id": "co_supervisora",
+      "name": "Rosângela",
+      "brief": "Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar"
+    },
+    {
+      "id": "co_solicitante",
+      "name": "Edson",
+      "brief": "Médio levemente rouco e frontal, ritmo coloquial direto",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente rouco e frontal, ritmo coloquial direto"
+    },
+    {
+      "id": "npc_roommate",
+      "name": "Colega de República",
+      "brief": "Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio"
+    },
+    {
+      "id": "joice",
+      "name": "Joice",
+      "brief": "Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante"
+    },
+    {
+      "id": "favor_helena",
+      "name": "Helena Duarte",
+      "brief": "Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora"
+    },
+    {
+      "id": "favor_nara",
+      "name": "Nara",
+      "brief": "Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho"
+    },
+    {
+      "id": "favor_sergio",
+      "name": "Sérgio",
+      "brief": "Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca"
+    },
+    {
+      "id": "favor_malu",
+      "name": "Malu",
+      "brief": "Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador"
+    },
+    {
+      "id": "favor_aline",
+      "name": "Aline",
+      "brief": "Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso"
+    },
+    {
+      "id": "favor_bento",
+      "name": "Bento",
+      "brief": "Médio-grave redondo e suave, humor seco discreto e pausas confortáveis",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave redondo e suave, humor seco discreto e pausas confortáveis"
+    },
+    {
+      "id": "favor_nina",
+      "name": "Nina",
+      "brief": "Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro, pouca aspereza, cadência atenta com finais leves"
+    },
+    {
+      "id": "favor_nair",
+      "name": "Dona Nair",
+      "brief": "Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas"
+    },
+    {
+      "id": "favor_lia",
+      "name": "Lia do jantar",
+      "brief": "Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República"
+    },
+    {
+      "id": "favor_guto",
+      "name": "Guto",
+      "brief": "Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas"
+    },
+    {
+      "id": "favor_celina",
+      "name": "Celina",
+      "brief": "Médio claro e seco, articulação ágil e presença organizada",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e seco, articulação ágil e presença organizada"
+    },
+    {
+      "id": "favor_ademar",
+      "name": "Seu Ademar",
+      "brief": "Voz madura, grave macio com leve grão, cadência lenta e firme",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave macio com leve grão, cadência lenta e firme"
+    },
+    {
+      "id": "favor_dora",
+      "name": "Dora",
+      "brief": "Médio-grave frontal, textura franca, ritmo prático e ataques claros",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, textura franca, ritmo prático e ataques claros"
+    },
+    {
+      "id": "favor_iara",
+      "name": "Iara",
+      "brief": "Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo aveludado, fraseado sinuoso e pausas de composição"
+    },
+    {
+      "id": "neusa",
+      "name": "Neusa",
+      "brief": "Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s07; participação nomeada, banco próprio reduzido"
+    },
+    {
+      "id": "supervisor_noite",
+      "name": "Supervisor da noite",
+      "brief": "Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert"
+    },
+    {
+      "id": "paciente_ambulatorio",
+      "name": "Paciente",
+      "brief": "Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Saúde s02; pessoa da cena, não o coro do ambiente"
+    },
+    {
+      "id": "atendente_casarao",
+      "name": "Atendente",
+      "brief": "Intermissão Startup s01",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Startup s01"
+    },
+    {
+      "id": "pessoa_mostra",
+      "name": "Pessoa no fundo",
+      "brief": "Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência"
+    },
+    {
+      "id": "visitante_mostra",
+      "name": "Visitante",
+      "brief": "Mostra, sem identidade nominal confirmada",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra, sem identidade nominal confirmada"
+    },
+    {
+      "id": "colega_optativa",
+      "name": "Colega da optativa",
+      "brief": "Prova; não substituir por colega de uma rota sem evidência da cena",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Prova; não substituir por colega de uma rota sem evidência da cena"
+    },
+    {
+      "id": "pessoa_corredor",
+      "name": "Pessoa no corredor",
+      "brief": "Campus pelo avesso",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Campus pelo avesso"
+    },
+    {
+      "id": "sabrina",
+      "name": "Sabrina",
+      "brief": "Médio quente, dicção macia, ritmo estável e curiosidade serena; “uhum/hum/ah/certo”",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, dicção macia, ritmo estável e curiosidade serena; “uhum/hum/ah/certo”"
+    },
+    {
+      "id": "carlos",
+      "name": "Carlos",
+      "brief": "Médio-grave frontal, grão discreto, ritmo direto; “aham/pois é/hum” e alívio contido",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, grão discreto, ritmo direto; “aham/pois é/hum” e alívio contido"
+    },
+    {
+      "id": "julio",
+      "name": "Júlio",
+      "brief": "Médio limpo e mais leve que Carlos, ritmo metódico, pausas curtas; “hum/certo/sim”",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio limpo e mais leve que Carlos, ritmo metódico, pausas curtas; “hum/certo/sim”"
+    },
+    {
+      "id": "tecnica_laboratorio",
+      "name": "Técnica",
+      "brief": "Médio-grave claro e pragmático, respostas econômicas; “sim/isso/uhum”",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave claro e pragmático, respostas econômicas; “sim/isso/uhum”"
+    },
+    {
+      "id": "exp_lia",
+      "name": "Lia estudante",
+      "brief": "Médio-agudo macio, leve ar, fraseado coloquial e reflexão audível; “hum/ah/aham”",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, leve ar, fraseado coloquial e reflexão audível; “hum/ah/aham”"
+    },
+    {
+      "id": "ticket_rodrigo",
+      "name": "Rodrigo",
+      "brief": "Médio-grave seco, ritmo objetivo, entonação acessível; “certo/aham/hum”",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco, ritmo objetivo, entonação acessível; “certo/aham/hum”"
+    },
+    {
+      "id": "ana_solicitante",
+      "name": "Ana",
+      "brief": "Médio claro, finais firmes e pequenos intervalos de dúvida; “hum/sim/ah”",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro, finais firmes e pequenos intervalos de dúvida; “hum/sim/ah”"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "casting__developer_requirements__a",
+      "kind": "voice_design",
+      "character": "developer_requirements",
+      "name": "Emily",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 244685948,
+      "path": "audicao/vozes/developer_requirements/a.wav"
+    },
+    {
+      "id": "casting__developer_requirements__b",
+      "kind": "voice_design",
+      "character": "developer_requirements",
+      "name": "Emily",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 194218191,
+      "path": "audicao/vozes/developer_requirements/b.wav"
+    },
+    {
+      "id": "casting__developer_test__a",
+      "kind": "voice_design",
+      "character": "developer_test",
+      "name": "César",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 181301423,
+      "path": "audicao/vozes/developer_test/a.wav"
+    },
+    {
+      "id": "casting__developer_test__b",
+      "kind": "voice_design",
+      "character": "developer_test",
+      "name": "César",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 101620347,
+      "path": "audicao/vozes/developer_test/b.wav"
+    },
+    {
+      "id": "casting__developer_coding__a",
+      "kind": "voice_design",
+      "character": "developer_coding",
+      "name": "Joseph",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 152427115,
+      "path": "audicao/vozes/developer_coding/a.wav"
+    },
+    {
+      "id": "casting__developer_coding__b",
+      "kind": "voice_design",
+      "character": "developer_coding",
+      "name": "Joseph",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 90925859,
+      "path": "audicao/vozes/developer_coding/b.wav"
+    },
+    {
+      "id": "casting__developer_management__a",
+      "kind": "voice_design",
+      "character": "developer_management",
+      "name": "Robert",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 256389483,
+      "path": "audicao/vozes/developer_management/a.wav"
+    },
+    {
+      "id": "casting__developer_management__b",
+      "kind": "voice_design",
+      "character": "developer_management",
+      "name": "Robert",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 268014287,
+      "path": "audicao/vozes/developer_management/b.wav"
+    },
+    {
+      "id": "casting__developer_ai__a",
+      "kind": "voice_design",
+      "character": "developer_ai",
+      "name": "Lucas",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 7806328,
+      "path": "audicao/vozes/developer_ai/a.wav"
+    },
+    {
+      "id": "casting__developer_ai__b",
+      "kind": "voice_design",
+      "character": "developer_ai",
+      "name": "Lucas",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 197642296,
+      "path": "audicao/vozes/developer_ai/b.wav"
+    },
+    {
+      "id": "casting__developer_quality__a",
+      "kind": "voice_design",
+      "character": "developer_quality",
+      "name": "Daiana",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, foco frontal limpo, firmeza suave e terminações estáveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 222280770,
+      "path": "audicao/vozes/developer_quality/a.wav"
+    },
+    {
+      "id": "casting__developer_quality__b",
+      "kind": "voice_design",
+      "character": "developer_quality",
+      "name": "Daiana",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio, foco frontal limpo, firmeza suave e terminações estáveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 199322442,
+      "path": "audicao/vozes/developer_quality/b.wav"
+    },
+    {
+      "id": "casting__developer_project__a",
+      "kind": "voice_design",
+      "character": "developer_project",
+      "name": "Heitor",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 725367,
+      "path": "audicao/vozes/developer_project/a.wav"
+    },
+    {
+      "id": "casting__developer_project__b",
+      "kind": "voice_design",
+      "character": "developer_project",
+      "name": "Heitor",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 133834275,
+      "path": "audicao/vozes/developer_project/b.wav"
+    },
+    {
+      "id": "casting__developer_security__a",
+      "kind": "voice_design",
+      "character": "developer_security",
+      "name": "Mateus",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 107288254,
+      "path": "audicao/vozes/developer_security/a.wav"
+    },
+    {
+      "id": "casting__developer_security__b",
+      "kind": "voice_design",
+      "character": "developer_security",
+      "name": "Mateus",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 244283865,
+      "path": "audicao/vozes/developer_security/b.wav"
+    },
+    {
+      "id": "casting__doutora_1__a",
+      "kind": "voice_design",
+      "character": "doutora_1",
+      "name": "Dra. Michelle",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 78513549,
+      "path": "audicao/vozes/doutora_1/a.wav"
+    },
+    {
+      "id": "casting__doutora_1__b",
+      "kind": "voice_design",
+      "character": "doutora_1",
+      "name": "Dra. Michelle",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 108268883,
+      "path": "audicao/vozes/doutora_1/b.wav"
+    },
+    {
+      "id": "casting__doutora_2__a",
+      "kind": "voice_design",
+      "character": "doutora_2",
+      "name": "Dra. Nathalia",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 221821009,
+      "path": "audicao/vozes/doutora_2/a.wav"
+    },
+    {
+      "id": "casting__doutora_2__b",
+      "kind": "voice_design",
+      "character": "doutora_2",
+      "name": "Dra. Nathalia",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 198304515,
+      "path": "audicao/vozes/doutora_2/b.wav"
+    },
+    {
+      "id": "casting__saude_npc_recepcao__a",
+      "kind": "voice_design",
+      "character": "saude_npc_recepcao",
+      "name": "Sônia",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 46505592,
+      "path": "audicao/vozes/saude_npc_recepcao/a.wav"
+    },
+    {
+      "id": "casting__saude_npc_recepcao__b",
+      "kind": "voice_design",
+      "character": "saude_npc_recepcao",
+      "name": "Sônia",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 94202250,
+      "path": "audicao/vozes/saude_npc_recepcao/b.wav"
+    },
+    {
+      "id": "casting__saude_npc_ivo__a",
+      "kind": "voice_design",
+      "character": "saude_npc_ivo",
+      "name": "Seu Ivo",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave redondo e macio, ritmo pausado com articulação natural",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 104696209,
+      "path": "audicao/vozes/saude_npc_ivo/a.wav"
+    },
+    {
+      "id": "casting__saude_npc_ivo__b",
+      "kind": "voice_design",
+      "character": "saude_npc_ivo",
+      "name": "Seu Ivo",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave redondo e macio, ritmo pausado com articulação natural",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 55000263,
+      "path": "audicao/vozes/saude_npc_ivo/b.wav"
+    },
+    {
+      "id": "casting__saude_npc_celia__a",
+      "kind": "voice_design",
+      "character": "saude_npc_celia",
+      "name": "Dona Célia",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio claro e sonoro, presença direta e final de frase firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 116557218,
+      "path": "audicao/vozes/saude_npc_celia/a.wav"
+    },
+    {
+      "id": "casting__saude_npc_celia__b",
+      "kind": "voice_design",
+      "character": "saude_npc_celia",
+      "name": "Dona Célia",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio claro e sonoro, presença direta e final de frase firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 91980036,
+      "path": "audicao/vozes/saude_npc_celia/b.wav"
+    },
+    {
+      "id": "casting__st_mentora__a",
+      "kind": "voice_design",
+      "character": "st_mentora",
+      "name": "Tainá",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente granulado, quente, fala ágil e expressiva",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 58079516,
+      "path": "audicao/vozes/st_mentora/a.wav"
+    },
+    {
+      "id": "casting__st_mentora__b",
+      "kind": "voice_design",
+      "character": "st_mentora",
+      "name": "Tainá",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente granulado, quente, fala ágil e expressiva",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 190397486,
+      "path": "audicao/vozes/st_mentora/b.wav"
+    },
+    {
+      "id": "casting__st_techlead__a",
+      "kind": "voice_design",
+      "character": "st_techlead",
+      "name": "Otávio",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco e econômico, pausas curtas, pouca variação de volume",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 237807056,
+      "path": "audicao/vozes/st_techlead/a.wav"
+    },
+    {
+      "id": "casting__st_techlead__b",
+      "kind": "voice_design",
+      "character": "st_techlead",
+      "name": "Otávio",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco e econômico, pausas curtas, pouca variação de volume",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 98341341,
+      "path": "audicao/vozes/st_techlead/b.wav"
+    },
+    {
+      "id": "casting__st_mobile__a",
+      "kind": "voice_design",
+      "character": "st_mobile",
+      "name": "Davi",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 39507299,
+      "path": "audicao/vozes/st_mobile/a.wav"
+    },
+    {
+      "id": "casting__st_mobile__b",
+      "kind": "voice_design",
+      "character": "st_mobile",
+      "name": "Davi",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 265636059,
+      "path": "audicao/vozes/st_mobile/b.wav"
+    },
+    {
+      "id": "casting__st_qualidade__a",
+      "kind": "voice_design",
+      "character": "st_qualidade",
+      "name": "Lorena",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio brilhante, consoantes definidas, cadência rápida e limpa",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 91517163,
+      "path": "audicao/vozes/st_qualidade/a.wav"
+    },
+    {
+      "id": "casting__st_qualidade__b",
+      "kind": "voice_design",
+      "character": "st_qualidade",
+      "name": "Lorena",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio brilhante, consoantes definidas, cadência rápida e limpa",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 84615975,
+      "path": "audicao/vozes/st_qualidade/b.wav"
+    },
+    {
+      "id": "casting__st_ceo__a",
+      "kind": "voice_design",
+      "character": "st_ceo",
+      "name": "Vinícius",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 216073194,
+      "path": "audicao/vozes/st_ceo/a.wav"
+    },
+    {
+      "id": "casting__st_ceo__b",
+      "kind": "voice_design",
+      "character": "st_ceo",
+      "name": "Vinícius",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 73394825,
+      "path": "audicao/vozes/st_ceo/b.wav"
+    },
+    {
+      "id": "casting__st_estudante__a",
+      "kind": "voice_design",
+      "character": "st_estudante",
+      "name": "Bia",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 103324869,
+      "path": "audicao/vozes/st_estudante/a.wav"
+    },
+    {
+      "id": "casting__st_estudante__b",
+      "kind": "voice_design",
+      "character": "st_estudante",
+      "name": "Bia",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 107806360,
+      "path": "audicao/vozes/st_estudante/b.wav"
+    },
+    {
+      "id": "casting__st_npc_joana__a",
+      "kind": "voice_design",
+      "character": "st_npc_joana",
+      "name": "Joana",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave limpo e aveludado, ritmo estável e escuta presente",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 155480184,
+      "path": "audicao/vozes/st_npc_joana/a.wav"
+    },
+    {
+      "id": "casting__st_npc_joana__b",
+      "kind": "voice_design",
+      "character": "st_npc_joana",
+      "name": "Joana",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave limpo e aveludado, ritmo estável e escuta presente",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 157589993,
+      "path": "audicao/vozes/st_npc_joana/b.wav"
+    },
+    {
+      "id": "casting__st_npc_rayane__a",
+      "kind": "voice_design",
+      "character": "st_npc_rayane",
+      "name": "Rayane",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 246214688,
+      "path": "audicao/vozes/st_npc_rayane/a.wav"
+    },
+    {
+      "id": "casting__st_npc_rayane__b",
+      "kind": "voice_design",
+      "character": "st_npc_rayane",
+      "name": "Rayane",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 10414831,
+      "path": "audicao/vozes/st_npc_rayane/b.wav"
+    },
+    {
+      "id": "casting__st_npc_italo__a",
+      "kind": "voice_design",
+      "character": "st_npc_italo",
+      "name": "Ítalo",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 41822643,
+      "path": "audicao/vozes/st_npc_italo/a.wav"
+    },
+    {
+      "id": "casting__st_npc_italo__b",
+      "kind": "voice_design",
+      "character": "st_npc_italo",
+      "name": "Ítalo",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 184533483,
+      "path": "audicao/vozes/st_npc_italo/b.wav"
+    },
+    {
+      "id": "casting__co_mentora__a",
+      "kind": "voice_design",
+      "character": "co_mentora",
+      "name": "Valéria",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 126172667,
+      "path": "audicao/vozes/co_mentora/a.wav"
+    },
+    {
+      "id": "casting__co_mentora__b",
+      "kind": "voice_design",
+      "character": "co_mentora",
+      "name": "Valéria",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 244905003,
+      "path": "audicao/vozes/co_mentora/b.wav"
+    },
+    {
+      "id": "casting__co_legado__a",
+      "kind": "voice_design",
+      "character": "co_legado",
+      "name": "Jorge",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 199331450,
+      "path": "audicao/vozes/co_legado/a.wav"
+    },
+    {
+      "id": "casting__co_legado__b",
+      "kind": "voice_design",
+      "character": "co_legado",
+      "name": "Jorge",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 229693440,
+      "path": "audicao/vozes/co_legado/b.wav"
+    },
+    {
+      "id": "casting__co_dev__a",
+      "kind": "voice_design",
+      "character": "co_dev",
+      "name": "Kauã",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e frontal, ritmo vivo, finais abertos",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 70881723,
+      "path": "audicao/vozes/co_dev/a.wav"
+    },
+    {
+      "id": "casting__co_dev__b",
+      "kind": "voice_design",
+      "character": "co_dev",
+      "name": "Kauã",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e frontal, ritmo vivo, finais abertos",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 244678932,
+      "path": "audicao/vozes/co_dev/b.wav"
+    },
+    {
+      "id": "casting__co_qualidade__a",
+      "kind": "voice_design",
+      "character": "co_qualidade",
+      "name": "Ingrid",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 84016738,
+      "path": "audicao/vozes/co_qualidade/a.wav"
+    },
+    {
+      "id": "casting__co_qualidade__b",
+      "kind": "voice_design",
+      "character": "co_qualidade",
+      "name": "Ingrid",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 160195758,
+      "path": "audicao/vozes/co_qualidade/b.wav"
+    },
+    {
+      "id": "casting__co_supervisora__a",
+      "kind": "voice_design",
+      "character": "co_supervisora",
+      "name": "Rosângela",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 192117288,
+      "path": "audicao/vozes/co_supervisora/a.wav"
+    },
+    {
+      "id": "casting__co_supervisora__b",
+      "kind": "voice_design",
+      "character": "co_supervisora",
+      "name": "Rosângela",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 104279393,
+      "path": "audicao/vozes/co_supervisora/b.wav"
+    },
+    {
+      "id": "casting__co_solicitante__a",
+      "kind": "voice_design",
+      "character": "co_solicitante",
+      "name": "Edson",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente rouco e frontal, ritmo coloquial direto",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 220947835,
+      "path": "audicao/vozes/co_solicitante/a.wav"
+    },
+    {
+      "id": "casting__co_solicitante__b",
+      "kind": "voice_design",
+      "character": "co_solicitante",
+      "name": "Edson",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio levemente rouco e frontal, ritmo coloquial direto",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 173638026,
+      "path": "audicao/vozes/co_solicitante/b.wav"
+    },
+    {
+      "id": "casting__npc_roommate__a",
+      "kind": "voice_design",
+      "character": "npc_roommate",
+      "name": "Colega de República",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 79540794,
+      "path": "audicao/vozes/npc_roommate/a.wav"
+    },
+    {
+      "id": "casting__npc_roommate__b",
+      "kind": "voice_design",
+      "character": "npc_roommate",
+      "name": "Colega de República",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 126920935,
+      "path": "audicao/vozes/npc_roommate/b.wav"
+    },
+    {
+      "id": "casting__joice__a",
+      "kind": "voice_design",
+      "character": "joice",
+      "name": "Joice",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 57648357,
+      "path": "audicao/vozes/joice/a.wav"
+    },
+    {
+      "id": "casting__joice__b",
+      "kind": "voice_design",
+      "character": "joice",
+      "name": "Joice",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 135247568,
+      "path": "audicao/vozes/joice/b.wav"
+    },
+    {
+      "id": "casting__favor_helena__a",
+      "kind": "voice_design",
+      "character": "favor_helena",
+      "name": "Helena Duarte",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 19980590,
+      "path": "audicao/vozes/favor_helena/a.wav"
+    },
+    {
+      "id": "casting__favor_helena__b",
+      "kind": "voice_design",
+      "character": "favor_helena",
+      "name": "Helena Duarte",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 220838082,
+      "path": "audicao/vozes/favor_helena/b.wav"
+    },
+    {
+      "id": "casting__favor_nara__a",
+      "kind": "voice_design",
+      "character": "favor_nara",
+      "name": "Nara",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 154669795,
+      "path": "audicao/vozes/favor_nara/a.wav"
+    },
+    {
+      "id": "casting__favor_nara__b",
+      "kind": "voice_design",
+      "character": "favor_nara",
+      "name": "Nara",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 80897033,
+      "path": "audicao/vozes/favor_nara/b.wav"
+    },
+    {
+      "id": "casting__favor_sergio__a",
+      "kind": "voice_design",
+      "character": "favor_sergio",
+      "name": "Sérgio",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 130111546,
+      "path": "audicao/vozes/favor_sergio/a.wav"
+    },
+    {
+      "id": "casting__favor_sergio__b",
+      "kind": "voice_design",
+      "character": "favor_sergio",
+      "name": "Sérgio",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 35498272,
+      "path": "audicao/vozes/favor_sergio/b.wav"
+    },
+    {
+      "id": "casting__favor_malu__a",
+      "kind": "voice_design",
+      "character": "favor_malu",
+      "name": "Malu",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 84841294,
+      "path": "audicao/vozes/favor_malu/a.wav"
+    },
+    {
+      "id": "casting__favor_malu__b",
+      "kind": "voice_design",
+      "character": "favor_malu",
+      "name": "Malu",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 154247725,
+      "path": "audicao/vozes/favor_malu/b.wav"
+    },
+    {
+      "id": "casting__favor_aline__a",
+      "kind": "voice_design",
+      "character": "favor_aline",
+      "name": "Aline",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 48975430,
+      "path": "audicao/vozes/favor_aline/a.wav"
+    },
+    {
+      "id": "casting__favor_aline__b",
+      "kind": "voice_design",
+      "character": "favor_aline",
+      "name": "Aline",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 244854260,
+      "path": "audicao/vozes/favor_aline/b.wav"
+    },
+    {
+      "id": "casting__favor_bento__a",
+      "kind": "voice_design",
+      "character": "favor_bento",
+      "name": "Bento",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave redondo e suave, humor seco discreto e pausas confortáveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 134079719,
+      "path": "audicao/vozes/favor_bento/a.wav"
+    },
+    {
+      "id": "casting__favor_bento__b",
+      "kind": "voice_design",
+      "character": "favor_bento",
+      "name": "Bento",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave redondo e suave, humor seco discreto e pausas confortáveis",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 242607541,
+      "path": "audicao/vozes/favor_bento/b.wav"
+    },
+    {
+      "id": "casting__favor_nina__a",
+      "kind": "voice_design",
+      "character": "favor_nina",
+      "name": "Nina",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 249491513,
+      "path": "audicao/vozes/favor_nina/a.wav"
+    },
+    {
+      "id": "casting__favor_nina__b",
+      "kind": "voice_design",
+      "character": "favor_nina",
+      "name": "Nina",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 3527298,
+      "path": "audicao/vozes/favor_nina/b.wav"
+    },
+    {
+      "id": "casting__favor_nair__a",
+      "kind": "voice_design",
+      "character": "favor_nair",
+      "name": "Dona Nair",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 165340728,
+      "path": "audicao/vozes/favor_nair/a.wav"
+    },
+    {
+      "id": "casting__favor_nair__b",
+      "kind": "voice_design",
+      "character": "favor_nair",
+      "name": "Dona Nair",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 266354201,
+      "path": "audicao/vozes/favor_nair/b.wav"
+    },
+    {
+      "id": "casting__favor_lia__a",
+      "kind": "voice_design",
+      "character": "favor_lia",
+      "name": "Lia do jantar",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 233200591,
+      "path": "audicao/vozes/favor_lia/a.wav"
+    },
+    {
+      "id": "casting__favor_lia__b",
+      "kind": "voice_design",
+      "character": "favor_lia",
+      "name": "Lia do jantar",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 116988021,
+      "path": "audicao/vozes/favor_lia/b.wav"
+    },
+    {
+      "id": "casting__favor_guto__a",
+      "kind": "voice_design",
+      "character": "favor_guto",
+      "name": "Guto",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 7106417,
+      "path": "audicao/vozes/favor_guto/a.wav"
+    },
+    {
+      "id": "casting__favor_guto__b",
+      "kind": "voice_design",
+      "character": "favor_guto",
+      "name": "Guto",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 15812686,
+      "path": "audicao/vozes/favor_guto/b.wav"
+    },
+    {
+      "id": "casting__favor_celina__a",
+      "kind": "voice_design",
+      "character": "favor_celina",
+      "name": "Celina",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e seco, articulação ágil e presença organizada",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 152607998,
+      "path": "audicao/vozes/favor_celina/a.wav"
+    },
+    {
+      "id": "casting__favor_celina__b",
+      "kind": "voice_design",
+      "character": "favor_celina",
+      "name": "Celina",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro e seco, articulação ágil e presença organizada",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 219009690,
+      "path": "audicao/vozes/favor_celina/b.wav"
+    },
+    {
+      "id": "casting__favor_ademar__a",
+      "kind": "voice_design",
+      "character": "favor_ademar",
+      "name": "Seu Ademar",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave macio com leve grão, cadência lenta e firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 101595847,
+      "path": "audicao/vozes/favor_ademar/a.wav"
+    },
+    {
+      "id": "casting__favor_ademar__b",
+      "kind": "voice_design",
+      "character": "favor_ademar",
+      "name": "Seu Ademar",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Voz madura, grave macio com leve grão, cadência lenta e firme",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 76986830,
+      "path": "audicao/vozes/favor_ademar/b.wav"
+    },
+    {
+      "id": "casting__favor_dora__a",
+      "kind": "voice_design",
+      "character": "favor_dora",
+      "name": "Dora",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, textura franca, ritmo prático e ataques claros",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 225852861,
+      "path": "audicao/vozes/favor_dora/a.wav"
+    },
+    {
+      "id": "casting__favor_dora__b",
+      "kind": "voice_design",
+      "character": "favor_dora",
+      "name": "Dora",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, textura franca, ritmo prático e ataques claros",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 21517454,
+      "path": "audicao/vozes/favor_dora/b.wav"
+    },
+    {
+      "id": "casting__favor_iara__a",
+      "kind": "voice_design",
+      "character": "favor_iara",
+      "name": "Iara",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 112207235,
+      "path": "audicao/vozes/favor_iara/a.wav"
+    },
+    {
+      "id": "casting__favor_iara__b",
+      "kind": "voice_design",
+      "character": "favor_iara",
+      "name": "Iara",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 225147493,
+      "path": "audicao/vozes/favor_iara/b.wav"
+    },
+    {
+      "id": "casting__neusa__a",
+      "kind": "voice_design",
+      "character": "neusa",
+      "name": "Neusa",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 242166983,
+      "path": "audicao/vozes/neusa/a.wav"
+    },
+    {
+      "id": "casting__neusa__b",
+      "kind": "voice_design",
+      "character": "neusa",
+      "name": "Neusa",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 40623112,
+      "path": "audicao/vozes/neusa/b.wav"
+    },
+    {
+      "id": "casting__supervisor_noite__a",
+      "kind": "voice_design",
+      "character": "supervisor_noite",
+      "name": "Supervisor da noite",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 33376772,
+      "path": "audicao/vozes/supervisor_noite/a.wav"
+    },
+    {
+      "id": "casting__supervisor_noite__b",
+      "kind": "voice_design",
+      "character": "supervisor_noite",
+      "name": "Supervisor da noite",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 89455584,
+      "path": "audicao/vozes/supervisor_noite/b.wav"
+    },
+    {
+      "id": "casting__paciente_ambulatorio__a",
+      "kind": "voice_design",
+      "character": "paciente_ambulatorio",
+      "name": "Paciente",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 179612537,
+      "path": "audicao/vozes/paciente_ambulatorio/a.wav"
+    },
+    {
+      "id": "casting__paciente_ambulatorio__b",
+      "kind": "voice_design",
+      "character": "paciente_ambulatorio",
+      "name": "Paciente",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 206582344,
+      "path": "audicao/vozes/paciente_ambulatorio/b.wav"
+    },
+    {
+      "id": "casting__atendente_casarao__a",
+      "kind": "voice_design",
+      "character": "atendente_casarao",
+      "name": "Atendente",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Startup s01",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 179583035,
+      "path": "audicao/vozes/atendente_casarao/a.wav"
+    },
+    {
+      "id": "casting__atendente_casarao__b",
+      "kind": "voice_design",
+      "character": "atendente_casarao",
+      "name": "Atendente",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Intermissão Startup s01",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 156303334,
+      "path": "audicao/vozes/atendente_casarao/b.wav"
+    },
+    {
+      "id": "casting__pessoa_mostra__a",
+      "kind": "voice_design",
+      "character": "pessoa_mostra",
+      "name": "Pessoa no fundo",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 173857970,
+      "path": "audicao/vozes/pessoa_mostra/a.wav"
+    },
+    {
+      "id": "casting__pessoa_mostra__b",
+      "kind": "voice_design",
+      "character": "pessoa_mostra",
+      "name": "Pessoa no fundo",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 20215965,
+      "path": "audicao/vozes/pessoa_mostra/b.wav"
+    },
+    {
+      "id": "casting__visitante_mostra__a",
+      "kind": "voice_design",
+      "character": "visitante_mostra",
+      "name": "Visitante",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra, sem identidade nominal confirmada",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 68026892,
+      "path": "audicao/vozes/visitante_mostra/a.wav"
+    },
+    {
+      "id": "casting__visitante_mostra__b",
+      "kind": "voice_design",
+      "character": "visitante_mostra",
+      "name": "Visitante",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Mostra, sem identidade nominal confirmada",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 123800218,
+      "path": "audicao/vozes/visitante_mostra/b.wav"
+    },
+    {
+      "id": "casting__colega_optativa__a",
+      "kind": "voice_design",
+      "character": "colega_optativa",
+      "name": "Colega da optativa",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Prova; não substituir por colega de uma rota sem evidência da cena",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 46106314,
+      "path": "audicao/vozes/colega_optativa/a.wav"
+    },
+    {
+      "id": "casting__colega_optativa__b",
+      "kind": "voice_design",
+      "character": "colega_optativa",
+      "name": "Colega da optativa",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Prova; não substituir por colega de uma rota sem evidência da cena",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 138573608,
+      "path": "audicao/vozes/colega_optativa/b.wav"
+    },
+    {
+      "id": "casting__pessoa_corredor__a",
+      "kind": "voice_design",
+      "character": "pessoa_corredor",
+      "name": "Pessoa no corredor",
+      "candidate": "a",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Campus pelo avesso",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 117175038,
+      "path": "audicao/vozes/pessoa_corredor/a.wav"
+    },
+    {
+      "id": "casting__pessoa_corredor__b",
+      "kind": "voice_design",
+      "character": "pessoa_corredor",
+      "name": "Pessoa no corredor",
+      "candidate": "b",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Campus pelo avesso",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 124089216,
+      "path": "audicao/vozes/pessoa_corredor/b.wav"
+    },
+    {
+      "id": "casting__sabrina__a",
+      "kind": "voice_design",
+      "character": "sabrina",
+      "name": "Sabrina",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, dicção macia, ritmo estável e curiosidade serena; “uhum/hum/ah/certo”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 134534166,
+      "path": "audicao/vozes/sabrina/a.wav"
+    },
+    {
+      "id": "casting__sabrina__b",
+      "kind": "voice_design",
+      "character": "sabrina",
+      "name": "Sabrina",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio quente, dicção macia, ritmo estável e curiosidade serena; “uhum/hum/ah/certo”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 240412063,
+      "path": "audicao/vozes/sabrina/b.wav"
+    },
+    {
+      "id": "casting__carlos__a",
+      "kind": "voice_design",
+      "character": "carlos",
+      "name": "Carlos",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, grão discreto, ritmo direto; “aham/pois é/hum” e alívio contido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 176892293,
+      "path": "audicao/vozes/carlos/a.wav"
+    },
+    {
+      "id": "casting__carlos__b",
+      "kind": "voice_design",
+      "character": "carlos",
+      "name": "Carlos",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave frontal, grão discreto, ritmo direto; “aham/pois é/hum” e alívio contido",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 14751948,
+      "path": "audicao/vozes/carlos/b.wav"
+    },
+    {
+      "id": "casting__julio__a",
+      "kind": "voice_design",
+      "character": "julio",
+      "name": "Júlio",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio limpo e mais leve que Carlos, ritmo metódico, pausas curtas; “hum/certo/sim”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 119759939,
+      "path": "audicao/vozes/julio/a.wav"
+    },
+    {
+      "id": "casting__julio__b",
+      "kind": "voice_design",
+      "character": "julio",
+      "name": "Júlio",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio limpo e mais leve que Carlos, ritmo metódico, pausas curtas; “hum/certo/sim”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 49595872,
+      "path": "audicao/vozes/julio/b.wav"
+    },
+    {
+      "id": "casting__tecnica_laboratorio__a",
+      "kind": "voice_design",
+      "character": "tecnica_laboratorio",
+      "name": "Técnica",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave claro e pragmático, respostas econômicas; “sim/isso/uhum”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 80974390,
+      "path": "audicao/vozes/tecnica_laboratorio/a.wav"
+    },
+    {
+      "id": "casting__tecnica_laboratorio__b",
+      "kind": "voice_design",
+      "character": "tecnica_laboratorio",
+      "name": "Técnica",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave claro e pragmático, respostas econômicas; “sim/isso/uhum”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 142374932,
+      "path": "audicao/vozes/tecnica_laboratorio/b.wav"
+    },
+    {
+      "id": "casting__exp_lia__a",
+      "kind": "voice_design",
+      "character": "exp_lia",
+      "name": "Lia estudante",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, leve ar, fraseado coloquial e reflexão audível; “hum/ah/aham”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 39762816,
+      "path": "audicao/vozes/exp_lia/a.wav"
+    },
+    {
+      "id": "casting__exp_lia__b",
+      "kind": "voice_design",
+      "character": "exp_lia",
+      "name": "Lia estudante",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-agudo macio, leve ar, fraseado coloquial e reflexão audível; “hum/ah/aham”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 178004655,
+      "path": "audicao/vozes/exp_lia/b.wav"
+    },
+    {
+      "id": "casting__ticket_rodrigo__a",
+      "kind": "voice_design",
+      "character": "ticket_rodrigo",
+      "name": "Rodrigo",
+      "candidate": "a",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco, ritmo objetivo, entonação acessível; “certo/aham/hum”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 58608618,
+      "path": "audicao/vozes/ticket_rodrigo/a.wav"
+    },
+    {
+      "id": "casting__ticket_rodrigo__b",
+      "kind": "voice_design",
+      "character": "ticket_rodrigo",
+      "name": "Rodrigo",
+      "candidate": "b",
+      "prompt": "Voz masculina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio-grave seco, ritmo objetivo, entonação acessível; “certo/aham/hum”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 140863910,
+      "path": "audicao/vozes/ticket_rodrigo/b.wav"
+    },
+    {
+      "id": "casting__ana_solicitante__a",
+      "kind": "voice_design",
+      "character": "ana_solicitante",
+      "name": "Ana",
+      "candidate": "a",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro, finais firmes e pequenos intervalos de dúvida; “hum/sim/ah”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 172698389,
+      "path": "audicao/vozes/ana_solicitante/a.wav"
+    },
+    {
+      "id": "casting__ana_solicitante__b",
+      "kind": "voice_design",
+      "character": "ana_solicitante",
+      "name": "Ana",
+      "candidate": "b",
+      "prompt": "Voz feminina adulta. Português brasileiro conversacional, natural e próximo. Gravação limpa e seca, sem música. Médio claro, finais firmes e pequenos intervalos de dúvida; “hum/sim/ah”",
+      "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
+      "seed": 81215959,
+      "path": "audicao/vozes/ana_solicitante/b.wav"
+    },
+    {
+      "id": "music__menu",
+      "kind": "music",
+      "prompt": "Welcoming main theme, warm electric piano and gentle acoustic guitar, intimate Brazilian contemporary visual novel, 82 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 191549611,
+      "loop": true,
+      "path": "entrega/music/menu.ogg"
+    },
+    {
+      "id": "music__casa",
+      "kind": "music",
+      "prompt": "Curious morning at home, electric piano, fingerpicked acoustic guitar, gentle warm bass, 82 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 18898577,
+      "loop": true,
+      "path": "entrega/music/casa.ogg"
+    },
+    {
+      "id": "music__republica",
+      "kind": "music",
+      "prompt": "Friendly shared kitchen, soft rounded bass, restrained organic percussion, acoustic guitar, 88 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 210879402,
+      "loop": true,
+      "path": "entrega/music/republica.ogg"
+    },
+    {
+      "id": "music__cidade",
+      "kind": "music",
+      "prompt": "Light city exploration, airy plucks, warm electric piano, gentle walking pulse, 92 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 68511420,
+      "loop": true,
+      "path": "entrega/music/cidade.ogg"
+    },
+    {
+      "id": "music__onibus",
+      "kind": "music",
+      "prompt": "Gentle travel motif, rounded electric piano, soft regular pulse, muted bass, 90 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 179096349,
+      "loop": true,
+      "path": "entrega/music/onibus.ogg"
+    },
+    {
+      "id": "music__metro",
+      "kind": "music",
+      "prompt": "Travel motif with light mallet textures and smooth synthesizer, steady restrained rhythm, 92 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 56884794,
+      "loop": true,
+      "path": "entrega/music/metro.ogg"
+    },
+    {
+      "id": "music__campus",
+      "kind": "music",
+      "prompt": "Curious university campus social theme, guitar, warm keys, light percussion, 94 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 4904467,
+      "loop": true,
+      "path": "entrega/music/campus.ogg"
+    },
+    {
+      "id": "music__estudo",
+      "kind": "music",
+      "prompt": "Sparse thoughtful study music, electric piano, delicate plucks, minimal percussion, 74 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 203948359,
+      "loop": true,
+      "path": "entrega/music/estudo.ogg"
+    },
+    {
+      "id": "music__refeitorio",
+      "kind": "music",
+      "prompt": "Friendly cafeteria background, acoustic bass, muted guitar, light brushes, 90 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 30680005,
+      "loop": true,
+      "path": "entrega/music/refeitorio.ogg"
+    },
+    {
+      "id": "music__saude_escritorio",
+      "kind": "music",
+      "prompt": "Focused collaborative software team, ByeByeFumo motif, electric piano and restrained organic pulse, 86 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 115287877,
+      "loop": true,
+      "path": "entrega/music/saude_escritorio.ogg"
+    },
+    {
+      "id": "music__ambulatorio",
+      "kind": "music",
+      "prompt": "Calm respectful clinic conversation, sparse warm piano, soft sustained textures, 72 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 111893839,
+      "loop": true,
+      "path": "entrega/music/ambulatorio.ogg"
+    },
+    {
+      "id": "music__startup",
+      "kind": "music",
+      "prompt": "GranaGo team motif, light synthesizer plucks, rounded bass, youthful restrained groove, 102 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 212890047,
+      "loop": true,
+      "path": "entrega/music/startup.ogg"
+    },
+    {
+      "id": "music__terraco",
+      "kind": "music",
+      "prompt": "Airy reflective rooftop variation, light synthesizer and warm keys, relaxed bass, 82 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 26523423,
+      "loop": true,
+      "path": "entrega/music/terraco.ogg"
+    },
+    {
+      "id": "music__corporativo",
+      "kind": "music",
+      "prompt": "Compasso team motif, precise soft plucks, dry restrained percussion, regular reassuring groove, 92 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 219253785,
+      "loop": true,
+      "path": "entrega/music/corporativo.ogg"
+    },
+    {
+      "id": "music__cab",
+      "kind": "music",
+      "prompt": "Quiet decision meeting, sparse plucks and muted keys, mild thoughtful tension, not ominous, 78 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 84867122,
+      "loop": true,
+      "path": "entrega/music/cab.ogg"
+    },
+    {
+      "id": "music__arquivo",
+      "kind": "music",
+      "prompt": "Quiet archive reflection, sparse soft piano, muted wooden plucks, long space between phrases, 70 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 52357684,
+      "loop": true,
+      "path": "entrega/music/arquivo.ogg"
+    },
+    {
+      "id": "music__servidores",
+      "kind": "music",
+      "prompt": "Very subtle calm electronic drone, warm stable tone, barely audible movement, no alarm, no dramatic suspense, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 247728520,
+      "loop": true,
+      "path": "entrega/music/servidores.ogg"
+    },
+    {
+      "id": "music__cafe",
+      "kind": "music",
+      "prompt": "Friendly coffee break, warm electric piano, acoustic bass, soft brushes, 88 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 210094058,
+      "loop": true,
+      "path": "entrega/music/cafe.ogg"
+    },
+    {
+      "id": "music__orla_parque",
+      "kind": "music",
+      "prompt": "Airy waterfront park theme, fingerpicked guitar, soft synthesizer, relaxed breathing room, 84 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 23491327,
+      "loop": true,
+      "path": "entrega/music/orla_parque.ogg"
+    },
+    {
+      "id": "music__joice",
+      "kind": "music",
+      "prompt": "Warm curious creative character motif, acoustic guitar and electric piano, spaced notes, friendly not romantic, 80 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 98322976,
+      "loop": true,
+      "path": "entrega/music/joice.ogg"
+    },
+    {
+      "id": "music__jardim",
+      "kind": "music",
+      "prompt": "Quiet small garden variation, very sparse guitar harmonics and warm keys, calm intimate mood, 72 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 128641650,
+      "loop": true,
+      "path": "entrega/music/jardim.ogg"
+    },
+    {
+      "id": "music__galeria",
+      "kind": "music",
+      "prompt": "Thoughtful small art gallery theme, delicate plucks, mellow electric piano and rounded bass, 84 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 263925250,
+      "loop": true,
+      "path": "entrega/music/galeria.ogg"
+    },
+    {
+      "id": "music__feira",
+      "kind": "music",
+      "prompt": "Friendly neighborhood reuse fair, light organic rhythm, warm guitar and bass, 94 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 221770279,
+      "loop": true,
+      "path": "entrega/music/feira.ogg"
+    },
+    {
+      "id": "music__cineclube",
+      "kind": "music",
+      "prompt": "Curious community film club preparation, muted piano and light mallets, small gentle pulse, 84 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 150929930,
+      "loop": true,
+      "path": "entrega/music/cineclube.ogg"
+    },
+    {
+      "id": "music__varal",
+      "kind": "music",
+      "prompt": "Gentle creative improvisation after rain, delicate electric piano, warm guitar, softly evolving harmony, 78 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 267844541,
+      "loop": true,
+      "path": "entrega/music/varal.ogg"
+    },
+    {
+      "id": "music__academia",
+      "kind": "music",
+      "prompt": "Welcoming accessible movement studio, restrained light pulse, soft bass and warm synth, no aggressive workout sound, 96 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 140672547,
+      "loop": true,
+      "path": "entrega/music/academia.ogg"
+    },
+    {
+      "id": "music__pontes",
+      "kind": "music",
+      "prompt": "Friendly community making workshop, warm wood plucks, guitar and light organic rhythm, respectful everyday mood, 90 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 7494184,
+      "loop": true,
+      "path": "entrega/music/pontes.ogg"
+    },
+    {
+      "id": "music__patio_animal",
+      "kind": "music",
+      "prompt": "Calm neighborhood animal courtyard, sparse soft acoustic guitar and warm keys, gentle everyday mood, 76 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 89452870,
+      "loop": true,
+      "path": "entrega/music/patio_animal.ogg"
+    },
+    {
+      "id": "music__casa_noite",
+      "kind": "music",
+      "prompt": "Night home reflection, very sparse electric piano, long warm notes, no percussion, 66 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 64654619,
+      "loop": true,
+      "path": "entrega/music/casa_noite.ogg"
+    },
+    {
+      "id": "music__joice_noite",
+      "kind": "music",
+      "prompt": "Warm creative character motif at night, sparse guitar and electric piano, intimate not romantic, 68 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 242608641,
+      "loop": true,
+      "path": "entrega/music/joice_noite.ogg"
+    },
+    {
+      "id": "music__joice_chuva",
+      "kind": "music",
+      "prompt": "Creative character motif on a rainy afternoon, warm electric piano and soft guitar, quiet space, no rain sound, 74 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 154267101,
+      "loop": true,
+      "path": "entrega/music/joice_chuva.ogg"
+    },
+    {
+      "id": "music__campus_noite",
+      "kind": "music",
+      "prompt": "Quiet evening study gathering, warm plucks and soft piano, gentle unhurried pulse, 76 BPM, instrumental background music, sparse arrangement, no vocals, no choir, no spoken words, no dramatic climax",
+      "seconds": 64,
+      "bpm": 84,
+      "seed": 49736271,
+      "loop": true,
+      "path": "entrega/music/campus_noite.ogg"
+    },
+    {
+      "id": "ambience__menu",
+      "kind": "ambience",
+      "prompt": "Very quiet airy room tone, subtle warm ventilation, no identifiable events, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 128174969,
+      "loop": true,
+      "path": "entrega/ambience/menu.ogg"
+    },
+    {
+      "id": "ambience__casa",
+      "kind": "ambience",
+      "prompt": "Quiet bedroom morning, distant urban neighborhood through a closed window, a few distant birds, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 92832993,
+      "loop": true,
+      "path": "entrega/ambience/casa.ogg"
+    },
+    {
+      "id": "ambience__republica",
+      "kind": "ambience",
+      "prompt": "Shared residential kitchen room tone, faint distant conversation murmur and soft ventilation, no close clattering, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 165135169,
+      "loop": true,
+      "path": "entrega/ambience/republica.ogg"
+    },
+    {
+      "id": "ambience__cidade",
+      "kind": "ambience",
+      "prompt": "Distant daytime city traffic and gentle breeze, steady quiet urban ambience, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 98833407,
+      "loop": true,
+      "path": "entrega/ambience/cidade.ogg"
+    },
+    {
+      "id": "ambience__onibus",
+      "kind": "ambience",
+      "prompt": "Inside a moving city bus, soft continuous engine rumble and filtered distant traffic, no close voices, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 74696021,
+      "loop": true,
+      "path": "entrega/ambience/onibus.ogg"
+    },
+    {
+      "id": "ambience__metro",
+      "kind": "ambience",
+      "prompt": "Inside a moving metro train, smooth continuous rail rolling and quiet carriage ventilation, no station announcements, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 222864523,
+      "loop": true,
+      "path": "entrega/ambience/metro.ogg"
+    },
+    {
+      "id": "ambience__campus",
+      "kind": "ambience",
+      "prompt": "University courtyard, light wind in trees and distant indistinct students, peaceful daytime ambience, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 112886832,
+      "loop": true,
+      "path": "entrega/ambience/campus.ogg"
+    },
+    {
+      "id": "ambience__estudo",
+      "kind": "ambience",
+      "prompt": "Quiet study room with soft ventilation, distant occasional page movement, no clear voices, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 125057478,
+      "loop": true,
+      "path": "entrega/ambience/estudo.ogg"
+    },
+    {
+      "id": "ambience__refeitorio",
+      "kind": "ambience",
+      "prompt": "University cafeteria distant crowd murmur, subtle distant trays and cutlery, no foreground events, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 253085277,
+      "loop": true,
+      "path": "entrega/ambience/refeitorio.ogg"
+    },
+    {
+      "id": "ambience__saude_escritorio",
+      "kind": "ambience",
+      "prompt": "Quiet software office room tone, soft air conditioning and distant subtle keyboard activity, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 129559160,
+      "loop": true,
+      "path": "entrega/ambience/saude_escritorio.ogg"
+    },
+    {
+      "id": "ambience__ambulatorio",
+      "kind": "ambience",
+      "prompt": "Quiet clinic reception room tone, soft ventilation and very distant indistinct movement, no medical alarms, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 53801570,
+      "loop": true,
+      "path": "entrega/ambience/ambulatorio.ogg"
+    },
+    {
+      "id": "ambience__startup",
+      "kind": "ambience",
+      "prompt": "Small collaborative coworking office, soft room tone, distant indistinct conversation, no phones ringing, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 227108025,
+      "loop": true,
+      "path": "entrega/ambience/startup.ogg"
+    },
+    {
+      "id": "ambience__terraco",
+      "kind": "ambience",
+      "prompt": "Rooftop terrace, gentle breeze and distant city below, no strong gusts, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 161128858,
+      "loop": true,
+      "path": "entrega/ambience/terraco.ogg"
+    },
+    {
+      "id": "ambience__corporativo",
+      "kind": "ambience",
+      "prompt": "Quiet customer support office, steady room ventilation, distant subdued work activity, no ringing phones, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 47477710,
+      "loop": true,
+      "path": "entrega/ambience/corporativo.ogg"
+    },
+    {
+      "id": "ambience__cab",
+      "kind": "ambience",
+      "prompt": "Closed quiet meeting room, gentle ventilation, still room tone, no voices, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 202097131,
+      "loop": true,
+      "path": "entrega/ambience/cab.ogg"
+    },
+    {
+      "id": "ambience__arquivo",
+      "kind": "ambience",
+      "prompt": "Quiet paper archive room, soft indoor air tone, very faint distant building ambience, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 218694235,
+      "loop": true,
+      "path": "entrega/ambience/arquivo.ogg"
+    },
+    {
+      "id": "ambience__servidores",
+      "kind": "ambience",
+      "prompt": "Small server room steady soft fans and low electrical hum, no beeps or warning alarms, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 30502156,
+      "loop": true,
+      "path": "entrega/ambience/servidores.ogg"
+    },
+    {
+      "id": "ambience__cafe",
+      "kind": "ambience",
+      "prompt": "Small cafe distant quiet conversation and faint coffee machine in the background, no close events, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 215235299,
+      "loop": true,
+      "path": "entrega/ambience/cafe.ogg"
+    },
+    {
+      "id": "ambience__orla_parque",
+      "kind": "ambience",
+      "prompt": "Quiet waterfront park, gentle small waves, wind in leaves, distant city, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 100441808,
+      "loop": true,
+      "path": "entrega/ambience/orla_parque.ogg"
+    },
+    {
+      "id": "ambience__joice",
+      "kind": "ambience",
+      "prompt": "Quiet creative home room, distant neighborhood through a window, soft still indoor ambience, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 6713413,
+      "loop": true,
+      "path": "entrega/ambience/joice.ogg"
+    },
+    {
+      "id": "ambience__jardim",
+      "kind": "ambience",
+      "prompt": "Small quiet residential garden, leaves moving in light breeze, distant city, no animal calls, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 146043238,
+      "loop": true,
+      "path": "entrega/ambience/jardim.ogg"
+    },
+    {
+      "id": "ambience__galeria",
+      "kind": "ambience",
+      "prompt": "Small quiet art gallery, subdued room tone and faint distant visitors, no intelligible speech, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 151797014,
+      "loop": true,
+      "path": "entrega/ambience/galeria.ogg"
+    },
+    {
+      "id": "ambience__feira",
+      "kind": "ambience",
+      "prompt": "Neighborhood outdoor reuse fair, soft distant indistinct voices and footsteps, no shouting or music, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 177742635,
+      "loop": true,
+      "path": "entrega/ambience/feira.ogg"
+    },
+    {
+      "id": "ambience__cineclube",
+      "kind": "ambience",
+      "prompt": "Small empty community auditorium room tone, quiet ventilation, no projector yet, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 175736444,
+      "loop": true,
+      "path": "entrega/ambience/cineclube.ogg"
+    },
+    {
+      "id": "ambience__varal",
+      "kind": "ambience",
+      "prompt": "Gentle rain heard from under a covered porch, soft drops outside, steady shelter ambience, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 175507251,
+      "loop": true,
+      "path": "entrega/ambience/varal.ogg"
+    },
+    {
+      "id": "ambience__academia",
+      "kind": "ambience",
+      "prompt": "Quiet inclusive exercise studio room tone, distant soft movement, no music or close breathing, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 59820447,
+      "loop": true,
+      "path": "entrega/ambience/academia.ogg"
+    },
+    {
+      "id": "ambience__pontes",
+      "kind": "ambience",
+      "prompt": "Residential community courtyard near homes, soft neighborhood life and leaves, no industrial noise, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 147626190,
+      "loop": true,
+      "path": "entrega/ambience/pontes.ogg"
+    },
+    {
+      "id": "ambience__patio_animal",
+      "kind": "ambience",
+      "prompt": "Calm quiet outdoor animal courtyard, gentle breeze and faint residential ambience, no barking, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 196022695,
+      "loop": true,
+      "path": "entrega/ambience/patio_animal.ogg"
+    },
+    {
+      "id": "ambience__casa_noite",
+      "kind": "ambience",
+      "prompt": "Quiet bedroom at night, very distant sparse city traffic, faint night insects outside closed window, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 265609627,
+      "loop": true,
+      "path": "entrega/ambience/casa_noite.ogg"
+    },
+    {
+      "id": "ambience__campus_noite",
+      "kind": "ambience",
+      "prompt": "Quiet university courtyard at night, light breeze and very distant people, no daytime birds, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 72110431,
+      "loop": true,
+      "path": "entrega/ambience/campus_noite.ogg"
+    },
+    {
+      "id": "ambience__cidade_noite",
+      "kind": "ambience",
+      "prompt": "Sparse distant city traffic at night, gentle urban air tone, no sirens, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 118708662,
+      "loop": true,
+      "path": "entrega/ambience/cidade_noite.ogg"
+    },
+    {
+      "id": "ambience__orla_noite",
+      "kind": "ambience",
+      "prompt": "Quiet waterfront at night, gentle waves and breeze, no birds or close voices, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 130615919,
+      "loop": true,
+      "path": "entrega/ambience/orla_noite.ogg"
+    },
+    {
+      "id": "ambience__jardim_noite",
+      "kind": "ambience",
+      "prompt": "Quiet small residential garden at night, faint insects and leaves, no animal calls, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 122947384,
+      "loop": true,
+      "path": "entrega/ambience/jardim_noite.ogg"
+    },
+    {
+      "id": "ambience__pontes_noite",
+      "kind": "ambience",
+      "prompt": "Quiet residential courtyard at night, distant homes and soft breeze, no industrial sound, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 92775989,
+      "loop": true,
+      "path": "entrega/ambience/pontes_noite.ogg"
+    },
+    {
+      "id": "ambience__chuva_janela",
+      "kind": "ambience",
+      "prompt": "Steady gentle rain outside a closed home window, soft filtered raindrops, no thunder, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 107668982,
+      "loop": true,
+      "path": "entrega/ambience/chuva_janela.ogg"
+    },
+    {
+      "id": "ambience__chuva_abrigo",
+      "kind": "ambience",
+      "prompt": "Steady rain outside a covered exhibition shelter, delicate roof drops and distant wet street, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 133814058,
+      "loop": true,
+      "path": "entrega/ambience/chuva_abrigo.ogg"
+    },
+    {
+      "id": "ambience__projector_loop",
+      "kind": "ambience",
+      "prompt": "Quiet continuous small film projector running indoors, smooth mechanical whirr, no clicks or voices, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 40612380,
+      "loop": true,
+      "path": "entrega/ambience/projector_loop.ogg"
+    },
+    {
+      "id": "sfx__alarm_clock__01",
+      "kind": "sfx",
+      "prompt": "A short gentle digital alarm clock beeping, isolated sound, then stops cleanly, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 225859671,
+      "loop": false,
+      "path": "entrega/sfx/alarm_clock_01.wav"
+    },
+    {
+      "id": "sfx__alarm_clock__02",
+      "kind": "sfx",
+      "prompt": "A short gentle digital alarm clock beeping, isolated sound, then stops cleanly, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 20207698,
+      "loop": false,
+      "path": "entrega/sfx/alarm_clock_02.wav"
+    },
+    {
+      "id": "sfx__cloth_handle__01",
+      "kind": "sfx",
+      "prompt": "A soft piece of clothing gently picked up and folded once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 12724792,
+      "loop": false,
+      "path": "entrega/sfx/cloth_handle_01.wav"
+    },
+    {
+      "id": "sfx__cloth_handle__02",
+      "kind": "sfx",
+      "prompt": "A soft piece of clothing gently picked up and folded once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 8820894,
+      "loop": false,
+      "path": "entrega/sfx/cloth_handle_02.wav"
+    },
+    {
+      "id": "sfx__cloth_handle__03",
+      "kind": "sfx",
+      "prompt": "A soft piece of clothing gently picked up and folded once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 251821618,
+      "loop": false,
+      "path": "entrega/sfx/cloth_handle_03.wav"
+    },
+    {
+      "id": "sfx__zipper__01",
+      "kind": "sfx",
+      "prompt": "A small cloth backpack zipper opening once, close dry sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 89402211,
+      "loop": false,
+      "path": "entrega/sfx/zipper_01.wav"
+    },
+    {
+      "id": "sfx__zipper__02",
+      "kind": "sfx",
+      "prompt": "A small cloth backpack zipper opening once, close dry sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 72525712,
+      "loop": false,
+      "path": "entrega/sfx/zipper_02.wav"
+    },
+    {
+      "id": "sfx__paper_handle__01",
+      "kind": "sfx",
+      "prompt": "One paper sheet picked up and softly placed on a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 77666045,
+      "loop": false,
+      "path": "entrega/sfx/paper_handle_01.wav"
+    },
+    {
+      "id": "sfx__paper_handle__02",
+      "kind": "sfx",
+      "prompt": "One paper sheet picked up and softly placed on a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 140978003,
+      "loop": false,
+      "path": "entrega/sfx/paper_handle_02.wav"
+    },
+    {
+      "id": "sfx__paper_handle__03",
+      "kind": "sfx",
+      "prompt": "One paper sheet picked up and softly placed on a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 238536525,
+      "loop": false,
+      "path": "entrega/sfx/paper_handle_03.wav"
+    },
+    {
+      "id": "sfx__page_turn__01",
+      "kind": "sfx",
+      "prompt": "A single page of a paper notebook being turned gently, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 114500967,
+      "loop": false,
+      "path": "entrega/sfx/page_turn_01.wav"
+    },
+    {
+      "id": "sfx__page_turn__02",
+      "kind": "sfx",
+      "prompt": "A single page of a paper notebook being turned gently, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 137393822,
+      "loop": false,
+      "path": "entrega/sfx/page_turn_02.wav"
+    },
+    {
+      "id": "sfx__page_turn__03",
+      "kind": "sfx",
+      "prompt": "A single page of a paper notebook being turned gently, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 83888884,
+      "loop": false,
+      "path": "entrega/sfx/page_turn_03.wav"
+    },
+    {
+      "id": "sfx__card_place__01",
+      "kind": "sfx",
+      "prompt": "A small paper card placed onto a desk once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 34595911,
+      "loop": false,
+      "path": "entrega/sfx/card_place_01.wav"
+    },
+    {
+      "id": "sfx__card_place__02",
+      "kind": "sfx",
+      "prompt": "A small paper card placed onto a desk once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 256813924,
+      "loop": false,
+      "path": "entrega/sfx/card_place_02.wav"
+    },
+    {
+      "id": "sfx__card_place__03",
+      "kind": "sfx",
+      "prompt": "A small paper card placed onto a desk once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 69240352,
+      "loop": false,
+      "path": "entrega/sfx/card_place_03.wav"
+    },
+    {
+      "id": "sfx__paper_clip__01",
+      "kind": "sfx",
+      "prompt": "A small metal paper clip fastening a few sheets once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 22776766,
+      "loop": false,
+      "path": "entrega/sfx/paper_clip_01.wav"
+    },
+    {
+      "id": "sfx__paper_clip__02",
+      "kind": "sfx",
+      "prompt": "A small metal paper clip fastening a few sheets once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 11179232,
+      "loop": false,
+      "path": "entrega/sfx/paper_clip_02.wav"
+    },
+    {
+      "id": "sfx__pen_mark__01",
+      "kind": "sfx",
+      "prompt": "A pen making a brief mark on paper, close dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 125229394,
+      "loop": false,
+      "path": "entrega/sfx/pen_mark_01.wav"
+    },
+    {
+      "id": "sfx__pen_mark__02",
+      "kind": "sfx",
+      "prompt": "A pen making a brief mark on paper, close dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 20071162,
+      "loop": false,
+      "path": "entrega/sfx/pen_mark_02.wav"
+    },
+    {
+      "id": "sfx__pencil__01",
+      "kind": "sfx",
+      "prompt": "A pencil writing a short note on paper, close dry sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 130781316,
+      "loop": false,
+      "path": "entrega/sfx/pencil_01.wav"
+    },
+    {
+      "id": "sfx__pencil__02",
+      "kind": "sfx",
+      "prompt": "A pencil writing a short note on paper, close dry sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 162530496,
+      "loop": false,
+      "path": "entrega/sfx/pencil_02.wav"
+    },
+    {
+      "id": "sfx__laptop_open__01",
+      "kind": "sfx",
+      "prompt": "A laptop lid gently opening, small hinge and soft contact sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 212220104,
+      "loop": false,
+      "path": "entrega/sfx/laptop_open_01.wav"
+    },
+    {
+      "id": "sfx__laptop_open__02",
+      "kind": "sfx",
+      "prompt": "A laptop lid gently opening, small hinge and soft contact sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 165639481,
+      "loop": false,
+      "path": "entrega/sfx/laptop_open_02.wav"
+    },
+    {
+      "id": "sfx__laptop_close__01",
+      "kind": "sfx",
+      "prompt": "A laptop lid gently closing once onto a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 158973957,
+      "loop": false,
+      "path": "entrega/sfx/laptop_close_01.wav"
+    },
+    {
+      "id": "sfx__laptop_close__02",
+      "kind": "sfx",
+      "prompt": "A laptop lid gently closing once onto a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 104106772,
+      "loop": false,
+      "path": "entrega/sfx/laptop_close_02.wav"
+    },
+    {
+      "id": "sfx__mouse_click__01",
+      "kind": "sfx",
+      "prompt": "A single soft physical computer mouse button click, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 173910802,
+      "loop": false,
+      "path": "entrega/sfx/mouse_click_01.wav"
+    },
+    {
+      "id": "sfx__mouse_click__02",
+      "kind": "sfx",
+      "prompt": "A single soft physical computer mouse button click, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 55258484,
+      "loop": false,
+      "path": "entrega/sfx/mouse_click_02.wav"
+    },
+    {
+      "id": "sfx__typing_short__01",
+      "kind": "sfx",
+      "prompt": "A brief few computer keyboard keystrokes, quiet close dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 116561297,
+      "loop": false,
+      "path": "entrega/sfx/typing_short_01.wav"
+    },
+    {
+      "id": "sfx__typing_short__02",
+      "kind": "sfx",
+      "prompt": "A brief few computer keyboard keystrokes, quiet close dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 262770333,
+      "loop": false,
+      "path": "entrega/sfx/typing_short_02.wav"
+    },
+    {
+      "id": "sfx__phone_pick__01",
+      "kind": "sfx",
+      "prompt": "A smartphone gently picked up from a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 130580588,
+      "loop": false,
+      "path": "entrega/sfx/phone_pick_01.wav"
+    },
+    {
+      "id": "sfx__phone_pick__02",
+      "kind": "sfx",
+      "prompt": "A smartphone gently picked up from a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 210581164,
+      "loop": false,
+      "path": "entrega/sfx/phone_pick_02.wav"
+    },
+    {
+      "id": "sfx__cell_vibration__01",
+      "kind": "sfx",
+      "prompt": "A short smartphone vibration buzzing softly on a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 229285886,
+      "loop": false,
+      "path": "entrega/sfx/cell_vibration_01.wav"
+    },
+    {
+      "id": "sfx__cell_vibration__02",
+      "kind": "sfx",
+      "prompt": "A short smartphone vibration buzzing softly on a wooden desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 263609140,
+      "loop": false,
+      "path": "entrega/sfx/cell_vibration_02.wav"
+    },
+    {
+      "id": "sfx__water_bottle__01",
+      "kind": "sfx",
+      "prompt": "A reusable water bottle cap gently unscrewed once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 220922092,
+      "loop": false,
+      "path": "entrega/sfx/water_bottle_01.wav"
+    },
+    {
+      "id": "sfx__water_bottle__02",
+      "kind": "sfx",
+      "prompt": "A reusable water bottle cap gently unscrewed once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 91912022,
+      "loop": false,
+      "path": "entrega/sfx/water_bottle_02.wav"
+    },
+    {
+      "id": "sfx__water_drink__01",
+      "kind": "sfx",
+      "prompt": "A brief quiet sip of water from a bottle, subtle natural sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 203594040,
+      "loop": false,
+      "path": "entrega/sfx/water_drink_01.wav"
+    },
+    {
+      "id": "sfx__water_drink__02",
+      "kind": "sfx",
+      "prompt": "A brief quiet sip of water from a bottle, subtle natural sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 160622318,
+      "loop": false,
+      "path": "entrega/sfx/water_drink_02.wav"
+    },
+    {
+      "id": "sfx__water_fill__01",
+      "kind": "sfx",
+      "prompt": "Water briefly poured into a reusable bottle, then stopping, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 250752768,
+      "loop": false,
+      "path": "entrega/sfx/water_fill_01.wav"
+    },
+    {
+      "id": "sfx__water_fill__02",
+      "kind": "sfx",
+      "prompt": "Water briefly poured into a reusable bottle, then stopping, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 228457529,
+      "loop": false,
+      "path": "entrega/sfx/water_fill_02.wav"
+    },
+    {
+      "id": "sfx__cup_place__01",
+      "kind": "sfx",
+      "prompt": "A ceramic coffee cup gently set on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 234721073,
+      "loop": false,
+      "path": "entrega/sfx/cup_place_01.wav"
+    },
+    {
+      "id": "sfx__cup_place__02",
+      "kind": "sfx",
+      "prompt": "A ceramic coffee cup gently set on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 246727360,
+      "loop": false,
+      "path": "entrega/sfx/cup_place_02.wav"
+    },
+    {
+      "id": "sfx__coffee_pour__01",
+      "kind": "sfx",
+      "prompt": "Coffee briefly poured into a ceramic cup, quiet close sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 141432249,
+      "loop": false,
+      "path": "entrega/sfx/coffee_pour_01.wav"
+    },
+    {
+      "id": "sfx__coffee_pour__02",
+      "kind": "sfx",
+      "prompt": "Coffee briefly poured into a ceramic cup, quiet close sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 196728524,
+      "loop": false,
+      "path": "entrega/sfx/coffee_pour_02.wav"
+    },
+    {
+      "id": "sfx__chair_slide__01",
+      "kind": "sfx",
+      "prompt": "A chair sliding a short distance on indoor tile floor once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 112074811,
+      "loop": false,
+      "path": "entrega/sfx/chair_slide_01.wav"
+    },
+    {
+      "id": "sfx__chair_slide__02",
+      "kind": "sfx",
+      "prompt": "A chair sliding a short distance on indoor tile floor once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 8706517,
+      "loop": false,
+      "path": "entrega/sfx/chair_slide_02.wav"
+    },
+    {
+      "id": "sfx__bench_sit__01",
+      "kind": "sfx",
+      "prompt": "A person gently sitting on a wooden bench, brief soft creak, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 136682006,
+      "loop": false,
+      "path": "entrega/sfx/bench_sit_01.wav"
+    },
+    {
+      "id": "sfx__bench_sit__02",
+      "kind": "sfx",
+      "prompt": "A person gently sitting on a wooden bench, brief soft creak, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 175558683,
+      "loop": false,
+      "path": "entrega/sfx/bench_sit_02.wav"
+    },
+    {
+      "id": "sfx__box_open__01",
+      "kind": "sfx",
+      "prompt": "A small cardboard box opened gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 50182916,
+      "loop": false,
+      "path": "entrega/sfx/box_open_01.wav"
+    },
+    {
+      "id": "sfx__box_open__02",
+      "kind": "sfx",
+      "prompt": "A small cardboard box opened gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 122814756,
+      "loop": false,
+      "path": "entrega/sfx/box_open_02.wav"
+    },
+    {
+      "id": "sfx__box_close__01",
+      "kind": "sfx",
+      "prompt": "A small cardboard box closed gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 264772635,
+      "loop": false,
+      "path": "entrega/sfx/box_close_01.wav"
+    },
+    {
+      "id": "sfx__box_close__02",
+      "kind": "sfx",
+      "prompt": "A small cardboard box closed gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 60921213,
+      "loop": false,
+      "path": "entrega/sfx/box_close_02.wav"
+    },
+    {
+      "id": "sfx__object_place__01",
+      "kind": "sfx",
+      "prompt": "A small ceramic household object carefully placed on a wooden counter, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 87793083,
+      "loop": false,
+      "path": "entrega/sfx/object_place_01.wav"
+    },
+    {
+      "id": "sfx__object_place__02",
+      "kind": "sfx",
+      "prompt": "A small ceramic household object carefully placed on a wooden counter, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 157344120,
+      "loop": false,
+      "path": "entrega/sfx/object_place_02.wav"
+    },
+    {
+      "id": "sfx__sewing_handle__01",
+      "kind": "sfx",
+      "prompt": "A short length of thread and fabric handled gently on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 213951388,
+      "loop": false,
+      "path": "entrega/sfx/sewing_handle_01.wav"
+    },
+    {
+      "id": "sfx__sewing_handle__02",
+      "kind": "sfx",
+      "prompt": "A short length of thread and fabric handled gently on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 182069515,
+      "loop": false,
+      "path": "entrega/sfx/sewing_handle_02.wav"
+    },
+    {
+      "id": "sfx__scissors__01",
+      "kind": "sfx",
+      "prompt": "A small pair of scissors making one clean snip through fabric, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 149204763,
+      "loop": false,
+      "path": "entrega/sfx/scissors_01.wav"
+    },
+    {
+      "id": "sfx__scissors__02",
+      "kind": "sfx",
+      "prompt": "A small pair of scissors making one clean snip through fabric, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 179466287,
+      "loop": false,
+      "path": "entrega/sfx/scissors_02.wav"
+    },
+    {
+      "id": "sfx__pot_lid__01",
+      "kind": "sfx",
+      "prompt": "A cooking pot lid gently lifted and placed on a kitchen counter, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 116037933,
+      "loop": false,
+      "path": "entrega/sfx/pot_lid_01.wav"
+    },
+    {
+      "id": "sfx__pot_lid__02",
+      "kind": "sfx",
+      "prompt": "A cooking pot lid gently lifted and placed on a kitchen counter, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 73295355,
+      "loop": false,
+      "path": "entrega/sfx/pot_lid_02.wav"
+    },
+    {
+      "id": "sfx__cutlery__01",
+      "kind": "sfx",
+      "prompt": "A spoon and fork softly placed on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 182971952,
+      "loop": false,
+      "path": "entrega/sfx/cutlery_01.wav"
+    },
+    {
+      "id": "sfx__cutlery__02",
+      "kind": "sfx",
+      "prompt": "A spoon and fork softly placed on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 215979256,
+      "loop": false,
+      "path": "entrega/sfx/cutlery_02.wav"
+    },
+    {
+      "id": "sfx__plate_place__01",
+      "kind": "sfx",
+      "prompt": "A dinner plate gently placed on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 183709282,
+      "loop": false,
+      "path": "entrega/sfx/plate_place_01.wav"
+    },
+    {
+      "id": "sfx__plate_place__02",
+      "kind": "sfx",
+      "prompt": "A dinner plate gently placed on a table once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 53780568,
+      "loop": false,
+      "path": "entrega/sfx/plate_place_02.wav"
+    },
+    {
+      "id": "sfx__camera_shutter__01",
+      "kind": "sfx",
+      "prompt": "A single discreet camera shutter click, no voice or other events, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 267535559,
+      "loop": false,
+      "path": "entrega/sfx/camera_shutter_01.wav"
+    },
+    {
+      "id": "sfx__camera_shutter__02",
+      "kind": "sfx",
+      "prompt": "A single discreet camera shutter click, no voice or other events, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 17210406,
+      "loop": false,
+      "path": "entrega/sfx/camera_shutter_02.wav"
+    },
+    {
+      "id": "sfx__camera_shutter__03",
+      "kind": "sfx",
+      "prompt": "A single discreet camera shutter click, no voice or other events, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 190357609,
+      "loop": false,
+      "path": "entrega/sfx/camera_shutter_03.wav"
+    },
+    {
+      "id": "sfx__photo_frame__01",
+      "kind": "sfx",
+      "prompt": "A small wooden photo frame gently placed on a table, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 204303661,
+      "loop": false,
+      "path": "entrega/sfx/photo_frame_01.wav"
+    },
+    {
+      "id": "sfx__photo_frame__02",
+      "kind": "sfx",
+      "prompt": "A small wooden photo frame gently placed on a table, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 90116396,
+      "loop": false,
+      "path": "entrega/sfx/photo_frame_02.wav"
+    },
+    {
+      "id": "sfx__zine_open__01",
+      "kind": "sfx",
+      "prompt": "A small printed paper zine opened and one page gently turned, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 206802044,
+      "loop": false,
+      "path": "entrega/sfx/zine_open_01.wav"
+    },
+    {
+      "id": "sfx__zine_open__02",
+      "kind": "sfx",
+      "prompt": "A small printed paper zine opened and one page gently turned, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 232194874,
+      "loop": false,
+      "path": "entrega/sfx/zine_open_02.wav"
+    },
+    {
+      "id": "sfx__clothespin__01",
+      "kind": "sfx",
+      "prompt": "A wooden spring clothespin opening and snapping gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 50625999,
+      "loop": false,
+      "path": "entrega/sfx/clothespin_01.wav"
+    },
+    {
+      "id": "sfx__clothespin__02",
+      "kind": "sfx",
+      "prompt": "A wooden spring clothespin opening and snapping gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 42868363,
+      "loop": false,
+      "path": "entrega/sfx/clothespin_02.wav"
+    },
+    {
+      "id": "sfx__tape_peel__01",
+      "kind": "sfx",
+      "prompt": "A short strip of masking tape slowly peeled off a roll, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 65077205,
+      "loop": false,
+      "path": "entrega/sfx/tape_peel_01.wav"
+    },
+    {
+      "id": "sfx__tape_peel__02",
+      "kind": "sfx",
+      "prompt": "A short strip of masking tape slowly peeled off a roll, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 219537704,
+      "loop": false,
+      "path": "entrega/sfx/tape_peel_02.wav"
+    },
+    {
+      "id": "sfx__projector_start__01",
+      "kind": "sfx",
+      "prompt": "A small film projector motor starting softly and settling to a whirr, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 144143962,
+      "loop": false,
+      "path": "entrega/sfx/projector_start_01.wav"
+    },
+    {
+      "id": "sfx__projector_start__02",
+      "kind": "sfx",
+      "prompt": "A small film projector motor starting softly and settling to a whirr, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 74957660,
+      "loop": false,
+      "path": "entrega/sfx/projector_start_02.wav"
+    },
+    {
+      "id": "sfx__projector_stop__01",
+      "kind": "sfx",
+      "prompt": "A small film projector motor winding down and stopping, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 194732801,
+      "loop": false,
+      "path": "entrega/sfx/projector_stop_01.wav"
+    },
+    {
+      "id": "sfx__projector_stop__02",
+      "kind": "sfx",
+      "prompt": "A small film projector motor winding down and stopping, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 202119252,
+      "loop": false,
+      "path": "entrega/sfx/projector_stop_02.wav"
+    },
+    {
+      "id": "sfx__cable_connect__01",
+      "kind": "sfx",
+      "prompt": "A small low voltage cable plug gently connected, no electrical crackle, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 97254020,
+      "loop": false,
+      "path": "entrega/sfx/cable_connect_01.wav"
+    },
+    {
+      "id": "sfx__cable_connect__02",
+      "kind": "sfx",
+      "prompt": "A small low voltage cable plug gently connected, no electrical crackle, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 181234133,
+      "loop": false,
+      "path": "entrega/sfx/cable_connect_02.wav"
+    },
+    {
+      "id": "sfx__label_handle__01",
+      "kind": "sfx",
+      "prompt": "A paper price tag on a string being gently handled, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 230610237,
+      "loop": false,
+      "path": "entrega/sfx/label_handle_01.wav"
+    },
+    {
+      "id": "sfx__label_handle__02",
+      "kind": "sfx",
+      "prompt": "A paper price tag on a string being gently handled, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 18124682,
+      "loop": false,
+      "path": "entrega/sfx/label_handle_02.wav"
+    },
+    {
+      "id": "sfx__key_turn__01",
+      "kind": "sfx",
+      "prompt": "A small metal key inserted and turned in a door lock once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 37260043,
+      "loop": false,
+      "path": "entrega/sfx/key_turn_01.wav"
+    },
+    {
+      "id": "sfx__key_turn__02",
+      "kind": "sfx",
+      "prompt": "A small metal key inserted and turned in a door lock once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 214196083,
+      "loop": false,
+      "path": "entrega/sfx/key_turn_02.wav"
+    },
+    {
+      "id": "sfx__stamp_soft__01",
+      "kind": "sfx",
+      "prompt": "A rubber stamp gently pressed onto paper once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 153690952,
+      "loop": false,
+      "path": "entrega/sfx/stamp_soft_01.wav"
+    },
+    {
+      "id": "sfx__stamp_soft__02",
+      "kind": "sfx",
+      "prompt": "A rubber stamp gently pressed onto paper once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 157194834,
+      "loop": false,
+      "path": "entrega/sfx/stamp_soft_02.wav"
+    },
+    {
+      "id": "sfx__bowl_place__01",
+      "kind": "sfx",
+      "prompt": "A small ceramic water bowl gently placed on a floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 185301637,
+      "loop": false,
+      "path": "entrega/sfx/bowl_place_01.wav"
+    },
+    {
+      "id": "sfx__bowl_place__02",
+      "kind": "sfx",
+      "prompt": "A small ceramic water bowl gently placed on a floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 111403632,
+      "loop": false,
+      "path": "entrega/sfx/bowl_place_02.wav"
+    },
+    {
+      "id": "sfx__water_bowl__01",
+      "kind": "sfx",
+      "prompt": "Water briefly poured into a small ceramic bowl, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 187742955,
+      "loop": false,
+      "path": "entrega/sfx/water_bowl_01.wav"
+    },
+    {
+      "id": "sfx__water_bowl__02",
+      "kind": "sfx",
+      "prompt": "Water briefly poured into a small ceramic bowl, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 171512862,
+      "loop": false,
+      "path": "entrega/sfx/water_bowl_02.wav"
+    },
+    {
+      "id": "sfx__collar__01",
+      "kind": "sfx",
+      "prompt": "A small dog collar buckle and tag gently jingling once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 159525082,
+      "loop": false,
+      "path": "entrega/sfx/collar_01.wav"
+    },
+    {
+      "id": "sfx__collar__02",
+      "kind": "sfx",
+      "prompt": "A small dog collar buckle and tag gently jingling once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 8888151,
+      "loop": false,
+      "path": "entrega/sfx/collar_02.wav"
+    },
+    {
+      "id": "sfx__paws__01",
+      "kind": "sfx",
+      "prompt": "A few soft dog paw steps on a courtyard floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 30896519,
+      "loop": false,
+      "path": "entrega/sfx/paws_01.wav"
+    },
+    {
+      "id": "sfx__paws__02",
+      "kind": "sfx",
+      "prompt": "A few soft dog paw steps on a courtyard floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 235365254,
+      "loop": false,
+      "path": "entrega/sfx/paws_02.wav"
+    },
+    {
+      "id": "sfx__paws__03",
+      "kind": "sfx",
+      "prompt": "A few soft dog paw steps on a courtyard floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 255562448,
+      "loop": false,
+      "path": "entrega/sfx/paws_03.wav"
+    },
+    {
+      "id": "sfx__walk_sidewalk__01",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry concrete sidewalk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 198926601,
+      "loop": false,
+      "path": "entrega/sfx/walk_sidewalk_01.wav"
+    },
+    {
+      "id": "sfx__walk_sidewalk__02",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry concrete sidewalk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 157023244,
+      "loop": false,
+      "path": "entrega/sfx/walk_sidewalk_02.wav"
+    },
+    {
+      "id": "sfx__walk_sidewalk__03",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry concrete sidewalk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 198134277,
+      "loop": false,
+      "path": "entrega/sfx/walk_sidewalk_03.wav"
+    },
+    {
+      "id": "sfx__walk_campus__01",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on an outdoor university paved path, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 18126912,
+      "loop": false,
+      "path": "entrega/sfx/walk_campus_01.wav"
+    },
+    {
+      "id": "sfx__walk_campus__02",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on an outdoor university paved path, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 189336639,
+      "loop": false,
+      "path": "entrega/sfx/walk_campus_02.wav"
+    },
+    {
+      "id": "sfx__walk_campus__03",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on an outdoor university paved path, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 10647370,
+      "loop": false,
+      "path": "entrega/sfx/walk_campus_03.wav"
+    },
+    {
+      "id": "sfx__walk_tile__01",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry tiled indoor floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 111098136,
+      "loop": false,
+      "path": "entrega/sfx/walk_tile_01.wav"
+    },
+    {
+      "id": "sfx__walk_tile__02",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry tiled indoor floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 187270346,
+      "loop": false,
+      "path": "entrega/sfx/walk_tile_02.wav"
+    },
+    {
+      "id": "sfx__walk_tile__03",
+      "kind": "sfx",
+      "prompt": "A few isolated sneaker footsteps on a dry tiled indoor floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 20650848,
+      "loop": false,
+      "path": "entrega/sfx/walk_tile_03.wav"
+    },
+    {
+      "id": "sfx__walk_wood__01",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on a wooden floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 99103893,
+      "loop": false,
+      "path": "entrega/sfx/walk_wood_01.wav"
+    },
+    {
+      "id": "sfx__walk_wood__02",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on a wooden floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 247936248,
+      "loop": false,
+      "path": "entrega/sfx/walk_wood_02.wav"
+    },
+    {
+      "id": "sfx__walk_wood__03",
+      "kind": "sfx",
+      "prompt": "A few isolated soft shoe footsteps on a wooden floor, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 66543765,
+      "loop": false,
+      "path": "entrega/sfx/walk_wood_03.wav"
+    },
+    {
+      "id": "sfx__walk_stairs__01",
+      "kind": "sfx",
+      "prompt": "A few measured footsteps going up solid indoor stairs, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 232983026,
+      "loop": false,
+      "path": "entrega/sfx/walk_stairs_01.wav"
+    },
+    {
+      "id": "sfx__walk_stairs__02",
+      "kind": "sfx",
+      "prompt": "A few measured footsteps going up solid indoor stairs, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 5280187,
+      "loop": false,
+      "path": "entrega/sfx/walk_stairs_02.wav"
+    },
+    {
+      "id": "sfx__walk_stairs__03",
+      "kind": "sfx",
+      "prompt": "A few measured footsteps going up solid indoor stairs, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 214265430,
+      "loop": false,
+      "path": "entrega/sfx/walk_stairs_03.wav"
+    },
+    {
+      "id": "sfx__bus_door__01",
+      "kind": "sfx",
+      "prompt": "A city bus pneumatic passenger door opening briefly, quiet close sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 55593934,
+      "loop": false,
+      "path": "entrega/sfx/bus_door_01.wav"
+    },
+    {
+      "id": "sfx__bus_door__02",
+      "kind": "sfx",
+      "prompt": "A city bus pneumatic passenger door opening briefly, quiet close sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 118745480,
+      "loop": false,
+      "path": "entrega/sfx/bus_door_02.wav"
+    },
+    {
+      "id": "sfx__bus_brake__01",
+      "kind": "sfx",
+      "prompt": "A city bus slowing to a stop, subdued brief air brake sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 265514728,
+      "loop": false,
+      "path": "entrega/sfx/bus_brake_01.wav"
+    },
+    {
+      "id": "sfx__bus_brake__02",
+      "kind": "sfx",
+      "prompt": "A city bus slowing to a stop, subdued brief air brake sound, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 49114906,
+      "loop": false,
+      "path": "entrega/sfx/bus_brake_02.wav"
+    },
+    {
+      "id": "sfx__fare_validate__01",
+      "kind": "sfx",
+      "prompt": "A short quiet transit fare validation electronic beep, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 140616925,
+      "loop": false,
+      "path": "entrega/sfx/fare_validate_01.wav"
+    },
+    {
+      "id": "sfx__fare_validate__02",
+      "kind": "sfx",
+      "prompt": "A short quiet transit fare validation electronic beep, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 177741499,
+      "loop": false,
+      "path": "entrega/sfx/fare_validate_02.wav"
+    },
+    {
+      "id": "sfx__metro_door__01",
+      "kind": "sfx",
+      "prompt": "A metro train passenger door smoothly sliding open, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 58846858,
+      "loop": false,
+      "path": "entrega/sfx/metro_door_01.wav"
+    },
+    {
+      "id": "sfx__metro_door__02",
+      "kind": "sfx",
+      "prompt": "A metro train passenger door smoothly sliding open, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 6652344,
+      "loop": false,
+      "path": "entrega/sfx/metro_door_02.wav"
+    },
+    {
+      "id": "sfx__metro_stop__01",
+      "kind": "sfx",
+      "prompt": "A metro train gently slowing to a station stop, no screeching, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 258949946,
+      "loop": false,
+      "path": "entrega/sfx/metro_stop_01.wav"
+    },
+    {
+      "id": "sfx__metro_stop__02",
+      "kind": "sfx",
+      "prompt": "A metro train gently slowing to a station stop, no screeching, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 132011300,
+      "loop": false,
+      "path": "entrega/sfx/metro_stop_02.wav"
+    },
+    {
+      "id": "sfx__elevator_move__01",
+      "kind": "sfx",
+      "prompt": "A quiet elevator cabin moving for a short moment, subtle motor hum, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 228077259,
+      "loop": false,
+      "path": "entrega/sfx/elevator_move_01.wav"
+    },
+    {
+      "id": "sfx__elevator_move__02",
+      "kind": "sfx",
+      "prompt": "A quiet elevator cabin moving for a short moment, subtle motor hum, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 232147078,
+      "loop": false,
+      "path": "entrega/sfx/elevator_move_02.wav"
+    },
+    {
+      "id": "sfx__elevator_arrive__01",
+      "kind": "sfx",
+      "prompt": "A quiet elevator arriving with a soft chime and doors opening, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 217933336,
+      "loop": false,
+      "path": "entrega/sfx/elevator_arrive_01.wav"
+    },
+    {
+      "id": "sfx__elevator_arrive__02",
+      "kind": "sfx",
+      "prompt": "A quiet elevator arriving with a soft chime and doors opening, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 111678325,
+      "loop": false,
+      "path": "entrega/sfx/elevator_arrive_02.wav"
+    },
+    {
+      "id": "sfx__door_enter__01",
+      "kind": "sfx",
+      "prompt": "A normal indoor office door opening gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 29207263,
+      "loop": false,
+      "path": "entrega/sfx/door_enter_01.wav"
+    },
+    {
+      "id": "sfx__door_enter__02",
+      "kind": "sfx",
+      "prompt": "A normal indoor office door opening gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 146886221,
+      "loop": false,
+      "path": "entrega/sfx/door_enter_02.wav"
+    },
+    {
+      "id": "sfx__door_exit__01",
+      "kind": "sfx",
+      "prompt": "A normal indoor office door closing gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 9774280,
+      "loop": false,
+      "path": "entrega/sfx/door_exit_01.wav"
+    },
+    {
+      "id": "sfx__door_exit__02",
+      "kind": "sfx",
+      "prompt": "A normal indoor office door closing gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 153887604,
+      "loop": false,
+      "path": "entrega/sfx/door_exit_02.wav"
+    },
+    {
+      "id": "sfx__crossing_street__01",
+      "kind": "sfx",
+      "prompt": "A few footsteps crossing a quiet street with distant passing traffic, no danger or horns, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 162914439,
+      "loop": false,
+      "path": "entrega/sfx/crossing_street_01.wav"
+    },
+    {
+      "id": "sfx__crossing_street__02",
+      "kind": "sfx",
+      "prompt": "A few footsteps crossing a quiet street with distant passing traffic, no danger or horns, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 181347577,
+      "loop": false,
+      "path": "entrega/sfx/crossing_street_02.wav"
+    },
+    {
+      "id": "sfx__bag_open__01",
+      "kind": "sfx",
+      "prompt": "A soft backpack unzipped and opened gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 28220808,
+      "loop": false,
+      "path": "entrega/sfx/bag_open_01.wav"
+    },
+    {
+      "id": "sfx__bag_open__02",
+      "kind": "sfx",
+      "prompt": "A soft backpack unzipped and opened gently once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 215239030,
+      "loop": false,
+      "path": "entrega/sfx/bag_open_02.wav"
+    },
+    {
+      "id": "sfx__bag_close__01",
+      "kind": "sfx",
+      "prompt": "A soft backpack gently zipped closed once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 72663113,
+      "loop": false,
+      "path": "entrega/sfx/bag_close_01.wav"
+    },
+    {
+      "id": "sfx__bag_close__02",
+      "kind": "sfx",
+      "prompt": "A soft backpack gently zipped closed once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 249463182,
+      "loop": false,
+      "path": "entrega/sfx/bag_close_02.wav"
+    },
+    {
+      "id": "sfx__notebook_open__01",
+      "kind": "sfx",
+      "prompt": "A paper notebook cover softly opening on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 153557018,
+      "loop": false,
+      "path": "entrega/sfx/notebook_open_01.wav"
+    },
+    {
+      "id": "sfx__notebook_open__02",
+      "kind": "sfx",
+      "prompt": "A paper notebook cover softly opening on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 14771175,
+      "loop": false,
+      "path": "entrega/sfx/notebook_open_02.wav"
+    },
+    {
+      "id": "sfx__notebook_close__01",
+      "kind": "sfx",
+      "prompt": "A paper notebook cover softly closing once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 250495943,
+      "loop": false,
+      "path": "entrega/sfx/notebook_close_01.wav"
+    },
+    {
+      "id": "sfx__notebook_close__02",
+      "kind": "sfx",
+      "prompt": "A paper notebook cover softly closing once, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 168124284,
+      "loop": false,
+      "path": "entrega/sfx/notebook_close_02.wav"
+    },
+    {
+      "id": "sfx__document_open__01",
+      "kind": "sfx",
+      "prompt": "A single paper folder opened gently, one soft page movement, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 54136209,
+      "loop": false,
+      "path": "entrega/sfx/document_open_01.wav"
+    },
+    {
+      "id": "sfx__document_open__02",
+      "kind": "sfx",
+      "prompt": "A single paper folder opened gently, one soft page movement, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 53960945,
+      "loop": false,
+      "path": "entrega/sfx/document_open_02.wav"
+    },
+    {
+      "id": "sfx__document_close__01",
+      "kind": "sfx",
+      "prompt": "A single paper folder softly closed on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 124007886,
+      "loop": false,
+      "path": "entrega/sfx/document_close_01.wav"
+    },
+    {
+      "id": "sfx__document_close__02",
+      "kind": "sfx",
+      "prompt": "A single paper folder softly closed on a desk, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 80602573,
+      "loop": false,
+      "path": "entrega/sfx/document_close_02.wav"
+    },
+    {
+      "id": "sfx__document_move__01",
+      "kind": "sfx",
+      "prompt": "A small paper card slid across a desk and gently set down, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 13951681,
+      "loop": false,
+      "path": "entrega/sfx/document_move_01.wav"
+    },
+    {
+      "id": "sfx__document_move__02",
+      "kind": "sfx",
+      "prompt": "A small paper card slid across a desk and gently set down, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 241661608,
+      "loop": false,
+      "path": "entrega/sfx/document_move_02.wav"
+    },
+    {
+      "id": "sfx__cat_meow__01",
+      "kind": "sfx",
+      "prompt": "A single soft short natural domestic cat meow, quiet dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 99166616,
+      "loop": false,
+      "path": "entrega/sfx/cat_meow_01.wav"
+    },
+    {
+      "id": "sfx__cat_meow__02",
+      "kind": "sfx",
+      "prompt": "A single soft short natural domestic cat meow, quiet dry recording, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 239185974,
+      "loop": false,
+      "path": "entrega/sfx/cat_meow_02.wav"
+    },
+    {
+      "id": "sfx__pingo_bark__01",
+      "kind": "sfx",
+      "prompt": "A single short friendly medium sized dog bark, quiet courtyard, no growling, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 80860267,
+      "loop": false,
+      "path": "entrega/sfx/pingo_bark_01.wav"
+    },
+    {
+      "id": "sfx__pingo_bark__02",
+      "kind": "sfx",
+      "prompt": "A single short friendly medium sized dog bark, quiet courtyard, no growling, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 172112881,
+      "loop": false,
+      "path": "entrega/sfx/pingo_bark_02.wav"
+    },
+    {
+      "id": "sfx__jujuba_bark__01",
+      "kind": "sfx",
+      "prompt": "A single gentle short dog vocalization, distinct soft higher timbre, no growling, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 57368473,
+      "loop": false,
+      "path": "entrega/sfx/jujuba_bark_01.wav"
+    },
+    {
+      "id": "sfx__jujuba_bark__02",
+      "kind": "sfx",
+      "prompt": "A single gentle short dog vocalization, distinct soft higher timbre, no growling, isolated close dry recording, quiet background, no music, no speech",
+      "seconds": 5,
+      "seed": 25741592,
+      "loop": false,
+      "path": "entrega/sfx/jujuba_bark_02.wav"
+    },
+    {
+      "id": "ui__ui_focus",
+      "kind": "ui",
+      "seconds": 0.055,
+      "frequencies": [
+        660
+      ],
+      "peak": 0.08,
+      "seed": 28533062,
+      "loop": false,
+      "path": "entrega/ui/ui_focus.wav"
+    },
+    {
+      "id": "ui__ui_confirm",
+      "kind": "ui",
+      "seconds": 0.12,
+      "frequencies": [
+        523,
+        784
+      ],
+      "peak": 0.15,
+      "seed": 235615537,
+      "loop": false,
+      "path": "entrega/ui/ui_confirm.wav"
+    },
+    {
+      "id": "ui__ui_back",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        392,
+        523
+      ],
+      "peak": 0.12,
+      "seed": 114358829,
+      "loop": false,
+      "path": "entrega/ui/ui_back.wav"
+    },
+    {
+      "id": "ui__ui_unavailable",
+      "kind": "ui",
+      "seconds": 0.11,
+      "frequencies": [
+        220,
+        330
+      ],
+      "peak": 0.1,
+      "seed": 152186078,
+      "loop": false,
+      "path": "entrega/ui/ui_unavailable.wav"
+    },
+    {
+      "id": "ui__ui_tab",
+      "kind": "ui",
+      "seconds": 0.08,
+      "frequencies": [
+        587
+      ],
+      "peak": 0.1,
+      "seed": 209023322,
+      "loop": false,
+      "path": "entrega/ui/ui_tab.wav"
+    },
+    {
+      "id": "ui__ui_toggle_on",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        659,
+        880
+      ],
+      "peak": 0.12,
+      "seed": 122630153,
+      "loop": false,
+      "path": "entrega/ui/ui_toggle_on.wav"
+    },
+    {
+      "id": "ui__ui_toggle_off",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        440,
+        659
+      ],
+      "peak": 0.1,
+      "seed": 82612774,
+      "loop": false,
+      "path": "entrega/ui/ui_toggle_off.wav"
+    },
+    {
+      "id": "ui__volume_preview",
+      "kind": "ui",
+      "seconds": 0.18,
+      "frequencies": [
+        440
+      ],
+      "peak": 0.12,
+      "seed": 65463392,
+      "loop": false,
+      "path": "entrega/ui/volume_preview.wav"
+    },
+    {
+      "id": "ui__dialogue_advance",
+      "kind": "ui",
+      "seconds": 0.055,
+      "frequencies": [
+        523
+      ],
+      "peak": 0.055,
+      "seed": 218373072,
+      "loop": false,
+      "path": "entrega/ui/dialogue_advance.wav"
+    },
+    {
+      "id": "ui__choice_commit",
+      "kind": "ui",
+      "seconds": 0.14,
+      "frequencies": [
+        523,
+        659
+      ],
+      "peak": 0.12,
+      "seed": 189257097,
+      "loop": false,
+      "path": "entrega/ui/choice_commit.wav"
+    },
+    {
+      "id": "ui__save_done",
+      "kind": "ui",
+      "seconds": 0.22,
+      "frequencies": [
+        392,
+        523,
+        784
+      ],
+      "peak": 0.13,
+      "seed": 198017775,
+      "loop": false,
+      "path": "entrega/ui/save_done.wav"
+    },
+    {
+      "id": "ui__load_confirm",
+      "kind": "ui",
+      "seconds": 0.18,
+      "frequencies": [
+        392,
+        659
+      ],
+      "peak": 0.12,
+      "seed": 59879344,
+      "loop": false,
+      "path": "entrega/ui/load_confirm.wav"
+    },
+    {
+      "id": "ui__clock_commit",
+      "kind": "ui",
+      "seconds": 0.06,
+      "frequencies": [
+        440
+      ],
+      "peak": 0.055,
+      "seed": 96693050,
+      "loop": false,
+      "path": "entrega/ui/clock_commit.wav"
+    },
+    {
+      "id": "ui__objective_update",
+      "kind": "ui",
+      "seconds": 0.28,
+      "frequencies": [
+        523,
+        659
+      ],
+      "peak": 0.13,
+      "seed": 77841081,
+      "loop": false,
+      "path": "entrega/ui/objective_update.wav"
+    },
+    {
+      "id": "ui__contact_unlocked",
+      "kind": "ui",
+      "seconds": 0.35,
+      "frequencies": [
+        587,
+        880
+      ],
+      "peak": 0.14,
+      "seed": 116535053,
+      "loop": false,
+      "path": "entrega/ui/contact_unlocked.wav"
+    },
+    {
+      "id": "ui__message_new",
+      "kind": "ui",
+      "seconds": 0.28,
+      "frequencies": [
+        659,
+        988
+      ],
+      "peak": 0.12,
+      "seed": 142469262,
+      "loop": false,
+      "path": "entrega/ui/message_new.wav"
+    },
+    {
+      "id": "ui__message_send",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        784
+      ],
+      "peak": 0.1,
+      "seed": 41134837,
+      "loop": false,
+      "path": "entrega/ui/message_send.wav"
+    },
+    {
+      "id": "ui__document_check",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        523
+      ],
+      "peak": 0.11,
+      "seed": 48833644,
+      "loop": false,
+      "path": "entrega/ui/document_check.wav"
+    },
+    {
+      "id": "ui__photo_review",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        587
+      ],
+      "peak": 0.1,
+      "seed": 133771812,
+      "loop": false,
+      "path": "entrega/ui/photo_review.wav"
+    },
+    {
+      "id": "ui__item_inspect",
+      "kind": "ui",
+      "seconds": 0.09,
+      "frequencies": [
+        440
+      ],
+      "peak": 0.075,
+      "seed": 63186128,
+      "loop": false,
+      "path": "entrega/ui/item_inspect.wav"
+    },
+    {
+      "id": "ui__item_receive",
+      "kind": "ui",
+      "seconds": 0.22,
+      "frequencies": [
+        523,
+        784
+      ],
+      "peak": 0.13,
+      "seed": 114265668,
+      "loop": false,
+      "path": "entrega/ui/item_receive.wav"
+    },
+    {
+      "id": "ui__item_lend",
+      "kind": "ui",
+      "seconds": 0.18,
+      "frequencies": [
+        440,
+        659
+      ],
+      "peak": 0.1,
+      "seed": 30826843,
+      "loop": false,
+      "path": "entrega/ui/item_lend.wav"
+    },
+    {
+      "id": "ui__item_return",
+      "kind": "ui",
+      "seconds": 0.22,
+      "frequencies": [
+        494,
+        740
+      ],
+      "peak": 0.11,
+      "seed": 54778390,
+      "loop": false,
+      "path": "entrega/ui/item_return.wav"
+    },
+    {
+      "id": "ui__map_open",
+      "kind": "ui",
+      "seconds": 0.2,
+      "frequencies": [
+        392,
+        587
+      ],
+      "peak": 0.11,
+      "seed": 197461748,
+      "loop": false,
+      "path": "entrega/ui/map_open.wav"
+    },
+    {
+      "id": "ui__map_close",
+      "kind": "ui",
+      "seconds": 0.15,
+      "frequencies": [
+        330,
+        494
+      ],
+      "peak": 0.09,
+      "seed": 177084455,
+      "loop": false,
+      "path": "entrega/ui/map_close.wav"
+    },
+    {
+      "id": "ui__map_focus",
+      "kind": "ui",
+      "seconds": 0.055,
+      "frequencies": [
+        587
+      ],
+      "peak": 0.065,
+      "seed": 165840480,
+      "loop": false,
+      "path": "entrega/ui/map_focus.wav"
+    },
+    {
+      "id": "ui__map_destination",
+      "kind": "ui",
+      "seconds": 0.12,
+      "frequencies": [
+        587,
+        880
+      ],
+      "peak": 0.11,
+      "seed": 79925126,
+      "loop": false,
+      "path": "entrega/ui/map_destination.wav"
+    },
+    {
+      "id": "ui__map_zoom",
+      "kind": "ui",
+      "seconds": 0.06,
+      "frequencies": [
+        740
+      ],
+      "peak": 0.06,
+      "seed": 103775447,
+      "loop": false,
+      "path": "entrega/ui/map_zoom.wav"
+    },
+    {
+      "id": "ui__map_place_unlocked",
+      "kind": "ui",
+      "seconds": 0.4,
+      "frequencies": [
+        523,
+        659,
+        988
+      ],
+      "peak": 0.14,
+      "seed": 157496330,
+      "loop": false,
+      "path": "entrega/ui/map_place_unlocked.wav"
+    },
+    {
+      "id": "ui__travel_preview",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        523
+      ],
+      "peak": 0.1,
+      "seed": 106712745,
+      "loop": false,
+      "path": "entrega/ui/travel_preview.wav"
+    },
+    {
+      "id": "ui__travel_accept",
+      "kind": "ui",
+      "seconds": 0.17,
+      "frequencies": [
+        494,
+        740
+      ],
+      "peak": 0.12,
+      "seed": 75041255,
+      "loop": false,
+      "path": "entrega/ui/travel_accept.wav"
+    },
+    {
+      "id": "ui__travel_cancel",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        370,
+        494
+      ],
+      "peak": 0.09,
+      "seed": 97620107,
+      "loop": false,
+      "path": "entrega/ui/travel_cancel.wav"
+    },
+    {
+      "id": "ui__travel_unavailable",
+      "kind": "ui",
+      "seconds": 0.1,
+      "frequencies": [
+        220,
+        330
+      ],
+      "peak": 0.08,
+      "seed": 84619949,
+      "loop": false,
+      "path": "entrega/ui/travel_unavailable.wav"
+    },
+    {
+      "id": "ui__travel_depart",
+      "kind": "ui",
+      "seconds": 0.3,
+      "frequencies": [
+        392,
+        587
+      ],
+      "peak": 0.11,
+      "seed": 105116460,
+      "loop": false,
+      "path": "entrega/ui/travel_depart.wav"
+    },
+    {
+      "id": "ui__travel_arrive",
+      "kind": "ui",
+      "seconds": 0.32,
+      "frequencies": [
+        523,
+        784
+      ],
+      "peak": 0.12,
+      "seed": 264819602,
+      "loop": false,
+      "path": "entrega/ui/travel_arrive.wav"
+    },
+    {
+      "id": "ui__favor_available",
+      "kind": "ui",
+      "seconds": 0.3,
+      "frequencies": [
+        440,
+        659
+      ],
+      "peak": 0.11,
+      "seed": 243981640,
+      "loop": false,
+      "path": "entrega/ui/favor_available.wav"
+    },
+    {
+      "id": "ui__favor_accept",
+      "kind": "ui",
+      "seconds": 0.55,
+      "frequencies": [
+        523,
+        784
+      ],
+      "peak": 0.15,
+      "seed": 195141244,
+      "loop": false,
+      "path": "entrega/ui/favor_accept.wav"
+    },
+    {
+      "id": "ui__favor_update",
+      "kind": "ui",
+      "seconds": 0.28,
+      "frequencies": [
+        659
+      ],
+      "peak": 0.12,
+      "seed": 196767827,
+      "loop": false,
+      "path": "entrega/ui/favor_update.wav"
+    },
+    {
+      "id": "ui__favor_complete",
+      "kind": "ui",
+      "seconds": 0.78,
+      "frequencies": [
+        523,
+        659,
+        784
+      ],
+      "peak": 0.16,
+      "seed": 176863933,
+      "loop": false,
+      "path": "entrega/ui/favor_complete.wav"
+    },
+    {
+      "id": "ui__favor_return",
+      "kind": "ui",
+      "seconds": 0.45,
+      "frequencies": [
+        440,
+        659
+      ],
+      "peak": 0.12,
+      "seed": 163466686,
+      "loop": false,
+      "path": "entrega/ui/favor_return.wav"
+    },
+    {
+      "id": "ui__favor_renegotiated",
+      "kind": "ui",
+      "seconds": 0.52,
+      "frequencies": [
+        440,
+        587,
+        784
+      ],
+      "peak": 0.12,
+      "seed": 207281426,
+      "loop": false,
+      "path": "entrega/ui/favor_renegotiated.wav"
+    },
+    {
+      "id": "ui__memory_unlocked",
+      "kind": "ui",
+      "seconds": 0.85,
+      "frequencies": [
+        392,
+        587,
+        880
+      ],
+      "peak": 0.15,
+      "seed": 97301743,
+      "loop": false,
+      "path": "entrega/ui/memory_unlocked.wav"
+    },
+    {
+      "id": "ui__achievement_unlocked",
+      "kind": "ui",
+      "seconds": 0.95,
+      "frequencies": [
+        523,
+        784,
+        1046
+      ],
+      "peak": 0.16,
+      "seed": 223487781,
+      "loop": false,
+      "path": "entrega/ui/achievement_unlocked.wav"
+    },
+    {
+      "id": "ui__reward_access",
+      "kind": "ui",
+      "seconds": 0.32,
+      "frequencies": [
+        494,
+        740
+      ],
+      "peak": 0.12,
+      "seed": 160566093,
+      "loop": false,
+      "path": "entrega/ui/reward_access.wav"
+    },
+    {
+      "id": "ui__reward_object",
+      "kind": "ui",
+      "seconds": 0.24,
+      "frequencies": [
+        523,
+        659
+      ],
+      "peak": 0.11,
+      "seed": 200651937,
+      "loop": false,
+      "path": "entrega/ui/reward_object.wav"
+    },
+    {
+      "id": "ui__minigame_check",
+      "kind": "ui",
+      "seconds": 0.12,
+      "frequencies": [
+        587
+      ],
+      "peak": 0.11,
+      "seed": 36939986,
+      "loop": false,
+      "path": "entrega/ui/minigame_check.wav"
+    },
+    {
+      "id": "ui__minigame_revise",
+      "kind": "ui",
+      "seconds": 0.16,
+      "frequencies": [
+        392,
+        523
+      ],
+      "peak": 0.1,
+      "seed": 111171738,
+      "loop": false,
+      "path": "entrega/ui/minigame_revise.wav"
+    },
+    {
+      "id": "ui__project_delivery",
+      "kind": "ui",
+      "seconds": 0.85,
+      "frequencies": [
+        392,
+        523,
+        784
+      ],
+      "peak": 0.16,
+      "seed": 78644785,
+      "loop": false,
+      "path": "entrega/ui/project_delivery.wav"
+    },
+    {
+      "id": "ui__project_pending",
+      "kind": "ui",
+      "seconds": 0.48,
+      "frequencies": [
+        392,
+        523,
+        698
+      ],
+      "peak": 0.11,
+      "seed": 102468653,
+      "loop": false,
+      "path": "entrega/ui/project_pending.wav"
+    }
+  ]
+}

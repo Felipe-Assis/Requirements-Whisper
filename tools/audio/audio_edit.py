@@ -1,0 +1,65 @@
+"""Edição reproduzível dos arquivos de produção, sem dependência do motor."""
+import numpy as np
+
+
+def inspect_audio(audio, sample_rate):
+    y = np.asarray(audio, dtype=np.float64)
+    if not y.size or not np.isfinite(y).all():
+        raise ValueError("Áudio vazio ou com valores inválidos")
+    rms = float(np.sqrt(np.mean(y * y)))
+    if rms < 1e-6:
+        raise ValueError("Áudio silencioso")
+    return {"seconds": round(len(y) / sample_rate, 6),
+            "sample_rate": sample_rate, "channels": 1 if y.ndim == 1 else y.shape[1],
+            "peak": float(np.max(np.abs(y))), "rms": rms}
+
+
+def _limit(y, peak=0.79):
+    current = float(np.max(np.abs(y)))
+    return y * min(1.0, peak / max(current, 1e-12))
+
+
+def prepare_one_shot(audio, sample_rate, fade_seconds=0.008):
+    inspect_audio(audio, sample_rate)
+    y = np.asarray(audio, dtype=np.float64).copy()
+    level = np.abs(y) if y.ndim == 1 else np.max(np.abs(y), axis=1)
+    active = np.flatnonzero(level > max(0.0002, float(np.max(level)) * 0.005))
+    pad = round(sample_rate * 0.015)
+    y = y[max(0, active[0] - pad): min(len(y), active[-1] + pad + 1)]
+    count = max(2, min(round(sample_rate * fade_seconds), len(y) // 4))
+    ramp = np.linspace(0, 1, count)
+    if y.ndim == 2:
+        ramp = ramp[:, None]
+    y[:count] *= ramp
+    y[-count:] *= ramp[::-1]
+    return _limit(y)
+
+
+def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
+    inspect_audio(audio, sample_rate)
+    y = np.asarray(audio, dtype=np.float64).copy()
+    y -= np.mean(y, axis=0)
+    count = max(2, min(round(sample_rate * crossfade_seconds), len(y) // 4))
+    ramp = np.linspace(0, 1, count)
+    if y.ndim == 2:
+        ramp = ramp[:, None]
+    overlap = y[-count:] * (1 - ramp) + y[:count] * ramp
+    out = np.concatenate((y[count:-count], overlap))
+    # Pequena correção local da emenda; o restante do loop mantém sua dinâmica.
+    seam = (out[0] + out[-1]) / 2
+    edge = max(2, min(round(sample_rate * 0.01), len(out) // 4))
+    weight = np.linspace(0, 1, edge)
+    if out.ndim == 2:
+        weight = weight[:, None]
+    first_delta, last_delta = out[0] - seam, out[-1] - seam
+    out[:edge] -= first_delta * (1 - weight)
+    out[-edge:] -= last_delta * weight
+    return _limit(out)
+
+
+def tone(sample_rate, seconds, frequencies, peak=0.2):
+    t = np.arange(round(seconds * sample_rate)) / sample_rate
+    y = sum(np.sin(2 * np.pi * f * t) / (i + 1)
+            for i, f in enumerate(frequencies))
+    y *= np.sin(np.linspace(0, np.pi, len(y))) ** 2
+    return y * peak / max(float(np.max(np.abs(y))), 1e-12)
