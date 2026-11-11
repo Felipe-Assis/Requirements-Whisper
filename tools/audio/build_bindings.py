@@ -41,6 +41,9 @@ def build_bindings():
             music = 'joice_chuva'
             layers.append({'path': 'entrega/ambience/chuva_janela.ogg',
                            'condition': 'chuva presente na cena'})
+        elif alias == 'bg favor_jardim_joice_chuva':
+            layers.append({'path': 'entrega/ambience/chuva_abrigo.ogg',
+                           'condition': 'chuva presente no roteiro; luz nublada sozinha não ativa chuva'})
         elif alias == 'bg quarto_noite':
             music, ambience = 'casa_noite', 'casa_noite'
         elif alias == 'bg transito_noite' or alias == 'bg empresa_exterior_noite':

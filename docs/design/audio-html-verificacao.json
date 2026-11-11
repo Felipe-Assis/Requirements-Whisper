@@ -1,0 +1,29 @@
+{
+  "checkedUtc": "2026-11-11T15:48:43.877282+00:00",
+  "files": 600,
+  "counts": {
+    "voice_design": 118,
+    "music": 36,
+    "ambience": 94,
+    "sfx": 174,
+    "ui": 58,
+    "voice_base": 96,
+    "vocalization": 24
+  },
+  "charactersDeclared": 44,
+  "charactersPlanned": 59,
+  "selectedVoices": 6,
+  "pendingVoices": 53,
+  "scenariosDeclared": 87,
+  "scenariosMapped": 87,
+  "missingCharacters": [],
+  "missingScenarios": [],
+  "missingPaths": [],
+  "insertionRows": 595,
+  "shiftedAnchors": 40,
+  "unresolvedAnchors": [],
+  "favors": 14,
+  "favorStages": 49,
+  "runtimeIntegrated": false,
+  "artisticReview": "pending"
+}

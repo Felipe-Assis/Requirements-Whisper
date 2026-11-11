@@ -1,4 +1,6 @@
 import unittest
+import re
+from pathlib import Path
 from build_bindings import build_bindings
 from build_jobs import build
 
@@ -6,8 +8,11 @@ from build_jobs import build
 class BindingTests(unittest.TestCase):
     def test_every_declared_scenario_has_existing_production_paths(self):
         bindings = build_bindings()
-        self.assertEqual(len(bindings), 86)
-        self.assertEqual(len({b['alias'] for b in bindings}), 86)
+        root = Path(__file__).resolve().parents[2]
+        declarations = '\n'.join(p.read_text(encoding='utf-8') for p in (root / 'game/data').glob('*.rpy'))
+        aliases = set(re.findall(r'^image (bg [\w ]+?)\s*=', declarations, re.M))
+        self.assertEqual({b['alias'] for b in bindings}, aliases)
+        self.assertEqual(len(bindings), len(aliases))
         paths = {j['path'] for j in build()['jobs']}
         for binding in bindings:
             for key in ('music', 'ambience'):

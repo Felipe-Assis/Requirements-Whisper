@@ -486,6 +486,20 @@
     "note": "`jardim` / `jardim`"
   },
   {
+    "alias": "bg favor_jardim_joice_chuva",
+    "music": "entrega/music/jardim.ogg",
+    "ambience": "entrega/ambience/jardim.ogg",
+    "conditional_layers": [
+      {
+        "path": "entrega/ambience/chuva_abrigo.ogg",
+        "condition": "chuva presente no roteiro; luz nublada sozinha não ativa chuva"
+      }
+    ],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`jardim` / `jardim` — Luz nublada não implica chuva audível. Acrescentar chuva apenas quando presente no roteiro."
+  },
+  {
     "alias": "bg favor_mercado_atelie",
     "music": "entrega/music/joice.ogg",
     "ambience": "entrega/ambience/mercado_atelie.ogg",

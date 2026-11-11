@@ -57,3 +57,9 @@ O inglês tem 554 blocos narrativos ativos, ainda em português, e 174 arquivado
 O gerador não altera o contrato de preservação nem os manifests históricos. A revisão de mudanças deliberadas no runtime é conduzida separadamente. Atualizar o atlas atual não deve substituir os hashes da referência original para esconder regressões. Mudanças no jogo exigem a revisão e validação próprias do runtime.
 
 Resultados e limites da entrega: [verificação do atlas](INTEGRAL-VERIFICACAO.md).
+
+## Audioteca e novos looks de Joice
+
+O capítulo Vozes e audioteca abre `audio.html`: 600 amostras e uma prévia de mixagem, com busca, filtros e paginação. Mantenha `audio-data.js`, `audio.js`, `audio.css` e `amostras-audio` ao lado do HTML para ouvir offline. Os recortes têm aproximadamente 31 MiB; masters/modelos continuam no X:. Para regenerar, rode `tools/audio/catalog.py` com o Python do Chatterbox. A conferência de cobertura fica em `docs/design/audio-html-verificacao.json`.
+
+A grade da Joice inclui Casual preto (Base e Chiclete) e Praia (chinelos), além das cinco roupas do motor. Os conceitos produzidos continuam marcados como fora do jogo e não aumentam o inventário de runtime.

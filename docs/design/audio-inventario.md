@@ -106,6 +106,7 @@ Atualização durante a produção: `game/data/favores_mundo.rpy` acrescentou os
 | `bg favor_galeria_bancada` | `galeria` / `galeria_bancada` | M+E; A+E | `favores_mundo.rpy` |
 | `bg favor_galeria_corredor` | `galeria` / `galeria_corredor` | M+E; A+E | `favores_mundo.rpy` |
 | `bg favor_jardim_joice` | `jardim` / `jardim` | M+E; A+E | `favores_mundo.rpy` |
+| `bg favor_jardim_joice_chuva` | `jardim` / `jardim` — Luz nublada não implica chuva audível. Acrescentar chuva apenas quando presente no roteiro. | M+E; A+E | `favores_mundo.rpy` |
 | `bg favor_mercado_atelie` | `joice` / `mercado_atelie` | M+E; A+E | `favores_mundo.rpy` |
 | `bg favor_mercado_salao` | `feira` / `mercado_salao` | M+E; A+E | `favores_mundo.rpy` |
 | `bg favor_orla_manha` | `orla_parque` / `orla_parque` | M+E; A+E | `favores_mundo.rpy` |

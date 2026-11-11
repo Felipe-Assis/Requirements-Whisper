@@ -58,7 +58,7 @@ As seis escolhas iniciais estão em `docs/design/audio-casting-escolhas.json`. J
 
 O Base não recebe `instruct` emocional. Cada reação é uma proposta de interpretação; pontuação não garante diferença entre “ah” de compreensão e surpresa. Chatterbox recebe somente tags não verbais, sem frases em inglês. A continuidade da voz, a emissão correta e o sotaque exigem escuta.
 
-`audio-ligacoes-cenarios.json` propõe arquivos para os 86 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
+`audio-ligacoes-cenarios.json` propõe arquivos para os 87 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
 
 ## Retomar e conferir
 
@@ -90,3 +90,7 @@ No diretório deste projeto, depois de carregar `X:\audio-local\ambiente.ps1`:
 As receitas registram hashes das fontes; fonte musical alterada interrompe a retomada antes de carregar o modelo. Mudar a referência ou os parâmetros de um cover torna a tomada pendente. Para comparar artisticamente duas receitas, prefira outro ID/caminho. Nas alternativas de EQ, `raw` preserva a fonte sem filtro; o corte é aplicado antes de emenda/loudness. A retomada verifica a receita para não filtrar novamente. Nos recortes de UI, `raw` já é o gesto extraído; a fonte completa permanece no pacote original.
 
 Os alvos de loudness e cortes por arquivo ficam nos planos. Pico tem prioridade sobre LUFS; UI muito curta usa ajuste por pico. A prévia de 38 segundos é uma demonstração fora do jogo. Aprovação artística e funcionamento no motor permanecem etapas distintas.
+
+## Atualizar a audioteca HTML
+
+Rode `tools/audio/catalog.py` com o Python do Chatterbox na raiz do projeto. O comando confere os hashes das 600 tomadas, produz recortes OGG em `docs/catalogo/amostras-audio`, grava `audio-data.js` e reconfere cobertura e âncoras narrativas. A retomada reutiliza amostras quando fonte, receita e hash continuam iguais. A prévia é separada das 600 tomadas. `docs/catalogo/audio.html` funciona offline; não usa os caminhos absolutos do X: para reproduzir. Metadados preservam a localização do original.

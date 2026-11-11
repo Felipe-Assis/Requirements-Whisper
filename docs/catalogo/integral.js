@@ -28,6 +28,8 @@ if(!D || !G){$('#load-state').textContent='Não foi possível carregar o atlas. 
 $('#load-state').hidden=true;
 const assets=new Map(D.assets.map(a=>[a.id,a]));
 const aliasDeclarations=new Map(list(D.aliases).map(a=>[a.id,a]));
+// As artes harmonizadas mantêm o nome do arquivo; o hash evita exibir a cópia antiga em cache.
+for(const a of assets.values())if(a.characterIds?.includes('joice')&&a.sha256)a.url=fileURL(a.path)+'?v='+a.sha256.slice(0,16);
 const categoryOrder=['background','sprite','object','map','ui','audio','video','other'];
 const catalogAssets=[...D.assets].sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category)||a.path.localeCompare(b.path,'pt-BR'));
 const chars=new Map(D.characters.map(c=>[c.id,c]));
@@ -216,7 +218,33 @@ $('#asset-search').addEventListener('input',()=>renderAssets(true));$('#asset-ca
 $('#critical-review').innerHTML=`<div class="columns"><div><h3>Forças do jogo</h3>${bullets(G.review.strengths)}</div><div><h3>Pontos a melhorar</h3>${bullets(G.review.gaps)}</div></div><h3>Pedidos e estado atual</h3>${G.roadmap.map(r=>`<article class="review-item"><h4>${esc(r.title)}</h4><span class="badge">${esc(r.status)}</span>${paragraphs(r.reason)}</article>`).join('')}`;
 $('#coverage-report').innerHTML=`<div class="notice"><strong>Escopo auditável desta fotografia</strong><p>${esc(D.meta.scope)}</p><p>${D.assets.length} mídias, ${D.characters.length} personagens, ${D.maps.locations.length} lugares, ${D.maps.pois.length} pontos de interesse, ${D.maps.weeks.length} agendas, ${D.screens.length} screens e ${captures.length} capturas de validação.</p><p>${D.characters.filter(c=>!c.assetIds.length).length} personagens sem arte associada. ${D.assets.filter(a=>!refs(a).length).length} arquivos sem referência estática de produção encontrada. Esses estados permanecem visíveis no acervo.</p><p class="hash">Revisão do código: ${esc(D.meta.sourceRevision)}<br>Digest das fontes: ${esc(D.meta.sourceDigest || 'ver inventário')}</p></div>`;
 const joice=chars.get('joice');
-$('#joice-wardrobes').innerHTML=joice?list(joice.wardrobes).map(w=>{const files=w.assetIds.map(id=>assets.get(id)).filter(Boolean),a=files.find(a=>/_neutral\./.test(a.path))||files[0];return `<button class="cast-card" data-character="joice" data-initial-pose="${esc(a?.id)}"><span class="portrait">${a?thumb(a):'Sem arquivo associado'}</span><span class="card-copy"><strong>${esc(wardrobeNames[w.id]||nice(w.id))}</strong><small>${w.assetIds.length} arquivos · ${esc(w.expressions.map(e=>expressionNames[e]||nice(e)).join(' · '))}</small></span></button>`;}).join(''):'<p class="empty">As artes de Joice ainda não estão nesta fotografia.</p>';
+$('#joice-wardrobes').innerHTML=joice?list(joice.wardrobes).map(w=>{const files=w.assetIds.map(id=>assets.get(id)).filter(Boolean),active=list(aliasDeclarations.get('joice '+w.id+'_neutral')?.assetIds),a=files.find(a=>active.includes(a.id))||files.find(a=>/_neutral\./.test(a.path))||files[0];return `<button class="cast-card" data-character="joice" data-initial-pose="${esc(a?.id)}"><span class="portrait">${a?thumb(a):'Sem arquivo associado'}</span><span class="card-copy"><strong>${esc(wardrobeNames[w.id]||nice(w.id))}</strong><small>${w.assetIds.length} arquivos · ${esc(w.expressions.map(e=>expressionNames[e]||nice(e)).join(' · '))}</small><small>Ver expressões desta roupa ↗</small></span></button>`;}).join(''):'<p class="empty">As artes de Joice ainda não estão nesta fotografia.</p>';
+// Conceitos produzidos ficam na mesma consulta visual, sem virar figurinos integrados no inventário do jogo.
+const joiceConcepts=[
+ {id:'casual-preto',title:'Casual preto',description:'Vestido preto assimétrico, saia com pregas e sandálias. O chiclete é uma expressão da mesma roupa.',poses:[
+  {file:'casual-preto.png',title:'Base',sha256:'9b0f3a59585de298813cb449520511782abecef0b6b65f929e7561ca73c31826'},
+  {file:'casual-preto-chiclete.png',title:'Chiclete',sha256:'043a234bb45c1961665d52abc33f4a06eea9352f6b4a0909105912d7d2e57756'}]},
+ {id:'praia',title:'Praia',description:'Camisa azul listrada aberta, top preto, shorts claros, óculos no cabelo e chinelos de dedo.',poses:[
+  {file:'praia.png',title:'Base · chinelos de dedo',sha256:'63d4597a8b8eddfa7aaff241d87c2e8342f573fb2d23e02b4e3e074bcb918b0a'}]}
+];
+const joiceConceptPath=pose=>'docs/arte/sidequests/joice/'+pose.file;
+const joiceConceptURL=pose=>fileURL(joiceConceptPath(pose))+'?v='+pose.sha256.slice(0,16);
+$('#joice-wardrobes').insertAdjacentHTML('beforeend',joiceConcepts.map(c=>`<button class="cast-card" data-joice-concept="${esc(c.id)}"><span class="portrait"><img src="${esc(joiceConceptURL(c.poses[0]))}" alt="Joice · ${esc(c.title)} · arte produzida fora do jogo" width="1024" height="1536" loading="lazy"></span><span class="card-copy"><strong>${esc(c.title)}</strong><span class="badge">Arte produzida · fora do jogo</span><small>${c.poses.length} arquivo(s) · ${esc(c.poses.map(p=>p.title).join(' · '))}</small><small>Ver expressões desta roupa ↗</small></span></button>`).join(''));
+$('#joice-wardrobes').addEventListener('click',e=>{
+ const button=e.target.closest('[data-joice-concept]');if(!button)return;
+ const concept=joiceConcepts.find(c=>c.id===button.dataset.joiceConcept);if(!concept)return;
+ const first=concept.poses[0];
+ modal(`<h2 id="detail-title">Joice · ${esc(concept.title)}</h2><p><span class="badge">Arte produzida · fora do jogo</span></p><div class="character-detail"><div><img id="joice-concept-image" src="${esc(joiceConceptURL(first))}" alt="Joice · ${esc(concept.title+' · '+first.title)}" width="1024" height="1536"></div><div><p>${esc(concept.description)}</p><p>Conceito já gerado e revisado. Não substitui as cinco roupas atuais, não tem alias de personagem e ainda não aparece no jogo.</p><div id="joice-concept-poses" class="pose-buttons">${concept.poses.map((p,i)=>`<button data-concept-pose="${i}" aria-pressed="${i===0}">${esc(p.title)}</button>`).join('')}</div><p id="joice-concept-caption" class="small"></p><p><a id="joice-concept-original" href="${esc(joiceConceptURL(first))}" target="_blank" rel="noopener">Abrir PNG original ↗</a></p>${sources(['docs/arte/sidequests/joice/README.md','docs/arte/sidequests/joice/proveniencia.json'])}<p class="small">A expressão de chiclete é estática; não é outra roupa. O primeiro estudo de praia com sandálias ficou no histórico e não é uma opção atual.</p></div></div>`,'JOICE · FIGURINO PRODUZIDO');
+ function selectPose(index){
+  const pose=concept.poses[index];if(!pose)return;
+  $('#joice-concept-image').src=joiceConceptURL(pose);$('#joice-concept-image').alt=`Joice · ${concept.title} · ${pose.title}`;
+  $('#joice-concept-caption').textContent=`${pose.title} · ${joiceConceptPath(pose)}`;
+  $('#joice-concept-original').href=joiceConceptURL(pose);
+  $$('#joice-concept-poses [data-concept-pose]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.conceptPose)===index)));
+ }
+ $('#joice-concept-poses').addEventListener('click',event=>{const poseButton=event.target.closest('[data-concept-pose]');if(poseButton)selectPose(Number(poseButton.dataset.conceptPose));});
+ selectPose(0);
+});
 const routine=list(D.companion?.routine);
 $('#joice-routine').innerHTML=routine.length?`<div class="table-wrap"><table class="source-table"><caption>Rotina declarada, sujeita ao convite e ao estado da partida</caption><thead><tr><th scope="col">Semana</th><th scope="col">Ocasião e roupa</th><th scope="col">Tema</th></tr></thead><tbody>${routine.map(r=>`<tr><th scope="row">${r.week}</th><td>${esc(M.pois.find(p=>p.id===r.poi)?.nome||r.poi)}<br><small>${esc(wardrobeNames[r.roupa]||nice(r.roupa))}</small></td><td>${esc(r.tema)}</td></tr>`).join('')}</tbody></table></div>${sources(D.companion.source)}`:'<p class="empty">Rotina não incluída nesta fotografia.</p>';
 $('#joice-homes').innerHTML=D.assets.filter(a=>/\/evolucao\/joice\/casa_(dia|tarde|noite|chuva)\.png$/.test(a.path)).map(assetCard).join('');

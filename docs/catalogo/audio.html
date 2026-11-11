@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audioteca — The Requirements Whisperer</title>
+<link rel="icon" href="../../game/gui/window_icon.png">
+<link rel="stylesheet" href="integral.css"><link rel="stylesheet" href="audio.css">
+<script defer src="audio-data.js"></script><script defer src="audio.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para as amostras</a>
+<header class="masthead"><a class="wordmark" href="integral.html#audio-producao"><img class="brand-icon" src="../../game/gui/window_icon.png" alt="" width="54" height="54"><span>THE REQUIREMENTS<br><strong>WHISPERER</strong></span></a><div><span class="edition">Audioteca · 11 de novembro de 2026</span></div><a href="integral.html#audio-producao">Voltar ao atlas ↗</a></header>
+<main id="conteudo" class="audio-page">
+<section class="opening"><p class="eyebrow">Voz, lugar e gesto</p><h1>Ouvir a cidade.<br>Encontrar cada voz.</h1><p class="lead">Amostras das 600 tomadas produzidas: casting, interjeições, risadas, trilhas, ambientes, objetos e avisos.</p><p class="notice"><strong>Produzido não significa integrado.</strong> Seis referências vocais foram escolhidas; outras 53 ainda aguardam decisão. Os novos gatilhos precisam ser inseridos e conferidos no jogo. Ouvir aqui não marca aprovação.</p>
+<article class="audio-preview"><div><p class="eyebrow">Uma passagem entre lugares</p><h2>Escritório → ônibus → pós-chuva</h2><p>Prévia de 38 segundos. Reação de Emily perto de 6 s, viagem em 10,5 s e abrigo em 20,5 s. Inclui fades e redução da trilha durante a voz.</p></div><audio id="mix-preview" controls preload="none" aria-label="Ouvir prévia de transições de 38 segundos" src="amostras-audio/previa_transicoes.ogg"></audio></article></section>
+<section id="cobertura"><p class="eyebrow">O que já foi contemplado</p><h2>Cobertura e pendências</h2><div id="audio-coverage" class="coverage-grid"></div>
+<details><summary>Regras para HUD, mapa, objetos e silêncio</summary><ul>
+<li>Quest: disponível, aceitar, atualizar, retornar, renegociar e concluir têm avisos distintos; só tocar após a mudança válida de estado.</li>
+<li>Contato, item recebido, mensagem, conquista e memória têm amostras. Energia pode reutilizar os avisos suaves de ativar/desativar; falta ligar o evento real de perda/recuperação.</li>
+<li>Mapa: abrir, fechar, foco, destino e zoom. Viagem: prévia, confirmar, cancelar, partida, chegada e indisponível. Abrir o mapa não começa um trajeto.</li>
+<li>Mochila, notebook e documentos têm gestos curtos; objetos físicos e passos têm variações por material. Cursor, clique, escolha e conferência têm famílias de UI.</li>
+<li>Vento, chuva, trânsito e conversa distante entram nos ambientes. Relógio tem aviso de avanço confirmado; tique-taque contínuo não foi produzido, para preservar leitura/prova.</li>
+<li>Prova e projeção podem ficar sem música. Céu nublado não aciona chuva sozinho. Jujuba em foto não late; Pingo dormindo não late em loop.</li>
+</ul><p><a href="../design/audio-inventario.md">Inventário completo de contextos</a> · <a href="../design/audio-insercoes-fluxo.csv">595 indicações de inserção</a></p></details></section>
+<section id="amostras"><p class="eyebrow">Escutar e comparar</p><h2>Biblioteca de amostras</h2><p>Trilhas mostram os primeiros 12 segundos; ambientes e efeitos, até 8 segundos. Casting preserva até 30 segundos e as reações curtas ficam inteiras. Estes recortes comprimidos servem à audição; os masters completos continuam em X:.</p>
+<div class="toolbar"><label>Buscar som ou personagem<div class="audio-search"><input id="audio-search" type="search" placeholder="Joice, chuva, passos, aceitar…"><button id="audio-clear" hidden>Limpar busca</button></div></label><label>Família<select id="audio-kind"><option value="all">Todas as famílias</option><option value="voice_design">Candidatos de voz A/B</option><option value="voice_base">Palavras e interjeições</option><option value="vocalization">Risadas e suspiros</option><option value="music">Trilhas</option><option value="ambience">Ambientes</option><option value="sfx">Objetos e deslocamentos</option><option value="ui">HUD, quests e interface</option></select></label><label>Personagem<select id="audio-person"><option value="all">Todo o elenco</option></select></label><label>Lote<select id="audio-set"><option value="all">Original e complementos</option><option value="revision">72 complementos da revisão</option><option value="original">528 tomadas originais</option></select></label></div>
+<p id="audio-count" role="status" class="small"></p><p id="audio-error" role="status" class="audio-error"></p>
+<div id="audio-samples" class="audio-grid"></div><p id="audio-empty" hidden>Nenhuma amostra encontrada. Limpe a busca ou escolha outra família.</p>
+<nav class="pager" aria-label="Páginas de amostras"><button id="audio-prev">Anterior</button><span id="audio-page-number"></span><button id="audio-next">Próxima</button></nav>
+</section>
+<section><h2>Para continuar a revisão</h2><p><a href="../design/audio-revisao-fluxo.md">Direção, transições, volumes e ordem de integração</a> · <a href="../design/audio-personagens.md">Direção individual dos 59 personagens</a> · <a href="../design/audio-html-verificacao.json">Resultado da conferência de cobertura</a></p><p class="small">Sem backend, conta ou reprodução automática. Mantenha os arquivos desta pasta juntos para ouvir offline. Não é uma captura nem uma execução do Ren’Py.</p></section>
+<noscript><p class="notice">Ative JavaScript para buscar as amostras. A prévia acima e os documentos de direção continuam acessíveis.</p></noscript>
+</main></body></html>
