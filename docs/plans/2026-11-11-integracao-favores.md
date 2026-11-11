@@ -8,7 +8,7 @@ TodoWrite indisponível. Acompanhamento equivalente:
 2. Concluído como implementação inicial: 14 narrativas, núcleo de estados, posse, recompensas, acessos, retornos e hooks de mapa/inventário. Isso não equivale à validação completa das campanhas.
 3. Concluído como produção inicial: 24 fundos, 40 sprites e 102 PNGs canônicos de objetos/artefatos entregues com manifestos. A cobertura dos caminhos usados e a revisão visual final ainda fazem parte do fechamento.
 4. Concluído: matriz auditada de todas as etapas dos 14 favores e jardim nas três rotas, navegação real, HUD e documentação. O coordenador confirmou os três objetos em captura, corrigiu fila sobre a mochila e aviso falso de mochila vazia, com dois testes antes/depois. Preservação: 511 PASS; testes Python: 277 aprovados. Plano de CGs ampliado para 47 candidatos, com primeira onda de 14 bases, disponível no atlas. Não houve partida humana.
-5. **Em andamento — fechamento coordenador:** lint/build final, commits na main local, pacote Windows e registro de verificação/limpeza apenas dos recursos próprios. Preservar os 63 arquivos preexistentes e o trabalho separado de áudio; não fazer push.
+5. Concluído: lint/build final, implementação na main local (`62d115d`), pacote Windows 1.6.0-cidade e conferência de 1.149 arquivos sem divergências. Os 63 arquivos preexistentes e o trabalho separado de áudio foram preservados. Atlas integral regenerado; relatório em `docs/validacao/entrega-cidade-1.6.0.md`. Servidor de revisão encerrado, build temporário limpo, evidências necessárias retidas no X:; sem push.
 
 ## Evidências desta rodada
 

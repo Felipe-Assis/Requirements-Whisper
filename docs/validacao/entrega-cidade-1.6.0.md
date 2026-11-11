@@ -34,4 +34,12 @@ HTML: Playwright em 1440 e 390 px, sem rolagem horizontal no atlas e no catálog
 
 ## Fechamento
 
-Commits e identificação do pacote serão registrados após a verificação do build. Não há push autorizado nesta entrega.
+Implementação integrada diretamente na `main` local pelo commit `62d115d` (`Integra favores, HUD e capa conceitual da cidade`). O build Windows executou lint limpo e verificação do ZIP, sem incluir testes, ferramentas, documentação ou saves. A comparação posterior encontrou **1.149 arquivos do jogo idênticos ao checkout e zero divergências**; apenas `build_info.json` e `script_version.txt` são metadados do distribuidor.
+
+Pacote: `X:/dev-tmp/requirements-whisper/entregas/1.6.0-cidade/TheRequirementsWhisperer-1.6.0-cidade-win.zip`.
+
+Executável extraído: `X:/dev-tmp/requirements-whisper/entregas/1.6.0-cidade/TheRequirementsWhisperer-1.6.0-cidade-win/TheRequirementsWhisperer.exe`.
+
+SHA-256: `88a52dc1b419de7021108774c6a17e5c3e802b8f4cae0c5a935daea1531d8649`.
+
+O servidor local de revisão foi encerrado. O build removeu sua pasta temporária própria; nenhum Docker foi usado. Evidências e snapshots do SDK permanecem no X: sob responsabilidade do coordenador para reproduzir a matriz. Os diretórios cuja remoção já fora bloqueada continuam preservados e documentados nos manifestos; nenhuma tentativa alternativa foi feita. Os 63 arquivos preexistentes do autor e as alterações da frente de áudio foram excluídos do commit. Nenhum push foi feito.
