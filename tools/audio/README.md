@@ -54,7 +54,7 @@ Na conferência final do lote inteiro, acrescente `--require-complete` a `check_
 
 Abra `AUDICAO.md` na pasta de produção. `raw` preserva as saídas dos modelos; `masters` contém música/ambiente/foley editados em WAV float; `entrega` contém PCM16 ou OGG; `audicao/vozes` contém as referências A/B. A pasta `metadata` registra o prompt, seed, edição, hash e estado de cada tomada. As referências selecionadas não recebem nova normalização depois de usadas no Base.
 
-As seis escolhas iniciais estão em `docs/design/audio-casting-escolhas.json`. Joice utiliza `casting__st_mentora__b`; Tainá utiliza A. Cada pessoa tem uma referência diferente. Acrescentar outra escolha exige comparar os candidatos; um A ainda não ouvido não é aprovação. A direção para os próximos candidatos é português brasileiro do Rio de Janeiro, carioca discreto, preservando os contrastes individuais das fichas.
+As escolhas, incluindo as seis iniciais preservadas, estão em `docs/design/audio-casting-escolhas.json`. Joice utiliza `casting__st_mentora__b`; Tainá utiliza A. Cada pessoa tem uma referência diferente. Acrescentar outra escolha exige comparar os candidatos; um A ainda não ouvido não é aprovação. A direção para os próximos candidatos é português brasileiro do Rio de Janeiro, carioca discreto, preservando os contrastes individuais das fichas.
 
 O Base não recebe `instruct` emocional. Cada reação é uma proposta de interpretação; pontuação não garante diferença entre “ah” de compreensão e surpresa. Chatterbox recebe somente tags não verbais, sem frases em inglês. A continuidade da voz, a emissão correta e o sotaque exigem escuta.
 

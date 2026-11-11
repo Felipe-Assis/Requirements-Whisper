@@ -95,7 +95,7 @@ A revisão visual paralela acrescentou envelopes de limpeza a quatro favores. As
 
 ## Vozes e personagens
 
-O casting cobre os 59 personagens dos dois elencos, inclusive os ainda não integrados. Seis referências escolhidas continuam fixas e distintas: Joice = `st_mentora B`; Emily = `developer_requirements B`; Tainá = `st_mentora A`; Valéria = `co_mentora A`; Jorge = `co_legado B`; Seu Ivo = `saude_npc_ivo A`. Os outros 53 têm candidatos pendentes de escolha; não lhes atribuir a voz de outra pessoa.
+O casting cobre os 59 personagens dos dois elencos, inclusive os ainda não integrados. Seis referências escolhidas continuam fixas e distintas: Joice = `st_mentora B`; Emily = `developer_requirements B`; Tainá = `st_mentora A`; Valéria = `co_mentora A`; Jorge = `co_legado B`; Seu Ivo = `saude_npc_ivo A`. As outras 53 identidades foram definidas por direção delegada; três receberam tomada C. As decisões estão em audio-casting-direcao-final.md.
 
 Há quatro candidatos explícitos de “Ah”: Emily na intermissão Saúde s03; Jorge no café co07; Tainá em st04 e st14. Conferir intenção e usar poucos pontos espaçados. Não adicionar “sim” a uma fala ambígua ou risada a um desconforto automaticamente.
 
@@ -141,7 +141,7 @@ Prévia: escritório/Saúde em 0–12 s; Emily perto de 6 s; ônibus a partir de
 3. Migrar `im_trajeto_telas`, `im_deslocar`, `im_mostrar_local` e `agenda_noite`; conferir lugar/hora/retorno de favor. Abrir mapa não é viajar.
 4. Migrar cenas por rota/etapa. Aplicar silêncio na prova/projeção, pós-chuva, passeio recusado e seleção explícita no epílogo.
 5. Substituir avisos nos helpers de estado; depois sonorizar abertura/fechamento de telas. Getter/redraw não dispara evento.
-6. Inserir poucas reações escolhidas; conferir emoção, sotaque e contraste. Não automatizar escolha dos outros 53 personagens.
+6. Inserir poucas reações escolhidas; conferir emoção, sotaque e contraste. Usar as 59 referências já definidas no casting delegado.
 7. Conferir no Ren’Py as três rotas, noite, retorno ao mapa, favores aceitos/recusados/repetidos, load/rollback, skip/auto, volumes zero e transições reduzidas.
 
 ## Verificação e limites
@@ -153,3 +153,7 @@ As 308 fontes capturadas incluem mudanças locais. O manifesto registra HEAD ini
 A captura das fontes e os scripts de análise desta revisão foram preservados em `revisao-fluxo-20261111/provenance/revisao`, fora do repositório. As 595 âncoras foram reconferidas nessa captura; todos os áudios apontados existem. Não houve mudança nas fontes entre a última reconferência e essa validação.
 
 A remoção de `X:\dev-tmp\Requirements-Whisper\audio-fluxo-revisao` foi recusada pela revisão automática com “blocked by policy”. A pasta temporária foi preservada; não foi tentado outro método de exclusão.
+
+## Atualização do casting completo
+
+O elenco de 59 pessoas tem referências fixadas e 1.534 takes de voz produzidos, com 767 indicações de reação e alternativas. A audioteca reúne 2.017 amostras mais a prévia. Os quatro pontos vocais explícitos do mapa original continuam sendo um piloto de inserção, não uma marcação automática de todas as falas dos novos bancos. A direção completa consta em [audio-casting-direcao-final.md](audio-casting-direcao-final.md).

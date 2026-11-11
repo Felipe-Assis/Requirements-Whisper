@@ -27,3 +27,7 @@ O auditor estático foi executado sobre os HTML/JS/CSS tocados. O inventário JS
 Relatórios e capturas deste passe ficam em `X:\audio-local\producao\requirements-whisper-20261111\revisao-fluxo-20261111\provenance\audioteca-html`. A geração registra fonte e hash por amostra. Os arquivos completos, referências selecionadas e roteiros não foram alterados por esta entrega.
 
 A exclusão de `X:\dev-tmp\Requirements-Whisper\audio-html` foi recusada pela revisão automática com “blocked by policy”. A pasta temporária foi preservada, sem nova tentativa por outro método.
+
+## Atualização após a direção do casting
+
+A audioteca foi ampliada para 2.017 tomadas mais a prévia. As 59 referências estão definidas (6 diretas preservadas, 53 por direção delegada), incluindo três retomadas C. O banco vocal tem 1.534 takes e 767 indicações. A conferência atual reencontrou 64 âncoras deslocadas, sem caminho, personagem, cenário ou âncora ausente. Os 39 testes passaram e as 2.018 mídias abriram no Chromium. Não há escolha A/B aguardando o autor. Integração no runtime permanece uma etapa separada. Consulte `audio-casting-direcao-final.md` para as decisões individuais.

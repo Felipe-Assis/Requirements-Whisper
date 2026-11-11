@@ -60,6 +60,8 @@ Resultados e limites da entrega: [verificação do atlas](INTEGRAL-VERIFICACAO.m
 
 ## Audioteca e novos looks de Joice
 
-O capítulo Vozes e audioteca abre `audio.html`: 600 amostras e uma prévia de mixagem, com busca, filtros e paginação. Mantenha `audio-data.js`, `audio.js`, `audio.css` e `amostras-audio` ao lado do HTML para ouvir offline. Os recortes têm aproximadamente 31 MiB; masters/modelos continuam no X:. Para regenerar, rode `tools/audio/catalog.py` com o Python do Chatterbox. A conferência de cobertura fica em `docs/design/audio-html-verificacao.json`.
+O capítulo Vozes e audioteca abre `audio.html`: 2.017 amostras e uma prévia de mixagem, com busca, filtros e paginação. Mantenha `audio-data.js`, `audio.js`, `audio.css` e `amostras-audio` ao lado do HTML para ouvir offline. Os recortes têm aproximadamente 41 MiB; masters/modelos continuam no X:. Para regenerar, rode `tools/audio/catalog.py` com o Python do Chatterbox. A conferência de cobertura fica em `docs/design/audio-html-verificacao.json`.
 
 A grade da Joice inclui Casual preto (Base e Chiclete) e Praia (chinelos), além das cinco roupas do motor. Os conceitos produzidos continuam marcados como fora do jogo e não aumentam o inventário de runtime.
+
+O casting delegado está concluído para as 59 pessoas. No filtro Lote, “59 referências escolhidas” reúne as identidades e “Reações com take indicado” reúne as 767 sugestões. As opções A/B e novas C permanecem como comparação. Há risada curta, risadinha, riso contido, risada aberta e suspiro com a mesma referência por pessoa.

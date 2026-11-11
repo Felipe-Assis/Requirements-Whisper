@@ -6,9 +6,9 @@ TodoWrite não está disponível nesta sessão; acompanhamento equivalente:
 
 1. **Concluído:** conferir artes/fichas e comparar os candidatos A/B por emissão, duração e proximidade de timbre.
 2. **Concluído:** registrar escolhas e justificativas individuais; gerar alternativa quando A/B não atenderem à direção.
-3. **Em andamento:** produzir e conferir bancos de interjeições e vocalizações para as referências fixadas.
+3. **Concluído:** produzir e conferir bancos de interjeições e vocalizações para as referências fixadas.
    Ampliação solicitada pelo autor: incluir risadinhas/giggling, risos contidos e risadas abertas, com variações por pessoa e sem transformar todos os risos no mesmo efeito.
-4. Pendente: atualizar audioteca/planejamento, verificar e registrar na main local.
+4. **Concluído:** atualizar audioteca/planejamento, verificar e registrar na main local.
 
 Critério: timbre e cadência devem acompanhar o personagem ficcional e permitir reconhecer pessoas da mesma equipe. Altura tonal e embedding são auxiliares, não provas de idade, gênero percebido, sotaque ou qualidade de interpretação. Não registrar uma análise técnica como escuta humana. Português brasileiro do Rio, carioca discreto, segue como instrução para novas gerações.
 
@@ -88,3 +88,20 @@ A risada mais curta e seca serve como ponto inicial para Jorge, Otávio, Mateus 
 O Turbo instalado reconhece `[chuckle]`, `[laugh]` e `[sigh]`; não possui token `[giggle]`. A proposta de giggling usa chuckle em nova tomada, temperatura e edição de duração/intensidade. Os nomes dos estilos descrevem a intenção de produção; o token não garante uma interpretação exata. Não se usa pitch shift nem o parâmetro exaggeration, que é ignorado pelo Turbo. A fonte integral fica preservada em raw.
 
 Durações máximas das novas famílias: risadinha 1,2 s, riso contido 2 s e risada aberta 3,2 s. O corte termina com fade de 60 ms quando necessário; RMS e pico diferenciam intensidade sem mudar a altura da voz. As risadas curtas e suspiros anteriores permanecem disponíveis. O roteiro decide presença, intenção e oportunidade de cada reação.
+
+
+## Entrega e verificação
+
+As 59 identidades estão fixadas. Foram mantidas as seis escolhas diretas e selecionadas 50 opções entre A/B, além das novas C de Malu, Rosângela e Dona Célia. As 59 referências foram conferidas por SHA-256; os 528 arquivos anteriores permanecem idênticos.
+
+O banco completo contém 1.534 arquivos: 944 palavras/interjeições e 590 vocalizações. Cada pessoa recebe 26 takes. O índice `audio-vozes-banco.json` indica um take por reação: 767 células, cada uma com alternativa. A indicação usa duração e sinal; não se apresenta como transcrição reconhecida nem escuta humana de todas as tomadas. Alvo das palavras: até 1,5 s, com tolerância de 0,1 s para preservar a emissão. Alternativas longas ficam identificadas e não são preferidas quando existe outra adequada.
+
+Dois Uhum de Rodrigo foram refeitos por excederem o alvo em ambas as variantes. As novas tomadas ficaram em 0,94 e 1,20 s; os arquivos substituídos foram preservados em `provenance/casting-final/takes-substituidos`. A referência da pessoa não mudou. Não há célula pendente de retake na conferência final.
+
+Os 39 testes das ferramentas passaram. A conferência dos 1.945 arquivos da produção principal e dos 72 complementos não encontrou entrega ausente, referência divergente ou receita desatualizada. O pico máximo do banco vocal ficou em −1,82 dBTP (oversampling 4×). O lote não integra gatilhos no Ren’Py; roupas diferentes usam a mesma identidade vocal.
+
+A produção usou lotes de oito no Base e dois processos independentes do Turbo, divididos por personagem. O wrapper PowerShell reportou falha ao consultar o estado de saída de um processo; os logs chegaram à última tarefa de ambos os grupos, sem traceback, e a conferência independente confirmou 1.534/1.534 arquivos e zero erros. Esse aviso não foi usado como evidência de sucesso.
+
+A conferência do navegador abriu as 2.018 mídias locais (2.017 tomadas e a prévia) sem erro de decodificação ou JavaScript. Foram exercitados os filtros de 59 referências e 767 takes indicados, os 295 gestos não verbais preferidos e as 59 risadinhas indicadas, além de busca sem resultado, limpar, reprodução exclusiva, erro de arquivo e largura de 390 px. Evidências em `provenance/casting-final`.
+
+A remoção de `X:\dev-tmp\Requirements-Whisper\casting-final` foi recusada pela revisão automática com “blocked by policy”. A cópia temporária foi preservada e não houve tentativa por outro método. As evidências permanecem em `provenance/casting-final`.

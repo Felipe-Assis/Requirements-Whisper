@@ -1,0 +1,9 @@
+{
+  "recipe": {
+    "source_sha256": "e7332feffba939df225eb6f08e124cce526cdd3dd62e2e94c8ab053017766dd8",
+    "limit_seconds": 8,
+    "version": 1
+  },
+  "sha256": "caafa0d25195c5512ec902507f7b4422e0bf48ec741cc79ac87fc166c0668d69",
+  "seconds": 1.1400833333333333
+}
