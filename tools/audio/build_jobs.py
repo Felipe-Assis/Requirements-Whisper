@@ -261,6 +261,12 @@ def build():
         jid = f"ui__{name}"
         jobs.append({"id": jid, "kind": "ui", "seconds": seconds, "frequencies": frequencies,
                      "peak": peak, "seed": seed(jid), "loop": False, "path": f"entrega/ui/{name}.wav"})
+    retakes = ROOT / 'docs/design/audio-casting-retomadas.json'
+    if retakes.exists():
+        extra = json.loads(retakes.read_text(encoding='utf-8'))['jobs']
+        if any(j['kind'] != 'voice_design' or j['character'] not in {v['id'] for v in voices} for j in extra):
+            raise ValueError('Retomada de casting fora do elenco')
+        jobs += extra
     assert len({j["id"] for j in jobs}) == len(jobs)
     return {"plan": "docs/design/audio-direcao.md", "output": str(OUT), "voices": voices, "jobs": jobs}
 

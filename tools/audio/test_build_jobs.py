@@ -29,7 +29,7 @@ class JobPlanTests(unittest.TestCase):
         self.assertNotIn("rosa_voluntariado", ids)
         self.assertNotIn("davi_voluntariado", ids)
         for vid in ids:
-            pair = [j for j in plan["jobs"] if j.get("character") == vid]
+            pair = [j for j in plan["jobs"] if j.get("character") == vid and j.get('candidate') in {'a', 'b'}]
             self.assertEqual({j["candidate"] for j in pair}, {"a", "b"})
         malu = next(v for v in plan["voices"] if v["id"] == "favor_malu")
         self.assertIn("Voz masculina adulta", malu["prompt"])

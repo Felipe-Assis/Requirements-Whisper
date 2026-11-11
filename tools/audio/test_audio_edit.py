@@ -5,6 +5,20 @@ from audio_edit import prepare_one_shot, prepare_loop, prepare_music_loop, tone,
 
 
 class AudioEditTests(unittest.TestCase):
+    def test_laugh_excerpt_keeps_pitch_and_fades_inside_its_duration_limit(self):
+        from audio_edit import prepare_vocalization
+        sr = 16000
+        t = np.arange(sr*3)/sr
+        source = .2*np.sin(2*np.pi*220*t)
+        before = source.copy()
+        out = prepare_vocalization(source, sr, 1.2, .035, .35)
+        self.assertLessEqual(len(out), round(sr*1.2))
+        self.assertLess(abs(out[-1]), 1e-6)
+        self.assertLessEqual(np.max(np.abs(out)), .35)
+        frequencies = np.fft.rfftfreq(len(out), 1/sr)
+        self.assertAlmostEqual(frequencies[np.argmax(abs(np.fft.rfft(out)))], 220, delta=2)
+        np.testing.assert_array_equal(source, before)
+
     def test_highpass_reduces_subsonic_rumble_and_keeps_audible_tone(self):
         from audio_edit import highpass
         sr = 8000

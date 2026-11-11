@@ -94,3 +94,12 @@ Os alvos de loudness e cortes por arquivo ficam nos planos. Pico tem prioridade 
 ## Atualizar a audioteca HTML
 
 Rode `tools/audio/catalog.py` com o Python do Chatterbox na raiz do projeto. O comando confere os hashes das 600 tomadas, produz recortes OGG em `docs/catalogo/amostras-audio`, grava `audio-data.js` e reconfere cobertura e âncoras narrativas. A retomada reutiliza amostras quando fonte, receita e hash continuam iguais. A prévia é separada das 600 tomadas. `docs/catalogo/audio.html` funciona offline; não usa os caminhos absolutos do X: para reproduzir. Metadados preservam a localização do original.
+
+
+## Casting delegado e risadas
+
+As 59 referências estão fixadas em `audio-casting-escolhas.json`: seis escolhas diretas do autor e 53 por direção delegada. Não atribuir às 53 a marca de escolha individual do autor. As novas opções C ficam em `audio-casting-retomadas.json`; `build_jobs.py` as conserva ao reconstruir o plano. Os A/B anteriores continuam como histórico de comparação.
+
+`--voice-batch-size 8` foi testado no Qwen Base nesta RTX 5070 Ti; o lote nunca cruza personagem ou referência. O VoiceDesign foi testado até quatro. O Base registra seed efetiva, IDs e posição no lote; reproduzir exige conservar a composição do lote. Os seis bancos existentes são reutilizados quando hash e referência continuam iguais.
+
+Cada pessoa tem oito palavras/interjeições, dois takes cada, e cinco famílias de vocalização, dois takes cada. As três famílias novas de riso usam tags suportadas, temperatura e edição de duração/intensidade. `prepare_vocalization` não muda o pitch; raw preserva a geração completa. Alterar receita de riso torna a entrega pendente, mesmo com a mesma referência.

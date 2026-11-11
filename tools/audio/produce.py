@@ -8,7 +8,7 @@ import time
 
 import numpy as np
 import soundfile as sf
-from audio_edit import inspect_audio, prepare_loop, prepare_music_loop, prepare_one_shot, tone, write_delivery
+from audio_edit import inspect_audio, prepare_loop, prepare_music_loop, prepare_one_shot, prepare_vocalization, tone, write_delivery
 from voice_bank import build_voice_jobs
 
 REPO = Path(__file__).resolve().parents[2]
@@ -42,13 +42,28 @@ def job_is_complete(root, job):
     if old.get("sha256") != digest(dest):
         return False
     if job['kind'] in {'voice_base', 'vocalization'}:
-        return bool(job.get('reference_sha256')) and old.get('reference_sha256') == job['reference_sha256']
+        if not job.get('reference_sha256') or old.get('reference_sha256') != job['reference_sha256']:
+            return False
+        if job['kind'] == 'vocalization':
+            keys = ('text', 'temperature', 'max_seconds', 'target_rms', 'target_peak')
+            return all(old.get('job', {}).get(key) == job.get(key) for key in keys)
+        return True
     if job.get('src_audio'):
         keys = ('src_audio', 'src_audio_sha256', 'audio_cover_strength', 'task_type',
                 'prompt', 'seed', 'bpm', 'seconds')
         return (old.get('conditioning_reference_sha256') == job.get('src_audio_sha256')
                 and all(old.get('job', {}).get(key) == job.get(key) for key in keys))
     return True
+
+
+def clone_batch(jobs, index, size):
+    first = jobs[index]
+    batch = []
+    for job in jobs[index:index + size]:
+        if (job['character'], job['reference_id']) != (first['character'], first['reference_id']):
+            break
+        batch.append(job)
+    return batch
 
 
 def run(args):
@@ -157,15 +172,30 @@ def run(args):
                 if job["reference_id"] not in reference_cache:
                     reference_cache[job["reference_id"]] = model.create_voice_clone_prompt(
                         ref_audio=str(reference), ref_text=job["reference_text"])
-                wavs, sr = model.generate_voice_clone(text=job["text"], language="Portuguese",
-                    voice_clone_prompt=reference_cache[job["reference_id"]], max_new_tokens=64)
-                audio = np.asarray(wavs[0])
+                if job['id'] not in voice_cache:
+                    batch = clone_batch(pending, index - 1, getattr(args, 'voice_batch_size', 1))
+                    batch_seed = batch[0]['seed']
+                    torch.manual_seed(batch_seed)
+                    torch.cuda.reset_peak_memory_stats()
+                    batch_started = time.time()
+                    wavs, sr = model.generate_voice_clone(text=[j['text'] for j in batch], language="Portuguese",
+                        voice_clone_prompt=reference_cache[job["reference_id"]], max_new_tokens=64)
+                    if len(wavs) != len(batch):
+                        raise ValueError('Lote de interjeições incompleto')
+                    print('CLONE_BATCH', len(batch), 'seconds', round(time.time() - batch_started, 2),
+                          'peak_reserved_gib', round(torch.cuda.max_memory_reserved() / 1024**3, 2), flush=True)
+                    for position, (item, wav) in enumerate(zip(batch, wavs)):
+                        voice_cache[item['id']] = (np.asarray(wav), sr, batch_seed, [j['id'] for j in batch], position)
+                    torch.cuda.empty_cache()
+                audio, sr, batch_seed, batch_ids, position = voice_cache.pop(job['id'])
+                job = dict(job, seed=batch_seed, batch_job_ids=batch_ids, batch_index=position)
             else:
                 if current_reference != job["reference_id"]:
                     model.prepare_conditionals(str(reference))
                     current_reference = job["reference_id"]
-                audio = model.generate(job["text"]).detach().float().cpu().numpy().squeeze()
+                audio = model.generate(job["text"], temperature=job.get('temperature', .8)).detach().float().cpu().numpy().squeeze()
                 sr = model.sr
+                print('VOCAL_GPU_RESERVED_GIB', round(torch.cuda.max_memory_reserved() / 1024**3, 2), flush=True)
         elif args.kind in {"sfx", "ambience"}:
             generated = model.generate(prompt=job["prompt"], duration=job["seconds"], steps=8,
                 cfg_scale=1.0, seed=job["seed"], batch_size=1)
@@ -187,6 +217,8 @@ def run(args):
             sf.write(raw, audio, sr, subtype="FLOAT")
         if args.kind == "music":
             edited = prepare_music_loop(audio, sr, job["bpm"])
+        elif args.kind == 'vocalization' and job.get('max_seconds'):
+            edited = prepare_vocalization(audio, sr, job['max_seconds'], job['target_rms'], job['target_peak'])
         elif job.get("loop"):
             edited = prepare_loop(audio, sr)
         else:
@@ -218,8 +250,11 @@ def run(args):
             meta['model_card_and_license'] = 'https://huggingface.co/' + card
         if args.kind in {"voice_base", "vocalization"}:
             meta["reference_sha256"] = reference_meta["sha256"]
-            meta["reference_selected_by_author"] = True
+            meta["reference_selected_by_author"] = job.get('selection_authority', 'author') == 'author'
+            meta['reference_selection_authority'] = job.get('selection_authority', 'author')
         meta["producer_sha256"] = producer_hash
+        if args.kind == 'vocalization' and job.get('max_seconds'):
+            meta['vocalization_processing'] = {k: job[k] for k in ('max_seconds', 'target_rms', 'target_peak', 'temperature')}
         meta["editor_sha256"] = editor_hash
         if job.get('src_audio'):
             meta['conditioning_reference_sha256'] = job['src_audio_sha256']
@@ -233,5 +268,5 @@ if __name__ == "__main__":
     parser.add_argument('--plan', type=Path, default=REPO / 'docs/design/audio-producao-jobs.json')
     parser.add_argument("--characters")
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--voice-batch-size", type=int, choices=[1, 2, 4], default=1)
+    parser.add_argument("--voice-batch-size", type=int, choices=[1, 2, 4, 8], default=1)
     run(parser.parse_args())

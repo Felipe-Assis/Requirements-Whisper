@@ -4487,6 +4487,39 @@
       "seed": 102468653,
       "loop": false,
       "path": "entrega/ui/project_pending.wav"
+    },
+    {
+      "id": "casting__favor_malu__c",
+      "kind": "voice_design",
+      "character": "favor_malu",
+      "name": "Malu",
+      "candidate": "c",
+      "prompt": "Young adult male voice, warm rounded lower-mid register, conversational calm pace. Friendly instructor speaking nearby, relaxed masculine resonance, slight smile, never shouting. Clearly distinguish from the older deep voices of Sergio and Otavio. Native Brazilian Portuguese from Rio de Janeiro, natural subtle carioca accent. Brazilian vowels and conversational rhythm, no European Portuguese, no caricature. Dry clean recording, no music. Portuguese directions: português brasileiro do Rio, conversa cotidiana, sem português europeu.",
+      "text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa.",
+      "seed": 73643055,
+      "path": "audicao/vozes/favor_malu/c.wav"
+    },
+    {
+      "id": "casting__co_supervisora__c",
+      "kind": "voice_design",
+      "character": "co_supervisora",
+      "name": "Rosângela",
+      "candidate": "c",
+      "prompt": "Mature adult woman voice in a warm lower-mid register, grounded chest resonance, stable deliberate cadence and clear endings. Everyday Brazilian conversation, practical experienced supervisor; calm authority without shouting or a high-pitched announcer delivery. Native Brazilian Portuguese from Rio de Janeiro, natural subtle carioca accent. Brazilian vowels and conversational rhythm, no European Portuguese, no caricature. Dry clean recording, no music. Portuguese directions: português brasileiro do Rio, conversa cotidiana, sem português europeu.",
+      "text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa.",
+      "seed": 36787498,
+      "path": "audicao/vozes/co_supervisora/c.wav"
+    },
+    {
+      "id": "casting__saude_npc_celia__c",
+      "kind": "voice_design",
+      "character": "saude_npc_celia",
+      "name": "Dona Célia",
+      "candidate": "c",
+      "prompt": "Older adult woman voice, resonant natural mid register, direct clear diction, lively firm endings with comfortable pauses. Everyday confident conversation, not frail or trembling, not childlike, not squeaky. More forthright and less breathy than the warm soft elderly male Ivo. Native Brazilian Portuguese from Rio de Janeiro, natural subtle carioca accent. Brazilian vowels and conversational rhythm, no European Portuguese, no caricature. Dry clean recording, no music. Portuguese directions: português brasileiro do Rio, conversa cotidiana, sem português europeu.",
+      "text": "Ah, tá. Vou conferir isso com você. Depois a gente combina com calma. Se mudar alguma coisa, me avisa.",
+      "seed": 135952738,
+      "path": "audicao/vozes/saude_npc_celia/c.wav"
     }
   ]
 }

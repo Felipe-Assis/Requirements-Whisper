@@ -1,6 +1,6 @@
 {
   "date": "2026-11-11",
-  "source": "Escolha explícita do autor na audição A/B; Joice usa a referência que foi proposta como Tainá B.",
+  "source": "6 escolhas diretas do autor preservadas; 53 escolhas pela direção delegada explicitamente em 11/11/2026.",
   "future_direction": "Português brasileiro do Rio de Janeiro; sotaque carioca natural e discreto. Preservar contraste de timbre, ritmo e ressonância. Não regenerar os candidatos atuais automaticamente.",
   "selections": {
     "joice": "casting__st_mentora__b",
@@ -8,7 +8,60 @@
     "st_mentora": "casting__st_mentora__a",
     "co_mentora": "casting__co_mentora__a",
     "co_legado": "casting__co_legado__b",
-    "saude_npc_ivo": "casting__saude_npc_ivo__a"
+    "saude_npc_ivo": "casting__saude_npc_ivo__a",
+    "developer_test": "casting__developer_test__a",
+    "developer_coding": "casting__developer_coding__b",
+    "developer_management": "casting__developer_management__a",
+    "developer_ai": "casting__developer_ai__b",
+    "developer_quality": "casting__developer_quality__b",
+    "developer_project": "casting__developer_project__b",
+    "developer_security": "casting__developer_security__b",
+    "doutora_1": "casting__doutora_1__a",
+    "doutora_2": "casting__doutora_2__a",
+    "saude_npc_recepcao": "casting__saude_npc_recepcao__b",
+    "saude_npc_celia": "casting__saude_npc_celia__c",
+    "st_techlead": "casting__st_techlead__b",
+    "st_mobile": "casting__st_mobile__b",
+    "st_qualidade": "casting__st_qualidade__b",
+    "st_ceo": "casting__st_ceo__a",
+    "st_estudante": "casting__st_estudante__a",
+    "st_npc_joana": "casting__st_npc_joana__a",
+    "st_npc_rayane": "casting__st_npc_rayane__a",
+    "st_npc_italo": "casting__st_npc_italo__b",
+    "co_dev": "casting__co_dev__b",
+    "co_qualidade": "casting__co_qualidade__b",
+    "co_supervisora": "casting__co_supervisora__c",
+    "co_solicitante": "casting__co_solicitante__a",
+    "npc_roommate": "casting__npc_roommate__a",
+    "favor_helena": "casting__favor_helena__b",
+    "favor_nara": "casting__favor_nara__a",
+    "favor_sergio": "casting__favor_sergio__a",
+    "favor_malu": "casting__favor_malu__c",
+    "favor_aline": "casting__favor_aline__a",
+    "favor_bento": "casting__favor_bento__b",
+    "favor_nina": "casting__favor_nina__b",
+    "favor_nair": "casting__favor_nair__a",
+    "favor_lia": "casting__favor_lia__a",
+    "favor_guto": "casting__favor_guto__a",
+    "favor_celina": "casting__favor_celina__a",
+    "favor_ademar": "casting__favor_ademar__b",
+    "favor_dora": "casting__favor_dora__a",
+    "favor_iara": "casting__favor_iara__b",
+    "neusa": "casting__neusa__a",
+    "supervisor_noite": "casting__supervisor_noite__a",
+    "paciente_ambulatorio": "casting__paciente_ambulatorio__b",
+    "atendente_casarao": "casting__atendente_casarao__b",
+    "pessoa_mostra": "casting__pessoa_mostra__b",
+    "visitante_mostra": "casting__visitante_mostra__a",
+    "colega_optativa": "casting__colega_optativa__a",
+    "pessoa_corredor": "casting__pessoa_corredor__a",
+    "sabrina": "casting__sabrina__b",
+    "carlos": "casting__carlos__b",
+    "julio": "casting__julio__b",
+    "tecnica_laboratorio": "casting__tecnica_laboratorio__a",
+    "exp_lia": "casting__exp_lia__b",
+    "ticket_rodrigo": "casting__ticket_rodrigo__a",
+    "ana_solicitante": "casting__ana_solicitante__b"
   },
   "reference_sha256": {
     "joice": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f",
@@ -16,6 +69,592 @@
     "st_mentora": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b",
     "co_mentora": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253",
     "co_legado": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2",
-    "saude_npc_ivo": "27ec16ffb893983d63f3ac5592cf509b435bc31a483ca579a46fd3927bb970b0"
+    "saude_npc_ivo": "27ec16ffb893983d63f3ac5592cf509b435bc31a483ca579a46fd3927bb970b0",
+    "developer_test": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30",
+    "developer_coding": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62",
+    "developer_management": "688958ee71ce2c5bc36395e7c5dbcda78e4677bcfd4620c14fe4037eb8652a04",
+    "developer_ai": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607",
+    "developer_quality": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9",
+    "developer_project": "71d4c919dfef6de7daa6c03accf23040b126fe96908840992c2ba5f0d99fc96e",
+    "developer_security": "a7d3168ac4cecb394b16557caeffa4e666ac4ae25392d2d7839b99921402810f",
+    "doutora_1": "f2dd7fd2205fd3d4a674500e13fc1308c70d1396933f1a79e66c418eb05af92b",
+    "doutora_2": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894",
+    "saude_npc_recepcao": "4b25a9e4b0f81f277450a7d364efd3f114135c0128ea74dd386d10c300ab11c7",
+    "saude_npc_celia": "faea7a47f44db156c2232ce78211421966f0e30ac64a713bbf170b837c9b48d2",
+    "st_techlead": "5ed69849d730c3c527f0e2cf86afba4abd24dfbf03018e80fcde6919629f3d71",
+    "st_mobile": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d",
+    "st_qualidade": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4",
+    "st_ceo": "7042c230fd98633ec6958700a0e583df55a4588d6e269eded17572468fbb3e07",
+    "st_estudante": "bb27299cc91d59fe95d9d7876f880dfdb43e2ac946137c683f312488ab8190ab",
+    "st_npc_joana": "80ba7580f8dcf62d2bb7ee424c9fc9db10f8c0dd2a78fb25efc974071491e158",
+    "st_npc_rayane": "20d63bece18293451feb0bbf323764140a8c3c12fb166270b5aede116d431f6d",
+    "st_npc_italo": "acc75a86aa1f217a561d28d1fef6288784ae2a726055fe6f8c48a07f9ab4ebe9",
+    "co_dev": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe",
+    "co_qualidade": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b",
+    "co_supervisora": "0110da9ccffdefb4a97cd0310dd270dc55029ada855024fb5cb27002f9c1b356",
+    "co_solicitante": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df",
+    "npc_roommate": "6db58be8034cd6dd0b36c2cab0597fea74fcba07840711b1892b6070b70f85cb",
+    "favor_helena": "7004ab0b818197507cf72d708faf4764d1d45bd1bf45dd868630948492a4ca40",
+    "favor_nara": "9d8456786dbe38557846fa43a00ff18d7a4624beb521cfbddbc356cf4137da5f",
+    "favor_sergio": "6778cfae2972a75faa2b2596f5b9bf346e82ce93ef4e18577d4454d6173f4b4a",
+    "favor_malu": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65",
+    "favor_aline": "34bc26ed556a0646af7ae97bd31b13a90cfc6f34923147cdee000e19f01a3e72",
+    "favor_bento": "d0f3185201d8f40e93eed2a32655182947f4e569b6d157b3acd8985f1ace97b9",
+    "favor_nina": "528fa5f343b52dca643fb3464e612ab731237e99139956d20ca45e7563e94275",
+    "favor_nair": "88e4e9d61f5f9f876b5f39e063f82dd5c75072e8aaa1cf16e862e672fa0299e3",
+    "favor_lia": "22e94ccc18c7b9ed461ec04da834c8b8429aa6efe6cb6623ec807d65589deba7",
+    "favor_guto": "8ef28a558e8d6325aff6823837c70cf0e1bd75f2a73e894f0fa31d6c7100b638",
+    "favor_celina": "04cda82eb558d53dd263a5be11c3bd8be1be3357085c11866ac65632d8f05b9f",
+    "favor_ademar": "e124da58eb1195182886c0e1431b68369ce62f40b3d949e6e0a4bf132eed86c8",
+    "favor_dora": "a9cce5b5b817470221df95bf9f64c9923a000e690cdc436b176d1c878c9677e4",
+    "favor_iara": "b9d8b668373f8cfa3397d81350898e4167069b0a581d51e00936d0cad8a1a155",
+    "neusa": "10e5dc58af412a5defed0bc86ea0a5ad7956e313545005a53f027e3a2fd55e1d",
+    "supervisor_noite": "148ec59d5628277260a600811dd77f91cae23890a153cc0b78132895eabf8d28",
+    "paciente_ambulatorio": "d016ee9c6b34a2387c9e22f313f0e7162748bde2eb47f9b56abe6434c00d7ce7",
+    "atendente_casarao": "fc938045ac5bc2f70cc8f2f3251531265dc3359c0650d2d95eb3d46a67ea6ef7",
+    "pessoa_mostra": "e878445704ad3ba31367d5c3f6d7314c9f8abd80c5ac05b033d65cc8d117af6e",
+    "visitante_mostra": "e24b16b53cc15cf58a8a48b7034216cff96f5007a01c724c96a07d9a247966f0",
+    "colega_optativa": "e4afbd0fd80c3985f8fb1035a301f7e454d4fd74226b9e3d07ca53a2295be594",
+    "pessoa_corredor": "9d6e11b16e54798f639505967498e5a22c7637930d8734a688330b9380ae8f6b",
+    "sabrina": "5d1d5a98f6f612d946477fe496cffabcca9f5847108ed9a78904ce892a500b50",
+    "carlos": "0da821469a51f123015cc85ee8d37f42a58d9af6c8557a1fcd7ddef34000aba0",
+    "julio": "fb2f7c16f4411cc1214d0ec1996d1aab962108c0308cb8e9bc81262a5efadb7c",
+    "tecnica_laboratorio": "853478710155b907dd9f156d1e09c7f9c65fc9d2a57a42793f2e01717c659185",
+    "exp_lia": "8418792c27a6d0eb8e68b65bca3a59da03eb66c80f2f6f4da93c5e9e76745afd",
+    "ticket_rodrigo": "5fda21dbb2426a2741abc23f121b08a81c7ca880072c0764f0bd18e24ae69823",
+    "ana_solicitante": "a85efb5cab333a86f3d540e7bf99579de57df50e96554aa779bb2858373551ad"
+  },
+  "selection_details": {
+    "joice": {
+      "authority": "author",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/joice/portrait.png",
+      "brief": "Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 204.1,
+      "reference_sha256": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f"
+    },
+    "developer_requirements": {
+      "authority": "author",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_requirements/portrait.png",
+      "brief": "Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 221.91,
+      "reference_sha256": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61"
+    },
+    "st_mentora": {
+      "authority": "author",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/st_mentora/portrait.png",
+      "brief": "Médio levemente granulado, quente, fala ágil e expressiva",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 186.15,
+      "reference_sha256": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+    },
+    "co_mentora": {
+      "authority": "author",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/co_mentora/portrait.png",
+      "brief": "Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 194.49,
+      "reference_sha256": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253"
+    },
+    "co_legado": {
+      "authority": "author",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/co_legado/portrait.png",
+      "brief": "Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 113.1,
+      "reference_sha256": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+    },
+    "saude_npc_ivo": {
+      "authority": "author",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Voz madura, grave redondo e macio, ritmo pausado com articulação natural",
+      "rationale": "Escolha direta anterior do autor, preservada sem regeneração.",
+      "f0_median_hz_auxiliary": 180.59,
+      "reference_sha256": "27ec16ffb893983d63f3ac5592cf509b435bc31a483ca579a46fd3927bb970b0"
+    },
+    "developer_test": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/developer_test/portrait.png",
+      "brief": "Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
+      "rationale": "Registro médio e ritmo curto para o jovem dos testes; B ficou muito agudo para a direção prevista.",
+      "f0_median_hz_auxiliary": 176.25,
+      "reference_sha256": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+    },
+    "developer_coding": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_coding/portrait.png",
+      "brief": "Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
+      "rationale": "Grave mais assentado para o desenvolvedor sênior de barba grisalha, contrastando com César e Lucas.",
+      "f0_median_hz_auxiliary": 115.08,
+      "reference_sha256": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+    },
+    "developer_management": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/developer_management/portrait.png",
+      "brief": "Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
+      "rationale": "Grave acessível e cadência regular para o gerente jovem; sem envelhecê-lo pela função.",
+      "f0_median_hz_auxiliary": 135.47,
+      "reference_sha256": "688958ee71ce2c5bc36395e7c5dbcda78e4677bcfd4620c14fe4037eb8652a04"
+    },
+    "developer_ai": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_ai/portrait.png",
+      "brief": "Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
+      "rationale": "Emissão mais móvel e tomada mais ágil para o jovem entusiasmado; diferente da secura de César.",
+      "f0_median_hz_auxiliary": 147.24,
+      "reference_sha256": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607"
+    },
+    "developer_quality": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_quality/portrait.png",
+      "brief": "Médio, foco frontal limpo, firmeza suave e terminações estáveis",
+      "rationale": "Registro médio claro; B reduz a proximidade de A com Helena e Aline.",
+      "f0_median_hz_auxiliary": 228.43,
+      "reference_sha256": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9"
+    },
+    "developer_project": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_project/portrait.png",
+      "brief": "Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado",
+      "rationale": "Médio-grave mais leve para a arte jovem-adulta e a fala econômica do arquiteto.",
+      "f0_median_hz_auxiliary": 153.24,
+      "reference_sha256": "71d4c919dfef6de7daa6c03accf23040b126fe96908840992c2ba5f0d99fc96e"
+    },
+    "developer_security": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/developer_security/portrait.png",
+      "brief": "Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
+      "rationale": "Grave contido e pausas para o especialista experiente; imagem jovem não vira voz idosa.",
+      "f0_median_hz_auxiliary": 112.81,
+      "reference_sha256": "a7d3168ac4cecb394b16557caeffa4e666ac4ae25392d2d7839b99921402810f"
+    },
+    "doutora_1": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/doutora_1/portrait.png",
+      "brief": "Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa",
+      "rationale": "Emissão feminina centrada para a médica experiente; A diferencia melhor o timbre de Ingrid e da médica mais jovem.",
+      "f0_median_hz_auxiliary": 221.12,
+      "reference_sha256": "f2dd7fd2205fd3d4a674500e13fc1308c70d1396933f1a79e66c418eb05af92b"
+    },
+    "doutora_2": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/doutora_2/portrait.png",
+      "brief": "Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
+      "rationale": "Tomada mais curta e conversada para a médica jovem; B alongou excessivamente o texto de referência.",
+      "f0_median_hz_auxiliary": 202.96,
+      "reference_sha256": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+    },
+    "saude_npc_recepcao": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
+      "rationale": "Cadência mais espaçada e registro menos elevado entre A/B para a recepção acolhedora.",
+      "f0_median_hz_auxiliary": 257.98,
+      "reference_sha256": "4b25a9e4b0f81f277450a7d364efd3f114135c0128ea74dd386d10c300ab11c7"
+    },
+    "saude_npc_celia": {
+      "authority": "delegated_direction",
+      "candidate": "c",
+      "visual_reference": null,
+      "brief": "Voz madura, médio claro e sonoro, presença direta e final de frase firme",
+      "rationale": "Nova C com registro menos agudo e terminação firme para a senhora da arte; sem fragilidade ou tremor fabricado.",
+      "f0_median_hz_auxiliary": 252.72,
+      "reference_sha256": "faea7a47f44db156c2232ce78211421966f0e30ac64a713bbf170b837c9b48d2"
+    },
+    "st_techlead": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/st_techlead/portrait.png",
+      "brief": "Médio-grave seco e econômico, pausas curtas, pouca variação de volume",
+      "rationale": "Grave econômico com frase mais curta para o CTO adulto, sem confundir com o grave seco de Jorge.",
+      "f0_median_hz_auxiliary": 123.82,
+      "reference_sha256": "5ed69849d730c3c527f0e2cf86afba4abd24dfbf03018e80fcde6919629f3d71"
+    },
+    "st_mobile": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/st_mobile/portrait.png",
+      "brief": "Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
+      "rationale": "Médio mais leve e próximo para o jovem do mobile, evitando a emissão muito elevada de A.",
+      "f0_median_hz_auxiliary": 168.92,
+      "reference_sha256": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+    },
+    "st_qualidade": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/evolucao/harmonizacao/lorena_portrait.png",
+      "brief": "Médio brilhante, consoantes definidas, cadência rápida e limpa",
+      "rationale": "B mantém brilho e articulação com menos agudo extremo que A; diferencia Lorena de Bia.",
+      "f0_median_hz_auxiliary": 274.47,
+      "reference_sha256": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+    },
+    "st_ceo": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/st_ceo/portrait.png",
+      "brief": "Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
+      "rationale": "Grave jovem-adulto com maior mobilidade de frase que B; energia coloquial, sem locução publicitária.",
+      "f0_median_hz_auxiliary": 119.74,
+      "reference_sha256": "7042c230fd98633ec6958700a0e583df55a4588d6e269eded17572468fbb3e07"
+    },
+    "st_estudante": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/evolucao/harmonizacao/bia_portrait.png",
+      "brief": "Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
+      "rationale": "A é mais macia e menos elevada que B para a estudante; não infantilizar a personagem.",
+      "f0_median_hz_auxiliary": 243.18,
+      "reference_sha256": "bb27299cc91d59fe95d9d7876f880dfdb43e2ac946137c683f312488ab8190ab"
+    },
+    "st_npc_joana": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave limpo e aveludado, ritmo estável e escuta presente",
+      "rationale": "Registro feminino mais baixo e estável para a conversa de teste; nenhum efeito vocal ligado à deficiência.",
+      "f0_median_hz_auxiliary": 212.85,
+      "reference_sha256": "80ba7580f8dcf62d2bb7ee424c9fc9db10f8c0dd2a78fb25efc974071491e158"
+    },
+    "st_npc_rayane": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
+      "rationale": "Registro médio firme para a beta tester; contraste com o brilho de Lorena e a suavidade de Bia.",
+      "f0_median_hz_auxiliary": 206.12,
+      "reference_sha256": "20d63bece18293451feb0bbf323764140a8c3c12fb166270b5aede116d431f6d"
+    },
+    "st_npc_italo": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
+      "rationale": "B tem registro masculino mais assentado; jovem sem voz infantil ou caricatura.",
+      "f0_median_hz_auxiliary": 125.92,
+      "reference_sha256": "acc75a86aa1f217a561d28d1fef6288784ae2a726055fe6f8c48a07f9ab4ebe9"
+    },
+    "co_dev": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/co_dev/portrait.png",
+      "brief": "Médio claro e frontal, ritmo vivo, finais abertos",
+      "rationale": "B é mais leve e móvel para o jovem desenvolvedor; A aproximava demais seu registro do grave de Jorge.",
+      "f0_median_hz_auxiliary": 183.62,
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+    },
+    "co_qualidade": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/co_qualidade/portrait.png",
+      "brief": "Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
+      "rationale": "B mantém articulação e reduz proximidade de A com Emily e Sabrina; precisão sem rigidez.",
+      "f0_median_hz_auxiliary": 217.67,
+      "reference_sha256": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b"
+    },
+    "co_supervisora": {
+      "authority": "delegated_direction",
+      "candidate": "c",
+      "visual_reference": "game/images/characters/co_supervisora/portrait.png",
+      "brief": "Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
+      "rationale": "Nova C, registro médio mais assentado e frase firme para a supervisora adulta; A/B ficaram muito agudos para o briefing.",
+      "f0_median_hz_auxiliary": 220.12,
+      "reference_sha256": "0110da9ccffdefb4a97cd0310dd270dc55029ada855024fb5cb27002f9c1b356"
+    },
+    "co_solicitante": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/co_solicitante/portrait.png",
+      "brief": "Médio levemente rouco e frontal, ritmo coloquial direto",
+      "rationale": "A é mais direta e curta para o coordenador de campo, preservando leveza e proximidade.",
+      "f0_median_hz_auxiliary": 178.16,
+      "reference_sha256": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df"
+    },
+    "npc_roommate": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio",
+      "rationale": "Registro masculino baixo e casual, compatível com o colega da arte; não confundir descontração com sonolência permanente.",
+      "f0_median_hz_auxiliary": 112.75,
+      "reference_sha256": "6db58be8034cd6dd0b36c2cab0597fea74fcba07840711b1892b6070b70f85cb"
+    },
+    "favor_helena": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/helena/neutral.png",
+      "brief": "Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
+      "rationale": "B mantém presença madura e pausas para a professora de cabelos grisalhos, reduzindo semelhança de A com Daiana.",
+      "f0_median_hz_auxiliary": 237.83,
+      "reference_sha256": "7004ab0b818197507cf72d708faf4764d1d45bd1bf45dd868630948492a4ca40"
+    },
+    "favor_nara": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/nara/neutral.png",
+      "brief": "Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
+      "rationale": "Registro médio e frase espaçada para a artista adulta; B se afastou para um agudo menos adequado à direção.",
+      "f0_median_hz_auxiliary": 213.62,
+      "reference_sha256": "9d8456786dbe38557846fa43a00ff18d7a4624beb521cfbddbc356cf4137da5f"
+    },
+    "favor_sergio": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/sergio/neutral.png",
+      "brief": "Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
+      "rationale": "Grave texturizado e pausas para o artista maduro da arte; B ficou alto para o contraste previsto.",
+      "f0_median_hz_auxiliary": 87.43,
+      "reference_sha256": "6778cfae2972a75faa2b2596f5b9bf346e82ce93ef4e18577d4454d6173f4b4a"
+    },
+    "favor_malu": {
+      "authority": "delegated_direction",
+      "candidate": "c",
+      "visual_reference": "game/images/characters/malu/neutral.png",
+      "brief": "Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
+      "rationale": "Nova C com ressonância masculina e registro médio para o instrutor jovem-adulto da arte; calma sem grito de treino.",
+      "f0_median_hz_auxiliary": 183.3,
+      "reference_sha256": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65"
+    },
+    "favor_aline": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": "game/images/characters/aline/neutral.png",
+      "brief": "Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
+      "rationale": "A preserva vivacidade e firmeza para a jovem-adulta da oficina; Celina passa a A para evitar o par muito próximo Aline A/Celina B.",
+      "f0_median_hz_auxiliary": 230.41,
+      "reference_sha256": "34bc26ed556a0646af7ae97bd31b13a90cfc6f34923147cdee000e19f01a3e72"
+    },
+    "favor_bento": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": "game/images/characters/bento/neutral.png",
+      "brief": "Médio-grave redondo e suave, humor seco discreto e pausas confortáveis",
+      "rationale": "B tem grave suave para a arte adulta e o humor seco discreto; evitar a emissão alta de A.",
+      "f0_median_hz_auxiliary": 135.89,
+      "reference_sha256": "d0f3185201d8f40e93eed2a32655182947f4e569b6d157b3acd8985f1ace97b9"
+    },
+    "favor_nina": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
+      "rationale": "B tem clareza em registro menos agudo que A; juventude sem infantilização. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 213.18,
+      "reference_sha256": "528fa5f343b52dca643fb3464e612ab731237e99139956d20ca45e7563e94275"
+    },
+    "favor_nair": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas",
+      "rationale": "A tem registro mais assentado e pausas maiores para a memória contada da personagem madura da ficha. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 215.43,
+      "reference_sha256": "88e4e9d61f5f9f876b5f39e063f82dd5c75072e8aaa1cf16e862e672fa0299e3"
+    },
+    "favor_lia": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
+      "rationale": "A preserva luminosidade e frase direta sem o agudo extremo de B; distinta da Lia estudante. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 265.88,
+      "reference_sha256": "22e94ccc18c7b9ed461ec04da834c8b8429aa6efe6cb6623ec807d65589deba7"
+    },
+    "favor_guto": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
+      "rationale": "A mantém médio-grave relaxado e menos projeção para o colega bem-humorado da ficha. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 157.92,
+      "reference_sha256": "8ef28a558e8d6325aff6823837c70cf0e1bd75f2a73e894f0fa31d6c7100b638"
+    },
+    "favor_celina": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio claro e seco, articulação ágil e presença organizada",
+      "rationale": "A tem articulação mais brilhante e curta e reduz fortemente a proximidade de B com Aline A. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 297.03,
+      "reference_sha256": "04cda82eb558d53dd263a5be11c3bd8be1be3357085c11866ac65632d8f05b9f"
+    },
+    "favor_ademar": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Voz madura, grave macio com leve grão, cadência lenta e firme",
+      "rationale": "B oferece grave macio e pausas para o personagem maduro da ficha, sem tremor estereotipado. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 122.89,
+      "reference_sha256": "e124da58eb1195182886c0e1431b68369ce62f40b3d949e6e0a4bf132eed86c8"
+    },
+    "favor_dora": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave frontal, textura franca, ritmo prático e ataques claros",
+      "rationale": "A mantém registro menos elevado e frase prática para a direção frontal da ficha. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 247.46,
+      "reference_sha256": "a9cce5b5b817470221df95bf9f64c9923a000e690cdc436b176d1c878c9677e4"
+    },
+    "favor_iara": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
+      "rationale": "B mantém emissão aveludada e reduz proximidade estimada de A com Dora e Sabrina. Sem arte individual confirmada.",
+      "f0_median_hz_auxiliary": 276.55,
+      "reference_sha256": "b9d8b668373f8cfa3397d81350898e4167069b0a581d51e00936d0cad8a1a155"
+    },
+    "neusa": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio claro e próximo, ritmo objetivo, “ah/aham/certo”",
+      "rationale": "A dá frase curta e brilhante e reduz semelhança estimada com Ingrid/Dora. Pessoa literal sem sprite confirmado.",
+      "f0_median_hz_auxiliary": 290.79,
+      "reference_sha256": "10e5dc58af412a5defed0bc86ea0a5ad7956e313545005a53f027e3a2fd55e1d"
+    },
+    "supervisor_noite": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave seco, cadência econômica, “hum/sim/certo”",
+      "rationale": "A tem registro grave e econômico; autoridade vem da concisão, sem voz ameaçadora. Sem sprite confirmado.",
+      "f0_median_hz_auxiliary": 124.14,
+      "reference_sha256": "148ec59d5628277260a600811dd77f91cae23890a153cc0b78132895eabf8d28"
+    },
+    "paciente_ambulatorio": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio suave, pausa de pensamento, “hum/aham”",
+      "rationale": "B oferece registro médio suave e contraste com Jorge/Ivo. Não inferir condição clínica nem idade pela função; sem sprite confirmado.",
+      "f0_median_hz_auxiliary": 216.79,
+      "reference_sha256": "d016ee9c6b34a2387c9e22f313f0e7162748bde2eb47f9b56abe6434c00d7ce7"
+    },
+    "atendente_casarao": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio frontal e leve, cadência curta, “sim/certo”",
+      "rationale": "B traz registro médio-grave coloquial; A ficou muito elevado para a resposta breve prevista. Sem sprite confirmado.",
+      "f0_median_hz_auxiliary": 116.33,
+      "reference_sha256": "fc938045ac5bc2f70cc8f2f3251531265dc3359c0650d2d95eb3d46a67ea6ef7"
+    },
+    "pessoa_mostra": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio opaco e curto, “ah/hum”",
+      "rationale": "B é breve e mais opaco, evitando a proximidade de A com Emily. Pessoa de fundo sem gênero visual definido.",
+      "f0_median_hz_auxiliary": 156.82,
+      "reference_sha256": "e878445704ad3ba31367d5c3f6d7314c9f8abd80c5ac05b033d65cc8d117af6e"
+    },
+    "visitante_mostra": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-agudo leve e ágil, “ah/aham”",
+      "rationale": "A tem frase mais curta e registro mais leve que B; pessoa de fundo sem gênero visual definido.",
+      "f0_median_hz_auxiliary": 185.82,
+      "reference_sha256": "e24b16b53cc15cf58a8a48b7034216cff96f5007a01c724c96a07d9a247966f0"
+    },
+    "colega_optativa": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio firme, ritmo calmo, “hum/certo”",
+      "rationale": "A oferece médio firme e menos agudo que B; colega de estudo sem idade exata ou arte confirmada.",
+      "f0_median_hz_auxiliary": 220.81,
+      "reference_sha256": "e4afbd0fd80c3985f8fb1035a301f7e454d4fd74226b9e3d07ca53a2295be594"
+    },
+    "pessoa_corredor": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave limpo, resposta breve, “sim/não”",
+      "rationale": "A dá médio-grave limpo e um pouco mais leve que B para respostas breves; sem imagem individual confirmada.",
+      "f0_median_hz_auxiliary": 139.05,
+      "reference_sha256": "9d6e11b16e54798f639505967498e5a22c7637930d8734a688330b9380ae8f6b"
+    },
+    "sabrina": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio quente, dicção macia, ritmo estável e curiosidade serena; “uhum/hum/ah/certo”",
+      "rationale": "B mantém calor no registro médio, menos elevado que A, distinguindo-a da Lia estudante. Elenco legado sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 220.31,
+      "reference_sha256": "5d1d5a98f6f612d946477fe496cffabcca9f5847108ed9a78904ce892a500b50"
+    },
+    "carlos": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio-grave frontal, grão discreto, ritmo direto; “aham/pois é/hum” e alívio contido",
+      "rationale": "B oferece grave frontal contido; mantém Júlio relativamente mais leve no mesmo elenco legado. Sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 102.05,
+      "reference_sha256": "0da821469a51f123015cc85ee8d37f42a58d9af6c8557a1fcd7ddef34000aba0"
+    },
+    "julio": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio limpo e mais leve que Carlos, ritmo metódico, pausas curtas; “hum/certo/sim”",
+      "rationale": "B oferece registro masculino limpo um pouco mais leve que Carlos B; A aproximava-se da assinatura de Valéria. Sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 113.0,
+      "reference_sha256": "fb2f7c16f4411cc1214d0ec1996d1aab962108c0308cb8e9bc81262a5efadb7c"
+    },
+    "tecnica_laboratorio": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave claro e pragmático, respostas econômicas; “sim/isso/uhum”",
+      "rationale": "A tem médio mais baixo e pragmático para respostas econômicas. Sem atribuir idade exata; arte atual não confirmada.",
+      "f0_median_hz_auxiliary": 218.58,
+      "reference_sha256": "853478710155b907dd9f156d1e09c7f9c65fc9d2a57a42793f2e01717c659185"
+    },
+    "exp_lia": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio-agudo macio, leve ar, fraseado coloquial e reflexão audível; “hum/ah/aham”",
+      "rationale": "B mantém leveza coloquial sem o agudo maior de A e distingue da Lia do jantar. Sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 230.19,
+      "reference_sha256": "8418792c27a6d0eb8e68b65bca3a59da03eb66c80f2f6f4da93c5e9e76745afd"
+    },
+    "ticket_rodrigo": {
+      "authority": "delegated_direction",
+      "candidate": "a",
+      "visual_reference": null,
+      "brief": "Médio-grave seco, ritmo objetivo, entonação acessível; “certo/aham/hum”",
+      "rationale": "A tem registro masculino médio-grave e frase objetiva; B ficou muito elevado para o briefing. Sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 180.05,
+      "reference_sha256": "5fda21dbb2426a2741abc23f121b08a81c7ca880072c0764f0bd18e24ae69823"
+    },
+    "ana_solicitante": {
+      "authority": "delegated_direction",
+      "candidate": "b",
+      "visual_reference": null,
+      "brief": "Médio claro, finais firmes e pequenos intervalos de dúvida; “hum/sim/ah”",
+      "rationale": "B mantém registro médio claro e intervalos firmes; menos agudo que A. Sem arte atual confirmada.",
+      "f0_median_hz_auxiliary": 197.85,
+      "reference_sha256": "a85efb5cab333a86f3d540e7bf99579de57df50e96554aa779bb2858373551ad"
+    }
   }
 }

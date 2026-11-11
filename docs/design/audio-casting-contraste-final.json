@@ -1,0 +1,109 @@
+{
+  "selected": 59,
+  "source_candidates_analyzed": 121,
+  "method": "Chatterbox VoiceEncoder CPU + YIN auxiliaries; no automatic identity/age/gender/accent verdict",
+  "top_pairs": [
+    {
+      "a": "co_qualidade",
+      "b": "paciente_ambulatorio",
+      "cosine_similarity": 0.9194099124334602
+    },
+    {
+      "a": "co_mentora",
+      "b": "paciente_ambulatorio",
+      "cosine_similarity": 0.9189089770103659
+    },
+    {
+      "a": "ana_solicitante",
+      "b": "joice",
+      "cosine_similarity": 0.9151899896533018
+    },
+    {
+      "a": "favor_celina",
+      "b": "favor_lia",
+      "cosine_similarity": 0.9126702783635092
+    },
+    {
+      "a": "developer_quality",
+      "b": "favor_aline",
+      "cosine_similarity": 0.9120377236897645
+    },
+    {
+      "a": "paciente_ambulatorio",
+      "b": "saude_npc_recepcao",
+      "cosine_similarity": 0.9099847172761041
+    },
+    {
+      "a": "favor_celina",
+      "b": "neusa",
+      "cosine_similarity": 0.9096528610778782
+    },
+    {
+      "a": "ana_solicitante",
+      "b": "co_mentora",
+      "cosine_similarity": 0.9079010978349377
+    },
+    {
+      "a": "co_mentora",
+      "b": "st_mentora",
+      "cosine_similarity": 0.907411581279538
+    },
+    {
+      "a": "favor_lia",
+      "b": "sabrina",
+      "cosine_similarity": 0.9073421474081607
+    },
+    {
+      "a": "favor_nara",
+      "b": "joice",
+      "cosine_similarity": 0.9065331108546192
+    },
+    {
+      "a": "co_qualidade",
+      "b": "joice",
+      "cosine_similarity": 0.9051720440244008
+    },
+    {
+      "a": "joice",
+      "b": "sabrina",
+      "cosine_similarity": 0.9043530195105851
+    },
+    {
+      "a": "co_mentora",
+      "b": "joice",
+      "cosine_similarity": 0.9038797544089143
+    },
+    {
+      "a": "sabrina",
+      "b": "st_npc_joana",
+      "cosine_similarity": 0.9037492084520674
+    },
+    {
+      "a": "developer_requirements",
+      "b": "sabrina",
+      "cosine_similarity": 0.9035773716799367
+    },
+    {
+      "a": "colega_optativa",
+      "b": "saude_npc_recepcao",
+      "cosine_similarity": 0.9027696683691471
+    },
+    {
+      "a": "favor_helena",
+      "b": "sabrina",
+      "cosine_similarity": 0.9026797183315333
+    },
+    {
+      "a": "favor_aline",
+      "b": "st_qualidade",
+      "cosine_similarity": 0.9008553251821443
+    },
+    {
+      "a": "doutora_2",
+      "b": "favor_aline",
+      "cosine_similarity": 0.9004099378016225
+    }
+  ],
+  "max_similarity": 0.9194099124334602,
+  "author_choices_unchanged": true
+}

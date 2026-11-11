@@ -65,6 +65,19 @@ def highpass(audio, sample_rate, cutoff_hz):
     return sosfiltfilt(sections, np.asarray(audio, dtype=np.float64), axis=0)
 
 
+def prepare_vocalization(audio, sample_rate, max_seconds, target_rms, target_peak):
+    y = prepare_one_shot(audio, sample_rate).copy()
+    count = round(sample_rate * max_seconds)
+    if len(y) > count:
+        y = y[:count].copy()
+        fade = min(round(sample_rate * .06), len(y))
+        ramp = np.linspace(1, 0, fade)
+        y[-fade:] *= ramp if y.ndim == 1 else ramp[:, None]
+    rms = float(np.sqrt(np.mean(y*y)))
+    y *= min(target_rms / max(rms, 1e-12), target_peak / max(float(np.max(np.abs(y))), 1e-12))
+    return y
+
+
 def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
     inspect_audio(audio, sample_rate)
     y = np.asarray(audio, dtype=np.float64).copy()

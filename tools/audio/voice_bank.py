@@ -7,7 +7,14 @@ WORDS = {
     "surpresa": "Ah!", "sim": "Sim.", "nao": "Não.", "certo": "Certo.",
     "concordancia_aham": "Aham.",
 }
-VOCALIZATIONS = {"risada_curta": "[chuckle]", "suspiro": "[sigh]"}
+VOCALIZATIONS = {"risada_curta": "[chuckle]", "suspiro": "[sigh]",
+                "risadinha": "[chuckle]", "risada_contida": "[chuckle] [chuckle]",
+                "risada_aberta": "[laugh]"}
+LAUGH_STYLES = {
+    'risadinha': {'max_seconds': 1.2, 'target_rms': .035, 'target_peak': .35, 'temperature': .9},
+    'risada_contida': {'max_seconds': 2.0, 'target_rms': .05, 'target_peak': .55, 'temperature': .7},
+    'risada_aberta': {'max_seconds': 3.2, 'target_rms': .07, 'target_peak': .75, 'temperature': .85},
+}
 
 
 def build_voice_jobs(plan, choices):
@@ -29,8 +36,11 @@ def build_voice_jobs(plan, choices):
                                  "reaction": reaction, "text": text,
                                  "reference_id": source, "reference": reference["path"],
                                  "reference_sha256": choices.get('reference_sha256', {}).get(character),
+                                 "selection_authority": choices.get('selection_details', {}).get(character, {}).get('authority', 'author'),
                                  "reference_text": reference["text"],
                                  "seed": int(hashlib.sha256(jid.encode()).hexdigest()[:7], 16),
                                  "loop": False,
                                  "path": f"entrega/voice/{character}/{reaction}_{variant:02}.wav"})
+                    if kind == 'vocalization' and reaction in LAUGH_STYLES:
+                        jobs[-1].update(LAUGH_STYLES[reaction])
     return jobs

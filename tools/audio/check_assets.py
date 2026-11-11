@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 from voice_bank import build_voice_jobs
+from produce import job_is_complete
 
 REPO = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
@@ -20,11 +21,15 @@ if plan.get('voices'):
     choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
     plan["jobs"] += build_voice_jobs(plan, choices)
 root = Path(plan["output"])
+expected_by_id = {job['id']: job for job in plan['jobs']}
 records = []
 errors = []
 review_notes = []
 for p in sorted((root / "metadata").glob("*.json")):
     m = json.loads(p.read_text(encoding="utf-8"))
+    expected_job = expected_by_id.get(m['job']['id'])
+    if expected_job and not job_is_complete(root, expected_job):
+        errors.append(f"Entrega desatualizada: {m['job']['id']}")
     path = Path(m["file"])
     y, sr = sf.read(path)
     info = sf.info(path)
@@ -43,7 +48,7 @@ for p in sorted((root / "metadata").glob("*.json")):
         selected_hash = choices['reference_sha256'].get(m['job']['character'])
         if m.get('reference_sha256') != selected_hash:
             errors.append(f"Referência diferente da escolha fixada: {path}")
-        limit = 1.5 if m['job']['kind'] == 'voice_base' else 2.0
+        limit = 1.5 if m['job']['kind'] == 'voice_base' else m['job'].get('max_seconds', 2.0)
         if len(y) / sr > limit:
             review_notes.append(f"Reação acima da duração proposta ({limit} s): {path}")
     if m['job']['kind'] in {'music', 'ambience', 'sfx'} and 'mastering' not in m:
@@ -83,11 +88,13 @@ for voice in plan.get("voices", []):
     if any(x != "Em produção" for x in links):
         lines.append(f"| {voice['name']} (`{voice['id']}`) | {links[0]} | {links[1]} |")
 if choices["selections"]:
-    lines += ["", "## Referências escolhidas pelo autor", "", "A escolha fixa a identidade; cada reação gerada ainda precisa de escuta.", ""]
+    lines += ["", "## Referências definidas", "", "A escolha fixa a identidade; a direção delegada e as escolhas diretas estão registradas no casting.", ""]
 for person, source in choices["selections"].items():
     m = by_id.get(source)
     if m:
-        lines.append(f"- {person}: [{source}]({Path(m['file']).relative_to(root).as_posix()})")
+        authority = choices.get('selection_details', {}).get(person, {}).get('authority', 'author')
+        origin = 'autor' if authority == 'author' else 'direção delegada'
+        lines.append(f"- {person}: [{source}]({Path(m['file']).relative_to(root).as_posix()}) — {origin}")
 for kind, title in [("voice_base", "Palavras e interjeições"), ("vocalization", "Vocalizações não verbais"), ("ui", "UI, quests e eventos"), ("music", "Trilhas"), ("ambience", "Ambientes"), ("sfx", "Objetos, deslocamentos e animais")]:
     lines += ["", f"## {title}", ""]
     for m in records:

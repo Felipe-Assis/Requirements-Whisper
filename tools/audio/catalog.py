@@ -11,7 +11,7 @@ import re
 import numpy as np
 import soundfile as sf
 from audio_edit import write_delivery
-from produce import digest, write_json
+from produce import digest, write_json, job_is_complete
 from voice_bank import build_voice_jobs
 
 REPO = Path(__file__).resolve().parents[2]
@@ -27,6 +27,8 @@ def load_records(root, jobs):
         m = json.loads(meta.read_text(encoding='utf-8'))
         if m['job']['id'] != job['id'] or digest(m['file']) != m['sha256']:
             raise ValueError(f"Entrega alterada: {job['id']}")
+        if not job_is_complete(root, job):
+            raise ValueError(f"Entrega desatualizada: {job['id']}")
         records.append(m)
     return records
 
@@ -51,8 +53,11 @@ def run():
     revision = json.loads((design/'audio-revisao-entrega.json').read_text(encoding='utf-8'))
     plan['jobs'] += build_voice_jobs(plan, choices)
     records = load_records(Path(plan['output']), plan['jobs'])
+    original_count = len(records)
     records += load_records(Path(revision['output']), revision['jobs'])
     voices = {v['id']: v for v in plan['voices']}
+    bank_path = design/'audio-vozes-banco.json'
+    recommended = {cell['preferred']['id'] for cell in json.loads(bank_path.read_text(encoding='utf-8'))['cells']} if bank_path.exists() else set()
     samples = []
     revision_ids = {j['id'] for j in revision['jobs']}
     for m in records:
@@ -73,6 +78,7 @@ def run():
                         'candidate': job.get('candidate'), 'reaction': job.get('reaction'),
                         'text': job.get('text'), 'selectedBy': selected_by,
                         'revision': jid in revision_ids, 'seconds': seconds,
+                        'recommended': jid in recommended,
                         'fullSeconds': m['audio']['seconds'], 'src': dest.relative_to(SITE).as_posix(),
                         'source': m['file'], 'sha256': m['sha256'],
                         'description': job.get('prompt') or voices.get(job.get('character'), {}).get('brief', ''),
@@ -113,9 +119,13 @@ def run():
     favors_source = (REPO/'game/data/favores_mundo.rpy').read_text(encoding='utf-8')
     favor_stages = ast.literal_eval(re.search(r'FAVORES_ETAPA_POI\s*=\s*(\{.*?\n    \})', favors_source, re.S)[1])
     coverage = {'checkedUtc': datetime.now(timezone.utc).isoformat(),
-                'files': len(samples), 'counts': dict(Counter(s['kind'] for s in samples)),
+                'files': len(samples), 'originalFiles': original_count, 'revisionFiles': len(revision['jobs']),
+                'counts': dict(Counter(s['kind'] for s in samples)),
                 'charactersDeclared': len(characters), 'charactersPlanned': len(voices),
                 'selectedVoices': len(choices['selections']), 'pendingVoices': len(voices)-len(choices['selections']),
+                'directAuthorSelections': sum(d.get('authority')=='author' for d in choices.get('selection_details', {}).values()),
+                'delegatedSelections': sum(d.get('authority')=='delegated_direction' for d in choices.get('selection_details', {}).values()),
+                'retakesSelected': sum(d.get('candidate') not in {'a','b'} for d in choices.get('selection_details', {}).values()),
                 'scenariosDeclared': len(aliases), 'scenariosMapped': len(bindings),
                 'missingCharacters': missing_characters, 'missingScenarios': missing_bindings,
                 'missingPaths': missing_paths, 'insertionRows': len(rows), 'shiftedAnchors': shifted,
@@ -123,6 +133,7 @@ def run():
                 'favorStages': sum(len(stages) for stages in favor_stages.values()),
                 'runtimeIntegrated': False, 'artisticReview': 'pending'}
     data = {'samples': samples, 'voices': list(voices.values()), 'selections': choices['selections'],
+            'selectionDetails': choices.get('selection_details', {}),
             'coverage': coverage, 'preview': 'amostras-audio/previa_transicoes.ogg',
             'bindings': bindings}
     (SITE/'audio-data.js').write_text('window.RW_AUDIO = '+json.dumps(data, ensure_ascii=False)+';\n', encoding='utf-8')
