@@ -10,13 +10,13 @@
       "prompt": "EDIT the first reference sprite, Bia, for a Brazilian illustrated visual novel. Preserve this EXACT character's identity: youthful university-aged adult woman, warm medium light brown skin, large brown eyes of the same size, straight long black hair with blunt bangs, same round face, same height and body proportions and front three-quarter stance. Preserve ORIGINAL outfit and ALL accessories: loose warm yellow shirt with small simple sunset/wave emblem, light blue jeans, cream sneakers, olive backpack with water bottle and pink dolphin keychain, purple drop earrings, green bead bracelet, phone with sage case held up. This is an ART FINISH UPDATE, NOT another person or new clothing. Keep the same gentle closed-mouth neutral smile and pose. Increase subtle facial form and hand anatomy, cloth seams/folds and natural hair sheen; clean varied line weight, restrained warm soft cel shading, matching the polished hand-painted 2D style/material detail of the SECOND reference Joana while NOT copying Joana's face, hair, skin tone or outfit. No photorealism, no 3D, no exaggerated aging, keep Bia recognizable. Full body head to shoes at identical framing with 3 percent safe border, portrait 1024x1536. Strict transparent background: isolated clean silhouette, NO glow, NO halo, NO atmospheric colored blur, NO cast shadow outside the body, NO ground, no backdrop. All outside-character pixels fully transparent. One sprite only, no words.",
       "sources": [
         "game/images/characters/st_estudante/neutral.png",
-        "game/images/characters/st_npc_joana/neutral.png"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/neutral.png"
       ],
       "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-df373c9c-cca6-48c3-98e1-a3254f23ee53.png",
       "sha256": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774",
       "source_sha256": {
         "game/images/characters/st_estudante/neutral.png": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4",
-        "game/images/characters/st_npc_joana/neutral.png": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/neutral.png": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4"
       },
       "format": {
         "mode": "RGBA",

@@ -48,6 +48,14 @@ class RevisaoRayaneItaloTests(unittest.TestCase):
         revisions = json.loads((ROOT / "docs/arte/rayane-italo-revisao-2026-11-10.json").read_text(encoding="utf-8"))
         old_by_path = {row["asset"]: row for row in original["assets"]}
         for row in revisions["assets"]:
+            seen = set()
+            while "previous_generation" in row:
+                self.assertNotIn(row["sha256"], seen, "Ciclo na cadeia de procedência")
+                seen.add(row["sha256"])
+                prior = row["previous_generation"]
+                self.assertEqual(row["previous_sha256"], prior["sha256"])
+                self.assertEqual(row["previous_sha256"], hashlib.sha256((ROOT / row["previous_asset"]).read_bytes()).hexdigest())
+                row = prior
             old = old_by_path.get(row["previous_asset"], old_by_path.get(row["asset"]))
             self.assertIsNotNone(old)
             self.assertEqual(row["previous_sha256"], old["sha256"])

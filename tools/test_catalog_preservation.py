@@ -50,6 +50,7 @@ class CatalogPreservationTests(unittest.TestCase):
         paths = set(self.contract["source_files"])
         paths.update(self.contract["documents"])
         paths.update(review["review_document"] for review in self.contract.get("reviewed_source_changes", {}).values())
+        paths.update(review["review_document"] for review in self.contract.get("reviewed_asset_changes", {}).values())
         paths.add("docs/catalogo/preservation-contract.json")
         for relative in paths:
             target = self.repo / relative
@@ -113,6 +114,23 @@ class CatalogPreservationTests(unittest.TestCase):
     def test_new_source_image_reference_must_exist(self):
         self.change("game/data/backgrounds.rpy", 'images/evolucao/quarto/quarto_manha_base.png', 'images/evolucao/quarto/ausente.png')
         self.assertIn("source.reference_missing", {f["code"] for f in self.findings()})
+
+    def test_reviewed_asset_future_change_requires_review(self):
+        relative = next(iter(self.contract["reviewed_asset_changes"]))
+        target = self.repo / relative
+        original = target.read_bytes()
+        target.unlink()
+        target.write_bytes(original + b"unreviewed")
+        report = CHECKER.check_repository(self.repo)
+        self.assertIn("source.review_drift", {row["code"] for row in report["findings"]})
+
+    def test_asset_review_preserves_original_contract_hash(self):
+        contract = json.loads((self.repo / "docs/catalogo/preservation-contract.json").read_text(encoding="utf-8"))
+        relative = next(iter(contract["reviewed_asset_changes"]))
+        contract["reviewed_asset_changes"][relative]["original_sha256"] = "0" * 64
+        (self.repo / "docs/catalogo/preservation-contract.json").write_text(json.dumps(contract), encoding="utf-8")
+        report = CHECKER.check_repository(self.repo)
+        self.assertIn("contract.review_invalid", {row["code"] for row in report["findings"]})
 
     def test_baseline_passes(self):
         self.assertEqual([], self.findings())

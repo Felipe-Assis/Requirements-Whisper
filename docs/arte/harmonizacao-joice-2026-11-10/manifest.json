@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-10",
+  "authorization": "referência pessoal fornecida pelo usuário",
+  "action": "hair_color_only",
+  "generator": "built-in image_gen",
+  "previous_manifest": "docs/arte/harmonizacao-joice-2026-11-10/originais/joice-proveniencia.json",
+  "previous_manifest_sha256": "f76192d06c500d7f3f814cfa81d8c435ec9a7790a68b3728a9e0d5c0a5fdc3cd",
+  "active_manifest": "docs/arte/joice-proveniencia.json",
+  "assets": [
+    {
+      "attr": "campus_caring",
+      "asset": "game/images/characters/joice/campus_caring.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/campus_caring.png",
+      "previous_sha256": "6380928dc4b9f1994abae1aad63f670e6017035d2c81bc9022c27d581e436120",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-041fde16-dedd-4b86-a05f-aad96a2a7b1d.png",
+      "selected_sha256": "abc78a5967cd372c39bf6cf535c05ff46645d13e2e722a64186d43849c30273c",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: campus_caring.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1115448,
+        "alpha_above_239": 432559
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1104609,
+        "alpha_above_239": 437666
+      },
+      "runtime_attribute": "joice campus_caring",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "campus_laugh",
+      "asset": "game/images/characters/joice/campus_laugh.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/campus_laugh.png",
+      "previous_sha256": "dd4957e337a237891461a09bc56d0b89eb3dd2c958ece585dc5c602ddc13ad8d",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-c9af4d41-2df5-43c8-b55b-183495edd490.png",
+      "selected_sha256": "6e80f7bd10ed370283ca2733d9c93c7dfbc26b841f65dd3d9d3f3ff5f70ddb1f",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: campus_laugh.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1120945,
+        "alpha_above_239": 422678
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1121264,
+        "alpha_above_239": 430629
+      },
+      "runtime_attribute": "joice campus_laugh",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "campus_neutral",
+      "asset": "game/images/characters/joice/campus_neutral.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/campus_neutral.png",
+      "previous_sha256": "4f51571f527a06e09152d29cc62c42c9c3f04c9db2a57786ff3ebe569174121c",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-10506c2e-c83c-4b4d-a575-18c14987fce7.png",
+      "selected_sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: campus_neutral.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1106833,
+        "alpha_above_239": 437388
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1103720,
+        "alpha_above_239": 444580
+      },
+      "runtime_attribute": "joice campus_neutral",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "campus_positive",
+      "asset": "game/images/characters/joice/campus_positive.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/campus_positive.png",
+      "previous_sha256": "da9fa9e40f000ad78539e58705d958ad9da579e8593e1ea6eef83b6f4732fdba",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-7855b1db-6daa-4aa5-ad2c-f4b81861f95b.png",
+      "selected_sha256": "8050e8dd4b94199dce2708e373b5f6e07683f54eba0feeef8f73f8c3f55cff78",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: campus_positive.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1122940,
+        "alpha_above_239": 424708
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1122823,
+        "alpha_above_239": 430051
+      },
+      "runtime_attribute": "joice campus_positive",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "campus_thinking",
+      "asset": "game/images/characters/joice/campus_thinking.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/campus_thinking.png",
+      "previous_sha256": "7134f87a4022ce26c2d015ca97bcaf3671e8817b0d7849c27962f87926e07c82",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-6d1c4f08-a6e2-4ed5-a6cf-a903db2161c8.png",
+      "selected_sha256": "1bc143a1090cd580aac10c1685c9082db5d8bc9767b7412be166d0afb82e326b",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: campus_thinking.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1119233,
+        "alpha_above_239": 418841
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1115690,
+        "alpha_above_239": 430851
+      },
+      "runtime_attribute": "joice campus_thinking",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "casa_neutral",
+      "asset": "game/images/characters/joice/casa_neutral.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/casa_neutral.png",
+      "previous_sha256": "9c7f963ebf24ef7142af8dcedf05809689d5768511e5e846ebc4446d531dbdd9",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-041f417b-3a40-449a-9092-48b9362a1d84.png",
+      "selected_sha256": "d8e9c03da804bc53ec46973f03224200f6ccde2ba198b6402fd16795c37e9042",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: casa_neutral.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1088821,
+        "alpha_above_239": 452061
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1091679,
+        "alpha_above_239": 458233
+      },
+      "runtime_attribute": "joice casa_neutral",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "casa_positive",
+      "asset": "game/images/characters/joice/casa_positive.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/casa_positive.png",
+      "previous_sha256": "a56d2469afa4c01cea6c7df0e5b90e23bd6e90b76ebf198e4f7a7b9fbe5b2f6d",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-677ac2c0-8ee0-4cf9-ad40-12c4723e277e.png",
+      "selected_sha256": "8c42aa6539f1670d811057a955c83997d5af2549b5de65b9f12d60c6196bcf3c",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: casa_positive.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1087585,
+        "alpha_above_239": 457547
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1085789,
+        "alpha_above_239": 461915
+      },
+      "runtime_attribute": "joice casa_positive",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "casa_thinking",
+      "asset": "game/images/characters/joice/casa_thinking.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/casa_thinking.png",
+      "previous_sha256": "9eb27b2945b850a888ae1d6bc59db0c6782ad249e8638b99a6832b120e693753",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-8b9528f2-7d5e-41d0-8db2-bd393795748b.png",
+      "selected_sha256": "efd4a6fd4f7938a6754dc000fc0b9635ac06adb9c77b50a477b75b31c080bc19",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: casa_thinking.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1095597,
+        "alpha_above_239": 452381
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1093092,
+        "alpha_above_239": 455447
+      },
+      "runtime_attribute": "joice casa_thinking",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "celebracao_neutral",
+      "asset": "game/images/characters/joice/celebracao_neutral.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/celebracao_neutral.png",
+      "previous_sha256": "b7f9b1110ebf4ebab2ae2cd7b343fbee98195cb7b00fb46347cdbd210e55c517",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-fb92ceb5-93c6-4ca6-a558-6f1ccb6a6a59.png",
+      "selected_sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: celebracao_neutral.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1057610,
+        "alpha_above_239": 493113
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1055525,
+        "alpha_above_239": 497360
+      },
+      "runtime_attribute": "joice celebracao_neutral",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "celebracao_positive",
+      "asset": "game/images/characters/joice/celebracao_positive.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/celebracao_positive.png",
+      "previous_sha256": "49312fe6d5fa438c495bf494be8504eca4ace1a1b140de251de160ef675fdb07",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-cd2128ed-f01b-4d16-9f3b-db1b552ffdef.png",
+      "selected_sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: celebracao_positive.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1046404,
+        "alpha_above_239": 504057
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1042072,
+        "alpha_above_239": 506677
+      },
+      "runtime_attribute": "joice celebracao_positive",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "celebracao_thinking",
+      "asset": "game/images/characters/joice/celebracao_thinking.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/celebracao_thinking.png",
+      "previous_sha256": "f93608e05fcd43a97f193503a4834030cf78601a6630f4e17c867bd577ae759e",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-35ba978c-3232-4e64-b7b5-ac72ed4f2d2f.png",
+      "selected_sha256": "ff289727520b81f7a91fd401325e5be414a8e8334be12a9a443fdc43f0282938",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: celebracao_thinking.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1058533,
+        "alpha_above_239": 493542
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1056117,
+        "alpha_above_239": 498416
+      },
+      "runtime_attribute": "joice celebracao_thinking",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "chuva_neutral",
+      "asset": "game/images/characters/joice/chuva_neutral.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/chuva_neutral.png",
+      "previous_sha256": "8eb1ba9c646c84ac283f80d85234d3405ad6cf56f3d2bffa1f8fc710864d69cd",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-f40518fc-37d4-4aeb-bf5b-5cb177b2802b.png",
+      "selected_sha256": "846a3e1a5c08f919e154b9aa0f90760cda3742bc6b5e33ac8d1c99f47738ad0a",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: chuva_neutral.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1066755,
+        "alpha_above_239": 469455
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1066497,
+        "alpha_above_239": 475843
+      },
+      "runtime_attribute": "joice chuva_neutral",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "chuva_positive",
+      "asset": "game/images/characters/joice/chuva_positive.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/chuva_positive.png",
+      "previous_sha256": "4d40a995f54b3cd1923d1b20f8d0dee826b21426c127a4c523829379f8f7545b",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-997bb4ee-e1ee-4634-a15e-28e293ffee9e.png",
+      "selected_sha256": "935f381e89e1dd82ae593b3b6e1b618677ba27f94f5352db0dd1be45dbe4c855",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: chuva_positive.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1062696,
+        "alpha_above_239": 471090
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1065031,
+        "alpha_above_239": 483777
+      },
+      "runtime_attribute": "joice chuva_positive",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "chuva_thinking",
+      "asset": "game/images/characters/joice/chuva_thinking.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/chuva_thinking.png",
+      "previous_sha256": "1b9e2b6d662f6a95f72af84170c93a87e02d57230ca0f850289a2a25b8ec88bc",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-ec60e930-2a29-4826-80b3-685169ee0358.png",
+      "selected_sha256": "b73748abdb1dfca17046918230d8230930f6eecd635ccb2eaa0d7a5eb89ba549",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: chuva_thinking.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1077076,
+        "alpha_above_239": 461226
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1075962,
+        "alpha_above_239": 472287
+      },
+      "runtime_attribute": "joice chuva_thinking",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "passeio_neutral",
+      "asset": "game/images/characters/joice/passeio_neutral.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/passeio_neutral.png",
+      "previous_sha256": "67e07bccd40375683aefe57181bb2f9c03c088db1d94ef2514af2b1924a105cc",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-4b1cf895-6e74-4b91-a732-5ae3f0e79eaf.png",
+      "selected_sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: passeio_neutral.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1053988,
+        "alpha_above_239": 493270
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1052786,
+        "alpha_above_239": 495215
+      },
+      "runtime_attribute": "joice passeio_neutral",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "passeio_positive",
+      "asset": "game/images/characters/joice/passeio_positive.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/passeio_positive.png",
+      "previous_sha256": "eb6022e28d1a490353581af5d4f42b8a402436bc52c45fea9ad461905a7fb868",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-f976625b-35ad-4741-b362-2671304beeb8.png",
+      "selected_sha256": "78fd54a80bc1efa49d8cc5ae805aff2cb4bb4472d2082a7dec427159156bdf70",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: passeio_positive.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1052235,
+        "alpha_above_239": 492411
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1053633,
+        "alpha_above_239": 495398
+      },
+      "runtime_attribute": "joice passeio_positive",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "passeio_thinking",
+      "asset": "game/images/characters/joice/passeio_thinking.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/passeio_thinking.png",
+      "previous_sha256": "9957daa5e41fd91dd94edc257050a1a6d8c460000fb1d81ddb463db612cdc1cb",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-25eaa73f-a95d-4eee-a0dd-28e8c950d74c.png",
+      "selected_sha256": "17d21d16e1dcd16a32775edfd4064f229e19e0fb7221f913cb34575fcba3ab28",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep original framing, same whole body and feet visibility and same portrait aspect ratio, output size1024x1536 matching source. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: passeio_thinking.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1068566,
+        "alpha_above_239": 478934
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1067906,
+        "alpha_above_239": 481021
+      },
+      "runtime_attribute": "joice passeio_thinking",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    },
+    {
+      "attr": "portrait",
+      "asset": "game/images/characters/joice/portrait.png",
+      "previous_asset": "docs/arte/harmonizacao-joice-2026-11-10/originais/portrait.png",
+      "previous_sha256": "a1c5e9c31440bbda89555e2e930df5019d3967c69674845906222ae5a5d75c09",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-1603-7f93-afcd-e48a56e484b1\\exec-a5d93817-1438-4e7d-81b3-972807509e85.png",
+      "selected_sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3",
+      "prompt": "Use case: identity-preserve / precise color edit. Edit the supplied Joice sprite, do NOT redesign or recreate the character. CHANGE ONLY THE HAIR COLOR from its warm brown/taupe highlights to unmistakable BLACK with restrained COOL CHARCOAL/neutral dark-gray highlights. The hairstyle, curl shape/density, silhouette, volume and hair length must stay identical. Absolutely no warm brown, reddish, copper or taupe highlights left in the hair. Preserve exact adult face identity, eyes, eyebrows, nose, mouth/expression, warm brown skin tone, body curves/proportions, hands/fingers, pose, every garment and garment color/detail, jewelry, props and shoes. Do not slim her, change anatomy, change face, add detail or change rendering style. Hair recolor only; everything else should remain visually unchanged. Keep the EXACT existing bust/portrait crop and square framing, output native1254x1254 if possible matching the reference. Do not add a lower body or feet. Do not change the portrait crop. Preserve transparent alpha with clean antialiased silhouette and holes between limbs: no glow, halo, haze, ambient shadow, blur cloud, floor, matte, gradient, background or text. Do NOT reproduce any blurred aura outside the silhouette. No other changes.\nTarget file: portrait.png. Preserve its specific expression and pose exactly.",
+      "format_before": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 523620,
+        "alpha_above_239": 1012977
+      },
+      "format_after": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 517760,
+        "alpha_above_239": 1027905
+      },
+      "runtime_attribute": "joice portrait",
+      "review": "Cabelo preto frio; identidade, corpo, figurino, gestos, enquadramento e alpha conferidos em comparativo claro/escuro. PNG nativo, sem resize ou corte por script."
+    }
+  ],
+  "review": {
+    "method": "Edge headless e view_image; anterior/novo claro/novo escuro para cada arquivo",
+    "backgrounds": [
+      "#faf8f2",
+      "#18232f"
+    ],
+    "all_18_reviewed": true,
+    "hair": "Preto frio, sem reflexos castanhos dominantes.",
+    "preserved": "Rosto, corpo, roupas, gestos, objetos, enquadramento e formato nativo.",
+    "halo": "Sem halo difuso nas composições de claro e escuro.",
+    "pixel_postprocessing": false
+  }
+}

@@ -1,0 +1,1586 @@
+{
+  "date": "2026-11-10",
+  "scope": "HarmonizaÃ§Ã£o das 21 variantes de RosÃ¢ngela, SÃ´nia, Seu Ivo e Dona CÃ©lia.",
+  "generator": "built-in image_gen",
+  "policy": "Preservar identidade, idade, pele, corpo, figurinos, poses, expressÃµes e objetos; simplificar textura e sombras para cel shading do elenco existente. Nenhum PNG recebeu pÃ³s-processamento local.",
+  "archive": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/",
+  "history_policy": "Originais anteriores Ã  harmonizaÃ§Ã£o preservados byte a byte; manifestos histÃ³ricos nÃ£o alterados. Cada entrada encadeia original, fonte gerada, prompt e referÃªncias.",
+  "visual_review": {
+    "status": "accepted_all_21",
+    "reviewer": "ideias_campus",
+    "method": "Edge: ativos e originais lado a lado sobre branco, cinza e preto; hashes estáveis durante a inspeção.",
+    "backgrounds": [
+      "white",
+      "grey",
+      "black"
+    ],
+    "result": "21 recortes limpos, sem halo ou matte difuso; identidades, idades, figurinos, poses, objetos e distinções de expressão preservados.",
+    "notes": "Sônia mantém coerência com a base aceita; suavização gráfica de linhas finas foi registrada e aceita sem reiteração pelo coordenador.",
+    "temporary_evidence": "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco-qa/review-a/"
+  },
+  "assets": [
+    {
+      "id": "co_supervisora__neutral",
+      "asset": "game/images/characters/co_supervisora/neutral.png",
+      "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/neutral.png",
+      "previous_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1130789,
+        "opaque_pixels": 1037,
+        "near_opaque_pixels": 421286,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          234,
+          24,
+          790,
+          1514
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/figurinos-originais-proveniencia.json",
+        "docs/arte/figurinos-proveniencia.json",
+        "docs/arte/figurinos-expressoes-proveniencia.json",
+        "docs/arte/prompts/estilo-c-saidas.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1119087,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 431978,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          25,
+          19,
+          1002,
+          1519
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-556728f3-116e-453d-bace-ed6b3fec1c38.png",
+          "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only, an existing visual-novel sprite of Rosângela, the adult supervisor woman. Images 2 and 3 are ART STYLE references only (Emily and Daiana), do not copy their identities, age or clothing. Harmonize image 1 with their clean hand-drawn anime visual novel style: simplify noisy painterly skin/fabric/hair texture, use broad controlled cel-shaded shadow shapes and clear economical contour lines. Localized refinement only: preserve her face, adult age, long wavy brown hair, gold hoops, green rolled-sleeve shirt, grey trousers, black heels, headphones, notebook and exact hand-on-hip pose. Keep original head/body proportions. Preserve exact target silhouette, body proportions, pose, clothing colors, accessories, facial identity, age, skin tone and composition; do not enlarge head, de-age, redesign costume or add props. Keep full body and footwear visible with original margins and same portrait canvas. Background must be fully transparent with clean alpha, no glow, halo, vignette, floor, cast shadow or colored haze; only the character is opaque. Output exactly one finished PNG sprite.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/neutral.png",
+              "sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/developer_requirements/neutral.png",
+              "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+              "role": "cast_style_reference"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora__portrait",
+      "asset": "game/images/characters/co_supervisora/portrait.png",
+      "sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/portrait.png",
+      "previous_sha256": "dcbd4f080452f64f031e9c81107a6f4ea0cf5953f4671b1403774c0d3342ddbf",
+      "previous_image": {
+        "width": 520,
+        "height": 430,
+        "mode": "RGBA",
+        "transparent_pixels": 90305,
+        "opaque_pixels": 228,
+        "near_opaque_pixels": 127532,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          10,
+          520,
+          430
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/figurinos-originais-proveniencia.json",
+        "docs/arte/figurinos-proveniencia.json",
+        "docs/arte/figurinos-expressoes-proveniencia.json",
+        "docs/arte/prompts/estilo-c-saidas.json"
+      ],
+      "image": {
+        "width": 1378,
+        "height": 1141,
+        "mode": "RGBA",
+        "transparent_pixels": 639582,
+        "opaque_pixels": 1420,
+        "near_opaque_pixels": 920536,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          0,
+          18,
+          1378,
+          1141
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-4875e6dd-8758-4c5f-935a-b436a321024b.png",
+          "sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 2 accepted same-person base is identity/style consistency reference; IMAGE 3 Daiana is drawing style only. Localized harmonization: simplify target skin/fabric/hair grain and painterly shading into broad controlled flat cel-shaded regions and clean economical anime visual-novel contours, matching IMAGE 2. Preserve exact IMAGE 1 identity, mature age, skin tone, face structure, hair, body build, proportions, expression, clothes, accessories and pose. This is a BUST PORTRAIT crop, not full body. Keep exact bust composition, face/hair size, headphones, green shirt, earrings and visible notebook at right. Output same 520:430 landscape aspect ratio. Do not extend to full body or add margin below shoulders. Keep target bust framing and landscape 520:430 aspect. No head enlargement, de-aging or costume redesign. Output one PNG with fully transparent clean background, no colored haze, halo, glow, cast shadow, floor or vignette. Preserve native alpha, clean silhouette.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/portrait.png",
+              "sha256": "dcbd4f080452f64f031e9c81107a6f4ea0cf5953f4671b1403774c0d3342ddbf",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/co_supervisora/neutral.png",
+              "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora__thinking",
+      "asset": "game/images/characters/co_supervisora/thinking.png",
+      "sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/thinking.png",
+      "previous_sha256": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1129804,
+        "opaque_pixels": 1661,
+        "near_opaque_pixels": 424102,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "alpha_bbox": [
+          240,
+          24,
+          784,
+          1514
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/figurinos-originais-proveniencia.json",
+        "docs/arte/figurinos-proveniencia.json",
+        "docs/arte/figurinos-expressoes-proveniencia.json",
+        "docs/arte/prompts/estilo-c-saidas.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1120366,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 433036,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          43,
+          17,
+          984,
+          1518
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-4edd3d58-938a-47dd-b3d9-bc55d0527c0e.png",
+          "sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 2 accepted same-person base is identity/style consistency reference; IMAGE 3 Daiana is drawing style only. Localized harmonization: simplify target skin/fabric/hair grain and painterly shading into broad controlled flat cel-shaded regions and clean economical anime visual-novel contours, matching IMAGE 2. Preserve exact IMAGE 1 identity, mature age, skin tone, face structure, hair, body build, proportions, expression, clothes, accessories and pose. Preserve Rosângela looking down at her raised wristwatch with concerned brows, other hand holding the report sheets. Keep report bar/pie charts, headphones, green shirt, grey trousers, black heels and original pose precisely. Do not substitute neutral hand-on-hip pose. Keep original full-body portrait framing, footwear and proportions. No head enlargement, de-aging or costume redesign. Output one PNG with fully transparent clean background, no colored haze, halo, glow, cast shadow, floor or vignette. Preserve native alpha, clean silhouette.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/thinking.png",
+              "sha256": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/co_supervisora/neutral.png",
+              "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__neutral",
+      "asset": "game/images/characters/saude_npc_celia/neutral.png",
+      "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/neutral.png",
+      "previous_sha256": "06d8f20ceda3562d547cf7647cc114ba8048daae9eadd66936f3201c662c1d0b",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1094634,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 449329,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          33,
+          0,
+          996,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1093616,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 457805,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          95,
+          0,
+          938,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-0e76c43b-1445-4625-bdfe-a8a1cd9be784.png",
+          "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only, an existing visual-novel sprite of Dona Célia, the older woman. Images 2 and 3 are ART STYLE references only (Emily and Daiana), do not copy their identities, age or clothing. Harmonize image 1 with their clean hand-drawn anime visual novel style: simplify noisy painterly skin/fabric/hair texture, use broad controlled cel-shaded shadow shapes and clear economical contour lines. Localized refinement only: preserve older age, short curly salt-and-pepper hair with white streak, round glasses, gold jewelry, medium brown skin, coral blouse, navy trousers, beige bow flats, tablet in both hands and exact reserved expression and rounded build. Preserve exact target silhouette, body proportions, pose, clothing colors, accessories, facial identity, age, skin tone and composition; do not enlarge head, de-age, redesign costume or add props. Keep full body and footwear visible with original margins and same portrait canvas. Background must be fully transparent with clean alpha, no glow, halo, vignette, floor, cast shadow or colored haze; only the character is opaque. Output exactly one finished PNG sprite.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/neutral.png",
+              "sha256": "06d8f20ceda3562d547cf7647cc114ba8048daae9eadd66936f3201c662c1d0b",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/developer_requirements/neutral.png",
+              "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+              "role": "cast_style_reference"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__positive",
+      "asset": "game/images/characters/saude_npc_celia/positive.png",
+      "sha256": "dec0f643262c6d1ec2cdf9f0505fd5047b10eadd7d2007c6c4892cb668e8d279",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/positive.png",
+      "previous_sha256": "ab5247f71890626695096889acce1d5627e8bf8a90c1a538c311783892243712",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1095086,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 453511,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          31,
+          0,
+          1002,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1085265,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 462864,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          41,
+          0,
+          962,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-e1c6eda3-c195-4e3c-bccd-3cb6a0366bd5.png",
+          "sha256": "dec0f643262c6d1ec2cdf9f0505fd5047b10eadd7d2007c6c4892cb668e8d279",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target warm open smile with visible teeth. Target coral blouse, navy trousers, beige bow flats, gold jewelry, round glasses, short salt-and-pepper curly hair and tablet. She is older; keep subtle facial age lines and rounded body. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/positive.png",
+              "sha256": "ab5247f71890626695096889acce1d5627e8bf8a90c1a538c311783892243712",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_celia/neutral.png",
+              "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__retorno_neutral",
+      "asset": "game/images/characters/saude_npc_celia/retorno_neutral.png",
+      "sha256": "d5707392ead5075a034256282bd6adadd37a73a5eb959b17bf09234941e143b2",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_neutral.png",
+      "previous_sha256": "1d39c03414ddf8535e10f352d7a4220d2f76f57435acffa39d18be7c83816a60",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1092467,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 453592,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          33,
+          0,
+          1010,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1084910,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 466414,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          89,
+          0,
+          1004,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-4a16bc5b-760b-4c40-9512-2950fa07bece.png",
+          "sha256": "d5707392ead5075a034256282bd6adadd37a73a5eb959b17bf09234941e143b2",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 2 accepted same-person base is identity/style consistency reference; IMAGE 3 Daiana is drawing style only. Localized harmonization: simplify target skin/fabric/hair grain and painterly shading into broad controlled flat cel-shaded regions and clean economical anime visual-novel contours, matching IMAGE 2. Preserve exact IMAGE 1 identity, mature age, skin tone, face structure, hair, body build, proportions, expression, clothes, accessories and pose. Preserve older Dona Célia and exact original expression reserved closed mouth. Preserve target grey cable-knit cardigan over lilac blouse, navy trousers, beige bow flats, round glasses, salt-and-pepper curls, jewelry and tablet. Render cable pattern with a few simple drawn shapes rather than dense wool texture. Keep original full-body portrait framing, footwear and proportions. No head enlargement, de-aging or costume redesign. Output one PNG with fully transparent clean background, no colored haze, halo, glow, cast shadow, floor or vignette. Preserve native alpha, clean silhouette.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_neutral.png",
+              "sha256": "1d39c03414ddf8535e10f352d7a4220d2f76f57435acffa39d18be7c83816a60",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_celia/neutral.png",
+              "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__retorno_positive",
+      "asset": "game/images/characters/saude_npc_celia/retorno_positive.png",
+      "sha256": "e852573162b16555ba78cb51fddc1a54c6a108c3bcbe0d633d9be30d31e195cd",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_positive.png",
+      "previous_sha256": "ebe42cfb29606780523b008a431d2126dcdb9d06952bd65341a8ab5efa032050",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1084063,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 462070,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          49,
+          0,
+          1002,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1074758,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 474757,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          940,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-66b75fe3-d9a1-4d06-9c46-27c07aab5021.png",
+          "sha256": "e852573162b16555ba78cb51fddc1a54c6a108c3bcbe0d633d9be30d31e195cd",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 2 accepted same-person base is identity/style consistency reference; IMAGE 3 Daiana is drawing style only. Localized harmonization: simplify target skin/fabric/hair grain and painterly shading into broad controlled flat cel-shaded regions and clean economical anime visual-novel contours, matching IMAGE 2. Preserve exact IMAGE 1 identity, mature age, skin tone, face structure, hair, body build, proportions, expression, clothes, accessories and pose. Preserve older Dona Célia and exact original expression warm open tooth smile. Preserve target grey cable-knit cardigan over lilac blouse, navy trousers, beige bow flats, round glasses, salt-and-pepper curls, jewelry and tablet. Render cable pattern with a few simple drawn shapes rather than dense wool texture. Keep original full-body portrait framing, footwear and proportions. No head enlargement, de-aging or costume redesign. Output one PNG with fully transparent clean background, no colored haze, halo, glow, cast shadow, floor or vignette. Preserve native alpha, clean silhouette.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_positive.png",
+              "sha256": "ebe42cfb29606780523b008a431d2126dcdb9d06952bd65341a8ab5efa032050",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_celia/neutral.png",
+              "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__retorno_thinking",
+      "asset": "game/images/characters/saude_npc_celia/retorno_thinking.png",
+      "sha256": "22133e547ab884e9ca5928f621c360de161922bb5b8dd0f92e1bdf611ef1c7f5",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_thinking.png",
+      "previous_sha256": "1b3b4e244da2b109abbce074c8a3cfaeaaa28fff479a8e8cf0ef3776a0ece1f7",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1084987,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 463063,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          88,
+          0,
+          1004,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1080951,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 471621,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          24,
+          0,
+          986,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-ddb85538-68a7-44c2-bde7-accc94f85e70.png",
+          "sha256": "22133e547ab884e9ca5928f621c360de161922bb5b8dd0f92e1bdf611ef1c7f5",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 2 accepted same-person base is identity/style consistency reference; IMAGE 3 Daiana is drawing style only. Localized harmonization: simplify target skin/fabric/hair grain and painterly shading into broad controlled flat cel-shaded regions and clean economical anime visual-novel contours, matching IMAGE 2. Preserve exact IMAGE 1 identity, mature age, skin tone, face structure, hair, body build, proportions, expression, clothes, accessories and pose. Preserve older Dona Célia and exact original expression worried raised brows, closed mouth and head tilt. Preserve target grey cable-knit cardigan over lilac blouse, navy trousers, beige bow flats, round glasses, salt-and-pepper curls, jewelry and tablet. Render cable pattern with a few simple drawn shapes rather than dense wool texture. Keep original full-body portrait framing, footwear and proportions. No head enlargement, de-aging or costume redesign. Output one PNG with fully transparent clean background, no colored haze, halo, glow, cast shadow, floor or vignette. Preserve native alpha, clean silhouette.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/retorno_thinking.png",
+              "sha256": "1b3b4e244da2b109abbce074c8a3cfaeaaa28fff479a8e8cf0ef3776a0ece1f7",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_celia/neutral.png",
+              "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_celia__thinking",
+      "asset": "game/images/characters/saude_npc_celia/thinking.png",
+      "sha256": "76369d05b231ae0112907b97b2c74e3a782f555a34cb5c6a0095d79ee0cd9000",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/thinking.png",
+      "previous_sha256": "5184f12b882ceacd79819daaebbadc8458053515d0fe82a4848475d26e8bb905",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1093708,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 453776,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          39,
+          0,
+          984,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1089497,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 461013,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          119,
+          0,
+          972,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-945948d8-04df-44fc-9763-b9495b7c6a59.png",
+          "sha256": "76369d05b231ae0112907b97b2c74e3a782f555a34cb5c6a0095d79ee0cd9000",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target worried brows, subdued closed mouth, gaze and head tilt. Target coral blouse, navy trousers, beige bow flats, gold jewelry, round glasses, short salt-and-pepper curly hair and tablet. She is older; keep subtle facial age lines and rounded body. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_celia/thinking.png",
+              "sha256": "5184f12b882ceacd79819daaebbadc8458053515d0fe82a4848475d26e8bb905",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_celia/neutral.png",
+              "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__neutral",
+      "asset": "game/images/characters/saude_npc_ivo/neutral.png",
+      "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/neutral.png",
+      "previous_sha256": "6ff66e1505aa9d1880df107fc9953e740cfefd52bff51d15b0673d1784b44b8b",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1111794,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 433514,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          986,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1090129,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 455183,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          161,
+          0,
+          894,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-302dc54f-ebed-4636-8c28-33028b098024.png",
+          "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only, an existing visual-novel sprite of Seu Ivo, the elderly man in his seventies. Images 2 and 3 are ART STYLE references only (Emily and Daiana), do not copy their identities, age or clothing. Harmonize image 1 with their clean hand-drawn anime visual novel style: simplify noisy painterly skin/fabric/hair texture, use broad controlled cel-shaded shadow shapes and clear economical contour lines. Preserve his aged face with receding grey hair, grey brows, distinctive nose and ears, calm expression, brown skin, light blue short-sleeve shirt, brown pants and belt, black shoes, navy cap held in the same hand. Keep recognizably elderly; simplify age lines without erasing age. Preserve exact target silhouette, body proportions, pose, clothing colors, accessories, facial identity, age, skin tone and composition; do not enlarge head, de-age, redesign costume or add props. Keep full body and footwear visible with original margins and same portrait canvas. Background must be fully transparent with clean alpha, no glow, halo, vignette, floor, cast shadow or colored haze; only the character is opaque. Output exactly one finished PNG sprite.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/neutral.png",
+              "sha256": "6ff66e1505aa9d1880df107fc9953e740cfefd52bff51d15b0673d1784b44b8b",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/developer_requirements/neutral.png",
+              "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+              "role": "cast_style_reference"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__positive",
+      "asset": "game/images/characters/saude_npc_ivo/positive.png",
+      "sha256": "282dd2dcce2dc82457afe72987ff0e83944b677c91f09b9b5683e261ddb28235",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/positive.png",
+      "previous_sha256": "c592a77f62991a662cafe9e52e3c2503aefb2cab42022e243877b8e63eb05a31",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1103405,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 443881,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          47,
+          0,
+          986,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1082797,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 462673,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          65,
+          0,
+          1000,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-8a75c271-0156-4d62-801b-2f8995198db4.png",
+          "sha256": "282dd2dcce2dc82457afe72987ff0e83944b677c91f09b9b5683e261ddb28235",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original warm open smile with visible teeth. Preserve IMAGE 1 outfit exactly. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/positive.png",
+              "sha256": "c592a77f62991a662cafe9e52e3c2503aefb2cab42022e243877b8e63eb05a31",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_ivo/neutral.png",
+              "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__retorno_neutral",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_neutral.png",
+      "sha256": "6fe6c081730ef881fcced03ace1f308166db408ee57853ebeab6a47dd5e1074d",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_neutral.png",
+      "previous_sha256": "b1937d0a2f89070534e205b8b82aa563152f2b6822b16e07a3cb18d4d70d2aa6",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1113649,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 432609,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          41,
+          0,
+          1004,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1096321,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 450688,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          41,
+          0,
+          996,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-13c7eac4-0c32-4698-a38d-a0db84aa607b.png",
+          "sha256": "6fe6c081730ef881fcced03ace1f308166db408ee57853ebeab6a47dd5e1074d",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original calm closed-mouth expression. Preserve IMAGE 1 return outfit: sage-green polo and cream trousers; never switch to the blue-shirt base outfit. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_neutral.png",
+              "sha256": "b1937d0a2f89070534e205b8b82aa563152f2b6822b16e07a3cb18d4d70d2aa6",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_ivo/neutral.png",
+              "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__retorno_positive",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_positive.png",
+      "sha256": "12b09a16bd8414f56845c4399c1d2ed212542ffce73b7cc9c751551dc273bfb6",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_positive.png",
+      "previous_sha256": "b5f997a071e5f45baa8c1fcc4d8152d4be0861f8c706554b7cf49ff059d9c07a",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1108196,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 437903,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          81,
+          0,
+          1000,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1088983,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 445436,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          972,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-baa9270d-44ad-4392-a0b9-4182cc4d503d.png",
+          "sha256": "12b09a16bd8414f56845c4399c1d2ed212542ffce73b7cc9c751551dc273bfb6",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target warm open smile with visible teeth. Target return outfit sage polo, cream trousers, brown belt, dark shoes and navy cap. He is elderly in his seventies; keep receding grey hair and structural facial age lines. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_positive.png",
+              "sha256": "b5f997a071e5f45baa8c1fcc4d8152d4be0861f8c706554b7cf49ff059d9c07a",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_ivo/neutral.png",
+              "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__retorno_thinking",
+      "asset": "game/images/characters/saude_npc_ivo/retorno_thinking.png",
+      "sha256": "53a2723207a7df8073253172c6a4b6caee903a3bbe0a950bfb11277df80b09da",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_thinking.png",
+      "previous_sha256": "ec6019b80dee32f93c26b6876fd0940b8ebb5d34734b6f42826884996bd08262",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1109424,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 439145,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          31,
+          2,
+          994,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1096038,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 447946,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          33,
+          0,
+          962,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-f1a6a00c-5b32-4ddc-8d08-5f8a057f5f46.png",
+          "sha256": "53a2723207a7df8073253172c6a4b6caee903a3bbe0a950bfb11277df80b09da",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target worried brows, subdued closed mouth, gaze and head tilt. Target return outfit sage polo, cream trousers, brown belt, dark shoes and navy cap. He is elderly in his seventies; keep receding grey hair and structural facial age lines. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/retorno_thinking.png",
+              "sha256": "ec6019b80dee32f93c26b6876fd0940b8ebb5d34734b6f42826884996bd08262",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_ivo/neutral.png",
+              "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_ivo__thinking",
+      "asset": "game/images/characters/saude_npc_ivo/thinking.png",
+      "sha256": "84c5021a8bef7294929284be23745f202a878b7f395a413dc86c870a3ed97cd1",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/thinking.png",
+      "previous_sha256": "32964a7371f080114d7e910e71d300a5e63996e432ec80c31073be0834479152",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1107757,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 439243,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          33,
+          12,
+          992,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1086752,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 458357,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          9,
+          986,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-8d5d2afe-2730-4a32-9253-3949aa4b92b2.png",
+          "sha256": "84c5021a8bef7294929284be23745f202a878b7f395a413dc86c870a3ed97cd1",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original worried/thoughtful brows, subdued closed mouth and slight head tilt. Preserve IMAGE 1 outfit exactly. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_ivo/thinking.png",
+              "sha256": "32964a7371f080114d7e910e71d300a5e63996e432ec80c31073be0834479152",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_ivo/neutral.png",
+              "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__neutral",
+      "asset": "game/images/characters/saude_npc_recepcao/neutral.png",
+      "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/neutral.png",
+      "previous_sha256": "4b44da348075c36379192de7babca352fa0ae375ae9b55c517d35309f91d66af",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1090303,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 458231,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          19,
+          0,
+          998,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1077760,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 464804,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          27,
+          0,
+          996,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-986076f7-7323-4660-b42d-4181c4b24371.png",
+          "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only, an existing visual-novel sprite of Sônia, the middle-aged reception woman. Images 2 and 3 are ART STYLE references only (Emily and Daiana), do not copy their identities, age or clothing. Harmonize image 1 with their clean hand-drawn anime visual novel style: simplify noisy painterly skin/fabric/hair texture, use broad controlled cel-shaded shadow shapes and clear economical contour lines. Preserve the friendly closed-mouth smile, brown sidepart wavy shoulder-length hair, medium brown skin, gold hoops, teal short-sleeve uniform shirt and blank badge, grey pants, beige shoes, checklist in hand. Preserve exact target silhouette, body proportions, pose, clothing colors, accessories, facial identity, age, skin tone and composition; do not enlarge head, de-age, redesign costume or add props. Keep full body and footwear visible with original margins and same portrait canvas. Background must be fully transparent with clean alpha, no glow, halo, vignette, floor, cast shadow or colored haze; only the character is opaque. Output exactly one finished PNG sprite.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/neutral.png",
+              "sha256": "4b44da348075c36379192de7babca352fa0ae375ae9b55c517d35309f91d66af",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/developer_requirements/neutral.png",
+              "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+              "role": "cast_style_reference"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__positive",
+      "asset": "game/images/characters/saude_npc_recepcao/positive.png",
+      "sha256": "fe9f0f419e6ecdbfba86f1dcd24be7d631b8b358960eeb0ebd72006a8cbc5e13",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/positive.png",
+      "previous_sha256": "18a4aea5c5449045d084cb31953a0c8bdb61a95a5087422ef8ad8a0b551e7bf1",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1084856,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 465325,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          97,
+          0,
+          996,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1080086,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 470513,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          23,
+          0,
+          936,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-1b9a7ea8-72d0-4ca7-b6b8-faf524aac3e2.png",
+          "sha256": "fe9f0f419e6ecdbfba86f1dcd24be7d631b8b358960eeb0ebd72006a8cbc5e13",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original warm open smile with visible teeth. Preserve IMAGE 1 outfit exactly. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/positive.png",
+              "sha256": "18a4aea5c5449045d084cb31953a0c8bdb61a95a5087422ef8ad8a0b551e7bf1",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+              "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__retorno_neutral",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_neutral.png",
+      "sha256": "594e81b8316c0a149acb0423649ac8fc37327861b6ede676e2963080e54ad6c6",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_neutral.png",
+      "previous_sha256": "7411db3f6828db6cad88d5094730d566c449d6403ed6c0274fa3f66f3a0d353a",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1098818,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 453134,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1010,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1091417,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 459417,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          996,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-9e3eb0e2-4f3d-4cfe-8626-69daf2420fbf.png",
+          "sha256": "594e81b8316c0a149acb0423649ac8fc37327861b6ede676e2963080e54ad6c6",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original calm closed-mouth expression. Preserve IMAGE 1 return outfit: navy cardigan, cream tee and grey trousers; never switch to the teal-shirt base outfit. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_neutral.png",
+              "sha256": "7411db3f6828db6cad88d5094730d566c449d6403ed6c0274fa3f66f3a0d353a",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+              "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__retorno_positive",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_positive.png",
+      "sha256": "34a6f925574159a17ffeb953dd88c9b0c77f3decd149fcc93c2f20384c61e8ce",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_positive.png",
+      "previous_sha256": "fbdb16ec008823f657f4b51dbfad822ce76051231f0a915c0a5de7db5ff47fb1",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1094377,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 456474,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          33,
+          0,
+          992,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1086002,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 466726,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          43,
+          6,
+          1002,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-89bb59fb-2e82-4643-8489-1b5cc786b1ed.png",
+          "sha256": "34a6f925574159a17ffeb953dd88c9b0c77f3decd149fcc93c2f20384c61e8ce",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target warm open smile with visible teeth. Target return outfit navy cardigan, cream tee, grey trousers, blank badge and checklist. Preserve her mature approximately 48-year-old face with a few subtle graphic eye/smile lines; no realistic skin texture. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_positive.png",
+              "sha256": "fbdb16ec008823f657f4b51dbfad822ce76051231f0a915c0a5de7db5ff47fb1",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+              "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__retorno_thinking",
+      "asset": "game/images/characters/saude_npc_recepcao/retorno_thinking.png",
+      "sha256": "660a1c37c97c1a4123c455f2f340973e3e8cfd588c85a48508a7569514444f7a",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_thinking.png",
+      "previous_sha256": "7ffaa1e2d6052d558ef46da8b3e6fe7fe85ea5226099577925a5609ccae8db1d",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1094009,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 455972,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1004,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1089656,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 461772,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          41,
+          0,
+          994,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-84600ebb-905a-4bde-95db-5ea35ca615a3.png",
+          "sha256": "660a1c37c97c1a4123c455f2f340973e3e8cfd588c85a48508a7569514444f7a",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 existing sprite only. IMAGE 2 is the accepted same-person neutral cel-shading reference, IMAGE 3 Daiana is style only. Retain IMAGE 1 exact facial identity, age, skin tone, hairstyle, body proportions, pose, expression and outfit/accessories. Preserve target worried brows, subdued closed mouth, gaze and head tilt. Target return outfit navy cardigan, cream tee, grey trousers, blank badge and checklist. Preserve her mature approximately 48-year-old face with a few subtle graphic eye/smile lines; no realistic skin texture. Harmonize to clean anime visual-novel drawing, broad flat cel shadows and economical contours matching IMAGE 2; remove painterly microtexture on skin, cloth and hair. Preserve composition and full-body framing, all fingers and footwear, without enlarging head or changing age/body. Output one transparent PNG, clean alpha around silhouette, absolutely no glow, colored haze, vignette, ground or cast shadow. Do not adopt neutral base clothing/expression when target differs.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/retorno_thinking.png",
+              "sha256": "7ffaa1e2d6052d558ef46da8b3e6fe7fe85ea5226099577925a5609ccae8db1d",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+              "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude_npc_recepcao__thinking",
+      "asset": "game/images/characters/saude_npc_recepcao/thinking.png",
+      "sha256": "ebcf0523a8d3e7e53376db6cd505db8a793e454f5cb4381236676b89b466521d",
+      "previous_asset": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/thinking.png",
+      "previous_sha256": "fcc008384e545be3fc24c53cc5f431e83941c1b88a789fe6c6761c8cd99fecc5",
+      "previous_image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1086411,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 464278,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          97,
+          0,
+          958,
+          1536
+        ]
+      },
+      "earlier_provenance_preserved": [
+        "docs/arte/elenco-continuidade-proveniencia.json"
+      ],
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "transparent_pixels": 1073284,
+        "opaque_pixels": 0,
+        "near_opaque_pixels": 471285,
+        "alpha_range": [
+          0,
+          254
+        ],
+        "alpha_bbox": [
+          0,
+          0,
+          1002,
+          1536
+        ]
+      },
+      "generation_history": [
+        {
+          "date": "2026-11-10",
+          "generator": "built-in image_gen",
+          "adopted": true,
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c\\exec-7f44ee77-dc6e-43b3-9e3b-43d91550cf12.png",
+          "sha256": "ebcf0523a8d3e7e53376db6cd505db8a793e454f5cb4381236676b89b466521d",
+          "transparent_background": true,
+          "prompt": "Edit IMAGE 1 only. IMAGE 1 is the exact pose/expression/outfit target. IMAGE 2 is the accepted same-character neutral style/identity reference; IMAGE 3 Daiana is a visual-novel cel-shading style reference only. Match IMAGE 2 clean economical anime visual-novel linework, broad flat cel shadows and simplified colors without painterly fabric/skin grain. Preserve IMAGE 1 identity, adult/elderly age, skin tone, body proportions, hair, facial features, pose, accessories, all fingers and shoes. Preserve the original worried/thoughtful brows, subdued closed mouth and slight head tilt. Preserve IMAGE 1 outfit exactly. Do not copy the base expression over the target. Keep same portrait full-body composition and canvas, no enlarged head or de-aging. Output one PNG sprite with clean fully transparent background, no haze, halo, glow, floor or cast shadow. All outside silhouette must be transparent.",
+          "inputs": [
+            {
+              "path": "docs/arte/harmonizacao-elenco-a-2026-11-10/originais/saude_npc_recepcao/thinking.png",
+              "sha256": "fcc008384e545be3fc24c53cc5f431e83941c1b88a789fe6c6761c8cd99fecc5",
+              "role": "original_target"
+            },
+            {
+              "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+              "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+              "role": "accepted_same_identity_style"
+            },
+            {
+              "path": "game/images/characters/developer_quality/positive.png",
+              "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+              "role": "cast_style_reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+{
+  "date": "2026-11-10",
+  "generator": "built-in image_gen",
+  "scope": "18 current runtime variants, three identities. No local image editing. Exact originals archived.",
+  "progress": [
+    {
+      "task": "Inspect originals and accept three neutral edits",
+      "status": "completed"
+    },
+    {
+      "task": "Edit remaining 15 variants with locked identity and geometry",
+      "status": "completed"
+    },
+    {
+      "task": "Verify actual light/dark rendering and provenance",
+      "status": "completed"
+    }
+  ],
+  "assets": [
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/neutral.png",
+      "original_sha256": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve, rendering-only edit of a full-body visual-novel sprite. Image 1 is the ONLY edit target: Joana neutral. Images 2 and 3 are references ONLY for clean thin dark contour and simple flat cel-shading. Preserve Image1's exact face, expression, skin tone, long braids, slender adult body, head-to-body ratio, silhouette, pose, hands, phone, jewelry, orange shirt, wide teal trousers, cream cross-body bag, sneakers, placement and full-body framing. Change ONLY rendering: remove fine grain and realistic fabric/skin/hair texture; simplify tiny tone variations into deliberate clean 2D shadow shapes like the references. Keep her recognizable, with the SAME geometry, colors and mature demeanor. Do not redesign, chibify, enlarge head, lighten skin, change outfit or pose. Full figure entirely inside 1024x1536 canvas with original margins. TRUE transparent alpha outside the exact figure, including gaps between arms/body. No exterior glow, halo, drop shadow, floor, gradient, checkerboard, backdrop, text or added props. Preserve transparency and deliver one isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_quality/positive.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-32c4786a-4efb-4da8-bc8c-1f8c7943ff08.png",
+      "new_sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1036791,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/neutral.png",
+          "sha256": "ba98b7badc5eac58d6358d4e930077c217688d2e4f81c488217d65b94271a1c4"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+        }
+      ]
+    },
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/positive.png",
+      "original_sha256": "6f10ee8938a7e0cc0cacb931aa5c2886e10abaa3fae241aaae9d652171f76cb8",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: joana positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-3532e558-9d2e-452e-a192-3fa71ecc9219.png",
+      "new_sha256": "fae707a98bccd10b98843bd12259c8b05c345f0c2afe940b8fdceccd9b9fd899",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1034682,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/positive.png",
+          "sha256": "6f10ee8938a7e0cc0cacb931aa5c2886e10abaa3fae241aaae9d652171f76cb8"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_joana/neutral.png",
+          "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/retorno_neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_neutral.png",
+      "original_sha256": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: joana, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-726ab64e-d5de-4905-939f-9f21d8f0fb3a.png",
+      "new_sha256": "917e29c56b2023664bbec8b10ef63bf3dceb8af2f2d8ea1583d303b84715577e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1062612,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_neutral.png",
+          "sha256": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_joana/neutral.png",
+          "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/retorno_positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_positive.png",
+      "original_sha256": "c3dd49fee5561bdd471bc7a3b3251197b7afef789d9f3eaff5d370449c04ebdd",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: joana retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-2e7ee069-7a7a-4234-a0c0-16b38c17c694.png",
+      "new_sha256": "2ae08c95f18b8789bcd875c536a3eddacd2508b754456822394bd76899b627b7",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1058423,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_positive.png",
+          "sha256": "c3dd49fee5561bdd471bc7a3b3251197b7afef789d9f3eaff5d370449c04ebdd"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_joana/retorno_neutral.png",
+          "sha256": "917e29c56b2023664bbec8b10ef63bf3dceb8af2f2d8ea1583d303b84715577e"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/retorno_thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_thinking.png",
+      "original_sha256": "c689daac4b674a01a04fba06386a24df22b16168fef469b0e2d317c18539f447",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: joana retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-7a6bc31a-6ccb-4c85-8f70-5b2f870b2172.png",
+      "new_sha256": "13ed055405e15158ff6f8408f75756e6cab0662d82965e6f298c9beb9ebf2a66",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1062863,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_thinking.png",
+          "sha256": "c689daac4b674a01a04fba06386a24df22b16168fef469b0e2d317c18539f447"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_joana/retorno_neutral.png",
+          "sha256": "917e29c56b2023664bbec8b10ef63bf3dceb8af2f2d8ea1583d303b84715577e"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "joana",
+      "asset": "game/images/characters/st_npc_joana/thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/thinking.png",
+      "original_sha256": "7274b597178eb713722c8ea6ae8ee253a4efcb786352ac5ece0c2d6f079c1694",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: joana thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_joana/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b1a769da-f7c1-4a07-8aa2-0dca97e8642a.png",
+      "new_sha256": "753d329efa18f452cf525f892229c2a38da8612244ae3c08daa5874a87f4ae2a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1031613,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/thinking.png",
+          "sha256": "7274b597178eb713722c8ea6ae8ee253a4efcb786352ac5ece0c2d6f079c1694"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_joana/neutral.png",
+          "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png",
+      "original_sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Rayane neutral, the ONLY edit target. Images2/3 are visual-novel references ONLY for contour and shadow treatment, NEVER anatomy or identity. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, curves, hips, waist, arms, legs, body silhouette, hand positions and full-body pose. Preserve blonde wavy bob/dark roots, earrings, olive T-shirt, purple joggers, white/orange shoes, phone and all colors. Do not slim her, enlarge head, change limbs, outfit, pose, camera or framing. Change only overly heavy contour thickness, glossy highlights, grain and overly intricate shadows: use restrained clean dark linework and calm flat cel-shading consistent with references. Keep all existing geometry and expression. Native1024x1536 full-body PNG, complete feet and original margins. TRUE transparent alpha outside figure and in gaps; no glow, colored fringe, fog, floor/shadow, background, checkerboard or text. One sprite only.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_quality/positive.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-1a7806dc-8f7e-4d82-98e7-2f9900cbf4a0.png",
+      "new_sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1111191,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png",
+          "sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
+      "original_sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-73283eb3-e60f-4c2e-94b8-ad20e9345336.png",
+      "new_sha256": "fceda1876f0804da419ec4bc5171e26ca886fa5d5768a3719615e585208b4b66",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1085443,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
+          "sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_rayane/neutral.png",
+          "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
+      "original_sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: rayane, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-f7bd911f-a845-4fc7-a0ab-5e2ecf20e25d.png",
+      "new_sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1086975,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
+          "sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_rayane/neutral.png",
+          "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/retorno_positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
+      "original_sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-66f840de-bb3b-42e7-932c-cbe332d7ec96.png",
+      "new_sha256": "5e7c5fa705d07cee3c40b4e109927f6633393d9996c00c51db733ae94beb79f8",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1081048,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
+          "sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+          "sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/retorno_thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
+      "original_sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-55027ca7-fde9-4ba5-861b-7b0e303c394c.png",
+      "new_sha256": "f91c3296ea64f43b427d973bed16be16d6279787d18bd447e47cbef0de5577fe",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1085041,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
+          "sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+          "sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "rayane",
+      "asset": "game/images/characters/st_npc_rayane/thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
+      "original_sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_rayane/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-e7f9fc25-0afc-4a16-b35d-cdab61e40b43.png",
+      "new_sha256": "9f086a22290aa3a0dc0d94af76ea2bf9732c54f25d5e4fcda8f4f50c65de6f5f",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1086249,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
+          "sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_rayane/neutral.png",
+          "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png",
+      "original_sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Italo neutral, the ONLY edit target. Images2/3 are references ONLY for clean 2D contour and cel-shadow treatment. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, adult slender body, silhouette, limb lengths, pose, hands, curly brown hair and framing. Preserve maroon cream-trimmed T-shirt, dark jeans, olive backpack, gray sneakers and every accessory/color. Do not enlarge head, make him younger/more muscular, change outfit/pose/face or imitate reference people. Change ONLY rendering: remove grain and realistic denim/skin/hair texture, simplify tiny shadow variations into clean flat 2D shapes, moderate contrast and contour to the references. All geometry remains unchanged. Native1024x1536 full-body PNG, complete shoes and original margins. TRUE transparent alpha outside figure and in arm/body gaps; no outer glow, halo, blur, floor/shadow, gradient, backdrop, checkerboard, text or extra props. One isolated sprite only.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_quality/positive.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-a2c5c255-7db7-4cff-b5ca-ed74c3be5981.png",
+      "new_sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1113148,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png",
+          "sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_quality/positive.png",
+          "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
+      "original_sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b1a2ccb4-ad69-44ee-b6a7-725b6e0e834f.png",
+      "new_sha256": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1112092,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
+          "sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_italo/neutral.png",
+          "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/retorno_neutral.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
+      "original_sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: italo, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-4120a733-8f13-44af-8ea1-aab780cbea77.png",
+      "new_sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1112337,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
+          "sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_italo/neutral.png",
+          "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/retorno_positive.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
+      "original_sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-de03e4a7-ee61-45a0-997b-4f5ac164fbff.png",
+      "new_sha256": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1101345,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
+          "sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_italo/retorno_neutral.png",
+          "sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/retorno_thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
+      "original_sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/retorno_neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-8aaed515-309d-4f25-ba10-4766e7df0331.png",
+      "new_sha256": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1105417,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
+          "sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_italo/retorno_neutral.png",
+          "sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    },
+    {
+      "person": "italo",
+      "asset": "game/images/characters/st_npc_italo/thinking.png",
+      "original": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
+      "original_sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+      "original_dimensions": [
+        1024,
+        1536
+      ],
+      "status": "accepted",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "inputs": [
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/st_npc_italo/neutral.png",
+        "X:/dev-tmp/requirements-whisper/harmonizacao-final-elenco/game/images/characters/developer_requirements/neutral.png"
+      ],
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b9c3031e-3af3-4c59-abfc-effd355d926f.png",
+      "new_sha256": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_zero": 1113530,
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized.",
+      "input_snapshots": [
+        {
+          "role": "original_edit_target",
+          "path": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
+          "sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/st_npc_italo/neutral.png",
+          "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6"
+        },
+        {
+          "role": "rendering_reference_only",
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ]
+    }
+  ],
+  "neutral_review": "Three neutral edits visually accepted after source comparison and real browser render on #faf8f2 and #18232f. Full bodies, poses, outfits and approved proportions preserved; no broad light halo visible.",
+  "validation": {
+    "assets": 18,
+    "originals_verified_against_HEAD": 18,
+    "changed_hashes": 18,
+    "rgba_native_1024x1536": 18,
+    "visual_compositions_reviewed": 36,
+    "backgrounds": [
+      "#faf8f2",
+      "#18232f"
+    ],
+    "local_image_processing": "None. Files copied byte-for-byte from built-in imagegen outputs; PIL used only to inspect metadata.",
+    "proportion_lock": "Rayane and Italo retained approved head/body proportions, silhouettes, poses and clothing. Joana identity and geometry also preserved.",
+    "runtime_code_changes": "None; existing asset paths replaced in place."
+  }
+}

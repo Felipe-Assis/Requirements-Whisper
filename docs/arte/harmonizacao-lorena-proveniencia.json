@@ -10,7 +10,7 @@
       "prompt": "Use case: identity-preserve, moderate style-transfer. Create ONE finished full-body transparent visual-novel sprite of LORENA from image 1 (exact identity/outfit edit target). Image 2 (Joana) is ONLY reference for moderately richer anatomical volume, fine varied linework, hair strands and restrained cloth rendering; DO NOT copy Joana's face/body/clothes or background. Preserve Lorena exactly: round soft face, large round petrol-green glasses, brown eyes, freckles over cheeks/nose, short wavy copper-red bob, small branch tattoo on forearm, original body proportions/age/skin tone. ORIGINAL OUTFIT unchanged: dark indigo denim overalls over cream-and-navy striped short-sleeve tee, brown crossbody satchel with brass buckle, orange tablet cradled in tattooed arm, mustard-yellow canvas sneakers, rolled cuffs. Neutral friendly attentive expression, slight closed-mouth smile, same gentle thumbs-up pose. Harmonize rendering only: modest dimensional shadows on nose, cheeks, neck, forearms; finer hair layering and denim/leather structure. Retain the approachable 2D anime illustration; NOT photorealistic, NOT a new face, NOT elongated/glamour body. Complete head-to-toe figure centered on portrait 1024x1536, feet entirely inside, 40px minimum clear margin above head and below soles. REAL transparent background: every pixel outside the silhouette alpha=0; clean antialiased edges only. NO glow, NO bloom, NO diffuse halo, NO colored aura, NO gradient, NO floor or cast shadow, NO background, NO text. Do NOT preserve the reference preview's surrounding colors. Output only one character.",
       "sources": [
         "game/images/characters/st_qualidade/neutral.png",
-        "game/images/characters/st_npc_joana/retorno_neutral.png"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_neutral.png"
       ],
       "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c1ef-efab-7660-a8f7-58c55ffc3007/exec-1247b75f-bca9-4e77-8966-f2dc0ac9811a.png",
       "asset": "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
@@ -18,7 +18,7 @@
       "sha256": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8",
       "source_sha256": {
         "game/images/characters/st_qualidade/neutral.png": "583e845d5e616f7a5251289152c6893bc5eb99890b15029d568e08f5c8d5b280",
-        "game/images/characters/st_npc_joana/retorno_neutral.png": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_joana/retorno_neutral.png": "c888c07cfe5c75e7760ddd26cdc4221f38d9fc412722fd40cc92f31e9fe3fa39"
       },
       "format": {
         "mode": "RGBA",

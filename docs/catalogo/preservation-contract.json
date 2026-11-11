@@ -926,15 +926,15 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-        "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
-        "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
-        "review_document": "docs/validacao/revisao-cruzada-nov10.md",
+      "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
+      "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
+      "review_document": "docs/validacao/revisao-cruzada-nov10.md",
       "previous_reviews": [
-          {
-            "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
-            "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
-            "review_document": "docs/validacao/revisao-continuidade-joice.md"
-          },
+        {
+          "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
+          "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
         {
           "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
           "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
@@ -1091,5 +1091,25 @@
         }
       ]
     }
-  ]
+  ],
+  "reviewed_asset_changes": {
+    "game/images/characters/co_supervisora/neutral.png": {
+      "original_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
+      "reviewed_sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+    },
+    "game/images/characters/co_supervisora/portrait.png": {
+      "original_sha256": "dcbd4f080452f64f031e9c81107a6f4ea0cf5953f4671b1403774c0d3342ddbf",
+      "reviewed_sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
+      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+    },
+    "game/images/characters/co_supervisora/thinking.png": {
+      "original_sha256": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
+      "reviewed_sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
+      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+    }
+  }
 }

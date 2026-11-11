@@ -1,10 +1,11 @@
 {
   "date": "2026-11-10",
   "generator": "built-in image_gen",
-  "review": "Os seis sprites de Rayane com pele clara foram inspecionados visualmente. Cabelo loiro escuro, identidade, expressões, poses, dois figurinos e acessórios preservados. PNGs RGBA 1024x1536 copiados da ferramenta, sem recorte, escala ou reencodificação. A revisão de Ítalo permanece preservada.",
+  "review": "Doze sprites atuais de Rayane e Ítalo harmonizados em contorno e sombras. Identidade, pele, cabelos, silhuetas aprovadas, gestos, roupas e objetos preservados. PNGs nativos RGBA 1024x1536, sem recorte ou escala por script.",
   "changes": {
     "st_npc_rayane": "Pele clara solicitada pelo usuário aplicada aos seis estados, preservando o cabelo loiro escuro ondulado e a identidade adulta da versão anterior. Os seis sprites loiros de pele morena clara e seu manifesto foram arquivados antes da edição; o estudo mais antigo continua não adotado.",
-    "st_npc_italo": "Anatomia redesenhada com cabeça maior em relação ao corpo e pernas/torso proporcionais ao elenco developer_test/developer_ai. As duas roupas, mochila e identidade facial foram preservadas; não houve redução por escala do sprite."
+    "st_npc_italo": "Anatomia redesenhada com cabeça maior em relação ao corpo e pernas/torso proporcionais ao elenco developer_test/developer_ai. As duas roupas, mochila e identidade facial foram preservadas; não houve redução por escala do sprite.",
+    "harmonizacao_atual": "Acabamento alinhado ao elenco, mantendo o corpo aprovado de cada personagem. A pele clara de Rayane, o loiro escuro e as proporções de Ítalo permanecem preservados."
   },
   "historical_manifest": "docs/arte/elenco-continuidade-proveniencia.json",
   "portraits": "Nenhum dos dois personagens tinha portrait; não foi criado estado novo.",
@@ -14,323 +15,651 @@
       "id": "st_npc_italo",
       "variant": "neutral",
       "asset": "game/images/characters/st_npc_italo/neutral.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/neutral.png",
-      "previous_sha256": "e8f6cea2633c61e09d78119c56371c2d0f7116431a62a994f0e4fac6a49ca70c",
-      "sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png",
+      "previous_sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+      "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-59750774-0050-4537-8190-6d186bf5aa25.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-a2c5c255-7db7-4cff-b5ca-ed74c3be5981.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png",
       "source_sha256": {
-        "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-9279de0d-2b9d-49aa-8a86-517495a0b9be.png": "7f51bd386c012478535e1267d1714377bb1141d88f194aa4686bae142cb931ea"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+        "game/images/characters/developer_quality/positive.png": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
       },
-      "prompt": "Use case: identity-preserve. Edit target Image 1: Ítalo, Brazilian university engineering freshman, adult age 20. Image 2 and Image 3: supporting original cast references for compact anime adult proportions, head scale and cel-shaded style only. Redraw the SAME young man identity, tousled short dark brown wavy hair, warm medium tan skin, dark brown eyes, clean shaven oval/angular friendly face, slightly shy attentive closed-mouth neutral expression. Preserve burgundy ringer T-shirt with off-white neckline/cuffs, dark blue straight jeans, gray worn canvas sneakers and olive backpack on one shoulder, one hand holding backpack strap at upper chest, other arm relaxed. MAIN CORRECTION: Image1 is excessively tall with small head and long legs; REDRAW anatomy to match Image2/3, adult approximately 6.3–6.5 heads tall, distinctly larger expressive head relative body, shorter natural torso and legs, comfortable ordinary student build, no child/chibi, no giant model proportions. Do not just scale the whole existing figure down: correct head-to-body ratio. Preserve the original Brazilian illustrated visual novel dark crisp line art, soft textured cel shading. One complete head-to-shoes sprite centered on exactly 1024x1536 portrait canvas with 30px safe top/bottom margins, show both whole shoes. Genuine clean transparent alpha background; no glow, halo, background gradient, ground or cast shadow, text, watermark.\n\nNext edit:\nUse case: background-extraction. Edit target: this exact full-body illustrated character sprite. Preserve the entire character exactly: same face, hair, dark outlines, colors, clothing, body proportions, hands, props, stance and expression, 1024x1536 canvas. REMOVE the soft brown/olive/white aura and haze surrounding the entire silhouette, including around hair, shoulders, sides and shoes. Everything beyond the actual outlined character must be fully transparent alpha=0, with only narrow natural antialiasing at the drawn edge. This is a crisp character cutout for a game, no ambient glow, no vignette, no halo, no ground shadow. Keep every part of the figure, no cropping; preserve enough clear margin around hair and shoes.",
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Italo neutral, the ONLY edit target. Images2/3 are references ONLY for clean 2D contour and cel-shadow treatment. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, adult slender body, silhouette, limb lengths, pose, hands, curly brown hair and framing. Preserve maroon cream-trimmed T-shirt, dark jeans, olive backpack, gray sneakers and every accessory/color. Do not enlarge head, make him younger/more muscular, change outfit/pose/face or imitate reference people. Change ONLY rendering: remove grain and realistic denim/skin/hair texture, simplify tiny shadow variations into clean flat 2D shapes, moderate contrast and contour to the references. All geometry remains unchanged. Native1024x1536 full-body PNG, complete shoes and original margins. TRUE transparent alpha outside figure and in arm/body gaps; no outer glow, halo, blur, floor/shadow, gradient, backdrop, checkerboard, text or extra props. One isolated sprite only.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1116912,
-        "opaque_pixels": 432326,
+        "transparent_pixels": 1113148,
+        "opaque_pixels": 436665,
         "solid_bbox": [
-          252,
+          249,
           11,
-          721,
-          1532
+          722,
+          1533
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "neutral",
+        "asset": "game/images/characters/st_npc_italo/neutral.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/neutral.png",
+        "previous_sha256": "e8f6cea2633c61e09d78119c56371c2d0f7116431a62a994f0e4fac6a49ca70c",
+        "sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-59750774-0050-4537-8190-6d186bf5aa25.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/neutral.png",
+        "source_sha256": {
+          "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-9279de0d-2b9d-49aa-8a86-517495a0b9be.png": "7f51bd386c012478535e1267d1714377bb1141d88f194aa4686bae142cb931ea"
+        },
+        "prompt": "Use case: identity-preserve. Edit target Image 1: Ítalo, Brazilian university engineering freshman, adult age 20. Image 2 and Image 3: supporting original cast references for compact anime adult proportions, head scale and cel-shaded style only. Redraw the SAME young man identity, tousled short dark brown wavy hair, warm medium tan skin, dark brown eyes, clean shaven oval/angular friendly face, slightly shy attentive closed-mouth neutral expression. Preserve burgundy ringer T-shirt with off-white neckline/cuffs, dark blue straight jeans, gray worn canvas sneakers and olive backpack on one shoulder, one hand holding backpack strap at upper chest, other arm relaxed. MAIN CORRECTION: Image1 is excessively tall with small head and long legs; REDRAW anatomy to match Image2/3, adult approximately 6.3–6.5 heads tall, distinctly larger expressive head relative body, shorter natural torso and legs, comfortable ordinary student build, no child/chibi, no giant model proportions. Do not just scale the whole existing figure down: correct head-to-body ratio. Preserve the original Brazilian illustrated visual novel dark crisp line art, soft textured cel shading. One complete head-to-shoes sprite centered on exactly 1024x1536 portrait canvas with 30px safe top/bottom margins, show both whole shoes. Genuine clean transparent alpha background; no glow, halo, background gradient, ground or cast shadow, text, watermark.\n\nNext edit:\nUse case: background-extraction. Edit target: this exact full-body illustrated character sprite. Preserve the entire character exactly: same face, hair, dark outlines, colors, clothing, body proportions, hands, props, stance and expression, 1024x1536 canvas. REMOVE the soft brown/olive/white aura and haze surrounding the entire silhouette, including around hair, shoulders, sides and shoes. Everything beyond the actual outlined character must be fully transparent alpha=0, with only narrow natural antialiasing at the drawn edge. This is a crisp character cutout for a game, no ambient glow, no vignette, no halo, no ground shadow. Keep every part of the figure, no cropping; preserve enough clear margin around hair and shoes.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1116912,
+          "opaque_pixels": 432326,
+          "solid_bbox": [
+            252,
+            11,
+            721,
+            1532
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_italo",
       "variant": "positive",
       "asset": "game/images/characters/st_npc_italo/positive.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/positive.png",
-      "previous_sha256": "646ec8efc0a2e2d7a1bf50e4a8959380fd0a7741e8aa427f3f8789e797b89df9",
-      "sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
+      "previous_sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+      "sha256": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-be001041-3e8a-4f35-85dc-99639cc21817.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b1a2ccb4-ad69-44ee-b6a7-725b6e0e834f.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
       "source_sha256": {
-        "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY the facial expression to visibly happy and more confident, warm open-mouth smile showing upper teeth, lifted cheeks, bright friendly brown eyes. Preserve his same adult Brazilian 20-year-old identity, clean-shaven tan face, short tousled dark brown wavy hair and EXACT compact anatomy with sizeable head. Keep burgundy T-shirt with cream neck/cuffs, dark blue jeans, gray canvas shoes, olive backpack over shoulder, hand holding strap at chest and other arm relaxed. Keep the exact same stance, entire silhouette, head size, body/leg length, sprite placement and dark crisp outlined Brazilian anime visual novel style with soft textured cel shading. Exactly1024x1536 portrait, full hair and both shoes inside canvas with20px safe margin. Genuine transparent alpha background, no glow aura haze shadow or background. Do not make him taller or head smaller. No text or watermark.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1115512,
-        "opaque_pixels": 436231,
+        "transparent_pixels": 1112092,
+        "opaque_pixels": 439294,
         "solid_bbox": [
-          250,
+          249,
           11,
-          722,
-          1533
+          723,
+          1534
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "positive",
+        "asset": "game/images/characters/st_npc_italo/positive.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/positive.png",
+        "previous_sha256": "646ec8efc0a2e2d7a1bf50e4a8959380fd0a7741e8aa427f3f8789e797b89df9",
+        "sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-be001041-3e8a-4f35-85dc-99639cc21817.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/positive.png",
+        "source_sha256": {
+          "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+        },
+        "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY the facial expression to visibly happy and more confident, warm open-mouth smile showing upper teeth, lifted cheeks, bright friendly brown eyes. Preserve his same adult Brazilian 20-year-old identity, clean-shaven tan face, short tousled dark brown wavy hair and EXACT compact anatomy with sizeable head. Keep burgundy T-shirt with cream neck/cuffs, dark blue jeans, gray canvas shoes, olive backpack over shoulder, hand holding strap at chest and other arm relaxed. Keep the exact same stance, entire silhouette, head size, body/leg length, sprite placement and dark crisp outlined Brazilian anime visual novel style with soft textured cel shading. Exactly1024x1536 portrait, full hair and both shoes inside canvas with20px safe margin. Genuine transparent alpha background, no glow aura haze shadow or background. Do not make him taller or head smaller. No text or watermark.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1115512,
+          "opaque_pixels": 436231,
+          "solid_bbox": [
+            250,
+            11,
+            722,
+            1533
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_italo",
       "variant": "retorno_neutral",
       "asset": "game/images/characters/st_npc_italo/retorno_neutral.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png",
-      "previous_sha256": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a",
-      "sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
+      "previous_sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+      "sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-c52dd53b-8ae0-41fa-bb68-ca73c11b7e0c.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-4120a733-8f13-44af-8ea1-aab780cbea77.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
       "source_sha256": {
-        "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
-        "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Image1 is the EXACT redesigned Ítalo identity and body proportions to preserve: adult Brazilian young man age20, sizeable expressive head, compact ordinary student anatomy, short tousled wavy dark brown hair, tan skin, dark eyes, friendly clean-shaven face. Image2 is ONLY outfit reference. Change Image1 clothing to a dark forest green short-sleeve polo shirt with cream buttons and light gray straight jeans. Retain gray worn canvas sneakers, same olive backpack over one shoulder, same hand holding strap and other arm relaxed. Absolutely keep Image1 bigger head and shorter body proportions; do not inherit Image2's excessively long legs or tiny head. Neutral closed-mouth attentive face. Same crisp illustrated Brazilian anime visual novel lineart and softly textured cel shading. Entire body all hair to both shoes visible, same canvas alignment and exactly1024x1536 portrait. Safe20px transparent margins. Output clean genuine transparent alpha outside silhouette, no background glow aura haze shadow or ground, no text or watermark.",
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: italo, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1105427,
-        "opaque_pixels": 434307,
+        "transparent_pixels": 1112337,
+        "opaque_pixels": 437445,
         "solid_bbox": [
-          251,
+          250,
           11,
-          721,
+          722,
           1533
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "retorno_neutral",
+        "asset": "game/images/characters/st_npc_italo/retorno_neutral.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png",
+        "previous_sha256": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a",
+        "sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-c52dd53b-8ae0-41fa-bb68-ca73c11b7e0c.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png",
+        "source_sha256": {
+          "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+          "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a"
+        },
+        "prompt": "Use case: identity-preserve. Image1 is the EXACT redesigned Ítalo identity and body proportions to preserve: adult Brazilian young man age20, sizeable expressive head, compact ordinary student anatomy, short tousled wavy dark brown hair, tan skin, dark eyes, friendly clean-shaven face. Image2 is ONLY outfit reference. Change Image1 clothing to a dark forest green short-sleeve polo shirt with cream buttons and light gray straight jeans. Retain gray worn canvas sneakers, same olive backpack over one shoulder, same hand holding strap and other arm relaxed. Absolutely keep Image1 bigger head and shorter body proportions; do not inherit Image2's excessively long legs or tiny head. Neutral closed-mouth attentive face. Same crisp illustrated Brazilian anime visual novel lineart and softly textured cel shading. Entire body all hair to both shoes visible, same canvas alignment and exactly1024x1536 portrait. Safe20px transparent margins. Output clean genuine transparent alpha outside silhouette, no background glow aura haze shadow or ground, no text or watermark.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1105427,
+          "opaque_pixels": 434307,
+          "solid_bbox": [
+            251,
+            11,
+            721,
+            1533
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_italo",
       "variant": "retorno_positive",
       "asset": "game/images/characters/st_npc_italo/retorno_positive.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_positive.png",
-      "previous_sha256": "814979e54eaf20e35228672a0547876f035415920f26b182f8526bf710d2c59f",
-      "sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
+      "previous_sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+      "sha256": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-117a54a9-4284-435b-b12b-371f3525df73.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-de03e4a7-ee61-45a0-997b-4f5ac164fbff.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
       "source_sha256": {
-        "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+        "game/images/characters/st_npc_italo/retorno_neutral.png": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY facial expression to visibly happy and more confident, warm broad open-mouth smile with upper teeth, lifted cheeks and bright friendly brown eyes. Preserve the SAME adult Brazilian engineering student age20 identity, warm tan skin, clean-shaven friendly angular face, short tousled dark brown wavy hair, brown eyes, sizeable expressive head and compact adult anatomy. Keep dark forest green short sleeve polo shirt with cream buttons, light gray straight jeans, worn gray canvas sneakers, olive backpack on one shoulder, hand holding strap at chest and other arm relaxed. Keep exact pose, head/body ratio, body/leg length, same character size and alignment. Do not inherit lanky tall body or tiny head. Preserve crisp dark anime visual novel contours and soft textured cel shading. Exactly1024x1536 portrait, all hair and both entire shoes safely within canvas, clean transparent alpha outside silhouette. No background, glow, aura, haze, ground shadow, text, watermark.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1107082,
-        "opaque_pixels": 440523,
+        "transparent_pixels": 1101345,
+        "opaque_pixels": 441478,
         "solid_bbox": [
-          248,
-          10,
-          722,
-          1534
+          249,
+          11,
+          724,
+          1533
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "retorno_positive",
+        "asset": "game/images/characters/st_npc_italo/retorno_positive.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_positive.png",
+        "previous_sha256": "814979e54eaf20e35228672a0547876f035415920f26b182f8526bf710d2c59f",
+        "sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-117a54a9-4284-435b-b12b-371f3525df73.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_positive.png",
+        "source_sha256": {
+          "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
+        },
+        "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY facial expression to visibly happy and more confident, warm broad open-mouth smile with upper teeth, lifted cheeks and bright friendly brown eyes. Preserve the SAME adult Brazilian engineering student age20 identity, warm tan skin, clean-shaven friendly angular face, short tousled dark brown wavy hair, brown eyes, sizeable expressive head and compact adult anatomy. Keep dark forest green short sleeve polo shirt with cream buttons, light gray straight jeans, worn gray canvas sneakers, olive backpack on one shoulder, hand holding strap at chest and other arm relaxed. Keep exact pose, head/body ratio, body/leg length, same character size and alignment. Do not inherit lanky tall body or tiny head. Preserve crisp dark anime visual novel contours and soft textured cel shading. Exactly1024x1536 portrait, all hair and both entire shoes safely within canvas, clean transparent alpha outside silhouette. No background, glow, aura, haze, ground shadow, text, watermark.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1107082,
+          "opaque_pixels": 440523,
+          "solid_bbox": [
+            248,
+            10,
+            722,
+            1534
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_italo",
       "variant": "retorno_thinking",
       "asset": "game/images/characters/st_npc_italo/retorno_thinking.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_thinking.png",
-      "previous_sha256": "b255006260987d71c164c5aca19cb90b3a5e100de54e8b807f5987fdc0efb349",
-      "sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
+      "previous_sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+      "sha256": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-db39d062-6be0-4cfe-9ea4-f73bfa5b419a.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_thinking.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-8aaed515-309d-4f25-ba10-4766e7df0331.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
       "source_sha256": {
-        "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+        "game/images/characters/st_npc_italo/retorno_neutral.png": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY facial expression to thoughtful and mildly worried, inner eyebrows raised asymmetrically, small questioning closed mouth, eyes glancing toward viewer's left. Preserve the SAME adult Brazilian engineering student age20 identity, warm tan skin, clean-shaven friendly angular face, short tousled dark brown wavy hair, brown eyes, sizeable expressive head and compact adult anatomy. Keep dark forest green short sleeve polo shirt with cream buttons, light gray straight jeans, worn gray canvas sneakers, olive backpack on one shoulder, hand holding strap at chest and other arm relaxed. Keep exact pose, head/body ratio, body/leg length, same character size and alignment. Do not inherit lanky tall body or tiny head. Preserve crisp dark anime visual novel contours and soft textured cel shading. Exactly1024x1536 portrait, all hair and both entire shoes safely within canvas, clean transparent alpha outside silhouette. No background, glow, aura, haze, ground shadow, text, watermark.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1111931,
-        "opaque_pixels": 437599,
+        "transparent_pixels": 1105417,
+        "opaque_pixels": 439690,
         "solid_bbox": [
-          250,
-          10,
-          722,
+          249,
+          11,
+          723,
           1534
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "retorno_thinking",
+        "asset": "game/images/characters/st_npc_italo/retorno_thinking.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_thinking.png",
+        "previous_sha256": "b255006260987d71c164c5aca19cb90b3a5e100de54e8b807f5987fdc0efb349",
+        "sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-db39d062-6be0-4cfe-9ea4-f73bfa5b419a.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_thinking.png",
+        "source_sha256": {
+          "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
+        },
+        "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY facial expression to thoughtful and mildly worried, inner eyebrows raised asymmetrically, small questioning closed mouth, eyes glancing toward viewer's left. Preserve the SAME adult Brazilian engineering student age20 identity, warm tan skin, clean-shaven friendly angular face, short tousled dark brown wavy hair, brown eyes, sizeable expressive head and compact adult anatomy. Keep dark forest green short sleeve polo shirt with cream buttons, light gray straight jeans, worn gray canvas sneakers, olive backpack on one shoulder, hand holding strap at chest and other arm relaxed. Keep exact pose, head/body ratio, body/leg length, same character size and alignment. Do not inherit lanky tall body or tiny head. Preserve crisp dark anime visual novel contours and soft textured cel shading. Exactly1024x1536 portrait, all hair and both entire shoes safely within canvas, clean transparent alpha outside silhouette. No background, glow, aura, haze, ground shadow, text, watermark.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1111931,
+          "opaque_pixels": 437599,
+          "solid_bbox": [
+            250,
+            10,
+            722,
+            1534
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_italo",
       "variant": "thinking",
       "asset": "game/images/characters/st_npc_italo/thinking.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/thinking.png",
-      "previous_sha256": "ffe6de390d757169b8de00107338959bcc591c3a71fb3cf41f92e07564402722",
-      "sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
+      "previous_sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+      "sha256": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e",
       "generator": "built-in image_gen",
-      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-145880e7-b44f-43c4-a1ff-577587deb0ea.png",
-      "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b9c3031e-3af3-4c59-abfc-effd355d926f.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
       "source_sha256": {
-        "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY the facial expression to thoughtful and mildly worried, inner eyebrows raised asymmetrically, a tiny questioning closed mouth, brown eyes glancing toward viewer's left. Preserve his same adult Brazilian 20-year-old identity, clean-shaven tan face, short tousled dark brown wavy hair and EXACT compact anatomy with sizeable head. Keep burgundy T-shirt with cream neck/cuffs, dark blue jeans, gray canvas shoes, olive backpack over shoulder, hand holding strap at chest and other arm relaxed. Keep the exact same stance, entire silhouette, head size, body/leg length, sprite placement and dark crisp outlined Brazilian anime visual novel style with soft textured cel shading. Exactly1024x1536 portrait, full hair and both shoes inside canvas with20px safe margin. Genuine transparent alpha background, no glow aura haze shadow or background. Do not make him taller or head smaller. No text or watermark.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1117638,
-        "opaque_pixels": 434373,
+        "transparent_pixels": 1113530,
+        "opaque_pixels": 435893,
         "solid_bbox": [
-          250,
-          11,
+          249,
+          12,
           721,
-          1533
+          1534
         ]
       },
-      "adopted": true
+      "adopted": true,
+      "previous_generation": {
+        "id": "st_npc_italo",
+        "variant": "thinking",
+        "asset": "game/images/characters/st_npc_italo/thinking.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_italo/thinking.png",
+        "previous_sha256": "ffe6de390d757169b8de00107338959bcc591c3a71fb3cf41f92e07564402722",
+        "sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+        "generator": "built-in image_gen",
+        "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-145880e7-b44f-43c4-a1ff-577587deb0ea.png",
+        "reference": "docs/arte/referencias-2026-11-10/st_npc_italo/thinking.png",
+        "source_sha256": {
+          "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
+        },
+        "prompt": "Use case: identity-preserve. Edit this EXACT full-body redesigned Ítalo game sprite. Change ONLY the facial expression to thoughtful and mildly worried, inner eyebrows raised asymmetrically, a tiny questioning closed mouth, brown eyes glancing toward viewer's left. Preserve his same adult Brazilian 20-year-old identity, clean-shaven tan face, short tousled dark brown wavy hair and EXACT compact anatomy with sizeable head. Keep burgundy T-shirt with cream neck/cuffs, dark blue jeans, gray canvas shoes, olive backpack over shoulder, hand holding strap at chest and other arm relaxed. Keep the exact same stance, entire silhouette, head size, body/leg length, sprite placement and dark crisp outlined Brazilian anime visual novel style with soft textured cel shading. Exactly1024x1536 portrait, full hair and both shoes inside canvas with20px safe margin. Genuine transparent alpha background, no glow aura haze shadow or background. Do not make him taller or head smaller. No text or watermark.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1117638,
+          "opaque_pixels": 434373,
+          "solid_bbox": [
+            250,
+            11,
+            721,
+            1533
+          ]
+        },
+        "adopted": true
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "neutral",
       "asset": "game/images/characters/st_npc_rayane/neutral.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
-      "previous_sha256": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png",
+      "previous_sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png",
-      "sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+      "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49c69140-6961-4b18-976d-4743f2a87658.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-1a7806dc-8f7e-4d82-98e7-2f9900cbf4a0.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png",
       "source_sha256": {
-        "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png": "1fb342528c1965cb5d01785658a858ba96c8006b6d8f3f925afc181b1a819e09"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+        "game/images/characters/developer_quality/positive.png": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
       },
-      "prompt": "Use case: identity-preserve. Edit target Image 1 is the exact adult woman Rayane full-body visual novel sprite. Change ONLY her skin color from the current tan complexion to clearly LIGHT / FAIR SKIN: natural light ivory-peach complexion, pale warm beige highlights with subtle rose undertones and gentle light warm shadow, visibly fair rather than tan or bronze. Apply this consistent fair skin to face, ears, neck, all exposed arms and hands and ankles. Preserve her EXACT face identity, face shape/features, brown eyes, neutral friendly closed-mouth expression, wavy DARK BLONDE shoulder-length bob with dark roots and honey/ash highlights, silver hoop earrings, athletic adult proportions, olive green sports T-shirt, navy joggers, white orange sneakers, cracked black phone at waist, other hand on hip. Keep same pose, line art, cel shading, character position and size, entire hair and both complete shoes. Exactly 1024x1536 portrait. Genuine TRANSPARENT alpha background outside character, clean narrow antialiased contour with no colored haze or halo, no glow, ground or shadow. Do not alter hair, expression, clothes, body shape, props or illustration style. No text or watermark.\n\nNext edit:\nUse case: background-extraction. Edit this exact fair-skinned dark-blonde full-body Rayane sprite. Preserve the entire character drawing exactly: same LIGHT ivory-peach FAIR skin, face, expression, brown eyes, dark blonde wavy hair, pose, all clothing, phone, proportions, shoes, sharp dark lines, shading and 1024x1536 canvas alignment. REMOVE EVERY background pixel outside the actual outlined woman. Remove the brown/green haze, broad glow and dark background near the silhouette and shoes; outside the woman must be real fully transparent alpha=0, including every canvas edge and corners. Only narrow antialiasing on the character contour. Keep full hair and both complete shoes within clear margins at least 8 pixels from every canvas edge. No floor, contact shadow, colored aura, gradient or background color. Do not crop or resize or redraw any character details.\n\nNext edit:\nUse case: background-extraction. Produce a clean transparent game sprite cutout of this exact character, remove all background. Keep her same fair ivory peach skin, dark blonde hair, neutral face, clothing, phone, pose, head/body proportions and artistic style. Character must fit safely inside exactly 1024x1536 canvas: shrink overall framing very slightly if needed to provide a generous completely EMPTY transparent border of at least 24 pixels below soles and above hair and at least 100 pixels at left and right. ALL pixels outside the actual character silhouette must be fully transparent, especially stray specks or residual pixels near edges. No glow, no haze, no floor, no shadow, no colored background, no borders. Full character from top of hair to bottom of complete shoes, crisp clean alpha contour.",
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Rayane neutral, the ONLY edit target. Images2/3 are visual-novel references ONLY for contour and shadow treatment, NEVER anatomy or identity. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, curves, hips, waist, arms, legs, body silhouette, hand positions and full-body pose. Preserve blonde wavy bob/dark roots, earrings, olive T-shirt, purple joggers, white/orange shoes, phone and all colors. Do not slim her, enlarge head, change limbs, outfit, pose, camera or framing. Change only overly heavy contour thickness, glossy highlights, grain and overly intricate shadows: use restrained clean dark linework and calm flat cel-shading consistent with references. Keep all existing geometry and expression. Native1024x1536 full-body PNG, complete feet and original margins. TRUE transparent alpha outside figure and in gaps; no glow, colored fringe, fog, floor/shadow, background, checkerboard or text. One sprite only.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1111133,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1111191,
+        "opaque_pixels": 435710,
         "solid_bbox": [
           272,
           47,
-          782,
-          1516
+          781,
+          1517
         ]
       },
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
       "intermediate_sha256": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "neutral",
+        "asset": "game/images/characters/st_npc_rayane/neutral.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/neutral.png",
+        "previous_sha256": "3a7c6b8af890b11d4bf310de85bb160c3cbc3f4e4199426ddbc0a57fea31a47f",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/neutral.png",
+        "sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-49c69140-6961-4b18-976d-4743f2a87658.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
+        "source_sha256": {
+          "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-489b47ba-7aca-4311-98ba-5ef947d62543.png": "1fb342528c1965cb5d01785658a858ba96c8006b6d8f3f925afc181b1a819e09"
+        },
+        "prompt": "Use case: identity-preserve. Edit target Image 1 is the exact adult woman Rayane full-body visual novel sprite. Change ONLY her skin color from the current tan complexion to clearly LIGHT / FAIR SKIN: natural light ivory-peach complexion, pale warm beige highlights with subtle rose undertones and gentle light warm shadow, visibly fair rather than tan or bronze. Apply this consistent fair skin to face, ears, neck, all exposed arms and hands and ankles. Preserve her EXACT face identity, face shape/features, brown eyes, neutral friendly closed-mouth expression, wavy DARK BLONDE shoulder-length bob with dark roots and honey/ash highlights, silver hoop earrings, athletic adult proportions, olive green sports T-shirt, navy joggers, white orange sneakers, cracked black phone at waist, other hand on hip. Keep same pose, line art, cel shading, character position and size, entire hair and both complete shoes. Exactly 1024x1536 portrait. Genuine TRANSPARENT alpha background outside character, clean narrow antialiased contour with no colored haze or halo, no glow, ground or shadow. Do not alter hair, expression, clothes, body shape, props or illustration style. No text or watermark.\n\nNext edit:\nUse case: background-extraction. Edit this exact fair-skinned dark-blonde full-body Rayane sprite. Preserve the entire character drawing exactly: same LIGHT ivory-peach FAIR skin, face, expression, brown eyes, dark blonde wavy hair, pose, all clothing, phone, proportions, shoes, sharp dark lines, shading and 1024x1536 canvas alignment. REMOVE EVERY background pixel outside the actual outlined woman. Remove the brown/green haze, broad glow and dark background near the silhouette and shoes; outside the woman must be real fully transparent alpha=0, including every canvas edge and corners. Only narrow antialiasing on the character contour. Keep full hair and both complete shoes within clear margins at least 8 pixels from every canvas edge. No floor, contact shadow, colored aura, gradient or background color. Do not crop or resize or redraw any character details.\n\nNext edit:\nUse case: background-extraction. Produce a clean transparent game sprite cutout of this exact character, remove all background. Keep her same fair ivory peach skin, dark blonde hair, neutral face, clothing, phone, pose, head/body proportions and artistic style. Character must fit safely inside exactly 1024x1536 canvas: shrink overall framing very slightly if needed to provide a generous completely EMPTY transparent border of at least 24 pixels below soles and above hair and at least 100 pixels at left and right. ALL pixels outside the actual character silhouette must be fully transparent, especially stray specks or residual pixels near edges. No glow, no haze, no floor, no shadow, no colored background, no borders. Full character from top of hair to bottom of complete shoes, crisp clean alpha contour.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1111133,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            272,
+            47,
+            782,
+            1516
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/neutral.png",
+        "intermediate_sha256": "039bce2502ff98dd8a7daf92d7fd0a14d20dedefa998f7e9816401b860f8b098",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "positive",
       "asset": "game/images/characters/st_npc_rayane/positive.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
-      "previous_sha256": "bb156c8649ac408b275bfb4989365ec49d5b0e7ae09be1a46759011942b0873d",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
+      "previous_sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/positive.png",
-      "sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+      "sha256": "fceda1876f0804da419ec4bc5171e26ca886fa5d5768a3719615e585208b4b66",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-58152adb-52ac-410d-98e4-c2e697392802.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-73283eb3-e60f-4c2e-94b8-ad20e9345336.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
       "source_sha256": {
-        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
-        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Input Image1 is edit target Rayane happy sprite. Image2 is supporting reference ONLY for accepted FAIR SKIN color and clean transparent framing. Change ONLY Image1 skin to the same LIGHT ivory-peach fair skin as Image2, natural pale warm beige highlights and subtle rose undertones; apply uniformly to face ears neck hands arms and ankles. Preserve Image1 EXACT happy open-mouth smile, upper teeth, eyes, face features, dark blonde wavy bob hair and silver hoops, olive T-shirt, navy joggers, white orange trainers, cracked phone, pose, hand on hip and adult anatomy. Same crisp dark lines and cel shading. Match Image2 safe framing, all hair to complete shoes comfortably inside exactly1024x1536 portrait canvas, at least24px empty transparent margin above hair/below shoes, at least100px side margins. Output genuine transparent alpha outside silhouette, no haze/glow/halo, stray background pixels, shadows or floor. No text watermark. Do not change face identity or clothing.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1091020,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1085443,
+        "opaque_pixels": 457057,
         "solid_bbox": [
-          265,
-          25,
-          794,
-          1527
+          263,
+          24,
+          793,
+          1526
         ]
       },
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
       "intermediate_sha256": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "positive",
+        "asset": "game/images/characters/st_npc_rayane/positive.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/positive.png",
+        "previous_sha256": "bb156c8649ac408b275bfb4989365ec49d5b0e7ae09be1a46759011942b0873d",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/positive.png",
+        "sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-58152adb-52ac-410d-98e4-c2e697392802.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
+        "source_sha256": {
+          "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+          "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        "prompt": "Use case: identity-preserve. Input Image1 is edit target Rayane happy sprite. Image2 is supporting reference ONLY for accepted FAIR SKIN color and clean transparent framing. Change ONLY Image1 skin to the same LIGHT ivory-peach fair skin as Image2, natural pale warm beige highlights and subtle rose undertones; apply uniformly to face ears neck hands arms and ankles. Preserve Image1 EXACT happy open-mouth smile, upper teeth, eyes, face features, dark blonde wavy bob hair and silver hoops, olive T-shirt, navy joggers, white orange trainers, cracked phone, pose, hand on hip and adult anatomy. Same crisp dark lines and cel shading. Match Image2 safe framing, all hair to complete shoes comfortably inside exactly1024x1536 portrait canvas, at least24px empty transparent margin above hair/below shoes, at least100px side margins. Output genuine transparent alpha outside silhouette, no haze/glow/halo, stray background pixels, shadows or floor. No text watermark. Do not change face identity or clothing.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1091020,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            265,
+            25,
+            794,
+            1527
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/positive.png",
+        "intermediate_sha256": "97abeb59036579fe7a43037dd130251d7b01fb80b7c63e997a6734a45b115051",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "retorno_neutral",
       "asset": "game/images/characters/st_npc_rayane/retorno_neutral.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
-      "previous_sha256": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
+      "previous_sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png",
-      "sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+      "sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-079ab2cd-8620-4a9c-8e8b-2c18cbb65b70.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-f7bd911f-a845-4fc7-a0ab-5e2ecf20e25d.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
       "source_sha256": {
-        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
-        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane neutral full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT neutral closed-mouth friendly expression and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: rayane, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1092159,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1086975,
+        "opaque_pixels": 463217,
         "solid_bbox": [
-          266,
-          26,
-          792,
+          264,
+          22,
+          791,
           1527
         ]
       },
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
       "intermediate_sha256": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "retorno_neutral",
+        "asset": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_neutral.png",
+        "previous_sha256": "afa69fa7e41ce57f0ea4be846a6ff2131231e5a3f0770e7c634c31abe9e45123",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_neutral.png",
+        "sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-079ab2cd-8620-4a9c-8e8b-2c18cbb65b70.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
+        "source_sha256": {
+          "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+          "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        "prompt": "Use case: identity-preserve. Image1 edit target: Rayane neutral full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT neutral closed-mouth friendly expression and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1092159,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            266,
+            26,
+            792,
+            1527
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_neutral.png",
+        "intermediate_sha256": "a203e57724d69b5e4fb7590ba1d24ee947392d88a89ac3f1c26b78017c17e780",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "retorno_positive",
       "asset": "game/images/characters/st_npc_rayane/retorno_positive.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
-      "previous_sha256": "b4f3bc4d094715aa5062b1ef888425d52862696ea427c709c71fdb49f9a81f32",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
+      "previous_sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_positive.png",
-      "sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+      "sha256": "5e7c5fa705d07cee3c40b4e109927f6633393d9996c00c51db733ae94beb79f8",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-4ce7bef7-819f-4a5c-97d8-483f593eb480.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-66f840de-bb3b-42e7-932c-cbe332d7ec96.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
       "source_sha256": {
-        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
-        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane happy full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT happy open-mouth smile with teeth and lifted cheeks and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1087144,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1081048,
+        "opaque_pixels": 468675,
         "solid_bbox": [
           264,
-          23,
+          20,
           792,
           1527
         ]
@@ -338,79 +667,195 @@
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
       "intermediate_sha256": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "retorno_positive",
+        "asset": "game/images/characters/st_npc_rayane/retorno_positive.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_positive.png",
+        "previous_sha256": "b4f3bc4d094715aa5062b1ef888425d52862696ea427c709c71fdb49f9a81f32",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_positive.png",
+        "sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-4ce7bef7-819f-4a5c-97d8-483f593eb480.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
+        "source_sha256": {
+          "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+          "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        "prompt": "Use case: identity-preserve. Image1 edit target: Rayane happy full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT happy open-mouth smile with teeth and lifted cheeks and facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1087144,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            264,
+            23,
+            792,
+            1527
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_positive.png",
+        "intermediate_sha256": "825daf1da780c361b2b67cf04de9e68f3b89e202ceee8d337a730ab9f3557b5c",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "retorno_thinking",
       "asset": "game/images/characters/st_npc_rayane/retorno_thinking.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
-      "previous_sha256": "2d315d2c491317d01c26223b0f9aa4d45058420d6a835bf78df2ef5961d7006b",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
+      "previous_sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_thinking.png",
-      "sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+      "sha256": "f91c3296ea64f43b427d973bed16be16d6279787d18bd447e47cbef0de5577fe",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-286139be-3960-4cf3-ad77-17033f9114ad.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-55027ca7-fde9-4ba5-861b-7b0e303c394c.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
       "source_sha256": {
-        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
-        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT thoughtful mildly worried expression, inner brows lifted, brown eyes looking slightly upward toward viewer left, asymmetric gently pressed lips and facial identity; same dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1090338,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1085041,
+        "opaque_pixels": 459493,
         "solid_bbox": [
-          266,
-          26,
-          792,
+          264,
+          25,
+          790,
           1527
         ]
       },
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
       "intermediate_sha256": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "retorno_thinking",
+        "asset": "game/images/characters/st_npc_rayane/retorno_thinking.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/retorno_thinking.png",
+        "previous_sha256": "2d315d2c491317d01c26223b0f9aa4d45058420d6a835bf78df2ef5961d7006b",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/retorno_thinking.png",
+        "sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-286139be-3960-4cf3-ad77-17033f9114ad.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
+        "source_sha256": {
+          "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+          "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite wearing orange jacket. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck hands and ankles. Preserve EXACT thoughtful mildly worried expression, inner brows lifted, brown eyes looking slightly upward toward viewer left, asymmetric gently pressed lips and facial identity; same dark blonde wavy shoulder-length bob, silver earrings. Keep burnt orange zip front tracksuit jacket with white piping open over off-white T-shirt, charcoal joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft textured cel shading. Exactly1024x1536 portrait, full hair and both complete shoes inside clear24px top/bottom margin. Output actual transparent alpha outside character, no stray opaque pixels, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, face features, outfit, body or props.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1090338,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            266,
+            26,
+            792,
+            1527
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/retorno_thinking.png",
+        "intermediate_sha256": "696232d4c7671e340f846932d3d349dbccdfdadf899d1b8035f8cb20c1a40e02",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     },
     {
       "id": "st_npc_rayane",
       "variant": "thinking",
       "asset": "game/images/characters/st_npc_rayane/thinking.png",
-      "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
-      "previous_sha256": "6b61b22e35519a279ab0b3062e6448fd6b6e8d4c6f8b9010b17f6b0d4a87ab62",
+      "previous_asset": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
+      "previous_sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
       "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/thinking.png",
-      "sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+      "sha256": "9f086a22290aa3a0dc0d94af76ea2bf9732c54f25d5e4fcda8f4f50c65de6f5f",
       "generator": "built-in image_gen",
-      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-620ba7d8-3e61-4437-a343-174cf2038654.png",
-      "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-e7f9fc25-0afc-4a16-b35d-cdab61e40b43.png",
+      "reference": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
       "source_sha256": {
-        "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
-        "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
       },
-      "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck exposed arms hands and ankles. Preserve exact thoughtful mildly worried expression, inner brows lifted, eyes glancing up toward viewer right, asymmetric closed lips; same facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep olive sports T-shirt, navy joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft cel shading. Exactly1024x1536 portrait, entire hair and both complete shoes inside clear margin of24px top/bottom. Output actual transparent alpha outside character, no stray opaque specks, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, identity, clothes, body or props.",
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
       "image": {
         "mode": "RGBA",
         "size": [
           1024,
           1536
         ],
-        "transparent_pixels": 1091293,
-        "opaque_pixels": 0,
+        "transparent_pixels": 1086249,
+        "opaque_pixels": 457247,
         "solid_bbox": [
-          265,
-          27,
-          794,
-          1527
+          262,
+          26,
+          796,
+          1526
         ]
       },
       "adopted": true,
       "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
       "intermediate_sha256": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
-      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+      "previous_generation": {
+        "id": "st_npc_rayane",
+        "variant": "thinking",
+        "asset": "game/images/characters/st_npc_rayane/thinking.png",
+        "previous_asset": "docs/arte/referencias-2026-11-10/st_npc_rayane/thinking.png",
+        "previous_sha256": "6b61b22e35519a279ab0b3062e6448fd6b6e8d4c6f8b9010b17f6b0d4a87ab62",
+        "study_asset": "docs/arte/referencias-2026-11-10/rayane-estudo/thinking.png",
+        "sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+        "generator": "built-in image_gen",
+        "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5eb-4b1d-7df1-8f6a-3eeaa79ce09c/exec-620ba7d8-3e61-4437-a343-174cf2038654.png",
+        "reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
+        "source_sha256": {
+          "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+          "game/images/characters/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d"
+        },
+        "prompt": "Use case: identity-preserve. Image1 edit target: Rayane thoughtful full-body sprite. Image2 supporting reference ONLY for accepted FAIR SKIN color. Change ONLY Image1 skin to same LIGHT ivory-peach FAIR skin as Image2, natural pale warm beige with subtle rose undertones, uniformly across face ears neck exposed arms hands and ankles. Preserve exact thoughtful mildly worried expression, inner brows lifted, eyes glancing up toward viewer right, asymmetric closed lips; same facial identity, brown eyes, dark blonde wavy shoulder-length bob, silver earrings. Keep olive sports T-shirt, navy joggers, white orange trainers, cracked black phone at waist, left hand on hip, adult athletic proportions and exact pose. Same crisp dark line art and soft cel shading. Exactly1024x1536 portrait, entire hair and both complete shoes inside clear margin of24px top/bottom. Output actual transparent alpha outside character, no stray opaque specks, no glow, halo, haze, background, floor or cast shadow. No text/watermark. Do not change hair, identity, clothes, body or props.",
+        "image": {
+          "mode": "RGBA",
+          "size": [
+            1024,
+            1536
+          ],
+          "transparent_pixels": 1091293,
+          "opaque_pixels": 0,
+          "solid_bbox": [
+            265,
+            27,
+            794,
+            1527
+          ]
+        },
+        "adopted": true,
+        "intermediate_reference": "docs/arte/referencias-rayane-pele-2026-11-10/st_npc_rayane/thinking.png",
+        "intermediate_sha256": "e5b32080853c0e5afc3d0e68b3c469d6402d0ba3301326d7d5a2680d6e4a455a",
+        "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+      },
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json",
+      "review": "Visual comparison with exact original plus actual Chromium light/dark composition (#faf8f2 / #18232f), full body at560-600px. No visible exterior halo. Identity, expression, pose, outfit, silhouette and approved proportions preserved; only contour, texture and shading harmonized."
     }
   ],
   "generation_history": [
@@ -479,8 +924,10 @@
         "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c545-08db-7203-8f19-f4154faf1506\\exec-9279de0d-2b9d-49aa-8a86-517495a0b9be.png": "7f51bd386c012478535e1267d1714377bb1141d88f194aa4686bae142cb931ea"
       },
       "generated_sha256": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -528,8 +975,10 @@
         "docs/arte/referencias-2026-11-10/st_npc_italo/retorno_neutral.png": "6aa1e71b4c0e83dc3a68eb60eacbbbd162f5c95caaac688962fae2aaed320d2a"
       },
       "generated_sha256": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -573,8 +1022,10 @@
         "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
       },
       "generated_sha256": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_italo",
@@ -588,8 +1039,10 @@
         "game/images/characters/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f"
       },
       "generated_sha256": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -618,8 +1071,10 @@
         "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
       },
       "generated_sha256": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_italo",
@@ -633,8 +1088,10 @@
         "game/images/characters/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad"
       },
       "generated_sha256": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
-      "adopted": true,
-      "status": "adotado"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -773,8 +1230,10 @@
       },
       "generated_sha256": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
       "generator": "built-in image_gen",
-      "adopted": true,
-      "status": "adotado: pele clara"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -791,8 +1250,10 @@
       },
       "generated_sha256": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
       "generator": "built-in image_gen",
-      "adopted": true,
-      "status": "adotado: pele clara"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -809,8 +1270,10 @@
       },
       "generated_sha256": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
       "generator": "built-in image_gen",
-      "adopted": true,
-      "status": "adotado: pele clara"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -827,8 +1290,10 @@
       },
       "generated_sha256": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
       "generator": "built-in image_gen",
-      "adopted": true,
-      "status": "adotado: pele clara"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -845,8 +1310,10 @@
       },
       "generated_sha256": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
       "generator": "built-in image_gen",
-      "adopted": true,
-      "status": "adotado: pele clara"
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     },
     {
       "id": "st_npc_rayane",
@@ -863,8 +1330,250 @@
       },
       "generated_sha256": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
       "generator": "built-in image_gen",
+      "adopted": false,
+      "status": "adotado antes; substituido pela harmonizacao atual",
+      "previous_adopted": true,
+      "superseded_by_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "neutral",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png",
+        "game/images/characters/developer_quality/positive.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/neutral.png": "83846599f48ae740e97344ab4d67457f7a1f922a5b053fccb45d5d98d68c858f",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+        "game/images/characters/developer_quality/positive.png": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+      },
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Italo neutral, the ONLY edit target. Images2/3 are references ONLY for clean 2D contour and cel-shadow treatment. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, adult slender body, silhouette, limb lengths, pose, hands, curly brown hair and framing. Preserve maroon cream-trimmed T-shirt, dark jeans, olive backpack, gray sneakers and every accessory/color. Do not enlarge head, make him younger/more muscular, change outfit/pose/face or imitate reference people. Change ONLY rendering: remove grain and realistic denim/skin/hair texture, simplify tiny shadow variations into clean flat 2D shapes, moderate contrast and contour to the references. All geometry remains unchanged. Native1024x1536 full-body PNG, complete shoes and original margins. TRUE transparent alpha outside figure and in arm/body gaps; no outer glow, halo, blur, floor/shadow, gradient, backdrop, checkerboard, text or extra props. One isolated sprite only.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-a2c5c255-7db7-4cff-b5ca-ed74c3be5981.png",
+      "generated_sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
       "adopted": true,
-      "status": "adotado: pele clara"
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "positive",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png",
+        "game/images/characters/st_npc_italo/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/positive.png": "e584331bfb5d83a0fbea6ac3c632d2adff09d32b3eb4c8a73dff3bb12a22d56c",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b1a2ccb4-ad69-44ee-b6a7-725b6e0e834f.png",
+      "generated_sha256": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_neutral",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png",
+        "game/images/characters/st_npc_italo/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_neutral.png": "2f5731fab19ecf5280ead3be7b1561b2d8656d93456adb8a1459eccd932ebaad",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: italo, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-4120a733-8f13-44af-8ea1-aab780cbea77.png",
+      "generated_sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_positive",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png",
+        "game/images/characters/st_npc_italo/retorno_neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_positive.png": "bf61157ee6402d368319e5a877a9e8cc12e85e4f5eb6040eabab5a89790eb35a",
+        "game/images/characters/st_npc_italo/retorno_neutral.png": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-de03e4a7-ee61-45a0-997b-4f5ac164fbff.png",
+      "generated_sha256": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "retorno_thinking",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png",
+        "game/images/characters/st_npc_italo/retorno_neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/retorno_thinking.png": "1ef1e7b2e45cf7320fea0862a0a3331d483b7f6bff17cf9494d7da81aac7e19b",
+        "game/images/characters/st_npc_italo/retorno_neutral.png": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-8aaed515-309d-4f25-ba10-4766e7df0331.png",
+      "generated_sha256": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_italo",
+      "variant": "thinking",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png",
+        "game/images/characters/st_npc_italo/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_italo/thinking.png": "29e89d70317853c16552f6edf2be36026d90afc27f4d2f992ea9efe47917da55",
+        "game/images/characters/st_npc_italo/neutral.png": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: italo thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-b9c3031e-3af3-4c59-abfc-effd355d926f.png",
+      "generated_sha256": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "neutral",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png",
+        "game/images/characters/developer_quality/positive.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/neutral.png": "835eaff4b22d3b0e81c5867edd92234c0b86cb038ea0b312c07adf852aef340d",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+        "game/images/characters/developer_quality/positive.png": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+      },
+      "prompt": "Use case: identity-preserve, strictly rendering-only edit. Image1 is Rayane neutral, the ONLY edit target. Images2/3 are visual-novel references ONLY for contour and shadow treatment, NEVER anatomy or identity. PROPORTIONS LOCKED: preserve exactly Image1's head size, face, eyes, expression, curves, hips, waist, arms, legs, body silhouette, hand positions and full-body pose. Preserve blonde wavy bob/dark roots, earrings, olive T-shirt, purple joggers, white/orange shoes, phone and all colors. Do not slim her, enlarge head, change limbs, outfit, pose, camera or framing. Change only overly heavy contour thickness, glossy highlights, grain and overly intricate shadows: use restrained clean dark linework and calm flat cel-shading consistent with references. Keep all existing geometry and expression. Native1024x1536 full-body PNG, complete feet and original margins. TRUE transparent alpha outside figure and in gaps; no glow, colored fringe, fog, floor/shadow, background, checkerboard or text. One sprite only.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-1a7806dc-8f7e-4d82-98e7-2f9900cbf4a0.png",
+      "generated_sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "positive",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png",
+        "game/images/characters/st_npc_rayane/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/positive.png": "59795424eb5dfa6f45b179f9662e68f9c1d332d5a3e0b3579981911fd5d55a37",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane positive. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-73283eb3-e60f-4c2e-94b8-ad20e9345336.png",
+      "generated_sha256": "fceda1876f0804da419ec4bc5171e26ca886fa5d5768a3719615e585208b4b66",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_neutral",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png",
+        "game/images/characters/st_npc_rayane/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_neutral.png": "f557a56ab4ef7a744650da69e47ea33e99cd48e3e80d35aaf3042e252ee60ded",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserving rendering-only edit. Image1 is the ONLY edit target: rayane, RETURN outfit, neutral expression. Image2 shows the SAME person with already approved clean rendering, reference ONLY for linework and simplified shading; DO NOT copy its different outfit. Image3 is ONLY general VN rendering reference. EXACTLY preserve image1 face identity, neutral expression, head size/head-to-body ratio, body proportions, curves, silhouette, pose, hands, clothing shape and colors, accessories, full-body placement. All geometry is LOCKED, especially Rayane and Italo. Joana keeps blue denim overshirt/cream top/brown wide pants/cream bag, Rayane keeps orange jacket/cream top/dark joggers, Italo keeps green polo/light gray trousers/olive backpack. Only edit the target person in image1. Change ONLY rendering: remove fine skin/fabric/hair grain and complex realistic texture; clean flat cel-shadows, fewer restrained highlights, controlled thin dark contour. No slimming, no head enlargement, no costume replacement. Retain original1024x1536 framing, complete hair/shoes and margins. Genuine transparent alpha outside figure and gaps. No background, glow, halo, gradient fog, floor, text, checkerboard or additional props. One isolated sprite.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-f7bd911f-a845-4fc7-a0ab-5e2ecf20e25d.png",
+      "generated_sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_positive",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_positive.png": "8ac2cf9a2416c11c06727fe84610319b628af174fc0c5d9809b3b5d215b5fc9f",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_positive, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact cheerful open-mouth smile, eyes, eyebrows and head angle of image1. Do NOT replace with neutral expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-66f840de-bb3b-42e7-932c-cbe332d7ec96.png",
+      "generated_sha256": "5e7c5fa705d07cee3c40b4e109927f6633393d9996c00c51db733ae94beb79f8",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "retorno_thinking",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/retorno_thinking.png": "61eb8a654b018733225309d7d0bc57ef9c7b4dc7568c8a0141306cefc2c4a565",
+        "game/images/characters/st_npc_rayane/retorno_neutral.png": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane retorno_thinking, original RETURN outfit. Image2 is the approved cleaned RETURN neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite. Preserve the RETURN outfit exclusively from image1: Joana blue denim overshirt with cream top and brown wide trousers; Rayane orange zip jacket, cream top, dark joggers; Italo green polo and light gray trousers. Keep each outfit, including original seam lines, jewelry, phone/bag/backpack, and original worried expression or cheerful smile. The second image is only the rendering reference and must NOT neutralize the target expression.",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c5ea-bacf-7602-9303-b8a24c45b7fd\\exec-55027ca7-fde9-4ba5-861b-7b0e303c394c.png",
+      "generated_sha256": "f91c3296ea64f43b427d973bed16be16d6279787d18bd447e47cbef0de5577fe",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
+    },
+    {
+      "id": "st_npc_rayane",
+      "variant": "thinking",
+      "refs": [
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png",
+        "game/images/characters/st_npc_rayane/neutral.png",
+        "game/images/characters/developer_requirements/neutral.png"
+      ],
+      "reference_sha256": {
+        "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/st_npc_rayane/thinking.png": "acf5f4ad6f6e512ddedb7e7116fc4c309e6a65cb680d834be20990f7c2c63bc3",
+        "game/images/characters/st_npc_rayane/neutral.png": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+        "game/images/characters/developer_requirements/neutral.png": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+      },
+      "prompt": "Use case: identity-preserve rendering-only edit. Image1 is the ONLY edit target: rayane thinking. Image2 is the approved cleaned neutral of the SAME person, reference ONLY for linework, flat colors and shadow finish. Image3 is general VN rendering reference, NEVER identity/anatomy. Preserve the exact thoughtful/worried eyes, eyebrows, head tilt and closed mouth of image1. Do NOT neutralize the expression. TRACE/PRESERVE Image1's geometry exactly: face identity, head size, head-to-body ratio, body/curves/silhouette, limb lengths, hands, outfit, accessories, every color, pose, placement and complete full-body framing. Proportions are LOCKED, especially for Rayane and Italo. Change ONLY rendering to match image2: remove grain and naturalistic texture, simplify tiny tone variations into clean flat cel-shadows, restrain glossy highlights and overly heavy outlines. Do not slim, muscularize, enlarge head, change clothes, pose or expression. Do not copy neutral face/pose from image2. Original1024x1536 canvas, shoes and hair entirely in frame with original margins. TRUE transparent alpha everywhere outside the figure and in gaps, no exterior halo/glow/gradient/fog/floor/shadow/checkerboard/backdrop/text. One isolated sprite.",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1c5ea-bacf-7602-9303-b8a24c45b7fd/exec-e7f9fc25-0afc-4a16-b35d-cdab61e40b43.png",
+      "generated_sha256": "9f086a22290aa3a0dc0d94af76ea2bf9732c54f25d5e4fcda8f4f50c65de6f5f",
+      "adopted": true,
+      "status": "harmonizacao atual aprovada",
+      "source_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/manifest.json"
     }
   ],
   "study_assets": [
@@ -1068,5 +1777,6 @@
       "decision": "Redesenho proporcional anterior mantido sem novas alterações."
     }
   },
-  "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json"
+  "intermediate_manifest": "docs/arte/referencias-rayane-pele-2026-11-10/proveniencia-anterior.json",
+  "previous_manifest": "docs/arte/harmonizacao-elenco-b-2026-11-10/originais/rayane-italo-revisao-2026-11-10.json"
 }

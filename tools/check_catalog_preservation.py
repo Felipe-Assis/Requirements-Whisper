@@ -147,19 +147,26 @@ def check_repository(repo):
 
     reviewed_sources = {}
     source_reviews = contract.get("reviewed_source_changes", {})
+    asset_reviews = contract.get("reviewed_asset_changes", {})
+    if not isinstance(asset_reviews, dict):
+        finding("contract.review_invalid", CONTRACT, "As revisões de arte precisam ser um objeto por caminho.")
+        asset_reviews = {}
     if not isinstance(source_reviews, dict):
         finding("contract.review_invalid", CONTRACT, "As revisões de fonte precisam ser um objeto por caminho.")
         source_reviews = {}
-    for relative, review in source_reviews.items():
+    for relative, review in {**source_reviews, **asset_reviews}.items():
         checked += 1
         try:
-            if relative not in contract["source_files"] or not isinstance(review, dict):
+            allowed = contract["assets"] if relative in asset_reviews else contract["source_files"]
+            if relative not in allowed or not isinstance(review, dict):
                 raise ValueError("Fonte fora do contrato.")
             for field in ("original_sha256", "reviewed_sha256"):
                 if not isinstance(review.get(field), str) or not re.fullmatch(r"[0-9a-f]{64}", review[field]):
                     raise ValueError("Hash inválido.")
             if review["original_sha256"] == review["reviewed_sha256"]:
                 raise ValueError("A revisão precisa registrar uma mudança.")
+            if relative in asset_reviews and review["original_sha256"] != contract["assets"][relative]:
+                raise ValueError("O hash original da arte deve corresponder ao contrato histórico.")
             if not isinstance(review.get("justification"), str) or not review["justification"].strip():
                 raise ValueError("Justificativa ausente.")
             document = review.get("review_document")
@@ -232,7 +239,7 @@ def check_repository(repo):
         except (OSError, ValueError):
             finding("asset.missing", relative, "Asset do catálogo ausente ou ilegível.")
             continue
-        if hashes[relative] != expected:
+        if hashes[relative] != expected and relative not in reviewed_sources:
             finding("asset.drift", relative, "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.", "review")
 
     for relative, expected in contract["documents"].items():

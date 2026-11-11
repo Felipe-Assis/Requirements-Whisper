@@ -1,0 +1,512 @@
+{
+  "date": "2026-11-10",
+  "status": "arte_revisada_referencias_preservadas",
+  "authorization": "referência pessoal fornecida pelo usuário",
+  "revision": "17 sprites de corpo inteiro revisados; retrato preservado. Rosto, cinco roupas e expressões mantidos; cintura menos estreita, quadril e busto discretamente mais cheios.",
+  "previous_manifest": "docs/arte/referencias-2026-11-10/joice/proveniencia-original.json",
+  "assets": [
+    {
+      "id": "joice",
+      "attr": "campus_caring",
+      "asset": "game/images/characters/joice/campus_caring.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/campus_caring.png",
+      "previous_sha256": "4c5763e1f2c14082c7475a34c2aeae9746ac044cea0e3f1ab119f6c18797dd9a",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/campus_caring.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-7ccae864-079c-4421-9fe1-f4600656dce1.png",
+      "prompt": "Edit reference1 Joice adult illustrated sprite. Keep EXACT face, expression, hair, hands, pose, outfit, accessories, book, shoes, and 1024x1536 full body framing of reference1. Reference2 is the same woman with approved revised body proportions: match that slightly wider natural waist, gently fuller hips and bust under opaque clothing, no extreme curves, no sexualized styling. Change only proportions of torso/hips to match reference2; do not copy its neutral expression, retain reference1 expression/gesture. Same warm detailed 2D cel shading. Genuine transparent background, no black field, color glow, halo, floor, shadows or scene. Full hair and feet within image.",
+      "sha256": "6380928dc4b9f1994abae1aad63f670e6017035d2c81bc9022c27d581e436120",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1115448,
+        "alpha_above_239": 432559
+      },
+      "runtime_attribute": "joice campus_caring",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_laugh",
+      "asset": "game/images/characters/joice/campus_laugh.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/campus_laugh.png",
+      "previous_sha256": "986c366110c966a72deb1e16e0ba5f3f8c7f5a86fb9ebf68998e85b97beba658",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/campus_laugh.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-ec58d7fb-32e6-4a30-a5b7-342de68a517c.png",
+      "prompt": "Edit reference1 Joice adult illustrated sprite. Keep EXACT face, expression, hair, hands, pose, outfit, accessories, book, shoes, and 1024x1536 full body framing of reference1. Reference2 is the same woman with approved revised body proportions: match that slightly wider natural waist, gently fuller hips and bust under opaque clothing, no extreme curves, no sexualized styling. Change only proportions of torso/hips to match reference2; do not copy its neutral expression, retain reference1 expression/gesture. Same warm detailed 2D cel shading. Genuine transparent background, no black field, color glow, halo, floor, shadows or scene. Full hair and feet within image.",
+      "sha256": "dd4957e337a237891461a09bc56d0b89eb3dd2c958ece585dc5c602ddc13ad8d",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1120945,
+        "alpha_above_239": 422678
+      },
+      "runtime_attribute": "joice campus_laugh",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_neutral",
+      "asset": "game/images/characters/joice/campus_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/campus_neutral.png",
+      "previous_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/campus_neutral.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-e232e3fc-53d4-48e6-9c59-af9a22fb95a6.png",
+      "prompt": "Edit the provided illustrated ADULT woman Joice character sprite for a Brazilian visual novel. Keep her exact recognizable face, smile, eyes, eyebrows, abundant dark curls, skin tone, hands, relaxed pose, outfit, jacket, brown top, pendant, earrings, green sketchbook, jeans, sneakers and rendering style. Change ONLY body proportions subtly: a less pinched, slightly wider natural waist, slightly fuller hips and bust underneath the same fully opaque modest clothing; balanced everyday adult anatomy, not exaggerated hourglass and not sexualized. Keep her head size, limb lengths, height, full body margins and 1024x1536 portrait framing. Detailed warm hand-drawn 2D cel-shaded sprite matching original. Genuine transparent background with absolutely no glow, black field, halo, floor, shadow or scenery. Hair and shoes entirely in frame. Preserve garment design and textures; no text or extra items.",
+      "sha256": "4f51571f527a06e09152d29cc62c42c9c3f04c9db2a57786ff3ebe569174121c",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1106833,
+        "alpha_above_239": 437388
+      },
+      "runtime_attribute": "joice campus_neutral",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_positive",
+      "asset": "game/images/characters/joice/campus_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/campus_positive.png",
+      "previous_sha256": "4dd4d296f9c380cbad34bc90b2e99c504fb469de68f385e4c7051efbcc11454c",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/campus_positive.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-35fd15dd-f409-43f5-964a-5f553fafe0f8.png",
+      "prompt": "Edit reference1 Joice adult illustrated sprite. Keep EXACT face, expression, hair, hands, pose, outfit, accessories, book, shoes, and 1024x1536 full body framing of reference1. Reference2 is the same woman with approved revised body proportions: match that slightly wider natural waist, gently fuller hips and bust under opaque clothing, no extreme curves, no sexualized styling. Change only proportions of torso/hips to match reference2; do not copy its neutral expression, retain reference1 expression/gesture. Same warm detailed 2D cel shading. Genuine transparent background, no black field, color glow, halo, floor, shadows or scene. Full hair and feet within image.",
+      "sha256": "da9fa9e40f000ad78539e58705d958ad9da579e8593e1ea6eef83b6f4732fdba",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1122940,
+        "alpha_above_239": 424708
+      },
+      "runtime_attribute": "joice campus_positive",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "campus_thinking",
+      "asset": "game/images/characters/joice/campus_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/campus_thinking.png",
+      "previous_sha256": "859aac87a8c2f7bf55365c6f5a346aa1fc7c6d27741f2c283f8d50752e39fcd0",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/campus_thinking.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-c01c5149-f1fd-4ae6-98d9-f19f560f4a6e.png",
+      "prompt": "Edit reference1 Joice adult illustrated sprite. Keep EXACT face, expression, hair, hands, pose, outfit, accessories, book, shoes, and 1024x1536 full body framing of reference1. Reference2 is the same woman with approved revised body proportions: match that slightly wider natural waist, gently fuller hips and bust under opaque clothing, no extreme curves, no sexualized styling. Change only proportions of torso/hips to match reference2; do not copy its neutral expression, retain reference1 expression/gesture. Same warm detailed 2D cel shading. Genuine transparent background, no black field, color glow, halo, floor, shadows or scene. Full hair and feet within image.",
+      "sha256": "7134f87a4022ce26c2d015ca97bcaf3671e8817b0d7849c27962f87926e07c82",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1119233,
+        "alpha_above_239": 418841
+      },
+      "runtime_attribute": "joice campus_thinking",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_neutral",
+      "asset": "game/images/characters/joice/casa_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/casa_neutral.png",
+      "previous_sha256": "eae9721d554653607b0d9ff23a7a8a00ffabd3c373c8c0faf5348048065237e6",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/casa_neutral.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-5a94a421-ad24-4cec-802c-51bdc8c62bab.png",
+      "prompt": "Edit reference1: the illustrated adult Joice in her casa outfit. Keep her exact face, hairstyle, expression, outfit cut/design/colors, accessories, posture and hands. Reference2 shows SAME woman with approved subtly fuller natural build: match its less narrow waist and gently fuller hips/bust, dressed exactly as reference1. This is a restrained body-proportion consistency correction, no exaggeration, no sexualization, no new outfit or person. Match reference1 clean detailed warm 2D cel shading. Full head-to-toe 1024x1536 portrait framing, original height and limb lengths, complete hair and feet. True transparent background without colored glow, black backdrop, vignette, scenery or shadows; retain alpha.",
+      "sha256": "9c7f963ebf24ef7142af8dcedf05809689d5768511e5e846ebc4446d531dbdd9",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1088821,
+        "alpha_above_239": 452061
+      },
+      "runtime_attribute": "joice casa_neutral",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_positive",
+      "asset": "game/images/characters/joice/casa_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/casa_positive.png",
+      "previous_sha256": "fd7a8402f36e117c43060b2e746bc1b45ecc93b30e8b82fa577ce100a51560a8",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/casa_positive.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-f3ef34fd-7e54-4cb5-a85e-ffef7b52f634.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "a56d2469afa4c01cea6c7df0e5b90e23bd6e90b76ebf198e4f7a7b9fbe5b2f6d",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1087585,
+        "alpha_above_239": 457547
+      },
+      "runtime_attribute": "joice casa_positive",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "casa_thinking",
+      "asset": "game/images/characters/joice/casa_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/casa_thinking.png",
+      "previous_sha256": "1ea0dffb14134036482bb5e6b16de3bd8d9f5111fc9370dbdb91a663d4a5a7b8",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/casa_thinking.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-94294886-7e2c-448a-b61b-a149afa3b11f.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "9eb27b2945b850a888ae1d6bc59db0c6782ad249e8638b99a6832b120e693753",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1095597,
+        "alpha_above_239": 452381
+      },
+      "runtime_attribute": "joice casa_thinking",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_neutral",
+      "asset": "game/images/characters/joice/celebracao_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_neutral.png",
+      "previous_sha256": "5e34e90d4f1d170fa793c738350283eb40a90ad924d97e97575d759c7778c0f5",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_neutral.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-22a2acc3-2d9d-4556-af03-0808a136607c.png",
+      "prompt": "Edit reference1: the illustrated adult Joice in her celebracao outfit. Keep her exact face, hairstyle, expression, outfit cut/design/colors, accessories, posture and hands. Reference2 shows SAME woman with approved subtly fuller natural build: match its less narrow waist and gently fuller hips/bust, dressed exactly as reference1. This is a restrained body-proportion consistency correction, no exaggeration, no sexualization, no new outfit or person. Match reference1 clean detailed warm 2D cel shading. Full head-to-toe 1024x1536 portrait framing, original height and limb lengths, complete hair and feet. True transparent background without colored glow, black backdrop, vignette, scenery or shadows; retain alpha.",
+      "sha256": "b7f9b1110ebf4ebab2ae2cd7b343fbee98195cb7b00fb46347cdbd210e55c517",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1057610,
+        "alpha_above_239": 493113
+      },
+      "runtime_attribute": "joice celebracao_neutral",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_positive",
+      "asset": "game/images/characters/joice/celebracao_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_positive.png",
+      "previous_sha256": "c654d8b10b08bbe2b8b4fc0cd4879cad2865bdbbd5f26437a73bfd97a12e4b60",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_positive.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-11625684-8d67-499b-b995-c4eed3e6547a.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "49312fe6d5fa438c495bf494be8504eca4ace1a1b140de251de160ef675fdb07",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1046404,
+        "alpha_above_239": 504057
+      },
+      "runtime_attribute": "joice celebracao_positive",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "celebracao_thinking",
+      "asset": "game/images/characters/joice/celebracao_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_thinking.png",
+      "previous_sha256": "b84bc45b29cbdfa71a4c2c5dff284af559041dee2fe097d9eafbd396efd6c1d3",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/celebracao_thinking.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-89dc14dd-57f7-418b-960c-431724ce7dcc.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "f93608e05fcd43a97f193503a4834030cf78601a6630f4e17c867bd577ae759e",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1058533,
+        "alpha_above_239": 493542
+      },
+      "runtime_attribute": "joice celebracao_thinking",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_neutral",
+      "asset": "game/images/characters/joice/chuva_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_neutral.png",
+      "previous_sha256": "36744dad80791b8608e9dad4237ab395bb1de1871eb78e4e3a3b839dce5fddce",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_neutral.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-c46d7999-be5c-4424-b42f-a4dc128068e6.png",
+      "prompt": "Edit reference1: the illustrated adult Joice in her chuva outfit. Keep her exact face, hairstyle, expression, outfit cut/design/colors, accessories, posture and hands. Reference2 shows SAME woman with approved subtly fuller natural build: match its less narrow waist and gently fuller hips/bust, dressed exactly as reference1. This is a restrained body-proportion consistency correction, no exaggeration, no sexualization, no new outfit or person. Match reference1 clean detailed warm 2D cel shading. Full head-to-toe 1024x1536 portrait framing, original height and limb lengths, complete hair and feet. True transparent background without colored glow, black backdrop, vignette, scenery or shadows; retain alpha.",
+      "sha256": "8eb1ba9c646c84ac283f80d85234d3405ad6cf56f3d2bffa1f8fc710864d69cd",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1066755,
+        "alpha_above_239": 469455
+      },
+      "runtime_attribute": "joice chuva_neutral",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_positive",
+      "asset": "game/images/characters/joice/chuva_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_positive.png",
+      "previous_sha256": "1acf9728261fd6cbdcbc3ada55b06242d0cbf3f23cd5d719a96934fb25294af6",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_positive.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-67c3c2e3-9e23-4916-a984-da1c8f0753e6.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "4d40a995f54b3cd1923d1b20f8d0dee826b21426c127a4c523829379f8f7545b",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1062696,
+        "alpha_above_239": 471090
+      },
+      "runtime_attribute": "joice chuva_positive",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "chuva_thinking",
+      "asset": "game/images/characters/joice/chuva_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_thinking.png",
+      "previous_sha256": "ee42097c2832a86b98e914392c4d2c7a1abe89e189ed7d9ff7a05ec96df8488f",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/chuva_thinking.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-b7bb4ab4-b1e5-4a4d-8137-59a7f472ee75.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "1b9e2b6d662f6a95f72af84170c93a87e02d57230ca0f850289a2a25b8ec88bc",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1077076,
+        "alpha_above_239": 461226
+      },
+      "runtime_attribute": "joice chuva_thinking",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_neutral",
+      "asset": "game/images/characters/joice/passeio_neutral.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_neutral.png",
+      "previous_sha256": "2eac0462de1bce7a77995a345e267421968844ddb7a5ecaf89727c6816e5233c",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_neutral.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1becc-0f40-7151-9f0a-a2b044f2d1c3\\exec-0d482032-7e10-42b3-8a2b-c7113a42de0a.png",
+      "prompt": "Edit reference1: the illustrated adult Joice in her passeio outfit. Keep her exact face, hairstyle, expression, outfit cut/design/colors, accessories, posture and hands. Reference2 shows SAME woman with approved subtly fuller natural build: match its less narrow waist and gently fuller hips/bust, dressed exactly as reference1. This is a restrained body-proportion consistency correction, no exaggeration, no sexualization, no new outfit or person. Match reference1 clean detailed warm 2D cel shading. Full head-to-toe 1024x1536 portrait framing, original height and limb lengths, complete hair and feet. True transparent background without colored glow, black backdrop, vignette, scenery or shadows; retain alpha.",
+      "sha256": "67e07bccd40375683aefe57181bb2f9c03c088db1d94ef2514af2b1924a105cc",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1053988,
+        "alpha_above_239": 493270
+      },
+      "runtime_attribute": "joice passeio_neutral",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_positive",
+      "asset": "game/images/characters/joice/passeio_positive.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_positive.png",
+      "previous_sha256": "91486ade561c55e4495d035fc9a16956a1fc5cac62f87460412503add2f2da23",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_positive.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-93aee85a-2725-4485-b01e-0d099221beb2.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "eb6022e28d1a490353581af5d4f42b8a402436bc52c45fea9ad461905a7fb868",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1052235,
+        "alpha_above_239": 492411
+      },
+      "runtime_attribute": "joice passeio_positive",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "passeio_thinking",
+      "asset": "game/images/characters/joice/passeio_thinking.png",
+      "previous_asset": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_thinking.png",
+      "previous_sha256": "9c01ba44247b625c54edd0772dffa7f6b608d67bca093732e80a0502be4783fc",
+      "reference": "docs/arte/referencias-2026-11-10/joice/sprites/passeio_thinking.png",
+      "generator": "built-in image_gen",
+      "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-eb67538c-5721-4bad-abdf-fa1ad04b6963.png",
+      "prompt": "Edit reference1 adult Joice sprite preserving EXACT expression and gesture, facial likeness, hairstyle, clothing, colors, accessories and props. Reference2 is the same outfit with approved revised proportions; match its less pinched, wider natural waist and subtly fuller hips and bust beneath the opaque clothes. Keep reference1 face/expression/pose, not reference2 neutral expression. Keep height/head scale and limb lengths stable. Full head-to-toe 1024x1536, feet/hair entirely in frame. Same detailed warm hand-drawn 2D cel-shading; modest everyday character, no exaggerated curves or sexualization. Genuine transparent background; no glow, vignette, floor, shadow, backdrop or added objects.",
+      "sha256": "9957daa5e41fd91dd94edc257050a1a6d8c460000fb1d81ddb463db612cdc1cb",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha_range": [
+          0,
+          254
+        ],
+        "transparent_pixels": 1068566,
+        "alpha_above_239": 478934
+      },
+      "runtime_attribute": "joice passeio_thinking",
+      "kind": "sprite",
+      "review": "Rosto, expressão, figurino, mãos e pés inspecionados; proporções ajustadas sem reescalar ou recortar o PNG. Referência anterior preservada."
+    },
+    {
+      "id": "joice",
+      "attr": "portrait",
+      "asset": "game/images/characters/joice/portrait.png",
+      "reference": "game/images/characters/joice/campus_neutral.png",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1c1ef-c617-74e3-b35e-162dda9ef6f1\\exec-092dbe82-dc74-43bb-b8ab-c00e357acc3e.png",
+      "prompt": "Use case: identity-preserve. Edit reference image 1, the approved Joice sprite, into ONE professional 2D visual-novel character asset for Requirements Whisper. Create a head-and-shoulders contact portrait of the EXACT SAME illustrated adult woman Joice. Keep exact campus outfit visible at shoulders: cocoa high-neck knit, charcoal denim jacket, silver hoops, small heart pendant. Frame head with abundant long defined black curls, recognizable warm medium skin, thick arched brows, almond brown eyes, elegant small nose and full smiling lips exactly as reference. Warm friendly gentle smile, open eyes, gaze toward viewer. Square 1024x1024 composition, whole crown of curls and shoulders inside frame. Transparent background. No frame, badge, caption or circle crop. Preserve EXACT illustrated identity: face proportions, age, warm medium skin tone, almond brown eyes with eyeliner, thick arched brows, elegant small nose, full lips, overall body proportions. Match the reference clean detailed hand-drawn animation linework, warm soft cel shading and lightly textured fabrics. No photorealism, no new person, no identity mixing. Square head-and-shoulders portrait. Genuine transparent background, clean alpha edges, no glow or fringe, no floor or shadow, no scenery, no logos, no readable text, no UI, no extra people. Do not infer or depict any real biography or real location from personal references.",
+      "generator": "built-in image_gen",
+      "sha256": "a1c5e9c31440bbda89555e2e930df5019d3967c69674845906222ae5a5d75c09",
+      "reference_sha256": "69ab484ba4e53b18b845260250b2dd81ee173ad4c2ad345624d38233b4d27f9f",
+      "format": {
+        "mode": "RGBA",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_range": [
+          0,
+          255
+        ],
+        "transparent_pixels": 523620,
+        "alpha_above_239": 1012977
+      },
+      "runtime_attribute": "joice portrait",
+      "kind": "portrait",
+      "review": "Rosto, cachos, roupa, acessórios, mãos e pés conferidos; alpha preservado sem edição posterior."
+    }
+  ]
+}
