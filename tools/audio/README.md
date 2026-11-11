@@ -67,3 +67,26 @@ Se o processo encerrar, preserve os arquivos completos e repita o comando. A exp
 A masterização valida os arquivos em staging antes da troca e registra a operação em `.mastering` na pasta de produção. Se houver interrupção entre a troca e o metadado, a próxima execução conclui a operação. Preserve o journal e os stagings até a recuperação. Um arquivo alterado fora da produção interrompe essa recuperação. Para bancos vocais, trocar a referência escolhida torna as tomadas da referência anterior pendentes de geração; o hash da referência faz parte da conferência de retomada.
 
 `verificacao.json` informa contagem gerada e prevista e falhas técnicas. Não comprova que a fala corresponde ao texto, que um ruído representa o objeto correto, que a emenda musical é boa ou que um gatilho do jogo funciona. Esses pontos são conferidos na audição e, após aprovação, no motor. Nenhum serviço precisa rodar durante o jogo.
+
+## Revisão do fluxo, complementos e mix
+
+Consulte `docs/design/audio-revisao-fluxo.md` e o CSV de inserções antes de integrar. Os complementos ficam em uma subpasta própria; não sobrescrevem as 528 tomadas originais. `audio-complementos-jobs.json` contém gerações por modelo; `audio-ajustes-mix.json` contém somente derivações CPU. `audio-revisao-entrega.json` reúne ambos para a conferência completa, pois compartilham a mesma pasta de saída.
+
+No diretório deste projeto, depois de carregar `X:\audio-local\ambiente.ps1`:
+
+```powershell
+# Retomar somente as gerações pendentes. Um modelo por vez na GPU.
+& 'X:\audio-local\repos\ACE-Step-1.5\.venv\Scripts\python.exe' tools/audio/produce.py --plan docs/design/audio-complementos-jobs.json --kind music --limit 2
+& 'X:\audio-local\repos\stable-audio-3\.venv\Scripts\python.exe' tools/audio/produce.py --plan docs/design/audio-complementos-jobs.json --kind ambience
+& 'X:\audio-local\repos\stable-audio-3\.venv\Scripts\python.exe' tools/audio/produce.py --plan docs/design/audio-complementos-jobs.json --kind sfx
+
+# Derivações e masterização devem rodar em sequência na mesma pasta.
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/review_mix.py
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/master_assets.py --root 'X:\audio-local\producao\requirements-whisper-20261111\revisao-fluxo-20261111'
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/preview_mix.py
+& 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' tools/audio/check_assets.py --plan docs/design/audio-revisao-entrega.json --require-complete
+```
+
+As receitas registram hashes das fontes; fonte musical alterada interrompe a retomada antes de carregar o modelo. Mudar a referência ou os parâmetros de um cover torna a tomada pendente. Para comparar artisticamente duas receitas, prefira outro ID/caminho. Nas alternativas de EQ, `raw` preserva a fonte sem filtro; o corte é aplicado antes de emenda/loudness. A retomada verifica a receita para não filtrar novamente. Nos recortes de UI, `raw` já é o gesto extraído; a fonte completa permanece no pacote original.
+
+Os alvos de loudness e cortes por arquivo ficam nos planos. Pico tem prioridade sobre LUFS; UI muito curta usa ajuste por pico. A prévia de 38 segundos é uma demonstração fora do jogo. Aprovação artística e funcionamento no motor permanecem etapas distintas.

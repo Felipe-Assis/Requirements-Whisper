@@ -1,0 +1,12 @@
+{
+  "rows": 595,
+  "static_story_scenes": 150,
+  "dynamic_story_scenes": 3,
+  "legacy_play_statements": 177,
+  "voice_candidates": 4,
+  "central_hooks": 16,
+  "favors": 14,
+  "favor_stages": 49,
+  "missing_assets": [],
+  "note": "Static candidates, not a reachability proof. Rows on scene changes and old play statements are alternatives, not additive playback."
+}

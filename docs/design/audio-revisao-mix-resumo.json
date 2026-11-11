@@ -1,0 +1,445 @@
+{
+  "revision_files": 72,
+  "original_files_verified": 528,
+  "errors": [],
+  "maximum_true_peak_4x_dbtp": -1.7493787131247793,
+  "eq_alternatives": 51,
+  "sub30_energy_method": "Welch on mono sum, 2 second windows; fraction below 30 Hz, uncompressed masters",
+  "spectral_comparison": [
+    {
+      "id": "eq__ambience__academia",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.9826896525267371,
+      "after_sub30_fraction": 6.621264141032722e-05
+    },
+    {
+      "id": "eq__ambience__academia_recepcao",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.6704871299857793,
+      "after_sub30_fraction": 0.0008745106612298222
+    },
+    {
+      "id": "eq__ambience__arquivo",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.8505037894740238,
+      "after_sub30_fraction": 5.820105698544292e-05
+    },
+    {
+      "id": "eq__ambience__cab",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.365641434068763,
+      "after_sub30_fraction": 2.766728344275392e-05
+    },
+    {
+      "id": "eq__ambience__cafe",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.2583736245867094,
+      "after_sub30_fraction": 9.383822107819214e-06
+    },
+    {
+      "id": "eq__ambience__campus",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.20397569235794535,
+      "after_sub30_fraction": 0.014833826805967103
+    },
+    {
+      "id": "eq__ambience__casa",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.13222092355717768,
+      "after_sub30_fraction": 0.0035421586707790748
+    },
+    {
+      "id": "eq__ambience__cidade",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.24314865132469954,
+      "after_sub30_fraction": 0.0028942891450189547
+    },
+    {
+      "id": "eq__ambience__cidade_noite",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.5654929450052337,
+      "after_sub30_fraction": 0.02103163444249126
+    },
+    {
+      "id": "eq__ambience__cineclube",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.4226104165048267,
+      "after_sub30_fraction": 0.0001619789268456317
+    },
+    {
+      "id": "eq__ambience__cine_foyer",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.522772937772835,
+      "after_sub30_fraction": 3.896472461735523e-05
+    },
+    {
+      "id": "eq__ambience__corporativo",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.838108727351333,
+      "after_sub30_fraction": 0.00021302899767492543
+    },
+    {
+      "id": "eq__ambience__corporativo_noite",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.6853294931982912,
+      "after_sub30_fraction": 0.0002557194744953217
+    },
+    {
+      "id": "eq__ambience__estudo",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.9807850353827323,
+      "after_sub30_fraction": 0.0001636653118819253
+    },
+    {
+      "id": "eq__ambience__galeria",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.8843628084631847,
+      "after_sub30_fraction": 0.00038250105565957736
+    },
+    {
+      "id": "eq__ambience__galeria_bancada",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.44701756305394164,
+      "after_sub30_fraction": 6.89518479381097e-05
+    },
+    {
+      "id": "eq__ambience__jardim_noite",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.3402537449647612,
+      "after_sub30_fraction": 0.0029014256281985123
+    },
+    {
+      "id": "eq__ambience__joice",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.7978556918155039,
+      "after_sub30_fraction": 0.0004491818343477496
+    },
+    {
+      "id": "eq__ambience__menu",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.694810927527337,
+      "after_sub30_fraction": 0.0006493786972726369
+    },
+    {
+      "id": "eq__ambience__mercado_atelie",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.40918730534710607,
+      "after_sub30_fraction": 8.011162383717218e-05
+    },
+    {
+      "id": "eq__ambience__metro",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.5555437794310699,
+      "after_sub30_fraction": 0.07265136697778861
+    },
+    {
+      "id": "eq__ambience__onibus",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.4944270548725497,
+      "after_sub30_fraction": 0.04364879249369372
+    },
+    {
+      "id": "eq__ambience__pontes_sala_fazer",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.35236530348534245,
+      "after_sub30_fraction": 9.665840820900716e-06
+    },
+    {
+      "id": "eq__ambience__pontes_sala_plantao",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.7621329996749537,
+      "after_sub30_fraction": 4.4988872952551205e-05
+    },
+    {
+      "id": "eq__ambience__republica",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.1805637287090402,
+      "after_sub30_fraction": 0.00022048568005864782
+    },
+    {
+      "id": "eq__ambience__republica_noite",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.6063017598531697,
+      "after_sub30_fraction": 8.598709202218319e-06
+    },
+    {
+      "id": "eq__ambience__republica_porta",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.7775373250873961,
+      "after_sub30_fraction": 0.0011936951825592271
+    },
+    {
+      "id": "eq__ambience__saude_escritorio",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.9146220226379026,
+      "after_sub30_fraction": 3.3045719725418043e-05
+    },
+    {
+      "id": "eq__ambience__servidores",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.43774044322195205,
+      "after_sub30_fraction": 0.045894615354786054
+    },
+    {
+      "id": "eq__ambience__startup",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.7511805013820693,
+      "after_sub30_fraction": 3.6501798280628e-05
+    },
+    {
+      "id": "eq__ambience__startup_noite",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.7807656601661934,
+      "after_sub30_fraction": 2.200989860239493e-05
+    },
+    {
+      "id": "eq__ambience__startup_vidro",
+      "highpass_hz": 45,
+      "before_sub30_fraction": 0.24061426427621133,
+      "after_sub30_fraction": 1.2956678896068978e-05
+    },
+    {
+      "id": "eq__ambience__terraco",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.736255527767703,
+      "after_sub30_fraction": 0.052591469332073426
+    },
+    {
+      "id": "eq__ambience__varal",
+      "highpass_hz": 30,
+      "before_sub30_fraction": 0.6502252401344337,
+      "after_sub30_fraction": 0.018610381666197454
+    },
+    {
+      "id": "eq__sfx__bus_brake__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.12912701090635834,
+      "after_sub30_fraction": 0.050421874684473324
+    },
+    {
+      "id": "eq__sfx__bus_brake__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.10783779131764433,
+      "after_sub30_fraction": 0.034016537570227365
+    },
+    {
+      "id": "eq__sfx__bus_door__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.3108918156713757,
+      "after_sub30_fraction": 0.049177639229406836
+    },
+    {
+      "id": "eq__sfx__bus_door__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.31025998958025314,
+      "after_sub30_fraction": 0.06549802518276107
+    },
+    {
+      "id": "eq__sfx__cloth_handle__01",
+      "highpass_hz": 60,
+      "before_sub30_fraction": 0.17722684133445213,
+      "after_sub30_fraction": 1.6941356308529067e-07
+    },
+    {
+      "id": "eq__sfx__cloth_handle__02",
+      "highpass_hz": 60,
+      "before_sub30_fraction": 0.8113538732875312,
+      "after_sub30_fraction": 2.9255312921202957e-05
+    },
+    {
+      "id": "eq__sfx__cloth_handle__03",
+      "highpass_hz": 60,
+      "before_sub30_fraction": 0.8196936778772428,
+      "after_sub30_fraction": 2.980879767239461e-06
+    },
+    {
+      "id": "eq__sfx__door_exit__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.20920279144477982,
+      "after_sub30_fraction": 0.09282423965413947
+    },
+    {
+      "id": "eq__sfx__elevator_arrive__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.22106339695243815,
+      "after_sub30_fraction": 0.06974852143460913
+    },
+    {
+      "id": "eq__sfx__elevator_arrive__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.6290343172960896,
+      "after_sub30_fraction": 0.008764188006695801
+    },
+    {
+      "id": "eq__sfx__elevator_move__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.18301015039157806,
+      "after_sub30_fraction": 0.09791041583109722
+    },
+    {
+      "id": "eq__sfx__elevator_move__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.16964500920689735,
+      "after_sub30_fraction": 0.07469470381846684
+    },
+    {
+      "id": "eq__sfx__metro_door__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.22770946245086865,
+      "after_sub30_fraction": 0.016234547517302276
+    },
+    {
+      "id": "eq__sfx__metro_door__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.20048600677721784,
+      "after_sub30_fraction": 0.02457801507735939
+    },
+    {
+      "id": "eq__sfx__metro_stop__01",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.61902289652666,
+      "after_sub30_fraction": 0.07614662592295114
+    },
+    {
+      "id": "eq__sfx__metro_stop__02",
+      "highpass_hz": 25,
+      "before_sub30_fraction": 0.783249633393545,
+      "after_sub30_fraction": 0.31833023214273476
+    },
+    {
+      "id": "eq__sfx__sewing_handle__02",
+      "highpass_hz": 60,
+      "before_sub30_fraction": 0.1451335828326162,
+      "after_sub30_fraction": 2.1636140075204678e-08
+    }
+  ],
+  "preview": {
+    "purpose": "Demonstração técnica; não é uma cena integrada nem aprovação artística.",
+    "file": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\audicao\\previa_transicoes.wav",
+    "sha256": "ee209ed1b3b2b127e395ee4eb396952c75dd4671b8189bbf31afc6143f712490",
+    "audio": {
+      "seconds": 38.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "peak": 0.59228515625,
+      "rms": 0.05803273771576815
+    },
+    "true_peak_4x_dbtp": -4.5385293151982955,
+    "final_gain_db": 0,
+    "music_duck_db": 6,
+    "ambience_duck_db": 3,
+    "stems": [
+      {
+        "job": "music__saude_escuta",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\entrega\\music\\saude_escuta.ogg",
+        "sha256": "9ecd32930ee8c002226aac58181fad8b8ec43c912ffbc8501dc5364c62530b68",
+        "start": 0,
+        "end": 12,
+        "target_lufs": -24,
+        "peak_limit": null,
+        "fadein": 0.4,
+        "fadeout": 1.5,
+        "duck_for_voice": true
+      },
+      {
+        "job": "eq__ambience__saude_escritorio",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\entrega\\ambience\\ambience_saude_escritorio_eq.ogg",
+        "sha256": "5fe4fe5aa0c096db0dc33be440dceaf797b249d83720a01ed138057fb707ff02",
+        "start": 0,
+        "end": 12,
+        "target_lufs": -30,
+        "peak_limit": null,
+        "fadein": 0.4,
+        "fadeout": 1.5,
+        "duck_for_voice": true
+      },
+      {
+        "job": "music__onibus",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\entrega\\music\\onibus.ogg",
+        "sha256": "24c2ccc89c80394648632ccde89ffbd43d3b192ccb9403bfe6f5c7e97728aea5",
+        "start": 10.5,
+        "end": 22,
+        "target_lufs": -24,
+        "peak_limit": null,
+        "fadein": 1.5,
+        "fadeout": 1.5,
+        "duck_for_voice": false
+      },
+      {
+        "job": "eq__ambience__onibus",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\entrega\\ambience\\ambience_onibus_eq.ogg",
+        "sha256": "3aebf7fa427f413da5e53a5e230c23f64b487ef66729579566a75de203ac72c8",
+        "start": 10.5,
+        "end": 22,
+        "target_lufs": -28,
+        "peak_limit": null,
+        "fadein": 1.5,
+        "fadeout": 1.5,
+        "duck_for_voice": false
+      },
+      {
+        "job": "music__varal",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\entrega\\music\\varal.ogg",
+        "sha256": "f83faa08cc487b0b143b4c05b29ba94b162e6e013801a39a49ed4dfa48bdc8b6",
+        "start": 20.5,
+        "end": 38,
+        "target_lufs": -24,
+        "peak_limit": null,
+        "fadein": 1.5,
+        "fadeout": 2,
+        "duck_for_voice": false
+      },
+      {
+        "job": "ambience__after_rain_shelter",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\entrega\\ambience\\after_rain_shelter.ogg",
+        "sha256": "6189d0da754f4264f568fc7fb6c5f4aeefbcb54199c0a63e8c229187fe90741a",
+        "start": 20.5,
+        "end": 38,
+        "target_lufs": -28,
+        "peak_limit": null,
+        "fadein": 1.5,
+        "fadeout": 2,
+        "duck_for_voice": false
+      },
+      {
+        "job": "voice_base__developer_requirements__percepcao__01",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\entrega\\voice\\developer_requirements\\percepcao_01.wav",
+        "sha256": "741223252b9a5a0bfaad366f223f08c11bad53c47863e0f02493386b7155e2fd",
+        "start": 6,
+        "end": 8,
+        "target_lufs": -18,
+        "peak_limit": null,
+        "fadein": 0.008,
+        "fadeout": 0.008,
+        "duck_for_voice": false
+      },
+      {
+        "job": "ui__travel_accept",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\entrega\\ui\\travel_accept.wav",
+        "sha256": "32612a06968ca3c46246ce23470a3d25821958f02ad4ede70605618723ed1f07",
+        "start": 10.65,
+        "end": 11.3,
+        "target_lufs": null,
+        "peak_limit": 0.09,
+        "fadein": 0.003,
+        "fadeout": 0.003,
+        "duck_for_voice": false
+      },
+      {
+        "job": "eq__sfx__bus_brake__01",
+        "source": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111\\entrega\\sfx\\sfx_bus_brake_01_eq.wav",
+        "sha256": "80651766e64d0782a05f4f71a66efa36c15af7cc80e4f10e2f0af06808c1688d",
+        "start": 20,
+        "end": 21.2,
+        "target_lufs": null,
+        "peak_limit": 0.12,
+        "fadein": 0.015,
+        "fadeout": 0.08,
+        "duck_for_voice": false
+      }
+    ]
+  },
+  "pending_journals": 0,
+  "human_review": "pending",
+  "runtime_integrated": false
+}

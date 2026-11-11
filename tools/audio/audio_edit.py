@@ -48,6 +48,23 @@ def prepare_one_shot(audio, sample_rate, fade_seconds=0.008):
     return _limit(y)
 
 
+def extract_ui_cue(audio, sample_rate, seconds):
+    inspect_audio(audio, sample_rate)
+    y = np.asarray(audio, dtype=np.float64)
+    level = np.abs(y) if y.ndim == 1 else np.max(np.abs(y), axis=1)
+    count = min(round(seconds * sample_rate), len(y))
+    start = max(0, min(int(np.argmax(level)) - round(sample_rate * .025), len(y) - count))
+    out = prepare_one_shot(y[start:start + count], sample_rate, fade_seconds=.008)
+    return out * (.18 / max(float(np.max(np.abs(out))), 1e-12))
+
+
+def highpass(audio, sample_rate, cutoff_hz):
+    from scipy.signal import butter, sosfiltfilt
+    inspect_audio(audio, sample_rate)
+    sections = butter(4, cutoff_hz, fs=sample_rate, btype='highpass', output='sos')
+    return sosfiltfilt(sections, np.asarray(audio, dtype=np.float64), axis=0)
+
+
 def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
     inspect_audio(audio, sample_rate)
     y = np.asarray(audio, dtype=np.float64).copy()

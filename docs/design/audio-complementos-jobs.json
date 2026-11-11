@@ -1,0 +1,149 @@
+{
+  "plan": "docs/design/audio-revisao-fluxo.md",
+  "output": "X:\\audio-local\\producao\\requirements-whisper-20261111\\revisao-fluxo-20261111",
+  "original_pack": "X:\\audio-local\\producao\\requirements-whisper-20261111",
+  "voices": [],
+  "jobs": [
+    {
+      "id": "sfx__applause_small__01",
+      "kind": "sfx",
+      "prompt": "A small group of adults briefly applauding politely in a small office or community room, warm restrained natural claps, not a large crowd or stadium, isolated event, no cheering, no speech, no music",
+      "seconds": 5,
+      "seed": 149686103,
+      "loop": false,
+      "target_lufs": -24,
+      "path": "entrega/sfx/applause_small_01.wav"
+    },
+    {
+      "id": "sfx__applause_small__02",
+      "kind": "sfx",
+      "prompt": "A small group of adults briefly applauding politely in a small office or community room, warm restrained natural claps, not a large crowd or stadium, isolated event, no cheering, no speech, no music",
+      "seconds": 5,
+      "seed": 147924634,
+      "loop": false,
+      "target_lufs": -24,
+      "path": "entrega/sfx/applause_small_02.wav"
+    },
+    {
+      "id": "sfx__phone_ring_soft__01",
+      "kind": "sfx",
+      "prompt": "A desk telephone ringing softly twice in a contemporary quiet office, simple gentle electronic telephone ringtone, clear isolated event, no speech, no music, no alarm siren",
+      "seconds": 5,
+      "seed": 125950249,
+      "loop": false,
+      "target_lufs": -23,
+      "path": "entrega/sfx/phone_ring_soft_01.wav"
+    },
+    {
+      "id": "sfx__phone_ring_soft__02",
+      "kind": "sfx",
+      "prompt": "A desk telephone ringing softly twice in a contemporary quiet office, simple gentle electronic telephone ringtone, clear isolated event, no speech, no music, no alarm siren",
+      "seconds": 5,
+      "seed": 69045752,
+      "loop": false,
+      "target_lufs": -23,
+      "path": "entrega/sfx/phone_ring_soft_02.wav"
+    },
+    {
+      "id": "sfx__group_laugh_soft__01",
+      "kind": "sfx",
+      "prompt": "A small group of adults giving one brief gentle friendly chuckle together in a community room, warm spontaneous reaction, not a canned laugh track, no words, no shouting, no music",
+      "seconds": 5,
+      "seed": 58794980,
+      "loop": false,
+      "target_lufs": -24,
+      "path": "entrega/sfx/group_laugh_soft_01.wav"
+    },
+    {
+      "id": "sfx__group_laugh_soft__02",
+      "kind": "sfx",
+      "prompt": "A small group of adults giving one brief gentle friendly chuckle together in a community room, warm spontaneous reaction, not a canned laugh track, no words, no shouting, no music",
+      "seconds": 5,
+      "seed": 158493231,
+      "loop": false,
+      "target_lufs": -24,
+      "path": "entrega/sfx/group_laugh_soft_02.wav"
+    },
+    {
+      "id": "ambience__office_gathering",
+      "kind": "ambience",
+      "prompt": "A quiet small office birthday gathering room tone, faint indistinct distant friendly adult conversation and subtle room ventilation, no intelligible words, no foreground cheers or clapping, no music, steady low background density",
+      "seconds": 32,
+      "seed": 37048717,
+      "loop": true,
+      "target_lufs": -28,
+      "path": "entrega/ambience/office_gathering.ogg"
+    },
+    {
+      "id": "music__saude_escuta",
+      "kind": "music",
+      "prompt": "Very sparse calm listening arrangement of the source theme, warm soft electric piano and restrained fingerpicked acoustic guitar, half-time feel, minimal percussion, breathing room for a private healthcare conversation, 86 BPM, instrumental background music, no vocals, no choir, no spoken words",
+      "seconds": 64,
+      "bpm": 86,
+      "seed": 82181590,
+      "loop": true,
+      "target_lufs": -24,
+      "task_type": "cover",
+      "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__saude_escritorio\\97665267-a74c-09b7-fd9b-f3c5b0c1fbad.wav",
+      "src_audio_sha256": "a69445938f36b86e1ae6e2e83ef5606a1a08ff328e21fc522a6f47c2ad03c1f4",
+      "audio_cover_strength": 0.65,
+      "path": "entrega/music/saude_escuta.ogg"
+    },
+    {
+      "id": "music__startup_apresentacao",
+      "kind": "music",
+      "prompt": "A brighter but restrained presentation arrangement of the source theme, light contemporary electronic groove, warm rounded bass, clear small mallet accents, friendly everyday Brazilian visual novel, no triumph fanfare, 102 BPM, instrumental background music, no vocals, no choir, no spoken words",
+      "seconds": 64,
+      "bpm": 102,
+      "seed": 161723481,
+      "loop": true,
+      "target_lufs": -21,
+      "task_type": "cover",
+      "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__startup\\74c4d0a6-cd54-29e0-6a82-99b9e3524b03.wav",
+      "src_audio_sha256": "d5836d6bde81233da46278a1a90a0ee2e431966276c1d2382da4cc93bd35398a",
+      "audio_cover_strength": 0.65,
+      "path": "entrega/music/startup_apresentacao.ogg"
+    },
+    {
+      "id": "music__corporativo_plantao",
+      "kind": "music",
+      "prompt": "A very sparse focused late-shift arrangement of the source theme, dry quiet plucks, warm sustained keys, very light regular pulse, thoughtful mild tension, no danger, no ticking clock, no aggressive beat, 92 BPM, instrumental background music, no vocals, no choir, no spoken words",
+      "seconds": 64,
+      "bpm": 92,
+      "seed": 44718814,
+      "loop": true,
+      "target_lufs": -24,
+      "task_type": "cover",
+      "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__corporativo\\ae42f8ac-ff56-bd19-bac1-84c9f8d2239a.wav",
+      "src_audio_sha256": "712c0eb493b5ab367b1263637770ca04728f83bd0041254700b15b001322b726",
+      "audio_cover_strength": 0.65,
+      "path": "entrega/music/corporativo_plantao.ogg"
+    },
+    {
+      "id": "music__epilogo_reflexivo",
+      "kind": "music",
+      "prompt": "A quiet open-ended closing arrangement of the source theme, sparse warm piano and soft acoustic guitar, slow harmonic movement and half-time feel, reflective and human, neither triumphant nor sad, no dramatic climax, 82 BPM, instrumental background music, no vocals, no choir, no spoken words",
+      "seconds": 64,
+      "bpm": 82,
+      "seed": 188582498,
+      "loop": true,
+      "target_lufs": -24,
+      "task_type": "cover",
+      "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__menu\\9faa8c08-c73a-4623-0cc3-74e4cafa49c0.wav",
+      "src_audio_sha256": "a9dccb1b19d87b7fca16d4caaf92a4c79e91015895cf6c1b7be6c8968aa9869b",
+      "audio_cover_strength": 0.65,
+      "path": "entrega/music/epilogo_reflexivo.ogg"
+    },
+    {
+      "id": "ambience__after_rain_shelter",
+      "kind": "ambience",
+      "prompt": "A sheltered waterfront park just after heavy rain has ended, occasional residual drips from the roof and leaves, sparse distant wet street traffic and a light breeze, calm continuous outdoor air, no continuous falling rain, no thunder, no voices, no music",
+      "seconds": 32,
+      "seed": 18457236,
+      "loop": true,
+      "target_lufs": -28,
+      "highpass_hz": 30,
+      "path": "entrega/ambience/after_rain_shelter.ogg"
+    }
+  ]
+}

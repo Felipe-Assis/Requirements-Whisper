@@ -1,11 +1,12 @@
 """Prepara masters editados e volume de música, ambientes e efeitos físicos."""
+import argparse
 import json
 from pathlib import Path
 import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
 
-from audio_edit import inspect_audio, prepare_loop, prepare_music_loop, prepare_one_shot, write_delivery
+from audio_edit import highpass, inspect_audio, prepare_loop, prepare_music_loop, prepare_one_shot, write_delivery
 from mastering import normalize_loudness, true_peak_db
 from produce import digest, write_json
 
@@ -45,16 +46,22 @@ def run():
         dest = Path(m['file'])
         if digest(dest) != m['sha256']:
             raise ValueError(f'Arquivo modificado fora da produção: {dest}')
-        if m.get('mastering', {}).get('version') == VERSION:
+        target_lufs = job.get('target_lufs', TARGETS[job['kind']])
+        cutoff = job.get('highpass_hz', 0)
+        if (m.get('mastering', {}).get('version') == VERSION
+                and m['mastering'].get('target_lufs') == target_lufs
+                and m['mastering'].get('highpass_hz', 0) == cutoff):
             continue
         y, sr = sf.read(m['raw'])
+        if cutoff:
+            y = highpass(y, sr, cutoff)
         if job['kind'] == 'music':
             y = prepare_music_loop(y, sr, job['bpm'])
         elif job.get('loop'):
             y = prepare_loop(y, sr)
         else:
             y = prepare_one_shot(y, sr)
-        y, stats = normalize_loudness(y, sr, TARGETS[job['kind']])
+        y, stats = normalize_loudness(y, sr, target_lufs)
         master = ROOT / 'masters' / (job['id'] + '.wav')
         master.parent.mkdir(parents=True, exist_ok=True)
         master_stage = master.with_stem(master.stem + '.mastering')
@@ -67,7 +74,7 @@ def run():
             peak = true_peak_db(decoded)
             if peak >= -1:
                 raise ValueError(f'Pico da entrega acima do limite: {dest}: {peak}')
-            stats.update({'version': VERSION, 'true_peak_4x_dbtp': peak,
+            stats.update({'version': VERSION, 'true_peak_4x_dbtp': peak, 'highpass_hz': cutoff,
                           'method': 'pyloudnorm BS.1770; true peak aproximado com oversampling 4x',
                           'lufs': float(pyln.Meter(sr).integrated_loudness(decoded)) if len(decoded) >= .4 * sr else None})
             entries = [{'dest': str(target), 'staged': str(staged),
@@ -91,4 +98,7 @@ def run():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--root', type=Path, default=ROOT)
+    ROOT = parser.parse_args().root
     run()

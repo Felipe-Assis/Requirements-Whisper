@@ -12,6 +12,32 @@ from produce import digest, write_json
 
 
 class MasterResumeTests(unittest.TestCase):
+    def test_context_highpass_removes_subsonic_energy_before_normalizing(self):
+        from scipy.signal import welch
+        with tempfile.TemporaryDirectory() as folder:
+            root, dest, meta = self.fixture(folder)
+            m = json.loads(meta.read_text())
+            sr = 16000
+            t = np.arange(sr * 2) / sr
+            sf.write(m['raw'], .5 * np.sin(2*np.pi*12*t) + .05*np.sin(2*np.pi*440*t), sr, subtype='FLOAT')
+            m['job']['highpass_hz'] = 45
+            write_json(meta, m)
+            master_assets.run()
+            y, _ = sf.read(dest)
+            f, p = welch(y, sr, nperseg=8192)
+            self.assertLess(float(np.sum(p[f < 30]) / np.sum(p)), .01)
+
+    def test_job_can_request_a_quieter_context_mix(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, dest, meta = self.fixture(folder)
+            m = json.loads(meta.read_text())
+            m['job']['target_lufs'] = -26
+            write_json(meta, m)
+            master_assets.run()
+            result = json.loads(meta.read_text())
+            self.assertEqual(result['mastering']['target_lufs'], -26)
+            self.assertAlmostEqual(result['mastering']['lufs'], -26, delta=.2)
+
     def fixture(self, folder):
         root = Path(folder)
         replacement = patch.object(master_assets, 'ROOT', root)

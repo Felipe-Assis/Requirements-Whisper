@@ -12,10 +12,13 @@ from voice_bank import build_voice_jobs
 REPO = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--require-complete', action='store_true')
+parser.add_argument('--plan', type=Path, default=REPO / 'docs/design/audio-producao-jobs.json')
 args = parser.parse_args()
-plan = json.loads((REPO / "docs/design/audio-producao-jobs.json").read_text(encoding="utf-8"))
-choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
-plan["jobs"] += build_voice_jobs(plan, choices)
+plan = json.loads(args.plan.read_text(encoding="utf-8"))
+choices = {'selections': {}, 'reference_sha256': {}}
+if plan.get('voices'):
+    choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
+    plan["jobs"] += build_voice_jobs(plan, choices)
 root = Path(plan["output"])
 records = []
 errors = []
@@ -64,18 +67,23 @@ report = {"generated": dict(counts), "expected": dict(expected), "errors": error
           "human_review": "pending", "files": [m["file"] for m in records]}
 (root / "verificacao.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 by_id = {m["job"]["id"]: m for m in records}
-lines = ["# Audição da produção", "", "Arquivos gerados e tecnicamente conferidos não são aprovação artística nem integração no jogo.", "",
-         "[Pares de timbre para comparar](CONTRASTE-VOZES.md) · [Conferência final e origem](provenance/conferencia-final.json)", "",
-         "## Candidatos de voz", "", "Compare A e B da mesma pessoa; depois compare pessoas diferentes. Responda com nome + A/B, ou peça outra tentativa. Uma referência é mantida por personagem.", "",
-         "| Pessoa | A | B |", "| --- | --- | --- |"]
-for voice in plan["voices"]:
+lines = ["# Audição da produção", "", "Arquivos gerados e tecnicamente conferidos não são aprovação artística nem integração no jogo.", ""]
+for title, target in [("Pares de timbre para comparar", "CONTRASTE-VOZES.md"),
+                      ("Conferência final e origem", "provenance/conferencia-final.json")]:
+    if (root / target).exists():
+        lines += [f"[{title}]({target})", ""]
+if plan.get('voices'):
+    lines += ["## Candidatos de voz", "", "Compare A e B da mesma pessoa; depois compare pessoas diferentes. Uma referência é mantida por personagem.", "",
+              "| Pessoa | A | B |", "| --- | --- | --- |"]
+for voice in plan.get("voices", []):
     links = []
     for candidate in ("a", "b"):
         m = by_id.get(f"casting__{voice['id']}__{candidate}")
         links.append(f"[Ouvir {candidate.upper()}]({Path(m['file']).relative_to(root).as_posix()})" if m else "Em produção")
     if any(x != "Em produção" for x in links):
         lines.append(f"| {voice['name']} (`{voice['id']}`) | {links[0]} | {links[1]} |")
-lines += ["", "## Referências escolhidas pelo autor", "", "A escolha fixa a identidade; cada reação gerada ainda precisa de escuta.", ""]
+if choices["selections"]:
+    lines += ["", "## Referências escolhidas pelo autor", "", "A escolha fixa a identidade; cada reação gerada ainda precisa de escuta.", ""]
 for person, source in choices["selections"].items():
     m = by_id.get(source)
     if m:

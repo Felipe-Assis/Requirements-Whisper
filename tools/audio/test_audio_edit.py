@@ -5,6 +5,27 @@ from audio_edit import prepare_one_shot, prepare_loop, prepare_music_loop, tone,
 
 
 class AudioEditTests(unittest.TestCase):
+    def test_highpass_reduces_subsonic_rumble_and_keeps_audible_tone(self):
+        from audio_edit import highpass
+        sr = 8000
+        t = np.arange(sr * 3) / sr
+        rumble = .5 * np.sin(2 * np.pi * 12 * t)
+        tone440 = .1 * np.sin(2 * np.pi * 440 * t)
+        out = highpass(rumble + tone440, sr, 45)
+        middle = slice(sr, sr * 2)
+        self.assertLess(float(np.sqrt(np.mean((out[middle] - tone440[middle]) ** 2))), .001)
+
+    def test_ui_excerpt_contains_only_the_dominant_isolated_gesture(self):
+        from audio_edit import extract_ui_cue
+        sr = 8000
+        y = np.zeros(sr * 4)
+        y[sr:sr + 400] = tone(sr, .05, [440], .2)
+        y[sr * 3:sr * 3 + 400] = tone(sr, .05, [330], .6)
+        out = extract_ui_cue(y, sr, .25)
+        self.assertLessEqual(len(out), round(sr * .25))
+        self.assertGreater(inspect_audio(out, sr)['rms'], .01)
+        self.assertLessEqual(float(np.max(np.abs(out))), .181)
+
     def test_three_bar_music_is_rejected_instead_of_returning_partial_bars(self):
         sr, bpm = 8000, 80
         y = tone(sr, 3 * 240 / bpm, [220], .2)

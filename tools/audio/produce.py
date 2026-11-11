@@ -43,13 +43,18 @@ def job_is_complete(root, job):
         return False
     if job['kind'] in {'voice_base', 'vocalization'}:
         return bool(job.get('reference_sha256')) and old.get('reference_sha256') == job['reference_sha256']
+    if job.get('src_audio'):
+        keys = ('src_audio', 'src_audio_sha256', 'audio_cover_strength', 'task_type',
+                'prompt', 'seed', 'bpm', 'seconds')
+        return (old.get('conditioning_reference_sha256') == job.get('src_audio_sha256')
+                and all(old.get('job', {}).get(key) == job.get(key) for key in keys))
     return True
 
 
 def run(args):
     producer_hash = digest(Path(__file__))
     editor_hash = digest(Path(__file__).with_name("audio_edit.py"))
-    plan = json.loads((REPO / "docs/design/audio-producao-jobs.json").read_text(encoding="utf-8"))
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     if args.kind in {"voice_base", "vocalization"}:
         choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
         plan["jobs"] += build_voice_jobs(plan, choices)
@@ -58,6 +63,8 @@ def run(args):
     jobs = [j for j in plan["jobs"] if j["kind"] == args.kind and (not chars or j.get("character") in chars)]
     pending = []
     for job in jobs:
+        if job.get('src_audio') and digest(job['src_audio']) != job.get('src_audio_sha256'):
+            raise ValueError(f"Referência musical modificada: {job['src_audio']}")
         if job_is_complete(root, job):
             continue
         pending.append(job)
@@ -166,7 +173,9 @@ def run(args):
             sr = model.model.sample_rate
         else:
             params = GenerationParams(caption=job["prompt"], lyrics="", instrumental=True,
-                bpm=job["bpm"], duration=job["seconds"], inference_steps=8, thinking=False)
+                bpm=job["bpm"], duration=job["seconds"], inference_steps=8, thinking=False,
+                task_type=job.get('task_type', 'text2music'), src_audio=job.get('src_audio'),
+                audio_cover_strength=job.get('audio_cover_strength', 1.0))
             config = GenerationConfig(batch_size=1, audio_format="wav", use_random_seed=False, seeds=[job["seed"]])
             result = generate_music(model, LLMHandler(), params, config, save_dir=str(root / "raw" / job["id"]))
             if not result.success:
@@ -212,6 +221,8 @@ def run(args):
             meta["reference_selected_by_author"] = True
         meta["producer_sha256"] = producer_hash
         meta["editor_sha256"] = editor_hash
+        if job.get('src_audio'):
+            meta['conditioning_reference_sha256'] = job['src_audio_sha256']
         write_json(root / "metadata" / (job["id"] + ".json"), meta)
         print("DONE", job["id"], info["seconds"], "seconds", flush=True)
 
@@ -219,6 +230,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", required=True, choices=["voice_design", "voice_base", "vocalization", "ui", "music", "ambience", "sfx"])
+    parser.add_argument('--plan', type=Path, default=REPO / 'docs/design/audio-producao-jobs.json')
     parser.add_argument("--characters")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--voice-batch-size", type=int, choices=[1, 2, 4], default=1)
