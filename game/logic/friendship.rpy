@@ -30,6 +30,12 @@ default amizade_co_solicitante = 0.0
 
 
 init python:
+    # Ouvintes visuais: fn(character_id, antes, depois), depois de gravar o valor.
+    # Com ouvinte registrado (HUD), o aviso de texto não aparece.
+    AMIZADE_EVENTOS = []
+    # Ouvintes visuais de contato novo: fn(contact_id). Com ouvinte, o texto padrão não aparece.
+    CONTATO_EVENTOS = []
+
     def add_contact(contact_id):
         # store.contacts é garantido pelo `default contacts = set()` em state_flags.rpy
         # Adiciona ao set, se ainda não estiver
@@ -39,6 +45,10 @@ init python:
             var_name = "contato_" + contact_id
             if hasattr(store, var_name):
                 setattr(store, var_name, True)
+            if CONTATO_EVENTOS:
+                for ouvinte in list(CONTATO_EVENTOS):
+                    ouvinte(contact_id)
+                return
             # Notifica nome amigável, se possível
             try:
                 nome = AMIGOS_DATA[contact_id]["name"]
@@ -60,6 +70,11 @@ init python:
             current = getattr(store, var_name)
             new_value = min(max(current + amount, 0), 10)
             setattr(store, var_name, new_value)
+            if AMIZADE_EVENTOS:
+                for ouvinte in list(AMIZADE_EVENTOS):
+                    ouvinte(character_id, current, new_value)
+                renpy.log(f"Pontos de amizade de {var_name}: {new_value}")
+                return
             # Notificação: tenta usar nome bonito se existir em AMIGOS_DATA
             try:
                 nome = AMIGOS_DATA[character_id]["name"]

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-11",
+  "asset": "game/gui/main_menu_conceitual_2026.png",
+  "tool": "Codex built-in image_gen",
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-abc3e0a4-55b8-4a33-88df-5b4f64e324a4.png",
+  "prompt": "Use case: illustration-story. Asset type: professional conceptual key art for the main menu of The Requirements Whisperer, a Brazilian visual novel about university life, friendship and building software that changes people's lives. New cover, landscape16:9, native full bleed. Input1 current cover: match its hand-drawn clean dark outlines, beautifully detailed painted Brazilian coastal city, warm late-afternoon light, teal veranda, flowers, paper texture and sense of possibility. DO NOT retain any people. Input2 city map: geography/architecture palette reference. Primary concept: 'A city full of choices begins in an open notebook.' No people, no faces, no silhouettes, no portraits anywhere. A compelling close-to-medium three-quarter view across a university veranda study table overlooking the city and bay. An open student notebook is the hero in the center-right: sketched branching paths and connected empty boxes, pencil marks, three small elegant tabs in sage green, warm amber, slate blue; paper mobile-interface prototypes beside it, a laptop showing simple abstract three-column cards/no text, a phone partly overlapping the laptop and a water bottle. A familiar tan student backpack hangs on a chair at mid-left but NOT inside the left25percent menu safezone. A small black cat sleeps near flowers as a quiet personal detail. A folded transit/map sheet on the table subtly aligns its three drawn paths with the real city beyond: university, contemporary offices and clinic among the hills. Make this poetic and cohesive rather than an infographic or collage, a tangible human workspace with traces of a day. No huge floating tech symbols, no fake logos. A rich inviting city beyond the veranda: lush hills, small colorful houses, coastal bridge, bay reflections, distant buildings, amber windows, warm sky. Palette teal/petrol shadows with amber sunshine and cream paper; tasteful restrained accents. Composition CRITICAL: left27percent low-detail dark teal wall/shadow and a few foliage edges stays calm for existing vertical menu; lower-right35percent by18percent stays dark low-detail tabletop to receive engine-rendered title. All hero objects above that area and in middle-right, no cropped primary notebook. Depth, strong visual hierarchy, artistic poster quality, nativewide scene. No text, letters, numbers, title, typography, branding, HUD, watermark, border. No photorealism or3D. Preserve illustrated style established by references.",
+  "references": [
+    "game/gui/main_menu_cidade_2026.png",
+    "game/images/mapa/cidade_base.png"
+  ],
+  "preserved": [
+    "game/gui/main_menu.png",
+    "game/gui/main_menu_cidade_2026.png"
+  ],
+  "review": "Capa conceitual sem pessoas, caderno com ramificações e cidade ao fundo. Referência das duas mulheres preservada como estudo editorial, não cena canônica. Composição revisada; enquadramento final no motor pendente.",
+  "integrated": true,
+  "sha256": "bce8e43575889f55e061cd7a84b13c6216427fa751334bcb784b9e56269abcce",
+  "native_size": [
+    1672,
+    941
+  ],
+  "reference_sha256": {
+    "game/gui/main_menu_cidade_2026.png": "0b20dbedcb6fa9b2c6c38ad581a021e330b8b1b827717c50128f04c581baf984",
+    "game/images/mapa/cidade_base.png": "dcc33221104299a3fbc3884400e7f2f1123057dcc2923e4789254ff69835f71f"
+  }
+}

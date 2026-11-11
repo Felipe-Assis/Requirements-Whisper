@@ -503,14 +503,26 @@ screen main_menu():
 
     if gui.show_name:
 
-        vbox:
-            style "main_menu_vbox"
+        frame:
+            xalign 1.0
+            yalign 1.0
+            xoffset -30
+            yoffset -30
+            padding (24, 16)
+            background Solid("#0f1a22ed")
 
-            text "[config.name!t]":
-                style "main_menu_title"
+            vbox:
+                xmaximum 1020
+                xalign 1.0
 
-            text "[config.version]":
-                style "main_menu_version"
+                text "[config.name!t]":
+                    style "main_menu_title"
+                    size 56
+                    color "#f2efe6"
+
+                text "[config.version]":
+                    style "main_menu_version"
+                    color "#b9c6cd"
 
 
 style main_menu_frame is empty

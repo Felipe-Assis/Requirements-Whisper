@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Revisão da navegação dentro de prédios e salas: o que o motor já faz, o que está em integração e o que é proposta, com plantas clicáveis e fundos reais.">
+<title>Navegação interna — The Requirements Whisperer</title>
+<link rel="icon" href="../../game/gui/window_icon.png">
+<link rel="stylesheet" href="integral.css">
+<link rel="stylesheet" href="navegacao.css">
+<script src="navegacao.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+  <a class="wordmark" href="integral.html"><img class="brand-icon" src="../../game/gui/window_icon.png" alt="" width="54" height="54"><span>THE REQUIREMENTS<br><strong>WHISPERER</strong></span></a>
+  <div><span class="edition">Revisão de navegação · 11 de novembro de 2026</span><span>Código + testes no SDK em cópia isolada · sem partida humana</span></div>
+  <a class="quiet-link" href="integral.html">Voltar ao atlas integral</a>
+</header>
+<div class="page-layout">
+<nav class="chapters" aria-label="Nesta revisão">
+  <p>Navegação interna</p>
+  <a href="#inicio">Resposta direta</a>
+  <a href="#demo">Andar pelos prédios</a>
+  <a href="#motor">Verificado no motor</a>
+  <a href="#fluxo">Fluxo atual</a>
+  <a href="#predios">Prédios com várias salas</a>
+  <a href="#objetos">Objetos examináveis</a>
+  <a href="#horario">Fundo por horário</a>
+  <a href="#teclado">Teclado e foco</a>
+  <a href="#problemas">Problemas prioritários</a>
+  <a href="#propostas">Propostas</a>
+  <a href="#testar">O que testar agora</a>
+  <a href="#fontes">Fontes e limites</a>
+  <hr><a href="sidequests.html">Caderno de histórias ↗</a>
+</nav>
+<main id="conteudo">
+
+<section id="inicio" class="opening">
+  <div class="section-heading">
+    <p class="eyebrow">Do mapa à sala, de uma sala a outra</p>
+    <h1>Andar dentro<br>dos prédios.</h1>
+    <p class="lead">Hoje o jogador já troca de sala no mesmo prédio sem voltar à cidade e sem gastar minutos. O que ainda falta é a sala reagir ao olhar: objetos, portas e pessoas estão quase sempre num painel, não no cenário.</p>
+  </div>
+  <div class="nv-legend" role="list" aria-label="Como ler os selos desta página">
+    <div role="listitem"><span class="nv-tag nv-motor">Motor</span><p>Código em <code>main</code> com teste no repositório. Jogável numa campanha normal.</p></div>
+    <div role="listitem"><span class="nv-tag nv-integ">Integração</span><p>Na árvore de trabalho, sem commit (favores). A frente de favores relata testes do motor aprovados; ainda não jogado numa campanha inteira.</p></div>
+    <div role="listitem"><span class="nv-tag nv-prop">Proposta</span><p>Não existe no jogo. Aparece aqui só para discutir.</p></div>
+    <div role="listitem"><span class="nv-tag nv-sim">Simulação</span><p>Ação da demonstração desta página. Não altera saves e não roda o jogo.</p></div>
+  </div>
+  <ol class="nv-answers">
+    <li><strong>Sala → outra sala, sem cidade:</strong> funciona. O painel “Outras salas · sem gastar minutos” lista as salas abertas do mesmo prédio. <span class="nv-tag nv-motor">Motor</span></li>
+    <li><strong>Prédio com várias salas comprovado:</strong> Torre Vértice (7 salas da rota + café público), Prédio da equipe (5 + sala de estudo) e Casarão (3 + mesa aberta). <span class="nv-tag nv-motor">Motor</span></li>
+    <li><strong>Portas clicáveis no cenário:</strong> só nos prédios dos favores (Galeria, Pontes, Academia, Cineclube, Mercado). <span class="nv-tag nv-integ">Integração</span> Nas campanhas automáticas do núcleo (rodada 4), todas as etapas dos 14 favores e do jardim foram jogadas nas 3 rotas; ainda não houve partida humana. Detalhes na <a href="../validacao/favores-matriz.md">matriz de validação</a>.</li>
+    <li><strong>Objetos com hover discreto:</strong> existem, mas numa segunda tela aberta por “Objetos desta sala”. Na sala em si a arte não reage. <span class="nv-tag nv-motor">Motor</span></li>
+    <li><strong>Pessoas:</strong> retrato e ações no painel, conforme a agenda. Não há sprite clicável na sala. <span class="nv-tag nv-motor">Motor</span></li>
+  </ol>
+</section>
+
+<section id="demo">
+  <div class="section-heading">
+    <p class="eyebrow">Demonstração local</p>
+    <h2>Escolha um prédio e ande pelas salas.</h2>
+    <p class="lead">Os fundos e objetos são os arquivos do jogo, nas coordenadas dos dados. O painel “Como o jogo mostra” imita a tela atual. “Com a proposta” mostra a alternativa discutida abaixo.</p>
+  </div>
+
+  <div class="nv-controls">
+    <fieldset class="nv-seg"><legend>Prédio</legend><div id="nv-building-buttons"></div></fieldset>
+    <label class="nv-field">Semana <select id="nv-week"></select></label>
+    <fieldset class="nv-seg"><legend>Período do relógio</legend><div id="nv-period-buttons"></div></fieldset>
+    <fieldset class="nv-seg"><legend>Vista</legend><div id="nv-mode-buttons"></div></fieldset>
+    <label class="nv-check" id="nv-flag-wrap" hidden><input type="checkbox" id="nv-flag"> <span id="nv-flag-label"></span></label>
+  </div>
+
+  <div class="nv-demo">
+    <div class="nv-plan-wrap">
+      <h3 id="nv-plan-title">Planta</h3>
+      <p class="nv-plan-note" id="nv-plan-note"></p>
+      <div id="nv-plan" class="nv-plan"></div>
+      <ul class="nv-plan-key"><li><span class="nv-key-here"></span> você está aqui</li><li><span class="nv-key-closed"></span> fechada ou futura</li><li><span class="nv-key-door"></span> porta desenhada no cenário</li></ul>
+    </div>
+
+    <div class="nv-stage-wrap">
+      <div class="nv-stage" id="nv-stage" aria-describedby="nv-stage-help">
+        <img class="nv-bg" id="nv-bg" alt="">
+        <div class="nv-layer" id="nv-layer"></div>
+        <div class="nv-hud" id="nv-hud"></div>
+        <p class="nv-stamp" id="nv-stamp"></p>
+      </div>
+      <p id="nv-stage-help" class="nv-help">Mouse ou Tab para focar objetos e portas; Enter abre. Esc fecha a inspeção ou, na sala, simula a volta ao mapa.</p>
+      <div class="nv-below" id="nv-below"></div>
+    </div>
+  </div>
+
+  <div class="nv-log-wrap">
+    <h3>O que aconteceu</h3>
+    <ol class="nv-log" id="nv-log" aria-live="polite"></ol>
+    <button type="button" class="nv-secondary" id="nv-log-clear">Limpar registro</button>
+  </div>
+  <noscript><p class="notice">A demonstração precisa de JavaScript. As tabelas abaixo trazem os mesmos dados.</p></noscript>
+</section>
+
+<section id="motor">
+  <div class="section-heading">
+    <p class="eyebrow">SDK 8.5.3 numa cópia isolada do projeto</p>
+    <h2>O que foi verificado no motor.</h2>
+    <p class="lead">Uma suíte temporária jogou as telas reais (<code>im_interior</code>, <code>im_visitar</code>, <code>interior_explorar</code>, portas dos favores) com cliques e teclas. Ela roda fora do repositório e não entra no jogo.</p>
+  </div>
+  <div class="table-wrap"><table class="nv-table">
+    <caption>Suíte <code>zz_auditoria_navegacao</code>, snapshot de 11/11/2026 12:49 UTC (base 4470029 + árvore de trabalho). Capturas em <code>X:/dev-tmp/requirements-whisper/auditoria-final/capturas/</code>.</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Resultado</th><th scope="col">Captura</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Torre, semana 1: baia → central pela lista</th><td>Passou. Relógio, minutos e energia iguais; o mapa não abre. CAB e servidores fora da lista. <span class="nv-tag nv-motor">Motor</span></td><td><code>01_torre_baia_tarde</code>, <code>02_torre_central_tarde</code></td></tr>
+      <tr><th scope="row">Objetos da central + Esc em dois níveis</th><td>Passou. O primeiro Esc fecha a inspeção e fica na central; o segundo volta ao mapa. <span class="nv-tag nv-motor">Motor</span></td><td><code>03_torre_central_objetos</code></td></tr>
+      <tr><th scope="row">Salas futuras</th><td>Passou. A sala do CAB entra na lista na semana 5; servidores, só na 7.</td><td>—</td></tr>
+      <tr><th scope="row">Café da Torre às 19h</th><td>Confirmado: a central troca para a noite, mas o café, o refeitório e o arquivo mantêm o fundo de tarde. O terraço da Startup às 15h usa o fundo noturno.</td><td><code>04_torre_cafe_19h</code></td></tr>
+      <tr><th scope="row">Transição entre salas</th><td>Torre com transições ligadas: aparece a tela <code>im_transicao</code> (elevador). Prédio da Saúde: nenhuma tela (<code>IM_DIAG.telas</code> vazio), troca seca.</td><td><code>05_torre_transicao_elevador</code></td></tr>
+      <tr><th scope="row">Pessoas na sala</th><td>Saúde, semana 3, reuniões: Emily e Robert na agenda e no painel; nenhum sprite na cena.</td><td><code>06_saude_reunioes_pessoas_painel</code></td></tr>
+      <tr><th scope="row">Casarão</th><td>A lista tem mesa, sala de vidro, terraço e mesa aberta do café; o Café da esquina fica fora.</td><td><code>07_casarao_mesa</code></td></tr>
+      <tr><th scope="row">Galeria: porta por teclado</th><td>Passou. Foco na porta + Enter leva ao balcão sem gastar minutos; a bancada reservada não aparece; objetos e Esc funcionam. <span class="nv-tag nv-integ">Integração</span></td><td><code>08_galeria_corredor</code>, <code>09_galeria_balcao_vaso</code></td></tr>
+      <tr><th scope="row">Favores em blocos que começam às 18h</th><td><strong>Bug encontrado</strong>: Startup s6 e Corporativo s8 fechavam todas as etapas. Reprodução enviada ao núcleo, que corrigiu; o reteste está em <a href="../validacao/favores-matriz.md">favores-matriz.md</a>.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="nv-help">Na fonte normal, a lista “Outras salas” da Torre mostra só duas salas e meia; “Café do térreo” aparece cortado até rolar com Alt+↓ (captura 02).</p>
+</section>
+
+<section id="fluxo">
+  <div class="section-heading">
+    <p class="eyebrow">Como o motor encadeia as telas</p>
+    <h2>Fluxo atual de um tempo livre.</h2>
+  </div>
+  <div class="nv-flow" role="img" aria-label="Mapa leva à sala por Entrar e explorar. A sala leva a outras salas do mesmo prédio, à inspeção de objetos, de volta ao mapa ou ao fim do tempo livre.">
+    <div class="nv-node"><strong>Mapa da cidade</strong><code>screen im_mapa</code><span>Painel do lugar · “Entrar e explorar”</span></div>
+    <div class="nv-arrow">Entrar e explorar<br><small>cobra o trajeto entre lugares</small></div>
+    <div class="nv-node nv-node-main"><strong>Sala</strong><code>screen im_interior</code><span>fundo · painel de ações · outras salas</span></div>
+    <div class="nv-branches">
+      <div class="nv-node"><strong>Outra sala do prédio</strong><code>im_visitar</code><span>0 min · lista <span class="nv-tag nv-motor">Motor</span> · porta <span class="nv-tag nv-integ">Integração</span></span></div>
+      <div class="nv-node"><strong>Objetos da sala</strong><code>interior_explorar · favor_explorar</code><span>Esc volta à mesma sala</span></div>
+      <div class="nv-node"><strong>Volta ao mapa</strong><code>Return("mapa")</code><span>botão, Esc, Backspace, clique direito</span></div>
+      <div class="nv-node"><strong>Encerrar o tempo livre</strong><code>im_ir_para_casa</code><span>trajeto até a República e resumo</span></div>
+    </div>
+  </div>
+  <div class="columns nv-two">
+    <div><h3>Transitividade</h3><p>A lista de salas é um grafo completo: de qualquer sala aberta se vai direto a qualquer outra do mesmo <code>lugar</code>. As portas da galeria desenham um caminho (corredor → balcão → bancada), mas a lista ainda permite pular do corredor para a bancada.</p></div>
+    <div><h3>Transição</h3><p>Na Torre a troca mostra a tela do elevador; no Casarão, a da escada (cerca de 1 s, com som, 0 min). Nos outros prédios o fundo troca sem tela. O teste no motor confirmou: nenhuma tela de transição no Prédio da equipe, e o dissolve citado no comentário de <code>mapa_cidade.rpy</code> não acontece.</p></div>
+  </div>
+</section>
+
+<section id="predios">
+  <div class="section-heading">
+    <p class="eyebrow">Salas com o mesmo lugar no mapa</p>
+    <h2>Prédios com várias salas.</h2>
+  </div>
+  <div class="table-wrap"><table class="nv-table">
+    <caption>Salas abertas por semana. Salas futuras ou fechadas não aparecem dentro do prédio.</caption>
+    <thead><tr><th scope="col">Prédio</th><th scope="col">Rota</th><th scope="col">Salas</th><th scope="col">Estado</th><th scope="col">Fonte</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Torre Vértice</th><td>Corporativo</td><td>baia 12º, central 3º, café térreo, refeitório 2º, arquivo subsolo; CAB 15º (sem. 5); servidores subsolo (sem. 7); café público (todas as rotas)</td><td><span class="nv-tag nv-motor">Motor</span></td><td><code>data/intermissoes_corporativo.rpy:24</code></td></tr>
+      <tr><th scope="row">Prédio da equipe</th><td>Saúde</td><td>mesa e reuniões 3º, copa 2º, refeitório térreo; servidores (sem. 6); sala de estudo da faculdade (todas as rotas)</td><td><span class="nv-tag nv-motor">Motor</span></td><td><code>data/intermissoes_saude.rpy:19</code>, <code>data/campus_rotina.rpy:10</code></td></tr>
+      <tr><th scope="row">Casarão amarelo</th><td>Startup</td><td>mesa e sala de vidro 2º, terraço; mesa aberta do café (todas as rotas). O Café da esquina é outro lugar, a 0 min pela escada.</td><td><span class="nv-tag nv-motor">Motor</span></td><td><code>data/intermissoes_startup.rpy:18</code>, <code>data/mapa_cidade.rpy:122</code></td></tr>
+      <tr><th scope="row">Galeria Estação</th><td>todas, sem. 3+</td><td>corredor, balcão da loja, bancada (só com visita combinada)</td><td><span class="nv-tag nv-integ">Integração</span></td><td><code>data/favores_mundo.rpy:74</code>, portas <code>:175</code></td></tr>
+      <tr><th scope="row">Centro Pontes</th><td>todas, sem. 3+</td><td>entrada, sala comunitária, sala de fazer (reservada)</td><td><span class="nv-tag nv-integ">Integração</span></td><td><code>data/favores_mundo.rpy:85</code></td></tr>
+      <tr><th scope="row">Academia, Cineclube, Mercado</th><td>todas, sem. 3+</td><td>2 salas cada; estúdio da Academia reservado</td><td><span class="nv-tag nv-integ">Integração</span></td><td><code>data/favores_mundo.rpy:66–84</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="objetos">
+  <div class="section-heading">
+    <p class="eyebrow">O que dá para examinar</p>
+    <h2>Objetos reais e onde aparecem.</h2>
+    <p class="lead">Nenhum objeto aparece na sala em si. Todos ficam na tela de inspeção aberta por “Objetos desta sala”.</p>
+  </div>
+  <div class="nv-object-grid" id="nv-object-grid"></div>
+  <p class="nv-help">Sem objetos hoje: mesa da equipe, baia, refeitório, sala de reuniões, arquivo, terraço, servidores, sala do CAB e bandejão.</p>
+</section>
+
+<section id="horario">
+  <div class="section-heading">
+    <p class="eyebrow">Fundo escolhido por <code>im_poi_bg</code></p>
+    <h2>Manhã, tarde e noite em cada sala.</h2>
+    <p class="lead">O motor usa <code>bg_noite</code> das 18h às 6h. Para um fundo com sufixo de período, procura a variante; se ela não existe, mantém o fundo original.</p>
+  </div>
+  <div class="table-wrap"><table class="nv-table nv-period-table" id="nv-period-table"><caption>Fundo de cada sala por período. Uma célula com aviso indica que o motor repete um fundo de outro período.</caption></table></div>
+</section>
+
+<section id="teclado">
+  <div class="section-heading"><p class="eyebrow">Acesso sem mouse</p><h2>Teclado e foco.</h2></div>
+  <div class="table-wrap"><table class="nv-table">
+    <thead><tr><th scope="col">Onde</th><th scope="col">No jogo</th><th scope="col">Nesta página</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sala</th><td>Tab/setas movem o foco; Enter ativa; Esc, Backspace ou clique direito voltam ao mapa; Alt+↑/↓ rola a lista de salas; PgUp/PgDn rolam as ações. <span class="nv-tag nv-motor">Motor</span></td><td>Tab percorre planta, cenário e painel; Esc simula a volta ao mapa.</td></tr>
+      <tr><th scope="row">Portas</th><td>Botões com <code>alt</code>, destaque no foco; o teste foca a porta e envia Enter. <span class="nv-tag nv-integ">Integração</span></td><td>Botões focáveis com rótulo sempre visível.</td></tr>
+      <tr><th scope="row">Inspeção</th><td>Clique no objeto ou Tab+Enter na lista; Esc fecha a folha e depois volta à sala. <span class="nv-tag nv-motor">Motor</span></td><td>Igual, com o nome do objeto no foco e no hover.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="problemas">
+  <div class="section-heading"><p class="eyebrow">Em ordem de impacto</p><h2>Problemas prioritários.</h2></div>
+  <ol class="nv-issues">
+    <li><h3>Objetos fora da sala</h3><p>A arte da sala não reage ao mouse. Os objetos só aparecem depois de “Objetos desta sala”, numa segunda tela com o mesmo fundo. Olhando o cenário, o jogador não descobre o que é clicável.</p><p class="nv-src"><code>scripts/mechanics/interiores_exploracao.rpy:48</code>, <code>:108</code></p></li>
+    <li><h3>Prédios das rotas sem portas</h3><p>Torre, Prédio da equipe e Casarão só têm a lista. As portas existem apenas nos prédios dos favores. Na Torre, com 6 a 8 salas, a lista precisa de rolagem por Alt+↓.</p><p class="nv-src"><code>scripts/mechanics/mundo_rotina.rpy:78–103</code>, <code>scripts/mechanics/favores_interacao.rpy:60</code></p></li>
+    <li><h3>Lista de salas cobre o cenário</h3><p>O quadro ocupa x 40–1200, y 610–900 da tela 1920×1080, exatamente onde ficam mesas e chão. Na demonstração, a vista “Como o jogo mostra” desenha esse quadro na mesma posição.</p></li>
+    <li><h3>Fundo noturno faltando</h3><p>Copa/café, refeitório, sala de reuniões e arquivo não têm noite. O terraço só tem noite e aparece escuro às 15h (confirmado no motor). No Corporativo, semana 8 (18h), a central escurece, mas o café do térreo continua de tarde (captura 04). Os fundos dos favores ganharam, depois desta auditoria, uma variante noturna escurecida do mesmo arquivo; os das rotas ainda não.</p><p class="nv-src"><code>logic/intermissao.rpy:165</code>, <code>data/backgrounds.rpy</code></p></li>
+    <li><h3>Salas futuras somem dentro do prédio</h3><p>O mapa diz “Abre na semana 5”. Dentro da Torre, a sala do CAB simplesmente não aparece até lá.</p><p class="nv-src"><code>logic/mundo_rotina.rpy:10</code></p></li>
+    <li><h3>Cafés duplicados ou separados</h3><p>A Torre lista “Café do térreo” e “Torre Vértice · café público”, com o mesmo fundo. No Casarão, o Café da esquina fica a 0 min, mas não entra na lista; a “mesa aberta do café” entra.</p><p class="nv-src"><code>data/cidade_aberta.rpy</code></p></li>
+    <li><h3>Pessoas só no painel</h3><p>A agenda põe pessoas na sala, mas o cenário fica vazio. Os personagens dos favores não entram na agenda.</p></li>
+    <li><h3>Troca seca nos prédios sem meio interno</h3><p><code>im_mostrar_local</code> troca o fundo sem <code>with</code>. Confirmado no motor: nenhuma tela de transição no Prédio da equipe.</p><p class="nv-src"><code>logic/intermissao.rpy:875</code></p></li>
+  </ol>
+</section>
+
+<section id="propostas">
+  <div class="section-heading"><p class="eyebrow">Nada disto está no jogo</p><h2>Propostas para discutir.</h2></div>
+  <div class="nv-proposals">
+    <article><span class="nv-tag nv-prop">Proposta</span><h3>Objetos na própria sala</h3><p>Usar os dados atuais (<code>INTERIOR_SALAS</code>, <code>FAVORES_OBJETOS</code>) para desenhar os objetos já em <code>im_interior</code>, com o mesmo brilho e etiqueta. “Objetos desta sala” vira só a lista acessível.</p></article>
+    <article><span class="nv-tag nv-prop">Proposta</span><h3>Portas nos prédios das rotas</h3><p>Reaproveitar o formato de <code>FAVORES_PORTAS</code> (destino, retângulo, rótulo): painel do elevador na Torre, escada no Prédio da equipe, escada do Casarão também para o café da esquina.</p></article>
+    <article><span class="nv-tag nv-prop">Proposta</span><h3>Lista recolhível</h3><p>Uma linha “Salas do prédio (N)” abre a lista quando o jogador pede. Salas futuras aparecem desabilitadas, com o motivo.</p></article>
+    <article><span class="nv-tag nv-prop">Proposta</span><h3>Noite sem arte nova</h3><p>Estender às salas das rotas a variante escurecida por <code>matrixcolor</code> que os favores já usam (<code>image bg favor_*_noite</code>). Prioridade: copa/café e refeitório, que aparecem nas três rotas; o terraço precisa do caminho inverso (uma versão de dia).</p></article>
+    <article><span class="nv-tag nv-prop">Proposta</span><h3>Quem está na sala</h3><p>Retrato pequeno no ponto da sala onde a pessoa está, ligado à mesma ação “Conversar”. Exige revisar posições em cada fundo.</p></article>
+  </div>
+</section>
+
+<section id="testar">
+  <div class="section-heading"><p class="eyebrow">Roteiros curtos</p><h2>O que já dá para testar.</h2></div>
+  <ol class="nv-steps">
+    <li><span class="nv-tag nv-motor">Motor</span> <strong>Corporativo, semana 1, sexta 15h.</strong> O tempo livre começa na baia. Em “Outras salas”, vá à central, ao café e ao arquivo; o relógio não anda. Na central, depois de observar, “Objetos desta sala” mostra terminal, bloco e garrafa. Esc volta à sala; Esc de novo, ao mapa.</li>
+    <li><span class="nv-tag nv-motor">Motor</span> <strong>Saúde, semana 3.</strong> Prédio da equipe com mesa, reuniões, copa, refeitório e sala de estudo. Emily e Robert na sala de reuniões; Joseph e César na copa.</li>
+    <li><span class="nv-tag nv-integ">Integração</span> <strong>Semana 3+, bloco principal, antes do commit.</strong> Mapa → Galeria Estação → Entrar e explorar → porta “Balcão da loja de Sérgio” (mouse ou foco + Enter) → “Objetos desta sala” → luminária, caixa, vaso.</li>
+  </ol>
+</section>
+
+<section id="fontes">
+  <div class="section-heading"><p class="eyebrow">Evidências</p><h2>Fontes e limites.</h2></div>
+  <p>Revisão escrita: <a href="../design/revisao-navegacao-interna.md">revisao-navegacao-interna.md</a>. Auditoria anterior: <a href="../design/sidequests-navegacao.md">sidequests-navegacao.md</a>. Núcleo dos favores: <a href="../design/favores-nucleo.md">favores-nucleo.md</a>.</p>
+  <p class="source-links"><a href="../../game/scripts/mechanics/mundo_rotina.rpy">mundo_rotina.rpy (im_interior)</a><a href="../../game/scripts/mechanics/intermissao_fluxo.rpy">intermissao_fluxo.rpy</a><a href="../../game/logic/mundo_rotina.rpy">logic/mundo_rotina.rpy</a><a href="../../game/logic/intermissao.rpy">logic/intermissao.rpy</a><a href="../../game/scripts/mechanics/interiores_exploracao.rpy">interiores_exploracao.rpy</a><a href="../../game/data/interiores_exploracao.rpy">data/interiores_exploracao.rpy</a><a href="../../game/scripts/mechanics/favores_interacao.rpy">favores_interacao.rpy (integração)</a><a href="../../game/data/favores_mundo.rpy">data/favores_mundo.rpy (integração)</a><a href="../../game/tests/mundo_rotina.rpy">tests/mundo_rotina.rpy</a><a href="../../game/tests/favores_integracao.rpy">tests/favores_integracao.rpy</a></p>
+  <aside class="notice"><strong>Limites</strong><p>Sem lint, sem testes do motor e sem partida jogada nesta revisão. As posições dos objetos vêm dos dados (base 1920×1080) e usam a imagem inteira em vez do recorte do jogo: são uma aproximação visual. A demonstração não reproduz custo de atividades, energia, mapa nem saves.</p></aside>
+</section>
+</main>
+</div>
+</body>
+</html>

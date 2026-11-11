@@ -228,7 +228,8 @@ init 2 python:
             return False
         setattr(store, var, True)
         for a in ROUTES["corporativo"]["achievements"]:
-            if a["var"] == var:
+            # A HUD mostra a conquista com ícone e cor (hud_faixa.rpy).
+            if a["var"] == var and not getattr(store, "HUD_CONQUISTA_SPLASH", False):
                 renpy.notify(_("Conquista: {titulo}").format(titulo=__(a["title"])))
         return True
 

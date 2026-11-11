@@ -1,6 +1,6 @@
 # O jogo atual
 
-Pasta principal: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`. Consulte o [atlas integral](catalogo/integral.html) para cenários, personagens, figurinos, documentos e capturas; o [plano visual de sidequests](catalogo/sidequests.html) apresenta propostas e demonstrações locais.
+Pasta principal: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`. Versão desta entrega: **1.6.0-cidade**. Consulte o [atlas integral](catalogo/integral.html) e o [catálogo dos favores](catalogo/sidequests.html): ambos distinguem implementação, evidência no motor e propostas futuras.
 
 ## Campanha e rotina
 
@@ -18,24 +18,30 @@ Joice acompanha as três rotas, com agenda, figurinos, conversas e memória de m
 
 A [revisão do elenco](catalogo/estilo-elenco.html) usa Emily, César, Lucas, Daiana, Tainá, Otávio, Bia, Kauã, Ingrid e Joice como referências de desenho. O [plano de fechamento](plans/2026-11-10-fechamento-arte.md) registra a correção concluída dos 18 sprites de Joice e das sete identidades com diferenças de acabamento, incluindo roupas alternativas e expressões. Originais e procedência ficam preservados; Rayane e Ítalo mantêm suas proporções aprovadas.
 
-## Próxima expansão, ainda proposta
+## Favores integrados
 
-Os [14 roteiros completos](roteiros/favores/README.md) já foram escritos e revisados por continuidade. Cada um tem símbolo SVG, cenas dialogadas, escolhas e retornos. A aba **Conquistas** consulta os desbloqueios reais da partida; a aba **Favores** registra aceites efetivos. Ambas ficam em Mochila → notebook. A ajuda a Joice na semana 3 já dispara o aviso “Favor aceito”, com símbolo, nome, animação e som. As outras histórias ainda precisam ser integradas à campanha. O Centro Pontes foi reposicionado no estudo de mapa para a área residencial ao pé do morro, sem alterar ainda a cidade jogável.
+Os [14 roteiros completos](roteiros/favores/README.md) foram integrados ao mapa, à agenda, à mochila e ao notebook. Há aceite, recusa, adiamento, etapas, escolhas persistentes, posse e devolução de empréstimos, recompensas e retornos. Cinco lugares e 17 salas principais dos favores foram acrescentados, com acessos reservados adicionais. A aba **Conquistas** consulta desbloqueios reais; **Favores** mostra as histórias aceitas. Ambas ficam em Mochila → notebook. O aceite não equivale a conclusão.
 
 A [direção de áudio](design/audio-direcao.md) descreve música, ambiência, efeitos de objetos e feedbacks de HUD/menus. O [inventário por roteiro](design/audio-cenas.csv) lista 94 arquivos atuais e separa comandos existentes de propostas para regeneração futura.
 
-As 14 sidequests cobrem campus, mostra, prova, feira, cinema, fotografia e pequenos projetos de arte, loja, academia, voluntariado e cuidado animal. Helena, Nara, Sérgio, Malu, Aline e Bento têm estudos visuais, ainda sem integração narrativa. Pingo é o cão caramelo de Bento. O gato preto ligado a Joice aparece no jardim do prédio dela; a prévia permite escolher um nome, mas só a futura integração guardará isso no save e nas mensagens do jogo.
+As histórias cobrem campus, mostra, prova, feira, cinema, fotografia, arte, loja, academia, voluntariado e cuidado animal. Helena, Nara, Sérgio, Malu, Aline e Bento participam das cenas e dos balões do mapa nas condições da agenda. Pingo é o cão caramelo de Bento. O jardim ligado a Joice tem três visitas e nome do gato persistente; a auditoria visual ainda aponta recursos de jardim e animais gerados que não aparecem nas cenas. Isso permanece uma lacuna de apresentação, não falta do estado narrativo.
 
-Prioridade de implementação: um encontro curto de Joice ou Nara, com aceitar/adiar/recusar, duas visitas, objeto e retorno; depois mapa e agenda; só então ampliar o conjunto. O caderno HTML demonstra interações, não executa a campanha nem grava no save. O [mapa de memórias](design/conquistas-cidade-proposta.md) também é proposta.
+A [matriz de validação](validacao/favores-matriz.md) registra todas as etapas dos 14 favores e do jardim nas três rotas em campanhas automatizadas, com save/load, rollback e limites explícitos. Não houve uma partida humana completa. As demonstrações do HTML são simulações locais e não alteram o save. O [mapa de memórias proposto](design/conquistas-cidade-proposta.md) não deve ser confundido com a biblioteca de conquistas que já existe no motor.
 
 ## Como avaliar
 
 ### Recompensas e mundo que muda — revisão de roteiro
 
-A [matriz de consequências dos favores](design/recompensas-favores.md) reforça itens persistentes, alterações de cenário, acessos opcionais e referências em encontros futuros. Esta é especificação de histórias ainda documentais: no runtime atual o registro `favores_aceitos` guarda o aceite, não conclusão nem recompensa. Abrir o notebook não entrega itens ou concede acessos.
+A [matriz de consequências](design/recompensas-favores.md) descreve a intenção narrativa; a [matriz de validação](validacao/favores-matriz.md) registra o que foi comprovado. O núcleo mantém aceite, etapas, conclusão, itens e escolhas. Abrir o notebook não entrega objetos nem concede acessos.
 
 Direção de implementação: cada encerramento precisa de um resultado visível e de um retorno posterior. Um presente é posse do jogador; um empréstimo mantém dono e devolução; um consumível pode acabar; uma fotografia não aparece se foi apagada ou não houve autorização. A conclusão pode abrir atividades de convivência, salas com horário combinado ou oportunidades de feedback para o projeto, sem aprovar automaticamente requisitos ou bloquear a campanha principal para quem não fizer favores.
 
 O final pode mostrar uma montagem do mundo conforme os encontros vividos: mural com a exposição real, sala preparada ou ainda fechada, objetos presentes no quarto e mensagens que usam o nome do gato escolhido. Nenhuma história não jogada aparece como concluída; um favor feito na semana8 tem retorno no mesmo encerramento ou epílogo, sem depender de uma semana9 inexistente.
 
 Compare os sprites em fundo claro/escuro e junto do elenco no motor. Consulte o relatório do pacote mais recente antes de testar: uma mudança apenas documental não atualiza um executável já extraído. Não há medição final de duração com jogadores nem validação externa recente do serviço remoto de chat.
+
+## HUD, capa e direção de CGs
+
+A HUD fixa contém mochila com hover, local quando declarado, conjunto notebook/celular com selo vermelho, energia compacta e relógio. Itens, amizade, favores e conquistas usam fila de avisos temporários; o coração é verde. No mapa, a fila usa o rodapé e mostra um aviso por vez. Avisos aguardam durante escolhas e consulta do notebook, sem conceder recompensas por serem exibidos.
+
+A capa atual é conceitual, sem personagens; as duas versões anteriores continuam preservadas. O título tem base escura para contraste. O [plano ampliado de CGs](design/cgs-cenas-importantes.md) reúne 47 candidatos auditados, com primeira onda de 14 bases: três por rota, quatro de Joice e uma transversal. As CGs ainda são planejamento, sem inserção no roteiro ou galeria implementada.

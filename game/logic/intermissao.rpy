@@ -122,8 +122,20 @@ init python:
         return None
 
     def im_nome(cid):
+        if cid in FAVORES_PESSOAS:
+            return __(FAVORES_PESSOAS[cid]["nome"])
         dados = AMIGOS_DATA.get(cid)
         return __(dados["name"]) if dados else cid
+
+    # Ganchos dos favores: logic/favores_mundo.rpy os substitui. Sem favores,
+    # nenhum local muda e nenhuma opção extra aparece.
+    def favor_poi_estado(poi, semana, rota=None):
+        return poi
+
+    def favor_pares(poi_id, semana, rota=None):
+        return []
+
+    FAVORES_PESSOAS = {}
 
     def im_pois(semana, rota=None):
         """
@@ -145,7 +157,9 @@ init python:
                 q["estado"] = "aberto"
                 q["motivo"] = None
             q = joice_poi_estado(q, semana, rota)
-            saida.append(q)
+            q = favor_poi_estado(q, semana, rota)
+            if q is not None:
+                saida.append(q)
         return saida
 
     def im_quem_esta(poi, semana, rota=None):
@@ -157,6 +171,7 @@ init python:
         if not p:
             return None
         p = joice_poi_estado(p, semana, rota)
+        p = favor_poi_estado(p, semana, rota) or p
         # Variantes próprias conservam a geometria; o relógio existente é
         # a referência, sem calendário ou custo de tempo paralelo.
         if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
@@ -258,7 +273,7 @@ init python:
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,
         # 1 por local; estudar, descansar e mentoria, 1 no total.
-        if acao in ("conversar", "ajudar"):
+        if acao in ("conversar", "ajudar", "favor"):
             return (acao, alvo)
         if acao in ("observar", "visita_publica"):
             return (acao, poi)
@@ -561,6 +576,8 @@ init python:
             m = mentoria_dados(rota) or {}
             k = mentoria_proximo(rota) or len(m.get("passos", []))
             r = __("Mentoria com {nome} ({k} de {n})").format(nome=im_nome(alvo), k=k, n=len(m.get("passos", [])))
+        elif acao == "favor":
+            r = favor_rotulo(alvo)
         else:
             r = __(IM_ACOES[acao]["nome"])
         if com_local and poi and acao in ("observar", "estudar", "descansar", "aula", "grupo"):
@@ -587,7 +604,7 @@ init python:
         return (k, passo)
 
     def _im_montar_opcao(semana, poi, acao, alvo, rota, cansaco):
-        base = IM_ACOES[acao]
+        base = favor_base(alvo) if acao == "favor" else IM_ACOES[acao]
         desl = im_trajeto(store.im_local, poi, rota)
         minutos = base["min"] + desl["minutos"]
         e = base["energia"]
@@ -671,6 +688,7 @@ init python:
             for publica in ("visita_publica", "oficina"):
                 if publica in poi.get("acoes", []):
                     pares.append((publica, pid))
+            pares.extend(favor_pares(pid, semana, rota))
             for compromisso in ("aula", "grupo"):
                 if compromisso in poi.get("acoes", []):
                     noite = getattr(store, "im_bloco_atual", "principal")
@@ -775,7 +793,15 @@ init python:
         if ganho <= 0:
             renpy.notify(__("Teto de amizade desta semana atingido: a conversa rende, mas a amizade com {nome} não sobe.").format(nome=im_nome(cid)))
             return 0.0
-        add_friendship_point(cid, ganho)
+        # O resumo mostra o que subiu de verdade: quem já está em 10 não ganha nada.
+        if hasattr(store, "amizade_" + cid):
+            antes = getattr(store, "amizade_" + cid)
+            add_friendship_point(cid, ganho)
+            ganho = getattr(store, "amizade_" + cid) - antes
+            if ganho <= 0:
+                return 0.0
+        else:
+            add_friendship_point(cid, ganho)
         bloco = im_registro_bloco(rota=rota)
         bloco["amizade"][cid] = bloco["amizade"].get(cid, 0) + ganho
         _im_agregar(store.im_semana_atual, im_rota(rota))
@@ -987,7 +1013,8 @@ init python:
             for a in conquistas_extra(rota):
                 if a["id"] == cid:
                     setattr(store, a["var"], True)
-                    renpy.notify(__("Conquista do tempo livre: {titulo}").format(titulo=__(a["title"])))
+                    if not getattr(store, "HUD_CONQUISTA_SPLASH", False):
+                        renpy.notify(__("Conquista do tempo livre: {titulo}").format(titulo=__(a["title"])))
         return k
 
     def conquistas_extra(rota=None):

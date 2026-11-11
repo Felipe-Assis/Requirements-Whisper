@@ -1,0 +1,598 @@
+# Favores no mundo: quando uma etapa aparece no mapa, o que ela custa, o que as
+# salas mostram e o que a mochila e o notebook guardam. As regras de posse e de
+# conclusão estão em logic/favores.rpy; o roteiro de cada etapa, em story/favores/.
+#
+# Nada aqui concede ou conclui por consulta. O mapa só oferece uma etapa quando
+# o calendário, a ordem e a presença de quem convida permitem; o jogador escolhe
+# se vai, e a ordem entre favores diferentes nunca é imposta.
+init 6 python:
+
+    # ---------------- etapas ----------------
+
+    def favor_etapas_ids(favor_id):
+        ids = [e["id"] for e in FAVORES_HISTORIAS[favor_id]["etapas"]]
+        return ids + [e for (f, e) in FAVORES_ETAPAS_EXTRA if f == favor_id]
+
+    def favor_alvo(alvo):
+        """'favor:etapa[:variante]' -> dados da etapa, ou None. O jardim é independente do retrato."""
+        partes = str(alvo).split(":")
+        if len(partes) < 2:
+            return None
+        favor_id, etapa = partes[0], partes[1]
+        variante = partes[2] if len(partes) > 2 else ""
+        if favor_id == "jardim_joice":
+            if etapa not in FAVORES_JARDIM:
+                return None
+            return {"favor": "foto_joice", "etapa": "jardim_" + etapa, "arg": etapa,
+                    "label": "favor_jardim_joice", "variante": "", "jardim": True}
+        if favor_id not in FAVORES_HISTORIAS or etapa not in favor_etapas_ids(favor_id):
+            return None
+        if variante and not (favor_id == "foto_joice" and etapa == "preparar" and variante in FAVORES_FOTO_VARIANTES):
+            return None
+        return {"favor": favor_id, "etapa": etapa, "arg": etapa, "label": FAVORES_HISTORIAS[favor_id]["label"],
+                "variante": variante, "jardim": False}
+
+    def favor_etapa_info(a):
+        if a["jardim"]:
+            dados = FAVORES_JARDIM[a["arg"]]
+            return {"titulo": dados["titulo"], "minutos": dados["minutos"], "energia": dados["energia"],
+                    "poi": "joice_casa", "semana_min": 1, "semana_max": FAVORES_SEMANA_FINAL, "lugar": "casa_joice"}
+        favor_id, etapa = a["favor"], a["etapa"]
+        dados = FAVORES_ETAPAS_EXTRA.get((favor_id, etapa))
+        if dados is None:
+            dados = next(e for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa)
+        info = {"titulo": dados["titulo"], "minutos": dados["minutos"], "energia": dados["energia"],
+                "poi": FAVORES_ETAPA_POI[favor_id][etapa], "semana_min": dados["semana_min"],
+                "semana_max": dados["semana_max"], "lugar": dados["lugar"]}
+        if a["variante"]:
+            variante = FAVORES_FOTO_VARIANTES[a["variante"]]
+            info["minutos"], info["poi"] = variante["minutos"], variante["poi"]
+            info["lugar"] = FAVORES_SALAS[variante["poi"]]["lugar"]
+        return info
+
+
+    def _favor_anterior(favor_id, etapa):
+        if (favor_id, etapa) == ("concurso_joice", "relato"):
+            return "confirmar"
+        ids = [e["id"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] != "continuidade"]
+        if etapa not in ids or ids.index(etapa) == 0:
+            return None
+        return ids[ids.index(etapa) - 1]
+
+    def _favor_jardim_bloqueio(a, semana, registro):
+        if not (store.joice_convite_casa and joice_conhece() and joice_presente(semana, "joice_casa")):
+            return "presenca"
+        feitas = registro["etapas"]
+        ultima = max([q["semana"] for e, q in feitas.items() if e.startswith("jardim_")] or [0])
+        if a["arg"] == "conhecer":
+            return None
+        if "jardim_conhecer" not in feitas or not registro["escolhas"].get("jardim_encontro"):
+            return "ordem"
+        if semana <= ultima:
+            return "espera"
+        if a["arg"] == "tigela" and "jardim_retorno" in feitas:
+            return "ordem"
+        return None
+
+    def favor_etapa_bloqueio(a, semana=None):
+        """None se a etapa pode ser oferecida agora; senão o motivo. Não olha minutos nem energia disponíveis."""
+        semana = store.im_semana_atual if semana is None else semana
+        favor_id, etapa = a["favor"], a["etapa"]
+        info = favor_etapa_info(a)
+        if getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
+            return "bloco"
+        if not info["semana_min"] <= semana <= info["semana_max"]:
+            return "janela"
+        registro = _favor_ref(favor_id)
+        if etapa in registro["etapas"]:
+            return "feita"
+        if a["jardim"]:
+            return _favor_jardim_bloqueio(a, semana, registro)
+        if registro["escolhas"].get("convite") == "recusado":
+            return "recusado"
+        if favor_id in FAVORES_COM_JOICE and not joice_conhece():
+            return "joice"
+        if (favor_id, etapa) == ("foto_joice", "preparar") and len(store.joice_encontros) < 2:
+            return "encontros"
+        if etapa == "continuidade":
+            if not registro["concluido"]:
+                return "conclusao"
+            if favor_id in FAVORES_CONTINUIDADE_CONVERSA:
+                # Conversa de acompanhamento (onde o presente ganha lugar): sem reserva, só depois do retorno.
+                retorno = registro["etapas"].get("retorno")
+                if retorno is None or not (retorno["semana"] < semana or semana == info["semana_max"]):
+                    return "retorno"
+                return None
+            if registro["escolhas"].get("acesso") is not True or registro["acesso_semana"] is None:
+                return "acesso"
+            if not (registro["acesso_semana"] < semana or semana == info["semana_max"]):
+                return "janela_acesso"
+            return None
+        anterior = _favor_anterior(favor_id, etapa)
+        if anterior:
+            alternativas = ("evento", "relato") if (favor_id, etapa) == ("concurso_joice", "retorno") else (anterior,)
+            feitas = [registro["etapas"][e] for e in alternativas if e in registro["etapas"]]
+            if not feitas:
+                return "ordem"
+            if (favor_id, etapa) not in FAVORES_SEM_ESPERA and not any(q["semana"] < semana for q in feitas):
+                return "espera"
+        if (favor_id, etapa) == ("concurso_joice", "confirmar") and 6 not in store.joice_encontros:
+            return "joice_semana_6"
+        if (favor_id, etapa) == ("concurso_joice", "relato") and "evento" in registro["etapas"]:
+            return "evento_feito"
+        return None
+
+    def _favor_montar_alvos():
+        alvos = []
+        for favor_id in FAVORES_ORDEM:
+            for etapa in favor_etapas_ids(favor_id):
+                if (favor_id, etapa) == ("foto_joice", "preparar"):
+                    for variante, dados in FAVORES_FOTO_VARIANTES.items():
+                        alvos.append(("%s:%s:%s" % (favor_id, etapa, variante) if variante else "%s:%s" % (favor_id, etapa), dados["poi"]))
+                else:
+                    alvos.append(("%s:%s" % (favor_id, etapa), FAVORES_ETAPA_POI[favor_id][etapa]))
+        for etapa in FAVORES_JARDIM:
+            alvos.append(("jardim_joice:" + etapa, "joice_casa"))
+        return alvos
+
+    FAVORES_ALVOS = _favor_montar_alvos()
+
+    def favor_pares(poi_id, semana, rota=None):
+        """Etapas que podem aparecer neste local, no formato de im_opcoes."""
+        if store.im_semana_atual != semana or getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
+            return []
+        return [("favor", alvo) for alvo, poi in FAVORES_ALVOS if poi == poi_id
+                and favor_etapa_bloqueio(favor_alvo(alvo), semana) is None]
+
+    def favor_base(alvo):
+        """Custo da etapa. Uma etapa iniciada é cobrada uma vez, mesmo que seja retomada."""
+        a = favor_alvo(alvo)
+        info = favor_etapa_info(a)
+        paga = a["etapa"] in _favor_ref(a["favor"])["cobradas"]
+        titulo = FAVORES[a["favor"]]["titulo"]
+        return {"min": 0 if paga else info["minutos"], "energia": 0 if paga else info["energia"],
+                "nome": info["titulo"], "recompensa": __("Favor · {titulo}").format(titulo=__(titulo))}
+
+    def favor_rotulo(alvo):
+        a = favor_alvo(alvo)
+        if a is None:
+            return __("Favor opcional")
+        info = favor_etapa_info(a)
+        if not a["jardim"] and not favor_aceito(a["favor"]) and a["etapa"] in ("preparar", "confirmar"):
+            # Um convite ainda não é um combinado: só a conversa o transforma em favor.
+            return __("Convite · {titulo}").format(titulo=__(FAVORES[a["favor"]]["titulo"]))
+        rotulo = __(info["titulo"])
+        if a["variante"]:
+            rotulo += __(FAVORES_FOTO_VARIANTES[a["variante"]]["sufixo"])
+        return rotulo
+
+    # ---------------- salas ----------------
+
+    def _favor_etapa_aberta(favor_id, etapas, semana):
+        return any(favor_etapa_bloqueio(favor_alvo("%s:%s" % (favor_id, e)), semana) is None for e in etapas)
+
+    def _favor_noturno(bg):
+        """À noite, o fundo escurecido. Nomes com _manha/_tarde já trocam de período em im_poi_bg."""
+        if (time_period() == "noite" and not bg.endswith(("_manha", "_tarde", "_noite"))
+                and renpy.has_image("bg " + bg + "_noite")):
+            return bg + "_noite"
+        return bg
+
+    def favor_sala_bg(poi_id, semana):
+        return _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
+
+    def _favor_sala_bg_dia(poi_id, semana):
+        if poi_id == "favor_quarto":
+            return "quarto_manha"
+        if poi_id == "favor_praca":
+            return "favor_praca_feira" if semana in (7, 8) else "favor_praca_tarde"
+        if poi_id == "favor_pontes_sala":
+            return ("favor_pontes_sala_janela" if _favor_etapa_aberta("voluntariado", ("preparar", "retorno"), semana)
+                    else "favor_pontes_sala_plantao")
+        if poi_id == "favor_cine_sala":
+            return ("favor_cine_sala_acesa" if _favor_etapa_aberta("cineclube", ("evento",), semana)
+                    else "favor_cine_sala_escura")
+        return FAVORES_BG[poi_id]
+
+    def _favor_sala_reservada_aberta(poi_id, semana):
+        return bool(favor_pares(poi_id, semana))
+
+    def favor_poi_estado(poi, semana, rota=None):
+        """Estado de uma sala dos favores: None esconde a sala reservada até a visita ser possível."""
+        sala = FAVORES_SALAS.get(poi["id"])
+        if sala is None:
+            return poi
+        saida = dict(poi)
+        estando_aqui = poi["id"] == getattr(store, "im_local", "")
+        if semana < FAVORES_SEMANA_INICIAL and not estando_aqui:
+            return None
+        if sala.get("quando") == "quarto" and not estando_aqui and not favor_quarto_itens():
+            return None
+        if getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
+            saida["estado"] = "fechado"
+            saida["motivo"] = __("Fechado à noite")
+        elif sala.get("reservada") and not estando_aqui and not _favor_sala_reservada_aberta(poi["id"], semana):
+            return None
+        saida["bg"] = favor_sala_bg(poi["id"], semana)
+        return saida
+
+    def favor_portas(poi_id, semana):
+        """Portas desta sala para salas do mesmo prédio que estão abertas agora (0 min)."""
+        abertas = {p["id"] for p in im_salas_predio(semana)}
+        return [(destino, rect, __(rotulo)) for destino, rect, rotulo in FAVORES_PORTAS.get(poi_id, [])
+                if destino in abertas and destino != poi_id]
+
+    # ---------------- objetos das salas ----------------
+
+    def _fe(favor_id, chave, padrao=None):
+        return _favor_ref(favor_id)["escolhas"].get(chave, padrao)
+
+    def _fetapa(favor_id, etapa):
+        return etapa in _favor_ref(favor_id)["etapas"]
+
+    def _fitem(item_id):
+        return _favor_itens().get(item_id, {}).get("estado")
+
+    # (id, arquivo, pasta, (x do centro, y do pé), (largura, altura), nome, visível, texto)
+    FAVORES_OBJETOS = {
+        "favor_galeria_corredor": [
+            ("expositor", "nara_expositor", "objetos", (360, 770), (520, 340), _("Expositor das gravuras de Nara"),
+             lambda: True,
+             lambda: (_("As três obras autorizadas de Nara continuam na ordem que ela decidiu: ave grande, janela com sombra de varal e uma terceira. Olhar a exposição não muda a vitrine.")
+                      if not _fetapa("portfolio", "preparar") else
+                      _("A vitrine segue a abertura combinada com Nara. Ela decide o que expor; sua parte foi a revisão que ela aceitou."))),
+            ("placa", "nara_placa_tema", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
+             lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") == "tema",
+             lambda: _("Placa da abertura por tema: as histórias pequenas aparecem primeiro, antes da seção de encomendas.")),
+            ("placa", "nara_placa_processo", "objetos", (900, 790), (240, 170), _("Placa da abertura"),
+             lambda: _fetapa("portfolio", "preparar") and _fe("portfolio", "abertura") not in (None, "tema"),
+             lambda: _("Placa da abertura pelo processo: duas impressões abrem a conversa sobre como as histórias de Nara são feitas.")),
+        ],
+        "favor_galeria_balcao": [
+            ("luminaria", "sergio_luminaria", "objetos", (700, 940), (330, 240), _("Luminária reservada"),
+             lambda: not _fetapa("catalogo", "retorno"),
+             lambda: _("Luminária de haste flexível, reservada. Olhar não guarda outra igual nem compra: a loja combina tudo por telefone ou no balcão.")),
+            ("caixa", "sergio_caixa", "objetos", (960, 960), (230, 150), _("Caixa de costura"),
+             lambda: True,
+             lambda: _("Caixa de costura com um risco na tampa. Perguntar sobre ela é uma conversa com Sérgio.")),
+            ("vaso", "sergio_vaso", "objetos", (1140, 950), (170, 190), _("Vaso reparado"),
+             lambda: True,
+             lambda: _("Vaso com uma emenda visível. A condição fica escrita, não escondida.")),
+        ],
+        "favor_academia_recepcao": [
+            ("banco", "academia_banco", "objetos", (700, 900), (360, 230), _("Banco de apoio"),
+             lambda: True,
+             lambda: (_("Banco de apoio, agora livre da passagem. O cartão do grupo só ganha marca depois de comparecer ao estúdio.")
+                      if _fetapa("academia", "retorno") else
+                      _("Banco de apoio, fora da porta. Um pedido recebido continua sendo diferente de uma vaga."))),
+        ],
+        "favor_mercado_atelie": [
+            ("peca", "peca_cadeira_original", "objetos", (930, 700), (190, 240), _("Peça de Joice sobre a cadeira"),
+             lambda: favor_aceito("concurso_joice") and not _fetapa("concurso_joice", "confirmar"),
+             lambda: _("A peça de Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
+            ("peca", "peca_cadeira_simplificada", "objetos", (930, 700), (190, 240), _("Peça de Joice sobre a cadeira"),
+             lambda: favor_aceito("concurso_joice") and _fetapa("concurso_joice", "confirmar"),
+             lambda: _("A versão simplificada de Joice, sem o recorte removido. A decisão final foi dela.")),
+            ("manequim", "manequim_peca", "objetos", (1090, 800), (260, 400), _("Manequim com a peça"),
+             lambda: _fetapa("concurso_joice", "confirmar"),
+             lambda: _("O manequim mostra a peça simplificada para a apresentação combinada. Autorização de retrato não foi necessária.")),
+            ("carretel", "carretel_coral", "objetos", (260, 560), (140, 110), _("Carretel coral"),
+             lambda: favor_aceito("concurso_joice"),
+             lambda: _("Carretel coral com uma ponta de linha solta, deixado na mesa de corte.")),
+        ],
+        "favor_cine_foyer": [
+            ("envelope", "cine_envelope", "objetos", (430, 760), (240, 160), _("Envelope da montadora"),
+             lambda: favor_aceito("cineclube") and not _fetapa("cineclube", "evento"),
+             lambda: _("Envelope com a descrição das duas cópias: a curta, de doze minutos, e a longa, que não chegou.")),
+        ],
+        "favor_pontes_sala": [
+            ("tigela", "bento_tigela", "objetos", (700, 930), (190, 130), _("Tigela de água"),
+             lambda: favor_aceito("animais"),
+             lambda: _("Tigela de água ao lado da cadeira de Bento. Pingo conhece o caminho e segue deitado fora da passagem.")),
+        ],
+        "favor_praca": [
+            ("luminaria", "feira_luminaria", "objetos", (1500, 790), (170, 230), _("Luminária de Nair"),
+             lambda: favor_aceito("feira") and _fitem("feira_luminaria") not in ("emprestado",),
+             lambda: _("Luminária à mostra. Como empréstimo, sai com dono e prazo; olhar não a leva embora.")),
+            ("caixa", "feira_caixa_costura", "objetos", (1650, 800), (200, 150), _("Caixa de costura"),
+             lambda: favor_aceito("feira") and _fitem("feira_caixa_costura") is None,
+             lambda: _("Caixa de costura com a tampa riscada. Só troca por um objeto próprio que Nair aceite.")),
+            ("radio", "feira_radio", "objetos", (1790, 795), (170, 140), _("Rádio remendado"),
+             lambda: favor_aceito("feira"),
+             lambda: _("Rádio remendado, sem garantia. Funciona; a estação é por sua conta.")),
+            ("retrato", "feira_porta_retrato", "objetos", (1560, 735), (140, 140), _("Porta-retrato restaurado"),
+             lambda: favor_aceito("feira") and _fitem("feira_porta_retrato") is None,
+             lambda: _("Porta-retrato restaurado, vazio. Fica em pé sozinho.")),
+            ("caderno", "feira_caderno_receitas", "objetos", (1730, 735), (160, 120), _("Caderno de receitas"),
+             lambda: favor_aceito("feira"),
+             lambda: _("Caderno de receitas de Nair. Não sai da mesa; dá para copiar uma receita, com a lacuna anotada.")),
+        ],
+        "favor_republica_cozinha": [
+            ("panela", "jantar_panela_funda", "objetos", (900, 600), (210, 150), _("Panela funda"),
+             lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
+             lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),
+            ("bilhete", "jantar_bilhete_tigela", "objetos", (1130, 610), (190, 130), _("Bilhete da cozinha"),
+             lambda: _favor_ref("jantar")["concluido"],
+             lambda: _("Bilhete preso na cozinha com as contribuições confirmadas do jantar.")),
+        ],
+    }
+    # (x, y, largura, altura) do painel de leitura; padrão à direita. Escolhido para não cobrir os objetos.
+    FAVORES_OBJETOS_PAINEL = {"favor_praca": (40, 150, 620, 760), "favor_quarto": (40, 500, 820, 420)}
+
+    def favor_objetos_visiveis(sala):
+        if sala == "favor_quarto":
+            return favor_quarto_objetos()
+        saida = []
+        for oid, asset, pasta, pos, tam, nome, visivel, texto in FAVORES_OBJETOS.get(sala, []):
+            caminho = favor_historia_asset(asset, pasta)
+            if caminho and visivel():
+                saida.append({"id": oid, "caminho": caminho, "pos": pos, "tam": tam, "nome": __(nome), "texto": texto})
+        return saida
+
+    def favor_sala_com_objetos(sala):
+        return bool(favor_objetos_visiveis(sala))
+
+    def favor_sala_atual():
+        sala = getattr(store, "im_local", "")
+        return sala if sala in FAVORES_SALAS else None
+
+    # ---------------- despacho no tempo livre ----------------
+
+    def favor_op_preparar(op):
+        """Valida de novo a etapa e grava as escolhas de duração e lugar antes do encontro."""
+        a = favor_alvo(op["alvo"])
+        if a is None or favor_etapa_bloqueio(a, store.im_semana_atual) is not None:
+            return None
+        if a["etapa"] == "preparar" and a["favor"] == "foto_joice" and not a["jardim"]:
+            dados = FAVORES_FOTO_VARIANTES[a["variante"]]
+            favor_escolher("foto_joice", "duracao", dados["duracao"])
+            favor_escolher("foto_joice", "local", dados["local"])
+        return a
+
+    def favor_op_abrir(a, op):
+        """Guarda o ambiente de origem e cobra a etapa se o favor já foi aceito."""
+        antes = {cid: bool(getattr(store, "disponivel_" + cid, False)) for cid in route_contact_ids()}
+        store.favores_ctx = {"favor": a["favor"], "etapa": a["etapa"], "disp": antes}
+        if a["jardim"] or favor_aceito(a["favor"]):
+            _favor_pagar(a, op)
+
+    def _favor_pagar(a, op):
+        if a["etapa"] in _favor_ler(a["favor"])["cobradas"]:
+            return
+        registro = _favor_ler(a["favor"])
+        registro["cobradas"].append(a["etapa"])
+        _favor_gravar(a["favor"], registro)
+        im_pagar_acao(op)
+
+    def favor_op_fechar(a, op, resultado):
+        """Sempre restaura contatos e personagens; cobra a etapa iniciada uma vez e registra o tempo."""
+        ctx = store.favores_ctx
+        if ctx:
+            for cid, ligado in ctx["disp"].items():
+                setattr(store, "disponivel_" + cid, ligado)
+        store.favores_ctx = None
+        for tag in ("favor_pessoa", "favor_banco", "joice", "npc_roommate"):
+            renpy.hide(tag)
+        if resultado is True:
+            favor_retornar(a["favor"], a["etapa"])
+        iniciada = a["jardim"] or favor_aceito(a["favor"])
+        if iniciada:
+            _favor_pagar(a, op)
+            im_aplicar_recompensa(op)
+        return iniciada
+
+    # ---------------- consulta: mochila, documentos, notebook ----------------
+
+    def favor_asset_composto(nome):
+        """Peças reais de uma folha composta (tupla de caminhos) ou None se alguma peça faltar."""
+        composto = FAVORES_ASSET_COMPOSTOS.get(nome)
+        if composto is None:
+            return None
+        if _fe("foto_joice", "local") == "cafe" and nome in FAVORES_ASSET_COMPOSTOS_CAFE:
+            composto = FAVORES_ASSET_COMPOSTOS_CAFE[nome]
+        pasta, pecas = composto
+        caminhos = tuple(_favor_caminho(pasta, peca) for peca in pecas)
+        return caminhos if all(caminhos) else None
+
+    def _favor_caminho(pasta, nome):
+        caminho = "images/favores/%s/%s.png" % (pasta, nome)
+        return caminho if renpy.loadable(caminho) else None
+
+    def favor_item_imagem(item_id):
+        """Arquivo real do item (ou tupla de peças); None se a arte ainda não existe."""
+        pecas = FAVORES_ITEM_ARTE.get(item_id)
+        if item_id == "folha_prova" and _fe("prova", "nota_revisada") is not None:
+            pecas = [("artefatos", "folha_prova_revisada")]
+        elif item_id == "academia_cartao":
+            carimbado = bool(_fe("academia", "carimbo"))
+            pecas = [("objetos", "academia_cartao_com_carimbos" if carimbado else "academia_cartao_sem_carimbos")]
+        if pecas:
+            caminhos = [_favor_caminho(pasta, nome) for pasta, nome in pecas]
+            if not all(caminhos):
+                return None
+            return caminhos[0] if len(caminhos) == 1 else tuple(caminhos)
+        dados = FAVORES_HISTORIAS_ITENS[item_id]
+        return favor_historia_asset(dados["asset"], dados.get("pasta", "objetos")) if dados.get("asset") else None
+
+    def favor_item_estado_texto(item_id):
+        registro = _favor_itens()[item_id]
+        estado = registro["estado"]
+        if estado == "emprestado":
+            atraso = store.im_semana_atual and store.im_semana_atual > registro["prazo"]
+            texto = __("Emprestado por {dono} · devolver até a semana {n}").format(dono=registro["dono"], n=registro["prazo"])
+            return texto + (__(" · prazo vencido, ainda pendente") if atraso else "")
+        if estado == "devolvido":
+            return __("Devolvido na semana {n}").format(n=registro.get("semana_devolucao", "?"))
+        if estado == "entregue":
+            return __("Entregue na semana {n}").format(n=registro.get("semana_devolucao", "?"))
+        if estado == "trocado":
+            return __("Trocado por outro objeto")
+        if estado == "documento":
+            return __("Guardado em Documentos do notebook")
+        destino = registro.get("destino")
+        return {"quarto": __("Na mesa do quarto, por escolha sua"), "mochila": __("Na mochila")}.get(destino, __("Seu, recebido na semana {n}").format(n=registro["semana"]))
+
+    def favores_mochila_dados():
+        """Objetos que estão com você agora, uma linha por item; histórico fica no notebook."""
+        saida = []
+        for item_id, registro in _favor_itens().items():
+            if (registro["estado"] in ("posse", "emprestado") and item_id in FAVORES_HISTORIAS_ITENS
+                    and registro.get("destino") != "quarto"):
+                saida.append({"id": item_id, "nome": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
+                              "estado": favor_item_estado_texto(item_id),
+                              "favor": __(FAVORES[registro["favor"]]["titulo"]),
+                              "imagem": favor_item_imagem(item_id),
+                              "emprestimo": registro["estado"] == "emprestado"})
+        return saida
+
+    def favor_documento_corpo(item_id):
+        registro = _favor_itens()[item_id]
+        base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        if item_id == "folha_prova":
+            e = _favor_ler("prova")["escolhas"]
+            return __("{base}\n\nSua primeira resposta ficou registrada ao lado dos comentários de Helena.\nNota da primeira entrega: {a} de 10. Nota depois da revisão: {b} de 10.\n\nA nota vale só para esta optativa. Não substitui nenhuma avaliação do estágio.").format(
+                base=base, a=e.get("nota_original", "?"), b=e.get("nota_revisada", "—"))
+        if item_id == "feira_desenho":
+            return __("{base}\n\nDesenho feito na mesa da feira. A luminária continua com Nair.").format(base=base)
+        if item_id == "feira_receita":
+            return __("{base}\n\nCópia da receita, com a lacuna do tempo do forno marcada: conferir antes de cozinhar.").format(base=base)
+        if item_id == "jantar_receita":
+            return __("{base}\n\nReceita do que foi servido, com as quantidades. Ela não produz ingredientes.").format(base=base)
+        if item_id == "sergio_folha_catalogo":
+            e = _favor_ler("catalogo")["escolhas"]
+            return __("{base}\n\nFolha dobrada com as anotações da revisão. A atualização da loja é feita por Sérgio; esta folha não reserva nenhuma peça.").format(base=base)
+        return base
+
+    def favores_documentos(rota=None):
+        documentos = []
+        for item_id, registro in _favor_itens().items():
+            if registro["estado"] == "documento" and item_id in FAVORES_HISTORIAS_ITENS:
+                documentos.append({"id": "favor_doc_" + item_id, "titulo": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
+                                   "origem": __(FAVORES[registro["favor"]]["titulo"]),
+                                   "estado": _("Recebido na semana {n}").format(n=registro["semana"]),
+                                   "corpo": favor_documento_corpo(item_id)})
+        return documentos
+
+    def favor_etapa_situacao(favor_id, etapa):
+        """Texto honesto da etapa: feita, aberta agora, aguardando ou fora da janela."""
+        a = favor_alvo("%s:%s" % (favor_id, etapa))
+        info = favor_etapa_info(a)
+        registro = _favor_ler(favor_id)
+        janela = __("semana {a}").format(a=info["semana_min"]) if info["semana_min"] == info["semana_max"] else __("semanas {a} a {b}").format(a=info["semana_min"], b=info["semana_max"])
+        if etapa in registro["etapas"]:
+            return __("feita na semana {n}").format(n=registro["etapas"][etapa]["semana"])
+        semana = max(1, store.im_semana_atual or 1)
+        if semana > info["semana_max"]:
+            return __("a janela ({j}) já passou").format(j=janela)
+        return __("pendente · {j}").format(j=janela)
+
+    def favores_painel_dados():
+        """Cartões do notebook: aceitos, andamento, objetos e devoluções. Só leitura."""
+        cartoes = []
+        for item in favores_lista_dados():
+            favor_id = item["id"]
+            registro = _favor_ler(favor_id)
+            etapas = []
+            for etapa in favor_etapas_ids(favor_id):
+                if etapa == "relato" and "relato" not in registro["etapas"]:
+                    continue
+                if etapa == "continuidade" and registro["escolhas"].get("acesso") is not True:
+                    continue
+                titulo = next((e["titulo"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa), None) or FAVORES_ETAPAS_EXTRA[(favor_id, etapa)]["titulo"]
+                etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa)))
+            objetos = [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), favor_item_estado_texto(i)) for i in registro["itens"]
+                       if i in _favor_itens() and i in FAVORES_HISTORIAS_ITENS]
+            item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos})
+            cartoes.append(item)
+        return cartoes
+
+    def favor_jardim_dados():
+        """Linha do jardim de Joice, que existe sem aceitar o retrato."""
+        registro = _favor_ler("foto_joice")
+        passos = [e for e in registro["etapas"] if e.startswith("jardim_")]
+        if not passos:
+            return None
+        nome = registro["escolhas"].get("gato_nome", "")
+        return {"passos": len(passos), "nome": nome, "tigela": bool(registro["escolhas"].get("jardim_tigela_entregue"))}
+
+    # ---------------- quarto ----------------
+
+    def favor_quarto_itens():
+        """Objetos próprios com arte que podem ficar à vista, na mochila ou já no quarto."""
+        return [i for i, r in _favor_itens().items()
+                if r["estado"] == "posse" and i in FAVORES_QUARTO_TIPO and favor_item_imagem(i)]
+
+    def favor_quarto_desenho():
+        """Peças à vista no quarto: (imagem, posição, tamanho). Só quem está em posse e foi deixado lá."""
+        saida = []
+        for item_id in favor_quarto_itens():
+            registro = _favor_itens()[item_id]
+            if registro.get("destino") == "quarto" and registro.get("slot") is not None:
+                tipo = FAVORES_QUARTO_TIPO[item_id]
+                saida.append((favor_item_imagem(item_id), FAVORES_QUARTO_SLOTS[tipo][registro["slot"]],
+                              FAVORES_QUARTO_TAM.get(item_id, (150, 110))))
+        return saida
+
+    def favor_quarto_texto(item_id):
+        registro = _favor_itens()[item_id]
+        nome = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        if registro.get("destino") == "quarto":
+            return __("{nome}\n\nFica à vista no quarto e volta a aparecer sempre que você chega. É o mesmo objeto: guardá-lo na mochila o tira daqui.").format(nome=nome)
+        if favor_quarto_cabe(item_id) is None:
+            return __("{nome}\n\nEstá na mochila. Não há mais lugar livre à vista; guarde outro objeto para abrir espaço.").format(nome=nome)
+        return __("{nome}\n\nEstá na mochila. Você pode deixá-lo à vista no quarto, sem criar outra cópia.").format(nome=nome)
+
+    def favor_item_mover(item_id, destino):
+        if favor_item_destino(item_id, destino):
+            renpy.notify(__("Deixado à vista no quarto.") if destino == "quarto" else __("Guardado na mochila."))
+        elif destino == "quarto":
+            renpy.notify(__("O quarto não tem mais lugar livre à vista."))
+
+    def favor_quarto_objetos():
+        saida = []
+        for item_id in favor_quarto_itens():
+            registro = _favor_itens()[item_id]
+            no_quarto = registro.get("destino") == "quarto" and registro.get("slot") is not None
+            tipo = FAVORES_QUARTO_TIPO[item_id]
+            saida.append({"id": item_id, "caminho": favor_item_imagem(item_id),
+                          "pos": FAVORES_QUARTO_SLOTS[tipo][registro["slot"]] if no_quarto else None,
+                          "tam": FAVORES_QUARTO_TAM.get(item_id, (150, 110)),
+                          "nome": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
+                          "texto": (lambda i=item_id: favor_quarto_texto(i)),
+                          "mover": "mochila" if no_quarto else "quarto"})
+        return saida
+
+    # ---------------- pessoas nos balões do mapa ----------------
+
+    def favor_presentes(poi_id, semana):
+        """Quem está no local agora por causa de um favor já aceito e de uma etapa aberta.
+        Ter o nome no registro não conta como encontro: sem aceite e sem etapa aberta, ninguém aparece."""
+        if store.im_semana_atual != semana:
+            return []
+        presentes = []
+        for alvo, poi in FAVORES_ALVOS:
+            if poi != poi_id:
+                continue
+            a = favor_alvo(alvo)
+            if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
+                continue
+            for cid, pessoa in FAVORES_PESSOAS.items():
+                if a["favor"] in pessoa["favores"] and cid not in presentes:
+                    presentes.append(cid)
+        return presentes
+
+    def favor_atividade(cid, poi_id, semana):
+        """(ícone, frase) do balão: o título da primeira etapa aberta dessa pessoa no local."""
+        for alvo, poi in FAVORES_ALVOS:
+            a = favor_alvo(alvo)
+            if (poi == poi_id and not a["jardim"] and a["favor"] in FAVORES_PESSOAS[cid]["favores"]
+                    and favor_aceito(a["favor"]) and favor_etapa_bloqueio(a, semana) is None):
+                return (FAVORES_SALAS.get(poi_id, {}).get("icone", "conversando"), __(favor_etapa_info(a)["titulo"]))
+        return ("conversando", None)
+
+    def favor_retrato(cid, lado):
+        """Retrato do balão: recorte do sprite aprovado, sem arte nova."""
+        caminho = FAVORES_PESSOAS[cid]["arquivo"]
+        if not renpy.loadable(caminho):
+            return Solid("#46525e", xysize=(lado, lado))
+        return Transform(caminho, crop=(200, 0, 580, 580), xysize=(lado, lado))

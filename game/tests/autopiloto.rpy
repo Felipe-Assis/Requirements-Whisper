@@ -119,7 +119,7 @@ init 999 python in autopiloto:
             return "aleatorio"
         return "prioridade"
 
-    def _novo_estado(rota, modo, forcar=(), mapa=None):
+    def _novo_estado(rota, modo, forcar=(), mapa=None, favores=(), pausar=False, joice=False):
         if rota not in CENAS:
             raise Exception("autopiloto: rota desconhecida %r" % (rota,))
         ap.rota = rota
@@ -154,20 +154,82 @@ init 999 python in autopiloto:
         ap.relatorio = None
         ap.iniciou = False
         ap.mapa = mapa or os.environ.get("RW_AUTOPILOTO_MAPA") or _mapa_padrao(modo)
+        # Estratégia "favores": só abre o mapa onde uma etapa listada está oferecida, faz essa
+        # etapa e encerra. Com pausar, o piloto para depois de cada etapa de favor concluída.
+        ap.favores = list(favores)
+        ap.pausar_em_favor = pausar
+        ap.pausado = False
+        ap.favor_etapas_vistas = 0
+        # Com joice, a conversa semanal com Joice vem antes dos favores (ela precisa ser conhecida).
+        ap.joice = joice
         ap.voltas_mapa = {}
         ap.mapa_escolhas = []
         diag = store.IM_DIAG
         ap.diag_ini = (len(diag.genericos), len(diag.relogio_volta), len(diag.telas))
 
-    def ligar(rota, modo="primeira", forcar=(), mapa=None):
+    def ligar(rota, modo="primeira", forcar=(), mapa=None, favores=(), pausar=False, joice=False):
         """
         Liga o piloto para `rota` e `modo` (ver o topo do arquivo). `forcar`:
         trechos de texto de opções que, quando aparecem num menu, são
         escolhidas antes de qualquer outra (para ramos raros). `mapa`:
         estratégia do tempo livre (padrão conforme o modo).
         """
-        _novo_estado(rota, modo, forcar, mapa)
+        _novo_estado(rota, modo, forcar, mapa, favores, pausar, joice)
         _aplicar_prefs()
+
+    def retomar():
+        """Continua depois de uma pausa em favor."""
+        ap.pausado = False
+
+    def alvos_de(favores):
+        """Todas as etapas dos favores pedidos ("jardim" inclui as três visitas ao gato)."""
+        alvos = []
+        for fid in favores:
+            if ":" in fid:
+                alvos.append(fid)
+            elif fid == "jardim":
+                alvos += ["jardim_joice:" + e for e in store.FAVORES_JARDIM]
+            else:
+                alvos += ["%s:%s" % (fid, e) for e in store.favor_etapas_ids(fid)]
+        return alvos
+
+    def _prazo(alvo):
+        return store.favor_etapa_info(store.favor_alvo(alvo))["semana_max"]
+
+    def _favores_ofertados(sem):
+        """Conversa com Joice (se pedida) e depois a etapa de favor de prazo mais curto."""
+        ops = store.im_opcoes(sem)
+        saida = [o for o in ops if ap.joice and o["acao"] == "conversar" and o["alvo"] == "joice"]
+        ordem = {a: i for i, a in enumerate(ap.favores)}
+        saida += sorted([o for o in ops if o["acao"] == "favor" and o["alvo"] in ordem],
+                        key=lambda o: (_prazo(o["alvo"]), ordem[o["alvo"]]))
+        return saida
+
+    def cobertura():
+        """O que a campanha realmente fez com cada favor (para a matriz de evidências)."""
+        saida = {"rota": ap.rota, "motivo": (ap.relatorio or {}).get("motivo"), "favores": {},
+                 "mapa_escolhas": [e for e in ap.mapa_escolhas if e[2] == "favor" or e[3] == "joice"]}
+        for fid in store.FAVORES:
+            e = store.favor_estado(fid)
+            saida["favores"][fid] = {
+                "aceito": e["aceito"], "etapas": e["etapas"], "semanas": e["semanas"],
+                "concluido": e["concluido"], "resultado": e["resultado"], "acesso": e["escolhas"].get("acesso"),
+                "escolhas": sorted(e["escolhas"]),
+                "itens": {i: store.favores_itens.get(i, {}).get("estado") for i in e["itens"]},
+                "destinos": {i: store.favores_itens.get(i, {}).get("destino") for i in e["itens"]},
+                "foto": {k: e["escolhas"].get(k) for k in ("duracao", "local", "versao", "destino_presente")} if fid == "foto_joice" else None,
+            }
+        return saida
+
+    def _pausar_se_favor():
+        if not ap.pausar_em_favor or not ap.favores:
+            return False
+        feitas = sum(len(store.favor_estado(f)["etapas"]) for f in store.FAVORES)
+        if feitas > ap.favor_etapas_vistas:
+            ap.favor_etapas_vistas = feitas
+            ap.pausado = True
+            return True
+        return False
 
     def concluir(motivo="ok"):
         """Fecha o percurso e monta o relatório (testes que não vão ao epílogo)."""
@@ -454,7 +516,14 @@ init 999 python in autopiloto:
         if ap.voltas_mapa[sem] > LIMITE_VOLTAS_MAPA:
             _erro("laco", "mapa da semana %s aberto %d vezes" % (sem, ap.voltas_mapa[sem]))
             return "encerrar"
-        ops = store.im_opcoes(sem)
+        if ap.mapa == "favores":
+            ofertados = _favores_ofertados(sem)
+            if not ofertados:
+                return "encerrar"
+            ap.mapa_escolhas.append([sem, ofertados[0]["poi"], ofertados[0]["acao"], ofertados[0]["alvo"]])
+            return ofertados[0]["valor"]
+        # Favores são opcionais e têm menus próprios: o piloto percorre só a campanha.
+        ops = [o for o in store.im_opcoes(sem) if o["acao"] != "favor"]
         if not ops:
             return "encerrar"
         if ap.mapa == "ultima":
@@ -584,7 +653,7 @@ init 999 python in autopiloto:
         ap.telas[nome] = ap.telas.get(nome, 0) + 1
 
     def _tick():
-        if not ap.ativo or ap.fim:
+        if not ap.ativo or ap.fim or ap.pausado:
             return
 
         if renpy.get_screen("main_menu"):
@@ -664,16 +733,27 @@ init 999 python in autopiloto:
             valor = "encerrar"
         elif renpy.get_screen("im_abertura_cartao"):
             _tela("im_abertura_cartao")
-            valor = "pular" if ap.mapa == "pular" else "mapa"
+            if ap.mapa == "favores":
+                valor = "mapa" if _favores_ofertados(store.im_semana_atual) else "pular"
+            else:
+                valor = "pular" if ap.mapa == "pular" else "mapa"
         elif renpy.get_screen("im_transicao"):
             _tela("im_transicao")
         elif renpy.get_screen("im_deslocamento"):
             _tela("im_deslocamento")
         elif renpy.get_screen("im_mapa"):
             _tela("im_mapa")
+            if _pausar_se_favor():
+                return
             valor = _escolher_mapa()
+        elif renpy.get_screen("favor_folha"):
+            _tela("favor_folha")
+            opcoes = renpy.get_screen("favor_folha").scope.get("opcoes", ())
+            valor = opcoes[0][0] if opcoes else False
         elif renpy.get_screen("im_interior"):
             _tela("im_interior")
+            if _pausar_se_favor():
+                return
             valor = "mapa"
         elif renpy.get_screen("im_resumo"):
             _tela("im_resumo")

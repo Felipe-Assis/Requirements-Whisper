@@ -10,6 +10,8 @@ label scene_epilogo_conquistas_final:
     # Resumo da rota jogada (tela resumo_rota, no fim deste arquivo).
     call screen resumo_rota
 
+    call favores_epilogo_oferecer from _epilogo_favores_oferecer
+
 #     # Tela de conquistas/troféus
 #     "Veja algumas das conquistas desbloqueadas ao longo do jogo:"
 #

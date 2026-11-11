@@ -95,11 +95,12 @@ testsuite favores:
         pause until screen "choice"
         assert eval not favores_aceitos
         click "Oferecer ajuda para anotar os movimentos"
-        advance until screen "favor_aceito_aviso"
+        # O aviso de favor aceito entra na fila da HUD (hud_faixa.rpy), com símbolo e cor do favor.
+        advance until eval any(a.get("rotulo") == "Favor aceito" for a in hud_fila.itens)
         assert eval list(favores_aceitos) == ["concurso_joice"]
         pause 0.4
         screenshot rw_insp.cap("favor_aceito_joice", maior)
-        pause until not screen "favor_aceito_aviso"
+        pause until not screen "hud_avisos" timeout 15
         assert eval list(favores_aceitos) == ["concurso_joice"]
 
     testcase ouvir_sem_aceitar_nao_cria_favor:

@@ -19,6 +19,8 @@ init python:
         "images/mapa/lugares/aterro.png", "images/mapa/lugares/torre_vertice.png",
         "images/mapa/lugares/aceleradora.png", "images/mapa/lugares/subestacao.png",
         "images/mapa/lugares/casa_joice.png",
+        "images/mapa/lugares/mercado.png", "images/mapa/lugares/cineclube.png", "images/mapa/lugares/galeria.png",
+        "images/mapa/lugares/academia.png", "images/mapa/lugares/pontes.png",
         "images/mapa/icones/conversando.png", "images/mapa/icones/estudando.png",
         "images/mapa/icones/reuniao.png", "images/mapa/icones/celular.png",
         "images/mapa/icones/descansando.png", "images/mapa/icones/observando.png",
@@ -30,7 +32,8 @@ init python:
     # Larguras ajustadas na montagem do mapa (docs/arte/prompts/mapa-coordenadas-ajustadas.json).
     RW_MAPA_LARGURAS = {"republica": 220, "predio_projeto": 300, "praca_campus": 220, "instituto": 270,
                         "bandejao": 230, "casarao": 330, "cafe_esquina": 170, "orla": 280, "aterro": 300,
-                        "torre_vertice": 270, "aceleradora": 320, "subestacao": 260, "casa_joice": 190}
+                        "torre_vertice": 270, "aceleradora": 320, "subestacao": 260, "casa_joice": 190,
+                        "mercado": 200, "cineclube": 230, "galeria": 240, "academia": 230, "pontes": 240}
 
     def rw_mapa_caminhos():
         """Todos os caminhos de imagem que o motor do mapa usa."""

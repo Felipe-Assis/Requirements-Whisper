@@ -1,0 +1,82 @@
+label favor_historia_feira(etapa="preparar"):
+    $ set_available("all")
+    if etapa == "preparar":
+        "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
+        favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
+        favor_nair "Tem uma hora para passear? Não precisa levar nada para a visita valer."
+        call favor_historia_convite("feira")
+        if not _return:
+            favor_nair "Tudo bem. O rádio continua tentando escolher uma estação por nós."
+            return False
+        call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))
+        favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
+        $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido")
+        $ fh_feira_feita = False
+        while not fh_feira_feita:
+            menu (tipo="conversa"):
+                "Testar a luminária e combinar devolução":
+                    favor_nair "Até a semana que vem. Se couber no seu canto, também volta. Aí a gente combina outra coisa."
+                    $ fh_feira_feita = favor_emprestar("feira", "feira_luminaria", NOME_FAVOR_NAIR, 8)
+                    if fh_feira_feita:
+                        $ favor_escolher("feira", "escolha", "luminaria")
+                        "{i}Vocês anotam dona e prazo. A luminária vai como empréstimo.{/i}"
+                    else:
+                        favor_nair "Sem uma devolução possível, vamos experimentar só aqui na mesa."
+                "Propor uma troca por caixa ou porta-retrato":
+                    $ fh_trocas = favor_trocas_disponiveis()
+                    if not fh_trocas:
+                        favor_nair "Veio de mãos vazias? Ótimo tamanho de bagagem. Escolha outra lembrança."
+                    else:
+                        call screen favor_folha(_("Sua parte da troca"), [(_("Só objetos próprios"), _("Material de estágio, empréstimos e objetos com destino reservado ficam de fora."))], [(i, n, _("Oferecer este objeto a Nair. Nada sai da mochila antes da confirmação final.")) for i, n in fh_trocas], origem=_("Troca local · pode cancelar"))
+                        $ fh_oferecido = _return
+                        if fh_oferecido is not False:
+                            menu (tipo="conversa"):
+                                "Comparar com a caixa de costura":
+                                    $ fh_recebido = "feira_caixa_costura"
+                                    favor_nair "A troca eu aceito. A divisória continua por sua conta."
+                                "Comparar com o porta-retrato restaurado":
+                                    $ fh_recebido = "feira_porta_retrato"
+                                    favor_nair "Troquei o apoio. Agora fica em pé sem encostar em outra coisa."
+                            menu (tipo="conversa"):
+                                "Confirmar a troca combinada":
+                                    $ fh_feira_feita = favor_trocar("feira", fh_oferecido, fh_recebido)
+                                    if fh_feira_feita:
+                                        $ favor_escolher("feira", "escolha", fh_recebido)
+                                "Ficar com meu objeto e escolher outra lembrança":
+                                    pass
+                "Desenhar a curva da luminária":
+                    $ favor_escolher("feira", "escolha", "desenho")
+                    $ favor_entregar("feira", "feira_desenho")
+                    $ fh_feira_feita = True
+                    favor_nair "Essa não precisa de sacola. A luminária continua aqui."
+                "Copiar a receita, anotando a lacuna":
+                    $ favor_escolher("feira", "escolha", "receita")
+                    $ favor_entregar("feira", "feira_receita")
+                    $ fh_feira_feita = True
+                    favor_nair "O tempo sumiu debaixo da mancha. Escreve ‘conferir’, não inventa um forno obediente."
+        "{i}Você termina a visita com a escolha que fez. As outras coisas continuam na mesa.{/i}"
+        $ favor_retornar("feira", "preparar")
+        $ favor_concluir("feira", "visita_e_escolha_final")
+    elif etapa == "retorno":
+        if favor_historia_valor("feira", "escolha") == "luminaria":
+            favor_nair "Coube?"
+            "{i}Você conta que iluminou um canto menor do que imaginava.{/i}"
+            favor_nair "Às vezes o canto é que estava grande demais. Vamos acertar a devolução?"
+            menu (tipo="conversa"):
+                "Entregar a luminária a Nair":
+                    $ favor_devolver("feira", "feira_luminaria")
+                    $ favor_escolher("feira", "luminaria_devolvida", True)
+                    "{i}Ela confere a luminária e a põe de volta na mesa. O canto do quarto fica sem o objeto emprestado.{/i}"
+                "Explicar que ainda preciso combinar a entrega":
+                    $ favor_escolher("feira", "luminaria_devolvida", False)
+                    favor_nair "Então continua emprestada. Não vou transformar o prazo numa troca que não fizemos."
+        elif favor_historia_valor("feira", "escolha") == "feira_porta_retrato":
+            favor_nair "O apoio ficou firme? Pode deixar vazia até escolher uma imagem que possa guardar."
+        elif favor_historia_valor("feira", "escolha") == "feira_caixa_costura":
+            favor_nair "A divisória e os botões fizeram as pazes? O que você trouxe seguiu para alguém que precisava."
+        elif favor_historia_valor("feira", "escolha") == "desenho":
+            favor_nair "Ficou com a curva da luminária, né? Ela mesma continua por aqui."
+        else:
+            favor_nair "Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha."
+        $ favor_retornar("feira", "retorno")
+    return True

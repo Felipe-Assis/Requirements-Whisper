@@ -44,6 +44,8 @@ init python:
         return Transform(img, xysize=(lado, lado), fit="contain") if img else None
 
     def im_retrato(cid, lado):
+        if cid in FAVORES_PESSOAS:
+            return favor_retrato(cid, lado)
         caminho = AMIGOS_DATA.get(cid, {}).get("portrait")
         if caminho and renpy.loadable(caminho):
             return Transform(caminho, xysize=(lado, lado), fit="cover")
@@ -194,10 +196,12 @@ init python:
             for p in pois:
                 if p.get("lugar") != lid:
                     continue
-                quem = d.get("agenda", {}).get(p["id"], []) if p["estado"] == "aberto" else []
+                quem = (d.get("agenda", {}).get(p["id"], []) + favor_presentes(p["id"], semana)) if p["estado"] == "aberto" else []
                 gente = []
                 for cid in quem:
                     icone, frase = atividade.get(cid, (p.get("icone", "programando"), None))
+                    if cid in FAVORES_PESSOAS:
+                        icone, frase = favor_atividade(cid, p["id"], semana)
                     marcas = []
                     if cid == mentor and mentoria_ok:
                         marcas.append(__("★ mentoria"))
@@ -487,7 +491,7 @@ screen im_mapa(semana):
         xfill True
         ypos 0
         padding (180, 14)
-        text est["barra"] style "im_barra_text" size 21 xmaximum 1430 id "im_mapa_barra"
+        text est["barra"] style "im_barra_text" size 21 xmaximum 1220 id "im_mapa_barra"
 
     # Relógio e energia sempre à vista no mapa, como no resto do jogo.
     if show_clock:
@@ -971,27 +975,8 @@ screen im_parada(semana, novos):
 # ---------------- HUD e epílogo ----------------
 
 screen energia_caixa():
-    # Abaixo do relógio do canto. Número e texto, e dez quadradinhos cheios ou vazados
-    # (a diferença não depende de cor).
-    frame:
-        background Solid("#00000080")
-        xalign 1.0 ypos 116
-        xoffset -16
-        padding (12, 8)
-        vbox:
-            spacing 6
-            text energia_hud_texto() size 20 color "#ffffff" xalign 1.0
-            hbox:
-                spacing 4
-                xalign 1.0
-                for i in range(ENERGIA_MAX):
-                    if i < energia_semana:
-                        add Solid("#ffffff", xysize=(14, 14))
-                    else:
-                        fixed:
-                            xysize (14, 14)
-                            add Solid("#ffffff")
-                            add Solid("#333b44", xysize=(10, 10)) pos (2, 2)
+    # Chip da faixa superior, à esquerda do relógio (hud_faixa.rpy).
+    use hud_energia
 
 
 screen energia_hud():

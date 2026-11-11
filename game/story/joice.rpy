@@ -339,7 +339,7 @@ label joice_compartilhar_projeto:
         joice "E o que mais está te dando frio na barriga?"
         "{i}Você conta o que está esperando do estágio e as dúvidas que ainda tem.{/i}"
         return
-    "{i}Você escolhe contar sobre [joice_fato[titulo]!t], sem nomes nem dados de quem participou.{/i}"
+    "{i}Você escolhe contar sobre [joice_fato['titulo']!t], sem nomes nem dados de quem participou.{/i}"
     $ joice_compartilhar(joice_fato["id"])
     show expression joice_sprite("thinking") as joice
     if current_route() == "saude":

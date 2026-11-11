@@ -98,8 +98,10 @@ screen inventory_screen():
                 for item_id in ITENS_ORDER:
                     use inventory_tile(item_id)
 
-            if not any(getattr(store, "item_" + i) for i in ITENS_ORDER):
-                text _("A Mochila está vazia.") style "nb_texto"
+            use favores_mochila_secao
+
+            if not any(getattr(store, "item_" + i) for i in ITENS_ORDER) and not favores_mochila_dados():
+                text _("A Mochila está vazia.") style "nb_texto" id "inventory_vazia"
             if caneta_emprestada_para:
                 text objeto_estado("caneta") style "nb_texto" size tam
 
@@ -117,13 +119,19 @@ screen inventory_screen():
 
 # Botão de acesso ao inventário
 screen inventory_button():
+    # Primeiro chip da faixa superior (hud_faixa.rpy): mesmos PNGs, ação e máscara de foco,
+    # em escala menor. A posição antiga (30, 30) saiu de propósito com a faixa da HUD.
+    zorder 71
     if inventory_enabled:
+        add Solid("#0f1a22d9") pos (16, HUD_TOPO) xysize (HUD_ALTURA, HUD_ALTURA)
         imagebutton:
             idle "item mochila_idle"
             hover "item mochila_aberta_vazia_idle"
             action ShowMenu("inventory_screen")
             alt _("Mochila")
-            xpos 30
-            ypos 30
-            xysize (120,120)
+            id "hud_mochila"
+            at hud_mochila_escala
+            xpos 22
+            ypos (HUD_TOPO + 6)
+            xysize (128, 128)
             focus_mask True

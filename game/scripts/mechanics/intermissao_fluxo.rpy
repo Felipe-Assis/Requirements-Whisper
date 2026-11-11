@@ -86,6 +86,10 @@ label im_executar(semana, valor):
     $ im_op = im_preparar(semana, valor)
     if im_op is None:
         return
+    if im_op["acao"] == "favor":
+        # Favores cobram só a etapa iniciada (ver favor_executar).
+        call favor_executar(im_op) from _im_executar_favor
+        return
     call im_deslocar(im_op) from _im_deslocar_acao
     $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)

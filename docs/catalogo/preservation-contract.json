@@ -564,14 +564,16 @@
     {
       "id": "inventory.hover",
       "path": "game/scripts/mechanics/inventory_screen.rpy",
-      "description": "O botao da mochila precisa manter PNG normal, PNG aberta ao foco e acesso ao inventario.",
+      "description": "Mochila preserva PNG normal e aberto ao foco, ação e máscara, ancorada na HUD aprovada; revisão em docs/validacao/preservacao-favores-hud.md.",
       "patterns": [
         "idle \"item mochila_idle\"",
         "hover \"item mochila_aberta_vazia_idle\"",
         "action ShowMenu\\(\"inventory_screen\"\\)",
-        "xpos 30\\b",
-        "ypos 30\\b",
-        "focus_mask True"
+        "focus_mask True",
+        "id \"hud_mochila\"",
+        "at hud_mochila_escala",
+        "xpos 22\\b",
+        "ypos \\(HUD_TOPO \\+ 6\\)"
       ],
       "scope": "screen inventory_button():"
     },
@@ -926,9 +928,9 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
-      "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
-      "review_document": "docs/validacao/revisao-cruzada-nov10.md",
+      "reviewed_sha256": "d831a1537033a0444535ade9bf3bd7034a7ff259e90d42f0cad563685d30c2b2",
+      "justification": "Extensões de favores nos locais, opções, custos e rótulos existentes; nomes de pessoas adicionais, resumo de amizade com ganho efetivo e aviso de conquista sem duplicação. Diff examinado pelo coordenador; fontes e manifestos históricos preservados.",
+      "review_document": "docs/validacao/preservacao-favores-hud.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
@@ -939,6 +941,11 @@
           "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
           "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
           "review_document": "docs/validacao/evolucao-integrada.md"
+        },
+        {
+          "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
+          "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
+          "review_document": "docs/validacao/revisao-cruzada-nov10.md"
         }
       ]
     },

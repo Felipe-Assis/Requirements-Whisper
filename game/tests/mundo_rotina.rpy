@@ -100,7 +100,7 @@ testsuite mundo_rotina:
         $ chosen_job = rota
         $ im_iniciar(2)
         $ im_local = "campus_sala"
-        assert eval len(MAPA_LUGARES) == 13 and len(MAPA_BAIRROS) == 7
+        assert eval len(MAPA_LUGARES) == 18 and len(MAPA_BAIRROS) == 7
         assert eval "casa_joice" in MAPA_LUGARES
         assert eval len(route_data()["intermissoes"]) == 8
         assert eval [o["acao"] for o in im_opcoes(2) if o["poi"] == "campus_sala"] == ["aula", "grupo"]

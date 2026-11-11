@@ -1,0 +1,1655 @@
+{
+  "titulo": "Elenco e animais dos favores — produção",
+  "date": "2026-11-11",
+  "status": "Produção visual concluída: 40 PNGs aprovados em composição browser; 3 estudos rejeitados preservados no histórico. Sem integração narrativa ou registro de imagens no motor.",
+  "tool": "image_gen builtin",
+  "assets": [
+    {
+      "inventario_id": "npc_helena_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/helena.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/helena.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 145,
+        "minY": 38,
+        "maxX": 783,
+        "maxY": 1529,
+        "edgeMaxAlpha": 1,
+        "transparent": 1071924,
+        "partial": 500940,
+        "opaque": 0
+      },
+      "generated_sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_nara_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/nara.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/nara.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 285,
+        "minY": 23,
+        "maxX": 759,
+        "maxY": 1519,
+        "edgeMaxAlpha": 0,
+        "transparent": 1138238,
+        "partial": 434626,
+        "opaque": 0
+      },
+      "generated_sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_sergio_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/sergio.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 187,
+        "minY": 27,
+        "maxX": 865,
+        "maxY": 1525,
+        "edgeMaxAlpha": 2,
+        "transparent": 913266,
+        "partial": 659598,
+        "opaque": 0
+      },
+      "generated_sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_malu_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/malu.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/malu.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 64,
+        "minY": 21,
+        "maxX": 847,
+        "maxY": 1520,
+        "edgeMaxAlpha": 1,
+        "transparent": 1017802,
+        "partial": 555062,
+        "opaque": 0
+      },
+      "generated_sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_aline_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/aline.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/aline.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 160,
+        "minY": 11,
+        "maxX": 833,
+        "maxY": 1527,
+        "edgeMaxAlpha": 3,
+        "transparent": 921683,
+        "partial": 651181,
+        "opaque": 0
+      },
+      "generated_sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-aline-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_bento_neutral",
+      "variant": "neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/neutral.png",
+      "method": "copia_byte_exact_base_aprovada",
+      "generated_source": "docs/arte/sidequests/npcs/bento.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/bento.png",
+          "role": "base aprovada; cópia exata sem edição",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 245,
+        "minY": 23,
+        "maxX": 847,
+        "maxY": 1516,
+        "edgeMaxAlpha": 0,
+        "transparent": 1135241,
+        "partial": 437623,
+        "opaque": 0
+      },
+      "generated_sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "source_provenance": "docs/arte/sidequests/npcs/manifest.json"
+    },
+    {
+      "inventario_id": "npc_helena_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-1f824904-bfa4-4751-aa76-42fd10d72a98.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/helena.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo, sem copiar identidade",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Asset: ONE full body visual novel sprite, 1024x1536 portrait, one character only. Image1 is the exact APPROVED Helena game sprite and identity; Image2 Emily is ONLY drawing-language reference. Preserve Helena's approved head-to-body ratio EXACTLY (her head was deliberately reduced and approved), face shape, mature age about55, silver bob, amber glasses, teal earrings, body build, posture and scale. DO NOT re-proportion or enlarge her head. Keep original-game clean anime VN shapes, crisp dark outlines, broad simple cel shading, no extra skin texture, wrinkles or realistic rendering. Full hair and both full shoes in frame with clear margin. TRUE transparent alpha outside the actual silhouette, no atmospheric glow, halo, haze, ground shadow or backdrop, no text/watermark. Do NOT preserve the source's ambient colored glow outside silhouette. Change ONLY expression and tiny gesture for thinking: looking down rereading the open book, one eyebrow slightly raised, closed thoughtful mouth; pencil held close to chin. Preserve exact burgundy dress, mustard boots, notebook, rest of body.",
+      "sha256": "d5f639c9f18209eac2e53354a20421a2a90a61b83c13fb91a7b7dbacd45759fa",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-helena.png",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 258,
+        "minY": 40,
+        "maxX": 783,
+        "maxY": 1530,
+        "edgeMaxAlpha": 2,
+        "transparent": 1089427,
+        "partial": 483437,
+        "opaque": 0
+      },
+      "generated_sha256": "d5f639c9f18209eac2e53354a20421a2a90a61b83c13fb91a7b7dbacd45759fa",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "d5f639c9f18209eac2e53354a20421a2a90a61b83c13fb91a7b7dbacd45759fa"
+    },
+    {
+      "inventario_id": "npc_helena_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-ed12c77a-875a-4b68-942c-63dbabb1d137.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/helena.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo, sem copiar identidade",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Asset: ONE full body visual novel sprite, 1024x1536 portrait, one character only. Image1 is the exact APPROVED Helena game sprite and identity; Image2 Emily is ONLY drawing-language reference. Preserve Helena's approved head-to-body ratio EXACTLY (her head was deliberately reduced and approved), face shape, mature age about55, silver bob, amber glasses, teal earrings, body build, posture and scale. DO NOT re-proportion or enlarge her head. Keep original-game clean anime VN shapes, crisp dark outlines, broad simple cel shading, no extra skin texture, wrinkles or realistic rendering. Full hair and both full shoes in frame with clear margin. TRUE transparent alpha outside the actual silhouette, no atmospheric glow, halo, haze, ground shadow or backdrop, no text/watermark. Do NOT preserve the source's ambient colored glow outside silhouette. Change ONLY expression for positive: warm open encouraging smile, relaxed eyebrows, eyes gently half closed. Preserve exact burgundy dress, mustard boots, notebook and pencil, body pose.",
+      "sha256": "8d3113f2d2da0d1bb11c114ec4740c9ae9d69a8e824df6ea3ef3fe35cafa7655",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-helena.png",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 144,
+        "minY": 35,
+        "maxX": 784,
+        "maxY": 1529,
+        "edgeMaxAlpha": 1,
+        "transparent": 1066710,
+        "partial": 506154,
+        "opaque": 0
+      },
+      "generated_sha256": "8d3113f2d2da0d1bb11c114ec4740c9ae9d69a8e824df6ea3ef3fe35cafa7655",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "8d3113f2d2da0d1bb11c114ec4740c9ae9d69a8e824df6ea3ef3fe35cafa7655"
+    },
+    {
+      "inventario_id": "npc_helena_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-bc5720b9-54dd-4586-a505-0136a8e67fd4.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/helena.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo, sem copiar identidade",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Asset: ONE full body visual novel sprite, 1024x1536 portrait, one character only. Image1 is the exact APPROVED Helena game sprite and identity; Image2 Emily is ONLY drawing-language reference. Preserve Helena's approved head-to-body ratio EXACTLY (her head was deliberately reduced and approved), face shape, mature age about55, silver bob, amber glasses, teal earrings, body build, posture and scale. DO NOT re-proportion or enlarge her head. Keep original-game clean anime VN shapes, crisp dark outlines, broad simple cel shading, no extra skin texture, wrinkles or realistic rendering. Full hair and both full shoes in frame with clear margin. TRUE transparent alpha outside the actual silhouette, no atmospheric glow, halo, haze, ground shadow or backdrop, no text/watermark. Do NOT preserve the source's ambient colored glow outside silhouette. Wardrobe variation for event at Aceleradora: keep SAME burgundy dress and mustard boots; add open mustard cardigan and a plain organization badge without any text. Same approved face and base neutral attentive expression, book and pencil, pose. This is the same woman with one clothing addition, not a new design.",
+      "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-helena.png",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 145,
+        "minY": 36,
+        "maxX": 806,
+        "maxY": 1529,
+        "edgeMaxAlpha": 2,
+        "transparent": 1053644,
+        "partial": 519220,
+        "opaque": 0
+      },
+      "generated_sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29"
+    },
+    {
+      "inventario_id": "npc_nara_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-fb87a6a8-3212-4566-a7f0-30e4e62ee9f9.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/nara.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Nara: preserve exact lilac jacket, wine wrap skirt, dark tights, black shoes and open zine. Change only expression to concentrated: eyebrows slightly together, gaze lowered to zine, mouth straight. Preserve exact approved body pose.",
+      "sha256": "746155084a59265ff4d8abcfee5939a4939fb6743548d11b6d5ed384e5acb88e",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 283,
+        "minY": 14,
+        "maxX": 761,
+        "maxY": 1519,
+        "edgeMaxAlpha": 0,
+        "transparent": 1130536,
+        "partial": 442328,
+        "opaque": 0
+      },
+      "generated_sha256": "746155084a59265ff4d8abcfee5939a4939fb6743548d11b6d5ed384e5acb88e",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "746155084a59265ff4d8abcfee5939a4939fb6743548d11b6d5ed384e5acb88e"
+    },
+    {
+      "inventario_id": "npc_nara_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-75693fc0-79a7-4b47-8449-3865f6f2eaf6.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/nara.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Nara: preserve exact lilac jacket, wine wrap skirt, dark tights, black shoes and open zine. Change only expression and one hand: restrained laugh, eyes closed in gentle arcs, one hand near mouth while other supports zine. Preserve exact proportions.",
+      "sha256": "0e24e30558f61b0014d920317772f024cfb915a4355c815ef7cf78550c6556da",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 295,
+        "minY": 20,
+        "maxX": 759,
+        "maxY": 1520,
+        "edgeMaxAlpha": 1,
+        "transparent": 1139347,
+        "partial": 433517,
+        "opaque": 0
+      },
+      "generated_sha256": "0e24e30558f61b0014d920317772f024cfb915a4355c815ef7cf78550c6556da",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "0e24e30558f61b0014d920317772f024cfb915a4355c815ef7cf78550c6556da"
+    },
+    {
+      "inventario_id": "npc_nara_retorno",
+      "variant": "retorno_acessorios_neutral",
+      "status": "rejeitado",
+      "path": "docs/arte/favores-gerados/historico/nara-retorno-acessorios-neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-cb32ed53-a3d0-4c2e-b25d-d95134a8ec78.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/nara.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Nara in same base clothing, add thin violet scarf and a large plain clip on her zine. Same curious neutral expression and same standing pose; one minimal outfit change, preserve exact approved face and hairstyle.",
+      "sha256": "7268b437947e5e36465f47583aa79e9d43e0f22a0a0b6909d530733658a1fe29",
+      "retained_reason": "Conceito só de acessórios; substituído por roupa alternativa completa conforme usuário",
+      "counts_as_alternate_outfit": false,
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 283,
+        "minY": 23,
+        "maxX": 762,
+        "maxY": 1520,
+        "edgeMaxAlpha": 0,
+        "transparent": 1132558,
+        "partial": 440306,
+        "opaque": 0
+      },
+      "generated_sha256": "7268b437947e5e36465f47583aa79e9d43e0f22a0a0b6909d530733658a1fe29",
+      "generated_source_sha256": "7268b437947e5e36465f47583aa79e9d43e0f22a0a0b6909d530733658a1fe29"
+    },
+    {
+      "inventario_id": "npc_sergio_retorno",
+      "variant": "retorno_acessorios_neutral",
+      "status": "rejeitado",
+      "path": "docs/arte/favores-gerados/historico/sergio-retorno-acessorios-neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-beb47b40-0bfb-4511-b8db-1e3865ecdfdc.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "alvo aprovado de identidade e proporção",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Sérgio is SAME mature stocky middle-aged white man, receding ginger hair, square ginger/gray beard, broad nose, soft belly. Preserve age and stocky body EXACTLY. Same rust shirt, dark teal work apron, khaki trousers, brown moccasins, small wooden frame. Return outfit: sleeves folded and clear safety glasses up on forehead. Neutral amused smile, same pose. Simplify skin/beard in game style without rejuvenating him.",
+      "sha256": "7fc3a67e29623aadaf6bf84d22a9e9f29b303f457252e4d5288034414130e529",
+      "retained_reason": "Conceito só de acessórios; substituído por roupa alternativa completa conforme usuário",
+      "counts_as_alternate_outfit": false,
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 184,
+        "minY": 25,
+        "maxX": 867,
+        "maxY": 1525,
+        "edgeMaxAlpha": 1,
+        "transparent": 917890,
+        "partial": 654974,
+        "opaque": 0
+      },
+      "generated_sha256": "7fc3a67e29623aadaf6bf84d22a9e9f29b303f457252e4d5288034414130e529",
+      "generated_source_sha256": "7fc3a67e29623aadaf6bf84d22a9e9f29b303f457252e4d5288034414130e529"
+    },
+    {
+      "inventario_id": "npc_sergio_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-6792e1d5-51af-4983-95ed-ccc6141749a2.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "base aprovada",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Sérgio is same mature stocky middle-aged man, receding ginger hair, ginger-gray beard, soft belly, broad nose. Preserve age and stout build. Same rust shirt/dark teal apron/sand trousers/brown moccasins and wooden frame. Change only face expression: worried thoughtful brows slightly raised at middle, gaze down, mouth slightly crooked. Same pose and proportions.",
+      "sha256": "c5af7a2b23fd47d2cf33cdae6d5e8becaedf2a60eedd686184cd8e6011c1b3ba",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 186,
+        "minY": 23,
+        "maxX": 864,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 915941,
+        "partial": 656923,
+        "opaque": 0
+      },
+      "generated_sha256": "c5af7a2b23fd47d2cf33cdae6d5e8becaedf2a60eedd686184cd8e6011c1b3ba",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "c5af7a2b23fd47d2cf33cdae6d5e8becaedf2a60eedd686184cd8e6011c1b3ba"
+    },
+    {
+      "inventario_id": "npc_sergio_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-1fae68af-0bfe-4e68-99fb-9c3dd4e37295.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "base aprovada",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Sérgio is same mature stocky middle-aged man, receding ginger hair, ginger-gray beard, soft belly, broad nose. Preserve age and stout build. Same rust shirt/dark teal apron/sand trousers/brown moccasins and wooden frame. Change only face expression: satisfied broad warm smile, eyes gently narrowed, relaxed brows. Same pose and proportions.",
+      "sha256": "a02fc8a013b106834062e3a6da69c87031720eaf02d76f0d66145f9cb0708add",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 186,
+        "minY": 17,
+        "maxX": 866,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 914067,
+        "partial": 658797,
+        "opaque": 0
+      },
+      "generated_sha256": "a02fc8a013b106834062e3a6da69c87031720eaf02d76f0d66145f9cb0708add",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "a02fc8a013b106834062e3a6da69c87031720eaf02d76f0d66145f9cb0708add"
+    },
+    {
+      "inventario_id": "npc_malu_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-248157af-bd50-4d50-a94a-e5577211df8d.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/malu.png",
+          "role": "base aprovada",
+          "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Malu is SAME white adult MAN (he/him), short dark brown sporty haircut, athletic ordinary body, green vest/cream tee/gray shorts/teal sneakers. Preserve male identity face and approved build EXACTLY. Change expression to thoughtful, brows together, gazing aside toward unseen noticeboard, one hand touching chin while other holds rolled sheet. Full-body standing.",
+      "sha256": "c01eb01f251a0caeb910cee249d6b3eb84f4778b596c956ebc13cf16317db399",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 223,
+        "minY": 16,
+        "maxX": 843,
+        "maxY": 1523,
+        "edgeMaxAlpha": 1,
+        "transparent": 1048351,
+        "partial": 524513,
+        "opaque": 0
+      },
+      "generated_sha256": "c01eb01f251a0caeb910cee249d6b3eb84f4778b596c956ebc13cf16317db399",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "c01eb01f251a0caeb910cee249d6b3eb84f4778b596c956ebc13cf16317db399"
+    },
+    {
+      "inventario_id": "npc_malu_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-4321d69f-3e44-4e8d-a1d1-593ad2259caa.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/malu.png",
+          "role": "base aprovada",
+          "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Malu is SAME white adult MAN (he/him), short dark brown sporty haircut, athletic ordinary body, green vest/cream tee/gray shorts/teal sneakers. Preserve male identity face and approved build EXACTLY. Change ONLY expression: laughing with open mouth, eyes closed in soft arcs. Same approved standing body pose, rolled sheet.",
+      "sha256": "5e99e3e03fdd626f9d7a1d3159e5f66b0f071cf187a45f43684a426732c9d042",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 63,
+        "minY": 18,
+        "maxX": 850,
+        "maxY": 1521,
+        "edgeMaxAlpha": 0,
+        "transparent": 1017914,
+        "partial": 554950,
+        "opaque": 0
+      },
+      "generated_sha256": "5e99e3e03fdd626f9d7a1d3159e5f66b0f071cf187a45f43684a426732c9d042",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-sergio-malu.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "5e99e3e03fdd626f9d7a1d3159e5f66b0f071cf187a45f43684a426732c9d042"
+    },
+    {
+      "inventario_id": "npc_aline_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-1b286118-83db-40c5-875d-a0089d0e5101.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/aline.png",
+          "role": "base aprovada",
+          "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Aline is SAME mature adult plus-size woman with warm brown skin, rounded cheeks, short wavy chestnut hair, mustard barrette. Preserve exact approved broad soft waist/hips, head ratio and face. Same cobalt blouse, mustard pleated midi skirt, cream flats, canvas shoulder bag and three blue/yellow scheduling cards. Change only expression: thoughtful, brows together, gaze down to cards, finger pointing to card. Same pose.",
+      "sha256": "77f532970a7b404ddeadbc37cee626e19f3d28ed31823d93c1bed1712ee4be00",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 151,
+        "minY": 9,
+        "maxX": 837,
+        "maxY": 1527,
+        "edgeMaxAlpha": 2,
+        "transparent": 916681,
+        "partial": 656183,
+        "opaque": 0
+      },
+      "generated_sha256": "77f532970a7b404ddeadbc37cee626e19f3d28ed31823d93c1bed1712ee4be00",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-aline-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "77f532970a7b404ddeadbc37cee626e19f3d28ed31823d93c1bed1712ee4be00"
+    },
+    {
+      "inventario_id": "npc_aline_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-4d9c829e-ca8a-454f-a319-2139a54fdfc3.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/aline.png",
+          "role": "base aprovada",
+          "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Aline is SAME mature adult plus-size woman with warm brown skin, rounded cheeks, short wavy chestnut hair, mustard barrette. Preserve exact approved broad soft waist/hips, head ratio and face. Same cobalt blouse, mustard pleated midi skirt, cream flats, canvas shoulder bag and three blue/yellow scheduling cards. Change only expression: relaxed smile, softened brows, shoulders relaxed. Same standing pose.",
+      "sha256": "72d53bd73458e5bb65b3c1a5f28ddd22f2e4e26218a8c1854a8026ffcaa7ca27",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 157,
+        "minY": 9,
+        "maxX": 835,
+        "maxY": 1527,
+        "edgeMaxAlpha": 3,
+        "transparent": 919168,
+        "partial": 653696,
+        "opaque": 0
+      },
+      "generated_sha256": "72d53bd73458e5bb65b3c1a5f28ddd22f2e4e26218a8c1854a8026ffcaa7ca27",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-aline-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "72d53bd73458e5bb65b3c1a5f28ddd22f2e4e26218a8c1854a8026ffcaa7ca27"
+    },
+    {
+      "inventario_id": "npc_aline_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-bc8cfd75-9ed2-4f31-a929-46e0335e52ac.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/aline.png",
+          "role": "base aprovada",
+          "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Aline is SAME mature adult plus-size woman with warm brown skin, rounded cheeks, short wavy chestnut hair, mustard barrette. Preserve exact approved body/head proportions. Return workshop outfit: same cobalt blouse/mustard midi skirt/cream flats, add simple natural beige workshop apron with a few paper scraps stuck on it. Carry her plain yellow covered notebook instead of cards, same pointing gesture to notebook. Same attentive neutral friendly face and canvas shoulder bag. One minimal occasion wardrobe change.",
+      "sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 156,
+        "minY": 10,
+        "maxX": 835,
+        "maxY": 1527,
+        "edgeMaxAlpha": 2,
+        "transparent": 921017,
+        "partial": 651847,
+        "opaque": 0
+      },
+      "generated_sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f"
+    },
+    {
+      "inventario_id": "npc_helena_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-fccac1d7-3721-4e25-9f2c-68084ffec3a5.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/helena/retorno_neutral.png",
+          "role": "âncora de figurino alternativo",
+          "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Helena approved alternate outfit: preserve mustard cardigan, organization badge, burgundy dress, mustard boots, glasses, silver bob and teal earrings EXACTLY. Preserve reduced approved head size, mature age55 and body pose. Change ONLY facial expression/minimal pencil gesture to thoughtful reading open notebook, one brow slightly raised, gaze lowered and pencil close to chin; closed mouth.",
+      "sha256": "ebbc49c15ec65c5c5f21e547c22d72f2ba22e30a9ded37ef25351d6dc209b29c",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 257,
+        "minY": 34,
+        "maxX": 804,
+        "maxY": 1529,
+        "edgeMaxAlpha": 3,
+        "transparent": 1071033,
+        "partial": 501831,
+        "opaque": 0
+      },
+      "generated_sha256": "ebbc49c15ec65c5c5f21e547c22d72f2ba22e30a9ded37ef25351d6dc209b29c",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-aline-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "ebbc49c15ec65c5c5f21e547c22d72f2ba22e30a9ded37ef25351d6dc209b29c"
+    },
+    {
+      "inventario_id": "npc_helena_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/helena/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-65fb4353-81bd-4f0b-90dc-a100aabd214c.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/helena/retorno_neutral.png",
+          "role": "âncora de figurino alternativo",
+          "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Helena approved alternate outfit: preserve mustard cardigan, organization badge, burgundy dress, mustard boots, glasses, silver bob and teal earrings EXACTLY. Preserve reduced approved head size, mature age55 and body pose. Change ONLY facial expression/minimal pencil gesture to warm open encouraging smile, relaxed eyebrows, eyes half closed.",
+      "sha256": "0585900f01c338555f68b1e07c28121c4a6b3aca2284213296a5e9632e27a942",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 144,
+        "minY": 35,
+        "maxX": 806,
+        "maxY": 1529,
+        "edgeMaxAlpha": 2,
+        "transparent": 1053561,
+        "partial": 519303,
+        "opaque": 0
+      },
+      "generated_sha256": "0585900f01c338555f68b1e07c28121c4a6b3aca2284213296a5e9632e27a942",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-aline-helena.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "0585900f01c338555f68b1e07c28121c4a6b3aca2284213296a5e9632e27a942"
+    },
+    {
+      "inventario_id": "npc_nara_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-9180f950-c596-44c4-b434-c4502bafcec7.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/nara.png",
+          "role": "base aprovada",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Nara, same approved young adult woman with short black side swept haircut and exact face/body. Create genuinely different outfit for chilly gallery return: REMOVE lilac jacket completely; replace upper clothing with a simple cream knit long-sleeved blouse, sleeves casually rolled; retain same wine wrap skirt, dark tights, black shoes and violet thin scarf. Open zine with large plain clip. Same curious neutral face and same standing pose. Clothing only; exact identity/proportions.",
+      "sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 293,
+        "minY": 21,
+        "maxX": 764,
+        "maxY": 1521,
+        "edgeMaxAlpha": 0,
+        "transparent": 1144384,
+        "partial": 428480,
+        "opaque": 0
+      },
+      "generated_sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912"
+    },
+    {
+      "inventario_id": "npc_sergio_retorno",
+      "variant": "retorno_neutral_cintura_estreita",
+      "status": "rejeitado",
+      "path": "docs/arte/favores-gerados/historico/sergio-retorno-cintura-estreita.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-6127321a-1abc-42ef-be17-ef5ef2970050.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "base aprovada",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Sérgio, SAME mature stocky middle-aged white man, receding ginger hair and ginger-gray beard, broad nose, soft belly, exact approved face and build. Genuinely different workday clothes: REMOVE apron and rust shirt; wear ochre collared shirt with sleeves rolled, open dark petrol sleeveless work vest with practical pockets, dark charcoal trousers, same brown moccasins. Keep wooden frame and neutral amused smile, one hand in trouser pocket. Preserve full adult stout body, head ratio, mature age; no rejuvenation.",
+      "sha256": "a3a480f91a5292bf0355c55062de0d726c7b6651d0006d0da94c90b3fc5ecf52",
+      "retained_reason": "Revisão histórica: silhueta estreita demais; corpo robusto restaurado",
+      "counts_as_alternate_outfit": false,
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 172,
+        "minY": 21,
+        "maxX": 865,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 968662,
+        "partial": 604202,
+        "opaque": 0
+      },
+      "generated_sha256": "a3a480f91a5292bf0355c55062de0d726c7b6651d0006d0da94c90b3fc5ecf52",
+      "generated_source_sha256": "a3a480f91a5292bf0355c55062de0d726c7b6651d0006d0da94c90b3fc5ecf52"
+    },
+    {
+      "inventario_id": "npc_malu_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-14cc3258-3bc1-4932-b1bb-c01744a36fb7.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/malu.png",
+          "role": "base aprovada",
+          "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Malu, exact same approved white adult MAN he/him, short brown sporty haircut, face and athletic ordinary build. Different outfit for cool day: REMOVE green vest and shorts; wear plain light gray long sleeved athletic shirt and dark petrol straight track pants, SAME teal sneakers. Pose SEATED on unseen bench, knees comfortably bent, both full shoes planted, torso natural. Hold a small food container and small spoon for lunch break; no rolled paper. Do NOT draw bench/chair, animal, environment or floor; only full seated person and food props on clean true transparent alpha. Neutral attentive friendly face. Preserve age, head size, male identity and anatomy.",
+      "sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0",
+      "pose": "sentado",
+      "runtime_scale_suggestion": 0.72,
+      "runtime_scale_note": "Verificar no motor junto de academia_banco; imagem ainda não integrada",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 167,
+        "minY": 17,
+        "maxX": 855,
+        "maxY": 1527,
+        "edgeMaxAlpha": 3,
+        "transparent": 932331,
+        "partial": 640533,
+        "opaque": 0
+      },
+      "generated_sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0"
+    },
+    {
+      "inventario_id": "npc_bento_expressoes",
+      "variant": "thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-79bfc81c-3206-48c2-aab0-65f27a2f013a.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/bento.png",
+          "role": "base aprovada",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Bento: preserve SAME approved warm brown skin, shaved head, round gold glasses, narrow long face, adult lean body/head proportions, salmon open shirt over plum tee, olive shorts, dark slip-on shoes, cross-body bag and paw leaflet. Change ONLY expression to focused with eyebrows slightly together, gaze lowered to his leaflet, closed thoughtful mouth. Preserve exact original pose and outfit; no animal in this sprite.",
+      "sha256": "7f1c05a2f003c7de4a2fe3ec73c13c0d62608c751004392856e8324f1ec37e5f",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 244,
+        "minY": 18,
+        "maxX": 847,
+        "maxY": 1517,
+        "edgeMaxAlpha": 0,
+        "transparent": 1130118,
+        "partial": 442746,
+        "opaque": 0
+      },
+      "generated_sha256": "7f1c05a2f003c7de4a2fe3ec73c13c0d62608c751004392856e8324f1ec37e5f",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "7f1c05a2f003c7de4a2fe3ec73c13c0d62608c751004392856e8324f1ec37e5f"
+    },
+    {
+      "inventario_id": "npc_bento_expressoes",
+      "variant": "positive",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-5e18281b-fa6e-4bab-8fa1-c1defcfa308a.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/bento.png",
+          "role": "base aprovada",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Bento: preserve SAME approved warm brown skin, shaved head, round gold glasses, narrow long face, adult lean body/head proportions, salmon open shirt over plum tee, olive shorts, dark slip-on shoes, cross-body bag and paw leaflet. Change ONLY expression to relaxed warm slight smile, softer eyebrows and easy shoulders. Preserve exact original pose and outfit; no animal in this sprite.",
+      "sha256": "613a79731d3016b154e9b1fb41546edd57b92392a8e1aaf660b75440d7dc5ace",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 242,
+        "minY": 17,
+        "maxX": 846,
+        "maxY": 1517,
+        "edgeMaxAlpha": 1,
+        "transparent": 1131064,
+        "partial": 441800,
+        "opaque": 0
+      },
+      "generated_sha256": "613a79731d3016b154e9b1fb41546edd57b92392a8e1aaf660b75440d7dc5ace",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "613a79731d3016b154e9b1fb41546edd57b92392a8e1aaf660b75440d7dc5ace"
+    },
+    {
+      "inventario_id": "npc_bento_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-082042fb-8048-4dd9-8d9e-4dc3b84eff6d.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/npcs/bento.png",
+          "role": "base aprovada",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Create ONE single full-body visual novel sprite, 1024x1536 portrait. Image1 is exact APPROVED character identity and proportion, already harmonized; preserve head size and head/body relationship EXACTLY, preserve adult age, face, build, hair, original-game drawing style and scale. Image2 Emily is ONLY style, never copy her identity. Keep crisp dark contours and simple clean cel-shadow planes; no extra skin texture, wrinkles, fur-like beard details or realism. Full hair and both complete shoes within frame. GENUINE transparent alpha outside actual silhouette, no background or ground shadow, no glow/halo/haze. No sheet, text or watermark. Bento is SAME approved adult lean man with warm brown skin, shaved head, round gold glasses and exact narrow face and body/head proportions. A genuinely different cool-day dog walk outfit: REMOVE salmon shirt and olive shorts. Wear open lightweight olive-green jacket over same plum tee, straight dark charcoal trousers, same dark slip-on shoes and same cross-body bag. Add plain muted plum baseball cap, hold loop of brown leather dog leash in one hand with loose end leaving lower frame, no dog/person/floor in image. Remove leaflet. Same attentive neutral friendly face and standing pose. Preserve age, face, skin, hairstyle visible under cap, head ratio and build EXACTLY.",
+      "sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 222,
+        "minY": 12,
+        "maxX": 816,
+        "maxY": 1535,
+        "edgeMaxAlpha": 253,
+        "transparent": 1116400,
+        "partial": 456464,
+        "opaque": 0
+      },
+      "generated_sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986"
+    },
+    {
+      "inventario_id": "npc_sergio_retorno",
+      "variant": "retorno_neutral",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/retorno_neutral.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-47d87fac-4324-4539-86d4-e7056e92c7fc.png",
+      "inputs": [
+        {
+          "path": "docs/arte/favores-gerados/historico/sergio-retorno-cintura-estreita.png",
+          "role": "alvo da correção; mesma imagem de entrada arquivada",
+          "sha256": "a3a480f91a5292bf0355c55062de0d726c7b6651d0006d0da94c90b3fc5ecf52"
+        },
+        {
+          "path": "docs/arte/sidequests/npcs/sergio.png",
+          "role": "corpo robusto aprovado",
+          "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: precise-object-edit. ONE full body visual novel sprite, 1024x1536 transparent PNG. Image1 is Sérgio's new ochre shirt/dark petrol work vest/charcoal trousers outfit TARGET. Image2 is his approved original neutral and is the EXACT body type and age reference. The new outfit accidentally makes him too slim and leggy. Correct ONLY his body silhouette under the new clothes: restore original's unmistakably SHORT STOCKY middle-aged build, broad soft torso and pronounced rounded belly over belt, wide waist/hips, thick upper arms and compact shorter legs. About25percent broader belly/waist than Image1, enough to match original robust build; trousers drape on thick thighs, not slim fashion legs. KEEP new ochre rolled-sleeve shirt and petrol pocket vest with NO apron, charcoal trousers and brown moccasins. Keep same exact head size, ginger receding hair, ginger-gray beard, broad nose, mature age, amused neutral expression and identity. Same wooden frame prop, standing pose, hand in trouser pocket, canvas/hair/feet margins. Clean original-game anime VN cel shading, no realistic skin texture, no realistic beard hairs or new wrinkles. Genuine clean transparent alpha outside silhouette, no backdrop, ground shadow, glow/halo/haze. Do not alter anyone else or redraw his identity.",
+      "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 124,
+        "minY": 17,
+        "maxX": 897,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 842829,
+        "partial": 730035,
+        "opaque": 0
+      },
+      "generated_sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+    },
+    {
+      "inventario_id": "pingo_deitado",
+      "variant": "pingo_deitado",
+      "status": "aprovado",
+      "path": "game/images/favores/animais/pingo_deitado.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-9daff54e-ab60-49a7-b503-55c1c8cc09f5.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/animais/pingo.png",
+          "role": "conceito de identidade do animal",
+          "sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Asset: ONE isolated animal sprite for the existing anime visual novel, one animal only, full body entirely inside canvas with generous clean margin. Preserve reference animal's recognizable anatomy, markings, eyes and colors. Style C drawing with crisp dark pencil-like contours, simple soft cel-shaded color planes and restrained texture, matching the original game; not photorealistic, no elaborate realistic fur strands. Genuine transparent PNG alpha outside actual silhouette; no colored glow, haze, floor/ground shadow, scenery, text, watermark or frame. Image1 is Pingo approved caramel mixed-breed dog, same white patch on chest and white toes, brown eyes and dark teal collar with silver buckle. Change pose ONLY: lying comfortably on his side/belly, head resting on front paws, one ear slightly lifted, tail relaxed alongside body; calm alert eyes, same adult dog proportions, full paws and tail. 1536x1024 landscape composition.",
+      "sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8",
+      "png": {
+        "width": 1536,
+        "height": 1024,
+        "minX": 47,
+        "minY": 285,
+        "maxX": 1498,
+        "maxY": 760,
+        "edgeMaxAlpha": 1,
+        "transparent": 1058719,
+        "partial": 514145,
+        "opaque": 0
+      },
+      "generated_sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-animais.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8"
+    },
+    {
+      "inventario_id": "pingo_guia",
+      "variant": "pingo_guia",
+      "status": "aprovado",
+      "path": "game/images/favores/animais/pingo_guia.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-74a1fadc-f323-4b67-86bd-92ba1250833a.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/animais/pingo.png",
+          "role": "conceito de identidade do animal",
+          "sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Asset: ONE isolated animal sprite for the existing anime visual novel, one animal only, full body entirely inside canvas with generous clean margin. Preserve reference animal's recognizable anatomy, markings, eyes and colors. Style C drawing with crisp dark pencil-like contours, simple soft cel-shaded color planes and restrained texture, matching the original game; not photorealistic, no elaborate realistic fur strands. Genuine transparent PNG alpha outside actual silhouette; no colored glow, haze, floor/ground shadow, scenery, text, watermark or frame. Image1 is Pingo approved caramel mixed-breed dog, same white chest patch and white toes, brown eyes and dark teal collar. Change pose ONLY: walking slowly in side profile with four anatomically natural legs, relaxed tail, mouth softly open. Brown leather leash attached to collar extends diagonally up and exits at upper edge; no hand/person in image. 1536x1024 landscape, whole dog full nose/paws/tail within frame.",
+      "sha256": "af9eb0af602cd4dc7753de33a8528770e82e94ddfe5b5f5748a15cadb2a3ced4",
+      "png": {
+        "width": 1536,
+        "height": 1024,
+        "minX": 126,
+        "minY": 0,
+        "maxX": 1468,
+        "maxY": 946,
+        "edgeMaxAlpha": 251,
+        "transparent": 1081613,
+        "partial": 491251,
+        "opaque": 0
+      },
+      "generated_sha256": "af9eb0af602cd4dc7753de33a8528770e82e94ddfe5b5f5748a15cadb2a3ced4",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-animais.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "af9eb0af602cd4dc7753de33a8528770e82e94ddfe5b5f5748a15cadb2a3ced4"
+    },
+    {
+      "inventario_id": "gato_deitado",
+      "variant": "gato_deitado",
+      "status": "aprovado",
+      "path": "game/images/favores/animais/gato_deitado.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-321e4551-810e-450c-9280-557ee6b51cca.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/animais/gato-preto.png",
+          "role": "conceito de identidade do animal",
+          "sha256": "c454f1e1df6a9a4f4ccd4981ecfbc25f9689478a97270780516ce4352b2424b4"
+        },
+        {
+          "path": "game/images/characters/developer_requirements/neutral.png",
+          "role": "referência de estilo",
+          "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Asset: ONE isolated animal sprite for the existing anime visual novel, one animal only, full body entirely inside canvas with generous clean margin. Preserve reference animal's recognizable anatomy, markings, eyes and colors. Style C drawing with crisp dark pencil-like contours, simple soft cel-shaded color planes and restrained texture, matching the original game; not photorealistic, no elaborate realistic fur strands. Genuine transparent PNG alpha outside actual silhouette; no colored glow, haze, floor/ground shadow, scenery, text, watermark or frame. Image1 is approved black cat of Joice's garden, no fixed name, amber eyes, NO collar. Image2 Emily ONLY rendering/style reference: simpler anime VN linework and color shapes. Same black cat, lying curled comfortably, one ear angled outward, head resting near forepaws, eyes amber partly open, full tail wrapped along body. Do not add pot, foliage or garden. Dark charcoal/black fur with modest broad gray highlights so silhouette reads over dark/light game backgrounds. No realistic photographic hair texture. 1536x1024 landscape.",
+      "sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b",
+      "png": {
+        "width": 1536,
+        "height": 1024,
+        "minX": 78,
+        "minY": 165,
+        "maxX": 1431,
+        "maxY": 956,
+        "edgeMaxAlpha": 1,
+        "transparent": 751712,
+        "partial": 821152,
+        "opaque": 0
+      },
+      "generated_sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-animais.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b"
+    },
+    {
+      "inventario_id": "pingo_sentado",
+      "variant": "sentado",
+      "status": "aprovado",
+      "path": "game/images/favores/animais/pingo_sentado.png",
+      "method": "copia_byte_exact_conceito",
+      "generated_source": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/sidequests/animais/pingo.png",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/animais/pingo.png",
+          "role": "conceito original; cópia sem alteração",
+          "sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": null,
+      "sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21",
+      "png": {
+        "width": 1146,
+        "height": 1373,
+        "minX": 101,
+        "minY": 9,
+        "maxX": 1003,
+        "maxY": 1350,
+        "edgeMaxAlpha": 2,
+        "transparent": 971039,
+        "partial": 601925,
+        "opaque": 494
+      },
+      "generated_sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-animais.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21"
+    },
+    {
+      "inventario_id": "npc_nara_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-ceb472aa-5925-443c-8dce-79b62d525461.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/nara/retorno_neutral.png",
+          "role": "âncora aprovada da roupa alternativa",
+          "sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Nara, exact cream knit blouse with rolled sleeves, violet scarf, plum wrap skirt, tights, black shoes and open clipped zine. ONLY expression: concentrated, eyebrows slightly together, gaze down toward zine, closed straight mouth.",
+      "sha256": "f404e9e62bd85046269cc5339bc68598642720f51387d94e82f9d335bef82421",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 293,
+        "minY": 20,
+        "maxX": 765,
+        "maxY": 1522,
+        "edgeMaxAlpha": 0,
+        "transparent": 1141084,
+        "partial": 431780,
+        "opaque": 0
+      },
+      "generated_sha256": "f404e9e62bd85046269cc5339bc68598642720f51387d94e82f9d335bef82421",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "f404e9e62bd85046269cc5339bc68598642720f51387d94e82f9d335bef82421"
+    },
+    {
+      "inventario_id": "npc_nara_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/nara/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-a2131d16-50fe-4d67-b4cd-564366a30eee.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/nara/retorno_neutral.png",
+          "role": "âncora aprovada da roupa alternativa",
+          "sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Nara, exact cream knit blouse with rolled sleeves, violet scarf, plum wrap skirt, tights, black shoes and open clipped zine. ONLY expression: soft contained laugh with warm open small smile, eyes closed in gentle arcs. Preserve all hands/props as input.",
+      "sha256": "b154eb84fc565397f942da3207583cefbaed9f0136126d58643eb0d2453f6bc9",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 293,
+        "minY": 19,
+        "maxX": 765,
+        "maxY": 1521,
+        "edgeMaxAlpha": 0,
+        "transparent": 1141988,
+        "partial": 430876,
+        "opaque": 0
+      },
+      "generated_sha256": "b154eb84fc565397f942da3207583cefbaed9f0136126d58643eb0d2453f6bc9",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "b154eb84fc565397f942da3207583cefbaed9f0136126d58643eb0d2453f6bc9"
+    },
+    {
+      "inventario_id": "npc_sergio_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-03220ef7-0206-4e68-99c9-c0bcadf7d300.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/sergio/retorno_neutral.png",
+          "role": "âncora aprovada da roupa alternativa",
+          "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Sérgio, exact corrected SHORT STOCKY ROBUST mature middle-aged man, big rounded belly, broad waist, thick arms and thighs, receding ginger/gray beard and mature face. Keep corrected stout body and compact legs EXACTLY; do not slim him. Exact ochre shirt, petrol vest, charcoal trousers, brown moccasins, wooden frame. ONLY expression: worried thought, eyebrows raised toward middle, gaze down, mouth slightly crooked.",
+      "sha256": "0c2803abb9a69c5e1077f257fe31c025046f3184ce7305c9e1c92109ab813d43",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 123,
+        "minY": 14,
+        "maxX": 898,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 841889,
+        "partial": 730975,
+        "opaque": 0
+      },
+      "generated_sha256": "0c2803abb9a69c5e1077f257fe31c025046f3184ce7305c9e1c92109ab813d43",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "0c2803abb9a69c5e1077f257fe31c025046f3184ce7305c9e1c92109ab813d43"
+    },
+    {
+      "inventario_id": "npc_sergio_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/sergio/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-9a1f3b86-b8ac-44f6-a9e6-4be4d3680d5e.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/sergio/retorno_neutral.png",
+          "role": "âncora aprovada da roupa alternativa",
+          "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Sérgio, exact corrected SHORT STOCKY ROBUST mature middle-aged man, big rounded belly, broad waist, thick arms and thighs, receding ginger/gray beard and mature face. Keep corrected stout body and compact legs EXACTLY; do not slim him. Exact ochre shirt, petrol vest, charcoal trousers, brown moccasins, wooden frame. ONLY expression: satisfied warm broad smile, eyes gently narrowed, relaxed eyebrows.",
+      "sha256": "8334d3a9985dce6deee89746cb92f759f51752977f97be50f7c358e633bf2dfa",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 123,
+        "minY": 15,
+        "maxX": 898,
+        "maxY": 1526,
+        "edgeMaxAlpha": 1,
+        "transparent": 840971,
+        "partial": 731893,
+        "opaque": 0
+      },
+      "generated_sha256": "8334d3a9985dce6deee89746cb92f759f51752977f97be50f7c358e633bf2dfa",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-nara-sergio.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "8334d3a9985dce6deee89746cb92f759f51752977f97be50f7c358e633bf2dfa"
+    },
+    {
+      "inventario_id": "npc_malu_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-5c93fcf9-6230-4717-bede-9fe4163d0de7.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/malu/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. ONE full-body single-character visual novel expression variant of the approved input. Change ONLY face expression; exact same approved face identity, age, head size, body/head proportions, pose, anatomy, outfit, hand/prop positions and game drawing style. True transparent PNG alpha, no backdrop, shadow, halo/glow, text/watermark, or sheet; 1024x1536 portrait and same composition/margins. Malu is exact same WHITE ADULT MAN he/him, short brown sporty hair, approved male face/build, SEATED with knees bent and full teal sneakers. Preserve same gray long-sleeved athletic shirt, dark petrol track pants, container of food and small spoon, no bench drawn. Change ONLY face to thoughtful with gently furrowed brows, gaze aside and closed mouth; keep spoon/container positions exactly. Do not change head scale or standing/seated pose, do not add chair or scene.",
+      "pose": "sentado",
+      "runtime_scale_suggestion": 0.72,
+      "runtime_scale_note": "Verificar no motor junto de academia_banco; imagem ainda não integrada",
+      "sha256": "6ef66b1146160508fbc7e13543514ccbc8b2c1e85240dc30eedfaa18373b6626",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 166,
+        "minY": 15,
+        "maxX": 855,
+        "maxY": 1527,
+        "edgeMaxAlpha": 3,
+        "transparent": 932742,
+        "partial": 640122,
+        "opaque": 0
+      },
+      "generated_sha256": "6ef66b1146160508fbc7e13543514ccbc8b2c1e85240dc30eedfaa18373b6626",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "6ef66b1146160508fbc7e13543514ccbc8b2c1e85240dc30eedfaa18373b6626"
+    },
+    {
+      "inventario_id": "npc_malu_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/malu/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-8973102f-0952-4640-9279-10e3b8230eec.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/malu/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. ONE full-body single-character visual novel expression variant of the approved input. Change ONLY face expression; exact same approved face identity, age, head size, body/head proportions, pose, anatomy, outfit, hand/prop positions and game drawing style. True transparent PNG alpha, no backdrop, shadow, halo/glow, text/watermark, or sheet; 1024x1536 portrait and same composition/margins. Malu is exact same WHITE ADULT MAN he/him, short brown sporty hair, approved male face/build, SEATED with knees bent and full teal sneakers. Preserve same gray long-sleeved athletic shirt, dark petrol track pants, container of food and small spoon, no bench drawn. Change ONLY face to laughing warmly with open mouth and eyes closed in gentle arcs; keep spoon/container positions exactly. Do not change head scale or standing/seated pose, do not add chair or scene.",
+      "pose": "sentado",
+      "runtime_scale_suggestion": 0.72,
+      "runtime_scale_note": "Verificar no motor junto de academia_banco; imagem ainda não integrada",
+      "sha256": "00177ba98cb6ea58fb2a86a1893efa7b5aef34bce89e20c669ab47ed5771de44",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 166,
+        "minY": 15,
+        "maxX": 855,
+        "maxY": 1527,
+        "edgeMaxAlpha": 2,
+        "transparent": 923210,
+        "partial": 649654,
+        "opaque": 0
+      },
+      "generated_sha256": "00177ba98cb6ea58fb2a86a1893efa7b5aef34bce89e20c669ab47ed5771de44",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "00177ba98cb6ea58fb2a86a1893efa7b5aef34bce89e20c669ab47ed5771de44"
+    },
+    {
+      "inventario_id": "npc_aline_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-a7eeff61-6d09-4e6e-a4ae-d84589beac99.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/aline/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Aline is exact approved mature plus-size woman with warm brown skin, short chestnut wavy hair, mustard barrette, broad soft body/waist/hips. Preserve exact workshop beige apron with paper scraps, cobalt blouse, mustard pleated skirt, cream flats, canvas shoulder bag and yellow notebook. ONLY expression: thoughtful, eyebrows slightly together, gaze down toward yellow notebook, closed mouth. Preserve broad body build and mature face EXACTLY, do not slim/rejuvenate.",
+      "sha256": "56922faaca98f83e3d0bbf1358184c4bd3c6dd8a38ec76cdc1f5988015c3d8ef",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 155,
+        "minY": 9,
+        "maxX": 836,
+        "maxY": 1526,
+        "edgeMaxAlpha": 2,
+        "transparent": 917534,
+        "partial": 655330,
+        "opaque": 0
+      },
+      "generated_sha256": "56922faaca98f83e3d0bbf1358184c4bd3c6dd8a38ec76cdc1f5988015c3d8ef",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "56922faaca98f83e3d0bbf1358184c4bd3c6dd8a38ec76cdc1f5988015c3d8ef"
+    },
+    {
+      "inventario_id": "npc_aline_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/aline/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-5b17ef6a-c40f-45a0-b606-321d347225ed.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/aline/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Aline is exact approved mature plus-size woman with warm brown skin, short chestnut wavy hair, mustard barrette, broad soft body/waist/hips. Preserve exact workshop beige apron with paper scraps, cobalt blouse, mustard pleated skirt, cream flats, canvas shoulder bag and yellow notebook. ONLY expression: relaxed warm smile, softened eyebrows, eyes gently smiling. Preserve broad body build and mature face EXACTLY, do not slim/rejuvenate.",
+      "sha256": "64d152257f5184b9efb7c460163c83d43e3960cb89aa3978032e3781e2be33fe",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 155,
+        "minY": 8,
+        "maxX": 836,
+        "maxY": 1527,
+        "edgeMaxAlpha": 2,
+        "transparent": 917757,
+        "partial": 655107,
+        "opaque": 0
+      },
+      "generated_sha256": "64d152257f5184b9efb7c460163c83d43e3960cb89aa3978032e3781e2be33fe",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-malu-aline.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "64d152257f5184b9efb7c460163c83d43e3960cb89aa3978032e3781e2be33fe"
+    },
+    {
+      "inventario_id": "npc_bento_retorno",
+      "variant": "retorno_thinking",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/retorno_thinking.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-d6786706-f969-447e-8a66-d7139b907996.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/bento/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Bento is exact approved adult lean man with warm brown skin, shaved head visible under plum cap, round golden glasses and same narrow face. Preserve olive light jacket over plum tee, charcoal trousers, slip-on shoes, cross-body bag, brown leather leash held in same hand, no dog in sprite. ONLY expression: focused thinking with eyebrows gently together, gaze lowered toward leash and closed mouth. Preserve head/body proportions and age EXACTLY.",
+      "sha256": "77a5470e49b5ee5275a227c50840083e198c005e38b4f26831e586893214e6e4",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 222,
+        "minY": 11,
+        "maxX": 817,
+        "maxY": 1535,
+        "edgeMaxAlpha": 253,
+        "transparent": 1112089,
+        "partial": 460775,
+        "opaque": 0
+      },
+      "generated_sha256": "77a5470e49b5ee5275a227c50840083e198c005e38b4f26831e586893214e6e4",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "77a5470e49b5ee5275a227c50840083e198c005e38b4f26831e586893214e6e4"
+    },
+    {
+      "inventario_id": "npc_bento_retorno",
+      "variant": "retorno_positive",
+      "status": "aprovado",
+      "path": "game/images/characters/bento/retorno_positive.png",
+      "method": "image_gen_builtin",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-83533fa5-7c65-48eb-b849-32d55537e823.png",
+      "inputs": [
+        {
+          "path": "game/images/characters/bento/retorno_neutral.png",
+          "role": "âncora aprovada de roupa alternativa",
+          "sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986"
+        }
+      ],
+      "runtime_integrated": false,
+      "prompt": "Use case: identity-preserve. Edit this ONE APPROVED alternate-outfit sprite into ONE full-body expression variant. The input is the exact face, age, body/head proportions, outfit, pose, palette and drawing style to preserve. Change ONLY facial expression; keep all clothing, props, hand positions, silhouette and head size EXACTLY. No added detail, skin texture, realistic rendering, face redesign, slimming, age change or hairstyle change. 1024x1536 portrait, full hair and complete shoes remain inside canvas with same margins. Genuine transparent PNG alpha outside actual silhouette, no background, ground shadow, halo/glow/haze, text/watermark, or sheet. Bento is exact approved adult lean man with warm brown skin, shaved head visible under plum cap, round golden glasses and same narrow face. Preserve olive light jacket over plum tee, charcoal trousers, slip-on shoes, cross-body bag, brown leather leash held in same hand, no dog in sprite. ONLY expression: relaxed warm smile, softened eyebrows and friendly gently smiling eyes. Preserve head/body proportions and age EXACTLY.",
+      "sha256": "8dcbafb4adc7cae75638441c816c46218a755c7b75272d2ce33413613c28d6b8",
+      "png": {
+        "width": 1024,
+        "height": 1536,
+        "minX": 222,
+        "minY": 12,
+        "maxX": 817,
+        "maxY": 1535,
+        "edgeMaxAlpha": 251,
+        "transparent": 1115405,
+        "partial": 457459,
+        "opaque": 0
+      },
+      "generated_sha256": "8dcbafb4adc7cae75638441c816c46218a755c7b75272d2ce33413613c28d6b8",
+      "browser_qa": "docs/arte/favores-gerados/qa/elenco-retornos-bento.png",
+      "browser_review": "Composto e inspecionado no Chromium em fundos bege e #161921; sem halo visível, cortes ou mudança indevida de identidade.",
+      "integrado": false,
+      "generated_source_sha256": "8dcbafb4adc7cae75638441c816c46218a755c7b75272d2ce33413613c28d6b8"
+    }
+  ],
+  "validation": {
+    "method": "Inspeção visual no Chromium sobre fundos bege e #161921; inspeção numérica sem edição por System.Drawing, hashes SHA-256 de todas saídas, fontes geradas e inputs.",
+    "result": "43 PNGs válidos com alfa e dimensões registrados por recurso; 40 entregáveis e 3 históricos rejeitados. Os seis neutrals são cópias byte-exact das fontes aprovadas.",
+    "source_protection": "Nenhuma fonte aprovada, personagem original do jogo ou imagem atual de Joice foi alterada.",
+    "image_processing": "Somente image_gen builtin por arquivo e cópias byte-exact; sem resize, recorte, reencodificação ou edição local de pixels.",
+    "runtime": "Sem registro .rpy, código, testes do motor ou integração narrativa. Integrado=false em todos os entregáveis.",
+    "edge_note": "A guia de Bento deixa a borda inferior e a guia de Pingo deixa a borda superior intencionalmente; nenhuma parte do corpo foi cortada.",
+    "browser_review": "Todas as 40 entregas têm screenshot de composição browser indicado em browser_qa. Coordenador aceitou os anchors; expressões finais também inspecionadas pelo produtor."
+  },
+  "pending": [
+    "Retratos de celular dos seis NPCs: opcionais, somente se virarem contatos, conforme inventário; não produzidos nesta entrega.",
+    "Integração e escala no motor, especialmente Malu sentado junto de academia_banco, cabem à etapa de integração."
+  ],
+  "counts": {
+    "deliverables": 40,
+    "npc_pngs": 36,
+    "animal_pngs": 4,
+    "approved_source_copies": 6,
+    "rejected_history": 3
+  }
+}

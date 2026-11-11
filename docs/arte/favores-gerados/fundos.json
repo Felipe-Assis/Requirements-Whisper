@@ -1,0 +1,783 @@
+﻿{
+    "schema_version":  1,
+    "task":  "novos-fundos-14-favores",
+    "updated_utc":  "2026-11-11T11:04:26.9656229Z",
+    "status":  "geracao_concluida_nao_integrada",
+    "assets":  [
+                   {
+                       "prompt":  "Use case: illustration-story. Asset type: final background for an existing visual novel, native landscape PNG 1536x1024, 3:2. Generate ONE new background. Image 1 is the authoritative STYLE reference: match its clean dark fine drawn outlines, softly textured flat-painted surfaces, restrained light, softly desaturated palette and precise believable perspective. Image 2 is only a reference for Brazilian residential architectural materials and game environment continuity, not its orange color cast. Scene: street-level view of Centro Comunitário Pontes, a two-story corner house at a curve where a residential road rises along a wooded hillside in a fictional city inspired by Rio. Faded pale teal plaster, white trim, terracotta tiled roof. Open gate and visible entrance with three steps and a correctly constructed short accessible ramp alongside with handrail. EMPTY cork noticeboard under an eave close enough to see for later gameplay overlays. Neighbors are modest colorful two-story houses, laundry on one neighbor\u0027s line, pink flowering tree, overhead utility wires. Normal cared-for residential life. Afternoon with restrained golden light and blue-green shadows, no heavy orange filter. View straight enough to read the entry, wide sidewalk/open lower third for standing character sprites at left center right; grounded human-eye perspective, complete coherent edges. No foreground people, no animals, no readable text, letters, signage, logos, numbers, watermarks, graffiti, trash, industrial structures. Leave bulletin contents, keys, banners and all choice-dependent props OUT. The building is an ordinary community house, not a clinic or shelter.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/evolucao/joice/casa_tarde.png"
+                                ],
+                       "destination":  "game/images/favores/bg/pontes_exterior.png",
+                       "source":  "C:/Users/Felipe/.codex/generated_images/01a1ca2f-c95f-7e63-95e8-c7daca1e8978/exec-83710d01-81c8-4849-8ff8-2094d246cba7.png",
+                       "qa":  "Revisão visual do worker e do coordenador: estilo e arquitetura aceitos; mural vazio, entrada com rampa, chão livre. Não integrado.",
+                       "status":  "aprovado",
+                       "inventario_id":  "bg_pontes_exterior",
+                       "path":  "game/images/favores/bg/pontes_exterior.png",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/joice/casa_tarde.png",
+                                                "sha256":  "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d"
+                                            }
+                                        ],
+                       "source_sha256":  "d8b5392cfc9c216c9354ee2ead81ade23985afe52196d28e720290e8247a9d50",
+                       "output_sha256":  "d8b5392cfc9c216c9354ee2ead81ade23985afe52196d28e720290e8247a9d50",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_pontes_sala_manha",
+                       "status":  "aprovado",
+                       "path":  "game/images/favores/bg/pontes_sala_manha.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Sala comunitária com paredes verde-água, forro de madeira, mesa grande comprida com cadeiras desencontradas, prateleiras de caixas de materiais, mural de cortiça VAZIO à esquerda. Janela lateral mostrando o começo da ladeira e roupa no varal de uma casa vizinha. Porta larga sem degrau para a entrada e outra para a sala de fazer. NÃO desenhar pátio com tigelas, cobertores ou pata pintada. Manhã. Image 1 STYLE authoritative; image 2 prior concept for teal walls and wooden ceiling only; image 3 generated exterior for building continuity. Move long communal table and mismatched chairs to BACK HALF of room, tabletop completely EMPTY, keep broad foreground empty. EMPTY corkboard left, materials boxes on back shelf. Add side window showing neighboring residential uphill street and laundry line. Wide door to entrance and separate door to small making-room. No courtyard, animal bowls, paw emblem, blankets, pet accessories, tools/art supplies on table. Morning, neutral daylight, cool teal shadows.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "docs/arte/sidequests/cenarios/centro-comunitario.png",
+                                    "game/images/favores/bg/pontes_exterior.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-6b3eab46-db3c-41fe-9484-05853a039e20.png",
+                       "qa":  "Inspeção visual: estilo, perspectiva, bordas e espaços de sprites compatíveis; sem texto/pessoas; mural/tampo vazios e objetos variáveis ausentes. Ambiente correspondente às referências. Revisão visual do coordenador aceita.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "docs/arte/sidequests/cenarios/centro-comunitario.png",
+                                                "sha256":  "cce1faeffad93bc42b5bcb66cf7c851a8e826a525bb50cbc5d328ce92eb29bcd"
+                                            },
+                                            {
+                                                "path":  "game/images/favores/bg/pontes_exterior.png",
+                                                "sha256":  "d8b5392cfc9c216c9354ee2ead81ade23985afe52196d28e720290e8247a9d50"
+                                            }
+                                        ],
+                       "source_sha256":  "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
+                       "output_sha256":  "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_galeria_corredor_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/galeria_corredor_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Interior de passagem coberta do início do século XX no Centro, tarde: claraboia de ferro verde, piso de ladrilho hidráulico, saída para a rua ao fundo. À esquerda, chão livre onde fica o expositor de Nara (não desenhar o expositor); ventilador de pé encostado na parede esquerda; banco de madeira e mural VAZIO ao fundo; à direita, a vitrine da loja de Sérgio vista de lado, sem o balcão em primeiro plano. Image 1 STYLE; image 2 layout only; image 3 game texture reference. Preserve layout of covered early-1900s shopping passage, green iron skylight, patterned tiles, arched street exit at BACK CENTER, small repair/gift shop glazing on right seen obliquely. Remove ALL prints, print racks, poster boards, freestanding art displays and artworks from LEFT side: leave empty wall and floor there with just a standing fan against wall. Wood bench and completely EMPTY corkboard back left. Afternoon, restrained soft light, no orange saturation. No first-plane counter.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "docs/arte/sidequests/cenarios/galeria.png",
+                                    "game/images/evolucao/campus/campus_mesa.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-154957c3-1561-4c0a-a270-11180db182bc.png",
+                       "qa":  "Inspeção visual: estilo, perspectiva, bordas e espaços de sprites compatíveis; sem texto/pessoas; mural/tampo vazios e objetos variáveis ausentes. Ambiente correspondente às referências.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "docs/arte/sidequests/cenarios/galeria.png",
+                                                "sha256":  "61bdc04083556923a6faae5e7a0e55c6f6505069d8342b6ab15cfcf0e3be82f3"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/campus/campus_mesa.png",
+                                                "sha256":  "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+                                            }
+                                        ],
+                       "source_sha256":  "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9",
+                       "output_sha256":  "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_academia_recepcao_tarde",
+                       "status":  "aprovado",
+                       "path":  "game/images/favores/bg/academia_recepcao_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Recepção de academia de bairro em Laranjeiras, tarde: balcão à esquerda, bebedouro à direita, vão duplo largo e sem degrau ao centro levando ao estúdio, mural de cortiça VAZIO na parede esquerda, gancho de mochilas vazio, espaço livre perto do balcão para o banco de apoio (não desenhar o banco). Manter a vista de janela do conceito (cidade e morros), que é compatível com o mapa: de (700,1000) os morros do bondinho ficam a sudeste. Image 1 STYLE; image 2 layout only; image 3 game texture. Neighborhood activity gym reception: keep counter LEFT, drinking fountain RIGHT, central double-width threshold-free opening into studio. EMPTY corkboard left. Windows show neighboring townhouses and leafy inland hillside ONLY: no sea, beaches, iconic rocks, cable car, landmarks. Remove clipboard, all notices, support bench, backpacks and hooks entirely for future separate object layers. Counter empty. Floor open. Studio has stacked mats at side and rail, not rows of mats covering floor. Soft afternoon daylight.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "docs/arte/sidequests/cenarios/academia.png",
+                                    "game/images/evolucao/campus/campus_mesa.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-0ace53c8-61d2-4299-83d4-24d8e22ef74a.png",
+                       "qa":  "Inspeção visual: estilo, perspectiva, bordas e espaços de sprites compatíveis; sem texto/pessoas; mural/tampo vazios e objetos variáveis ausentes. Ambiente correspondente às referências. Revisão visual do coordenador aceita.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "docs/arte/sidequests/cenarios/academia.png",
+                                                "sha256":  "4f2e4f43a759cd0da2a4a9f0507eef307894ed022c37d68ddfebdda0f878433a"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/campus/campus_mesa.png",
+                                                "sha256":  "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+                                            }
+                                        ],
+                       "source_sha256":  "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2",
+                       "output_sha256":  "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_cine_foyer_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/cine_foyer_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Foyer de cinema de rua dos anos 1950, tarde: paredes vinho escuro, piso de granilite, bilheteria fechada, porta dupla para a sala, parede com moldura de cartaz VAZIA, espaço livre para um banco de madeira à direita. Image 1 STYLE; image 2 existing game\u0027s cinema-like seating and textures only. A modest 1950s Brazilian neighborhood cinema foyer, dark burgundy walls, speckled terrazzo floor, closed ticket booth on left, closed wood-framed double door to screening room at back center. An empty wooden poster frame on wall (absolutely no paper/art inside); space on RIGHT left empty for separate bench object. Keep foyer intimate and small scale, no modern multiplex, no luxury. Soft afternoon from entry outside view.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/bg/demo_day_auditorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ab6e7b32-c9aa-49f5-ad60-ac6fbce27083.png",
+                       "qa":  "Inspeção visual aprovada pelo worker: traço compatível, perspectiva e bordas coerentes, sem texto; espaços para sprites e objetos preservados. Cine com tela vazia e figurantes apenas distantes.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/bg/demo_day_auditorio.png",
+                                                "sha256":  "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea"
+                                            }
+                                        ],
+                       "source_sha256":  "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
+                       "output_sha256":  "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_cine_sala_acesa",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/cine_sala_acesa.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Sala de projeção pequena com ~40 poltronas, vista de trás e de lado, figurantes de costas, tela grande clara e VAZIA (o quadro do filme entra por cima). Image 1 STYLE authoritative; image 2 seating material/drawn style only, NOT its stage, diagram, modern huge auditorium or windows. Small old neighborhood cinema for about forty burgundy upholstered chairs, viewed from rear and slightly to one side. Large flat rectangular BLANK pale illuminated cinema screen on front wall, perfectly clear with nothing projected because a separate layer will hold film frame. Dark burgundy walls and warm wood trims, side aisle lights. No windows, lecterns, stages, microphones, banners, graphs. Sparse tiny faceless backs in distant seats only; near seats empty, aisles clear. Restrained projected-screen light.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/bg/demo_day_auditorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-a68d3eaa-5afc-4811-aba2-79c7d873d5cf.png",
+                       "qa":  "Inspeção visual aprovada pelo worker: traço compatível, perspectiva e bordas coerentes, sem texto; espaços para sprites e objetos preservados. Cine com tela vazia e figurantes apenas distantes.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/bg/demo_day_auditorio.png",
+                                                "sha256":  "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea"
+                                            }
+                                        ],
+                       "source_sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+                       "output_sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_mercado_atelie_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/mercado_atelie_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Ateliê compartilhado dentro de um mercado coberto de estrutura metálica verde, tarde: mesa de corte, máquina de costura coberta com pano, araras com retalhos, cadeira simples livre no centro (a peça de Joice entra como objeto), espelho de corpo inteiro. Image 1 STYLE, image 2 existing game palette/material context only. Shared dressmaking stall in a small covered neighborhood market with old green metal roof trusses and tiled roof, softly lit afternoon. Wooden cutting table in rear-left half, EMPTY surface. Sewing machine under plain cloth cover off to side, cloth scrap rails, full-length mirror to side reflecting believable market wall (no people). One EMPTY simple chair at CENTER middle distance for later clothing-piece overlay, unadorned plain back and seat. No garment on chair, no spool, no forms or paperwork. Foreground spacious and uncluttered. Not luxury atelier or industrial factory.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/evolucao/joice/casa_tarde.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-cb4b6012-de1d-4f0f-b073-86114c35552d.png",
+                       "qa":  "Inspeção visual aprovada pelo worker: traço compatível, perspectiva e bordas coerentes, sem texto; espaços para sprites e objetos preservados. Cine com tela vazia e figurantes apenas distantes.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/joice/casa_tarde.png",
+                                                "sha256":  "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d"
+                                            }
+                                        ],
+                       "source_sha256":  "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
+                       "output_sha256":  "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_praca_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/praca_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Praça do campus universitário com palmeiras imperiais em fileira, banco de madeira, bebedouro, corredor coberto ao fundo ligando prédios baixos, gramado, tarde. Image 1 STYLE and image 2 actual campus architecture and plant continuity. University campus plaza, rows of imperial palms along paved walking paths, a modest wood bench on side, drinking fountain visible, lawns, covered walkway connecting low pale plaster university buildings with green window frames and ceramic roof tiles in background. Calm afternoon with restrained warm light and blue green shade. Wide open paths and lower foreground, not empty bleak plaza. No fair stalls yet. No ambulance, hospital, signage, sculptures, writing or students in foreground.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/evolucao/campus/campus_mesa.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-410cb61f-74e1-470d-8a07-035bd72c2ea3.png",
+                       "qa":  "Inspeção visual aprovada pelo worker: traço compatível, perspectiva e bordas coerentes, sem texto; espaços para sprites e objetos preservados. Cine com tela vazia e figurantes apenas distantes.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/campus/campus_mesa.png",
+                                                "sha256":  "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+                                            }
+                                        ],
+                       "source_sha256":  "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea",
+                       "output_sha256":  "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_pontes_sala_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/pontes_sala_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma sala da primeira imagem, luz quente de tarde. Use case: lighting-weather edit. Image 1 is the EXACT approved room and edit target. Change ONLY lighting to warm restrained afternoon, directional slant of sunlight and exterior sky warmth appropriate to afternoon. Preserve architecture, camera, geometry, furniture placement, tabletop, EMPTY corkboard, floor tile grid, materials, vegetation, doors and all edges exactly. No new objects, no people/text. Not a redesign. Native same 1536x1024.",
+                       "refs":  [
+                                    "game/images/favores/bg/pontes_sala_manha.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-0b8edac8-1c74-40b0-b0d6-603e402eeb40.png",
+                       "qa":  "Inspeção visual: continuidade com âncora, perspectiva e bordas coerentes. Superfícies de interação vazias. Variantes de Pontes/cinema preservam composição da âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/pontes_sala_manha.png",
+                                                "sha256":  "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6"
+                                            }
+                                        ],
+                       "source_sha256":  "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
+                       "output_sha256":  "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_galeria_balcao_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/galeria_balcao_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Interior pequeno de loja de presentes e reparos dentro da galeria, tarde: balcão de madeira em primeiro plano com o tampo VAZIO, telefone fixo bege no canto do balcão, prateleira de estoque ao fundo com caixas e objetos usados sem etiquetas legíveis, porta para a bancada de reparos à direita entreaberta. Image 1 spatial/architecture anchor of SAME shop shown through glazing on right; image 2 STYLE. Camera now faces directly into that small gift and repair shop. Use same cream walls, dark green wood/metal trim, blue-white tiles and shop stock wood shelves seen in anchor. Wooden counter crosses lower foreground at natural waist height for overlaid shopkeeper behind it. Countertop COMPLETELY EMPTY except one beige landline phone in far left corner. Stock shelves in rear with unlabelled plain boxes, a few ordinary reused objects. Partly open door on right to small rear repair bench room. No desk lamp, sewing box, repaired vase, catalog, paper, catalogs or stock signage on counter: these are future overlays. Afternoon.",
+                       "refs":  [
+                                    "game/images/favores/bg/galeria_corredor_tarde.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-f34bb632-8aae-4f4c-a064-3b727c62131f.png",
+                       "qa":  "Inspeção visual: continuidade com âncora, perspectiva e bordas coerentes. Superfícies de interação vazias. Variantes de Pontes/cinema preservam composição da âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/galeria_corredor_tarde.png",
+                                                "sha256":  "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299",
+                       "output_sha256":  "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_cine_sala_escura",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/cine_sala_escura.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma sala da primeira imagem com a tela escura e luzes de corredor acesas. Use case: lighting-weather edit. Image 1 EXACT edit target. Change ONLY the illuminated white screen to flat dark charcoal gray OFF screen, turn up aisle lamps slightly for safe passage. Preserve EXACT camera, seating, geometry, walls, audience backs, screen frame, architecture and image edges unchanged. No new people/objects/text. Keep dark screen as clear flat quad for future image overlay. Same native dimensions 1536x1024.",
+                       "refs":  [
+                                    "game/images/favores/bg/cine_sala_acesa.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-7f19c452-6db2-4c55-b579-0b296cbb6727.png",
+                       "qa":  "Inspeção visual: continuidade com âncora, perspectiva e bordas coerentes. Superfícies de interação vazias. Variantes de Pontes/cinema preservam composição da âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/cine_sala_acesa.png",
+                                                "sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0"
+                                            }
+                                        ],
+                       "source_sha256":  "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
+                       "output_sha256":  "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_mercado_salao",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/mercado_salao.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesmo mercado coberto montado para uma mostra: praticável baixo, painéis de exposição vazios, três cadeiras de júri vazias de lado, área da mostra aberta com mesas, figurantes pequenos de costas. Image 1 anchor for SAME covered market green metal roof trusses, tiles, plaster half walls and wood floor; image 2 STYLE. New camera in central market hall set for small design exhibition, same afternoon. LOW wooden presentation platform in rear center, EMPTY mobile exhibition panels behind it, three empty jury chairs at side, few simple open-display tables in rear-side area. Broad uncluttered front floor for sprites. Tiny distant faceless visitor backs only optional. ALL panels and tabletops empty; no drawings, clothes pieces, competition signage, placards, rankings, writing or letters, no seated jury or named character.",
+                       "refs":  [
+                                    "game/images/favores/bg/mercado_atelie_tarde.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-1f73e999-8da0-468d-8553-a331e1b4812b.png",
+                       "qa":  "Inspeção visual: continuidade com âncora, perspectiva e bordas coerentes. Superfícies de interação vazias. Variantes de Pontes/cinema preservam composição da âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/mercado_atelie_tarde.png",
+                                                "sha256":  "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25",
+                       "output_sha256":  "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_orla_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/orla_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Calçadão da orla de Botafogo com piso de pedras portuguesas em ondas, banco de madeira, mureta baixa diante do mar e de um morro, vitrine de loja à direita refletindo a luz. Tarde. Image 1 STYLE. Image 2 game\u0027s exterior drawing/material reference; use afternoon NOT its intense orange sunset or bus. Image 3 only the existing map location\u0027s promenade and sea relationship, do not copy isometric perspective. Human eye-level view of Botafogo-inspired seafront promenade, Portuguese black white wavy stone paving, wood bench offset left, low seawall behind beside calm bay, softly drawn forested rounded hill in distance, a small shop window on right reflecting soft sky and sea. Keep window free of signs/merchandise feature props. Afternoon neutral blue sky with gentle warm sunlight, desaturated teal sea, no heavy sunset orange. Wide clear foreground for sprites. No cars, bus, bicycles, foreground people, text or labels.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/bg/transito_tarde.png",
+                                    "game/images/mapa/lugares/orla.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-6d4775df-1d62-4c84-899d-d781ce385843.png",
+                       "qa":  "Inspeção visual: estilo e perspectiva coerentes, sem texto nem pessoas de frente; chão livre e superfícies vazias. Cozinha preserva armários/eletrodomésticos existentes; feira mantém praça âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/bg/transito_tarde.png",
+                                                "sha256":  "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
+                                            },
+                                            {
+                                                "path":  "game/images/mapa/lugares/orla.png",
+                                                "sha256":  "88195a6b28160dfa32f3288a1a288b0ddf44ee0ff80ec1e7118c62fc47e1c476"
+                                            }
+                                        ],
+                       "source_sha256":  "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd",
+                       "output_sha256":  "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_aterro_abrigo",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/aterro_abrigo.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Abrigo aberto de concreto no Parque do Aterro logo depois de uma chuva forte: goteiras na borda, poças só fora da cobertura, dois painéis baixos de exposição presos e uma linha de varal livre entre eles, passagem central larga sem nada. Céu clareando, gramado molhado, palmeiras. Image 1 STYLE; image 2 existing exterior drawing style (NOT intense orange sunset or bus); image 3 park vegetation/location only, no isometric perspective. Open simple concrete park shelter immediately after strong rain, roof dripping at edges, damp lawn and palms outside with sky beginning to clear, puddles ONLY beyond covered dry floor. Two LOW freestanding exhibition panels mounted apart at back left and back right, EMPTY faces, one bare clothesline stretched safely across rear display area BETWEEN PANELS; keep broad CENTER passage clear and unobstructed. No papers, artworks, cloth, clips, bags, choices\u0027 objects or foreground people. Human eye-height perspective under shelter toward wet park. Pale overcast afternoon with cool shadows, modest sunlight breaking through.",
+                       "refs":  [
+                                    "docs/arte/referencias/estilo-c-escritorio.png",
+                                    "game/images/bg/transito_tarde.png",
+                                    "game/images/mapa/lugares/aterro.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-7b425657-a1f8-4c2d-80cd-77107bba424d.png",
+                       "qa":  "Inspeção visual: estilo e perspectiva coerentes, sem texto nem pessoas de frente; chão livre e superfícies vazias. Cozinha preserva armários/eletrodomésticos existentes; feira mantém praça âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            },
+                                            {
+                                                "path":  "game/images/bg/transito_tarde.png",
+                                                "sha256":  "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
+                                            },
+                                            {
+                                                "path":  "game/images/mapa/lugares/aterro.png",
+                                                "sha256":  "1816f304582b91ff814ea1dd1be4b2616ea2c8bb4c5ab7a28ce550c18df4617d"
+                                            }
+                                        ],
+                       "source_sha256":  "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+                       "output_sha256":  "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_republica_cozinha_tarde",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/republica_cozinha_tarde.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Cozinha coletiva da mesma casa da primeira imagem (mesmos armários azul-acinzentados, mesma geladeira e fogão), vista mais aberta, fim de tarde: mesa encostada na parede com a extensão RECOLHIDA, prateleira aberta compartilhada vazia, passagem marcada até a pia. Panela, tábua, tigela e bilhete NÃO são desenhados. Image 1 EXACT architectural/material identity reference: SAME plain blue-gray cabinets with recessed rectangular doors and black handles, SAME pale wood counter, stove under hood on left, double-door gray fridge on right, sink and microwave, tiled neutral floor. Image 2 drawn STYLE/light quality. Open camera a little wider to show a larger shared kitchen of this SAME house, late afternoon natural soft warm light. Add small plain wooden table pushed against side wall with folding extension CLOSED, open shared shelf EMPTY. Broad unobstructed walkway to sink. No pots, bowls, cutting board, loose food, note, tape, tickets, mugs, utensils or papers on any work surface. Preserve source kitchen\u0027s simple modest design, avoid decorative overhaul.",
+                       "refs":  [
+                                    "game/images/bg/cozinha_noite.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-30f2723d-046b-44da-8776-a41cee3d813e.png",
+                       "qa":  "Inspeção visual: estilo e perspectiva coerentes, sem texto nem pessoas de frente; chão livre e superfícies vazias. Cozinha preserva armários/eletrodomésticos existentes; feira mantém praça âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/bg/cozinha_noite.png",
+                                                "sha256":  "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+                       "output_sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_praca_feira",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/praca_feira.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma praça com mesas temporárias de feira de trocas e uma faixa sem texto entre duas palmeiras; a mesa de Dona Nair em primeiro plano à direita com pano liso e tampo VAZIO (os seis objetos entram por cima). Tarde. Use case precise-object-edit. Image 1 EXACT approved campus plaza architecture and camera. Preserve all geometry, palms, trees, buildings, paths, bench, fountain, lighting and palette. Add temporary simple exchange-fair tables OFF to the sides of central path, simple blank fabric banner between two palms high in background with no text. In foreground RIGHT add Dona Nair\u0027s table with smooth plain cloth, tabletop COMPLETELY EMPTY for six separately placed items, maintain clear center and left standing areas. No people, wares, cards, bags, gifts, books or letters; surfaces remain empty. Native same 1536x1024.",
+                       "refs":  [
+                                    "game/images/favores/bg/praca_tarde.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-93f75c5a-8ee9-4746-98b6-2f48cd18df8f.png",
+                       "qa":  "Inspeção visual: estilo e perspectiva coerentes, sem texto nem pessoas de frente; chão livre e superfícies vazias. Cozinha preserva armários/eletrodomésticos existentes; feira mantém praça âncora.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/praca_tarde.png",
+                                                "sha256":  "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea"
+                                            }
+                                        ],
+                       "source_sha256":  "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
+                       "output_sha256":  "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_academia_recepcao_manha",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/academia_recepcao_manha.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma recepção da primeira imagem, luz fria de manhã. Use case lighting-weather edit. Image 1 EXACT approved reception edit target. Change ONLY daylight/time-of-day to cool fresh morning, gently cooler whites and shadows with natural early light. Keep camera, framing, furniture, EMPTY counter and board, walls, windows, door opening, drinking fountain, surrounding townhouses and hillside, and all geometry exactly unchanged. Native same 1536x1024, no new objects.",
+                       "refs":  [
+                                    "game/images/favores/bg/academia_recepcao_tarde.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-0a026502-8493-4a48-a13c-35fd518a2bd4.png",
+                       "qa":  "Inspeção visual: materiais e traço continuam a família âncora; manhã conserva composição. Ambientes de recompensa com espaço livre, sem texto, personagens ou objetos variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/academia_recepcao_tarde.png",
+                                                "sha256":  "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2"
+                                            }
+                                        ],
+                       "source_sha256":  "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+                       "output_sha256":  "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_academia_estudio",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/academia_estudio.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Estúdio de atividade em grupo, piso de madeira nivelado, colchonetes empilhados, barra de apoio na parede, banco baixo, janelas largas; sem aparelhos de musculação. Image 1 approved architecture anchor; image 2 STYLE. Camera NOW inside the group-activity studio visible through doorway in image 1. Same sage walls, green frames, arched high windows, leafy inland townhouses and wooded hill exterior, blue pendant lamps, wood level floor, natural afternoon. Wall-mounted support rail, blue mats neatly STACKED along side, a plain LOW bench against side wall, shelves with spare mats at side. Wide open central floor for standing characters and accessible group activity. No gym weight machines, no mats laid out across floor, no notices/paper, no people.",
+                       "refs":  [
+                                    "game/images/favores/bg/academia_recepcao_tarde.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-8ff2a7e0-93c4-4896-bf91-de4f0fc41ab0.png",
+                       "qa":  "Inspeção visual: materiais e traço continuam a família âncora; manhã conserva composição. Ambientes de recompensa com espaço livre, sem texto, personagens ou objetos variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/academia_recepcao_tarde.png",
+                                                "sha256":  "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "593d7aeb616c1aa46d19c4f1f69a82350b7aa67d02d7cc75e8a62b266d44c6ef",
+                       "output_sha256":  "593d7aeb616c1aa46d19c4f1f69a82350b7aa67d02d7cc75e8a62b266d44c6ef",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_pontes_sala_fazer",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/pontes_sala_fazer.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Sala de trabalho compartilhada: bancada de papel, guilhotina manual pequena, prateleira de caixas de materiais, varal de secagem com carimbos, cadeiras altas. Image 1 approved architecture of SAME community house, camera now inside making-room glimpsed through rear door. Image 2 STYLE. Same faded teal plaster and green wooden frames, wood ceiling, warm neutral tile floor. Shared paper craft workbench set toward rear wall with EMPTY center work surface. Small manual paper guillotine at far side, shelves of unlabelled material boxes, simple drying line with few nonverbal stamped practice scraps on rear wall, high plain stools. Ordinary community workshop, not industrial. Window showing next door residential house, morning neutral light. Leave foreground open; no notices, texts, papers on main table, keys, banner, pencils or choice props.",
+                       "refs":  [
+                                    "game/images/favores/bg/pontes_sala_manha.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-7ad687ee-f72e-4aeb-8d0c-5aa40276df00.png",
+                       "qa":  "Inspeção visual: materiais e traço continuam a família âncora; manhã conserva composição. Ambientes de recompensa com espaço livre, sem texto, personagens ou objetos variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/pontes_sala_manha.png",
+                                                "sha256":  "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
+                       "output_sha256":  "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_galeria_bancada",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/galeria_bancada.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Bancada de reparos atrás da loja: painel de ferramentas manuais, morsa pequena, luminária articulada, caixa de parafusos, tampo de madeira gasto com espaço livre no centro. Image 1 exact approved gift/reuse shop architectural anchor; image 2 STYLE. Camera now inside repair nook through door at image 1 right. Same cream plaster, dark green doors/cabinets, small blue-white tiled lower wall and wood worktop seen through door. Back wall manual-tool pegboard, small vise fixed at side of bench, articulated desk worklight to one side, plain small screw box, worn wood top with broad EMPTY center. Simple stool tucked under side. No objects being repaired, sewing box, ornamental vase, gift lamp or catalog on top; those are choice props. Afternoon. Open lower foreground for character sprite. No text/numbers even on tool labels.",
+                       "refs":  [
+                                    "game/images/favores/bg/galeria_balcao_tarde.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-c6eb8313-3fe1-47e9-a394-718c2037813d.png",
+                       "qa":  "Inspeção visual: materiais e traço continuam a família âncora; manhã conserva composição. Ambientes de recompensa com espaço livre, sem texto, personagens ou objetos variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/galeria_balcao_tarde.png",
+                                                "sha256":  "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b",
+                       "output_sha256":  "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_praca_manha",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/praca_manha.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma praça da primeira imagem, manhã; uma folha caída sobre o banco. Use case lighting-weather edit. Image 1 EXACT approved campus plaza edit target. Change ONLY lighting to soft cool fresh MORNING daylight, natural cooler pale-blue sky and shade, gently long morning sun shafts. Preserve exact camera, architecture, layout, trees, palm row, bench, fountain, paths, ground tiles and all edges. Add ONE small fallen leaf resting on bench, otherwise no new objects, text, fair tables, banner or people. Native same 1536x1024.",
+                       "refs":  [
+                                    "game/images/favores/bg/praca_tarde.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-131dc382-d6be-470f-85a0-f7354b59b426.png",
+                       "qa":  "Inspeção visual: variantes de manhã mantêm composição e arquitetura; porta/jardim preservam materiais das referências existentes. Perspectiva e bordas coerentes, sem textos, pessoas nem props variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/praca_tarde.png",
+                                                "sha256":  "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea"
+                                            }
+                                        ],
+                       "source_sha256":  "d88efca4daea844a62e571a5800f2f68113c738f1edc06b5f2cfc9ad99e5e7a1",
+                       "output_sha256":  "d88efca4daea844a62e571a5800f2f68113c738f1edc06b5f2cfc9ad99e5e7a1",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_orla_manha",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/orla_manha.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Mesma orla da primeira imagem, manhã. Use case lighting-weather edit. Image 1 EXACT approved seafront edit target. Change ONLY lighting to soft fresh MORNING, cooler blue shadows and pale early daylight on same water/buildings. Keep exact horizon, distant hill shape, bay, shop glass, palm, trees, bench, low seawall, wave pattern paving, camera and geometry unchanged. No new objects, people, texts, labels or signs. Native same 1536x1024.",
+                       "refs":  [
+                                    "game/images/favores/bg/orla_tarde.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-7d68e5af-05a9-49a9-b26b-5aadf9e6e957.png",
+                       "qa":  "Inspeção visual: variantes de manhã mantêm composição e arquitetura; porta/jardim preservam materiais das referências existentes. Perspectiva e bordas coerentes, sem textos, pessoas nem props variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/orla_tarde.png",
+                                                "sha256":  "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd"
+                                            }
+                                        ],
+                       "source_sha256":  "ac70e2a84a30bad1e792c8a86157d373b6745b89fd0b19bf703e39f8b4887eb8",
+                       "output_sha256":  "ac70e2a84a30bad1e792c8a86157d373b6745b89fd0b19bf703e39f8b4887eb8",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_republica_porta",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/republica_porta.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Porta de madeira da República das Amendoeiras vista do hall interno, corredor estreito, mesa de entrada, fim de tarde. Image 1 new approved kitchen anchor for same house material/drawn style; image 2 existing republic house exterior reference for tall old townhouse architecture ONLY, do not copy isometric view; image 3 STYLE. Human eye-height view from INSIDE entry hall toward closed plain natural wooden front door of shared old townhouse. Narrow hall with cream plaster, restrained blue-gray lower paneling, simple small wooden entrance table with EMPTY top, muted geometric tiled floor, one transom window over door letting late-afternoon light in. Modest lived-in shared house, no reception desk, no numbers, mail, posters, notes, keys, signage or loose bags. Lower foreground clear for sprites. No furniture with unnecessary props.",
+                       "refs":  [
+                                    "game/images/favores/bg/republica_cozinha_tarde.png",
+                                    "game/images/mapa/lugares/republica.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-e1367a0e-452a-4331-a7d7-883a968e9b54.png",
+                       "qa":  "Inspeção visual: variantes de manhã mantêm composição e arquitetura; porta/jardim preservam materiais das referências existentes. Perspectiva e bordas coerentes, sem textos, pessoas nem props variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/favores/bg/republica_cozinha_tarde.png",
+                                                "sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140"
+                                            },
+                                            {
+                                                "path":  "game/images/mapa/lugares/republica.png",
+                                                "sha256":  "44f615f94e8eda31174fc4745cbb04be2f54df79a766524a8202a368ec82cc84"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "4cb18579ac058d85257e9f05fe0311629b06d2a025b1962c9f0617cc9b80b9e0",
+                       "output_sha256":  "4cb18579ac058d85257e9f05fe0311629b06d2a025b1962c9f0617cc9b80b9e0",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   },
+                   {
+                       "inventario_id":  "bg_jardim_joice",
+                       "status":  "gerado",
+                       "path":  "game/images/favores/bg/jardim_joice.png",
+                       "prompt":  "Use case: illustration-story. Asset type: final background for the SAME existing visual novel. Native landscape PNG 1536x1024, aspect 3:2. The reference expressly named STYLE is authoritative: match its fine dark drawn outlines, softly textured painted surfaces, restrained believable lighting, slightly desaturated colors and precise perspective. Do NOT change to photorealism, glossy 3D, oversaturated concept art or watercolor. Layout/concept references describe architecture only, not a warm orange style overhaul. Human eye-level camera, physically coherent straight edges, fully finished to image edges. No readable text, letters, numbers, brands, logos, watermarks. No foreground people or character portraits; at most tiny faceless backs in the far background if requested. Leave open lower foreground across left center right for overlaid adult character sprites. No choice-dependent props painted in; tabletops and noticeboards must remain empty when specified. Área de convivência no térreo de um prédio residencial baixo: banco à sombra, vaso grande de cerâmica com planta, canteiros, muro baixo, ponto de água no canto sem tigela. Tarde. Image 1 existing Joice home interior continuity and materials only, do not copy orange sunset; image 2 exterior architecture identity (peach plaster, green shutters, terracotta roof), not isometric camera; image 3 authoritative STYLE. Human eye-level ground-floor residential shared garden beside SAME small low-rise peach plaster building. One plain wooden bench in shade, large ceramic planted pot, small planted beds, low wall, a simple outdoor water tap visible in side CORNER, EMPTY ground under tap for later bowl layer. Gentle restrained afternoon light. Open paved foreground and quiet intimate environment, no ornate estate, no high-rise. No water bowls, animal figures, people, labels, signs, text, tools, gardening bags or extra movable story props.",
+                       "refs":  [
+                                    "game/images/evolucao/joice/casa_tarde.png",
+                                    "game/images/mapa/lugares/casa_joice.png",
+                                    "docs/arte/referencias/estilo-c-escritorio.png"
+                                ],
+                       "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ecb2264d-f0d5-4b9a-9390-8522bc21f742.png",
+                       "qa":  "Inspeção visual: variantes de manhã mantêm composição e arquitetura; porta/jardim preservam materiais das referências existentes. Perspectiva e bordas coerentes, sem textos, pessoas nem props variáveis.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/evolucao/joice/casa_tarde.png",
+                                                "sha256":  "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d"
+                                            },
+                                            {
+                                                "path":  "game/images/mapa/lugares/casa_joice.png",
+                                                "sha256":  "d155277dfba826f503665738f1067f6d442540a9d4ae33218e03aa7eb810ce37"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+                                            }
+                                        ],
+                       "source_sha256":  "01d2c24456d6f54ffa7e161e8b7bb49abc4d86710e70ef8e1fec08a9224dc2e4",
+                       "output_sha256":  "01d2c24456d6f54ffa7e161e8b7bb49abc4d86710e70ef8e1fec08a9224dc2e4",
+                       "native_size":  [
+                                           1536,
+                                           1024
+                                       ],
+                       "integration_status":  "gerado_nao_integrado",
+                       "tool":  "built-in image_gen"
+                   }
+               ],
+    "qa_batch":  {
+                     "status":  "aguardando_revisao_coordenador",
+                     "renderer":  "Microsoft Edge headless; perfil isolado",
+                     "contact_sheets":  [
+                                            {
+                                                "path":  "docs/arte/favores-gerados/qa/fundos-1.png",
+                                                "html":  "docs/arte/favores-gerados/qa/fundos-1.html",
+                                                "native_size":  [
+                                                                    1880,
+                                                                    2260
+                                                                ],
+                                                "sha256":  "ace71204909b0aa7972cad0a4441e2288144906ab408e61f808ffeee274f3d0e"
+                                            },
+                                            {
+                                                "path":  "docs/arte/favores-gerados/qa/fundos-2.png",
+                                                "html":  "docs/arte/favores-gerados/qa/fundos-2.html",
+                                                "native_size":  [
+                                                                    1880,
+                                                                    2260
+                                                                ],
+                                                "sha256":  "c2c4e416dcea8ea9b279362b6752b9ade96023a7402699f00385e0e945421eb0"
+                                            },
+                                            {
+                                                "path":  "docs/arte/favores-gerados/qa/fundos-3.png",
+                                                "html":  "docs/arte/favores-gerados/qa/fundos-3.html",
+                                                "native_size":  [
+                                                                    1880,
+                                                                    2260
+                                                                ],
+                                                "sha256":  "67bbf1550ac91eb7c0df71ad6c9314ce2d1b21f18538d47946d50bba4fbb5255"
+                                            },
+                                            {
+                                                "path":  "docs/arte/favores-gerados/qa/fundos-4.png",
+                                                "html":  "docs/arte/favores-gerados/qa/fundos-4.html",
+                                                "native_size":  [
+                                                                    1880,
+                                                                    2260
+                                                                ],
+                                                "sha256":  "fdc727760a8650f6c895576b7e0b27663b9fef3a5ff227e22e366a221bbd74ef"
+                                            }
+                                        ],
+                     "original_assets_modified":  false,
+                     "temporary_retained":  {
+                                                "path":  "X:/dev-tmp/requirements-whisper/fundos-qa",
+                                                "owner":  "producao_fundos",
+                                                "reason":  "Perfil Edge e logs retidos após rejeição automática de comando combinado com limpeza. Coordenador instruiu não repetir remoção.",
+                                                "approx_bytes":  15268989
+                                            }
+                 }
+}

@@ -121,21 +121,8 @@ screen im_interior(semana):
     use energia_caixa
 
 screen mundo_notebook_status():
-    $ n_reg, total_reg = mundo_progresso()
-    $ novas = sum(m["id"] not in notebook_mensagens_lidas for m in notebook_mensagens())
-    frame:
-        background Solid("#101820e8")
-        xpos 180 ypos 24 xsize 480
-        padding (18, 12)
-        vbox:
-            spacing 6
-            text _("Projeto · {n}/{t} registros").format(n=n_reg, t=total_reg) size 22 color "#ffffff"
-            bar value n_reg range max(1, total_reg) xsize 440 ysize 9 left_bar Solid("#8dd6c1") right_bar Solid("#44505c")
-            textbutton (_("Notebook · {n} mensagens novas").format(n=novas) if novas else _("Notebook · abrir registros")):
-                style "nb_botao"
-                text_size 21
-                id "mundo_notebook"
-                action Show("notebook_registros")
+    # A faixa superior mostra só mensagens novas; registros n/t ficam no notebook.
+    use hud_mensagens
 
 screen mundo_hud():
     zorder 70

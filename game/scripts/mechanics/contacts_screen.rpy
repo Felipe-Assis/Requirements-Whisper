@@ -66,7 +66,7 @@ screen contact_tile(cid):
                 hbox:
                     spacing 6
                     xalign 0.5
-                    text "♥" size 18 color "#FF70A6" yalign 0.5
+                    text "♥" size 18 color HUD_COR_AMIZADE yalign 0.5 prefer_emoji False
                     bar:
                         value _amizade
                         range 10

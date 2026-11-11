@@ -20,6 +20,9 @@ SPRITE_NS = {"renpy": SimpleNamespace(loadable=lambda path: True,
 load_init("game/data/characters.rpy", SPRITE_NS)
 load_init("game/data/figurinos_integracao.rpy", SPRITE_NS)
 NEW_IDS = set(SPRITE_NS["NPC_SPRITES_NOVOS"])
+# Colegas dos favores com sprite produzido (images/characters/<pasta>/): conjunto esperado, não um número.
+FAVOR_PASTAS = ("helena", "nara", "sergio", "malu", "aline", "bento")
+FAVOR_NPCS = {"favor_" + pasta: pasta for pasta in FAVOR_PASTAS}
 
 
 
@@ -31,9 +34,13 @@ def scene(case):
 class FigurinosTests(unittest.TestCase):
     def test_all_visual_identities_have_a_real_playable_outfit(self):
         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
-        self.assertEqual(30, len(identities))
-        # Joice tem rotina e cinco figurinos conferidos em test_joice_arte.
-        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"})
+        # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis
+        # colegas dos favores falam pelo tag favor_pessoa e têm sprites próprios, conferidos abaixo.
+        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS))
+        self.assertEqual({"favor_" + pasta for pasta in FAVOR_PASTAS} , set(FAVOR_NPCS))
+        for pasta in FAVOR_PASTAS:
+            for atributo in ("neutral", "positive", "thinking", "retorno_neutral", "retorno_positive", "retorno_thinking"):
+                self.assertTrue((ROOT / "game/images/characters" / pasta / (atributo + ".png")).is_file(), (pasta, atributo))
         for c in CASES:
             with self.subTest(identity=c["id"]):
                 if c.get("dynamic"):

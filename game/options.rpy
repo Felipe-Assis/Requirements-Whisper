@@ -18,12 +18,12 @@ define config.name = _("The Requirements Whisperer")
 ## Determines if the title given above is shown on the main menu screen. Set
 ## this to False to hide the title.
 
-define gui.show_name = False
+define gui.show_name = True
 
 
 ## The version of the game.
 
-define config.version = "1.5.0-favores"
+define config.version = "1.6.0-cidade"
 define config.window_title = "The Requirements Whisperer · " + config.version
 
 ## Migração 8.5.3: preserva o comportamento de render do 8.3.7 EXPLICITAMENTE

@@ -19,6 +19,9 @@ default energia_semana = 8
 default energia_mostrar = False
 
 init python:
+    # Ouvintes visuais da energia: fn(antes, depois, motivo). Ver hud_faixa.rpy.
+    ENERGIA_EVENTOS = []
+
 
     ENERGIA_MAX = 10
 
@@ -61,7 +64,11 @@ init python:
         antes = store.energia_semana
         depois = _energia_limitar(antes + delta)
         store.energia_semana = depois
-        if depois != antes:
+        if depois != antes and ENERGIA_EVENTOS:
+            # Ouvinte visual (HUD): fn(antes, depois, motivo); o texto padrão não aparece.
+            for ouvinte in list(ENERGIA_EVENTOS):
+                ouvinte(antes, depois, motivo)
+        elif depois != antes:
             sinal = "+" if delta >= 0 else "−"
             msg = __("Energia {sinal}{n}").format(sinal=sinal, n=abs(int(delta)))
             if motivo:

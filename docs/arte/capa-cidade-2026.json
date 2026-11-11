@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-11",
+  "asset": "game/gui/main_menu_cidade_2026.png",
+  "sha256": "0b20dbedcb6fa9b2c6c38ad581a021e330b8b1b827717c50128f04c581baf984",
+  "native_size": [
+    1672,
+    941
+  ],
+  "reference_sha256": {
+    "game/images/characters/joice/campus_positive.png": "8050e8dd4b94199dce2708e373b5f6e07683f54eba0feeef8f73f8c3f55cff78",
+    "game/images/evolucao/figurinos/emily_campo_positive.png": "ba31472223635f11a1366932fb3ebfa003c0b951bdda1ea55dfae8a4aad7165a",
+    "game/images/mapa/cidade_base.png": "dcc33221104299a3fbc3884400e7f2f1123057dcc2923e4789254ff69835f71f"
+  },
+  "tool": "Codex built-in image_gen",
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1becc-0f40-7151-9f0a-a2b044f2d1c3/exec-376d379b-b731-463a-a0f8-614217a84405.png",
+  "prompt": "Use case: illustration-story. Asset type: final landscape key art/background for the main menu of the existing Brazilian slice-of-life visual novel The Requirements Whisperer. Brand-new composition, NOT an edit of the old cover. Input reference 1 Joice campus sprite: preserve her identity, warm tan skin, BLACK cool-toned curly hair, face, proportions, charcoal cropped jacket, brown top and blue jeans. Input reference 2 Emily sprite: preserve her identity, black ponytail, sage overshirt, cream tee, brown trousers. Input reference 3 city map: architectural/color/world reference ONLY, do not paint a flat map. Create a polished illustrated storytelling scene in the approved clean dark contour, soft cel shading and lightly textured painted background style. Wide 16:9 cinematic horizontal composition. View from a university hillside veranda/campus creative workspace overlooking the lush Brazilian coastal city, bay, small colorful hillside homes, contemporary offices and distant clinic. Golden late-afternoon sunlight, petrol/teal shadow, warm cream, amber and restrained coral accents. In the middle-right, Joice is seated at a wooden communal table with a notebook, warmly discussing a hand-drawn mobile interface prototype with Emily standing beside her; candid friendly intelligent body language, no romance posing. Protagonist implied by a tan backpack and open sketchbook in the near foreground, no invented definitive protagonist face. Table objects subtly tell the game themes: simple paper mobile UI cards, three tiny color-coded project folders (sage, amber, slate-blue), pencil, water bottle. No readable UI text. A small BLACK cat rests peacefully by the veranda plant near Joice. Distinct foreground/middle/background, cohesive perspective, visually engaging but uncluttered. Crucial layout safe zones: LEFT 27% is calm shaded veranda wall and foliage, dark low-detail teal area EMPTY of characters/important objects for the existing vertical menu. BOTTOM RIGHT 35% by 18% is a calm shaded area with no faces/important objects for engine-rendered title/version. Keep all character faces/gestures in middle-right above that zone. Important subjects survive a center-crop from 3:2 to16:9. Full bleed illustration, no text, letters, lettering, title, logo, watermark, floating tech symbols, stickers, UI HUD, border or collage. Do not use photorealism, 3D, exaggerated anime heads or sensual posing. This is the game's professional new cover key art, warmth and a living city, human connection and agency first.",
+  "references": [
+    "game/images/characters/joice/campus_positive.png",
+    "game/images/evolucao/figurinos/emily_campo_positive.png",
+    "game/images/mapa/cidade_base.png"
+  ],
+  "preserved": "game/gui/main_menu.png",
+  "review": "Composição revisada: personagens e cabelo preto coerentes com referências, menu livre à esquerda, área para título no canto inferior direito. A verificar no motor junto da rodada final.",
+  "integrated": false,
+  "status": "Estudo editorial preservado; substituído no menu pela capa conceitual a pedido do usuário."
+}

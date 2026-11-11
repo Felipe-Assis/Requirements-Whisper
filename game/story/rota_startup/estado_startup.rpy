@@ -269,4 +269,6 @@ init 2 python:
         for a in ROUTES["startup"]["achievements"]:
             if regras[a["var"]] and not getattr(s, a["var"]):
                 setattr(s, a["var"], True)
-                renpy.notify(__("Conquista: {titulo}").format(titulo=__(a["title"])))
+                # A HUD mostra a conquista com ícone e cor (hud_faixa.rpy).
+                if not getattr(store, "HUD_CONQUISTA_SPLASH", False):
+                    renpy.notify(__("Conquista: {titulo}").format(titulo=__(a["title"])))
