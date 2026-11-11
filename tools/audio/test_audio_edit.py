@@ -5,6 +5,13 @@ from audio_edit import prepare_one_shot, prepare_loop, prepare_music_loop, tone,
 
 
 class AudioEditTests(unittest.TestCase):
+    def test_quiet_valid_take_can_be_trimmed_without_losing_its_signal(self):
+        sr = 8000
+        y = np.r_[np.zeros(sr), tone(sr, .5, [220], .00005), np.zeros(sr)]
+        out = prepare_one_shot(y, sr)
+        self.assertGreater(inspect_audio(out, sr)['rms'], 1e-6)
+        self.assertLess(len(out), len(y))
+
     def test_silent_take_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "silencioso"):
             prepare_one_shot(np.zeros(8000), 8000)

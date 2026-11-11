@@ -1,5 +1,6 @@
 """Confere arquivos e monta o índice local de audição, sem aprová-los."""
 from collections import Counter
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,12 +10,16 @@ import soundfile as sf
 from voice_bank import build_voice_jobs
 
 REPO = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--require-complete', action='store_true')
+args = parser.parse_args()
 plan = json.loads((REPO / "docs/design/audio-producao-jobs.json").read_text(encoding="utf-8"))
 choices = json.loads((REPO / "docs/design/audio-casting-escolhas.json").read_text(encoding="utf-8"))
 plan["jobs"] += build_voice_jobs(plan, choices)
 root = Path(plan["output"])
 records = []
 errors = []
+review_notes = []
 for p in sorted((root / "metadata").glob("*.json")):
     m = json.loads(p.read_text(encoding="utf-8"))
     path = Path(m["file"])
@@ -31,10 +36,31 @@ for p in sorted((root / "metadata").glob("*.json")):
         errors.append(f"WAV de entrega não PCM16: {path}")
     if m["job"].get("loop") and m["audio"].get("seam_wav_delta", 1) > 1e-6:
         errors.append(f"Emenda do master: {path}")
+    if m['job']['kind'] in {'voice_base', 'vocalization'}:
+        selected_hash = choices['reference_sha256'].get(m['job']['character'])
+        if m.get('reference_sha256') != selected_hash:
+            errors.append(f"Referência diferente da escolha fixada: {path}")
+        limit = 1.5 if m['job']['kind'] == 'voice_base' else 2.0
+        if len(y) / sr > limit:
+            review_notes.append(f"Reação acima da duração proposta ({limit} s): {path}")
+    if m['job']['kind'] in {'music', 'ambience', 'sfx'} and 'mastering' not in m:
+        review_notes.append(f"Ajuste inicial de loudness pendente: {path}")
+    if m.get('mastering', {}).get('true_peak_4x_dbtp', -2) >= -1:
+        errors.append(f"True peak da entrega: {path}")
     records.append(m)
 counts = Counter(m["job"]["kind"] for m in records)
 expected = Counter(j["kind"] for j in plan["jobs"])
+expected_ids = {j['id'] for j in plan['jobs']}
+actual_ids = {m['job']['id'] for m in records}
+missing = sorted(expected_ids - actual_ids)
+unexpected = sorted(actual_ids - expected_ids)
+if unexpected:
+    errors.append(f'Tarefas fora do planejamento: {unexpected}')
+if args.require_complete and missing:
+    errors.append(f'Produção incompleta: {len(missing)} tarefas pendentes')
 report = {"generated": dict(counts), "expected": dict(expected), "errors": errors,
+          "review_notes": review_notes,
+          'missing_jobs': missing, 'unexpected_jobs': unexpected,
           "human_review": "pending", "files": [m["file"] for m in records]}
 (root / "verificacao.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 by_id = {m["job"]["id"]: m for m in records}
@@ -61,6 +87,8 @@ for kind, title in [("voice_base", "Palavras e interjeições"), ("vocalization"
             lines.append(f"- [{m['job']['id']}]({rel}) — {m['audio']['seconds']:.2f} s")
 lines += ["", "## Estado técnico", "", *[f"- {kind}: {counts[kind]}/{expected[kind]}" for kind in expected],
           f"- Falhas técnicas nesta conferência: {len(errors)}.", "", "Modelos, prompts, seeds e processamento: pasta `metadata`. Originais: `raw`. Só marcar aprovado após escuta e integrado após conferir no motor."]
+if review_notes:
+    lines += ["", "## Pontos para revisão", "", *[f"- {note}" for note in review_notes]]
 (root / "AUDICAO.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(json.dumps({"generated": dict(counts), "errors": errors}, ensure_ascii=False))
 raise SystemExit(bool(errors))

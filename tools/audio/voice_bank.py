@@ -28,6 +28,7 @@ def build_voice_jobs(plan, choices):
                     jobs.append({"id": jid, "kind": kind, "character": character,
                                  "reaction": reaction, "text": text,
                                  "reference_id": source, "reference": reference["path"],
+                                 "reference_sha256": choices.get('reference_sha256', {}).get(character),
                                  "reference_text": reference["text"],
                                  "seed": int(hashlib.sha256(jid.encode()).hexdigest()[:7], 16),
                                  "loop": False,

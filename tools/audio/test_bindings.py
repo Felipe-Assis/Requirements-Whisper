@@ -6,8 +6,8 @@ from build_jobs import build
 class BindingTests(unittest.TestCase):
     def test_every_declared_scenario_has_existing_production_paths(self):
         bindings = build_bindings()
-        self.assertEqual(len(bindings), 65)
-        self.assertEqual(len({b['alias'] for b in bindings}), 65)
+        self.assertEqual(len(bindings), 86)
+        self.assertEqual(len({b['alias'] for b in bindings}), 86)
         paths = {j['path'] for j in build()['jobs']}
         for binding in bindings:
             for key in ('music', 'ambience'):

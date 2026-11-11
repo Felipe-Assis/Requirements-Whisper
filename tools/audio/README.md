@@ -17,7 +17,7 @@ Execute **um comando de geração por vez**, para não disputar a VRAM:
 
 ```powershell
 # Novos candidatos A/B; preserva os arquivos já gerados e seus metadados.
-& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind voice_design
+& 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind voice_design --voice-batch-size 4
 
 # Palavras/interjeições: somente personagens de audio-casting-escolhas.json.
 & 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind voice_base
@@ -34,7 +34,7 @@ Execute **um comando de geração por vez**, para não disputar a VRAM:
 & 'X:\audio-local\repos\Qwen3-TTS\.venv\Scripts\python.exe' tools/audio/produce.py --kind ui
 ```
 
-`--characters joice,st_mentora` filtra o elenco. `--limit 2` limita as tarefas pendentes. Um arquivo só é pulado quando existe e seu SHA-256 corresponde ao metadado. Não sobrescreva manualmente os resultados; guarde revisões com outro nome. Os prompts dos candidatos existentes ficam nos metadados da tomada, mesmo quando a direção para gerações futuras muda.
+`--characters joice,st_mentora` filtra o elenco. `--limit 2` limita as tarefas pendentes. `--voice-batch-size` aceita 1, 2 ou 4; quatro foi testado nesta RTX 5070 Ti. Os metadados registram a seed real do lote, IDs e posição de cada candidato; para reproduzir uma tomada em lote, conservar esses dados e a mesma ordem. Um arquivo só é pulado quando existe e seu SHA-256 corresponde ao metadado. Não sobrescreva manualmente os resultados; guarde revisões com outro nome. Os prompts dos candidatos existentes ficam nos metadados da tomada, mesmo quando a direção para gerações futuras muda.
 
 Depois dos lotes:
 
@@ -48,6 +48,8 @@ Depois dos lotes:
 & 'X:\audio-local\repos\chatterbox\.venv\Scripts\python.exe' -m unittest discover -s tools/audio -p 'test_*.py'
 ```
 
+Na conferência final do lote inteiro, acrescente `--require-complete` a `check_assets.py`; essa opção falha se algum ID planejado estiver ausente. Durante a produção, a conferência normal registra o que falta sem tratar a geração ainda em curso como erro. O carregador do Qwen consulta metadados do Hugging Face mesmo com os pesos em cache; o modo `HF_HUB_OFFLINE=1` não funcionou neste caminho.
+
 ## Escuta e referências
 
 Abra `AUDICAO.md` na pasta de produção. `raw` preserva as saídas dos modelos; `masters` contém música/ambiente/foley editados em WAV float; `entrega` contém PCM16 ou OGG; `audicao/vozes` contém as referências A/B. A pasta `metadata` registra o prompt, seed, edição, hash e estado de cada tomada. As referências selecionadas não recebem nova normalização depois de usadas no Base.
@@ -56,7 +58,7 @@ As seis escolhas iniciais estão em `docs/design/audio-casting-escolhas.json`. J
 
 O Base não recebe `instruct` emocional. Cada reação é uma proposta de interpretação; pontuação não garante diferença entre “ah” de compreensão e surpresa. Chatterbox recebe somente tags não verbais, sem frases em inglês. A continuidade da voz, a emissão correta e o sotaque exigem escuta.
 
-`audio-ligacoes-cenarios.json` propõe arquivos para os 65 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
+`audio-ligacoes-cenarios.json` propõe arquivos para os 86 aliases de cenário. Projetor e chuva têm condições explícitas; sala de reunião depende da rota. Esse arquivo não aciona sons no Ren'Py. O inventário descreve os gatilhos dos objetos, HUD, mapa, travessias e favores. Produção técnica, aprovação artística e integração no motor têm estados separados.
 
 ## Retomar e conferir
 

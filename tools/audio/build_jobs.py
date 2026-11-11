@@ -97,6 +97,11 @@ AMBIENCE = {
     "corporativo_noite": "Quiet customer service office on late shift, low ventilation, extremely distant sparse work activity",
     "startup_vidro": "Small glass meeting room, quiet close air tone, coworking conversation heavily muffled beyond closed glass",
     "startup_noite": "Nearly empty small coworking office at night, soft ventilation and distant sparse street, no conversation",
+    "praca_noite": "Quiet neighborhood square at night, gentle trees, sparse distant city traffic, no daytime birds or crowd",
+    "feira_noite": "Neighborhood outdoor market at closing time, very distant sparse quiet visitors, soft trees and nighttime city air",
+    "republica_noite": "Quiet shared house kitchen late at night, still room tone and faint distant refrigerator hum, no voices or clattering",
+    "mercado_noite": "Quiet covered neighborhood market after evening activity, soft spacious indoor air, very distant sparse visitors",
+    "cine_foyer_noite": "Quiet community cinema foyer at night, still room air and very distant city through closed doors, no film soundtrack",
 }
 
 SFX = {

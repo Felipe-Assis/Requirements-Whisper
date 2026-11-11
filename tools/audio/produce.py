@@ -97,6 +97,7 @@ def run(args):
         if not ok:
             raise RuntimeError(message)
     reference_cache = {}
+    voice_cache = {}
     current_reference = None
     for index, job in enumerate(pending, 1):
         started = time.time()
@@ -113,15 +114,27 @@ def run(args):
                 audio = tone(sr, job["seconds"], job["frequencies"], job["peak"])
         elif args.kind == "voice_design":
             import torch
-            torch.manual_seed(job["seed"])
-            wavs, sr = model.generate_voice_design(text=job["text"], language="Portuguese",
-                instruct=job["prompt"], max_new_tokens=384)
-            audio = np.asarray(wavs[0])
+            if job['id'] not in voice_cache:
+                batch = pending[index - 1:index - 1 + args.voice_batch_size]
+                batch_seed = batch[0]['seed']
+                torch.manual_seed(batch_seed)
+                torch.cuda.reset_peak_memory_stats()
+                batch_started = time.time()
+                wavs, sr = model.generate_voice_design(text=[j['text'] for j in batch], language="Portuguese",
+                    instruct=[j['prompt'] for j in batch], max_new_tokens=256)
+                if len(wavs) != len(batch):
+                    raise ValueError('Lote de vozes incompleto')
+                print('VOICE_BATCH', len(batch), 'seconds', round(time.time() - batch_started, 2),
+                      'peak_reserved_gib', round(torch.cuda.max_memory_reserved() / 1024**3, 2), flush=True)
+                for position, (item, wav) in enumerate(zip(batch, wavs)):
+                    voice_cache[item['id']] = (np.asarray(wav), sr, batch_seed, [j['id'] for j in batch], position)
+            audio, sr, batch_seed, batch_ids, position = voice_cache.pop(job['id'])
+            job = dict(job, seed=batch_seed, batch_job_ids=batch_ids, batch_index=position)
         elif args.kind in {"voice_base", "vocalization"}:
             import torch
             reference = root / job["reference"]
             reference_meta = json.loads((root / "metadata" / (job["reference_id"] + ".json")).read_text(encoding="utf-8"))
-            if digest(reference) != reference_meta["sha256"]:
+            if digest(reference) != reference_meta["sha256"] or reference_meta["sha256"] != job['reference_sha256']:
                 raise ValueError(f"Referência modificada: {reference}")
             torch.manual_seed(job["seed"])
             if args.kind == "voice_base":
@@ -177,6 +190,14 @@ def run(args):
                 "elapsed_seconds": round(time.time() - started, 2)}
         if args.kind in {"voice_design", "voice_base"}:
             meta["model_revision"] = QWEN_REVISIONS[variant]
+        elif args.kind in {"sfx", "ambience", "vocalization"}:
+            ref = Path(os.environ['HF_HOME']) / 'hub' / ('models--' + model_id.replace('/', '--')) / 'refs/main'
+            meta['model_revision'] = ref.read_text(encoding='utf-8').strip()
+        elif args.kind == 'music':
+            meta['model_revision'] = '19671f406d603126926c1b7e2adc169acbcade22'
+        if model_id != 'numpy-synthesis':
+            card = 'ACE-Step/Ace-Step1.5' if args.kind == 'music' else model_id
+            meta['model_card_and_license'] = 'https://huggingface.co/' + card
         if args.kind in {"voice_base", "vocalization"}:
             meta["reference_sha256"] = reference_meta["sha256"]
             meta["reference_selected_by_author"] = True
@@ -191,4 +212,5 @@ if __name__ == "__main__":
     parser.add_argument("--kind", required=True, choices=["voice_design", "voice_base", "vocalization", "ui", "music", "ambience", "sfx"])
     parser.add_argument("--characters")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--voice-batch-size", type=int, choices=[1, 2, 4], default=1)
     run(parser.parse_args())

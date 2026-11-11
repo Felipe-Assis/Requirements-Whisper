@@ -2,7 +2,7 @@
 
 11/11/2026. Plano de produção ligado à [direção geral](audio-direcao.md) e ao [elenco vocal](audio-personagens.md). IDs novos são **IDs de produção propostos**, não novos defaults, canais ou eventos implementados no Ren'Py. Nenhum arquivo listado aqui ganha estado “gerado” só por ter nome e descrição.
 
-Ferramentas: **M** = ACE-Step 1.5 2B Turbo, música instrumental; **A** = Stable Audio 3 Small-SFX, ambiente/foley/animais; **E** = Audacity, síntese, cortes, mixagem e loop; **V** = pipeline individual de voz definido no elenco. Toda geração passa por E antes de entrar no jogo. Reutilizar a mesma família para ações equivalentes; não gerar um arquivo para cada botão ou nova imagem de iluminação.
+Ferramentas: **M** = ACE-Step 1.5 2B Turbo, música instrumental; **A** = Stable Audio 3 Small-SFX, ambiente/foley/animais; **E** = editor reproduzível em Python para síntese, cortes, volume e loop, com Audacity opcional para ajustes manuais; **V** = pipeline individual de voz definido no elenco. Toda geração passa por E antes de entrar no jogo. Reutilizar a mesma família para ações equivalentes; não gerar um arquivo para cada botão ou nova imagem de iluminação.
 
 ## 1. Ambientes e música
 
@@ -121,6 +121,32 @@ Atualização durante a produção: `game/data/favores_mundo.rpy` acrescentou os
 | `bg favor_republica_porta` | `republica` / `republica_porta` | M+E; A+E | `favores_mundo.rpy` |
 
 Variações adicionais de ambiente: `escritorio_noite`, `corporativo_noite`, `startup_noite` e `startup_vidro`. A troca para a sala de vidro usa exterior abafado; entrar na sala não reinicia a assinatura musical da rota.
+
+As variantes noturnas de `favores_mundo.rpy`, acrescentadas durante a mesma integração, completam 86 aliases na conferência de produção. Salas silenciosas preservam o room tone próprio; exteriores e espaços com público recebem versões noturnas.
+
+| Alias declarado | Música / ambiente de produção | Ferramentas |
+| --- | --- | --- |
+| `bg favor_academia_estudio_noite` | `academia` / `academia` | M+E; A+E |
+| `bg favor_academia_recepcao_noite` | `academia` / `academia_recepcao` | M+E; A+E |
+| `bg favor_aterro_abrigo_noite` | `varal` / `chuva_abrigo` | M+E; A+E |
+| `bg favor_cine_foyer_noite` | `cineclube` / `cine_foyer_noite` | M+E; A+E |
+| `bg favor_cine_sala_acesa_noite` | `cineclube` / `cineclube` | M+E; A+E |
+| `bg favor_cine_sala_escura_noite` | Silêncio musical / `projector_loop`, condicionado à projeção | E; A+E |
+| `bg favor_galeria_balcao_noite` | `galeria` / `galeria_balcao` | M+E; A+E |
+| `bg favor_galeria_bancada_noite` | `galeria` / `galeria_bancada` | M+E; A+E |
+| `bg favor_galeria_corredor_noite` | `galeria` / `galeria_corredor` | M+E; A+E |
+| `bg favor_jardim_joice_noite` | `jardim` / `jardim_noite` | M+E; A+E |
+| `bg favor_mercado_atelie_noite` | `joice_noite` / `mercado_atelie` | M+E; A+E |
+| `bg favor_mercado_salao_noite` | `feira` / `mercado_noite` | M+E; A+E |
+| `bg favor_orla_noite` | `orla_parque` / `orla_noite` | M+E; A+E |
+| `bg favor_pontes_entrada_noite` | `pontes` / `pontes_noite` | M+E; A+E |
+| `bg favor_pontes_sala_fazer_noite` | `pontes` / `pontes_sala_fazer` | M+E; A+E |
+| `bg favor_pontes_sala_janela_noite` | `pontes` / `pontes_sala_janela` | M+E; A+E |
+| `bg favor_pontes_sala_plantao_noite` | `pontes` / `pontes_sala_plantao` | M+E; A+E |
+| `bg favor_praca_feira_noite` | `feira` / `feira_noite` | M+E; A+E |
+| `bg favor_praca_noite` | `cidade` / `praca_noite` | M+E; A+E |
+| `bg favor_republica_cozinha_noite` | `republica` / `republica_noite` | M+E; A+E |
+| `bg favor_republica_porta_noite` | `casa_noite` / `republica_porta` | M+E; A+E |
 
 ### Destinos do world map e lugares adicionais
 

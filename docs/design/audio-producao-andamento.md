@@ -4,11 +4,12 @@ Plano: `audio-direcao.md`, `audio-personagens.md` e `audio-inventario.md`. Autor
 
 TodoWrite indisponível. Uma etapa em andamento:
 
-1. **Concluído:** VoiceDesign e Base baixados; manifesto inicial com 387 tarefas. Doze testes de edição, exportação, briefings e referências passando.
+1. **Concluído:** VoiceDesign e Base baixados; manifesto inicial com 387 tarefas, ampliado para 408 pela cobertura de salas e noite. Dezessete testes de edição, exportação, briefings, referências e ligações passando.
 2. **Concluído:** primeiro lote de 12 candidatos entregue; seis referências escolhidas pelo autor em `audio-casting-escolhas.json`.
-3. Pendente: completar trilhas, ambientes, efeitos físicos e travessias. Os 49 sons de UI/eventos e 11 trilhas foram gerados; a retomada foi testada sem regenerar arquivos.
-4. **Em andamento:** produzir as interjeições e vocalizações com as seis referências escolhidas. Demais candidatos serão produzidos com direção carioca; sem presumir escolha dos candidatos ainda não ouvidos.
-5. Pendente: conferir arquivos, loops, origem e cobertura; entregar pacote para escuta; integrar somente material aprovado ao runtime.
+3. **Concluído:** 32 trilhas, 58 ambientes, 151 efeitos físicos e 49 sons de UI/eventos gerados. Retomada testada sem regenerar arquivos; ajuste inicial de volume executado.
+4. **Concluído:** 96 palavras/interjeições e 24 vocalizações com as seis referências escolhidas; arquivos conferidos tecnicamente, com revisão artística pendente.
+5. **Em andamento:** demais candidatos A/B com direção carioca; sem presumir escolha dos candidatos ainda não ouvidos. Lote de quatro validado na RTX 5070 Ti: quatro referências em 46,68 s, pico de reserva PyTorch 6,14 GiB e uso total observado perto de 12 GB. CPU prepara arquivos e revisão em paralelo; não carregar outro modelo na GPU com apenas cerca de 4 GB livres.
+6. Pendente: conferir arquivos, loops, origem e cobertura; entregar pacote para escuta; integrar somente material aprovado ao runtime.
 
 Decisões de execução:
 
@@ -19,5 +20,10 @@ Decisões de execução:
 - Ruling: a implementação de novos sistemas de áudio no jogo depende da audição do material e da estabilização das alterações paralelas de quests. Produzir arquivos e pontos de ligação agora não autoriza sobrescrever esse trabalho.
 - O autor escolheu Joice = antiga Tainá B; Emily B; Tainá A; Valéria A; Jorge B; Seu Ivo A. Nenhuma referência compartilhada entre os seis. Próximos candidatos pedem português brasileiro do Rio, carioca discreto, e contraste de timbre/ritmo/ressonância; preservar os atuais.
 - Diagnóstico de exportação: `sf.write` de OGG longo encerrou o processo Windows com stack overflow (`-1073741571`). Escrita em blocos de 8192 frames passou no mesmo áudio e no teste estéreo de 64 s. Lote musical retomado; nova interrupção nativa após 11 trilhas (`-1073741819`, no offload do modelo) exige retomar em processo novo com diagnóstico habilitado.
+- Cobertura atualizada durante o trabalho paralelo: 24 aliases de ambientes dos favores e 21 variantes noturnas adicionados às 41 declarações anteriores. As 86 ligações propostas estão em `audio-ligacoes-cenarios.json`; a igualdade com os aliases das fontes deve ser reconferida na entrega.
+- Volume inicial: música -20 LUFS, ambientes -26 LUFS e efeitos físicos em torno de -20 LUFS, com limite de pico prioritário. Medição de true peak aproximada por oversampling 4x. Não normalizar referências selecionadas depois do uso nem aplicar LUFS a cliques curtos.
+- O teste de Qwen com `HF_HUB_OFFLINE=1` falhou em consulta de metadados do próprio carregador, mesmo com os pesos locais. Retomado com consulta habilitada e cache preservado; não houve novo download de pesos nem troca de checkpoint.
+
+Pedidos paralelos de 11/11: a revisão de energia foi feita por leitura e execução isolada das funções, sem mudar balanceamento. Os ajustes visuais de notificação/ícones/coração foram coordenados com a frente HUD que já possui esses arquivos; registro em `X:/dev-tmp/Requirements-Whisper/audio-producao/hud-coordenacao.md`. Não sobrescrever o trabalho dessa frente.
 
 Verificação prevista: operações de edição testadas com sinais conhecidos; WAV/OGG decodificáveis, valores finitos, presença de sinal, formato e duração; início/fim de loops; manifesto por arquivo com modelo, prompt, seed, referência, edição e estado de revisão.

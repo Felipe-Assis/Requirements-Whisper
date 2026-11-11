@@ -601,5 +601,199 @@
     "runtime_integrated": false,
     "music_by_confirmed_route": {},
     "note": "`republica` / `republica_porta`"
+  },
+  {
+    "alias": "bg favor_academia_estudio_noite",
+    "music": "entrega/music/academia.ogg",
+    "ambience": "entrega/ambience/academia.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`academia` / `academia`"
+  },
+  {
+    "alias": "bg favor_academia_recepcao_noite",
+    "music": "entrega/music/academia.ogg",
+    "ambience": "entrega/ambience/academia_recepcao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`academia` / `academia_recepcao`"
+  },
+  {
+    "alias": "bg favor_aterro_abrigo_noite",
+    "music": "entrega/music/varal.ogg",
+    "ambience": "entrega/ambience/chuva_abrigo.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`varal` / `chuva_abrigo`"
+  },
+  {
+    "alias": "bg favor_cine_foyer_noite",
+    "music": "entrega/music/cineclube.ogg",
+    "ambience": "entrega/ambience/cine_foyer_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cineclube` / `cine_foyer_noite`"
+  },
+  {
+    "alias": "bg favor_cine_sala_acesa_noite",
+    "music": "entrega/music/cineclube.ogg",
+    "ambience": "entrega/ambience/cineclube.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cineclube` / `cineclube`"
+  },
+  {
+    "alias": "bg favor_cine_sala_escura_noite",
+    "music": null,
+    "ambience": "entrega/ambience/cineclube.ogg",
+    "conditional_layers": [
+      {
+        "path": "entrega/ambience/projector_loop.ogg",
+        "condition": "projecao_ativa confirmada pelo roteiro"
+      }
+    ],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "Silêncio musical / `projector_loop`, condicionado à projeção"
+  },
+  {
+    "alias": "bg favor_galeria_balcao_noite",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_balcao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_balcao`"
+  },
+  {
+    "alias": "bg favor_galeria_bancada_noite",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_bancada.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_bancada`"
+  },
+  {
+    "alias": "bg favor_galeria_corredor_noite",
+    "music": "entrega/music/galeria.ogg",
+    "ambience": "entrega/ambience/galeria_corredor.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`galeria` / `galeria_corredor`"
+  },
+  {
+    "alias": "bg favor_jardim_joice_noite",
+    "music": "entrega/music/jardim.ogg",
+    "ambience": "entrega/ambience/jardim_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`jardim` / `jardim_noite`"
+  },
+  {
+    "alias": "bg favor_mercado_atelie_noite",
+    "music": "entrega/music/joice_noite.ogg",
+    "ambience": "entrega/ambience/mercado_atelie.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`joice_noite` / `mercado_atelie`"
+  },
+  {
+    "alias": "bg favor_mercado_salao_noite",
+    "music": "entrega/music/feira.ogg",
+    "ambience": "entrega/ambience/mercado_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`feira` / `mercado_noite`"
+  },
+  {
+    "alias": "bg favor_orla_noite",
+    "music": "entrega/music/orla_parque.ogg",
+    "ambience": "entrega/ambience/orla_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`orla_parque` / `orla_noite`"
+  },
+  {
+    "alias": "bg favor_pontes_entrada_noite",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_noite`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_fazer_noite",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_fazer.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_fazer`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_janela_noite",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_janela.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_janela`"
+  },
+  {
+    "alias": "bg favor_pontes_sala_plantao_noite",
+    "music": "entrega/music/pontes.ogg",
+    "ambience": "entrega/ambience/pontes_sala_plantao.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`pontes` / `pontes_sala_plantao`"
+  },
+  {
+    "alias": "bg favor_praca_feira_noite",
+    "music": "entrega/music/feira.ogg",
+    "ambience": "entrega/ambience/feira_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`feira` / `feira_noite`"
+  },
+  {
+    "alias": "bg favor_praca_noite",
+    "music": "entrega/music/cidade.ogg",
+    "ambience": "entrega/ambience/praca_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`cidade` / `praca_noite`"
+  },
+  {
+    "alias": "bg favor_republica_cozinha_noite",
+    "music": "entrega/music/republica.ogg",
+    "ambience": "entrega/ambience/republica_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`republica` / `republica_noite`"
+  },
+  {
+    "alias": "bg favor_republica_porta_noite",
+    "music": "entrega/music/casa_noite.ogg",
+    "ambience": "entrega/ambience/republica_porta.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`casa_noite` / `republica_porta`"
   }
 ]

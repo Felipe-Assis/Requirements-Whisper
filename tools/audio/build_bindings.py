@@ -23,7 +23,7 @@ def build_bindings():
             music, ambience = None, 'cab'
             route_music = {route: f'entrega/music/{family}.ogg' for route, family in
                            [('saude', 'saude_escritorio'), ('startup', 'startup'), ('corporativo', 'cab')]}
-        if alias == 'bg favor_cine_sala_escura':
+        if alias.startswith('bg favor_cine_sala_escura'):
             music, ambience = None, 'cineclube'
             layers.append({'path': 'entrega/ambience/projector_loop.ogg',
                            'condition': 'projecao_ativa confirmada pelo roteiro'})

@@ -2454,6 +2454,51 @@
       "path": "entrega/ambience/startup_noite.ogg"
     },
     {
+      "id": "ambience__praca_noite",
+      "kind": "ambience",
+      "prompt": "Quiet neighborhood square at night, gentle trees, sparse distant city traffic, no daytime birds or crowd, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 206642268,
+      "loop": true,
+      "path": "entrega/ambience/praca_noite.ogg"
+    },
+    {
+      "id": "ambience__feira_noite",
+      "kind": "ambience",
+      "prompt": "Neighborhood outdoor market at closing time, very distant sparse quiet visitors, soft trees and nighttime city air, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 150969888,
+      "loop": true,
+      "path": "entrega/ambience/feira_noite.ogg"
+    },
+    {
+      "id": "ambience__republica_noite",
+      "kind": "ambience",
+      "prompt": "Quiet shared house kitchen late at night, still room tone and faint distant refrigerator hum, no voices or clattering, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 23595915,
+      "loop": true,
+      "path": "entrega/ambience/republica_noite.ogg"
+    },
+    {
+      "id": "ambience__mercado_noite",
+      "kind": "ambience",
+      "prompt": "Quiet covered neighborhood market after evening activity, soft spacious indoor air, very distant sparse visitors, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 15946023,
+      "loop": true,
+      "path": "entrega/ambience/mercado_noite.ogg"
+    },
+    {
+      "id": "ambience__cine_foyer_noite",
+      "kind": "ambience",
+      "prompt": "Quiet community cinema foyer at night, still room air and very distant city through closed doors, no film soundtrack, continuous quiet ambience, no music, no intelligible speech, no prominent repeating events",
+      "seconds": 32,
+      "seed": 240488197,
+      "loop": true,
+      "path": "entrega/ambience/cine_foyer_noite.ogg"
+    },
+    {
       "id": "sfx__alarm_clock__01",
       "kind": "sfx",
       "prompt": "A short gentle digital alarm clock beeping, isolated sound, then stops cleanly, isolated close dry recording, quiet background, no music, no speech",

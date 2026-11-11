@@ -36,7 +36,7 @@ def prepare_one_shot(audio, sample_rate, fade_seconds=0.008):
     inspect_audio(audio, sample_rate)
     y = np.asarray(audio, dtype=np.float64).copy()
     level = np.abs(y) if y.ndim == 1 else np.max(np.abs(y), axis=1)
-    active = np.flatnonzero(level > max(0.0002, float(np.max(level)) * 0.005))
+    active = np.flatnonzero(level > max(1e-7, float(np.max(level)) * 0.005))
     pad = round(sample_rate * 0.015)
     y = y[max(0, active[0] - pad): min(len(y), active[-1] + pad + 1)]
     count = max(2, min(round(sample_rate * fade_seconds), len(y) // 4))

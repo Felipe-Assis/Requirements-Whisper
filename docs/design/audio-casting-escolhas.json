@@ -9,5 +9,13 @@
     "co_mentora": "casting__co_mentora__a",
     "co_legado": "casting__co_legado__b",
     "saude_npc_ivo": "casting__saude_npc_ivo__a"
+  },
+  "reference_sha256": {
+    "joice": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f",
+    "developer_requirements": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61",
+    "st_mentora": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b",
+    "co_mentora": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253",
+    "co_legado": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2",
+    "saude_npc_ivo": "27ec16ffb893983d63f3ac5592cf509b435bc31a483ca579a46fd3927bb970b0"
   }
 }
