@@ -16,6 +16,10 @@ Os HTMLs [principal](../catalogo/integral.html), [sidequests](../catalogo/sidequ
 
 ## Limites e limpeza
 
+Pacote Windows concluído, com lint limpo e estrutura conferida. Executável extraído em `X:/dev-tmp/requirements-whisper/entregas/1.4.4-elenco/TheRequirementsWhisperer-1.4.4-elenco-win/TheRequirementsWhisperer.exe`. Os 914 arquivos de jogo do pacote correspondem byte a byte à base canônica. ZIP SHA-256: `660762365a1604564dbc9cb066cd4e50d8db2936ce0da47eb140028c4c2ca2d0`.
+
+Implementação integrada na main local em dd59dc3; inventário em4fb539e. Worktree e branch de trabalho removidos após conferir estado limpo e ancestralidade. As 63 alterações preexistentes do autor foram preservadas por hash.
+
 Esta rodada corrige arte e documentação. As 14 sidequests, os novos NPCs de cidade, Pingo, o gato e os dois novos looks de Joice continuam propostas. O chat remoto e a duração com jogadores não foram revalidados. Não houve Docker.
 
 A revisão automática bloqueou limpezas recursivas de capturas e perfis de QA no X:, informando somente “blocked by policy”. As pastas de QA `harmonizacao-final-elenco-qa` e `harmonizacao-b-check` ficam identificadas para acompanhamento; não se tentou contornar o bloqueio.
