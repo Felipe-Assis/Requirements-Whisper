@@ -2,6 +2,48 @@
 
 Documento de produção para a futura regeneração de áudio. Não é uma declaração de que as faixas descritas já existem. O inventário atual está em `game/data/audio_library.rpy` e `game/audio/`; as chamadas por roteiro estão no [mapa de cues](audio-cenas.csv), extraído das fontes. Essa extração registra comandos, não atesta mixagem ou escuta integral.
 
+Revisão de 11/11/2026: o autor aprovou as amostras locais e pediu vozes distintas por personagem, mesmo usando apenas interjeições ou poucas palavras, e cobertura de toda a campanha, sidequests, cenários, HUD, itens, mapa e travessias. A aprovação das amostras valida o caminho de produção; não aprova automaticamente o elenco vocal proposto abaixo nem significa que ele já foi gerado.
+
+O plano agora tem três partes complementares:
+
+- Este documento: direção, ferramentas, comportamento e ordem de produção.
+- [Elenco vocal completo](audio-personagens.md): identidade de cada personagem, reações e referências que deverão ser fixadas.
+- [Inventário de ambientes e eventos](audio-inventario.md): cenários, lugares, UI, quests, deslocamentos, objetos, animais e cobertura dos 14 favores, com ferramenta e gatilho.
+
+O CSV de cenas continua sendo a extração anterior de 94 arquivos. Não é uma lista completa dos novos módulos de favores em trabalho nem um registro de sons já regenerados. Para esses conteúdos, usar os roteiros e os dois inventários acima; confirmar a ligação ao fluxo jogável antes de marcar um áudio como integrado.
+
+## Ferramentas e estado de produção
+
+Os sintetizadores ficam fora do projeto, em `X:\audio-local`, com um ambiente por repositório. Qwen3-TTS CustomVoice, Chatterbox Turbo, ACE-Step 1.5 2B Turbo e Stable Audio 3 Small-SFX já produziram amostras na RTX 5070 Ti. O Small-SFX está autorizado no Hugging Face. Isso comprova funcionamento técnico desses caminhos, não um pacote final de áudio do jogo.
+
+| Material | Ferramenta principal | Uso e limite |
+| --- | --- | --- |
+| Criar a identidade vocal de cada pessoa | Qwen3-TTS 1.7B **VoiceDesign** | Produzir candidatos e escolher uma referência. Checkpoint ainda não baixado; não recriar uma identidade a cada interjeição. |
+| “Ah”, “hum”, “aham”, “uhum”, “sim”, “não”, “certo” | Qwen3-TTS 1.7B **Base**, com a referência do personagem | Preservar o timbre. Checkpoint ainda não baixado; não oferece o mesmo controle por `instruct` do CustomVoice. Pontuação, contexto e referência exigem escuta. |
+| Prototipar antes de criar o elenco | Qwen3-TTS 1.7B **CustomVoice** | Já instalado. Comparar vozes predefinidas diferentes; a amostra com Ryan não deve virar a voz de todos. Vozes predefinidas não são uma promessa de sotaque brasileiro. |
+| Risada, suspiro, inspiração de surpresa, pigarro | **Chatterbox Turbo** | Usar a referência do mesmo personagem. Tags como `[chuckle]`, `[laugh]`, `[sigh]`, `[gasp]`. É voltado ao inglês; conferir continuidade de timbre entre motores e não usar para palavras PT-BR sem revisão. |
+| Trilhas, motivos de lugar e pequenas resoluções musicais | **ACE-Step 1.5 2B Turbo** | Instrumental. Começar com 30–60 s e construir loops no editor; mesma identidade musical entre salas relacionadas. |
+| Chuva, vento, trânsito, passos, portas, animais, objetos | **Stable Audio 3 Small-SFX** | Gravar cada camada separada, preferindo eventos isolados ou ambientes sem música/fala inteligível. Recortar e editar. |
+| Cliques, foco, confirmar, erro discreto, avisos e sons de documento | **Audacity: síntese e edição** | Família curta e consistente, com ataque/saída suaves. Small-SFX só como matéria-prima tátil quando necessário. Não gerar um timbre aleatório a cada botão. |
+| Cortes, fades, volume, loops e exportação | **Audacity** ou editor equivalente disponível | Etapa de produção proposta; não se afirma que o editor foi instalado ou que os loops já foram preparados. |
+
+ElevenLabs fica como alternativa para uma reação difícil depois de comparação auditiva, não como dependência da produção. O jogador recebe arquivos de áudio; nenhum sintetizador, MCP, login ou geração em tempo real é necessário para jogar. A voz de leitura/acessibilidade do Ren'Py continua sendo um recurso separado das reações de personagem.
+
+Referências técnicas: [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), [Chatterbox](https://github.com/resemble-ai/chatterbox), [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) e [Stable Audio 3](https://github.com/Stability-AI/stable-audio-3). Os briefings e gatilhos de jogo são propostas desta revisão; não são promessas de controle exato dos modelos.
+
+### Pipeline de voz por personagem
+
+1. Criar dois candidatos com VoiceDesign usando o briefing individual do elenco. A referência deve ter aproximadamente 8–12 s de fala limpa e transcrição exata; ela serve para fixar a voz, não para dublar a cena inteira.
+2. Comparar todos com os mesmos trechos. Escolher um candidato por pessoa e guardar `referencias/vozes/<id>/base_neutra.wav` e sua transcrição. Uma nova roupa, expressão, horário ou etapa da quest não muda a voz.
+3. Produzir palavras/interjeições com Base e essa referência. Se uma emissão isolada sair ruim, gerar uma frase curta com contexto e recortar. Não atribuir a Base controles de emoção que ela não oferece.
+4. Gerar risadas e suspiros com Chatterbox usando a mesma referência. Se a voz parecer outra pessoa, descartar a tomada ou manter somente o motor que preservou a identidade; não aceitar a troca por ser um som bonito.
+5. Manter identidade e interpretação separadas. Voz neutra fixa; dúvida, alívio, esforço e surpresa mudam ritmo/contorno, não a pessoa. Referência emocional adicional só entra após comparação com a neutra; pedir outra emoção ao VoiceDesign não garante conservar o timbre.
+6. Primeiro aprovar um pequeno conjunto comparável por personagem, depois ampliar. Os briefings são propostas para audição, não biografias novas nem vozes finais aprovadas.
+
+Banco comum proposto: `concordancia` (“uhum/aham”), `duvida` (“hum...”), `percepcao` (“ah”), `surpresa` (“ah!”), `sim`, `nao`, `certo`, `agradecimento` (“obrigado/obrigada”, conforme a pessoa), `risada_curta`, `suspiro_alivio` e `suspiro_cansaco`. Produzir somente as células que o roteiro usa; protagonista, narrador, mensagens e figurantes têm decisões específicas no elenco. Para ações frequentes, duas variações aprovadas; participações pequenas podem começar com uma.
+
+As reações duram em geral 0,3–1,5 s, risadas até cerca de 2 s. Evitar a mesma reação em falas consecutivas, sobreposição entre pessoas e repetição ao consultar histórico. “Sim” só acompanha uma concordância real; um suspiro não deve converter silêncio respeitoso em reprovação. Texto essencial permanece escrito e o personagem continua identificado visualmente. Oferecer volume/mute de voz e uma opção de desativar reações, sem alterar a leitura em voz alta.
+
 ## Identidade sonora
 
 Visual novel contemporânea brasileira, íntima e curiosa. Música instrumental, motivos curtos reconhecíveis, espaço para leitura. Evitar vozes cantadas sob diálogo, trilha triunfal em toda resposta e suspense de perigo em problemas cotidianos. Trabalho pode ser animado; pensar não precisa soar triste. Alternar música, ambiência e silêncio para não manter uma camada intensa durante toda a partida.
@@ -105,4 +147,8 @@ Prioridade1: favor_accept, ui_confirm/back, mensagem, mochila/notebook e loops b
 
 Para cada arquivo registrar: ID, família, duração, formato, loop start/end, pico/LUFS quando aplicável, variações, cena/local/gatilho, autor/ferramenta/licença, versão e estado (proposto/gerado/conferido/integrado). Entregar masters e arquivos de jogo separados. Não remover as fontes existentes até verificar todos os usos. Presença de nome de artista no arquivo não comprova licença; inventariar a origem antes de distribuir material regenerado ou reaproveitado.
 
+Preservar a taxa nativa dos masters: os caminhos testados produzem voz a 24 kHz, efeitos a 44,1 kHz e música a 48 kHz. Não aumentar a taxa/bit depth para alegar mais detalhe. Na entrega para Ren'Py, WAV deve ser PCM assinado de 16 bits, não float; música e ambientes podem ser OGG após teste do loop.
+
 Aceitação: início/fim de loop sem clique; transições sem salto brusco de volume; mute respeitado; leitura confortável; mensagens/favores sem duplicação em consulta/save/load; todo feedback compreensível sem som; nenhum evento sonoro sugere sucesso que o estado não registrou. Testar em cena, não apenas arquivo isolado. O primeiro pacote deve ter sessão de escuta com jogadores.
+
+Verificação documental desta revisão: os inventários cobrem os 44 `Character()` declarados, as oito participações com nome literal, os 41 aliases `image bg`, os 24 itens persistentes declarados nos favores, os 14 roteiros e os seis meios de deslocamento. Links locais e estrutura Markdown foram conferidos; os 94 registros do CSV anterior foram preservados. Isso não substitui casting, produção do pacote ou teste de áudio em cena. Não houve alteração de runtime nesta revisão.
