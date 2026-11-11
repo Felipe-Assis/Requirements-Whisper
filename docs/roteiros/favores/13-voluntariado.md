@@ -96,3 +96,17 @@ Registrar plano, confirmações recebidas, composição, adiamento da tarde quan
 Comentários opcionais condicionados a experiência vivida: Saúde, “Já descobri que combinar continuidade exige saber quem pode estar”; Startup, “Já vi uma lista crescer mais depressa que o tempo disponível”; Corporativo, “Já precisei perguntar quem realmente assume uma tarefa”. Sem evidência: “Eu também já disse ‘a gente faz’ antes de descobrir quem era a gente”. **Aline:** “Hoje a gente ganhou nome e horário.” Sem revelar equipes ou resultados futuros.
 
 **Símbolo exclusivo:** mesa comunitária vista levemente de cima, tampo com duas pequenas marcas de uso e três assentos desencontrados; cobalto `#2857A2` e amarelo quente `#FFD568`. Rótulo alternativo: “Mesa comunitária — Sábado não tem gente infinita”. Estado textual separado. Arte: centro junto às moradias, acesso pela rua/rampa, mural, dois arranjos de mesa; Aline atarefada, pensativa e relaxada. O espaço tem atividade própria e moradores com escolhas, sem tratar a comunidade como cenário de carência ou prêmio de voluntariado.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** Calendário aprovado e devolutiva efetivamente recebida encerram o favor, inclusive quando a tarde foi adiada. Aline mantém no mural os turnos reais e o arranjo das mesas; não apaga o adiamento para oferecer uma recompensa.
+
+**Aline:** “Você ajudou a caber no sábado. Agora dá para combinar a próxima coisa sem começar pelo susto.”
+
+Ela apresenta a **sala de fazer**, ambiente de trabalho compartilhado junto à sala comunitária. Após `voluntariado_devolutiva_recebida`, na semana seguinte, até a 8, pode-se reservar 45 minutos e −1 energia, mais viagem, para montar um pequeno caderno ou organizar uma sessão de feedback. Aline confirma participantes e horário antes de abrir a reserva. O centro mantém sua programação, e o pedido pode receber outra data.
+
+A **chave com etiqueta** entra na mochila apenas na retirada presencial para a sessão confirmada. É empréstimo: abre aquela sala enquanto Aline está no centro e volta ao balcão antes da saída. Não autoriza visitas fora do horário, outras portas ou entrada na casa de moradores. `pontes_chave_retirada` e `pontes_chave_devolvida` mudam o gancho visível; cancelar antes da visita não cria chave.
+
+Na oficina, o caderno produzido pode pertencer ao protagonista; papel e cola separados para ele são consumidos uma vez. Na sessão de feedback, moradores voluntários experimentam uma interface já disponível, com dados fictícios e consentimento próprio. O jogador anota o que observou e decide posteriormente, na bancada do estágio, se fará alguma alteração; a sessão não aprova o projeto.
+
+Com `pontes_sessao_realizada`, Aline retoma na visita seguinte: “Hoje consegui preparar a sala sabendo o que vinha”. Sem sessão, a reserva continua pendente ou cancelada; favor recusado não impede atividades públicas, mas não inventa chave, caderno ou colaboração. Nada condiciona o progresso da campanha a esse acesso.

@@ -1,5 +1,7 @@
 # Roteiros dos favores e histórias da cidade
 
+Revisão de 11/11: cada roteiro recebeu uma seção de **recompensas e continuidade**, com objetos, mudanças de mundo, acessos opcionais e retornos futuros. Veja as [regras e matriz](../../design/recompensas-favores.md) e a [prévia visual](../../catalogo/sidequests.html#recompensas). São consequências propostas para a integração das histórias; o runtime atual ainda não executa suas conclusões.
+
 **14 roteiros escritos; histórias ainda não jogáveis.** Cada arquivo contém falas, observações, escolhas, artefato, agenda e retorno. A ordem abaixo é editorial, não uma sequência obrigatória para o jogador.
 
 O jogo integra separadamente o aceite de ajuda a Joice na semana 3 (“Bonita quando se move”), os 14 ícones do registro e as consultas **Mochila → Notebook → Favores** e **Mochila → Notebook → Conquistas**. Isso não implementa o concurso nem os demais roteiros. Conquistas lista apenas as já obtidas da rota atual; Favores mostra apenas aceites da partida.

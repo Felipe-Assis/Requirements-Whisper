@@ -94,3 +94,13 @@ Guardar formato escolhido, orientação, teste efetivamente realizado, revisão 
 Memória opcional por experiência já vivida: Saúde, “Já reparei que a chegada pode gerar dúvida antes da conversa”; Startup, “Já tive que separar apertar um botão do que acontece depois”; Corporativo, “Já vi dois estados parecidos confundirem um pedido”. Sem essa experiência: “Eu teria entendido ‘aberta’ como ‘é só entrar’”. Malu responde: “Ainda bem que você perguntou enquanto a gente podia trocar a folha.” Não antecipar conteúdos ou pessoas das rotas.
 
 **Símbolo exclusivo:** banco de apoio visto de frente, assento largo, duas pernas e pequeno encosto, verde-folha `#356747` e areia `#F3E4BD`. Rótulo alternativo: “Banco de apoio — Tem lugar para mim nessa aula?”. Estados por escrito, sem semáforo de cores. Arte: recepção com passagem livre, quadro em duas versões e cartão; Malu atento, pensativo e rindo. O encontro registra uma revisão específica, sem certificar acessibilidade completa, prescrever exercício ou alterar avaliação técnica.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** O favor termina depois da aprovação de Malu e da conferência conjunta de que quadro e página mostram a mesma condição. O pedido de outra pessoa pode continuar pendente. Na recepção ficam o quadro corrigido, a indicação de chegada escolhida e o banco livre; esse arranjo permanece nas visitas seguintes.
+
+Malu oferece um **cartão de participação do grupo comunitário**, com espaço para carimbos e um encontro de apresentação oferecido pela academia. O cartão aceito pertence ao protagonista, mas começa sem carimbo de presença. “Trouxe um cartão que não precisa fingir que você já veio.” Cada marca depende de comparecimento real; possuir o papel não confirma vaga.
+
+Na semana seguinte à conclusão, até a 8, `academia_fluxo_conferido` permite **pedir um horário no estúdio** para conhecer o grupo. Malu confirma uma janela específica; só `malu_visita_confirmada` abre a entrada nessa ocasião. Encontro de 30 minutos e −1 energia, deslocamento separado. Pode-se observar a montagem do espaço ou participar da conversa de apresentação, sem prescrição de exercício. Recusa, falta ou remarcação deixam o cartão sem carimbo; não há energia gratuita nem vantagem física permanente.
+
+No retorno posterior, `malu_grupo_visitado` muda a fala: “Hoje o banco já estava esperando você. A mochila ficou no gancho”. Uma pessoa do grupo reconhece o protagonista pela visita, sem inventar amizade instantânea. Sem visita, Malu pergunta se ainda quer combinar; favor recusado mantém a recepção pública e as condições normais da academia, sem cartão ou vaga prometidos. A participação no grupo não é exigência da campanha.

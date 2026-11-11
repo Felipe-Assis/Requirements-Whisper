@@ -110,3 +110,13 @@ Guardar formato, legenda, aprovação, pergunta aberta, escolha sobre Pingo, con
 Falas opcionais somente após vivência correspondente: Saúde, “Já precisei ouvir antes de supor o que uma pessoa precisava”; Startup, “Já percebi que uma imagem bonita não conta o uso inteiro”; Corporativo, “Já tive que deixar uma pergunta aberta até alguém responsável responder”. Alternativa comum: “A foto do focinho me fez achar que eu já conhecia a Jujuba”. **Bento:** “É um começo bom. Só um começo.” Nada revela equipe ou resultado futuro.
 
 **Símbolo exclusivo:** tigela baixa com borda elíptica e pequena onda de água, ameixa `#713F67` sobre pêssego `#FFE1CE`, contorno escuro; sem coração de adoção. Rótulo alternativo: “Tigela — Conhecer antes de levar”. Arte: sala com cartaz e circulação, duas fotos autorizadas fictícias de Jujuba, Pingo caramelo deitado; Bento atento, concentrado e relaxado. Estados são texto, não só cor; foto de Pingo nunca substitui a de Jujuba na página.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** A apresentação aprovada e a devolutiva de Bento encerram o favor mesmo com dúvidas abertas sobre Jujuba. O cartaz conserva rotina/encontro e legenda escolhidos; no retorno, a pergunta respondida ganha uma nota, enquanto a questão ainda desconhecida permanece escrita. Não surge anúncio de adoção por concluir a tarefa.
+
+Bento oferece um **caderno de campo do Pátio Animal**, exemplar físico com orientações sobre o primeiro contato e folhas livres para observações. “Tem espaço em branco de propósito. Eu também não sei tudo antes de chegar.” Aceito, pertence ao protagonista e pode ser consultado ou deixado no quarto. Não contém dados privados, receitas de tratamento ou fotos cuja cópia foi recusada.
+
+Com `bento_apresentacao_revisada` e devolutiva recebida, a semana seguinte, até a 8, oferece um **passeio acompanhado com Pingo**, se Bento confirmar e o cão estiver disposto. Dura 20 minutos, −1 energia, mais deslocamento até o centro; o pequeno percurso começa na rua de acesso e está incluído na atividade. Bento segura a guia. Escolher observar, caminhar junto ou voltar mais cedo não transforma o cão em item ou prêmio. Se Pingo preferir descansar, combinar outra ocasião ou conversar no banco mantém a escolha válida.
+
+Depois de `pingo_passeio_realizado`, Bento comenta numa visita posterior: “Ele parou naquele mesmo canto. Acho que o passeio dele tem capítulos”. Só acrescentar uma anotação ao caderno se ele foi recebido e o jogador escolher escrever. Sem passeio, retomar a pausa de fato vivida; favor recusado não produz presente, passeio ou crédito. Pingo continua vivendo com Bento, e conhecer Jujuba depende de outro acordo com a equipe. A campanha não exige nenhuma dessas atividades.

@@ -93,8 +93,18 @@ Se **uma página**: “A amostra deixou a pessoa curiosa pelo ritmo. Acrescentei
 
 ## Memória, rotas e arte
 
-Guardar convite, tema/processo, obra de abertura, limite da amostra, legenda, aprovação de Nara e retorno efetivamente visto. Mochila → notebook → Memórias da cidade mostra “Portfólio revisado com Nara”, a prévia escolhida e, depois, a pergunta recebida. Rascunho não vira entrega; reler não cobra tempo. Nenhum arquivo completo entra na Mochila.
+Guardar convite, tema/processo, obra de abertura, limite da amostra, legenda, aprovação de Nara e retorno efetivamente visto. Mochila → notebook → Memórias da cidade mostra “Portfólio revisado com Nara”, a prévia escolhida e, depois, a pergunta recebida. Rascunho não vira entrega; reler não cobra tempo. O caderno digital completo não entra na Mochila; um zine físico dado por Nara é outro objeto, com entrega própria.
 
 Comentário opcional, apenas com a experiência correspondente já vivida: Saúde, “Já precisei distinguir o título de uma coisa do que alguém entende ao ler”; Startup, “Já vi uma tela chamar mais atenção que o que a pessoa queria fazer”; Corporativo, “Já comparei uma indicação na entrada com o caminho de verdade”. Sem evidência, “Eu teria passado pela arara sem abrir o caderno”. Nara responde: “Então deixa a janela me apresentar primeiro.” Não citar pessoas, documentos ou resultados ainda desconhecidos.
 
 **Símbolo exclusivo:** dobra de zine, duas pequenas páginas abertas com uma dobra diagonal visível, violeta `#64418A` sobre creme `#FFF1D5`; contorno escuro. Rótulo alternativo: “Dobra de zine — Uma vitrine, duas histórias”. Estado escrito fora do símbolo. Arte necessária: três obras, caderno, duas placas de abertura; Nara curiosa, concentrada e riso contido. Cor não indica acerto. O emblema registra este encontro, sem certificar competência técnica.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** Nara aprovar e receber a versão revisada conclui o favor; abrir a prévia não basta. No retorno, ela assina um **exemplar impresso de As casas acordadas**: “Este pode ir inteiro. Eu estou dando, não esqueci o limite da amostra”. Aceito, o zine pertence ao protagonista, pode ser folheado na mochila ou colocado no quarto. Recusar o objeto preserva o agradecimento. A exposição mantém a abertura escolhida e a legenda aprovada; o presente não altera o arquivo público.
+
+Nara oferece ainda uma reserva na **mesa de artistas da galeria**, durante uma oficina, por 30 minutos, −1 energia, mais trajeto. É possível aprender uma dobra com ela ou levar uma interface do estágio **já disponível para demonstração**, com dados fictícios. Nara e uma pessoa voluntária escolhem se querem experimentar um pequeno percurso. Se alguém desistir, a sessão continua com a dobra; não há audiência garantida.
+
+**Nara:** “Posso dizer onde meu olho parou. A decisão sobre sua tela continua sua.” O jogador guarda a observação e pode, depois, alterar explicitamente a bancada do projeto. A conversa não aplica correções, revela evidências privadas nem aprova entrega.
+
+`portfolio_revisado` oferece esse encontro na semana seguinte, até a 8, somente com reserva aceita. Na semana posterior à visita, Nara aponta a placa e pergunta: “Sua tela também mudou de entrada?”. Responder com mudança real mostra a revisão disponível; sem mudança, “Ainda estou pensando” mantém a conversa coerente. `nara_zine_recebido` e `nara_mesa_usada` registram entregas distintas. Favor recusado mantém a galeria pública, sem presente ou reserva atribuídos ao jogador; a campanha não exige essa oficina.

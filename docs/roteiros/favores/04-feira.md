@@ -87,7 +87,7 @@ Exibir somente objetos pessoais realmente disponíveis e autorizados para troca;
 
 **Nair:** “Essa troca eu aceito. A divisória continua por sua conta.”
 
-O item escolhido sai da mochila uma única vez; a caixa entra. Nenhuma moeda ou compra presumida.
+O item oferecido sai da mochila uma única vez; entra o objeto confirmado com Nair — caixa, ou porta-retrato na variante da revisão abaixo. Nenhuma moeda ou compra presumida.
 
 **C. “Hoje eu só quero guardar uma ideia.”**
 
@@ -99,12 +99,24 @@ Você escolhe desenhar a curva da luminária ou copiar a receita com a lacuna ma
 
 ## Cena 4 — O que ficou
 
-No quarto, a luminária emprestada ilumina somente um canto; a caixa pode ficar sobre a mesa; sem objeto, o desenho ou receita aparece no notebook. A foto da mesa de Joice só existe se ela de fato esteve presente e consentiu; não exige visita à casa.
+No quarto, a luminária emprestada ilumina somente um canto; a caixa ou o porta-retrato recebido pode ficar sobre a mesa; sem objeto, o desenho ou receita aparece no notebook. A foto da mesa de Joice só existe se ela de fato esteve presente e consentiu; não exige visita à casa.
 
 Retorno da luminária: **Nair:** “Coube?” **Você:** “Coube. A luz ficou menor do que eu imaginava.” **Nair:** “Às vezes o canto é que estava grande demais.” Ela recebe o objeto; removê-lo só ao devolver. Se não puder ir, o jogador pode pedir nova data; Nair confirma ou oferece retirada combinada. Pendência continua pendência, sem humilhação ou perda de amizade.
 
-Retorno da troca: a etiqueta diz “recebido de [nome]” somente com autorização. **Nair:** “O que você trouxe foi embora com uma pessoa que precisava. A caixa ganhou uma viagem também.” Sem troca, ela comenta o desenho escolhido, se mostrado; não inventar destino de item.
+Retorno da troca: a etiqueta diz “recebido de [nome]” somente com autorização. **Nair:** “O que você trouxe foi embora com uma pessoa que precisava. A caixa ganhou uma viagem também.” Na variante do porta-retrato, substituir a última frase por “A moldura ganhou outro canto”. Sem troca, ela comenta o desenho escolhido, se mostrado; não inventar destino de item.
 
 **Variações das três rotas**, em mensagem opcional posterior e sem exigir colega na feira: César comenta “Caixa boa. Botão avulso é uma população difícil”; Bia, “Quero ver essa cadeira de oito pernas. Parece que finalmente cabe todo mundo”; Kauã, “Uma luz só pro canto de ler? Gostei. A do teto aqui parece interrogatório”. Usar apenas a fala compatível com a lembrança real; sem desenho de cadeira, Bia comenta a receita ou objeto escolhido. Nenhuma fala revela eventos futuros.
 
 **Memória proposta:** visita sozinho/com Joice; objeto observado, troca confirmada ou lembrança desenhada; empréstimo pendente/devolvido/remarcado. Recusa não concede memória de visita. O retorno mostra o resultado específico, sem nota técnica nem conquista de “consumidor correto”.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Adendo planejado, sem recompensa implementada.** A visita termina ao realizar a escolha final; uma luminária emprestada deixa a obrigação de devolução aberta. “Passeio concluído” e “empréstimo encerrado” são estados diferentes. Olhar tudo na mesa não concede um objeto.
+
+Na escolha B, Nair pode oferecer uma alternativa concreta à caixa: um **porta-retrato restaurado**, retirado debaixo da mesa. **Nair:** “Troquei o apoio. Agora ele fica em pé sem se encostar em outra coisa.” O jogador compara caixa e moldura, escolhe apenas um e confirma a troca com item próprio elegível. As falas sobre divisória continuam exclusivas da caixa; para a moldura, Nair mostra o apoio reparado. Sem contrapartida aceita, não há troca nem objeto grátis. A câmera da cena 2 continua somente expositiva, com obturador emperrado; este adendo não a torna emprestável.
+
+Caixa ou moldura tornam-se itens próprios persistentes. O jogador decide colocá-los no quarto: caixa organiza pequenos objetos já possuídos; moldura fica vazia ou recebe uma imagem própria/autorizada já guardada. Não imprimir uma foto descartada de Joice nem copiar retrato sem permissão. A luminária permanece de Nair e some do quarto quando devolvida. Desenho ou receita da escolha C é a recompensa persistente sem objeto trocado; nada disso abre outra sala ou altera energia.
+
+Na semana 8, Nair pergunta: **“O apoio ficou firme na sua mesa?”** **Você:** “Ficou. Ainda estou escolhendo o que pôr dentro.” Se escolheu caixa: **“A divisória e os botões fizeram as pazes?”** Se apenas desenhou: **“Você ficou com a curva da luminária, né? A luminária continua aqui.”** Recusa da feira mantém o quarto anterior; visitar Nair depois não inventa a troca.
+
+Estados propostos: `feira_visita_concluida`, `feira_troca_item_entregue`, `feira_objeto_recebido`, `feira_objeto_exposto`, `feira_luminaria_estado`. No epílogo, mostrar somente o item escolhido e ainda possuído; empréstimo não devolvido continua identificado como pendente, nunca convertido em presente. Se o retorno ocorrer já no fechamento da semana 8, usar essa conversa no bloco restante ou a composição final do quarto, sem prometer outra feira na semana 9.

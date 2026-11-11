@@ -30,4 +30,12 @@ Prioridade de implementação: um encontro curto de Joice ou Nara, com aceitar/a
 
 ## Como avaliar
 
+### Recompensas e mundo que muda — revisão de roteiro
+
+A [matriz de consequências dos favores](design/recompensas-favores.md) reforça itens persistentes, alterações de cenário, acessos opcionais e referências em encontros futuros. Esta é especificação de histórias ainda documentais: no runtime atual o registro `favores_aceitos` guarda o aceite, não conclusão nem recompensa. Abrir o notebook não entrega itens ou concede acessos.
+
+Direção de implementação: cada encerramento precisa de um resultado visível e de um retorno posterior. Um presente é posse do jogador; um empréstimo mantém dono e devolução; um consumível pode acabar; uma fotografia não aparece se foi apagada ou não houve autorização. A conclusão pode abrir atividades de convivência, salas com horário combinado ou oportunidades de feedback para o projeto, sem aprovar automaticamente requisitos ou bloquear a campanha principal para quem não fizer favores.
+
+O final pode mostrar uma montagem do mundo conforme os encontros vividos: mural com a exposição real, sala preparada ou ainda fechada, objetos presentes no quarto e mensagens que usam o nome do gato escolhido. Nenhuma história não jogada aparece como concluída; um favor feito na semana8 tem retorno no mesmo encerramento ou epílogo, sem depender de uma semana9 inexistente.
+
 Compare os sprites em fundo claro/escuro e junto do elenco no motor. Consulte o relatório do pacote mais recente antes de testar: uma mudança apenas documental não atualiza um executável já extraído. Não há medição final de duração com jogadores nem validação externa recente do serviço remoto de chat.

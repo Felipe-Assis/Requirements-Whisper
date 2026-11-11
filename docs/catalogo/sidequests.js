@@ -133,6 +133,47 @@ $('#sq-favor-preview').addEventListener('click',()=>{
  favorPreviewTimer=setTimeout(()=>{notice.hidden=true;$('#sq-favor-feedback').textContent='Prévia encerrada: “'+favor.title+'”. Você pode simular novamente.';},4000);
 });
 
+let consequenceCatName='';
+function renderConsequencePreviews(){
+ const nara=$('#sq-nara-outcome').value;
+ const complete=nara!=='pendente';
+ const gift=$('#sq-nara-gift');
+ gift.disabled=!complete;
+ if(!complete)gift.checked=false;
+ const received=complete&&gift.checked;
+ $('#sq-nara-keepsake').hidden=!received;
+ $('#sq-nara-wall strong').textContent=nara==='tema'?'Janela às seis · Ilustrações e texto: Nara':nara==='processo'?'Da impressão torta à página · Nara':'Composição em revisão';
+ $('#sq-nara-result').textContent=complete
+  ? 'Retorno proposto: a placa acompanha a abertura por '+nara+'. '+(received?'Nara ofereceu o zine e você aceitou: uma cópia própria, que pode ficar no quarto.':'Nara oferece um zine. Você pode recusar o presente; a placa revisada e a conversa permanecem.')
+  : 'Rascunho guardado. Ainda não há aprovação, presente entregue ou placa final.';
+ $('#sq-nara-access').textContent=complete
+  ? 'Acesso proposto: combinar uma visita à mesa de oficina. Um teste de interface ainda exige versão disponível, consentimento, ação do jogador e registro do resultado; a ajuda não aprova o produto.'
+  : 'Abrir a prévia não reserva uma mesa nem executa um teste.';
+ const joice=$('#sq-joice-outcome').value;
+ const joiceGift=$('#sq-joice-gift');
+ joiceGift.disabled=joice==='pendente';
+ if(joice==='pendente')joiceGift.checked=false;
+ const joiceReceived=joice!=='pendente'&&joiceGift.checked;
+ $('#sq-joice-photo').hidden=joice!=='foto'||!joiceReceived;
+ $('#sq-joice-note').hidden=joice!=='bilhete'||!joiceReceived;
+ $('#sq-joice-world-caption').textContent=joiceReceived&&joice==='foto'
+  ? 'Foto escolhida e autorizada · lembrança proposta, sem publicação.'
+  : joiceReceived?'Bilhete em vez de retrato · todas as fotos foram descartadas.':joice==='pendente'?'Sem passeio, a mesa não recebe uma lembrança inventada.':'Presente não recebido · o passeio continua tendo acontecido.';
+ $('#sq-joice-result').textContent=joice==='pendente'
+  ? 'O convite continua pendente. Nenhuma foto ou bilhete foi recebido.'
+  : !joiceReceived?'Joice oferece '+(joice==='foto'?'uma moldura com cópia autorizada para uso privado':'um bilhete manuscrito')+'. Recusar preserva a lembrança do passeio, sem colocar um objeto na mesa.'
+  : (joice==='foto'?'Uma moldura com a foto autorizada pode ficar na mesa ou na mochila.':'O bilhete manuscrito pode ficar na mesa ou na mochila. Nenhuma foto descartada reaparece.')+' Na próxima semana, Joice pergunta onde ficou a lembrança. A entrega pode acontecer num encontro público.';
+ const garden=$('#sq-joice-garden').checked;
+ const bowl=$('#sq-joice-bowl');
+ bowl.disabled=!garden;
+ if(!garden)bowl.checked=false;
+ const name=consequenceCatName;
+ $('#sq-joice-cat-return').textContent=garden
+  ? (bowl.checked?'Semana posterior, entrega realizada: a tigela saiu da mochila e aparece no ponto de água cuidado pelo responsável. ':'Visita realizada, sem entrega: não há tigela atribuída à sua ajuda. ')+(name?'Joice retoma o apelido confirmado: “O '+name+' apareceu no jardim hoje.”':'Joice diz “o gato”; nenhum apelido foi escolhido por você.')
+  : 'Sem encontro no jardim, o retorno não pressupõe que vocês viram o gato.';
+}
+['#sq-nara-outcome','#sq-nara-gift','#sq-joice-outcome','#sq-joice-gift','#sq-joice-garden','#sq-joice-bowl'].forEach(selector=>$(selector).addEventListener('change',renderConsequencePreviews));
+
 const places=[
  {id:'biblioteca',number:1,name:'Biblioteca das Palmeiras',region:'Cidade Universitária',x:2190,y:405,copy:'Um lugar silencioso para estudo e devolutiva, perto da vida do campus. A prova pode começar na sala já existente; a biblioteca própria vem apenas se melhorar o roteiro.',budget:'Base atual: sala de estudo. Depois: fachada, mesa coletiva e mural.',flow:['Mapa da cidade','Entrada / mural','Mesa de estudo','Devolutiva e retorno'],links:[['prova','Prova de consulta']]},
  {id:'mercado',number:2,name:'Mercado das Oficinas',region:'Botafogo',x:1055,y:1195,copy:'Tecidos e pequenos consertos compartilham uma banca de ateliê. O concurso expande a mesma peça de Joice, respeitando o que ela já descobriu nas semanas 3 e 6.',budget:'Novo interior de banca/ateliê; prova de movimento no mesmo espaço.',flow:['Mapa da cidade','Entrada do mercado','Banca / ateliê','Peça apresentada ou mostra aberta'],links:[['concurso','Concurso de Joice']]},
@@ -206,7 +247,7 @@ function inspect(id){if(id==='pingo'){inspectPingo();return;}document.querySelec
  }}
 $('#sq-scene-tabs').innerHTML=Object.entries(scenes).map(([id,s])=>`<button type="button" data-scene="${id}" aria-pressed="false">${esc(s.name)}</button>`).join('');document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{selectScene(b.dataset.scene);feedback('Cenário de estudo selecionado. A mochila fictícia conserva seu estado até reiniciar.');}));$('#sq-demo-reset').addEventListener('click',()=>{state={scene:'galeria',pen:'bag',returned:false,cover:'não escolhida',request:'não iniciado',community:'social'};selectScene('galeria');feedback('Demonstração reiniciada. Caneta e bloco estão na mochila fictícia.');});selectScene('galeria');
 document.querySelectorAll('[data-edge-tone]').forEach(b=>b.addEventListener('click',()=>{$('#sq-edge-grid').dataset.tone=b.dataset.edgeTone;document.querySelectorAll('[data-edge-tone]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
-function setCatName(value){const name=value.trim().replace(/\s+/g,' ').slice(0,24);$('#sq-cat-heading').textContent=name?'Vocês propõem: '+name:'Um apelido para escolher juntos.';$('#sq-cat-result').textContent=name?'Joice experimenta chamar por '+name+'. Nesta prévia, vocês combinam esse apelido; ele não muda quem cuida do gato.':'Vocês ainda não escolheram um apelido nesta prévia.';$('#sq-cat-input').value=name;$('#sq-cat-input').removeAttribute('aria-invalid');$('#sq-cat-error').textContent='';document.querySelectorAll('[data-cat-name]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catName===name)));}
+function setCatName(value){const name=value.trim().replace(/\s+/g,' ').slice(0,24);consequenceCatName=name;$('#sq-cat-heading').textContent=name?'Vocês propõem: '+name:'Um apelido para escolher juntos.';$('#sq-cat-result').textContent=name?'Joice experimenta chamar por '+name+'. Nesta prévia, vocês combinam esse apelido; ele não muda quem cuida do gato.':'Vocês ainda não escolheram um apelido nesta prévia.';$('#sq-cat-input').value=name;$('#sq-cat-input').removeAttribute('aria-invalid');$('#sq-cat-error').textContent='';document.querySelectorAll('[data-cat-name]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catName===name)));renderConsequencePreviews();}
 function applyCatName(){if(!$('#sq-cat-input').value.trim()){$('#sq-cat-input').setAttribute('aria-invalid','true');$('#sq-cat-error').textContent='Escreva um apelido ou escolha uma sugestão. Você também pode deixar sem apelido.';$('#sq-cat-input').focus();return;}setCatName($('#sq-cat-input').value);}
-document.querySelectorAll('[data-cat-name]').forEach(b=>b.addEventListener('click',()=>setCatName(b.dataset.catName)));$('#sq-cat-apply').addEventListener('click',applyCatName);$('#sq-cat-input').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();applyCatName();}});$('#sq-cat-reset').addEventListener('click',()=>setCatName(''));
+document.querySelectorAll('[data-cat-name]').forEach(b=>b.addEventListener('click',()=>setCatName(b.dataset.catName)));$('#sq-cat-apply').addEventListener('click',applyCatName);$('#sq-cat-input').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();applyCatName();}});$('#sq-cat-reset').addEventListener('click',()=>setCatName(''));renderConsequencePreviews();
 })();

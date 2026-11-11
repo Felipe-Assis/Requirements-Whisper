@@ -119,3 +119,15 @@ O bilhete ganha “salada da Mari”; se ela não esteve presente, uma mensagem 
 Lia agora come uma fruta à mesa. Em A: **Lia:** “O macarrão ficou pra outro dia. Hoje eu não perdi a conversa.” Em B: **Colega:** “O segundo grupo veio. A gente guardou as cadeiras depois.” Só afirmar isso após o evento ficcional realmente ocorrer. Em C: **Lia:** “Sobrou pão. Não sobrou tudo pra mim.”
 
 Memória proposta guarda cardápio/turnos/contribuições confirmadas, presença real, tarefa aceita, saída no combinado e estado da panela. O bilhete e a disposição da mesa reaparecem. Sem participação, o retorno reconhece “você passou depois”; sem retorno, não marcar devolução. Não atribuir nota técnica, amizade punitiva ou produtividade a quem ficou mais tempo.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Continuação proposta, não implementada.** A participação fica concluída quando a refeição combinada acontece e a tarefa assumida é cumprida ou entregue a alguém que aceite continuar. Sair no horário combinado é válido. Panela levada para devolver mantém pendência própria até a entrega; comer junto não transfere sua propriedade.
+
+Lia oferece escrever a **receita do prato realmente servido**, com quantidade e substituições que funcionaram: **“Quer copiar? Anota que a salada já estava pronta, senão parece que fiz tudo em quinze minutos.”** A cópia aceita é documento próprio persistente, sem consumo ao ler. A receita não gera ingredientes nem comida. A comida da refeição é consumida na cena e não reaparece como item na mochila; não há recuperação de energia adicional ou porção infinita. Não tratar a panela do Colega como prêmio.
+
+No retorno, o bilhete registra as contribuições confirmadas, e Lia aparece sentada enquanto Guto guarda a tábua. Após o grupo concordar, o jogador pode aceitar participar da **prateleira comunitária da cozinha**, com nomes dos alimentos compartilhados e um espaço para sua próxima contribuição. Esse acordo abre a interação de planejar uma refeição naquele espaço já conhecido; não torna todos os potes utilizáveis, concede despensa infinita ou exige comida como taxa de amizade. Recusar mantém acesso residencial e conversas normais.
+
+No próximo bloco semanal disponível: **Lia:** “Você trouxe a receita? Eu escrevi ‘uma panela’ e esqueci de dizer qual tamanho.” **Colega:** “A minha voltou limpa. Hoje podemos usar a pequena.” A última fala só aparece após devolução real; se pendente: **“Antes de combinar outra, vamos acertar quando a minha volta?”** Quem veio só depois ou recusou o jantar pode ser convidado para outra refeição, sem receber crédito por esta.
+
+Estados propostos: `jantar_refeicao_realizada`, `jantar_tarefa_encerrada`, `jantar_receita_recebida`, `jantar_prateleira_acordo`, `jantar_panela_estado`. Na montagem final, receita no notebook, bilhete e cozinha refletem o que aconteceu. Compromisso tardio usa o bloco restante da semana 8 ou permanece explicitamente pendente no epílogo; não cria jantar noturno ou semana extra.

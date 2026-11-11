@@ -104,3 +104,13 @@ Registrar convite, catálogo/vitrine, manutenção escolhida, estados aprovados 
 Falas opcionais condicionadas a fatos vividos: Saúde, “Já encontrei uma palavra que cada pessoa entendia de um jeito”; Startup, “Já vi como um botão muda o que alguém espera acontecer”; Corporativo, “Já precisei separar pedido feito de pedido atendido”. Alternativa comum: “A foto me fez achar que eu podia levar a luminária hoje”. Sérgio responde em qualquer rota: “Então vamos acertar essa primeira impressão.” Não revelar nomes ou casos do estágio ainda não conhecidos.
 
 **Símbolo exclusivo:** etiqueta com furo circular e um curto cordão, terracota `#954A32` e papel `#FFF3DE`, contorno escuro; não usar cifrão. Rótulo alternativo: “Etiqueta — O catálogo que ficou grande demais”. Estados escritos ao lado, sem depender da cor. Arte: três objetos, etiquetas separadas, balcão com/sem luminária; Sérgio entretido, preocupado e satisfeito. O registro marca a revisão desta loja, sem equivaler a venda ou certificação.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** A revisão aprovada por Sérgio e a primeira atualização feita por ele no retorno encerram o favor. A loja ganha um **expositor de consulta**: no caminho catálogo, separa disponíveis e arquivo; no caminho vitrine, conserva as histórias e mostra os estados ao lado. O jogador volta e encontra a composição realmente escolhida, inclusive espaço vazio da luminária entregue.
+
+Sérgio entrega uma **folha dobrada com o catálogo final e suas anotações de reparo**, que pode ser aceita como objeto próprio. “Aqui tem minha letra. Na página eu me comportei.” Ela serve para comparar descrições e consultar o estado daquela revisão, sem fingir atualização automática do papel.
+
+Ele também oferece um horário na **bancada de pequenos reparos**, atrás do mesmo balcão: 30 minutos, −1 energia, mais viagem até a galeria; nenhuma segunda viagem interna. Com Sérgio presente, o jogador pode reforçar a capa do próprio bloco ou experimentar uma dobradiça numa peça de demonstração. Ferramentas ficam na bancada; materiais usados são consumidos nessa sessão, não geram estoque infinito. O bloco reforçado mantém sua identidade e ganha aparência diferente. A disponibilidade exige reserva; não concede desconto, renda nem conserto de qualquer objeto.
+
+Com `catalogo_atualizado_por_sergio`, o convite chega na semana seguinte, até a 8. Depois de `sergio_bancada_usada`, ele comenta numa visita posterior: “A capa aguentou a mochila?”. Sem sessão, pergunta pela folha; sem presente, apenas mostra o expositor. Recusar o favor deixa a loja acessível e suas mudanças sob responsabilidade de Sérgio, sem crédito, objeto ou reserva retroativos. Nenhuma dessas condições bloqueia o estágio.

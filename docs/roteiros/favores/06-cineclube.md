@@ -107,3 +107,15 @@ Após sessão presente, Celina pede permissão para uma foto de grupo. Recusar d
 Na saída, variante da rota: **César:** “A minha cadeira não rangeu. Vou passar a desconfiar quando tudo dá certo.” **Bia:** “Não apareceu geladeira. Gostei mesmo assim.” **Kauã:** “Descobri o braço da cadeira no final. Na próxima eu chego experiente.” Usar fala de cadeira somente se a sessão usou cadeiras individuais; na roda, César diz “Esse banco sobreviveu ao debate” e Kauã “Cadeira em círculo resolveu minha dúvida”.
 
 O cartaz do foyer muda para “12 minutos”, “sessão comentada autorizada” ou “roda realizada; longa a confirmar”. Memória proposta distingue descoberta, formato escolhido, autorização, presença, áudio consentido e filme adiado. Última imagem e créditos correspondem ao que ocorreu. Não transformar uma lembrança de bairro em evidência técnica do estágio.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Consequências futuras, não implementadas.** O favor conclui quando o formato acordado é realizado com a participação combinada do protagonista e Celina encerra as tarefas que ele assumiu. Na opção C, a roda pode concluir o favor; a exibição longa continua outro compromisso pendente. Receber notícia de uma sessão perdida não concede presença.
+
+Celina oferece um **cartão de participante do cineclube** e o **programa da sessão realizada**: **“Este fica com você. Se quiser voltar para ajudar, tem uma visita à cabine com horário marcado.”** Aceitos, são itens próprios persistentes, sem pagamento, mensalidade ou consumo a cada entrada. O cartão não promete vaga, filme disponível nem acesso livre. Recusá-lo preserva a possibilidade de frequentar sessões públicas. Áudio de Ademar só acompanha o programa se ele autorizou e o jogador escolheu guardar; a transcrição continua equivalente.
+
+O foyer conserva o cartaz final e os créditos efetivos. Uma visita de 20 minutos à **cabine de edição/projeção** só é agendada após convite aceito, autorização de Celina e uma janela livre; ela acompanha o jogador, e apenas materiais liberados por Rita aparecem. Não deixar o protagonista remontar o filme, acessar arquivos privados ou publicar uma versão por possuir o cartão.
+
+Na semana 7, se a visita aconteceu: **Celina:** “Guardei o programa que você ajudou a corrigir. Hoje vamos conferir a duração antes de acender o projetor.” Na opção C: **“Aqui está o cartaz da roda. A longa ainda está esperando autorização”**, se esse for o estado real. Se recusou a cabine, Ademar pode reencontrá-lo no foyer: **“Dessa vez eu vim para ouvir. Posso escolher uma cadeira?”** Se recusou o favor inteiro, Celina apresenta a programação sem agradecer ajuda inexistente.
+
+Estados propostos: `cine_formato_realizado`, `cine_tarefa_encerrada`, `cine_cartao_recebido`, `cine_programa_guardado`, `cine_cabine_reserva`, `cine_cabine_visitada`. No fechamento da semana 8, usar callback no foyer ou montagem do cartaz e programa já obtidos. Reserva sem janela permanece convite não realizado; nunca anunciar semana 9 nem transformar longa pendente em filme assistido.

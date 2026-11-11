@@ -113,3 +113,15 @@ Saúde usa recepção fictícia: quatro pedidos aguardando, um atendido; pergunt
 Falta: **Helena, mensagem:** “Não te vi na avaliação. Se quiser continuar, tenho uma reposição; me diga quando consegue olhar a agenda.” Sem insinuação de desinteresse. Recusar reposição encerra participação sem bloquear campanha.
 
 Guardar no save convite, compromisso, preparação, materiais, respostas, rascunho/entrega, devolutiva lida, revisão e nota própria da optativa. Memória visual é a folha com marcas realmente recebidas. Se o molde foi usado: **Joice, mensagem:** “A manga passou?” **Você:** “A manga ficou no rascunho.” **Joice:** “Uma carreira acadêmica curta, mas bonita.” Sem esse ramo: “Você já recebeu a folha de volta?” Abrir a folha não repete prova nem lança uma segunda nota.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Consequências propostas, ainda não implementadas.** A conclusão exige prova entregue e devolutiva recebida; estudar, aceitar o convite ou salvar rascunho não equivale a terminar. Revisar é opcional e mantém seu estado próprio. A nota, inclusive baixa, não bloqueia campanha, amizade ou sala de estudo.
+
+Na devolutiva, a **folha corrigida** passa a ser um documento próprio persistente: resposta original e anotações ficam preservadas, com revisão posterior ao lado. **Helena:** “Pode levar. Se você mudar de ideia sobre a resposta, quero conseguir ver o caminho.” Não é consumível, certificado de aprovação nem objeto a devolver. Rascunho incompleto continua identificado como rascunho.
+
+A optativa abre uma janela de reserva acompanhada na **sala de estudo já existente**, sem criar um edifício ou tirar o acesso público anterior. Helena oferece o horário após a devolutiva, independentemente da nota: **“Tenho meia hora para rever um caso com quem quiser. Você prefere reservar ou ficar só com a folha?”** Só uma confirmação de agenda ocupa a mesa; não nasce reserva ao abrir o notebook. A marca de reserva aparece na porta e a mesa recebe a folha de quem comparecer, sem expor sua nota no mural.
+
+Na semana 6, se houve reserva e presença: **Helena:** “Você tinha escrito ‘às seis’. Trouxe aquele exemplo para conferir de onde veio o horário?” A cena usa a resposta real; quem apontou a ambiguidade ou explicitou hipótese recebe a pergunta correspondente. Sem reserva: **Joice:** “Você guardou a folha?” **Você:** “Guardei. Ainda tem uma pergunta minha nela.” Se não houve entrega, Helena oferece reposição, sem folha corrigida nem conclusão inventada.
+
+Estados propostos: `prova_entregue`, `prova_devolutiva_recebida`, `prova_folha_guardada`, `prova_reserva_confirmada`, `prova_revisao_realizada`. A folha pode aparecer na mesa do quarto, caso o jogador escolha deixá-la ali. Se a devolutiva cair na semana 8, usar encontro no bloco restante ou epílogo com a folha efetivamente recebida; não anunciar uma aula futura inexistente.

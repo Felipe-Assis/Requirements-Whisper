@@ -114,3 +114,13 @@ Colega conhecido comenta quadro realmente escolhido: César — “A cadeira vir
 ## Memória e consequência
 
 Guardar convite, encontros realizados, quadros fotografados, exclusão da pessoa, ordem, legendas, autoria, permissões, destino e retirada eventual. Consentimento de um retrato nunca é herdado de outro favor. O artefato visual são as três fotos ordenadas; a consequência é mural/álbum/lembrança textual coerente com a escolha. Após prazo perdido, álbum privado ou exposição futura, sem participação retroativa. Save/load preserva a série; abrir a memória não fotografa de novo. Nada desbloqueia uma entrega técnica do estágio.
+
+## Recompensas e continuidade — revisão 11/11
+
+**Proposta, ainda não implementada.** Concluir exige os dois passeios e confirmar o destino da série, inclusive álbum privado ou descarte; ganhar o concurso não é condição. Na devolutiva da semana 7, a organização oferece um **suporte de papel para três fotos**, que passa a pertencer ao protagonista se aceito. No mural, sustenta a composição autorizada até a retirada combinada; depois pode decorar o quarto. No álbum privado, fica no quarto desde o início. Se houve descarte, o suporte permanece vazio, disponível para desenhos próprios; nenhuma imagem reaparece.
+
+**Joice**, testando a dobra: “Fica em pé. Já está mais organizado que a gente na primeira foto.”
+
+A conclusão também rende convite para uma **oficina de enquadramento na sala de estudo**, na semana 8: 30 minutos, −1 energia e viagem separada. Reserva confirmada permite usar uma câmera do campus durante a oficina, escolhendo enquadramento e comparando duas imagens. A câmera é empréstimo registrado na entrada, devolvido antes da saída; não vira presente. Recusar ou perder esse encontro não retira a série nem o suporte.
+
+Na semana 8, `campus_serie_exposta` permite Joice apontar a montagem real: “Agora eu reconheço a nossa ordem de longe”. Com `campus_serie_privada`, ela pede para rever no celular; com `campus_serie_descartada`, comenta o banco, sem imagem. `campus_suporte_recebido` e `campus_camera_emprestada` são fatos distintos, sem duplicação ao reler. Se o favor foi recusado, o mural traz outras séries e nenhuma fala atribui autoria ao jogador. A campanha segue sem oficina; conclusão tardia deixa o convite pendente até uma janela válida.

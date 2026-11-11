@@ -14,7 +14,7 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="masthead">
   <a class="wordmark" href="integral.html"><img class="brand-icon" src="../../game/gui/window_icon.png" alt="" width="54" height="54"><span>THE REQUIREMENTS<br><strong>WHISPERER</strong></span></a>
-  <div><span class="edition">Caderno de roteiros · 10 de novembro de 2026</span><span>14 roteiros escritos · histórias ainda não jogáveis</span></div>
+  <div><span class="edition">Caderno de roteiros · 11 de novembro de 2026</span><span>14 roteiros escritos · histórias ainda não jogáveis</span></div>
   <a class="quiet-link" href="integral.html">Voltar ao atlas integral</a>
 </header>
 <div class="page-layout">
@@ -23,6 +23,8 @@
   <a href="#inicio">Direção e prioridades</a>
   <a href="#roteiros-completos">Ler os 14 roteiros</a>
   <a href="#aviso-favor">Prévia de favor aceito</a>
+  <a href="#recompensas">O que cada favor deixa</a>
+  <a href="#previas-consequencias">Comparar dois retornos</a>
   <a href="#mapa-proposto">Onde a cidade cresce</a>
   <a href="#elenco-proposto">Pessoas e figurinos</a>
   <a href="estilo-elenco.html">Comparar o estilo do elenco ↗</a>
@@ -83,6 +85,74 @@
   <div class="sq-notification-stage" aria-label="Área de prévia da notificação"><p class="sq-notification-caption">Prévia da notificação · fora do jogo</p><div class="sq-favor-notice" id="sq-favor-notice" hidden><img id="sq-favor-icon" src="../../game/gui/favores/mostra.svg" alt="Três cartões sobrepostos" width="64" height="64"><div><strong>Favor aceito</strong><p id="sq-favor-title">Mostra dos três minutos</p><span>Consulte em Mochila → Notebook → Favores</span></div></div></div>
   <p class="sq-notification-feedback" id="sq-favor-feedback" role="status" aria-live="polite">Escolha um favor e acione a simulação. O aviso aparece por quatro segundos.</p>
   <p class="small">No jogo, o aceite integrado é “Oferecer ajuda para anotar os movimentos”, na conversa de Joice da semana 3. Aceitar não conclui a história. O som do aviso segue as preferências do jogo; esta página permanece silenciosa.</p>
+</section>
+
+<section id="recompensas">
+  <div class="section-heading"><p class="eyebrow">Consequências propostas · 14 roteiros</p><h2>O favor termina.<br>A cidade lembra.</h2><p>Um objeto que pode ficar no quarto, uma placa diferente, uma sala reservada para outra ocasião. A mudança acompanha o que aconteceu e a pessoa que participou; receber um presente continua sendo uma escolha.</p></div>
+  <aside class="notice"><strong>Aceite implementado não é recompensa desbloqueada.</strong><p>Hoje há o aceite inicial de Joice e a consulta no notebook. Todas as conclusões, entregas, mudanças de cenário e aberturas de acesso desta matriz são propostas dos roteiros, ainda pendentes de implementação.</p></aside>
+  <p>Presente próprio permanece com quem o aceitou. Empréstimo tem dono e prazo; devolução não é prêmio. Consumível só muda quando usado, sem reposição por reler a cena. A mesma entrega acontece uma vez: revisitar, carregar um save ou reabrir o notebook não deve duplicar objetos.</p>
+  <p>Rascunho, pedido pendente e promessa de outra data não comprovam conclusão ou presença. Acesso extra exige agenda e consentimento; nenhum favor bloqueia a campanha principal ou aprova automaticamente o projeto do estágio.</p>
+  <p class="small" id="sq-rewards-help">A tabela pode ser rolada na horizontal. Cada título leva ao roteiro com condições completas. Retornos tardios usam um bloco válido até a semana 8 ou a lembrança do epílogo; não criam uma semana 9.</p>
+  <div class="table-wrap sq-rewards-scroll" tabindex="0" role="region" aria-label="Matriz de consequências propostas dos 14 favores" aria-describedby="sq-rewards-help">
+    <table class="source-table sq-rewards-table"><caption>O que precisa acontecer antes de cada consequência aparecer</caption>
+      <thead><tr><th scope="col">Favor</th><th scope="col">Prova de conclusão</th><th scope="col">Objeto e posse</th><th scope="col">Mudança visível</th><th scope="col">Acesso opcional</th><th scope="col">Referência futura</th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><a href="../roteiros/favores/01-mostra.md">Mostra dos três minutos</a><small>Proposta · ainda não implementada</small></th><td>Contribuição na apresentação ou montagem confirmada por Helena.</td><td>Três cartões próprios; passe para bastidores só se oferecido e aceito.</td><td>Mural conserva a composição e os créditos reais.</td><td>Bastidores com convite, reserva e presença de Helena.</td><td>Semana 6: Helena pergunta pelos três cartões.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/02-prova.md">Prova de consulta</a><small>Proposta · ainda não implementada</small></th><td>Avaliação entregue e devolutiva recebida, independentemente da nota.</td><td>Folha corrigida própria, consultável; não equivale a nota do estágio.</td><td>Folha no quarto; mesa reservada na sala já existente.</td><td>Reserva explícita de 30 minutos para estudar; sem ocupar mesa alheia.</td><td>Semana 6: Helena retoma a resposta original.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/03-concurso-joice.md">Bonita quando se move</a><small>Proposta · ainda não implementada</small></th><td>Observação entregue e retorno após apresentação realmente ocorrida. O aceite atual da semana 3 não basta.</td><td>Amostra do tecido final com cópia do recorte, se aceita; a peça continua de Joice.</td><td>Canto de criação reúne desenho antigo, novo e modalidade apresentada.</td><td>Ateliê compartilhado só com convite, autorização e reserva.</td><td>Semana 8: Joice comenta a dobra da amostra; sem presente, mostra a própria.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/04-feira.md">Feira das coisas que ainda servem</a><small>Proposta · ainda não implementada</small></th><td>Visita e escolha realizadas; devolução de empréstimo continua separada.</td><td>Caixa ou porta-retrato restaurado por troca confirmada; luminária emprestada. Câmera é exposição.</td><td>Objeto escolhido no quarto; sem objeto, desenho ou receita.</td><td>Nenhuma sala nova. Retorno à mesa da feira respeita a janela.</td><td>Semana 8: Nair pergunta pelo apoio ou pela divisória conforme o objeto.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/05-jantar.md">Jantar para sete, panelas para três</a><small>Proposta · ainda não implementada</small></th><td>Refeição realizada e tarefa concluída ou entregue a alguém que aceitou.</td><td>Receita própria. Panela emprestada deve voltar; comida consumida em cena não vira item.</td><td>Bilhete reconhece contribuições; cozinha e mesa refletem o acordo.</td><td>Uso combinado da prateleira comunitária existente, sem potes privados.</td><td>Próximo bloco: Lia lembra a receita e o tamanho da panela.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/06-cineclube.md">O filme que termina antes da hora</a><small>Proposta · ainda não implementada</small></th><td>Sessão ou roda acordada realizada e tarefa encerrada; filme longo pode seguir pendente.</td><td>Cartão de participante e programa próprios, se recebidos.</td><td>Cartaz e última imagem correspondem ao formato realmente realizado.</td><td>Visita à cabine agendada e autorizada por Celina.</td><td>Semana 7: Celina confere a duração antes da próxima sessão.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/07-varal-chuva.md">O varal depois da chuva</a><small>Proposta · ainda não implementada</small></th><td>Montagem daquele dia confirmada; rodízio ou segunda etapa ainda futura não são dados como cumpridos.</td><td>Impressão oferecida pela autora e aceita pelo jogador.</td><td>Varal conforme o acordo; impressão na parede privada, ou mural só com autorizações.</td><td>Nenhuma sala nova. Expor no mural exige Iara e responsável pelo espaço.</td><td>Semana seguinte: Iara pergunta pelo destino da impressão.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/08-campus-avesso.md">Campus pelo avesso</a><small>Proposta · ainda não implementada</small></th><td>Dois passeios realizados e destino final das imagens decidido.</td><td>Suporte para três fotos próprio, se aceito. Câmera só emprestada durante oficina.</td><td>Série no mural ou quarto; descarte não produz exposição.</td><td>Oficina na semana 8: 30 minutos, −1 energia, reserva e empréstimo com devolução.</td><td>Semana 8: comentário sobre o destino real da série; sem imagens, lembrar o passeio.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/09-foto-joice.md">Uma foto só minha</a><small>Proposta · ainda não implementada</small></th><td>Passeio feito e Joice confirma guardar ou descartar as imagens.</td><td>Moldura com cópia autorizada para impressão privada, ou bilhete; presente recusável. Tigela do jardim é empréstimo separado.</td><td>Lembrança na mesa ou mochila. Tigela só no ponto de água após entrega ao cuidador.</td><td>Encontro público para entrega; jardim exige convite e presença, mesmo sem foto ou presente.</td><td>Retorno entre semanas 5–8; depois Joice pergunta onde ficou. Jardim retoma apelido confirmado ou “o gato”.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/10-portfolio.md">Uma vitrine, duas histórias</a><small>Proposta · ainda não implementada</small></th><td>Nara aprova e recebe a revisão; rascunho não é entrega.</td><td>Zine físico autografado próprio, se aceito; o presente não amplia a amostra pública.</td><td>Placa e abertura da exposição seguem a escolha e legenda aprovadas.</td><td>Mesa de artistas: 30 minutos, −1 energia e reserva; dobra ou teste consentido de interface já disponível.</td><td>Semana seguinte até a 8: oficina oferecida. Depois da visita, Nara pergunta se a entrada da tela mudou de verdade.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/11-catalogo.md">O catálogo que ficou grande demais</a><small>Proposta · ainda não implementada</small></th><td>Revisão aprovada e primeira atualização feita por Sérgio.</td><td>Folha anotada própria. Ferramentas da bancada ficam lá; materiais usados são consumidos.</td><td>Expositor conforme opção; bloco próprio pode sair reforçado da atividade.</td><td>Bancada de reparo reservada: 30 minutos, −1 energia, com Sérgio.</td><td>Retorno em bloco posterior até a 8: Sérgio retoma a atualização ou o reparo realmente feito.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/12-academia.md">Tem lugar para mim nessa aula?</a><small>Proposta · ainda não implementada</small></th><td>Fluxo aprovado e quadro conferido com a página; pedido pendente não confirma vaga.</td><td>Cartão próprio; carimbo só após presença real.</td><td>Quadro e página coerentes; cartão distingue convite, confirmação e visita.</td><td>Apresentação no estúdio: 30 minutos, −1 energia, reserva confirmada.</td><td>Semana posterior até a 8: Malu retoma a visita ou o convite ainda não usado.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/13-voluntariado.md">Sábado não tem gente infinita</a><small>Proposta · ainda não implementada</small></th><td>Calendário revisado e devolutiva recebida, mesmo se a oficina foi adiada.</td><td>Chave emprestada para a sessão, retirada e devolvida. Caderno próprio só se produzido.</td><td>Sala mostra arranjo real; quadro diferencia confirmado, pendente e adiado.</td><td>Sala reservada: 45 minutos, −1 energia; fazer caderno ou obter feedback consentido, sem aplicar correções automaticamente.</td><td>Próxima semana até a 8: reserva e sessão, se aceitas; Aline lembra o que de fato aconteceu.</td></tr>
+      <tr><th scope="row"><a href="../roteiros/favores/14-animais.md">Conhecer antes de levar</a><small>Proposta · ainda não implementada</small></th><td>Página aprovada e devolutiva recebida; não exige adoção.</td><td>Caderno de campo próprio, se aceito. Guia fica sob responsabilidade de Bento; animais não são prêmios.</td><td>Cartaz registra a pergunta respondida, sem inventar adotante.</td><td>Passeio de 20 minutos, −1 energia, acompanhado por Bento e somente se Pingo puder.</td><td>Retorno posterior até a 8: Bento comenta passeio realizado ou pausa respeitada; sem atribuir adoção de Jujuba.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source-links"><a href="../design/recompensas-favores.md">Regras de posse, conclusão e continuidade</a><a href="#previas-consequencias">Comparar Nara e Joice nas prévias abaixo</a></p>
+</section>
+
+<section id="previas-consequencias">
+  <div class="section-heading"><p class="eyebrow">Duas prévias documentais · recompensas ainda não implementadas</p><h2>Voltar e encontrar<br>algo diferente.</h2><p>Compare uma decisão pendente com um resultado combinado. Estas cenas usam arte de referência e mudam somente nesta página; não concluem favores nem entregam objetos na partida.</p></div>
+  <div class="document-grid sq-outcome-grid">
+    <article class="document" aria-labelledby="sq-nara-outcome-heading">
+      <p class="eyebrow">Nara · portfólio e galeria</p><h3 id="sq-nara-outcome-heading">Uma obra na parede.<br>Um zine para levar.</h3>
+      <label class="sq-outcome-control" for="sq-nara-outcome">Comparar resultado proposto<select id="sq-nara-outcome"><option value="pendente">Rascunho ainda não aprovado</option><option value="tema">Revisão aprovada — abertura por tema</option><option value="processo">Revisão aprovada — abertura por processo</option></select></label>
+      <figure class="sq-outcome-world">
+        <img class="sq-outcome-background" src="../arte/sidequests/cenarios/galeria.png" alt="Estudo existente da Galeria Estação, usado como referência para o retorno" width="1536" height="1024" loading="lazy">
+        <img class="sq-outcome-person" src="../arte/sidequests/npcs/nara.png" alt="Nara, autora do portfólio" width="512" height="768" loading="lazy">
+        <div class="sq-wall-note" id="sq-nara-wall"><span>Placa da exposição</span><strong>Composição em revisão</strong></div>
+        <figcaption>Montagem documental · a placa acompanha a decisão de Nara.</figcaption>
+      </figure>
+      <label class="sq-outcome-check"><input type="checkbox" id="sq-nara-gift" disabled> Simular aceite do zine oferecido por Nara</label>
+      <div class="sq-keepsake" id="sq-nara-keepsake" hidden><img src="../../game/gui/favores/portfolio.svg" alt="Duas páginas abertas de um zine" width="60" height="60"><div><strong>As casas acordadas</strong><span>Zine físico autografado · um presente próprio</span><p>“Pra reler sem pressa. — Nara”</p></div></div>
+      <p class="sq-outcome-result" id="sq-nara-result" role="status" aria-live="polite">Rascunho guardado. Ainda não há aprovação, presente entregue ou placa final.</p>
+      <p class="small" id="sq-nara-access">Abrir a prévia não reserva uma mesa nem executa um teste.</p>
+      <p class="source-links"><a href="../roteiros/favores/10-portfolio.md">Condições no roteiro de Nara</a><a href="#cenas-propostas">Experimentar o empréstimo da caneta</a></p>
+    </article>
+    <article class="document" aria-labelledby="sq-joice-outcome-heading">
+      <p class="eyebrow">Joice · lembrança de um passeio</p><h3 id="sq-joice-outcome-heading">Uma foto escolhida.<br>Ou uma tarde lembrada.</h3>
+      <label class="sq-outcome-control" for="sq-joice-outcome">Comparar resultado proposto<select id="sq-joice-outcome"><option value="pendente">Passeio ainda não realizado</option><option value="foto">Foto autorizada para impressão</option><option value="bilhete">Fotos descartadas · bilhete</option></select></label>
+      <figure class="sq-outcome-world sq-joice-world">
+        <img class="sq-outcome-background" src="../../game/images/evolucao/campus/campus_mesa.png" alt="Mesa do campus existente, referência para uma lembrança recebida sem visitar a casa de Joice" width="1672" height="941" loading="lazy">
+        <div class="sq-photo-keepsake" id="sq-joice-photo" hidden><img src="../arte/sidequests/joice/casual-preto.png" alt="Estudo existente de Joice; referência visual, não a fotografia final do favor" width="512" height="768" loading="lazy"><span>Estudo do retrato · foto final a produzir</span></div>
+        <div class="sq-written-keepsake" id="sq-joice-note" hidden><strong>A tarde valeu.</strong><p>“Obrigada pela tarde. Gostei de não precisar mostrar trabalho.”</p><span>Bilhete proposto · nenhuma imagem guardada</span></div>
+        <figcaption id="sq-joice-world-caption">Sem passeio, a mesa não recebe uma lembrança inventada.</figcaption>
+      </figure>
+      <label class="sq-outcome-check"><input type="checkbox" id="sq-joice-gift" disabled> Simular aceite da lembrança oferecida por Joice</label>
+      <p class="sq-outcome-result" id="sq-joice-result" role="status" aria-live="polite">O convite continua pendente. Nenhuma foto ou bilhete foi recebido.</p>
+      <label class="sq-outcome-check"><input type="checkbox" id="sq-joice-garden"> Comparar também um encontro realizado no jardim</label>
+      <label class="sq-outcome-check"><input type="checkbox" id="sq-joice-bowl" disabled> Simular entrega da tigela emprestada ao cuidador</label>
+      <p class="small" id="sq-joice-cat-return" aria-live="polite">Sem encontro no jardim, o retorno não pressupõe que vocês viram o gato.</p>
+      <p class="source-links"><a href="#gato-joice">Escolher ou retirar um apelido na prévia existente</a><a href="../roteiros/favores/09-foto-joice.md">Condições no roteiro de Joice</a></p>
+    </article>
+  </div>
+  <p class="small">O zine continua sendo de Nara até a oferta e o aceite do presente. Uma foto exige a escolha e a autorização de Joice. Repetir a seleção acima só compara a mesma consequência; não acumula cópias. Um apelido não muda quem cuida do gato.</p>
 </section>
 
 <section id="mapa-proposto">
