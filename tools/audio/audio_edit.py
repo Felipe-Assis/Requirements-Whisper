@@ -73,7 +73,7 @@ def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
 def prepare_music_loop(audio, sample_rate, bpm):
     bar_samples = round(sample_rate * 240 / bpm)
     bars = len(audio) // bar_samples
-    if bars < 3:
+    if bars < 4:
         raise ValueError("Música curta demais para a emenda em compassos")
     return prepare_loop(audio[:bars * bar_samples], sample_rate,
                         crossfade_seconds=bar_samples / sample_rate)

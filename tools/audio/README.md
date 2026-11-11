@@ -64,4 +64,6 @@ O Base não recebe `instruct` emocional. Cada reação é uma proposta de interp
 
 Se o processo encerrar, preserve os arquivos completos e repita o comando. A exportação OGG usa blocos curtos para evitar stack overflow observado na libsndfile do Windows. O ACE-Step também teve uma interrupção nativa durante offload depois de várias trilhas; preserve o log, rode em processo novo e não instale dependências por tentativa. O cache de progresso do ACE-Step fica no repositório do sintetizador, fora do jogo.
 
+A masterização valida os arquivos em staging antes da troca e registra a operação em `.mastering` na pasta de produção. Se houver interrupção entre a troca e o metadado, a próxima execução conclui a operação. Preserve o journal e os stagings até a recuperação. Um arquivo alterado fora da produção interrompe essa recuperação. Para bancos vocais, trocar a referência escolhida torna as tomadas da referência anterior pendentes de geração; o hash da referência faz parte da conferência de retomada.
+
 `verificacao.json` informa contagem gerada e prevista e falhas técnicas. Não comprova que a fala corresponde ao texto, que um ruído representa o objeto correto, que a emenda musical é boa ou que um gatilho do jogo funciona. Esses pontos são conferidos na audição e, após aprovação, no motor. Nenhum serviço precisa rodar durante o jogo.

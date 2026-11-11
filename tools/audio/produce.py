@@ -33,6 +33,19 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
+def job_is_complete(root, job):
+    meta = root / "metadata" / (job["id"] + ".json")
+    dest = root / job["path"]
+    if not meta.exists() or not dest.exists():
+        return False
+    old = json.loads(meta.read_text(encoding="utf-8"))
+    if old.get("sha256") != digest(dest):
+        return False
+    if job['kind'] in {'voice_base', 'vocalization'}:
+        return bool(job.get('reference_sha256')) and old.get('reference_sha256') == job['reference_sha256']
+    return True
+
+
 def run(args):
     producer_hash = digest(Path(__file__))
     editor_hash = digest(Path(__file__).with_name("audio_edit.py"))
@@ -45,12 +58,8 @@ def run(args):
     jobs = [j for j in plan["jobs"] if j["kind"] == args.kind and (not chars or j.get("character") in chars)]
     pending = []
     for job in jobs:
-        meta = root / "metadata" / (job["id"] + ".json")
-        dest = root / job["path"]
-        if meta.exists() and dest.exists():
-            old = json.loads(meta.read_text(encoding="utf-8"))
-            if old.get("sha256") == digest(dest):
-                continue
+        if job_is_complete(root, job):
+            continue
         pending.append(job)
     if args.limit:
         pending = pending[:args.limit]
