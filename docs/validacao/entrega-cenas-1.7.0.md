@@ -9,6 +9,7 @@ Os quatro fundos ativos são consultório dia/noite e quarto manhã/noite. Origi
 ## Evidências
 
 - Suíte Python completa: 316 testes executados, sem falhas, um pulado por exigir execução opt-in com arte final. Depois da última correção de limpeza, 42 testes focados passaram, um deles pulado pelo mesmo motivo; o modo com arte final foi executado pelo integrador.
+- O primeiro build detectou `init 1000` na instrumentação dos gestos, fora do intervalo aceito. A prioridade foi corrigida para 999, mantendo a ordem posterior a `autopiloto.rpy` pela ordenação dos arquivos. O lint do distribuidor passou e o lint com `RW_GF_MAPA=conversar:0` também passou, conferindo a inicialização da estratégia opcional. Os relatos anteriores de lint não substituem esta conferência do distribuidor.
 - SDK Ren'Py 8.5.3: lint limpo; quarto 3, exploração 13, integração de interiores 36, objetos 12, histórias dos favores 13, CGs 10, ganchos 25, percursos finais com CGs 3, capturas de CGs 38 e ponta a ponta 8 casos aprovados. Capturas adicionais dos quatro fundos: 18 casos e 30 asserções aprovados.
 - Navegação: 52 casos SDK; avisos e objetos: 10 casos SDK, incluindo pausa e retomada da fila. Cinco hotspots de portas foram mantidos; 13 atalhos genéricos receberam apresentação explícita. Destinos, horários e custos preservados.
 - Gestos: inventário de 77 pares personagem/roupa com arquivos usados em jornadas naturais; teste específico e captura confirmam que o positivo do passeio de Joice aparece após a CG. Isso não prova todas as combinações de escolhas.
@@ -31,4 +32,12 @@ As quatro folhas finais do motor estão preservadas em `docs/catalogo/capturas-c
 
 ## Pacote e commits
 
-Build Windows e conferência do ZIP pendentes enquanto este documento é preparado. Registrar caminho, SHA-256 e commits após concluir a geração. Não há push remoto nesta entrega.
+Commits de implementação na main local: `6b3ded6` (cenas, figurinos e interiores) e `6abab77` (prioridade dos testes). Documentação e inventário final recebem commit posterior. Não há push remoto nesta entrega.
+
+Pacote: `X:/dev-tmp/requirements-whisper/entregas/1.7.0-cenas/TheRequirementsWhisperer-1.7.0-cenas-win.zip`.
+
+SHA-256: `8b1842744fc2903bf989439de3ce50327681f667bc32772fdad2bc027c956b73`.
+
+Executável extraído: `X:/dev-tmp/requirements-whisper/entregas/1.7.0-cenas/TheRequirementsWhisperer-1.7.0-cenas-win/TheRequirementsWhisperer.exe`.
+
+O distribuidor terminou com sucesso. A conferência comparou 2.172 arquivos de `game/` com o checkout: nenhuma diferença. Os únicos arquivos adicionais do motor foram `game/cache/build_info.json` e `game/script_version.txt`. O ZIP foi extraído após verificar que todos os caminhos permanecem dentro da pasta de entrega. Relatório e hash ficam ao lado do pacote (`conferencia.json` e `.sha256`). Os temporários do build foram removidos pelo próprio script; nenhuma imagem, container ou volume Docker foi criado.
