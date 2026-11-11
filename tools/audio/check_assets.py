@@ -65,6 +65,7 @@ report = {"generated": dict(counts), "expected": dict(expected), "errors": error
 (root / "verificacao.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 by_id = {m["job"]["id"]: m for m in records}
 lines = ["# Audição da produção", "", "Arquivos gerados e tecnicamente conferidos não são aprovação artística nem integração no jogo.", "",
+         "[Pares de timbre para comparar](CONTRASTE-VOZES.md) · [Conferência final e origem](provenance/conferencia-final.json)", "",
          "## Candidatos de voz", "", "Compare A e B da mesma pessoa; depois compare pessoas diferentes. Responda com nome + A/B, ou peça outra tentativa. Uma referência é mantida por personagem.", "",
          "| Pessoa | A | B |", "| --- | --- | --- |"]
 for voice in plan["voices"]:

@@ -1,6 +1,6 @@
 # Elenco vocal — identidade, interjeições e poucas palavras
 
-11/11/2026. Complementa a [direção geral](audio-direcao.md) e o [inventário de áudio](audio-inventario.md). Os timbres e interpretações abaixo são **propostas para audição**. O primeiro lote de 12 candidatos foi entregue; o autor escolheu seis referências, registradas em [audio-casting-escolhas.json](audio-casting-escolhas.json). Isso não aprova automaticamente as interjeições nem integra o elenco ao jogo.
+11/11/2026. Complementa a [direção geral](audio-direcao.md) e o [inventário de áudio](audio-inventario.md). Foram gerados 118 candidatos A/B para as 59 pessoas destas fichas. O autor escolheu seis referências, registradas em [audio-casting-escolhas.json](audio-casting-escolhas.json); com elas foram produzidas 96 palavras/interjeições e 24 risadas/suspiros. As demais identidades continuam como propostas para audição. Isso não aprova automaticamente as reações nem integra o elenco ao jogo.
 
 ## Fontes e estado
 
@@ -133,4 +133,4 @@ Guardar uma pasta por ID, não por nome exibido: `referencias/vozes/<id>/base_ne
 
 Aceite de cada identidade: reconhecer a pessoa em “hum/uhum/ah” sem olhar o retrato; diferenciar os pares próximos com volume equivalente; manter timbre entre palavra, risada e suspiro; PT-BR compreensível; ausência de música, ruído, cortes e silêncio inicial excessivo; interpretação compatível com a fala escrita. Se uma risada entre motores não combinar, ela não passa. Testar depois em cena, com música/ambiente, avanço rápido, histórico, skip, save/load e voz desligada.
 
-Nenhum banco vocal de personagem foi produzido nesta revisão documental. As amostras genéricas já existentes em `X:\audio-local\amostras` continuam sendo referências do funcionamento das ferramentas, não casting final.
+Os arquivos estão em `X:\audio-local\producao\requirements-whisper-20261111`, com índice `AUDICAO.md`. As seis referências escolhidas têm cópias idênticas em `referencias/vozes/<id>/base_neutra.wav`; suas reações ficam em `entrega/voice/<id>`. `CONTRASTE-VOZES.md` destaca pares para escuta lado a lado, usando comparação auxiliar em CPU, sem aprovação automática. As amostras genéricas em `X:\audio-local\amostras` continuam como testes das ferramentas.
