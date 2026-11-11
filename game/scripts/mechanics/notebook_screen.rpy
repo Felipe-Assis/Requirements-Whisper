@@ -1,10 +1,11 @@
 # notebook_screen.rpy
 # -------------------------------
-# NOTEBOOK: registros da rota atual
+# NOTEBOOK: registros, documentos, mensagens e lembranças da partida
 # -------------------------------
-# Aberto pelo tile "notebook" da Mochila. Lista os 8 registros da rota com o
+# Aberto pelo tile "notebook" da Mochila. Lista os registros da rota com o
 # estado escrito ("registrado" / "pendente"), não só pela cor. Dados e
 # registrar() em logic/learning.rpy; textos em ROUTES[rota]["records"].
+# Conquistas e Favores são consultas: abrir a aba não concede nem aceita nada.
 #
 # A Mochila abre por ShowMenu (contexto de menu): ali, fechar = Return(), que
 # encerra o menu. Fora dele (Show direto, testes), fechar = Hide.
@@ -118,7 +119,7 @@ screen notebook_registros():
 
             hbox:
                 xfill True
-                text _("Notebook · projeto") style "nb_titulo" yalign 0.5
+                text _("Notebook") style "nb_titulo" yalign 0.5
                 textbutton _("Fechar (Esc ou N)"):
                     style "nb_botao"
                     xalign 1.0
@@ -130,33 +131,53 @@ screen notebook_registros():
                 style "nb_texto"
                 id "notebook_progresso"
 
-            hbox:
+            vbox:
                 spacing 12
-                textbutton _("Agenda"):
-                    style "nb_botao"
-                    id "notebook_agenda"
-                    sensitive projeto_escolhido
-                    action Show("agenda_semanal")
-                textbutton _("Registros"):
-                    style "nb_botao"
-                    id "notebook_aba_registros"
-                    selected aba == "registros"
-                    action [SetScreenVariable("aba", "registros"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
-                textbutton _("Documentos"):
-                    style "nb_botao"
-                    id "notebook_aba_documentos"
-                    selected aba == "documentos"
-                    action [SetScreenVariable("aba", "documentos"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
-                textbutton _("Mensagens · [nao_lidas] não lidas"):
-                    style "nb_botao"
-                    id "notebook_aba_mensagens"
-                    selected aba == "mensagens"
-                    action [SetScreenVariable("aba", "mensagens"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                hbox:
+                    spacing 12
+                    textbutton _("Registros"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_aba_registros"
+                        selected aba == "registros"
+                        action [SetScreenVariable("aba", "registros"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                    textbutton _("Documentos"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_aba_documentos"
+                        selected aba == "documentos"
+                        action [SetScreenVariable("aba", "documentos"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                    textbutton _("Mensagens · [nao_lidas] não lidas"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_aba_mensagens"
+                        selected aba == "mensagens"
+                        action [SetScreenVariable("aba", "mensagens"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                hbox:
+                    spacing 12
+                    textbutton _("Conquistas"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_aba_conquistas"
+                        selected aba == "conquistas"
+                        action [SetScreenVariable("aba", "conquistas"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                    textbutton _("Favores"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_aba_favores"
+                        selected aba == "favores"
+                        action [SetScreenVariable("aba", "favores"), SetScreenVariable("documento_id", None), SetScreenVariable("mensagem_id", None), Function(rolagem.change, 0)]
+                    textbutton _("Agenda"):
+                        style "nb_botao"
+                        text_size tam_texto
+                        id "notebook_agenda"
+                        sensitive projeto_escolhido
+                        action Show("agenda_semanal")
 
             viewport:
                 style_prefix "nb"
                 id "notebook_lista"
-                ysize 580
+                ysize (470 if texto_maior_ativo() else 500)
                 yadjustment rolagem
                 xfill True
                 mousewheel True
@@ -276,6 +297,12 @@ screen notebook_registros():
                                         style "nb_botao"
                                         id ("notebook_mensagem_" + msg["id"])
                                         action [Function(ui_manter_tela, notebook_ler_mensagem, msg["id"]), SetScreenVariable("mensagem_id", msg["id"]), Function(rolagem.change, 0)]
+
+                    elif aba == "conquistas":
+                        use conquistas_consulta()
+
+                    elif aba == "favores":
+                        use favores_lista()
 
                     else:
                         if not projeto_escolhido:

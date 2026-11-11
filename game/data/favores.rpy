@@ -1,0 +1,18 @@
+# O catálogo identifica os roteiros; só um aceite em cena o revela na partida.
+init -2 python:
+    FAVORES = {
+        "mostra": {"titulo": _("Mostra dos três minutos"), "icone": "gui/favores/mostra.svg", "alt": _("Três cartões sobrepostos"), "resumo": _("Preparar uma pequena apresentação com espaço para uma dúvida.")},
+        "prova": {"titulo": _("Prova de consulta"), "icone": "gui/favores/prova.svg", "alt": _("Folha dobrada com anotações a lápis"), "resumo": _("Estudar junto e participar da avaliação com consulta.")},
+        "concurso_joice": {"titulo": _("Bonita quando se move"), "icone": "gui/favores/concurso_joice.svg", "alt": _("Carretel coral com uma ponta de linha solta"), "resumo": _("Ajudar Joice a anotar os movimentos que ela quer observar na peça.")},
+        "feira": {"titulo": _("Feira das coisas que ainda servem"), "icone": "gui/favores/feira.svg", "alt": _("Caixa aberta com duas abas"), "resumo": _("Passear entre objetos e histórias na Praça das Palmeiras.")},
+        "jantar": {"titulo": _("Jantar para sete, panelas para três"), "icone": "gui/favores/jantar.svg", "alt": _("Panela com duas alças e tampa levantada"), "resumo": _("Combinar uma refeição que também deixe quem cozinha sentar.")},
+        "cineclube": {"titulo": _("O filme que termina antes da hora"), "icone": "gui/favores/cineclube.svg", "alt": _("Quadro de filme com bordas perfuradas"), "resumo": _("Acompanhar a preparação de uma sessão de bairro.")},
+        "varal_chuva": {"titulo": _("O varal depois da chuva"), "icone": "gui/favores/varal_chuva.svg", "alt": _("Prendedor de madeira com mola aparente"), "resumo": _("Ajudar a reorganizar a exposição no abrigo do parque.")},
+        "campus_avesso": {"titulo": _("Campus pelo avesso"), "icone": "gui/favores/campus_avesso.svg", "alt": _("Três fotografias em leque presas por um clipe"), "resumo": _("Contar um passeio pelo campus em três imagens.")},
+        "foto_joice": {"titulo": _("Uma foto só minha"), "icone": "gui/favores/foto_joice.svg", "alt": _("Moldura azul com fita no canto"), "resumo": _("Passear com Joice e ajudá-la a escolher uma lembrança sua.")},
+        "portfolio": {"titulo": _("Uma vitrine, duas histórias"), "icone": "gui/favores/portfolio.svg", "alt": _("Duas páginas abertas de um zine"), "resumo": _("Revisar com Nara a apresentação dos seus trabalhos.")},
+        "catalogo": {"titulo": _("O catálogo que ficou grande demais"), "icone": "gui/favores/catalogo.svg", "alt": _("Etiqueta de papel com furo e cordão"), "resumo": _("Experimentar com Sérgio uma apresentação menor da loja.")},
+        "academia": {"titulo": _("Tem lugar para mim nessa aula?"), "icone": "gui/favores/academia.svg", "alt": _("Banco de apoio com assento largo"), "resumo": _("Revisar com Malu as informações para escolher uma aula.")},
+        "voluntariado": {"titulo": _("Sábado não tem gente infinita"), "icone": "gui/favores/voluntariado.svg", "alt": _("Mesa comunitária com três assentos"), "resumo": _("Ajudar Aline a combinar uma atividade com quem pode participar.")},
+        "animais": {"titulo": _("Conhecer antes de levar"), "icone": "gui/favores/animais.svg", "alt": _("Tigela com uma pequena onda de água"), "resumo": _("Revisar com Bento uma apresentação para conhecer Jujuba.")},
+    }

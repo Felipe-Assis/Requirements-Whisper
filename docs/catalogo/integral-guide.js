@@ -1328,8 +1328,8 @@ window.RW_FULL_GUIDE = {
     {
       "id": "historias-cidade-propostas",
       "state": "conceito",
-      "title": "14 histórias opcionais e memórias da cidade",
-      "detail": "Oito ideias iniciais, o favor pessoal de Joice e cinco projetos menores de moradores compõem um plano para as três rotas. Novos personagens, lugares, missões e conquistas NÃO estão implementados. As memórias propostas separam ação, artefato e retorno de validação técnica.",
+      "title": "14 roteiros completos para a vida na cidade",
+      "detail": "As 14 histórias têm roteiros completos, com falas, escolhas, artefato e retorno para as três rotas. Continuam não jogáveis; novos personagens e lugares aguardam integração. Separadamente, o aceite da ajuda a Joice na semana 3 e as consultas Favores e Conquistas foram integrados ao notebook. As memórias narrativas completas continuam propostas.",
       "sources": ["docs/catalogo/sidequests.html", "docs/plans/2026-11-10-sidequests-cidade-campus.md", "docs/design/conquistas-cidade-proposta.md"]
     },
     {
@@ -1535,7 +1535,7 @@ window.RW_FULL_GUIDE = {
       ]
     }
   ],
-  "iteration": "10 de novembro de 2026 · GranaGo, Compasso e ByeByeFumo · 14 sidequests em proposta",
+  "iteration": "10 de novembro de 2026 · GranaGo, Compasso e ByeByeFumo · 14 roteiros escritos; aceite inicial de Joice e consultas no notebook",
   "productIdentities": {
     "status": "Três identidades observadas no motor · versão 1.4.3-identidades",
     "summary": "GranaGo usa violeta, lima e papel claro; Compasso conserva ameixa e cobre; ByeByeFumo mantém azul clínico. As capturas atuais vêm do Ren’Py em 1920 × 1080, sem redimensionamento dos arquivos, com fonte normal e maior. As imagens das marcas anteriores permanecem identificadas como históricas. São estados preparados de teste, não uma partida humana completa; ilustrações estáticas têm procedência separada.",
@@ -1602,9 +1602,11 @@ window.RW_FULL_GUIDE = {
       }
     ],
     "proposalLinks": [
-      {"title": "14 histórias além do estágio", "path": "docs/catalogo/sidequests.html", "status": "Propostas · não implementadas"},
+      {"title": "14 histórias além do estágio", "path": "docs/catalogo/sidequests.html", "status": "14 roteiros escritos · histórias ainda não jogáveis"},
       {"title": "Plano completo das histórias", "path": "docs/plans/2026-11-10-sidequests-cidade-campus.md", "status": "Planejamento para implementação futura"},
-      {"title": "Memórias da cidade pelo notebook", "path": "docs/design/conquistas-cidade-proposta.md", "status": "Conquistas propostas · não implementadas"}
+      {"title": "Ler todos os roteiros", "path": "docs/roteiros/favores/README.md", "status": "Falas, escolhas, agenda e retorno escritos"},
+      {"title": "Memórias narrativas da cidade", "path": "docs/design/conquistas-cidade-proposta.md", "status": "Artefatos e retornos propostos; consultas básicas já integradas"},
+      {"title": "Direção de áudio", "path": "docs/design/audio-direcao.md", "status": "Atuação, ambientes e uso dos canais de som"}
     ]
   },
   "revision10": {

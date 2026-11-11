@@ -160,10 +160,12 @@ label joice_semana_3:
     joice "Estou tentando fazer uma peça que seja bonita em movimento. Parada no desenho é fácil. Quero que alguém consiga sentar, andar e pegar uma coisa no alto."
     call joice_olhar_caderno from _joice_caderno_s3
     menu (tipo="conversa"):
-        "Perguntar como ela pretende observar isso":
+        "Oferecer ajuda para anotar os movimentos":
             $ joice_escolha = "estudar"
-            joice "Com uma peça de teste e uma pessoa de verdade. E deixando a pessoa dizer que está apertando, mesmo se eu estiver apaixonada pelo desenho."
-            "{i}Você oferece anotar os movimentos que ela quer observar. Ela decide quais fazem sentido para a própria peça.{/i}"
+            joice "Quero observar com uma peça de teste e uma pessoa de verdade. E deixar a pessoa dizer que está apertando, mesmo se eu estiver apaixonada pelo desenho."
+            joice "Aceito a ajuda. Vamos anotar as perguntas? Eu escolho os movimentos que fazem sentido pra peça."
+            $ favor_aceitar("concurso_joice")
+            "{i}Você anota os movimentos que ela quer observar. Joice aproxima o desenho e aponta onde a costura precisa acompanhar cada gesto.{/i}"
         "Ouvir por que essa peça importa para ela":
             $ joice_escolha = "ouvir"
             show expression joice_sprite("neutral") as joice

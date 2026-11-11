@@ -1,6 +1,6 @@
 # Memórias da cidade — proposta de conquistas
 
-**Somente planejamento. Esta seção, seus emblemas e as 14 sidequests relacionadas NÃO ESTÃO IMPLEMENTADOS.** Documento de 10 de novembro de 2026, complementar ao [plano de histórias](../plans/2026-11-10-sidequests-cidade-campus.md).
+**As memórias futuras dos 14 roteiros continuam propostas.** Já estão implementadas as abas **Conquistas** (desbloqueios reais da campanha) e **Favores** (aceites efetivos), em Mochila → notebook. O aceite de ajuda a Joice na semana 3 registra “Bonita quando se move” e mostra aviso; não significa inscrição num concurso nem integração das 14 histórias. Consulte [acesso atual](conquistas-acesso.md) e [roteiros completos](../roteiros/favores/README.md).
 
 ## O que a pessoa encontra
 

@@ -20,6 +20,10 @@ A [revisão do elenco](catalogo/estilo-elenco.html) usa Emily, César, Lucas, Da
 
 ## Próxima expansão, ainda proposta
 
+Os [14 roteiros completos](roteiros/favores/README.md) já foram escritos e revisados por continuidade. Cada um tem símbolo SVG, cenas dialogadas, escolhas e retornos. A aba **Conquistas** consulta os desbloqueios reais da partida; a aba **Favores** registra aceites efetivos. Ambas ficam em Mochila → notebook. A ajuda a Joice na semana 3 já dispara o aviso “Favor aceito”, com símbolo, nome, animação e som. As outras histórias ainda precisam ser integradas à campanha. O Centro Pontes foi reposicionado no estudo de mapa para a área residencial ao pé do morro, sem alterar ainda a cidade jogável.
+
+A [direção de áudio](design/audio-direcao.md) descreve música, ambiência, efeitos de objetos e feedbacks de HUD/menus. O [inventário por roteiro](design/audio-cenas.csv) lista 94 arquivos atuais e separa comandos existentes de propostas para regeneração futura.
+
 As 14 sidequests cobrem campus, mostra, prova, feira, cinema, fotografia e pequenos projetos de arte, loja, academia, voluntariado e cuidado animal. Helena, Nara, Sérgio, Malu, Aline e Bento têm estudos visuais, ainda sem integração narrativa. Pingo é o cão caramelo de Bento. O gato preto ligado a Joice aparece no jardim do prédio dela; a prévia permite escolher um nome, mas só a futura integração guardará isso no save e nas mensagens do jogo.
 
 Prioridade de implementação: um encontro curto de Joice ou Nara, com aceitar/adiar/recusar, duas visitas, objeto e retorno; depois mapa e agenda; só então ampliar o conjunto. O caderno HTML demonstra interações, não executa a campanha nem grava no save. O [mapa de memórias](design/conquistas-cidade-proposta.md) também é proposta.

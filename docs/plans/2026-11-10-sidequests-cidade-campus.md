@@ -40,7 +40,7 @@ Hoje Daiana aparece como convidada nas aulas/oficina. **Não existe a professora
 | Cineclube do Centro | Centro; programação comunitária e histórias do bairro | Foyer e sala com parede de projeção | Expansão posterior |
 | Galeria Estação | Centro; pequeno shopping de bairro, com loja e espaço de artistas compartilhando circulação | Uma base de corredor e balcão, variando obras e produtos | Somente com o primeiro projeto de portfólio ou catálogo |
 | Academia Passo Livre | Laranjeiras; convivência perto da República, fora do circuito do estágio | Recepção e quadro de horários no mesmo interior | Projeto de agendamento, se selecionado |
-| Centro Comunitário Pontes | Caju; projeto social e plantão de uma ONG de cuidado animal em dias diferentes | Uma sala com mural e mesa; materiais trocados por atividade | Projeto social ou animal, escolhendo um primeiro |
+| Centro Comunitário Pontes | Encosta residencial ao pé do morro; posição de estudo x350/y570 no mapa 2560×1440, acesso por rua e rampa; bairro ainda não integrado | Uma sala com mural e mesa; materiais trocados por atividade | Projeto social ou animal, escolhendo um primeiro |
 
 Localizar os novos ícones depois de inspecionar a arte do mapa em escala real. Não fixar coordenadas ainda: preservar prédios, balões de NPCs, rotas de ônibus/metrô e legibilidade. A proposta é acrescentar lugares nos bairros atuais, sem aumentar o mapa por preenchimento.
 
@@ -198,7 +198,7 @@ São projetos menores que ByeByeFumo, GranaGo ou Compasso: uma página ou um flu
 
 ### 13. Sábado não tem gente infinita — calendário de voluntariado
 
-**Pessoa e lugar:** Aline organiza o projeto social Janela Aberta no Centro Comunitário Pontes, no Caju. Gosta de preparar uma mesa acolhedora, mas costuma dizer “a gente dá um jeito” antes de verificar quem pode vir.
+**Pessoa e lugar:** Aline organiza o projeto social Janela Aberta no Centro Comunitário Pontes, junto às residências no pé do morro. Gosta de preparar uma mesa acolhedora, mas costuma dizer “a gente dá um jeito” antes de verificar quem pode vir.
 
 **Pedido e conflito:** montar uma agenda de voluntários para uma pequena oficina comunitária. Duas pessoas foram contadas em horários incompatíveis; Aline precisa reduzir o que prometeu sem transferir tudo para quem já participa.
 

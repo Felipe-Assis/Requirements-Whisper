@@ -4,13 +4,142 @@
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art='../arte/sidequests/';
+
+const favorPreviews = [
+  {
+    "id": "mostra",
+    "anchor": "mostra",
+    "file": "01-mostra.md",
+    "title": "Mostra dos três minutos",
+    "icon": "../../game/gui/favores/mostra.svg",
+    "alt": "Três cartões sobrepostos"
+  },
+  {
+    "id": "prova",
+    "anchor": "prova",
+    "file": "02-prova.md",
+    "title": "Prova de consulta",
+    "icon": "../../game/gui/favores/prova.svg",
+    "alt": "Folha dobrada com anotações a lápis"
+  },
+  {
+    "id": "concurso_joice",
+    "anchor": "concurso",
+    "file": "03-concurso-joice.md",
+    "title": "Bonita quando se move",
+    "icon": "../../game/gui/favores/concurso_joice.svg",
+    "alt": "Carretel coral com uma ponta de linha solta"
+  },
+  {
+    "id": "feira",
+    "anchor": "feira",
+    "file": "04-feira.md",
+    "title": "Feira das coisas que ainda servem",
+    "icon": "../../game/gui/favores/feira.svg",
+    "alt": "Caixa aberta com duas abas"
+  },
+  {
+    "id": "jantar",
+    "anchor": "jantar",
+    "file": "05-jantar.md",
+    "title": "Jantar para sete, panelas para três",
+    "icon": "../../game/gui/favores/jantar.svg",
+    "alt": "Panela com duas alças e tampa levantada"
+  },
+  {
+    "id": "cineclube",
+    "anchor": "cinema",
+    "file": "06-cineclube.md",
+    "title": "O filme que termina antes da hora",
+    "icon": "../../game/gui/favores/cineclube.svg",
+    "alt": "Quadro de filme com bordas perfuradas"
+  },
+  {
+    "id": "varal_chuva",
+    "anchor": "varal",
+    "file": "07-varal-chuva.md",
+    "title": "O varal depois da chuva",
+    "icon": "../../game/gui/favores/varal_chuva.svg",
+    "alt": "Prendedor de madeira com mola aparente"
+  },
+  {
+    "id": "campus_avesso",
+    "anchor": "fotografia",
+    "file": "08-campus-avesso.md",
+    "title": "Campus pelo avesso",
+    "icon": "../../game/gui/favores/campus_avesso.svg",
+    "alt": "Três fotografias em leque presas por um clipe"
+  },
+  {
+    "id": "foto_joice",
+    "anchor": "favor-joice",
+    "file": "09-foto-joice.md",
+    "title": "Uma foto só minha",
+    "icon": "../../game/gui/favores/foto_joice.svg",
+    "alt": "Moldura azul com fita no canto"
+  },
+  {
+    "id": "portfolio",
+    "anchor": "portfolio",
+    "file": "10-portfolio.md",
+    "title": "Uma vitrine, duas histórias",
+    "icon": "../../game/gui/favores/portfolio.svg",
+    "alt": "Duas páginas abertas de um zine"
+  },
+  {
+    "id": "catalogo",
+    "anchor": "catalogo",
+    "file": "11-catalogo.md",
+    "title": "O catálogo que ficou grande demais",
+    "icon": "../../game/gui/favores/catalogo.svg",
+    "alt": "Etiqueta de papel com furo e cordão"
+  },
+  {
+    "id": "academia",
+    "anchor": "academia",
+    "file": "12-academia.md",
+    "title": "Tem lugar para mim nessa aula?",
+    "icon": "../../game/gui/favores/academia.svg",
+    "alt": "Banco de apoio com assento largo"
+  },
+  {
+    "id": "voluntariado",
+    "anchor": "voluntariado",
+    "file": "13-voluntariado.md",
+    "title": "Sábado não tem gente infinita",
+    "icon": "../../game/gui/favores/voluntariado.svg",
+    "alt": "Mesa comunitária com três assentos"
+  },
+  {
+    "id": "animais",
+    "anchor": "animais",
+    "file": "14-animais.md",
+    "title": "Conhecer antes de levar",
+    "icon": "../../game/gui/favores/animais.svg",
+    "alt": "Tigela com uma pequena onda de água"
+  }
+];
+let favorPreviewTimer;
+$('#sq-favor-preview').addEventListener('click',()=>{
+ const favor=favorPreviews.find(item=>item.id===$('#sq-favor-select').value);
+ if(!favor)return;
+ clearTimeout(favorPreviewTimer);
+ const notice=$('#sq-favor-notice');
+ $('#sq-favor-icon').src=favor.icon;
+ $('#sq-favor-icon').alt=favor.alt;
+ $('#sq-favor-title').textContent=favor.title;
+ notice.hidden=false;
+ $('#sq-favor-feedback').textContent='Simulação: favor aceito — “'+favor.title+'”. Nenhum estado do jogo foi alterado.';
+ favorPreviewTimer=setTimeout(()=>{notice.hidden=true;$('#sq-favor-feedback').textContent='Prévia encerrada: “'+favor.title+'”. Você pode simular novamente.';},4000);
+});
+
 const places=[
  {id:'biblioteca',number:1,name:'Biblioteca das Palmeiras',region:'Cidade Universitária',x:2190,y:405,copy:'Um lugar silencioso para estudo e devolutiva, perto da vida do campus. A prova pode começar na sala já existente; a biblioteca própria vem apenas se melhorar o roteiro.',budget:'Base atual: sala de estudo. Depois: fachada, mesa coletiva e mural.',flow:['Mapa da cidade','Entrada / mural','Mesa de estudo','Devolutiva e retorno'],links:[['prova','Prova de consulta']]},
  {id:'mercado',number:2,name:'Mercado das Oficinas',region:'Botafogo',x:1055,y:1195,copy:'Tecidos e pequenos consertos compartilham uma banca de ateliê. O concurso expande a mesma peça de Joice, respeitando o que ela já descobriu nas semanas 3 e 6.',budget:'Novo interior de banca/ateliê; prova de movimento no mesmo espaço.',flow:['Mapa da cidade','Entrada do mercado','Banca / ateliê','Peça apresentada ou mostra aberta'],links:[['concurso','Concurso de Joice']]},
- {id:'cineclube',number:3,name:'Cineclube do Centro',region:'Centro',x:950,y:660,copy:'Uma programação pequena para ver filmes e ouvir histórias do bairro. Nara pode colaborar como participante do cineclube; não é necessário criar outra equipe inteira.',budget:'Foyer e parede de projeção podem começar com uma base compartilhada.',flow:['Mapa da cidade','Foyer / cartaz','Sala de projeção','Conversa depois da sessão'],links:[['cinema','Sessão do cineclube']]},
+ {id:'cineclube',number:3,name:'Cineclube do Centro',region:'Centro',x:950,y:660,copy:'Uma programação pequena para ver filmes e ouvir histórias do bairro. Celina organiza a sessão e Seu Ademar conta uma história. São papéis de apoio escritos; não exigem novas pranchas de sprites para este caderno.',budget:'Foyer e parede de projeção podem começar com uma base compartilhada.',flow:['Mapa da cidade','Foyer / cartaz','Sala de projeção','Conversa depois da sessão'],links:[['cinema','Sessão do cineclube']]},
  {id:'galeria',number:4,name:'Galeria Estação',region:'Centro',x:1125,y:760,copy:'Um pequeno shopping reúne a exposição de Nara e a loja de Sérgio. Um corredor, duas pessoas e dois pedidos: mostrar uma identidade artística ou explicar o que ainda está disponível.',budget:'Primeira base conceitual: corredor com exposição e balcão, compartilhado.',flow:['Mapa da cidade','Entrada da galeria','Corredor / obras de Nara','Balcão da loja de Sérgio'],links:[['portfolio','Portfólio de Nara'],['catalogo','Catálogo de Sérgio'],['cenas-propostas','Experimentar a cena']]},
  {id:'academia',number:5,name:'Academia Passo Livre',region:'Laranjeiras',x:700,y:1000,copy:'Uma recepção perto das casas amplia a vida fora do estágio. Malu conhece as aulas, mas quer diferenciar horário, pedido de vaga e confirmação.',budget:'Segunda base conceitual: recepção e quadro de horários; sem academia inteira.',flow:['Mapa da cidade','Recepção','Quadro / condições de acesso','Pedido de informação ou vaga'],links:[['academia','Agenda da academia'],['cenas-propostas','Experimentar a cena']]},
- {id:'comunitario',number:6,name:'Centro Comunitário Pontes',region:'Caju',x:1200,y:330,copy:'O Caju ganha um encontro além da subestação. Aline organiza uma oficina social; Bento usa a mesma sala em outro horário para orientar interessados no cuidado animal.',budget:'Terceira base conceitual: mesa e mural; materiais mudam conforme a atividade.',flow:['Mapa da cidade','Entrada / agenda do espaço','Sala compartilhada','Oficina social OU plantão de orientação'],links:[['voluntariado','Calendário de Aline'],['animais','Orientação de Bento']]}
+ {id:'comunitario',number:6,name:'Centro Comunitário Pontes',region:'Comunidade ao pé do morro',x:350,y:570,copy:'Entre as casas e a rua de acesso, o Centro Pontes participa da rotina de uma comunidade ficcional. Aline organiza oficinas; Bento usa a sala em outro horário. A posição residencial substitui o estudo anterior no Caju, sem criar um bairro real novo.',budget:'Proposta revista: rua/rampa de acesso, mesa e mural. Bairro técnico, POI e viagens ainda precisam ser validados; a sala tem oficinas e rotina próprias.',flow:['Mapa da cidade','Entrada / agenda do espaço','Sala compartilhada','Oficina social OU plantão de orientação'],links:[['voluntariado','Calendário de Aline'],['animais','Orientação de Bento']]}
 ];
 const existing=[['republica',620,800,220],['predio_projeto',1960,585,300],['praca_campus',2130,690,220],['instituto',2390,520,270],['bandejao',2370,700,230],['casarao',1000,1090,330],['cafe_esquina',1225,1120,170],['orla',1440,1260,280],['aterro',1420,860,300],['torre_vertice',1180,600,270],['aceleradora',1590,470,320],['subestacao',1380,270,260],['casa_joice',420,1030,190]];
 $('#sq-existing-buildings').innerHTML=existing.map(([id,x,y,w])=>`<img class="sq-existing-building" src="../../game/images/mapa/lugares/${id}.png" alt="" style="left:${x/25.6}%;top:${y/14.4}%;width:${w/25.6}%" loading="lazy">`).join('');
@@ -24,8 +153,8 @@ const people=[
  ['nara','Nara','Centro · galeria','Ilustradora e autora de zines. Nem sempre a obra mais chamativa é a que ela quer usar para se apresentar.','Portfólio; pode participar do cineclube e da exposição.'],
  ['sergio','Sérgio','Centro · mesma galeria','Lojista de presentes e reparos. Lembra a história dos objetos, mas quer mostrar tudo na primeira página.','Catálogo; uma roupa de trabalho e expressões de conversa.'],
  ['malu','Malu','Laranjeiras · academia','Instrutor que adapta aulas e não quer promessas feitas sem conversar. Uma vaga pede confirmação.','Recepção, quadro e retorno; sem prescrição de exercício.'],
- ['aline','Aline','Caju · centro comunitário','Coordenadora que prepara uma mesa acolhedora e às vezes promete antes de conferir quem pode ajudar.','Calendário de voluntariado; preparação e retorno.'],
- ['bento','Bento','Caju · plantão em outro horário','Voluntário da ONG fictícia Pátio Animal. Quer despertar interesse sem prometer uma adoção imediata.','Página de apresentação; pessoa responsável permanece na conversa.']
+ ['aline','Aline','Comunidade ao pé do morro · centro comunitário','Coordenadora que prepara uma mesa acolhedora e às vezes promete antes de conferir quem pode ajudar.','Calendário de voluntariado; preparação e retorno.'],
+ ['bento','Bento','Comunidade ao pé do morro · outro horário','Voluntário da ONG fictícia Pátio Animal. Quer despertar interesse sem prometer uma adoção imediata.','Página de apresentação; pessoa responsável permanece na conversa.']
 ];
 $('#sq-new-cast').innerHTML=people.map(([id,name,place,copy,scope])=>`<figure class="sq-person"><a href="${art}npcs/${id}.png"><img src="${art}npcs/${id}.png" alt="Estudo conceitual de corpo inteiro de ${esc(name)}" width="1024" height="1536" loading="lazy"></a><figcaption><span class="sq-label sq-label-new">NPC proposto · não integrado</span><h3>${esc(name)}</h3><p class="sq-person-place">${esc(place)}</p><p>${esc(copy)}</p><p><strong>Produção inicial:</strong> ${esc(scope)}</p></figcaption></figure>`).join('');
 
@@ -35,8 +164,8 @@ const productions=[
  ['concurso','Concurso de Joice','Caderno e arco da mesma peça','Joice existente; pessoa que veste a peça a definir','Banca do Mercado, ajuste da peça e apresentação.'],
  ['feira','Feira das coisas que ainda servem','Praça e figurino de passeio','Joice existente','Mesa de feira e dois ou três objetos; destino de uma troca.'],
  ['jantar','Jantar para sete','Prédio da República','Colega de República existente; convidados opcionais','Cozinha, mesa, receita e panela com estado de empréstimo.'],
- ['cinema','O filme que termina antes da hora','Bairro Centro','Nara proposta como participante; colega já conhecido','Foyer/projeção, cartaz e quatro ou cinco quadros do filme ficcional.'],
- ['varal','O varal depois da chuva','Parque do Aterro','Nara proposta; Joice quando presente','Abrigo e duas montagens; etiquetas e obras autorizadas.'],
+ ['cinema','O filme que termina antes da hora','Bairro Centro','Celina e Ademar como apoio; colega já conhecido','Foyer/projeção, cartaz e quatro ou cinco quadros do filme ficcional.'],
+ ['varal','O varal depois da chuva','Parque do Aterro','Dora e Iara como apoio; Joice quando presente','Abrigo e duas montagens; etiquetas e obras autorizadas.'],
  ['fotografia','Campus pelo avesso','Cenários do campus','Joice existente','Três enquadramentos, legendas e mural com a série escolhida.'],
  ['favor-joice','Uma foto só minha','Orla e café','Joice existente; figurinos novos opcionais','Duas fotografias ficcionais e moldura; sem foto se descartada.'],
  ['portfolio','Uma vitrine, duas histórias','Base compartilhada da Galeria','Nara nova','Três obras, zine, amostra consentida e página do portfólio.'],
