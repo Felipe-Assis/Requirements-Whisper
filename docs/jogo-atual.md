@@ -14,9 +14,9 @@ O notebook reúne registros e documentos. Oficinas simulam cadastro clínico, ex
 
 Joice acompanha as três rotas, com agenda, figurinos, conversas e memória de marcos explicitamente compartilhados. Os novos looks de praia e vestido preto, o gesto de chiclete e os animais ainda pertencem aos estudos visuais; não foram adicionados à seleção de figurinos da campanha.
 
-## Direção de arte e fechamento em curso
+## Direção de arte e fechamento concluído
 
-A [revisão do elenco](catalogo/estilo-elenco.html) usa Emily, César, Lucas, Daiana, Tainá, Otávio, Bia, Kauã, Ingrid e Joice como referências de desenho. O [plano de fechamento](plans/2026-11-10-fechamento-arte.md) acompanha a correção dos 18 sprites de Joice e das sete identidades com diferenças de acabamento, incluindo roupas alternativas e expressões. Originais e procedência ficam preservados; Rayane e Ítalo mantêm suas proporções aprovadas.
+A [revisão do elenco](catalogo/estilo-elenco.html) usa Emily, César, Lucas, Daiana, Tainá, Otávio, Bia, Kauã, Ingrid e Joice como referências de desenho. O [plano de fechamento](plans/2026-11-10-fechamento-arte.md) registra a correção concluída dos 18 sprites de Joice e das sete identidades com diferenças de acabamento, incluindo roupas alternativas e expressões. Originais e procedência ficam preservados; Rayane e Ítalo mantêm suas proporções aprovadas.
 
 ## Próxima expansão, ainda proposta
 
