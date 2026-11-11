@@ -269,50 +269,50 @@
     {
       "id": "neusa",
       "name": "Neusa",
-      "brief": "Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
-      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s07; participação nomeada, banco próprio reduzido"
+      "brief": "Médio claro e próximo, ritmo objetivo, “ah/aham/certo”",
+      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio claro e próximo, ritmo objetivo, “ah/aham/certo”"
     },
     {
       "id": "supervisor_noite",
       "name": "Supervisor da noite",
-      "brief": "Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
-      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert"
+      "brief": "Médio-grave seco, cadência econômica, “hum/sim/certo”",
+      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave seco, cadência econômica, “hum/sim/certo”"
     },
     {
       "id": "paciente_ambulatorio",
       "name": "Paciente",
-      "brief": "Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Saúde s02; pessoa da cena, não o coro do ambiente"
+      "brief": "Médio suave, pausa de pensamento, “hum/aham”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio suave, pausa de pensamento, “hum/aham”"
     },
     {
       "id": "atendente_casarao",
       "name": "Atendente",
-      "brief": "Intermissão Startup s01",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Startup s01"
+      "brief": "Médio frontal e leve, cadência curta, “sim/certo”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio frontal e leve, cadência curta, “sim/certo”"
     },
     {
       "id": "pessoa_mostra",
       "name": "Pessoa no fundo",
-      "brief": "Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência"
+      "brief": "Médio opaco e curto, “ah/hum”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio opaco e curto, “ah/hum”"
     },
     {
       "id": "visitante_mostra",
       "name": "Visitante",
-      "brief": "Mostra, sem identidade nominal confirmada",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra, sem identidade nominal confirmada"
+      "brief": "Médio-agudo leve e ágil, “ah/aham”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-agudo leve e ágil, “ah/aham”"
     },
     {
       "id": "colega_optativa",
       "name": "Colega da optativa",
-      "brief": "Prova; não substituir por colega de uma rota sem evidência da cena",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Prova; não substituir por colega de uma rota sem evidência da cena"
+      "brief": "Médio firme, ritmo calmo, “hum/certo”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio firme, ritmo calmo, “hum/certo”"
     },
     {
       "id": "pessoa_corredor",
       "name": "Pessoa no corredor",
-      "brief": "Campus pelo avesso",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Campus pelo avesso"
+      "brief": "Médio-grave limpo, resposta breve, “sim/não”",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave limpo, resposta breve, “sim/não”"
     },
     {
       "id": "sabrina",
@@ -1332,7 +1332,7 @@
       "character": "neusa",
       "name": "Neusa",
       "candidate": "a",
-      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
+      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio claro e próximo, ritmo objetivo, “ah/aham/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 242166983,
       "path": "audicao/vozes/neusa/a.wav"
@@ -1343,7 +1343,7 @@
       "character": "neusa",
       "name": "Neusa",
       "candidate": "b",
-      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s07; participação nomeada, banco próprio reduzido",
+      "prompt": "Voz feminina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio claro e próximo, ritmo objetivo, “ah/aham/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 40623112,
       "path": "audicao/vozes/neusa/b.wav"
@@ -1354,7 +1354,7 @@
       "character": "supervisor_noite",
       "name": "Supervisor da noite",
       "candidate": "a",
-      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
+      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave seco, cadência econômica, “hum/sim/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 33376772,
       "path": "audicao/vozes/supervisor_noite/a.wav"
@@ -1365,7 +1365,7 @@
       "character": "supervisor_noite",
       "name": "Supervisor da noite",
       "candidate": "b",
-      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão corporativa s08; não reutilizar automaticamente Edson ou Robert",
+      "prompt": "Voz masculina adulta. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave seco, cadência econômica, “hum/sim/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 89455584,
       "path": "audicao/vozes/supervisor_noite/b.wav"
@@ -1376,7 +1376,7 @@
       "character": "paciente_ambulatorio",
       "name": "Paciente",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio suave, pausa de pensamento, “hum/aham”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 179612537,
       "path": "audicao/vozes/paciente_ambulatorio/a.wav"
@@ -1387,7 +1387,7 @@
       "character": "paciente_ambulatorio",
       "name": "Paciente",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Saúde s02; pessoa da cena, não o coro do ambiente",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio suave, pausa de pensamento, “hum/aham”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 206582344,
       "path": "audicao/vozes/paciente_ambulatorio/b.wav"
@@ -1398,7 +1398,7 @@
       "character": "atendente_casarao",
       "name": "Atendente",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Startup s01",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio frontal e leve, cadência curta, “sim/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 179583035,
       "path": "audicao/vozes/atendente_casarao/a.wav"
@@ -1409,7 +1409,7 @@
       "character": "atendente_casarao",
       "name": "Atendente",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Intermissão Startup s01",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio frontal e leve, cadência curta, “sim/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 156303334,
       "path": "audicao/vozes/atendente_casarao/b.wav"
@@ -1420,7 +1420,7 @@
       "character": "pessoa_mostra",
       "name": "Pessoa no fundo",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio opaco e curto, “ah/hum”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 173857970,
       "path": "audicao/vozes/pessoa_mostra/a.wav"
@@ -1431,7 +1431,7 @@
       "character": "pessoa_mostra",
       "name": "Pessoa no fundo",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra; conferir se é a mesma pessoa em cada fala antes de compartilhar referência",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio opaco e curto, “ah/hum”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 20215965,
       "path": "audicao/vozes/pessoa_mostra/b.wav"
@@ -1442,7 +1442,7 @@
       "character": "visitante_mostra",
       "name": "Visitante",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra, sem identidade nominal confirmada",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-agudo leve e ágil, “ah/aham”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 68026892,
       "path": "audicao/vozes/visitante_mostra/a.wav"
@@ -1453,7 +1453,7 @@
       "character": "visitante_mostra",
       "name": "Visitante",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Mostra, sem identidade nominal confirmada",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-agudo leve e ágil, “ah/aham”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 123800218,
       "path": "audicao/vozes/visitante_mostra/b.wav"
@@ -1464,7 +1464,7 @@
       "character": "colega_optativa",
       "name": "Colega da optativa",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Prova; não substituir por colega de uma rota sem evidência da cena",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio firme, ritmo calmo, “hum/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 46106314,
       "path": "audicao/vozes/colega_optativa/a.wav"
@@ -1475,7 +1475,7 @@
       "character": "colega_optativa",
       "name": "Colega da optativa",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Prova; não substituir por colega de uma rota sem evidência da cena",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio firme, ritmo calmo, “hum/certo”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 138573608,
       "path": "audicao/vozes/colega_optativa/b.wav"
@@ -1486,7 +1486,7 @@
       "character": "pessoa_corredor",
       "name": "Pessoa no corredor",
       "candidate": "a",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Campus pelo avesso",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave limpo, resposta breve, “sim/não”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 117175038,
       "path": "audicao/vozes/pessoa_corredor/a.wav"
@@ -1497,7 +1497,7 @@
       "character": "pessoa_corredor",
       "name": "Pessoa no corredor",
       "candidate": "b",
-      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Campus pelo avesso",
+      "prompt": "Voz adulta de gênero vocal não marcado. Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: Médio-grave limpo, resposta breve, “sim/não”",
       "text": "Ah, certo. Vou conferir isso com você e depois a gente combina como continuar. Se alguma coisa mudar, podemos conversar de novo com calma.",
       "seed": 124089216,
       "path": "audicao/vozes/pessoa_corredor/b.wav"

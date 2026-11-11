@@ -4,7 +4,7 @@ Plano: `audio-direcao.md`, `audio-personagens.md` e `audio-inventario.md`. Autor
 
 TodoWrite indisponível. Uma etapa em andamento:
 
-1. **Concluído:** VoiceDesign e Base baixados; manifesto inicial com 387 tarefas, ampliado para 408 pela cobertura de salas e noite. Vinte e dois testes de edição, exportação, briefings, referências, retomada e ligações passando.
+1. **Concluído:** VoiceDesign e Base baixados; manifesto inicial com 387 tarefas, ampliado para 408 pela cobertura de salas e noite. Vinte e três testes de edição, exportação, briefings, referências, retomada e ligações passando.
 2. **Concluído:** primeiro lote de 12 candidatos entregue; seis referências escolhidas pelo autor em `audio-casting-escolhas.json`.
 3. **Concluído:** 32 trilhas, 58 ambientes, 151 efeitos físicos e 49 sons de UI/eventos gerados. Retomada testada sem regenerar arquivos; ajuste inicial de volume executado.
 4. **Concluído:** 96 palavras/interjeições e 24 vocalizações com as seis referências escolhidas; arquivos conferidos tecnicamente, com revisão artística pendente.
@@ -27,5 +27,7 @@ Decisões de execução:
 Pedidos paralelos de 11/11: a revisão de energia foi feita por leitura e execução isolada das funções, sem mudar balanceamento. Os ajustes visuais de notificação/ícones/coração foram coordenados com a frente HUD que já possui esses arquivos; registro em `X:/dev-tmp/Requirements-Whisper/audio-producao/hud-coordenacao.md`. Não sobrescrever o trabalho dessa frente.
 
 Revisão final da branch em contexto novo: dois P2 reproduzidos em CPU e corrigidos. A masterização valida stagings antes de substituir a entrega e guarda journal por tarefa para retomar interrupção entre arquivos e metadado, sem sobrescrever edição externa. Bancos só são pulados na retomada se a referência fixada também corresponder à usada na tomada. O caso de música com três compassos agora é recusado, pois não preservava compassos inteiros; as faixas atuais de 64 s não foram afetadas. Cinco testes novos cobrem as falhas; suíte 22/22 passou. Retomada real de Base e Chatterbox retornou zero tarefas pendentes; masterização não reescreveu arquivos já concluídos.
+
+Conferência das fichas durante a produção: a tabela de participações tem três colunas e a direção vocal estava sendo confundida com a origem da cena. O extrator agora identifica a coluna pelo cabeçalho, em todas as tabelas. Novo teste reproduziu a falha de Neusa e passou com a correção; suíte 23/23. Os 16 candidatos das oito participações foram preservados em `history/brief-corrigido`, com o motivo, e retirados da entrega ativa para regeneração. Nenhuma das seis referências escolhidas foi alterada.
 
 Verificação prevista: operações de edição testadas com sinais conhecidos; WAV/OGG decodificáveis, valores finitos, presença de sinal, formato e duração; início/fim de loops; manifesto por arquivo com modelo, prompt, seed, referência, edição e estado de revisão.

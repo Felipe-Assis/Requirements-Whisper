@@ -215,7 +215,13 @@ def build():
     voices = []
     female = set("developer_requirements developer_quality doutora_1 doutora_2 saude_npc_recepcao saude_npc_celia st_mentora st_qualidade st_estudante st_npc_joana st_npc_rayane co_mentora co_qualidade co_supervisora joice favor_helena favor_nara favor_aline favor_nina favor_nair favor_lia favor_celina favor_dora favor_iara neusa sabrina tecnica_laboratorio exp_lia ana_solicitante".split())
     neutral = {"paciente_ambulatorio", "pessoa_mostra", "visitante_mostra", "colega_optativa", "pessoa_corredor", "atendente_casarao"}
+    brief_column = None
     for line in (ROOT / "docs/design/audio-personagens.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith('|') and not line.startswith('| `'):
+            headers = [c.strip() for c in line.strip('|').split('|')]
+            direction = [i for i, header in enumerate(headers) if header.startswith('Direção')]
+            if direction:
+                brief_column = direction[0]
         if not line.startswith("| `") or " / " not in line:
             continue
         cols = [c.strip() for c in line.strip("|").split("|")]
@@ -225,9 +231,9 @@ def build():
         vid, name = match.groups()
         if "V →" not in line:
             continue
-        # A tabela dos favores inclui uma coluna adicional de estado narrativo.
-        brief = cols[2] if len(cols) == 4 and cols[1].startswith(("Personagem", "Declaração", "Homem", "Participação", "Feira", "Cineclube", "Varal")) else cols[1]
-        if vid in {"joice"}: brief = cols[2]
+        if brief_column is None:
+            raise ValueError(f'Tabela sem coluna de direção vocal: {vid}')
+        brief = cols[brief_column].split('; V →')[0].strip()
         gender = "Voz feminina adulta." if vid in female else "Voz adulta de gênero vocal não marcado." if vid in neutral else "Voz masculina adulta."
         prompt = f"{gender} Português brasileiro do Rio de Janeiro, com sotaque carioca natural e discreto, sem caricatura, sem português europeu. Conversa cotidiana brasileira, vogais e cadência brasileiras, próxima e espontânea. Gravação limpa e seca, sem música. Identidade individual: {brief}"
         voices.append({"id": vid, "name": name, "brief": brief, "prompt": prompt})

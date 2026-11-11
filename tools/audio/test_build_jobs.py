@@ -3,6 +3,14 @@ from build_jobs import build
 
 
 class JobPlanTests(unittest.TestCase):
+    def test_literal_speakers_use_voice_direction_instead_of_scene_source(self):
+        voices = {v['id']: v for v in build()['voices']}
+        self.assertIn('Médio claro e próximo', voices['neusa']['brief'])
+        self.assertNotIn('Intermissão corporativa', voices['neusa']['brief'])
+        self.assertIn('Médio-grave seco', voices['supervisor_noite']['brief'])
+        self.assertIn('Médio suave', voices['paciente_ambulatorio']['brief'])
+        self.assertIn('Médio quente', voices['sabrina']['brief'])
+
     def test_new_casting_requests_rio_and_individual_contrast(self):
         for voice in build()["voices"]:
             self.assertIn("Rio de Janeiro", voice["prompt"])
