@@ -29,6 +29,7 @@ As quatro folhas finais do motor estão preservadas em `docs/catalogo/capturas-c
 - As CGs usam transições curtas e acessíveis e mantêm o áudio contextual existente. Não foi produzida uma trilha exclusiva para cada CG.
 - O campo `integrado` dos manifestos dos produtores representa o aceite da produção; a aplicação e os testes são registrados separadamente no manifesto de integração e neste relatório.
 - Pastas temporárias cuja limpeza foi bloqueada pela revisão automática permanecem identificadas nos manifestos. Não houve nova tentativa por outro método; fontes e referências visuais foram preservadas.
+- A limpeza final de `X:/dev-tmp/requirements-whisper/fechamento-visual` também foi bloqueada (`blocked by policy`). Responsável: coordenador desta entrega. Retidos scripts e logs de verificação e a lista explícita do commit; nenhuma nova tentativa. O temporário interno do build já havia sido removido pelo próprio distribuidor.
 
 ## Pacote e commits
 
