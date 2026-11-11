@@ -13,15 +13,16 @@ label co_18_implantacao_avaliacao:
     play music music_office_concentrated_2 fadein 1.0
     scene bg escritorio_interior_noite
     with fade
+    $ cg_mostrar("c3")
 
     "{i}Semana 8. Sexta-feira, 23h30. O prédio está quase vazio. A janela de mudança começa à meia-noite e fecha às quatro da manhã de sábado.{/i}"
     "{i}A sala do andar virou sala de guerra: pizza fria, dois monitores grandes e o roteiro aprovado pelo CAB impresso sobre a mesa.{/i}"
 
     show co_mentora neutral at left_zoom
     show co_qualidade neutral at right_zoom
-    with dissolve
 
     co_mentora "Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum."
+    $ cg_retirar()
     co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra."
     co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários."
     co_qualidade "Critério de parada da carga: zero registro corrompido. Está na RFC, assinado."

@@ -52,3 +52,6 @@
 @media(max-width:1100px){.sq-prod-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sq-prod-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sq-prod-summary .sq-prod-math strong{display:inline;font-size:inherit;line-height:inherit}
+
+/* Textos longos (caminhos e nomes de label) não podem alargar a página no celular. */
+.sq-place-reference{overflow-wrap:anywhere}.sq-place-reference img{flex:none}

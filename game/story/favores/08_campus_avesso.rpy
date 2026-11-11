@@ -1,6 +1,20 @@
+# O corpo da história está em favor_historia_campus_avesso_cena. Este envelope garante a limpeza da cena (sprites
+# de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
+# história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_historia_campus_avesso(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_campus_avesso_cena(etapa) from _favor_historia_campus_avesso_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_campus_avesso_cena(etapa="preparar"):
     $ set_available("all")
-    show joice campus_neutral at right_zoom
+    # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
+    if etapa == "evento":
+        show expression ("bg " + favor_bg_externo("favor_praca")) as bg
+    show expression favor_joice_imagem("neutral") as joice at right_zoom
     if etapa == "preparar":
         "{i}[NOME_JOICE] alinha o cartaz com a quina do mural, dá um passo para trás e desiste.{/i}"
         joice "Agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três imagens. Concurso, mural ou álbum: a gente escolhe depois."

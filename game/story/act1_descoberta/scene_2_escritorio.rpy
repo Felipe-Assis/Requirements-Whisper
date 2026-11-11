@@ -24,11 +24,13 @@ label scene_2_escritorio:
 
         developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
         $ add_friendship_point("developer_requirements")
+        $ cg_mostrar("s1")
         developer_requirements "Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?"
         $ advance_minutes(1)
 
         "{i}Ela te conduz por um corredor até uma sala de trabalho ampla e iluminada, com computadores, quadros brancos e post-its por toda parte.{/i}"
         $ advance_minutes(2)
+        $ cg_retirar()
 
         # developer_test - animado/eficiente
         show developer_test enthusiastic at right_zoom

@@ -1,6 +1,22 @@
+# O corpo da história está em favor_historia_foto_joice_cena. Este envelope garante a limpeza da cena (sprites
+# de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
+# história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_historia_foto_joice(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_foto_joice_cena(etapa) from _favor_historia_foto_joice_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_foto_joice_cena(etapa="preparar"):
     $ set_available("all")
-    show joice passeio_neutral at right_zoom
+    # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
+    # retorno e continuidade seguem a roupa da rotina.
+    if etapa == "preparar":
+        show expression "joice passeio_neutral" as joice at right_zoom
+    else:
+        show expression favor_joice_imagem("neutral") as joice at right_zoom
     if etapa == "preparar":
         joice "Tenho um monte de foto dos trabalhos e quase nenhuma minha de que gosto. Topa passear e tirar umas, sem transformar isso numa produção?"
         joice "Queria uma foto em que não estivesse segurando alguma coisa para provar que fiz alguma coisa."
@@ -11,14 +27,20 @@ label favor_historia_foto_joice(etapa="preparar"):
             return False
         if favor_historia_valor("foto_joice", "local") == "cafe":
             joice "Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário."
+            $ cg_mostrar("j2_cafe")
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
+            show expression "joice passeio_thinking" as joice
             joice "Achei que sem desenho para segurar seria fácil. Agora tenho duas mãos completamente desempregadas."
+            $ cg_mostrar("j2_orla")
             "{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}"
             joice "Esse braço parecia emprestado. Prefiro assim."
         if favor_historia_valor("foto_joice", "duracao", 45) == 30:
             "{i}A saída curta fica neste mesmo lugar. A segunda composição muda só o ângulo.{/i}"
         joice "Pode começar. Depois a gente olha junto."
+        # A troca vem antes da saída da CG: o dissolve já termina no gesto que o jogador vê.
+        show expression "joice passeio_positive" as joice
+        $ cg_retirar()
         menu (tipo="conversa"):
             "Pedir que conte uma coisa pequena do dia":
                 joice "Um homem discutia com um saco de pão que não abria. Eu estava torcendo pelo pão."
@@ -27,6 +49,7 @@ label favor_historia_foto_joice(etapa="preparar"):
                 joice "Assim está bom."
                 $ favor_escolher("foto_joice", "momento", "silencio")
             "Mostrar a prévia antes de continuar":
+                show expression "joice passeio_thinking" as joice
                 joice "Gosto de onde estou, mas não dessa cara. Tentamos mais uma e paramos?"
                 $ favor_escolher("foto_joice", "momento", "previa")
         "{i}Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.{/i}"
@@ -104,13 +127,31 @@ label favor_historia_foto_joice(etapa="preparar"):
 
 # O núcleo exige convite para a área comum, presença de Joice e 15 min livres.
 # Não aceita automaticamente foto_joice: o jardim é independente do retrato.
+# O corpo da história está em favor_jardim_joice_cena. Este envelope garante a limpeza da cena (sprites
+# de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
+# história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_jardim_joice(etapa="conhecer"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_jardim_joice_cena(etapa) from _favor_jardim_joice_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_jardim_joice_cena(etapa="conhecer"):
     $ set_available("all")
     $ renpy.dynamic("fh_nome", "fh_tigela")
-    show joice passeio_neutral at right_zoom
+    # Jardim do prédio (nublado na semana de chuva, escuro à noite), Joice com a roupa da rotina
+    # e o gato pequeno no piso, ao lado do banco. A entrega da tigela não mostra o gato.
+    show expression ("bg " + favor_bg_jardim()) as bg
+    show expression favor_joice_imagem("neutral") as joice at right_zoom
+    if etapa != "tigela":
+        show favor_animal gato at favor_chao(640, 735, 0.13)
     if etapa == "conhecer":
+        $ cg_mostrar("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")
         joice "Pode vir comigo para a área comum. Olha quem está à sombra do vaso. O pessoal do prédio cuida dele."
         "{i}Um gato preto gira uma orelha, ainda deitado. Vocês reduzem o passo.{/i}"
+        $ cg_retirar()
         menu (tipo="conversa"):
             "Observar do banco":
                 "{i}Vocês sentam a uma distância confortável. O gato continua com seu próprio horário.{/i}"

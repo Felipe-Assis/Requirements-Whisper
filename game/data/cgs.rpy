@@ -1,0 +1,82 @@
+# CGs da onda 1: 17 PNGs opacos, um por arquivo em images/cgs/<id>.png.
+# Fichas e prompts em docs/design/cgs-producao-onda1.md; decisões em
+# docs/design/cgs-decisoes-producao.md; inserção em docs/design/cgs-integracao.md.
+# Os bytes dos PNGs ficam como o gerador entregou: o motor encaixa na tela
+# (fit "cover"), sem redimensionar o arquivo.
+
+init -2 python:
+    # "momento": onde a CG entra (rótulo verificado no roteiro).
+    # "ocultar": telas interativas que ficariam acima da CG e voltam na saída.
+    # "noite": escurece à noite, como os fundos dos favores (sem arte própria).
+    # "monitor": só C1. Retângulo 3:2 do artefato, em pixels da imagem nativa
+    #            (x, y, largura, altura, largura_nativa, altura_nativa). O artefato
+    #            original do SGC é desenhado ali sem deformar, sem texto gerado.
+    #            Medido pelo produtor (docs/arte/cgs-gerados/startup-corporativo.json);
+    #            a área interna do monitor, com as faixas cinza, é 895,174 670x362.
+    CGS = {
+        "t1": {"momento": "scene_1_quarto", "ocultar": ["quarto_ambiente"]},
+        "s1": {"momento": "scene_2_escritorio"},
+        "s4": {"momento": "scene_15_aniversario_surpresa"},
+        "s6": {"momento": "scene_21_avaliacao_final"},
+        "u1": {"momento": "st_01_chegada"},
+        "u2": {"momento": "st_05_entrevista"},
+        "u5": {"momento": "st_18_lancamento"},
+        "c1": {"momento": "co_01_chegada", "monitor": (960, 175, 540, 360, 1671, 941),
+               "artefato": "images/artifacts/co_sgc_legado.png"},
+        "c2": {"momento": "co_14_comemoracao"},
+        "c3": {"momento": "co_18_implantacao_avaliacao"},
+        "j1_seco": {"noite": True, "momento": "favor_jardim_joice"},
+        "j1_chuva": {"noite": True, "momento": "favor_jardim_joice"},
+        "j2_orla": {"noite": True, "momento": "favor_historia_foto_joice"},
+        "j2_cafe": {"momento": "favor_historia_foto_joice"},
+        "j3": {"momento": "favor_historia_concurso_joice"},
+        "j5_casa": {"noite": True, "momento": "joice_semana_8"},
+        "j5_campus": {"noite": True, "momento": "joice_semana_8"},
+    }
+
+    for _cid, _dados in CGS.items():
+        _dados.setdefault("ocultar", [])
+        _dados.setdefault("noite", False)
+        _dados["arquivo"] = "images/cgs/%s.png" % _cid
+
+    def cg_cobrir(arquivo):
+        # Mesmo papel do bg_cobrir: a imagem cobre a tela inteira, centralizada.
+        return Transform(arquivo, fit="cover", xysize=(config.screen_width, config.screen_height))
+
+    def cg_composta(cid):
+        # C1: a CG com o artefato original do SGC dentro do retângulo do monitor.
+        # A base usa fit "cover" (escala uniforme, corte centralizado); o retângulo
+        # sofre a mesma conta, e o artefato (3:2, como o retângulo) entra com
+        # fit "contain", então não deforma.
+        dados = CGS[cid]
+        if dados["monitor"] is None:
+            return cg_cobrir(dados["arquivo"])
+        x, y, w, h, nativa_l, nativa_a = dados["monitor"]
+        larg, alt = config.screen_width, config.screen_height
+        escala = max(larg / nativa_l, alt / nativa_a)
+        corte_x = (nativa_l * escala - larg) / 2
+        corte_y = (nativa_a * escala - alt) / 2
+        return Fixed(
+            cg_cobrir(dados["arquivo"]),
+            Transform(dados["artefato"], fit="contain",
+                      xysize=(round(w * escala), round(h * escala)),
+                      xpos=round(x * escala - corte_x), ypos=round(y * escala - corte_y)),
+            xysize=(larg, alt))
+
+image cg_t1 = cg_cobrir(CGS["t1"]["arquivo"])
+image cg_s1 = cg_cobrir(CGS["s1"]["arquivo"])
+image cg_s4 = cg_cobrir(CGS["s4"]["arquivo"])
+image cg_s6 = cg_cobrir(CGS["s6"]["arquivo"])
+image cg_u1 = cg_cobrir(CGS["u1"]["arquivo"])
+image cg_u2 = cg_cobrir(CGS["u2"]["arquivo"])
+image cg_u5 = cg_cobrir(CGS["u5"]["arquivo"])
+image cg_c2 = cg_cobrir(CGS["c2"]["arquivo"])
+image cg_c3 = cg_cobrir(CGS["c3"]["arquivo"])
+image cg_j1_seco = cg_cobrir(CGS["j1_seco"]["arquivo"])
+image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
+image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])
+image cg_j2_cafe = cg_cobrir(CGS["j2_cafe"]["arquivo"])
+image cg_j3 = cg_cobrir(CGS["j3"]["arquivo"])
+image cg_j5_casa = cg_cobrir(CGS["j5_casa"]["arquivo"])
+image cg_j5_campus = cg_cobrir(CGS["j5_campus"]["arquivo"])
+image cg_c1 = cg_composta("c1")

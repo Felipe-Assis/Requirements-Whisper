@@ -1,0 +1,1085 @@
+{
+  "titulo": "CGs Startup e Corporativo — onda1",
+  "date": "2026-11-11",
+  "tool": "image_gen builtin",
+  "status": "Seis CGs produzidas e aprovadas na composição visual normal/maior do produtor. Flags de integração continuamfalse para conferência do coordenador.",
+  "decisions": "docs/design/cgs-decisoes-producao.md",
+  "assets": [
+    {
+      "id": "u1",
+      "ficha": "U1",
+      "path": "game/images/cgs/u1.png",
+      "status": "aprovado",
+      "prompt": "Use case: precise-object-edit. Add ONLY Tainá's APPROVED ORANGE NOTEBOOK accessory to this otherwise completed opaque16:9 CG. Image1 target current morning staircase/coworking illustration; Image2 EXACT approved Tainá sprite shows correct notebook and way she holds it. Current script now explicitly says she has an orange notebook in hand. Keep her extended welcoming hand/arm on viewer LEFT unchanged. Bend ONLY her currently relaxed free arm on viewer RIGHT naturally to hold the same closed orange notebook with small colored sticky tabs against her torso, as in approved sprite, entirely ABOVE58percentimageheight so actual dialogue UI does not cover it. Orange cover, plain no readable text. Preserve EXACT face, curly high brown bun, warm brown skin, gold hoops, coral lanyard/badge, denim overshirt/white tee/olive trousers/white sneakers, adult proportions, smile, position and scale. Do NOT alter her head/body/other gesture, neutral clear morning light/turquoise glass/arched windows, all furniture, plants, laptop table, wooden stairs/materials or camera. No architecture changes, no global recolor, no extra people. Full natural scene with quiet floor/stairs in bottom40percent; NO UI box/frame/border/text/logos/watermark. Keep same native16:9 canvas, no crop/resize.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-8274dad2-203c-4bb8-a348-b2a924a599c8.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "f943c63eed4933af726fd783fa47b84217823d9986023aa3c910d420154c5db6"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/st_mentora/neutral.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/startup_coworking_manha.png",
+          "role": "referência original aprovada",
+          "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-aaa24f76-2aa8-47d8-b350-88fd4233a50a.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "caderno laranja confirmado no roteiro atual",
+      "decision": "A ficha antiga pedia omitir caderno por falta de confirmação. O roteiro atual st_01_chegada descreve o caderno laranja; coordenador confirmou seguir esse roteiro sem alterar fala.",
+      "source_sha256": "493632fcee7b53b2928957ec8120ba1a3aa7f2f6ece53ea495e5641389880c32",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "493632fcee7b53b2928957ec8120ba1a3aa7f2f6ece53ea495e5641389880c32",
+      "png": {
+        "width": 1671,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/u1-720p-dialogo.png",
+      "qa_sha256": "3e81b8f9b963c308c9443b3f7d6f69d074667a0c80681fddeac2ff8ec226b8ee",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Manhã clara neutra, vidro turquesa e pele natural; Tainá e roupa fiéis, caderno laranja confirmado pelo roteiro, gesto receptivo e caderno visíveis nas duas caixas.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    },
+    {
+      "id": "u2",
+      "ficha": "U2",
+      "path": "game/images/cgs/u2.png",
+      "status": "aprovado",
+      "prompt": "Use case: precise-object-edit. Make ONE tiny PROP PLACEMENT correction only to this exact approved16:9 opaque CG. KEEP ALL faces/people, expressions, camera diagonal, pose, wardrobe, skin colors, daylight, room and glass table UNCHANGED. The PINK RIVER DOLPHIN KEYCHAIN on Bia's backpack sits too low and would be partly hidden by the game's large dialogue overlay. Move ONLY its attachment higher to the backpack's TOP HANDLE/UPPER ZIPPER, shorten its hanging ring/chain if needed, so the ENTIRE pink dolphin from nose to tail sits between45and57percent imageheight and never below59percentheight. It remains a clearly pink river-dolphin charm attached naturally to the SAME olive backpack, not a toy on table. Also pull the SAME blue water bottle slightly higher in the SAME side mesh pocket so full recognizable bottle/cap are above59percentheight; preserve its exact color/shape. Do NOT move or resize backpack, people or table. Absolutely no extra keychain, duplicate charm, new bag, changed phone/hand, text/frame/UI or redesign. Clean original-game cel-shaded style, natural lighting and native16:9 full canvas unchanged.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-0df0dcd7-199f-4970-a543-f84c0a988593.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "133dddea2e1bc5f906a89a1c6750ac493ddce9f350c62e839a2c29bf376b4f04"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-e55f0991-8006-4d7e-a4ec-f4b321eb60bd.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "keychain e garrafa acima da caixa maior",
+      "source_sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232",
+      "png": {
+        "width": 1671,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/u2-720p-dialogo.png",
+      "qa_sha256": "c95649bad5f0683708aeeeccd1aad2ec1fc80065a45b6444448d1c8ec791a17a",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Câmera diagonal sobre a mesa, céu azul e três atuações distintas. Bia/telefone, Tainá, Vinícius, garrafa e chaveiro de boto conferidos; chaveiro movido para cima sem trocar a mochila, visível com fonte maior.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    },
+    {
+      "id": "u5",
+      "ficha": "U5",
+      "path": "game/images/cgs/u5.png",
+      "status": "aprovado",
+      "prompt": "Use case: illustration-story. Asset: ONE opaque cinematic visual novel CG, landscape EXACT16:9, request1920x1080 native PNG; do not make a sprite sheet or panels. Match existing game's Style C: clean dark slightly pencil-textured outlines, restrained slightly desaturated colors, broad soft cel-shadow planes, natural adult proportions exactly matching the provided approved sprites, simple expressive anime VN faces. Not realistic/photo/3D, not chibi or glossy anime. Every sprite reference is an EXACT identity/body/hair/wardrobe anchor, never mix the people. Background reference sets recognizable architecture/perspective/materials and light, not literal text. NO legible text, numbers, brands, new logos, watermark, protagonist face/body/hands, or extra identifiable people. Reserve BOTTOM40percent of image for a large dialogue box: ONLY quiet floor/table backs/seat backs there. ALL faces, important hands/objects stay above60percentheight, faces around18–43percentheight, so they remain visible even with large-font dialogue. The CG shows the described instant BEFORE any result or player choice, no implied victory/approval/reward. SCENE U5, Bia begins speaking at demo day, BEFORE project panel or any result. Image1 auditorium recognizable: small industrial-style room, wood-paneled stage, exposed gray ceiling ducts, large screen, tall left windows with afternoon light, rows of blue chairs. First-person audience view a few rows behind first row. Bia Image2 alone ONSTAGE, medium-distance composition large enough to read her face at720p, with face around30percentimageheight, whole important upper body/microphone above60percentheight. Exact tan/brown skin, very long black hair with blunt bangs, purple drop earrings, yellow sunset/waves tee, jeans, white sneakers and bead bracelet; NO invented stage outfit. She holds a plain black handheld microphone, breathing in to start, a little nervous but steady and sincere, no triumphant smile. Behind her screen displays ONLY quiet pale blue field with a few soft abstract unbranded geometric shapes, NO graph, growth line, app proposal, words, numbers or logos. First-row investors only backs of heads and shoulders with notebooks, no visible faces/reactions. Bottom40percent blue seat backs and aisle only. No Vinícius on stage, no other identifiable person.",
+      "inputs": [
+        {
+          "path": "game/images/bg/demo_day_auditorio.png",
+          "role": "ambiente/layout/luz",
+          "sha256": "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea"
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-824d9352-51b7-4be1-8005-5d171fee0122.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "source_sha256": "dc32b494f4c708293ac2cfc70ffcec0ed7a55edfc8614f78992a413d2310db11",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "dc32b494f4c708293ac2cfc70ffcec0ed7a55edfc8614f78992a413d2310db11",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/u5-720p-dialogo.png",
+      "qa_sha256": "ee200acd8f6076fa130ef8976a980267171bb4dfefbf688e38fca6a192ee5db4",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Conservada após nova direção: teto/cadeiras cinza-azul e telão frio equilibram luz lateral quente. Bia nervosa e firme, roupa original, público de costas; sem resultado, gráfico ou proposta de Vinícius.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    },
+    {
+      "id": "c1",
+      "ficha": "C1",
+      "path": "game/images/cgs/c1.png",
+      "status": "aprovado",
+      "prompt": "Use case: identity-preserve. Revised production visual novel CG, opaque native16:9 PNG, same game clean dark pencil-like outlines and simple soft cel-shadow planes, restrained detail not realism. KEEP approved faces, adult ages, ethnicity/skin tones, hair, proportions and exact CLOTHING from the sprite references. Do not redesign or mix identities. Increase specificity through light/composition/environment/acting, not extra portrait texture. NO global cold tint that bleaches skin or clothing. NO UI/dialogue box, frame, panels, legible text/digits/logos/watermark, protagonist face/body/hands, outcome or extra identifiable people. Bottom40percent fully painted quiet scenery for actual UI to be added later; faces/active hands/keyprops must remain above60percentheight. Image1 is exact C1 composition and axis-aligned monitor geometry to PRESERVE, do NOT move/resize/tilt/reframe monitor or change its blank content area boundaries. Only revise LIGHTING and Valéria's subtle ACTING: neutral white corporate ceiling light with diffuse cool daylight from windows, blue-gray office and natural wood NOT bathed in golden light. Keep warm brown/Black skin and mustard blazer colors naturally correct; no cyan face or color-grade filter. Valéria exact mature face, short tight black/gray temple curls, burgundy rectangular glasses, gold hoops, white blouse/blue lanyard/charcoal trousers. She points at bezel without entering content rectangle, slight critical eyebrow lift and focused half-open mouth as she explains the discrepancy in a ticket, not a generic posed grin. Keep all physical room details/architecture and add modest realistic workstation detail such as tidy cable routing behind keyboard and a plain pen on paperwork, no readable text. Monitor RIGHT remains PERFECTLY FRONTAL, rectangular AXIS-ALIGNED, UNIFORM completely empty pale gray/cream interior with no UI, titlebar, lines, symbols, reflection, glare or occlusion. Actual existing artifact will be placed inside later by engine. No other people.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-d60ef24e-b19e-4123-9837-1e6b1ed15599.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "9d39d4ad845fe32423d094922608f9aa0a843a806aed1f993a784c57a10d66de"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_manha.png",
+          "role": "referência original aprovada",
+          "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/artifacts/co_sgc_legado.png",
+          "role": "referência original aprovada",
+          "sha256": "382cb5f278fabd90f4ed2346afd62712de1bc8d8b1d4db822bfa3f7c72f2cebf"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-84562ccd-68a9-4b7c-80bf-c435afb46fc4.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "direção térmica/câmera/atuação",
+      "source_sha256": "74629f5ded3e8fbbb1a93e6bbc42f8d8ebff6bca68b73f39d458fd2685974b30",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "74629f5ded3e8fbbb1a93e6bbc42f8d8ebff6bca68b73f39d458fd2685974b30",
+      "monitor_content_rect_native": {
+        "x": 895,
+        "y": 174,
+        "width": 670,
+        "height": 362
+      },
+      "artifact_rect_native": {
+        "x": 960,
+        "y": 175,
+        "width": 540,
+        "height": 360
+      },
+      "artifact_rect_game_1920x1080": {
+        "x": 1103.052064631957,
+        "y": 200.46678635547576,
+        "width": 620.4667863554757,
+        "height": 413.64452423698384
+      },
+      "artifact": "game/images/artifacts/co_sgc_legado.png",
+      "artifact_sha256": "382cb5f278fabd90f4ed2346afd62712de1bc8d8b1d4db822bfa3f7c72f2cebf",
+      "artifact_placement_note": "Retângulo3:2 interno sem deformar o artefato; pequenas faixas cinza laterais pertencem ao monitor. Coordenadas do jogo assumem cover centralizado da imagem nativa1671x941. Retângulo frontal vazio sem oclusão.",
+      "png": {
+        "width": 1671,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/c1-720p-dialogo.png",
+      "qa_sha256": "c9088601b12969dc30f0a59b3faf55e90302e1df54e02bd239db24def7567ccd",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Valéria fiel, luz branca de escritório sem descolorir pele, atenção crítica. Monitor frontal axis-aligned; artefato original aplicado apenas na QA, alinhado e sem oclusão nas duas caixas.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    },
+    {
+      "id": "c2",
+      "ficha": "C2",
+      "path": "game/images/cgs/c2.png",
+      "status": "aprovado",
+      "prompt": "Use case: illustration-story. ONE revised production CG, opaque native16:9 PNG. Match existing game's clean dark pencil-like outline and restrained soft cel-shadow planes, natural adult proportions and exact approved identities/ages/ethnicities/skin tones/hair/CLOTHES from sprites. Rich believable environment detail, specific acting and distinct camera; no realistic portrait texture, no global blue filter bleaching skin. NO interface/dialoguebox/frame/panels, readable text/digits/newlogos/watermark, protagonist face/body/hands, result/reward or extra identifiable people. Actual engine dialogue is added later: lower40percent must be natural quiet floor/near tabletop/partition, while faces, gesturing hands and narrative objects are in upper60percent. Image1 is current correct party CG target; retain distinct first-person low camera behind foreground office partition, arrangement and collective gifts, and identities fromImages2–5. Refine THERMAL VARIETY and ACTING. Neutral blue-gray office ambient/twilight outside, warm festive light only as local glints near cake and balloon/bunting accents; keep human warm natural skin and real clothing colors, no overall golden wash. Jorge central doorway has a more specific halted-in-surprise reaction: eyebrows lifted asymmetrically, eyes wide but natural, mouth briefly caught mid-breath in a small smile, one hand still on door and other holding reading glasses. SAME older gray side-parted hair/gray mustache/pale blue short-sleeve shirt/gray knit vest/beige trousers. Valéria left has a knowing closed-mouth amused smile rather than same open grin as everyone, hands softly clapping; exact mature short saltpepper curls/red glasses/mustard blazer. Kauã next to her laughs openly warmly, same black low-bun hair/stubble/green hoodie/blacktee/headphones. Ingrid right has a joyful sidelong grin with raised brow, clapping, same platinum pixie/dark shaved side/rednavyplaid/graytee/badge/Vtattoo. No retirement announcement or individual present exchange. Upper-right table MUST keep all THREE collective preparations together: rectangular blue-gray software-pattern cake without writing, white mug with blue stripe, open card with illegible squiggles and beige server cartoon wearing party hat, all above60percentheight and clear. Add restrained paper napkins/small plain plates near cake and layered bunting/balloon strings as believable party detail; no names or celebratory numbers. Tiny background coworkers only as backs/no faces, no new named teammate. Do not change identity or approved clothes.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-e9a66e9d-2e60-41f1-8195-5a9a5fe87ff5.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "659224550d417daa96147fea05a464d4cabd89d764c0b0ac1b66c260d0928649"
+        },
+        {
+          "path": "game/images/characters/co_legado/thinking.png",
+          "role": "identidade aprovada",
+          "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_dev/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/thinking.png",
+          "role": "identidade aprovada",
+          "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/characters/co_legado/thinking.png",
+          "role": "referência original aprovada",
+          "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_dev/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/thinking.png",
+          "role": "referência original aprovada",
+          "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-530ba65e-0252-46e2-9c46-91c4f462d6bc.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "direção: contraste térmico, atuação e câmera",
+      "source_sha256": "17485e3ac6a52dfe4e7bb1d21a397d2e6ac9c8c096311bd54c8e02a214a42d88",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "17485e3ac6a52dfe4e7bb1d21a397d2e6ac9c8c096311bd54c8e02a214a42d88",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/c2-720p-dialogo.png",
+      "qa_sha256": "4adc753dd63491ee1fb8afa3540a5d2d2b9cf2e0a3bf15b94be7dd3c0b8d74e2",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Quatro rostos fiéis e reações distintas; ambiente azul/cinza com calor festivo local. Bolo/caneca/cartão coletivos presentes juntos acima das duas caixas, sem atribuição ao jogador nem anúncio antecipado.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    },
+    {
+      "id": "c3",
+      "ficha": "C3",
+      "path": "game/images/cgs/c3.png",
+      "status": "aprovado",
+      "prompt": "Use case: precise-object-edit. CAMERA REFRAMING ONLY of this exact opaque16:9 night-office CG, preserving its TWO approved identities, outfits, acting, object arrangement, natural tabletop and lighting. Pull camera BACK roughly20–25percent from same three-quarter corner, a WIDER VIEW looking gently down toward table, showing substantially MORE QUIET NEAR TABLETOP in foreground. This wider framing places BOTH people and far half of table with pizza/monitors farther UP and slightly smaller in composition, with Valéria's full hair still around5–8percentheight and all faces clearly readable, NOT cropped. CRITICAL: entire open pizza box INCLUDING clearly visible slices and its front edge must be at45–58percentimageheight, on the SAME NATURAL TABLE (not on cabinet/pedestal, not floating/standing/tilted food). Keep physical prop positions relative to people/desk believable; camera pullback creates safe zone, do not artificially lift pizza. In source slices are too low around65percentheight. Bring them visually upward through wider composition. All key objects, active hands/checklist, monitors and both faces should now fit into upper60percent; lower40percent only calm unimportant near tabletop. Preserve EXACT mature Valéria short tight black/gray curls/red glasses/mustard blazer/white blouse/blue lanyard holding checklist and fair Ingrid platinum pixie/dark shaved side/plaid shirt/Vforearmtattoo seated focused-tired at two monitors. Preserve warm natural skin tones, blue night, local screenlight/small lamp pool, room binder shelves/windows, cold pizza, checklist/mug/pen/cables. Do NOT change expressions, identity, age, proportions or clothes. NO extra people, protagonist, UI box/frame, text/numbers/logo/result. This is ONE continuous native16:9 full scene, not an image inset; NO border or padding.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-128cf817-c674-49c6-be09-8791b4e2ed24.png",
+          "role": "alvo da composição anterior",
+          "sha256": "ca4f031acf8043c5dcb970f71816ad68d3ba6bdffc8f3eb6a0e4411038247349"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/co_mentora/neutral.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/co_qualidade/serious.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "referência original aprovada",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "referência original aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-f965098a-b85d-459b-87e0-67e15cc7761b.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "câmera mais aberta para pizza naturalmente acima da caixa",
+      "source_sha256": "42125d91fcf10dd656fd966988ba9e4ec5c3b07a4d086a00ed364d0c9d23ac62",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "42125d91fcf10dd656fd966988ba9e4ec5c3b07a4d086a00ed364d0c9d23ac62",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      },
+      "tool": "image_gen builtin",
+      "native_bytes_preserved": true,
+      "qa_image": "docs/arte/cgs-gerados/qa/c3-720p-dialogo.png",
+      "qa_sha256": "ab220deb494bbd8a9f021bbff836ff5eee286eb0f18f56a8524847511420742d",
+      "qa_dimensions": [
+        1280,
+        1440
+      ],
+      "review": {
+        "status": "aprovado na composição browser pelo produtor",
+        "notes": "Só Valéria e Ingrid; noite azul/local de monitores, fadiga concentrada. Câmera mais aberta conserva pizza naturalmente na mesa; pizza, checklist, rostos e monitores legíveis nas duas caixas.",
+        "states": [
+          "1280x720 com caixa310 e fonte33, nome34",
+          "1280x720 com caixa390 e fonte42, nome40"
+        ],
+        "renderer": "Edge Chromium headless isolado; moldura real dialogue_frame.png com Crop(18,77,2138,571) e Frame38, cor#192c32f5, geometria de screens.rpy. Duas vistas720p empilhadas numa captura1280x1440.",
+        "engine_test": "Não executado pelo produtor; integração/validação no motor pertence ao coordenador."
+      }
+    }
+  ],
+  "historico": [
+    {
+      "id": "u1-ui-pintada",
+      "ficha": "U1",
+      "status": "rejeitado",
+      "reason": "Caixa de diálogo vazia pintada na arte; rejeitado antes de salvar como CG.",
+      "prompt": "Use case: precise-object-edit. Fix ONLY the accidental EMPTY DIALOGUE/UI BOX painted across the BOTTOM of this opaque16:9 visual novel illustration. REMOVE the entire large cream blank rounded rectangle and its dark blue outline/frame occupying roughly bottom quarter. Paint this exact area naturally as the continuation of the existing wooden staircase steps/landing and parquet floor, with correct perspective, material, light and woodgrain, continuous with surrounding scene. This is a SCENIC CG only: absolutely NO dialogue box, text box, panel, label, border, frame or interface of any kind anywhere. Keep ALL upper artwork, Tainá's approved face, curly high bun, mature adult proportions, exact clothing (open denim shirt, white tee/coral motif, olive trousers, coral lanyard, white sneakers), pose/gesture/expression, room furniture/plants/windows/post-its/lamps and lighting unchanged as closely as possible. Tainá has NO notebook. Do not move or resize any person or object. Natural full-frame opaque painted scene, no transparency. Same native16:9 canvas; do not crop. No text, invented logos or watermark.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-130c1a86-d8d2-4e5c-8e72-eebee57c8534.png",
+          "role": "ambiente",
+          "sha256": "82ce22e7e7e54dff901133c3bda1872fb413f5219858d7a861782dc75cc89916"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-3576b674-ecd0-4d0a-bee4-c8bf0221faae.png",
+      "integrado": false,
+      "source_sha256": "ac87017b63360bf32f8394b1dc84d15f3527a2ccc311f21f288f5169d2d12fa0",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "path": "docs/arte/cgs-gerados/historico/u1-ui-pintada.png",
+      "sha256": "ac87017b63360bf32f8394b1dc84d15f3527a2ccc311f21f288f5169d2d12fa0",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "u2-ui-pintada",
+      "ficha": "U2",
+      "status": "rejeitado",
+      "reason": "Caixa de diálogo vazia pintada na arte; rejeitado antes de salvar como CG.",
+      "prompt": "Use case: illustration-story. Asset: ONE opaque cinematic visual novel CG, landscape EXACT16:9, request1920x1080 native PNG; do not make a sprite sheet or panels. Match existing game's Style C: clean dark slightly pencil-textured outlines, restrained slightly desaturated colors, broad soft cel-shadow planes, natural adult proportions exactly matching the provided approved sprites, simple expressive anime VN faces. Not realistic/photo/3D, not chibi or glossy anime. Every sprite reference is an EXACT identity/body/hair/wardrobe anchor, never mix the people. Background reference sets recognizable architecture/perspective/materials and light, not literal text. NO legible text, numbers, brands, new logos, watermark, protagonist face/body/hands, or extra identifiable people. Reserve BOTTOM40percent of image for a large dialogue box: ONLY quiet floor/table backs/seat backs there. ALL faces, important hands/objects stay above60percentheight, faces around18–43percentheight, so they remain visible even with large-font dialogue. The CG shows the described instant BEFORE any result or player choice, no implied victory/approval/reward. SCENE U2, honest interview around glass meeting table, afternoon. Image1 actual meeting room: cream walls, glass tabletop, dark blue chairs, plants, warm afternoon window and framed abstract seascapes. View from unseen interviewer across table. Only THREE people: Bia Image2 centered seated, Tainá Image3 seated left listening attentively, Vinícius Image4 seated right with arms crossed, quietly a little impatient, no caricature. Bia same tan/brown skin, very long straight black hair with blunt bangs, purple drop earrings, yellow tee with same simple sunset/waves motif, jeans and bead bracelet. She holds her dark screen phone and gestures sincerely while remembering a bus episode. Her olive-brown backpack rests on adjacent chair with visible blue water bottle in side mesh and PINK RIVER DOLPHIN keychain, all situated above60percent imageheight. Tainá same exact curly high bun/denim shirt/white tee/olive trousers/gold hoops/coral lanyard, notebook may rest unobtrusively on table. Vinícius same adult light skin, brown wavy hair, faint stubble, white rolled-sleeve button shirt under dark petrol quilted vest and black watch. Faces and gesture high enough to survive dialogue overlay; bottom40percent quiet near side of glass table. No currency/values/medals, no melodrama or rich-poor caricature.",
+      "inputs": [
+        {
+          "path": "game/images/bg/sala_reunioes_tarde.png",
+          "role": "ambiente",
+          "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-4c243142-9b00-4f82-b205-50c1e634e145.png",
+      "integrado": false,
+      "source_sha256": "b3533d37e4fce610f94cf5467d730973c5d6cdc090cb9130af90f0afac0a99c0",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "path": "docs/arte/cgs-gerados/historico/u2-ui-pintada.png",
+      "sha256": "b3533d37e4fce610f94cf5467d730973c5d6cdc090cb9130af90f0afac0a99c0",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "u2-v2-frontal-luz-quente",
+      "ficha": "U2",
+      "path": "docs/arte/cgs-gerados/historico/u2-v2-frontal-luz-quente.png",
+      "status": "rejeitado",
+      "prompt": "Use case: precise-object-edit. Fix ONLY the accidental EMPTY DIALOGUE/UI BOX drawn across BOTTOM of this opaque16:9 illustration. REMOVE the entire large translucent cream rounded rectangle and all its outline/frame in bottom third. Replace ONLY that area with natural continuation of the near side of the existing GLASS MEETING TABLE, its reflection and chair backs, consistent perspective/light. This is a SCENIC CG only: NO dialogue/text box, panel, decorative frame/border, overlay or interface anywhere. KEEP ALL upper artwork and exact three people unchanged: Bia centered with long black blunt-bang hair, purple earrings, yellow sunset/waves tee, phone in hand and speaking gesture, backpack with blue bottle and pink river dolphin keychain; Tainá left with curly high bun/denim shirt/white tee/coral lanyard listening; Vinícius right brown wavy hair/stubble/white shirt/petrol vest/black watch arms crossed. Preserve approved identities, adult face/body/head proportions, clothes, expressions, poses, room architecture, colors and light. Do not move/resize anyone or alter background above accidental box. Full-frame opaque natural painted scene, same native16:9 canvas, no crop, text, logo or watermark.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-4c243142-9b00-4f82-b205-50c1e634e145.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "b3533d37e4fce610f94cf5467d730973c5d6cdc090cb9130af90f0afac0a99c0"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/sala_reunioes_tarde.png",
+          "role": "referência original aprovada",
+          "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-8159703b-acf4-4d29-8432-2daa3f2ef083.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": null,
+      "reason": "Versão frontal, substituída por câmera diagonal e luz diurna neutra.",
+      "previous_candidate_path": "game/images/cgs/u2.png",
+      "source_sha256": "bf9f094ca79d0c29153373b088b933c3181a1d769a081cecb5e3face2f3e7060",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "bf9f094ca79d0c29153373b088b933c3181a1d769a081cecb5e3face2f3e7060",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "u2-v3-chaveiro-baixo",
+      "ficha": "U2",
+      "path": "docs/arte/cgs-gerados/historico/u2-v3-chaveiro-baixo.png",
+      "status": "rejeitado",
+      "prompt": "Use case: identity-preserve. Revised production visual novel CG, opaque native16:9 PNG, same game clean dark pencil-like outlines and simple soft cel-shadow planes, restrained detail not realism. KEEP approved faces, adult ages, ethnicity/skin tones, hair, proportions and exact CLOTHING from the sprite references. Do not redesign or mix identities. Increase specificity through light/composition/environment/acting, not extra portrait texture. NO global cold tint that bleaches skin or clothing. NO UI/dialogue box, frame, panels, legible text/digits/logos/watermark, protagonist face/body/hands, outcome or extra identifiable people. Bottom40percent fully painted quiet scenery for actual UI to be added later; faces/active hands/keyprops must remain above60percentheight. Image1 is current room/three-person scene to reframe. Make camera a distinct three-quarter DIAGONAL viewpoint from a CORNER of glass meeting table, looking across table toward the three participants, with clear diagonal perspective lines/reflections, not symmetrical frontal row portrait. Bia fromImage2 dominant center, seated, sincerely telling specific bus experience: slightly asymmetric raised/furrowed eyebrows and mouth mid-sentence, one hand holds dark phone, other open hand explains, neither poverty melodrama nor generic cheerful grin. Tainá Image3 nearer left in3/4view, attentive slightly concerned eyes leaning in with one hand by chin. Vinícius Image4 further right, restrained impatience through crossed arms and sidelong glance, not villain caricature. Preserve exactly Bia yellow sunset/waves tee/long black blunt-bang hair/purple earrings/bead bracelet, backpack with blue bottle and PINK river dolphin keychain visible on chair above UI; Tainá denim/white/olive/coral lanyard/high curly bun; Vinícius white shirt/petrol vest/black watch/wavy brown hair/subtle stubble. Afternoon neutral daylight/blue sky through same window, cream walls and blue chairs true to room, NO sunset orange wash; local warm wood/seascape frames remain their actual colors. Include subtle glass edge reflections, chair stitching, notebook sticky tabs without text. Bottom40percent quiet diagonal near glass tabletop, all three faces, Bia phone/gesture/keychain/bottle above60percentheight. Only these three people.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-8159703b-acf4-4d29-8432-2daa3f2ef083.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "bf9f094ca79d0c29153373b088b933c3181a1d769a081cecb5e3face2f3e7060"
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/sala_reunioes_tarde.png",
+          "role": "referência original aprovada",
+          "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
+        },
+        {
+          "path": "game/images/characters/st_estudante/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-0df0dcd7-199f-4970-a543-f84c0a988593.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "direção térmica/câmera/atuação",
+      "reason": "Composição revisada; chaveiro parcialmente sob a caixa maior, corrigido depois.",
+      "previous_candidate_path": "game/images/cgs/u2.png",
+      "source_sha256": "133dddea2e1bc5f906a89a1c6750ac493ddce9f350c62e839a2c29bf376b4f04",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "133dddea2e1bc5f906a89a1c6750ac493ddce9f350c62e839a2c29bf376b4f04",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "c3-v1-pizza-oculta",
+      "ficha": "C3",
+      "path": "docs/arte/cgs-gerados/historico/c3-v1-pizza-oculta.png",
+      "status": "rejeitado",
+      "prompt": "Use case: illustration-story. ONE opaque cinematic visual novel CG, landscape16:9, request1920x1080 native PNG, one continuous scene. Existing game's Style C: clean dark slightly pencil-textured contours, restrained slightly desaturated colors, broad simple soft cel-shadow planes, adult body/face/head proportions exactly matching approved sprites, expressive simple anime VN faces. Every sprite is exact identity, age, build, hair and CLOTHES reference, no redesign or mixing people. Background sets recognizable room architecture, light/materials. NO readable text, digits, branding, new logos, watermark, panels, decorative borders, dialogue/text boxes, interface overlay, blank UI placeholder, protagonist body/face/hands or extra recognizable people. CRITICAL: bottom40percent is still fully painted natural scene (quiet floor/table/partition), NEVER a drawn empty dialogue box. Actual dialogue UI is added later by engine and must NOT be depicted. All faces, key gesturing hands and narrative objects above60percentheight; faces around18–43percentheight. No outcome/reward/choice revealed. SCENE C3, beginning of late-night deployment change window, BEFORE success/failure or later coworkers arrive. Image1 corporate office at night, blue-gray room with city windows dark outside, wood desk, blue chairs and binder shelves. First-person seated at war-room desk. ONLY TWO PEOPLE anywhere: Valéria Image2 standing to left-center checking printed deployment checklist at chest/table-high level, Ingrid Image3 seated right at one of TWO large desktop monitors, serious focused but not angry, both with contained fatigue. Valéria EXACT approved mature brown/Black skin, short tight curls gray at temples, burgundy rectangular glasses/gold hoops, mustard blazer, white top, blue lanyard, charcoal trousers. Ingrid EXACT approved fair skin, short platinum pixie with dark shaved sides, dark ear studs, red/navy plaid shirt over gray tee, badge and small forearm V tattoo. Faces recognizable not profiles hiding identity. Two monitors show only neutral gray/blue generic window blocks and unfinished progress bars with NO readable letters/digits/percentages/error icons or green-check/red-cross outcome. Open boxes of cold pizza and printed checklist with abstract pen markings are on far side of desk above60percentheight; no textCAB. Cold monitor light plus restrained warm desk lamp. Bottom40percent quiet near tabletop only. NO Jorge, Kauã or other people, NO result alarm or celebration.",
+      "inputs": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "ambiente/layout/luz",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "identidade aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "referência original aprovada",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "referência original aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-b67a9b5e-84fb-4a89-9628-865563773bcc.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": null,
+      "reason": "Pizza na região encoberta pelo diálogo; composição substituída.",
+      "previous_candidate_path": "game/images/cgs/c3.png",
+      "source_sha256": "653450444f335ccf1004ce05425270b3dc21ea7272fc144e1165214dd5e097eb",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "653450444f335ccf1004ce05425270b3dc21ea7272fc144e1165214dd5e097eb",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "c3-v2-pizza-armario",
+      "ficha": "C3",
+      "path": "docs/arte/cgs-gerados/historico/c3-v2-pizza-armario.png",
+      "status": "rejeitado",
+      "prompt": "Use case: precise-object-edit. Fix ONLY placement of COLD PIZZA so it remains visible above dialogue overlay. This exact CG has correct approved Valéria and Ingrid, night office, two screens and checklist; PRESERVE BOTH PEOPLE and ALL their faces/hairstyles/ages/body proportions/wardrobe/pose/paper and monitors unchanged. The current open pizza boxes in foreground LEFT are too low and will be hidden by dialogue. REMOVE the foreground pizza stack and fill that foreground area with natural wood desk surface. Move the SAME open cold pizza box, smaller with normal perspective, onto a SMALL HIGH SIDE RETURN of the desk at LEFT beside the lamp/back wall (where the coffee equipment sits), so visible pizza slices and entire open box sit in UPPER HALF of image, roughly x5–25percent imagewidth and y35–58percent imageheight. Food must stay ABOVE60percentheight. The raised side desk return can connect naturally to existing work desk; preserve believable perspective, night monitor light and warm lamp. Do not introduce extra people, hands, food types, kitchen or new story props. Keep Valéria's raised printed checklist and Ingrid's focused face above dialogue area. Bottom40percent should be quiet unimportant near tabletop only; absolutely NO UI/dialoguebox/frame/text/watermark. Same opaque native16:9 canvas, no crop.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-b67a9b5e-84fb-4a89-9628-865563773bcc.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "653450444f335ccf1004ce05425270b3dc21ea7272fc144e1165214dd5e097eb"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "referência original aprovada",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "referência original aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-b04c8eda-ad7e-4b08-9c98-159fd7362ce5.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": null,
+      "reason": "Tentativa intermediária de reposicionar pizza; substituída por câmera natural sobre a mesa.",
+      "previous_candidate_path": "game/images/cgs/c3.png",
+      "source_sha256": "f1c5d3aea30a5a48f9929fb390c03f6723faf89ebde51a7c92273eb58109d75a",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "f1c5d3aea30a5a48f9929fb390c03f6723faf89ebde51a7c92273eb58109d75a",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "c3-v3-pizza-baixa",
+      "ficha": "C3",
+      "path": "docs/arte/cgs-gerados/historico/c3-v3-pizza-baixa.png",
+      "status": "rejeitado",
+      "prompt": "Use case: illustration-story. ONE revised production CG, opaque native16:9 PNG. Match existing game's clean dark pencil-like outline and restrained soft cel-shadow planes, natural adult proportions and exact approved identities/ages/ethnicities/skin tones/hair/CLOTHES from sprites. Rich believable environment detail, specific acting and distinct camera; no realistic portrait texture, no global blue filter bleaching skin. NO interface/dialoguebox/frame/panels, readable text/digits/newlogos/watermark, protagonist face/body/hands, result/reward or extra identifiable people. Actual engine dialogue is added later: lower40percent must be natural quiet floor/near tabletop/partition, while faces, gesturing hands and narrative objects are in upper60percent. Rebuild C3 with a DIFFERENT NATURAL CAMERA/COMPOSITION, not artificially lifting props to a cabinet. Beginning of late-night deployment change window, before any result. Same recognizable blue-gray office: suspended ceiling, binders, city windows dark blue outside. First-person from CORNER of large shared worktable, slightly elevated seated eye-level looking DIAGONALLY across tabletop; perspective lines clearly oblique, wide enough that FAR half of table is at roughly45–58percentimageheight while EMPTY near tabletop fills lower40percent. ONLY TWO people: Valéria Image2 stands behind far-left portion checking a printed checklist at chest height; Ingrid Image3 sits behind far-right corner concentrating at two large monitors, faces around20–42percentheight. Preserve EXACT mature brown/Black Valéria, short tight saltpepper curls/red rectangular glasses/goldhoops/mustard blazer/white top/blue lanyard/charcoal trousers; EXACT fair Ingrid, platinum shortpixie/darkshavedside/earstuds/rednavyplaid/graytee/badge/smallVtattoo. Acting: Valéria tired lowered eyelids but focused raised brow tracking checklist, quiet closed mouth; Ingrid heavy eyelids and slight focused brow tension, leaning forward toward screen, determined concentration rather than anger. No changed ages/skin/hair, no exaggerated dark circles or wrinkles. BLUE NIGHT atmosphere with LOCAL cool monitor highlights on naturally colored faces and small restrained warm desk lamp pool only; no orange overall lighting. On FAR SIDE OF SAME MAIN TABLE, in uppermiddle and visibly NATURALLY RESTING ON TABLE: one open cardboard box with cold pizza slices, beside printed deployment sheet and a plain mug. Pizza/printed sheet must all lie around45–58percentheight because camera/table composition places them there, NOT on a raised cabinet, not floating or propped up, no artificial pedestal. Two monitors with generic gray-blue windows and incomplete progress bars, NO legible text, percent, error/greencheck/result. Keep visible cable routing, blank sticky tabs, cardboard grease marks and plain pen as restrained environment detail. Bottom40percent only calm near tabletop; no narrative object there. NO Jorge/Kauã/other people.",
+      "inputs": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "ambiente/layout/luz",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "identidade aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_noite.png",
+          "role": "referência original aprovada",
+          "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/serious.png",
+          "role": "referência original aprovada",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-128cf817-c674-49c6-be09-8791b4e2ed24.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "direção: contraste térmico, atuação e câmera",
+      "reason": "Noite azul e pizza natural na mesa, mas ainda baixa para a caixa maior; câmera mais aberta solicitada.",
+      "previous_candidate_path": "game/images/cgs/c3.png",
+      "source_sha256": "ca4f031acf8043c5dcb970f71816ad68d3ba6bdffc8f3eb6a0e4411038247349",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "ca4f031acf8043c5dcb970f71816ad68d3ba6bdffc8f3eb6a0e4411038247349",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "u1-v2-luz-quente",
+      "ficha": "U1",
+      "path": "docs/arte/cgs-gerados/historico/u1-v2-luz-quente.png",
+      "status": "rejeitado",
+      "prompt": "Use case: precise-object-edit. Fix ONLY the accidental EMPTY DIALOGUE/UI BOX painted across the BOTTOM of this opaque16:9 visual novel illustration. REMOVE the entire large cream blank rounded rectangle and its dark blue outline/frame occupying roughly bottom quarter. Paint this exact area naturally as the continuation of the existing wooden staircase steps/landing and parquet floor, with correct perspective, material, light and woodgrain, continuous with surrounding scene. This is a SCENIC CG only: absolutely NO dialogue box, text box, panel, label, border, frame or interface of any kind anywhere. Keep ALL upper artwork, Tainá's approved face, curly high bun, mature adult proportions, exact clothing (open denim shirt, white tee/coral motif, olive trousers, coral lanyard, white sneakers), pose/gesture/expression, room furniture/plants/windows/post-its/lamps and lighting unchanged as closely as possible. Tainá has NO notebook. Do not move or resize any person or object. Natural full-frame opaque painted scene, no transparency. Same native16:9 canvas; do not crop. No text, invented logos or watermark.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-130c1a86-d8d2-4e5c-8e72-eebee57c8534.png",
+          "role": "alvo de edição",
+          "sha256": "82ce22e7e7e54dff901133c3bda1872fb413f5219858d7a861782dc75cc89916"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/startup_coworking_manha.png",
+          "role": "ambiente",
+          "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-3576b674-ecd0-4d0a-bee4-c8bf0221faae.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "source_sha256": "ac87017b63360bf32f8394b1dc84d15f3527a2ccc311f21f288f5169d2d12fa0",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "ac87017b63360bf32f8394b1dc84d15f3527a2ccc311f21f288f5169d2d12fa0",
+      "reason": "Substituída por manhã neutra/turquesa com cores naturais.",
+      "previous_candidate_path": "game/images/cgs/u1.png",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "c1-v1-luz-quente",
+      "ficha": "C1",
+      "path": "docs/arte/cgs-gerados/historico/c1-v1-luz-quente.png",
+      "status": "rejeitado",
+      "prompt": "Use case: illustration-story. ONE opaque cinematic visual novel CG, landscape16:9, request1920x1080 native PNG, one continuous scene. Existing game's Style C: clean dark slightly pencil-textured contours, restrained slightly desaturated colors, broad simple soft cel-shadow planes, adult body/face/head proportions exactly matching approved sprites, expressive simple anime VN faces. Every sprite is exact identity, age, build, hair and CLOTHES reference, no redesign or mixing people. Background sets recognizable room architecture, light/materials. NO readable text, digits, branding, new logos, watermark, panels, decorative borders, dialogue/text boxes, interface overlay, blank UI placeholder, protagonist body/face/hands or extra recognizable people. CRITICAL: bottom40percent is still fully painted natural scene (quiet floor/table/partition), NEVER a drawn empty dialogue box. Actual dialogue UI is added later by engine and must NOT be depicted. All faces, key gesturing hands and narrative objects above60percentheight; faces around18–43percentheight. No outcome/reward/choice revealed. SCENE C1, morning corporate office. Image1 approved room: blue-gray walls and suspended ceiling, right-hand city windows, wooden work desks, blue office chairs, binder shelves. First-person seated beside Valéria. ONLY visible person is Valéria Image2 at LEFT in three-quarter profile, exact mature brown/Black woman, short tightly curled black hair with gray temples, burgundy rectangular glasses, gold hoop earrings, mustard blazer over white blouse, navy lanyard and charcoal trousers. Natural attentive expression, pointing toward monitor bezel with hand staying OUTSIDE screen content. Dominant desktop monitor on RIGHT is absolutely FRONTAL, perfectly RECTANGULAR and AXIS-ALIGNED (horizontal/vertical edges, NO trapezoid/perspective/slope), dark gray bezel, old3:2 display. Composition target: display content area roughly x55–94percent of imagewidth, y13–58percent of imageheight, ratio3:2. Interior screen is a completely UNIFORM pale gray/cream EMPTY rectangle, no graphics, no titlebar, no interface lines, no text whatsoever, no reflection, no glare, no finger/object occlusion. The ENGINE later overlays exact Image3 into this rectangle. Image3 is only aspect/color convention reference; DO NOT reproduce its interface or text. Entire empty rectangle must be clearly bounded and unobscured above dialogue zone; sufficient outer bezel. Mug/papers may be on desk, unimportant keyboard and near tabletop fill bottom40percent. No other people.",
+      "inputs": [
+        {
+          "path": "game/images/bg/escritorio_interior_manha.png",
+          "role": "ambiente/layout/luz",
+          "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/artifacts/co_sgc_legado.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "382cb5f278fabd90f4ed2346afd62712de1bc8d8b1d4db822bfa3f7c72f2cebf"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_manha.png",
+          "role": "ambiente",
+          "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/artifacts/co_sgc_legado.png",
+          "role": "identidade aprovada",
+          "sha256": "382cb5f278fabd90f4ed2346afd62712de1bc8d8b1d4db822bfa3f7c72f2cebf"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-d60ef24e-b19e-4123-9837-1e6b1ed15599.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "source_sha256": "9d39d4ad845fe32423d094922608f9aa0a843a806aed1f993a784c57a10d66de",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "9d39d4ad845fe32423d094922608f9aa0a843a806aed1f993a784c57a10d66de",
+      "reason": "Substituída por iluminação neutra de escritório e atenção crítica.",
+      "previous_candidate_path": "game/images/cgs/c1.png",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "c2-v1-atuacao-generica",
+      "ficha": "C2",
+      "path": "docs/arte/cgs-gerados/historico/c2-v1-atuacao-generica.png",
+      "status": "rejeitado",
+      "prompt": "Use case: illustration-story. ONE opaque cinematic visual novel CG, landscape16:9, request1920x1080 native PNG, one continuous scene. Existing game's Style C: clean dark slightly pencil-textured contours, restrained slightly desaturated colors, broad simple soft cel-shadow planes, adult body/face/head proportions exactly matching approved sprites, expressive simple anime VN faces. Every sprite is exact identity, age, build, hair and CLOTHES reference, no redesign or mixing people. Background sets recognizable room architecture, light/materials. NO readable text, digits, branding, new logos, watermark, panels, decorative borders, dialogue/text boxes, interface overlay, blank UI placeholder, protagonist body/face/hands or extra recognizable people. CRITICAL: bottom40percent is still fully painted natural scene (quiet floor/table/partition), NEVER a drawn empty dialogue box. Actual dialogue UI is added later by engine and must NOT be depicted. All faces, key gesturing hands and narrative objects above60percentheight; faces around18–43percentheight. No outcome/reward/choice revealed. SCENE C2, Jorge opens door to collective office surprise BEFORE his retirement announcement. Image1 office party late afternoon with ceiling bunting/balloons, room lights dim. Change camera to first-person emerging behind low office partition so door appears near back center-right, not same camera as original background. Exactly FOUR recognizable people: Jorge Image2 in doorway at center, SURPRISED and starting to smile, holding reading glasses in hand, exact older light-skinned man with gray side-parted combed hair and gray mustache, pale blue short-sleeve collared shirt, gray knit sleeveless cardigan/vest, beige trousers. Valéria Image3 left foreground with same mature face/gray temple curls/burgundy glasses/mustard blazer/white top/navy lanyard. Kauã Image4 left-center foreground smiling/clapping, same tan man with black hair tied in low bun, subtle stubble, olive hoodie over black tee, gray headphones around neck. Ingrid Image5 right foreground smiling/clapping, exact pale young woman with short platinum pixie hair and dark shaved sides, dark ear studs, burgundy/navy checked shirt over gray tee, badge and small black V tattoo on forearm. Preserve all four approved ages/builds/faces/clothing. Only tiny indistinct coworkers behind partitions if needed, NO extra visible face. Collective preparations at side table in UPPER MIDDLE RIGHT, above60percentheight and unobscured: a rectangular cake with an abstract blue-gray old-software screen pattern but NO writing, a NEW white mug with blue stripe, and a large open card with illegible abstract signature squiggles plus tiny beige computer-server drawing wearing party hat. All THREE objects present together as team preparations, no attribution or individual gift exchange, no protagonist contribution visualized. No birthday/25/retirement writing, no result/medal/trophy. Bottom40percent only quiet foreground partition/floor, gifts and faces MUST stay above it.",
+      "inputs": [
+        {
+          "path": "game/images/bg/escritorio_interior_festa.png",
+          "role": "ambiente/layout/luz",
+          "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
+        },
+        {
+          "path": "game/images/characters/co_legado/thinking.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_dev/neutral.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/thinking.png",
+          "role": "identidade/roupa/proporção aprovada",
+          "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/escritorio_interior_festa.png",
+          "role": "ambiente",
+          "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
+        },
+        {
+          "path": "game/images/characters/co_legado/thinking.png",
+          "role": "identidade aprovada",
+          "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f"
+        },
+        {
+          "path": "game/images/characters/co_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+        },
+        {
+          "path": "game/images/characters/co_dev/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712"
+        },
+        {
+          "path": "game/images/characters/co_qualidade/thinking.png",
+          "role": "identidade aprovada",
+          "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-e9a66e9d-2e60-41f1-8195-5a9a5fe87ff5.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "source_sha256": "659224550d417daa96147fea05a464d4cabd89d764c0b0ac1b66c260d0928649",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "659224550d417daa96147fea05a464d4cabd89d764c0b0ac1b66c260d0928649",
+      "reason": "Substituída por reações específicas e calor festivo pontual.",
+      "previous_candidate_path": "game/images/cgs/c2.png",
+      "png": {
+        "width": 1672,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    },
+    {
+      "id": "u1-v3-sem-caderno",
+      "ficha": "U1",
+      "path": "docs/arte/cgs-gerados/historico/u1-v3-sem-caderno.png",
+      "status": "rejeitado",
+      "prompt": "Use case: identity-preserve. Revised production visual novel CG, opaque native16:9 PNG, same game clean dark pencil-like outlines and simple soft cel-shadow planes, restrained detail not realism. KEEP approved faces, adult ages, ethnicity/skin tones, hair, proportions and exact CLOTHING from the sprite references. Do not redesign or mix identities. Increase specificity through light/composition/environment/acting, not extra portrait texture. NO global cold tint that bleaches skin or clothing. NO UI/dialogue box, frame, panels, legible text/digits/logos/watermark, protagonist face/body/hands, outcome or extra identifiable people. Bottom40percent fully painted quiet scenery for actual UI to be added later; faces/active hands/keyprops must remain above60percentheight. Image1 current CG is composition target. Revise MORNING LIGHT only: neutral clear-sky daylight with soft pale-blue exterior sky, cooler turquoise glass wall/window reflections and fresh greens, natural neutral ivory brick walls; remove the strong golden-hour orange wash from parquet/walls. Keep some warm wood material color and realistic gentle daylight patches, not everything blue or grayscale. Tainá retains natural warm brown complexion, exact approved high curly brown bun/loose curls, gold hoops, denim overshirt, white tee with indistinct coral circle, olive trousers, white sneakers, coral lanyard. Keep wide first-person staircase landing camera and welcoming extended hand; warm open engaged smile with slightly raised attentive eyebrow, same identity and proportions, no notebook. Preserve rich office details: blank colored post-its behind turquoise glass, pendant lights, plant leaves, chair casters, neatly varied laptop positions, wood stairs and arched green-shuttered windows. Do not add people. Natural staircase/floor fills bottom40percent, never painted UI.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-3576b674-ecd0-4d0a-bee4-c8bf0221faae.png",
+          "role": "alvo da edição; versão anterior",
+          "sha256": "ac87017b63360bf32f8394b1dc84d15f3527a2ccc311f21f288f5169d2d12fa0"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "identidade aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        },
+        {
+          "path": "game/images/bg/startup_coworking_manha.png",
+          "role": "identidade aprovada",
+          "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+        }
+      ],
+      "approved_references": [
+        {
+          "path": "game/images/bg/startup_coworking_manha.png",
+          "role": "referência original aprovada",
+          "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+        },
+        {
+          "path": "game/images/characters/st_mentora/neutral.png",
+          "role": "referência original aprovada",
+          "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-7fc3-7753-9463-6044397df80a\\exec-8274dad2-203c-4bb8-a348-b2a924a599c8.png",
+      "integrado": false,
+      "runtime_integrated": false,
+      "revision": "direção térmica/câmera/atuação",
+      "source_sha256": "f943c63eed4933af726fd783fa47b84217823d9986023aa3c910d420154c5db6",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "png_color_type": 2,
+      "sha256": "f943c63eed4933af726fd783fa47b84217823d9986023aa3c910d420154c5db6",
+      "reason": "Versão de luz revisada sem caderno, substituída para seguir o roteiro atual confirmado pelo coordenador.",
+      "previous_candidate_path": "game/images/cgs/u1.png",
+      "png": {
+        "width": 1671,
+        "height": 941,
+        "minAlpha": 255,
+        "maxAlpha": 255
+      }
+    }
+  ],
+  "validation": {
+    "files": "17 PNGs incluindo11 versões históricas: todos os pixels opacos(alpha255), dimensões registradas do arquivo nativo, hashes de fontes/saídas/referências conferidos.",
+    "native_dimensions": "U1/U2/C1 nativos1671x941; U5/C2/C3 nativos1672x941. Diferença de1pixel preservada: sem crop, resize, reencode ou normalização. QA com cover central mostra que os essenciais não são cortados.",
+    "image_processing": "Somente chamadas image_gen builtin separadas e cópias byte-exact. Nenhum processamento de pixels por Python ou outra ferramenta.",
+    "qa": "Seis capturas do Chromium, cada uma com duas vistas1280x720 normal/maior usando o asset real da moldura e geometria atual; C1 inclui overlay temporário do artefato existente.",
+    "scope": "Este produtor alterou apenas6CGs, manifesto, QA6 e histórico. Nenhuma edição runtime, HTML do projeto, áudio, roteiro ou commit.",
+    "decision_U1": "Ficha antiga sem caderno foi superada por confirmação do roteiro atual e decisão do coordenador; caderno laranja da sprite aprovada incluído sem alterar fala.",
+    "decision_C2": "Uma base coletiva com bolo/caneca/cartão; contribuição do jogador permanece decisão narrativa e não vira três camadas visuais exclusivas.",
+    "decision_C3": "Pizza permaneceu apoiada naturalmente na mesa; zona livre obtida abrindo a câmera, sem pedestal ou móvel artificial."
+  },
+  "counts": {
+    "final_cgs": 6,
+    "rejected_or_superseded_versions": 11,
+    "qa_images": 6
+  },
+  "cleanup": {
+    "temporary_path": "X:/dev-tmp/requirements-whisper/cgs-startup-corporativo/",
+    "retained": true,
+    "reason": "A revisão automática rejeitou Remove-Item recursivo com blocked by policy. Não houve tentativa por outro método.",
+    "contents": "HTMLs de QA, script de leitura de PNG e perfil isolado Edge; sem segredos ou dados reais.",
+    "processes": "Nenhum msedge.exe com o perfil desta tarefa permaneceu em execução na conferência final."
+  }
+}

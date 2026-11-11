@@ -64,10 +64,12 @@ label st_05_entrevista:
 
     $ advance_minutes(10)
     show st_estudante neutral at right_zoom
+    $ cg_mostrar("u2")
     st_estudante "Tipo assim: eu estava no ônibus, voltando do campus. Lancei o almoço, R$ 20, que foi o prato feito do restaurante perto do bloco."
     st_estudante "A internet caiu. Ficou aquela rodinha girando. Eu toquei em Salvar de novo."
     st_estudante "Quando o sinal voltou, o almoço estava lá duas vezes. O total ficou R$ 20 acima."
     show st_estudante thinking at right_zoom
+    $ cg_retirar()
     st_estudante "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar."
 
     show st_mentora neutral at left_zoom

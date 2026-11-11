@@ -63,12 +63,15 @@ label co_01_chegada:
 
     $ advance_minutes(20)
     "{i}[NOME_CO_MENTORA] puxa uma cadeira para você ao lado da mesa dela e abre o SGC no monitor.{/i}"
-    show expression "images/artifacts/co_sgc_legado.png" as tela_sgc at artefato_tela
-    with dissolve
+    # Com a CG, o artefato original do SGC é desenhado dentro do monitor dela.
+    if not cg_mostrar("c1"):
+        show expression "images/artifacts/co_sgc_legado.png" as tela_sgc at artefato_tela
+        with dissolve
     "{i}A tela é cinza, com abas em degradê azul e botões em relevo. A tabela de chamados tem uma letra tão pequena que você chega mais perto.{/i}"
     co_mentora "Olha o chamado 48213. O que você vê aí?"
     "{i}Estado: Resolvido. Campo Solução: vazio. Alguém fechou o chamado e não escreveu o que fez.{/i}"
     co_mentora "Isso. Agora pensa em quem abriu. A pessoa vê \"Resolvido\" e mais nada. Se o problema continua, o que ela faz?"
+    $ cg_retirar()
     "{i}Liga para a central. Provavelmente mais de uma vez.{/i}"
     co_mentora "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\"."
     hide tela_sgc

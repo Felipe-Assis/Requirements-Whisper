@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "status": "Dois estudos gerados e conferidos visualmente; não integrados e aguardando aprovação.",
+  "authorization": "Lote adicional do quarto explicitamente autorizado pelo coordenador após a seleção do piloto. Somente candidatos em docs/arte/interiores-piloto; não substitui game/.",
+  "active_aliases": {
+    "quarto_manha": "game/data/backgrounds.rpy:42 → game/images/evolucao/quarto/quarto_manha_base.png",
+    "quarto_noite": "game/data/backgrounds.rpy:43 → game/images/evolucao/quarto/quarto_noite_base.png"
+  },
+  "assets": [
+    {
+      "id": "quarto_manha",
+      "status": "gerado",
+      "integrado": false,
+      "path": "docs/arte/interiores-piloto/quarto_manha.png",
+      "prompt": "Use case: precision-edit / environment material restoration. Edit FIRST reference image, the actual active morning student bedroom background. Output ONE opaque landscape PNG EXACTLY1672x941, identical canvas/framing. This is a texture/finish/light STUDY of the SAME original room, NOT a redesign. Geometry and projection are locked: every outline, corner, furniture edge and support line remains at the exact original pixel position, no camera move/crop/zoom/perspective/extra border. Original firstimage only controls layout. Other references ONLY demonstrate richer handdrawn finish/material craft: DO NOT borrow their architecture/objects/people/camera. Last reference is a closer CG from same bedroom; use its wood/fabric/plaster quality ONLY, NEVER its camera or its fixed laptop/phone/bottle/bag. Preserve simple affordable Brazilian student's room and all existing items EXACTLY: single wooden bed at left-center, one pillow/white sheet/BLUE coverlet with identical outline/folds; little wooden nightstand at farleft with empty top/drawer/empty lower shelf; rectangular wood framed two-panel window, brass curtainrod, same BLUE curtain tied at left with exact silhouette/folds; wooden desk at right, exact empty tabletop/front edge/legs; wood chair and BLUE padded seat directly in front, same legs/rails; same blue rectangular rug and plank floor. NO additions/removals/relocations, no rearranged cloth or handles. ENRICH SURFACES ONLY with illustrated subtle wood grain and occasional light honest usage marks, wood joinery/beveled edges within current contours, matte plaster fine unevenness, very fine woven fabric/stitch texture on existing hems, soft occlusion/contact shadows where original parts already meet. Maintain SAME blue palette and domestic wood type, do not turn wood gray/metal or make clinical/expensive room. Reduce global orange wash: neutral warm offwhite plaster, natural domestic midbrown wood, BLUE coverlet/curtain/rug, daylight white balance neutral with localized modest sunlight warmth and cooler neutral shadows. Keep existing sunpatch pattern/direction, blue sky/clouds, same morning setting. Maintain actual handdrawn VN contour/painted grain, restrained texture and accurate perspective. No photoreal/3D gloss/hyperreal noise. Every intentional blank wall and tabletop stays blank: no posters/photos/pictures/switches/sockets/extra moldings/panels; no laptop/phone/bottle/books/plants/lamps/pens/ornaments/collectibles. Engine composes these later in11reserved zones. Lock especially deskfront at y~510 and nightstandtop y~580 in1672x941; do not reshape these supports. Preserve bare wall reserved rectangles x100–483,y131–288 and x1328–1650,y79–331; entire desk supportarea x1051–1672,y368–547; nightstand x172–303,y544–608. DO NOT draw boxes, coordinates, labels, text, watermark, people or UI. Strict image1 samecomposition, more precise rich finish only.",
+      "inputs": [
+        {
+          "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+          "role": "base ativa, geometria e horário",
+          "sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f"
+        },
+        {
+          "path": "game/images/favores/bg/galeria_bancada.png",
+          "role": "referência de acabamento; não copiar arquitetura ou objetos",
+          "sha256": "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b"
+        },
+        {
+          "path": "game/images/bg/startup_coworking_manha.png",
+          "role": "referência de acabamento; não copiar arquitetura ou objetos",
+          "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+        },
+        {
+          "path": "game/images/cgs/t1.png",
+          "role": "referência de acabamento; não copiar arquitetura ou objetos",
+          "sha256": "7ecde768916ac0586d71220fad553f1e4e6495f212a1039dfc19a67fc6275977"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-e567cb54-f157-434d-9d2b-2f80eabfb3b6.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_comparacao_visual",
+        "integracao": "pendente",
+        "observacao": "Comparação antes/depois e50% em navegador, com11zonas originais: apoios da mesa/criado-mudo, contornos dos móveis, janela e cortina permanecem compatíveis. Nenhum objeto/cartaz novo nas zonas reservadas. Mesmos materiais domésticos e azuis nos dois horários; textura é o estudo, luz matinal menos alaranjada e noite com sombras neutras. Aguarda revisão do coordenador e composição no motor."
+      },
+      "history": [],
+      "generated_source_sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+      "output_sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "geometry_screening": [
+        {
+          "anchor": "mesa_esquerda",
+          "native_xy": [
+            1095,
+            503
+          ],
+          "best_offset_candidate_dx_dy": [
+            -1,
+            0
+          ],
+          "gradient_cosine": 0.896,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "mesa_direita",
+          "native_xy": [
+            1603,
+            492
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.927,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "criado_mudo_direita",
+          "native_xy": [
+            372,
+            581
+          ],
+          "best_offset_candidate_dx_dy": [
+            -1,
+            0
+          ],
+          "gradient_cosine": 0.896,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "janela_inferior_direita",
+          "native_xy": [
+            1234,
+            432
+          ],
+          "best_offset_candidate_dx_dy": [
+            -1,
+            0
+          ],
+          "gradient_cosine": 0.888,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "cadeira_encosto",
+          "native_xy": [
+            1238,
+            467
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.882,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "cama_pe",
+          "native_xy": [
+            860,
+            781
+          ],
+          "best_offset_candidate_dx_dy": [
+            -1,
+            0
+          ],
+          "gradient_cosine": 0.833,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        }
+      ]
+    },
+    {
+      "id": "quarto_noite",
+      "status": "gerado",
+      "integrado": false,
+      "path": "docs/arte/interiores-piloto/quarto_noite.png",
+      "prompt": "Use case: precision-edit / exact environment night variant. Edit FIRST reference image, the actual active NIGHT bedroom. Output ONE opaque landscape PNG EXACTLY1672x941 same canvas. FIRST IMAGE locks all geometry, perspective, camera, silhouetttes, all furniture/support line pixel coordinates AND NIGHT timing. SECOND image is newly approved-for-study MORNING material pass of the SAME room, only use its richer surface finish and same wood/plaster/fabric, not its sunlight/sky. Produce night counterpart to secondimage WITHOUT moving anything from firstimage, no crop/zoom/newperspective. Same affordable student's room. Preserve everything at same coordinates: wooden singlebed left-center, onepillow/whitesheet/BLUE coverlet exact silhouette/folds; empty wooden nightstand at left, same drawer/knob/openemptylowershelf; rectangular wood twopanelwindow, brasscurtainrod, same tied BLUE curtain; empty wood desk right with same top/frontedge/legs; same wood chair and BLUE seat/rails/legs; same blue rug and woodplankfloor. Treat as material-surface edit ONLY: richer fine matteplaster grain, believable smallwoodgrain and lightusage within existing contours, existingpartjoinery, wovenfabric texture/stitching only along existinghems and softcontactocclusion. Match secondimage materials/colors in nightlight, never add furniture or architecture. KEEP NIGHT deep blue sky outside window, same subtlecool windowspill and modestwarm indooroffscreen light fromLEFT; no drawn lamp/moon/visiblelightsource. Avoid global orange wash: offwhite/plaster renders neutral gray-lilac/cool shadows, wood remains domestic midbrown localizedwarmlefthighlights, blue curtain/coverlet/rug remainblue. Enough nightcontrast yet textures readable, no daytime sunshine beams/shadows fromsecondimage. No new objects anywhere. All blank walls and tops deliberately blank for11enginecompositedobjectzones: NO poster/photo/picture/switch/socket/extramolding/panel, laptop/phone/bottle/book/plant/lamp/pen/collectible/ornament; no people/text/logos/watermark/UI. Preserve desk supportarea x1051–1672,y368–547; tablefront at y~510; nightstandtop x172–303,y544–608; wallreservedareas x100–483,y131–288 and x1328–1650,y79–331. No boxes/lines drawn over these. Actualhanddrawn VN darkcontour/painted restrainedgrain, naturalperspective, no photorealism/3Dgloss/hyperrealnoise. Geometry must remainpixelaligned toFIRST, change surfaces only; nightmaterialvariant ofSECOND, not a separate redesign.",
+      "inputs": [
+        {
+          "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+          "role": "base ativa, geometria e horário",
+          "sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595"
+        },
+        {
+          "path": "docs/arte/interiores-piloto/quarto_manha.png",
+          "role": "referência de acabamento; não copiar arquitetura ou objetos",
+          "sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-cafe43fd-6490-4708-9487-ad5cc0b819e0.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_comparacao_visual",
+        "integracao": "pendente",
+        "observacao": "Comparação antes/depois e50% em navegador, com11zonas originais: apoios da mesa/criado-mudo, contornos dos móveis, janela e cortina permanecem compatíveis. Nenhum objeto/cartaz novo nas zonas reservadas. Mesmos materiais domésticos e azuis nos dois horários; textura é o estudo, luz matinal menos alaranjada e noite com sombras neutras. Aguarda revisão do coordenador e composição no motor."
+      },
+      "history": [],
+      "generated_source_sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+      "output_sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "geometry_screening": [
+        {
+          "anchor": "mesa_esquerda",
+          "native_xy": [
+            1095,
+            503
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.954,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "mesa_direita",
+          "native_xy": [
+            1603,
+            492
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.946,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "criado_mudo_direita",
+          "native_xy": [
+            372,
+            581
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.935,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "janela_inferior_direita",
+          "native_xy": [
+            1234,
+            432
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.92,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "cadeira_encosto",
+          "native_xy": [
+            1238,
+            467
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.917,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        },
+        {
+          "anchor": "cama_pe",
+          "native_xy": [
+            860,
+            781
+          ],
+          "best_offset_candidate_dx_dy": [
+            0,
+            0
+          ],
+          "gradient_cosine": 0.902,
+          "method": "Triagem local de gradientes; não prova encaixe nem substitui revisão50%."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Não mover câmera, móveis, janela, cortina, cama, mesa, cadeira ou criado-mudo.",
+    "Manter vazias11zonas dos objetos compostos; não acrescentar cartazes, notebook, celular, garrafa ou colecionáveis.",
+    "Manter madeira doméstica e tecidos azuis nos dois horários.",
+    "T1 consultada como referência de acabamento; não alterada."
+  ],
+  "zones_source": "X:/dev-tmp/requirements-whisper/interiores-hotspots/zonas.json",
+  "qa": {
+    "method": "HTML/canvas em navegador Edge: antes, depois e mistura50%; nenhuma regravação dos PNGs dos estudos.",
+    "paths": [
+      "docs/arte/interiores-piloto/quarto-qa-comparativa.png",
+      "docs/arte/interiores-piloto/quarto-qa-manha-50.png",
+      "docs/arte/interiores-piloto/quarto-qa-noite-50.png"
+    ],
+    "runtime": false,
+    "limits": "Revisão visual e de metadados; ainda depende de aprovação e teste no motor com os sprites/camadas reais antes de integrar.",
+    "files": [
+      {
+        "path": "docs/arte/interiores-piloto/quarto-qa-comparativa.png",
+        "sha256": "3a7d27829c0963bbd2a1447d3203b68a4a09ef11e8beef5e575bf82c66ec0c1f",
+        "width": 2508,
+        "height": 1100
+      },
+      {
+        "path": "docs/arte/interiores-piloto/quarto-qa-manha-50.png",
+        "sha256": "2ef45c43849513f46227c5a894a79653d0a87b302ec3975620f8fdef85cfb960",
+        "width": 1672,
+        "height": 1020
+      },
+      {
+        "path": "docs/arte/interiores-piloto/quarto-qa-noite-50.png",
+        "sha256": "29462a22c45d384fdd1415029b0552da41d981cd09709acbc5c770536d1be21e",
+        "width": 1672,
+        "height": 1020
+      }
+    ]
+  },
+  "originals_preserved": true,
+  "validation": {
+    "errors": [],
+    "assets": 2,
+    "native_bytes_preserved": true,
+    "same_native_size": [
+      1672,
+      941
+    ],
+    "opaque": true,
+    "original_sha256_unchanged": true,
+    "runtime_tested": false
+  },
+  "documents": [
+    {
+      "path": "docs/design/interiores-materiais-identidade.md",
+      "sha256": "b12370d646b113d99f657c89489eade70f950861d639dd87bb26035e8d0d46cf"
+    },
+    {
+      "path": "docs/design/interiores-cgs-dependencias.md",
+      "sha256": "313f6f75bb3d511a081c80f9a47f3fbf2a6d3cec155e033e307fc3b2570f4677"
+    },
+    {
+      "path": "docs/validacao/interiores-hotspots-impacto.md",
+      "sha256": "2127c4b6812cce23b55510dd1ad748f484bc494e1c745a7f8a6118b0bbeb53ca"
+    }
+  ],
+  "zones_source_sha256": "54fd677216a6dc0a3e69d0e44215a1b115f39405504d868960025c28ead0279f"
+}

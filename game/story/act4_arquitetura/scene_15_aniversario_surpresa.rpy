@@ -80,6 +80,7 @@ label scene_15_aniversario_surpresa:
     developer_security "Pessoal, por que está tudo tão quieto por aqui...?"
     play sound "audio/effects/aplausos.ogg"
     "{i}De repente, todos surgem juntos:{/i}"
+    $ cg_mostrar("s4")
 
     show developer_ai positive at left_zoom_2
     show developer_test enthusiastic at right_zoom
@@ -96,6 +97,7 @@ label scene_15_aniversario_surpresa:
     hide developer_coding
 
     show developer_security base_positive at center_zoom
+    $ cg_retirar()
     developer_security "Nossa, gente... Nem sei o que dizer. Vocês são demais!"
     play sound "audio/effects/feedback_positive.ogg"
     # Retorno da conversa "Um dia comum" do tempo livre da semana 4.

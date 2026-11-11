@@ -308,8 +308,10 @@ label joice_semana_8:
             show expression joice_sprite("neutral") as joice
             joice "A gente vai conversando. Pega seu copo, que eu já estou pronta para brindar."
     show expression joice_sprite("positive") as joice
+    $ cg_mostrar("j5_casa" if im_local == "joice_casa" else "j5_campus")
     joice "Eu gosto de ter você por perto. Nos dias de desenho bom e nos dias em que eu só quero guardar tudo numa gaveta."
     "{i}Vocês brindam com o que há na mesa. Tem coisas para comemorar e coisas ainda difíceis de contar. Há tempo para as duas.{/i}"
+    $ cg_retirar()
     return
 
 

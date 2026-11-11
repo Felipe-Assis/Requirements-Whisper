@@ -28,6 +28,26 @@ image bg favor_praca_tarde = Transform("images/favores/bg/praca_tarde.png", xysi
 image bg favor_republica_cozinha = Transform("images/favores/bg/republica_cozinha_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_republica_porta = Transform("images/favores/bg/republica_porta.png", xysize=(1920, 1080), fit="cover")
 
+# Animais das cenas: uma tag só (favor_animal), trocando a pose. Ficam no chão, acima da caixa de diálogo.
+image favor_animal gato = "images/favores/animais/gato_deitado.png"
+image favor_animal pingo_deitado = "images/favores/animais/pingo_deitado.png"
+image favor_animal pingo_guia = "images/favores/animais/pingo_guia.png"
+image favor_animal pingo_sentado = "images/favores/animais/pingo_sentado.png"
+
+# Dia nublado do jardim: o mesmo fundo, mais frio e escuro, como o mapa faz à noite (sem arte nova).
+image bg favor_jardim_joice_chuva = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#c4d2dc") * SaturationMatrix(0.7) * BrightnessMatrix(-0.1))
+
+# x do centro e y do pé em 1920x1080; zoom sobre o arquivo (1536 de largura). Não cobre texto nem portas.
+# Animais pequenos e no piso, sempre no mesmo chão (não sobem nem descem com o tamanho do texto: parte do
+# corpo pode ficar atrás da caixa de diálogo, como num cenário real). Cada pose tem a sua escala, porque os
+# PNG têm o animal em proporções diferentes dentro do mesmo canvas.
+transform favor_chao(x=640, y=735, z=0.13):
+    xanchor 0.5
+    yanchor 1.0
+    xpos x
+    ypos y
+    zoom z
+
 # Variantes de noite: o mesmo fundo escurecido e esfriado, como o mapa faz (im_mapa_luz).
 image bg favor_academia_estudio_noite = Transform("images/favores/bg/academia_estudio.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_academia_recepcao_noite = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
@@ -204,29 +224,34 @@ init 5 python:
     FAVORES_ITENS_TROCAVEIS = ("passe_colaborador", "amostra_tecido", "cine_cartao_programa",
                                "campus_suporte_fotos", "nara_zine")
 
-    # Portas: faixas clicáveis no lado onde a passagem existe. Ficam na área livre
-    # da tela (o painel da sala ocupa x > 1260 e a lista de salas, y > 610).
-    _FAV_ESQ = (50, 190, 150, 400)
-    _FAV_DIR = (1090, 190, 150, 400)
+    # Passagens entre salas do mesmo prédio, de dois tipos (não gastam minutos):
+    #  - hotspot de porta: retângulo sobre uma porta ou abertura que existe na arte do fundo (conferido nos
+    #    PNG; fica na área livre, longe do painel da sala em x > 1260 e da lista de salas em y > 610);
+    #  - atalho de saída: a passagem não tem porta visível e livre no ângulo do fundo (a porta pintada está
+    #    atrás do painel, ou é janela, estante, ferramenta ou tela). Vira uma pílula rotulada logo acima da
+    #    lista de salas, nunca um clique sobre a arte. Dois encaixes por sala.
+    _FAV_ATALHO_A = (40, 536, 440, 64)
+    _FAV_ATALHO_B = (500, 536, 440, 64)
+    FAVORES_ATALHOS = (_FAV_ATALHO_A, _FAV_ATALHO_B)
     FAVORES_PORTAS = {
-        "favor_galeria_corredor": [("favor_galeria_balcao", _FAV_DIR, _("Balcão da loja de Sérgio")),
+        "favor_galeria_corredor": [("favor_galeria_balcao", _FAV_ATALHO_A, _("Balcão da loja de Sérgio")),
                                    ("favor_galeria_mesa", (700, 400, 220, 200), _("Mesa de artistas"))],
-        "favor_galeria_mesa": [("favor_galeria_corredor", _FAV_ESQ, _("Corredor da galeria"))],
-        "favor_galeria_balcao": [("favor_galeria_corredor", _FAV_ESQ, _("Corredor da galeria")),
-                                 ("favor_galeria_bancada", _FAV_DIR, _("Bancada de reparos"))],
-        "favor_galeria_bancada": [("favor_galeria_balcao", _FAV_DIR, _("Balcão da loja"))],
+        "favor_galeria_mesa": [("favor_galeria_corredor", _FAV_ATALHO_A, _("Corredor da galeria"))],
+        "favor_galeria_balcao": [("favor_galeria_corredor", _FAV_ATALHO_A, _("Corredor da galeria")),
+                                 ("favor_galeria_bancada", _FAV_ATALHO_B, _("Bancada de reparos"))],
+        "favor_galeria_bancada": [("favor_galeria_balcao", _FAV_ATALHO_A, _("Balcão da loja"))],
         "favor_academia_recepcao": [("favor_academia_estudio", (780, 200, 300, 400), _("Estúdio do grupo"))],
-        "favor_academia_estudio": [("favor_academia_recepcao", _FAV_ESQ, _("Recepção"))],
+        "favor_academia_estudio": [("favor_academia_recepcao", _FAV_ATALHO_A, _("Recepção"))],
         "favor_cine_foyer": [("favor_cine_sala", (770, 230, 420, 370), _("Sala de projeção"))],
-        "favor_cine_sala": [("favor_cine_foyer", _FAV_ESQ, _("Foyer")),
-                            ("favor_cine_cabine", _FAV_DIR, _("Cabine de projeção"))],
-        "favor_cine_cabine": [("favor_cine_sala", _FAV_ESQ, _("Sala de projeção"))],
-        "favor_mercado_atelie": [("favor_mercado_salao", _FAV_DIR, _("Salão da mostra"))],
-        "favor_mercado_salao": [("favor_mercado_atelie", _FAV_ESQ, _("Ateliê"))],
+        "favor_cine_sala": [("favor_cine_foyer", _FAV_ATALHO_A, _("Foyer")),
+                            ("favor_cine_cabine", _FAV_ATALHO_B, _("Cabine de projeção"))],
+        "favor_cine_cabine": [("favor_cine_sala", _FAV_ATALHO_A, _("Sala de projeção"))],
+        "favor_mercado_atelie": [("favor_mercado_salao", _FAV_ATALHO_A, _("Salão da mostra"))],
+        "favor_mercado_salao": [("favor_mercado_atelie", _FAV_ATALHO_A, _("Ateliê"))],
         "favor_pontes_entrada": [("favor_pontes_sala", (560, 430, 240, 170), _("Sala comunitária"))],
-        "favor_pontes_sala": [("favor_pontes_entrada", _FAV_DIR, _("Entrada e rua")),
+        "favor_pontes_sala": [("favor_pontes_entrada", _FAV_ATALHO_A, _("Entrada e rua")),
                               ("favor_pontes_fazer", (900, 270, 300, 280), _("Sala de fazer"))],
-        "favor_pontes_fazer": [("favor_pontes_sala", _FAV_DIR, _("Sala comunitária"))],
+        "favor_pontes_fazer": [("favor_pontes_sala", _FAV_ATALHO_A, _("Sala comunitária"))],
     }
 
     # Arte real por item, só onde o arquivo existe: o nome do catálogo de Astra nem sempre

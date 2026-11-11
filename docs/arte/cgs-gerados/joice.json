@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "status": "Sete CGs geradas e verificadas, não integradas. J2orla preservada; demais revisões e substituições documentadas no histórico.",
+  "assets": [
+    {
+      "id": "j1_seco",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j1_seco.png",
+      "revision": "revisado_enquadramento",
+      "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. REVISION OF FIRST IMAGE COMPOSITION ONLY: preserve exact peach house/green shutters/wood bench/terracotta planter/garden art and single real-sized black cat identity. The previous image put cat at y68%, so real dialogue hid it. RECOMPOSE HIGHER: bench, pot and cat occupy UPPER HALF; their common ground plane near y52% image height; cat ENTIRE BODY between y44% and y57%, centered x58%, maximum bottom y58%. Bench seat ~1.4m wide and curled adult cat~40cm width, cat width ONE THIRD of bench seat, never huge foreground animal. Cat lying curled on actual ground BESIDE pot in protective roof/eave shadow, no pedestal or levitation. Bench and planter still physically proportional. Frame with MORE EMPTY PAVING in bottom45%; crop some upper house/roof if necessary, not cat. Keep path camera natural and correct ground perspective. No Joice, no other people, no bowl or animal name. Black cat short fur/amber eyes/no collar as secondreference. No paws or tail may enter lower35% dialogue zone. Landscape16:9 opaque fullbleed.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-5a21d839-9c4c-4213-91fd-5c4435d21c75.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j1_seco.png",
+          "role": "referencia de geração anterior com bytes imutáveis",
+          "sha256": "473c0eeaa0c32cd9d72a8ba5d0b417ce64884fe8ce86d1eb7beccc3893e30037"
+        },
+        {
+          "path": "game/images/favores/animais/gato_deitado.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/animais/gato_deitado.png",
+          "role": "referencia real do projeto",
+          "sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-f2ca4a28-3522-4195-939e-8e0255ebe149.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+      },
+      "history": [
+        {
+          "id": "j1_seco",
+          "status": "reprovado",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-5a21d839-9c4c-4213-91fd-5c4435d21c75.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. Primary request: ACTUAL RESIDENTIAL GARDEN from image1, recognizable peach stucco wall, green shutters and door, simple wood bench at LEFT, big terra-cotta planter by bench, paving and foliage, afternoon filtered light. NO HUMAN IN THIS CG, Joice is entirely OFF FRAME and only speaks by voice. Exactly ONE black short-haired adult cat from image2 (same amber eyes, no collar, no white patch) resting CURLED ON GROUND in shade just beside the large planter, under the house eave so same spot also sheltered in rain variant. IMPORTANT REAL-WORLD SCALE: curled cat ~35-45cm body length, wood bench seat ~1.2-1.5m wide; cat width about ONE THIRD bench seat width, NOT huge foreground cat. Camera at respectful path distance, medium-wide garden view. You may move camera closer to garden but keep bench/pot/cat proportions physically correct and common ground plane. Entire cat including ears/paws/tail in central band around y=45-60%, no part below65%. Bottom35% only empty paving and gentle plant shadows. No bowl (delivery is later), no people, no food, no name.",
+          "inputs": [
+            {
+              "path": "game/images/favores/bg/jardim_joice.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/jardim_joice.png",
+              "role": "referencia real do projeto",
+              "sha256": "01d2c24456d6f54ffa7e161e8b7bb49abc4d86710e70ef8e1fec08a9224dc2e4"
+            },
+            {
+              "path": "game/images/favores/animais/gato_deitado.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/animais/gato_deitado.png",
+              "role": "referencia real do projeto",
+              "sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-5a21d839-9c4c-4213-91fd-5c4435d21c75.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "reprovado",
+            "observacao": "Gato baixo demais para caixa de diálogo maior; escala real preservada."
+          },
+          "generated_source_sha256": "473c0eeaa0c32cd9d72a8ba5d0b417ce64884fe8ce86d1eb7beccc3893e30037",
+          "output_sha256": "473c0eeaa0c32cd9d72a8ba5d0b417ce64884fe8ce86d1eb7beccc3893e30037",
+          "width": 1672,
+          "height": 941
+        }
+      ],
+      "generated_source_sha256": "68f6e747f51b3f82527c7344ad41f0106348cb3dacaa4b4bd92147346cc7d9d5",
+      "output_sha256": "68f6e747f51b3f82527c7344ad41f0106348cb3dacaa4b4bd92147346cc7d9d5",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j1_seco-720p-dialogo.png"
+    },
+    {
+      "id": "j1_chuva",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j1_chuva.png",
+      "revision": "revisado_luz_frio",
+      "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. Lighting/weather editorial revision of FIRST image: retain EXACT SAME camera and composition as second dry garden, peach stucco house/green shutters/bench/pot geometry and same real small BLACK CAT on ground beside pot abovey58%. Rainy version must be clearly COOL GRAY-BLUE OVERCAST, not amber/sunlit. Re-light environment physically with diffuse blue-gray cloudy skylight, wet slate paving reflecting cool gray sky, plant leaves darker cool green, house still recognizable peach MATERIAL but lit neutrally/cool (no global orange wash, golden sun patches or sepia). Restrained warm house lamp allowed ONLY very local small pool, not broad color cast. Cat is matte DRY sheltered under eave near pot, on a modest dry patch by wall, never soaked. Wet bench outside eave, rain visible in distant garden/roofedge. No humans/bowl/new objects, no larger animal. Lower40% calm wetgrayblue path. Use actual game handdrawn linework, native landscape16:9 opaque.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-6647ae7b-044c-44f0-aa0b-d3730b1bb78a.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j1_chuva.png",
+          "role": "referencia de geração anterior com bytes imutáveis",
+          "sha256": "9983fdb4062c9434116963df0bda03d5996b4e898da14fc5019197637bf3c916"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-f2ca4a28-3522-4195-939e-8e0255ebe149.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j1_seco.png",
+          "role": "referencia de geração anterior com bytes imutáveis",
+          "sha256": "68f6e747f51b3f82527c7344ad41f0106348cb3dacaa4b4bd92147346cc7d9d5"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-b2f8d84e-347a-4c03-8135-c91ce9a790fc.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+      },
+      "history": [
+        {
+          "id": "j1_chuva",
+          "status": "substituido",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-6647ae7b-044c-44f0-aa0b-d3730b1bb78a.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. Use case: lighting-weather. FIRST IMAGE is exact composition of approved dry garden CG. Preserve camera, architecture, bench, planter, paving shapes and CAT POSITION/SCALE EXACTLY. Change ONLY weather to a rainy afternoon after light rain: cool overcast light, wet paving outside eave, bench visibly damp, a few droplets at roofedge/background, no flooding. IMPORTANT cat remains completely DRY and SHELTERED beside planter under overhanging eave with dry patch on ground; no soaked fur. Same BLACK short-fur adult cat with amber eyes/no collar as second reference, curled on ground, real ~40cm body width vs~1.4m bench; never enlarge animal. Entire cat stays at y44-57% as firstimage, all paws/ears/tail above58%. Bottom40% only quiet wet path. No Joice or other humans, no bowl, no animal name, no extra pet, no protagonist. Landscape16:9 opaque.",
+          "inputs": [
+            {
+              "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-f2ca4a28-3522-4195-939e-8e0255ebe149.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j1_seco.png",
+              "role": "referencia de geração anterior com bytes imutáveis",
+              "sha256": "68f6e747f51b3f82527c7344ad41f0106348cb3dacaa4b4bd92147346cc7d9d5"
+            },
+            {
+              "path": "game/images/favores/animais/gato_deitado.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/animais/gato_deitado.png",
+              "role": "referencia real do projeto",
+              "sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-6647ae7b-044c-44f0-aa0b-d3730b1bb78a.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "substituido",
+            "observacao": "Substituída por pedido editorial: chuva cinza-azulada distinta da seca."
+          },
+          "generated_source_sha256": "9983fdb4062c9434116963df0bda03d5996b4e898da14fc5019197637bf3c916",
+          "output_sha256": "9983fdb4062c9434116963df0bda03d5996b4e898da14fc5019197637bf3c916",
+          "width": 1672,
+          "height": 941
+        }
+      ],
+      "generated_source_sha256": "373c7958fd82953faf01ddb04b9c0d4f057732024f21fb1534b1ab42c9ee4489",
+      "output_sha256": "373c7958fd82953faf01ddb04b9c0d4f057732024f21fb1534b1ab42c9ee4489",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j1_chuva-720p-dialogo.png"
+    },
+    {
+      "id": "j2_orla",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j2_orla.png",
+      "revision": "preservado_paleta_azul_ciano",
+      "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Input roles: image1 is exact location/layout/light; images2/3 are exact Joice identity/clothes/hair/body. Primary request: the instant BEFORE taking a photo during a conversation at actual waterfront, Joice sitting naturally on the wooden bench with BOTH ARMS RELAXED AND DRAWN BACK INTO LAP, no arm stretched along backrest; calm small smile looking kindly toward observer as a friend. Her mustard halter dress with thin cream belt/round buckle and long midi skirt EXACTLY as sprite, cool-black long curly hair worn loose. Recognizable bay, low stone wall, palm tree, mountain and patterned paving from background. Medium-wide conversational CG, NOT a stored photograph, no white photo frame or camera screen. No protagonist hands or phone required; viewpoint observer before click. Place Joice's face at y25-38%, hands/lap at y48-58%, entire important gesture above65%. Bottom35% bench-front and quiet paving, no key details. No other people, pets or staged romantic signals.",
+      "inputs": [
+        {
+          "path": "game/images/favores/bg/orla_tarde.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/orla_tarde.png",
+          "role": "referencia real do projeto",
+          "sha256": "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd"
+        },
+        {
+          "path": "game/images/characters/joice/passeio_neutral.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_neutral.png",
+          "role": "referencia real do projeto",
+          "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+        },
+        {
+          "path": "game/images/characters/joice/passeio_positive.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_positive.png",
+          "role": "referencia real do projeto",
+          "sha256": "78fd54a80bc1efa49d8cc5ae805aff2cb4bb4472d2082a7dec427159156bdf70"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-2b9af791-7301-4bc8-bccc-a355e519854d.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+      },
+      "history": [],
+      "generated_source_sha256": "a379317ff64542e399a3efd9296ebc91872046b88625776ac4737c667585dec8",
+      "output_sha256": "a379317ff64542e399a3efd9296ebc91872046b88625776ac4737c667585dec8",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j2_orla-720p-dialogo.png"
+    },
+    {
+      "id": "j2_cafe",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j2_cafe.png",
+      "revision": "revisado_maos",
+      "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. REVISION of FIRST CG. Preserve EXACT Joice identity/looseblackcurls/mustard halter midi dress/cream belt/curves, quiet smile, gray cabinet café setting/woodwindow/rain outside. Fix composition: her BOTH HANDS resting together must be visible at upper WAIST/LAP around y49-54% of canvas, completely ABOVE55% so large real textbox at y60% cannot cover fingers. Raise seated position or reframe woman slightly higher in natural perspective if needed, maintaining outfit. Full face and hands above55%, lower40% calm empty near table/floor, no key cup/food below60%. No protagonist hands/body/reflection, no border, no camera screen, no other people/animals, no romance signals. Same landscape16:9 scene before taking photo, not stored photo.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-bc944f14-0fd5-4055-9e7a-8a59686abd03.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j2_cafe.png",
+          "role": "referencia de geração anterior com bytes imutáveis",
+          "sha256": "0b08ed59ecbc63917a49d6f1f89d2c81adea98560b31a3a00d314aa12220a6db"
+        },
+        {
+          "path": "game/images/characters/joice/passeio_neutral.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_neutral.png",
+          "role": "referencia real do projeto",
+          "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-396a9506-929a-4200-967b-5be23e3ea7df.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+      },
+      "history": [
+        {
+          "id": "j2_cafe",
+          "status": "reprovado",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-bc944f14-0fd5-4055-9e7a-8a59686abd03.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Input roles: image1 exact existing café/break-room background palette/layout, gray cabinet/counter and big wood-framed window; images2/3 exact Joice identity/outfit/body. Primary request: ordinary friendly moment BEFORE photograph in agreed rainy-day café alternative. Joice seated beside big window, gently resting both arms in lap on far side of small table/stool area, a calm kind smile toward observer. Her EXACT mustard halter dress/cream belt/round buckle/long midi skirt, long loose cool-BLACK curls and actual curvy adult shape. Heavy rain visible OUTSIDE window, gray wet street/trees reflected in glass, no other customer. Preserve restrained gray cabinet and honey-wood window/counter design from current game background, not a new green storefront or lavish restaurant. Conversational medium-wide CG, not a stored photo: NO paper border or camera display, no protagonist hand/face/body/reflection. Face aroundy25-40%, hands/lap y48-56%, all acting content above60%; lower40% calm near edge of tabletop and room floor. No alcohol, romance markers, pet or Emily.",
+          "inputs": [
+            {
+              "path": "game/images/bg/empresa_cafe_tarde.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/empresa_cafe_tarde.png",
+              "role": "referencia real do projeto",
+              "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_positive.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_positive.png",
+              "role": "referencia real do projeto",
+              "sha256": "78fd54a80bc1efa49d8cc5ae805aff2cb4bb4472d2082a7dec427159156bdf70"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-bc944f14-0fd5-4055-9e7a-8a59686abd03.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "reprovado",
+            "observacao": "Mãos baixas para caixa de texto ampliada; composição neutra preservada."
+          },
+          "generated_source_sha256": "0b08ed59ecbc63917a49d6f1f89d2c81adea98560b31a3a00d314aa12220a6db",
+          "output_sha256": "0b08ed59ecbc63917a49d6f1f89d2c81adea98560b31a3a00d314aa12220a6db",
+          "width": 1672,
+          "height": 941
+        }
+      ],
+      "generated_source_sha256": "642331c63b9ff2d6eb20eb78e6e21bb5434a56588847151ea49fa05ce9be412e",
+      "output_sha256": "642331c63b9ff2d6eb20eb78e6e21bb5434a56588847151ea49fa05ce9be412e",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j2_cafe-720p-dialogo.png"
+    },
+    {
+      "id": "j3",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j3.png",
+      "revision": "revisado_decote_conferido_close",
+      "prompt": "Use case: precision-edit of existing visual novel CG. FIRST IMAGE is exact current CG; SECOND actual approved passeio sprite and THIRD approved J2orla show the CORRECT SAME outfit neckline. Output ONE opaque landscape PNG exact1672x941, preserve native canvas/camera and every environment/person/mannequin arrangement in firstimage. LOCALIZED CLOTHING CORRECTION ONLY on Joice's mustard dress bodice/neck connection. In firstimage erroneous top looks strapless horizontal/sweetheart with separate loose necklace: replace this with the EXACT HALTER front of SECOND/THIRD reference: mustard fabric rises in a high triangular peak at center upper chest, meeting the small heart at the throat-base/sternum junction, and two matching narrow mustard fabric halter straps extend from that junction up AROUND HER NECK. It must visibly be ONE supported halter dress, with cloth continuing upward between bust and heart junction; not a strapless tube/sweetheart/straightneck, not a floating loose chain over bare upperchest. Copy exact top contour/peak and goldstrap attachment in actualsprite, leaving SHOULDERS AND ARMS BARE and absolutely NO SLEEVES. Do not raise to turtleneck, add broad collar, deep V, or invent different dress. Preserve existing offwhite thin BELT and ROUND BUCKLE, entire mustard midicalf skirt/side drape/hem, sandals, curvyadultbody, face/brownskin/age/eyebrows/expression, thick COOL BLACK longcurls, silverhoops, pose: onehand lightly smoothing sidewaist, otherarmdown, all anatomy/feet. Preserve all firstimage room camera, greenironmarketarchitecture, displaypanel, raisedwoodstage, light/color, benches/anonymousdistantpeople and EXACT simplified golden dress on mannequin including one ruffled shoulder, hem, stand/scale/position. NO change to mannequin/narrativepiece and NO award/result/letters/trophy. Preserve keyface/actinghands/mannequindress above60% and emptyfloorbottom. Same handdrawnVN contour/paintedtexture; no photoreal/3D/animechange, noUI/text/watermark. ONLY precise halter neckline repair preserving rest.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-1e0baaf8-2f07-4713-ba74-db17c96d94a1.png",
+          "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\j3.png",
+          "role": "versão anterior imutável usada na edição",
+          "sha256": "e7215265fd103c45272d62d234ef2ca68a0f21d240f49a8df7467cf33635f9d5"
+        },
+        {
+          "path": "game/images/characters/joice/passeio_neutral.png",
+          "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\joice\\passeio_neutral.png",
+          "role": "referência real de figurino ou edição intermediária imutável",
+          "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+        },
+        {
+          "path": "game/images/cgs/j2_orla.png",
+          "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\j2_orla.png",
+          "role": "referência real de figurino ou edição intermediária imutável",
+          "sha256": "a379317ff64542e399a3efd9296ebc91872046b88625776ac4737c667585dec8"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-d56b97f9-12bb-49e3-b8b8-fccf1a42391a.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Decote triangular ligado às alças de pescoço e ao coração conferido ampliado com passeio_neutral e J2orla; restante da roupa/corpo/câmera/manequim preservado. A comparação indica diferença pequena da versão anterior, sem inventar gola, mangas ou outro look.",
+        "qa_method": "Prévia real em navegador com moldura do jogo em310/390px, dois quadros1280×720; não é execução do SDK.",
+        "source_review": {
+          "path": "docs/validacao/revisao-visual-cgs-saude-joice.md",
+          "sha256": "57dc3936213ede02c978e84941da32f243a761aee859229a030ec79adbf1a18d"
+        },
+        "integrado": false,
+        "detail_comparison": {
+          "path": "docs/arte/cgs-gerados/qa/j3-decote-comparacao.png",
+          "sha256": "223dadd4d2a2311a16d5def0af10312e767f80aa48b1f8f49fa6ccb0acb36ef9"
+        }
+      },
+      "history": [
+        {
+          "id": "j3",
+          "status": "reprovado",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-109af3bc-c6ec-4c32-ad7a-25a19a8e8d47.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Input roles: image1 exact market exhibition hall; images2/3 exact Joice in approved passeio outfit; image4 exact fixed displayed garment on tailor form. Primary request: instant BEFORE any presentation result at Mercado, Joice standing beside her dressform, quiet concentrated expression breathing slowly as name called. EXACT Joice mustard SLEEVELESS HALTER MIDI DRESS with cream belt/round buckle and long loose BLACK curls from images2/3. DO NOT invent sleeve or jacket. Her one hand lightly smooths a small side fold near WAIST around y49-55%, free hand relaxed close at same height; OR thoughtful glance toward dressform. Dressform beside her displays EXACT fixed SIMPLIFIED gold dress from image4, a single gathered shoulder sleeve and plain flowing skirt, no new cuts/accessories, no outcome-specific perfection or damage. Head and acting hands AND entire visible important dressform garment in upper60%; standing figures at middle distance so their feet/lower stand may fall behind future box, but garment main shape ends ABOVE62%. Keep normal adult human/dressform same scale. Low stage, plain display panels and empty sideways jury chairs recognizable fromimage1; no applauding faces, medal/trophy/classification/grade/paperscore, no Nina/Emily, no animal, no result. Bottom38% only empty hallfloor.",
+          "inputs": [
+            {
+              "path": "game/images/favores/bg/mercado_salao.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/mercado_salao.png",
+              "role": "referencia real do projeto",
+              "sha256": "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_thinking.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_thinking.png",
+              "role": "referencia real do projeto",
+              "sha256": "17d21d16e1dcd16a32775edfd4064f229e19e0fb7221f913cb34575fcba3ab28"
+            },
+            {
+              "path": "game/images/favores/objetos/manequim_peca.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/objetos/manequim_peca.png",
+              "role": "referencia real do projeto",
+              "sha256": "0778a00f2010b668c10526e313c131c4005e31258b0181c4757cb93952c594df"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-109af3bc-c6ec-4c32-ad7a-25a19a8e8d47.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "reprovado",
+            "observacao": "Pernas truncadas no piso; revisão mostra ambos pés/sandálias e plano comum com manequim."
+          },
+          "generated_source_sha256": "68532da85e1b600ab37fc4d017be24bcc8a29b67b7cac629dd58a771b462133b",
+          "output_sha256": "68532da85e1b600ab37fc4d017be24bcc8a29b67b7cac629dd58a771b462133b",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "j3",
+          "status": "substituido",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-1e0baaf8-2f07-4713-ba74-db17c96d94a1.png",
+          "revision": "revisado_anatomia_contexto",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Final J3 direction: actual craft-market hall before result. Slight DIAGONAL camera from hall-side with mild HIGH-ANGLE/PLONGEE (~10 degrees downward), not front-on stage portrait; see a corner of practical work bench at far side plus plain exhibition panels/green steel/tileroof, discreet anonymous distant visitors from behind only. JOICE and dressform stand ON SAME LOW PLATFORM/GROUND PLANE in UPPER-MIDDLE at medium distance. Show Joice COMPLETE NORMAL BODY WITH BOTH LEGS AND FLAT TAN SANDALS CORRECTLY CONNECTED AND VISIBLE, not cropped at shins/floor, NOT floating; head aroundy15-25%, feet aroundy58-61%. Exact mustard SLEEVELESS halter midi dress/cream belt/round buckle/long black loose curls from actualsprites, identical adult body/face. Quiet focused CURIOUS expression, one eyebrow slightly raised as checking her work, one hand discreetly smooths fabric at SIDE WAIST at y40-46%, otherhand relaxed close above50%; NO sleeves or pulling imaginary sleeve. Beside her, entire fixed SIMPLIFIED GOLD GARMENT and WOOD TAILORFORM exactlyimage4, preserved sleeve/drape/plainskirt, physically human-scale, garment hem above55%, stand feet above61%. Real shadow contact on platform. Neither costume changes by outcome; no prize/medal/ranking/grade/winningapplause/finishedclaim, no Nina/Emily/cat/protagonist. Bottom35% EMPTY HALLFLOOR with perspective, no important face/hands/item. Neutral daylight from glass side, greenmetal and gray/cream structure, wood realbrown, no uniform golden wash. Native16:9 opaque.",
+          "inputs": [
+            {
+              "path": "game/images/favores/bg/mercado_salao.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/mercado_salao.png",
+              "role": "referencia real do projeto",
+              "sha256": "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+            },
+            {
+              "path": "game/images/characters/joice/passeio_thinking.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/passeio_thinking.png",
+              "role": "referencia real do projeto",
+              "sha256": "17d21d16e1dcd16a32775edfd4064f229e19e0fb7221f913cb34575fcba3ab28"
+            },
+            {
+              "path": "game/images/favores/objetos/manequim_peca.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/objetos/manequim_peca.png",
+              "role": "referencia real do projeto",
+              "sha256": "0778a00f2010b668c10526e313c131c4005e31258b0181c4757cb93952c594df"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-1e0baaf8-2f07-4713-ba74-db17c96d94a1.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "substituido",
+            "observacao": "Pedido de revisão localizada do decote. Close posterior mostrou ligação anterior semelhante; variante nova reforça o ápice sem redesenhar o figurino."
+          },
+          "generated_source_sha256": "e7215265fd103c45272d62d234ef2ca68a0f21d240f49a8df7467cf33635f9d5",
+          "output_sha256": "e7215265fd103c45272d62d234ef2ca68a0f21d240f49a8df7467cf33635f9d5",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "opaque": true,
+          "qa_page": "docs/arte/cgs-gerados/qa/j3-anterior-decote-720p-dialogo.png",
+          "review_before_revision": {
+            "status": "verificado_em_qa",
+            "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+          },
+          "qa_sha256": "1072069fa2e9a36659e86f0e5e5029a8cd6bf774c28179b7ad84ce2f92eb7eac"
+        }
+      ],
+      "generated_source_sha256": "2603fd618950b5e03ef52173b0f43ea2b148584826633d731caaa4ec80460db9",
+      "output_sha256": "2603fd618950b5e03ef52173b0f43ea2b148584826633d731caaa4ec80460db9",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j3-720p-dialogo.png",
+      "qa_sha256": "c1a85e57e9501b7e0bfa236e883b9f2fc95bd0b912db431e934882189cd6834c"
+    },
+    {
+      "id": "j5_casa",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j5_casa.png",
+      "revision": "revisado_luz_contextual",
+      "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Editorial lighting revision of FIRST image, preserve exact seated toast composition, Joice identity/blackcurlyUPDO/magenta flower-shoulder dress/curves, raisedglass and bothhands high/fullyvisibleabove60%, same home sofa/window/creationdesk/designpapersboard. Make atmosphere INTIMATE with NATURAL COLOR SEPARATION: neutral real skin, magenta dress stays magenta, restrained warm LOCAL lamplight around desk, window admitting cooler bluish soft environmental light and showing cool distant landscape. REMOVE global amber/sepia/orange wash; wood naturally brown, walls neutral warm not orange. Window must NOT impose night/sunset: no glowing sun, moon, stars, blazing orange sky or clock, just cooler foliage/distant roofs in soft light. Time may differ by route. More tactile quiet room detail such as paper edges/curtain texture/soft nearby shadow, no clutter or new symbols. No extra people/pet/protagonist, no changes to outfit/hair, no result/prize/alcohol. Bottom35% quiet empty tabletop. Opaque16:9.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-e2193758-9a9a-423f-96c9-7f86101db649.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j5_casa.png",
+          "role": "referencia de geração anterior com bytes imutáveis",
+          "sha256": "c512aa37298b04cbb255f77c2f299dfb0ff81ec950cb520a5d98cfa4415ab7b2"
+        },
+        {
+          "path": "game/images/characters/joice/celebracao_positive.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_positive.png",
+          "role": "referencia real do projeto",
+          "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+        },
+        {
+          "path": "game/images/characters/joice/celebracao_neutral.png",
+          "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_neutral.png",
+          "role": "referencia real do projeto",
+          "sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-974741ab-989f-46fc-a7dc-01de4e9525c8.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+      },
+      "history": [
+        {
+          "id": "j5_casa",
+          "status": "substituido",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-e2193758-9a9a-423f-96c9-7f86101db649.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Input roles: image1 exact home layout/light; images2/3 exact celebration outfit/identity; image4 ONLY authentic costume-design paper artwork for board. Primary request: small quiet week8 celebration at Joice's creation desk in her actual home. Observer at near side of desk, Joice seated opposite at center-right, smiling and gently lifting ONE plain tumbler in friendly toast, raised glass and holding hand beside upper chest around y42-53%, both entirely above60%. EXACT celebration magenta one-shoulder draped long dress with large fabric flower at her left shoulder, cool-black CURLY HAIR IN UPDO from sprites, silver earrings/heart pendant; don't use loose-hair stroll look. Background recognizable green sofa left, curtained window, clothes rail and cork creation board; design papers pinned on board, no words. Small papers/glasses occupy far upper edge of desk, lower35% quiet empty wooden tabletop. No visible protagonist hand/body/reflection; optional partial plain cup at extreme lower edge only, NO hand. No identifiable alcohol, no romantic embrace, no trophy, no pet, no Emily. Celebration is shared conversation, no result-specific achievement painted.",
+          "inputs": [
+            {
+              "path": "game/images/evolucao/joice/casa_tarde.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/evolucao/joice/casa_tarde.png",
+              "role": "referencia real do projeto",
+              "sha256": "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_positive.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_positive.png",
+              "role": "referencia real do projeto",
+              "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab"
+            },
+            {
+              "path": "game/images/evolucao/joice/caderno_colecao.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/evolucao/joice/caderno_colecao.png",
+              "role": "referencia real do projeto",
+              "sha256": "0527620cb37bb47656a065b29344d68501f592ec1088481cb79fce06e8aae9a3"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-e2193758-9a9a-423f-96c9-7f86101db649.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "substituido",
+            "observacao": "Substituída por pedido editorial: calor local com janela fria, sem filtro laranja geral."
+          },
+          "generated_source_sha256": "c512aa37298b04cbb255f77c2f299dfb0ff81ec950cb520a5d98cfa4415ab7b2",
+          "output_sha256": "c512aa37298b04cbb255f77c2f299dfb0ff81ec950cb520a5d98cfa4415ab7b2",
+          "width": 1672,
+          "height": 941
+        }
+      ],
+      "generated_source_sha256": "b0ed4dac23d88ff6c8701dc9f29f1d364119e9e5ecf0338f0b55a6ebd3cbe7ce",
+      "output_sha256": "b0ed4dac23d88ff6c8701dc9f29f1d364119e9e5ecf0338f0b55a6ebd3cbe7ce",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j5_casa-720p-dialogo.png"
+    },
+    {
+      "id": "j5_campus",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/cgs/j5_campus.png",
+      "revision": "revisado_lanche_safezone_390",
+      "prompt": "Precision-edit SECOND ATTEMPT of current campusCG in FIRSTreference. Output same opaque1672x941 image, preserve Joice identity/face/expression/blackcurlyupdo/magentaoneshoulderflowerdress/curvybody/raisedcup+openhand, campusarchitecture/palette/twoanonymousstudentsbacks, no fixedclock/sky/sun/night. Critical repair FAILED previousattempt: platebottom currently~578px, and actualdialogue starts y564, so stillhidesplate. Need ALLwhiteplate/food/tablecontactshadow ENTIRELYABOVEy510px (54%canvas), with at least45pxCLEARwoodbelow beforey560. Solve with a MODESTWIDER CAMERA about12–15%pulledback AND slightlyelevatedlookingdown: Joice/cup/tablefarobjects appear a littleSMALLER and HIGHER inframe, exactsamepose/outfit, keepingfaceandhandsupper50%. AddmorequietforegroundtableatBOTTOM to make the room/table naturally fit, doNOTadditems. PlaceSAMEwhiteplatewith3smallbreadrolls+purplegrapes fartherbackonTABLE,rightcenter, aroundx1150–1320,y445–505; BOTTOMplate/contactshadowMUSTBEy510orhigher. Tableplane must extendcontinuouslyundereverypartofplate, tablefarcorner/backedge recedesbehindit aroundy420. No floatingplateinfrontoffloor, no platform/bookstack/secondtable. Coherentnaturalwoodtableperspective, physicalreachfromJoice, plateordinarysmallscale. Use thiscamera/widerframing tophysicallymake table/objects sitHIGHER,ratherthanmerelyshrinkingplateinplace. Fronttablefilledbottom45% EMPTYwoodonly; no importantobjectbelow55%. KeepJoiceupperleft in SAMEfriendlytoast, bothhands/cupfullyvisible, but slightlysmallertoallow moreenvironmentandtablesupportabovebottomdialogue. Do notinventplayerbody/face/hands/reflection, people, namedNPC, Emily, pet/alcohol/result. SamebeautifulhanddrawnVNtexture,not3D/photoreal/chibi. No UI/frame/words/watermark. Finalacceptance: ENTIREwhiteplateandALLsnacks visible above y510 in941height; natural supportfromsamewoodtable.",
+      "inputs": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-89a49b40-7050-440b-b82e-bd6ee950d4a6.png",
+          "requested_ref_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-89a49b40-7050-440b-b82e-bd6ee950d4a6.png",
+          "role": "referência real de figurino ou edição intermediária imutável",
+          "sha256": "038e3cba0af233837ce9a6327d7ae27d40321ce5c6bc3b347aad088122b190ca"
+        },
+        {
+          "path": "game/images/characters/joice/celebracao_positive.png",
+          "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\joice\\celebracao_positive.png",
+          "role": "referência real de figurino ou edição intermediária imutável",
+          "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-b6cfd8b1-fa76-455b-80e6-74d9e0f9b76e.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": false,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Prato inteiro e lanche agora acima da caixa390, com margem de madeira abaixo e apoio plano natural. Enquadramento um pouco mais aberto/elevado; face, mãos, corpo/roupa/cabelo preservados; ambiente sem horário fixo para as3rotas.",
+        "qa_method": "Prévia real em navegador com moldura do jogo em310/390px, dois quadros1280×720; não é execução do SDK.",
+        "source_review": {
+          "path": "docs/validacao/revisao-visual-cgs-saude-joice.md",
+          "sha256": "57dc3936213ede02c978e84941da32f243a761aee859229a030ec79adbf1a18d"
+        },
+        "integrado": false,
+        "snack_plate_bottom_native_y_approx": 508
+      },
+      "history": [
+        {
+          "id": "j5_campus",
+          "status": "reprovado",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9aa35d57-8289-4e80-a812-ec13af41ac7b.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Input roles: image1 exact real campus study room/table/light; images2/3 exact celebration look. Primary request: small week8 celebration at study table of actual campus, observer seated near side. Joice opposite toward center-right, kind happy smile, lifting ONE plain tumbler in toast aroundy42-52%; holding HAND and cup entirely ABOVE58% imageheight. EXACT magenta one-shoulder long draped celebration dress with large fabric flower on left shoulder, silver earrings/heart necklace, BLACK CURLY UPDO from sprites; no loose-hair casual look. Campus wood table, blue chairs, open courtyard window, leafy plants, shelf and empty whiteboard recognizable from firstimage. Modest little snack shared at far edge of table, small plain carrybag on chair, unlettered pages. Lower38% quiet EMPTY near tabletop, no cups or key object behind dialogue. NO visible protagonist hands/skin/body/reflection; no need for foregroundcup. Friendly companionship, no forced romance/holdinghands, alcohol, pet, prize, Emily or other people.",
+          "inputs": [
+            {
+              "path": "game/images/evolucao/campus/campus_mesa.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/evolucao/campus/campus_mesa.png",
+              "role": "referencia real do projeto",
+              "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_positive.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_positive.png",
+              "role": "referencia real do projeto",
+              "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9aa35d57-8289-4e80-a812-ec13af41ac7b.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "reprovado",
+            "observacao": "Mão livre baixa para caixa ampliada."
+          },
+          "generated_source_sha256": "4d9353ec042ab53a51d71db261f074f3abf5be3d1aab1556c96cf0fe7bf7264d",
+          "output_sha256": "4d9353ec042ab53a51d71db261f074f3abf5be3d1aab1556c96cf0fe7bf7264d",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "j5_campus",
+          "status": "substituido",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-2bf776b9-2213-4472-8a82-05fac45948dd.png",
+          "revision": "historico",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. REVISION of FIRST CG. Preserve EXACT face, black curly UPDO, magenta one-shoulder flower dress, body, campus room, color/light and raised cup/holdinghand at upperleft of character. Change ONLY her OTHER hand: it must no longer rest on tabletop at y68%, where real dialogue covers it. Lift her free hand to a small friendly OPEN-PALM conversational gesture beside her upper chest at y43-53%, entirely above55% of canvas. Both acting hands/raised tumbler/face ABOVE60%; no fingers or hand on table in bottom40%. Keep table foreground quiet, move snack plate/book farther back if needed above60%. No protagonist, Emily or pet, no new outfit, no alcohol. Landscape16:9.",
+          "inputs": [
+            {
+              "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9aa35d57-8289-4e80-a812-ec13af41ac7b.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j5_campus.png",
+              "role": "referencia de geração anterior com bytes imutáveis",
+              "sha256": "4d9353ec042ab53a51d71db261f074f3abf5be3d1aab1556c96cf0fe7bf7264d"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_positive.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_positive.png",
+              "role": "referencia real do projeto",
+              "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-2bf776b9-2213-4472-8a82-05fac45948dd.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "substituido",
+            "observacao": "Substituída por pedido editorial: câmera mais aberta/diagonal, paleta fria natural e figurantes de costas."
+          },
+          "generated_source_sha256": "895365beb8c7e6e866ea37b20807f81cb1cf0af3db6ab37ca6a164e890a955a9",
+          "output_sha256": "895365beb8c7e6e866ea37b20807f81cb1cf0af3db6ab37ca6a164e890a955a9",
+          "width": 1672,
+          "height": 941
+        },
+        {
+          "id": "j5_campus",
+          "status": "substituido",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9200866f-96ee-45e8-b44e-d658e58c281e.png",
+          "revision": "revisado_camera_luz_contextual",
+          "prompt": "Use case: illustration-story. Asset type: ONE full-bleed opaque landscape 16:9 CG illustration for actual Ren'Py visual novel. Output target 1920x1080 or native larger 16:9, never portrait or 3:2. Actual approved game Style C: clean dark pencil contour, restrained hand-drawn paper texture, muted slightly desaturated color, one-tone soft shadows, precise natural perspective. Not photorealism, 3D, shiny anime, chibi or childish proportions. No words, numbers, logos, watermarks, signs, photo border, UI or lettering. Compose IMPORTANT CONTENT ENTIRELY ABOVE y=65% of image: all faces, acting hands and key objects stay in upper/middle band, bottom35% is calm path/floor/table with nothing important because real dialogue window covers it, including large text. First-person observer but NO protagonist face, skin, hands, body, reflection or defining clothes. No Emily, no extra recognizable person, no pet unless explicitly requested. JOICE identity lock: same adult Brazilian woman as supplied actual sprites, same face, brown eyes, thick eyebrows, warm brown skin, approved curvy adult body and proportions ~7.5 heads. COOL BLACK CURLY HAIR never brown or auburn, same earrings and heart pendant. Preserve the EXACT outfit and hair arrangement in identity references. Friendly easy affection in ordinary companionship, no mandatory romance, no flirtatious camera angle or body emphasis. Editorial camera/environment revision. Image1 actual campus room architecture; image2 earlier frontal CG for action continuity; images3/4 exact Joice celebration look. Create DISTINCT slightly DIAGONAL, MORE OPEN camera from one corner of study table, Joice at LEFT-CENTER in comfortable three-quarter seated view opposite observer, naturally smiling and raising plain cup near chest, freehand open small conversational gesture at sameheight; all fingers/cup/face ABOVE58%. Preserve EXACT magenta one-shoulder big-flower dress and BLACK CURLY UPDO, same curvyadultbody, not loosehair. Richer room context with real bluechairs, green shelves, plants, woodtable, whiteboard, two VERY SMALL anonymous students facing AWAY at distant other table, not named NPCs or looking at us. COOL NATURAL BLUE-TEAL room palette and neutral skin, gentle local warm tabletop light/reflections without global golden/sepia wash. IMPORTANT NO FIXED NIGHT/TWILIGHT: this scene can run morning/afternoon/evening; window frames ONLY shaded cool foliage/courtyard walls, no visible sky/sun/moon/stars/clock and no streetlamps, so hour unspecified. Food and bag small at far edge above60%, lower38% quiet empty near table edge. No protagonist visible, pet, Emily, alcohol, trophy or romance pose. Perspective/physical table/chairs coherent, no copied photograph frame. Native landscape16:9 opaque.",
+          "inputs": [
+            {
+              "path": "game/images/evolucao/campus/campus_mesa.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/evolucao/campus/campus_mesa.png",
+              "role": "referencia real do projeto",
+              "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+            },
+            {
+              "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-2bf776b9-2213-4472-8a82-05fac45948dd.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/j5_campus.png",
+              "role": "referencia de geração anterior com bytes imutáveis",
+              "sha256": "895365beb8c7e6e866ea37b20807f81cb1cf0af3db6ab37ca6a164e890a955a9"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_positive.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_positive.png",
+              "role": "referencia real do projeto",
+              "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_neutral.png",
+              "requested_ref_path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/joice/celebracao_neutral.png",
+              "role": "referencia real do projeto",
+              "sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9200866f-96ee-45e8-b44e-d658e58c281e.png",
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "substituido",
+            "observacao": "Prato e quase todo o lanche ocultos na caixa390; revisão abre enquadramento e mantém apoio natural."
+          },
+          "generated_source_sha256": "a7bc9d711b05823d2bd773bdc113da76fb681a5e2b7d024c6348aeaf97d42768",
+          "output_sha256": "a7bc9d711b05823d2bd773bdc113da76fb681a5e2b7d024c6348aeaf97d42768",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "opaque": true,
+          "qa_page": "docs/arte/cgs-gerados/qa/j5_campus-anterior-lanche-720p-dialogo.png",
+          "review_before_revision": {
+            "status": "verificado_em_qa",
+            "observacao": "Inspeção da CG e da identidade/figurino; rosto, mãos em ação e objeto-chave legíveis em prévia 1280x720 com moldura real padrão e ampliada. Sem protagonista visível. Gerado, não integrado."
+          },
+          "qa_sha256": "9785f1fd9fbf950314f26a5d971f1e8f1a6fd9278a9c6cbbff12e9826f550c58"
+        },
+        {
+          "id": "j5_campus",
+          "status": "reprovado",
+          "integrado": false,
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-89a49b40-7050-440b-b82e-bd6ee950d4a6.png",
+          "prompt": "Use case: minimal scene recomposition edit of actual visual novel CG. FIRST reference is currentcampusCG; SECOND is exact Joicecelebrationidentity/outfit. Output ONE opaque landscape PNG exact1672x941, no border/UI/text/watermark. REPAIR ONLY snack placement/camera visibility: existing white plate and littlebreadrolls/purplegrapes are currently around y60-65% and gethidden under enlarged dialogue. Recompose the TABLE SUPPORT PLANE naturally, with a very modest HIGHER slightlydownward viewpoint and far tablecorner going deeper/upframe, so the SAME whiteplate plus ALLsnacks move farther back on the FAR SIDE of SAME woodtable at right-center, entirety between y46% and y54% imageheight, plateBOTTOM maximum y55%=518px. Leave clear natural woodtablemargin belowplate before y60%, then lower40% EMPTY foregroundtable for future dialoguewindow. Plate must sit firmly FLAT on continuous correctlyperspective tabletop, contactshadow/tablesupport beneath every bit; never floating onfloor/bag/books/chair or perched onunnaturalplatform. Make table's farcorner/backedge naturally recede behind plate around y43-46%; correct diagonal tableperspective/joins rather than simply moving plate onto backgroundfloor. Shared snack remains near enough Joice toreach, not a giantforegroundstilllife. No extrafood/plates/table/platform/objects. Preserve FIRSTimage Joice face/smile/curvyadultbody/warmbrownskin, thickCOOLBLACK CURLYUPDO withloosestrands, exact magenta one-shoulder dress/bigflower/silverhoops/heartnecklace, raisedtumbler near chest and otheropenpalmconversationgesture. Bothhands/cup/face entirelyABOVE55%; do notlower/obscure them. Same friendlyordinarycompanionship, noforcedromance; NO protagonistface/body/hands/skin/reflection, noEmily/pet/alcohol. Keep recognizable campus greenwindowframes/lowerwall/whiteboard/plants/books/bluechairs, bag andbooks nearfarside at mostslight physicalrepositionforcoherenttable, TWO anonymous students facingAWAY at distantother table. Preserve naturalneutral-cool blue/tealroom and neutral skintone, no globalorangefilter. DO NOT FIX TIME:3routes visitmorning/afternoon/evening. Existing shadedfoliage/courtyardoutside, no visiblesky/sun/moon/stars/clock/streetlamp/nightglow. Do not change environmentstyle/architecture or outfit. Same handdrawnVN contour/restrainedpaintedgrain, notphotoreal/3D/chibi. Minimalcamera/tableplanesupportrecomposition to put ENTIREwhiteplate+snacks ABOVE55% with goodmargin; all keyhands/face unchanged and visible.",
+          "inputs": [
+            {
+              "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-9200866f-96ee-45e8-b44e-d658e58c281e.png",
+              "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\j5_campus.png",
+              "role": "versão anterior imutável usada na edição",
+              "sha256": "a7bc9d711b05823d2bd773bdc113da76fb681a5e2b7d024c6348aeaf97d42768"
+            },
+            {
+              "path": "game/images/characters/joice/celebracao_positive.png",
+              "requested_ref_path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\joice\\celebracao_positive.png",
+              "role": "referência real de figurino ou edição intermediária imutável",
+              "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+            }
+          ],
+          "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-89a49b40-7050-440b-b82e-bd6ee950d4a6.png",
+          "generated_source_sha256": "038e3cba0af233837ce9a6327d7ae27d40321ce5c6bc3b347aad088122b190ca",
+          "output_sha256": "038e3cba0af233837ce9a6327d7ae27d40321ce5c6bc3b347aad088122b190ca",
+          "width": 1672,
+          "height": 941,
+          "tool": "Codex built-in image_gen",
+          "transparent_background": false,
+          "review": {
+            "status": "reprovado",
+            "observacao": "Primeira edição deslocou prato insuficientemente; parte inferior ainda interceptava a caixa390. Preservada como tentativa rejeitada."
+          }
+        }
+      ],
+      "generated_source_sha256": "28bdaa6fb32ecdef4f2840684c598c8e219c31d00d0d5f4e7fa6b0d2f423dddf",
+      "output_sha256": "28bdaa6fb32ecdef4f2840684c598c8e219c31d00d0d5f4e7fa6b0d2f423dddf",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "opaque": true,
+      "qa_page": "docs/arte/cgs-gerados/qa/j5_campus-720p-dialogo.png",
+      "qa_sha256": "44722b6f5b6cca326bd68f1ffe32374d73d6c82c7d99e6e96f2754152ab17554"
+    }
+  ],
+  "decisoes": {
+    "j1": "Gato/jardim sem Joice; escala real animal35-45cm vs banco1.2-1.5m; versão chuva mesma câmera e gato seco/abrigado; sem tigela.",
+    "j2": "CG do instante antes de fotografar, sem moldura/foto armazenada; orla azul-ciano e café cinza neutro existentes, sem protagonista visível.",
+    "j3": "Coordenador confirmou outfit passeio_neutral/positive/thinking real sem mangas. Atuação lateral junto da cintura/observação. Mesmo manequim_peca simplificado em todas modalidades, antes do resultado.",
+    "j5": "Roupa celebração real. Semana8 começa Saúde9h30, Startup13h30, Corporativo18h; CG não fixa noite ou crepúsculo. Campus frio/neutro sem sol/lua/relógio; casa contraste local/janela fria, sem marcador impossível de horário.",
+    "nativos": "Bytes nativos do builtin preservados; sem edição/corte/resize de PNGs. Históricos reprovados/substituídos ficam nas fontes imutáveis do gerador."
+  },
+  "validation": {
+    "errors": [],
+    "assets": 7,
+    "native_bytes_preserved": true,
+    "opaque_16_9": true,
+    "sizes": [
+      "(1671, 941)",
+      "(1672, 941)"
+    ],
+    "qa_pages": 7
+  },
+  "qa": {
+    "method": "Edge headless: dois painéis 1280x720 por CG, padrão e texto ampliado. Imagem real dialogue_frame.png, recorte e bordas de moldura_dialogo, posições/alturas de screen say. Prévia visual, não execução do SDK.",
+    "pages": [
+      "docs/arte/cgs-gerados/qa/j1_seco-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j1_chuva-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j2_orla-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j2_cafe-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j3-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j5_casa-720p-dialogo.png",
+      "docs/arte/cgs-gerados/qa/j5_campus-720p-dialogo.png"
+    ],
+    "ui_sources": [
+      {
+        "path": "game/images/evolucao/ui/dialogue_frame.png",
+        "sha256": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+      },
+      {
+        "path": "game/scripts/mechanics/arte_objetos.rpy",
+        "sha256": "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+      },
+      {
+        "path": "game/screens.rpy",
+        "sha256": "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+      },
+      {
+        "path": "game/gui.rpy",
+        "sha256": "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+      }
+    ]
+  }
+}

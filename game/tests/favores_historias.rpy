@@ -95,6 +95,8 @@ testsuite favores_historias:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        # O primeiro say do jogo é o T1, com a CG do quarto aberta: fecha antes de montar a cena de teste.
+        run Function(cg_retirar)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ chosen_job = "saude"
@@ -210,6 +212,8 @@ testsuite favores_historias_fluxo:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+        # O primeiro say do jogo é o T1, com a CG do quarto aberta: fecha antes de montar a cena de teste.
+        run Function(cg_retirar)
         run Hide("quarto_ambiente")
         $ player_name = "Ana"
         $ _preferences.text_cps = 0

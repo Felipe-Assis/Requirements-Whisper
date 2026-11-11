@@ -51,13 +51,14 @@ label scene_21_avaliacao_final:
     with dissolve
 
     show developer_requirements enthusiastic at left_zoom
+    $ cg_mostrar("s6")
     developer_requirements "Chegamos! A [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] já estão aguardando. Respirem fundo — o trabalho está pronto para ser mostrado!"
 
     show doutora_1 positive at right_zoom
     show doutora_2 neutral at right_zoom2
-    with dissolve
 
     "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
+    $ cg_retirar()
 
     $ projeto_registrar_resultado_historico("saude")
     window hide

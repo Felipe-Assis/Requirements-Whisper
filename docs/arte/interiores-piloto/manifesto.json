@@ -1,0 +1,151 @@
+﻿{
+    "schema_version":  1,
+    "task":  "interiores-piloto-consultorio",
+    "status":  "candidatos_gerados_qa_worker_pendente_coordenador",
+    "integrado":  false,
+    "scope":  "Apenas acabamentos, cor, textura e pequenos detalhes existentes; sem alterar arquitetura/câmera/mobiliário/apoios.",
+    "runtime_alias_chain":  {
+                                "day":  "game/data/backgrounds.rpy:23 -\u003e image bg escritorio_medica -\u003e images/evolucao/interiores/saude_consultorio_dia.png",
+                                "night":  "game/data/backgrounds.rpy:24 -\u003e image bg saude_consultorio_noite -\u003e images/evolucao/interiores/saude_consultorio_noite.png",
+                                "s6":  "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:50 usa bg escritorio_medica; CG S6 precisa só revisão de superfícies se piloto aprovado."
+                            },
+    "assets":  [
+                   {
+                       "id":  "saude_consultorio_dia",
+                       "path":  "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "prompt":  "Use case precise-object-edit. Edit IMAGE1 in place, ONE opaque PNG EXACT SAME native canvas1672x941, 16:9. Image1 is the STRICT geometry/camera/furniture/architecture edit target, not a loose inspiration. Image2 ONLY demonstrates recent game\u0027s finish richness (fine drawn material texture/edge detail), do not import any objects/architecture/colors/tools fromimage2. Produce a MATERIAL/FINISH PILOT of same healthcare consultation room. LOCK EVERY silhouette and position: same two tables including every corner/edge/leg, SAME three wooden chairs positions/shapes, SAME bookshelves/books/boxes, SAME two botanical framed pictures, SAME potted plants and pots, SAME right window/frame/cream curtains, same high wood transom beams, same low cabinets, same rug shape/position, same camera/lens/perspective/vanishing points and precise scene crop. Do not move/add/remove/resize anything. Change ONLY surface finishes/color and subtle hand-painted texture: existing tabletop surfaces and existing cabinet/shelf surfaces become pale warm-gray MATTE LAMINATE with subtle edge-banding, existing legs/frame geometry remain identical; only small existing hardware reads as brushed metal, no new legs or hardware. Window/beam frames retain restrained natural wood so original room remains recognizable; no orange filter. Walls off-white with very faint pale AQUA cast, no new painted border or geometry. Existing floor changes only MATERIAL to washable pale-gray wood-look vinyl, retaining EXACT existing plank line grid/perspective and every edge; rug remains sameposition/size and neutral texture. Same daylight direction and SHADOW GEOMETRY, neutral natural white daytime light with soft cool shadows; preserve plants/book local colors, no global desaturation. Improve existing finish detail only (laminate/matte surface reading, bookcloth/spine texture without readable letters, upholstery/canvas detail, ceramic pot texture, drawn small worn edges), match recent illustrated game level, not photorealism/3D. All tabletops stay COMPLETELY EMPTY; no notebook/clipboard/paper/bottle/mug/tools/medicaldevices/new plants/new posters/new objects/signage/text/logos/numbers. HARD protected native pixel support regions: x403-677 y626-749 fronttable clipboard; x655-856 y616-743 fronttable notebook; x795-905 y564-725 reartable bottle. Their TABLE EDGES/EMPTY SUPPORT SURFACES must remain pixel-aligned to image1, NEVER move to accommodate overlay. Fronttable\u0027s fourcornerpositions, reartablecorners and chairprofiles invariant. This is a careful finish-only edit, not an interior redesign. Preserve fine dark slightly pencil-textured drawn outlines, softly painted subtletexture, same existing visual novel style.",
+                       "reference_paths":  [
+                                               "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                               "game/images/favores/bg/galeria_bancada.png"
+                                           ],
+                       "original_path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                       "generated_source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-9e617c45-4943-4694-8fae-3114d4908df1.png",
+                       "tool":  "built-in image_gen",
+                       "review":  {
+                                      "geometry":  "Comparação visual integral e misturas50/50 das3zonas: mesas, cadeiras, quinas e apoios coerentes; coordenador ainda precisa conferir aceitação e captura no motor.",
+                                      "material":  "Laminado claro fosco em tampos/estantes; piso lavável claro; branco/verde-água contido; madeira localizada em caixilhos/estruturas. Materiais correspondentes dia/noite.",
+                                      "objects":  "Tampos vazios; nenhum coletável/prancheta/bloco/garrafa pintado."
+                                  },
+                       "support_zone_ncc":  {
+                                                "saude_ficha":  0.86,
+                                                "bloco":  0.88,
+                                                "garrafa":  0.88
+                                            },
+                       "native_size":  [
+                                           1672,
+                                           941
+                                       ],
+                       "output_sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+                       "source_sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                "sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b"
+                                            },
+                                            {
+                                                "path":  "game/images/favores/bg/galeria_bancada.png",
+                                                "sha256":  "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b"
+                                            }
+                                        ],
+                       "original_sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b"
+                   },
+                   {
+                       "id":  "saude_consultorio_noite",
+                       "path":  "docs/arte/interiores-piloto/saude_consultorio_noite.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "prompt":  "Use case lighting-weather. Image1 is EXACT1672x941 pixelcanvas edit target. Return SAME1672pixelswidth and941pixelsheight, no crop or pixel-sizechange, no1671width, not automatic newlandscape framing. Change ONLY TIME OF DAY fromimage1 DAY to NIGHT followingimage2, the same originalroom atnight. STRICTLY preserve allgeometry/materials/camera/perspective/furniture/edgepositions/linework/localcolors ofimage1. Samepalegray matte laminated surfaces/tabletops/shelves/cabinets, samepaleaquaoffwhitewalls, washablelightgraywoodlookvinylfloor, retained woodchairframes/tablelegs/windowbeams, unchangedemptytabletops/plants/books/boxes/curtains/rug. NOnewobjects/people/text. Night lighting: darkblueoutsidewindow anddarktrees asimage2, restrainedwarmneutral indoorillumination, no sunlightbeams onwall/floor, softcoolshade, noorangefilter. KeepALL exacttablecorners/edges and chair/shelf/windowpositions identical; preserveempty hotpots x403-677y626-749, x655-856y616-743, x795-905y564-725. Sameillustratedpenciltexturedoutlines andsoftlypaintedmaterials, notphoto/3D. This is onlya NIGHT LIGHT version ofimage1, nothingelsechanges. NativePNG 1672x941 identicaldimensions toimage1.",
+                       "reference_paths":  [
+                                               "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                                               "game/images/evolucao/interiores/saude_consultorio_noite.png"
+                                           ],
+                       "original_path":  "game/images/evolucao/interiores/saude_consultorio_noite.png",
+                       "generated_source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-669e88e9-d3e7-4b20-8b64-6da52ae92df7.png",
+                       "tool":  "built-in image_gen",
+                       "review":  {
+                                      "geometry":  "Comparação visual integral e misturas50/50 das3zonas: mesas, cadeiras, quinas e apoios coerentes; coordenador ainda precisa conferir aceitação e captura no motor.",
+                                      "material":  "Laminado claro fosco em tampos/estantes; piso lavável claro; branco/verde-água contido; madeira localizada em caixilhos/estruturas. Materiais correspondentes dia/noite.",
+                                      "objects":  "Tampos vazios; nenhum coletável/prancheta/bloco/garrafa pintado."
+                                  },
+                       "support_zone_ncc":  {
+                                                "saude_ficha":  0.87,
+                                                "bloco":  0.9,
+                                                "garrafa":  0.91
+                                            },
+                       "native_size":  [
+                                           1672,
+                                           941
+                                       ],
+                       "output_sha256":  "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+                       "source_sha256":  "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                                                "sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/interiores/saude_consultorio_noite.png",
+                                                "sha256":  "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6"
+                                            }
+                                        ],
+                       "original_sha256":  "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6"
+                   }
+               ],
+    "history":  [
+                    {
+                        "id":  "saude_consultorio_noite_v1",
+                        "path":  "docs/arte/interiores-piloto/historico/saude_consultorio_noite-v1-1671x941.png",
+                        "status":  "rejeitado",
+                        "reason":  "Saída1671x941, diferente do1672x941original; bytespreservados semredimensionar.",
+                        "prompt":  "Use case precise-object-edit. ONE opaque PNG EXACT native1672x941. Image1 is the EXACT NIGHT room edit target, lock its geometry/camera/furniture positions/window scene. Image2 is the SAME room\u0027s DAY materials pilot: transfer ONLY its surface finishes to image1 while keeping NIGHT lighting. Do not redesign anything. KEEP each tablecorner/edge/leg/chair silhouette, book/box/shelf arrangement, botanicalpictureposition, plants/pots, lowcabinets, woodenrightwindow/creamcurtains/highwoodtransom, rugoutlineandposition, planklinegrid/vanishingpoints/crop EXACTLY asimage1. Identical geometry day/night. Material recipe EXACTLY image2: pale warmgray MATTE laminate tabletops and shelf/cabinet surfaces with subtleedge banding, existingdrawerhandlesbrushedmetal, pale AQUA/offwhiteplaster, washablepalelightgray wood-look vinylfloor with existingseamgeometry; retain natural restrainedwood on chairframes/tablelegs/windowbeams, same creamrug/curtain. Make these materials appear under restrained warm-neutral indoor light atnight with coolblue windowshadows, darkblue exterior/trees fromimage1, no daytime sky, no orange/goldoverallwash. Preserve all localbook/plantcolors, no desaturationfilter. Fine dark hand-drawn penciltextured outlines and softlypainted materialtexture, same illustration asdaypilot, notphoto/3D. No newlypaintedprops, people, text/numbers/logos/signage/newframes/medicalequipment. ALL tabletops completelyEMPTY. Critical protected native regions: x403-677 y626-749 (clipboard),x655-856 y616-743(notebook),x795-905 y564-725(bottle). Keep supportingtableedges/surfaces pixel-aligned withinthoseregions exactly likeimage1, no additions or moves. Existing furniture and architecture preserved everywhere; ONLY finish and corresponding night illumination change.",
+                        "reference_paths":  [
+                                                "game/images/evolucao/interiores/saude_consultorio_noite.png",
+                                                "docs/arte/interiores-piloto/saude_consultorio_dia.png"
+                                            ],
+                        "generated_source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-35ec90bd-19c2-453e-ac7a-33522d979567.png",
+                        "native_size":  [
+                                            1671,
+                                            941
+                                        ],
+                        "output_sha256":  "9ae8a7f4ef832e9128b2e9c2c378345201511d9664fbf852d00e8ceb148a8f6a",
+                        "source_sha256":  "9ae8a7f4ef832e9128b2e9c2c378345201511d9664fbf852d00e8ceb148a8f6a",
+                        "input_hashes":  [
+                                             {
+                                                 "path":  "game/images/evolucao/interiores/saude_consultorio_noite.png",
+                                                 "sha256":  "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6"
+                                             },
+                                             {
+                                                 "path":  "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                                                 "sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425"
+                                             }
+                                         ]
+                    }
+                ],
+    "qa":  {
+               "method":  "Script compara.py do levantador apenas lê originais/candidatos e escreve crops/pares/misturas QA; inspeção visual seguida de comparação documental viaEdge. Não alterou assets.",
+               "comparative":  "docs/arte/interiores-piloto/qa/comparativo.png",
+               "html":  "docs/arte/interiores-piloto/qa/comparativo.html",
+               "evidence_directories":  [
+                                            "docs/arte/interiores-piloto/qa/dia",
+                                            "docs/arte/interiores-piloto/qa/noite",
+                                            "docs/arte/interiores-piloto/qa/dia-noite"
+                                        ],
+               "day_night_ncc":  {
+                                     "saude_ficha":  0.91,
+                                     "bloco":  0.92,
+                                     "garrafa":  0.93
+                                 },
+               "threshold_note":  "NCC\u003e=.80 é triagem calibrada em iluminação; não prova alinhamento. Conferir mistura50/50 e no motor antesdeintegrar.",
+               "zones":  "X:/dev-tmp/requirements-whisper/interiores-hotspots/zonas.json",
+               "comparison_script":  "X:/dev-tmp/requirements-whisper/interiores-hotspots/compara.py",
+               "reused_browser_profile":  "X:/dev-tmp/requirements-whisper/cgs-saude-qa/edge-profile",
+               "profile_note":  "Perfil isolado do próprio trabalho, já retido após limpeza anterior rejeitada; nenhum outro perfil/SDK usado.",
+               "comparative_sha256":  "561736c58935851209f96036f3dc9b9920ca58870e7a1639f52eb035c718dcf8",
+               "zones_sha256":  "54fd677216a6dc0a3e69d0e44215a1b115f39405504d868960025c28ead0279f",
+               "comparison_script_sha256":  "349af7fe3b8a907527d255a51f022fafb043d695ccf3fcc9175b24529888c8d4"
+           },
+    "next":  "Aprovação do coordenador dos BGs -\u003e eventual integração conjunta dia/noite -\u003e edição apenas das superfícies visíveis deS6 -\u003e QAfinal. Não iniciar quarto/escritório ou novasCGs.",
+    "updated_utc":  "2026-11-11T21:02:03.4707696Z"
+}

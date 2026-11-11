@@ -1117,6 +1117,30 @@
       "reviewed_sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
       "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
       "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+    },
+    "game/images/evolucao/interiores/saude_consultorio_dia.png": {
+      "original_sha256": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+      "reviewed_sha256": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+      "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+      "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+    },
+    "game/images/evolucao/interiores/saude_consultorio_noite.png": {
+      "original_sha256": "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6",
+      "reviewed_sha256": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+      "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+      "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+    },
+    "game/images/evolucao/quarto/quarto_manha_base.png": {
+      "original_sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+      "reviewed_sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+      "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+      "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+    },
+    "game/images/evolucao/quarto/quarto_noite_base.png": {
+      "original_sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+      "reviewed_sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+      "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+      "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
     }
   }
 }

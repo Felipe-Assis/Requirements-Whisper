@@ -68,28 +68,31 @@ init python:
         return (not store.main_menu and not store._menu
                 and (renpy.showing("bg quarto_manha") or renpy.showing("bg quarto_noite")))
 
-# Faixa de passagem: sempre rotulada, com destaque no mouse e no foco do teclado.
+# Passagem entre salas, sempre rotulada, com destaque no mouse e no foco do teclado. Porta que existe no fundo
+# é um retângulo sobre ela; sem porta visível vira um atalho de saída (pílula fora da arte). A lista de salas
+# da tela continua sendo o caminho alternativo.
 screen favor_portas_overlay():
     zorder 62
     if not main_menu and not _menu:
         $ portas = favor_portas_visiveis()
         for destino, rect, rotulo in portas:
+            $ atalho = favor_porta_atalho(rect)
             button:
                 id ("favor_porta_" + destino)
                 pos (rect[0], rect[1])
                 xysize (rect[2], rect[3])
-                background Solid("#ffffff2a")
-                hover_background Solid("#ffffff55")
+                background (Solid("#101820ee") if atalho else Solid("#ffffff2a"))
+                hover_background (Solid("#24424fff") if atalho else Solid("#ffffff55"))
                 action Return(("visitar", destino))
-                alt (_("Porta para {sala}. Não gasta minutos.").format(sala=rotulo))
+                alt ((_("Atalho para {sala}. Não gasta minutos.") if atalho else _("Porta para {sala}. Não gasta minutos.")).format(sala=rotulo))
                 vbox:
                     xalign 0.5
-                    yalign 0.95
+                    yalign (0.5 if atalho else 0.95)
                     frame:
-                        background Solid("#101820dd")
+                        background (None if atalho else Solid("#101820dd"))
                         padding (10, 6)
                         xalign 0.5
-                        text rotulo size (24 if texto_maior_ativo() else 20) color "#f4eee3" text_align 0.5 xmaximum (rect[2] - 20) substitute False
+                        text ((u"→ " + rotulo) if atalho else rotulo) size (24 if texto_maior_ativo() else 20) color "#f4eee3" text_align 0.5 xmaximum (rect[2] - 20) substitute False
 
 # Objetos que você deixou à vista no quarto, em qualquer cena que mostre o quarto.
 screen favores_quarto_ambiente():

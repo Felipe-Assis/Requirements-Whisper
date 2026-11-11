@@ -15,9 +15,11 @@ label st_01_chegada:
 
     scene bg startup_coworking_manha
     with fade
+    $ cg_mostrar("u1")
 
     "{i}A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.{/i}"
     "{i}Na porta, uma mulher de cabelo cacheado preso no alto e caderno laranja na mão já sorri antes de você dizer o nome.{/i}"
+    $ cg_retirar()
 
     show st_mentora neutral at center_zoom
     with dissolve

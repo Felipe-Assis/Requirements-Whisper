@@ -3,9 +3,13 @@ label favor_historia_portfolio(etapa="preparar"):
     $ favor_historia_pessoa("nara", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}O ventilador faz a ponta do cartaz bater no expositor. [NOME_FAVOR_NARA] segura um caderno dobrado; há tinta violeta na unha.{/i}"
+        $ favor_historia_pessoa("nara", "positive")
         favor_nara "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa."
+        $ favor_historia_pessoa("nara", "neutral")
         "{i}Ela abre uma página com a sombra de um varal atravessando uma janela.{/i}"
+        $ favor_historia_pessoa("nara", "thinking")
         favor_nara "Também faço estas histórias pequenas. Quando mostro, fico falando baixinho. Até na página. Me ajuda por quarenta e cinco minutos? Depois fecho a banca."
+        $ favor_historia_pessoa("nara", "neutral")
         call favor_historia_convite("portfolio")
         if not _return:
             favor_nara "A exposição continua aqui. Não vou segurar seu horário."
@@ -49,11 +53,14 @@ label favor_historia_portfolio(etapa="preparar"):
             favor_nara "Perguntaram se a janela existia. Contei da sombra sem começar pedindo desculpa por ser pequeno."
         else:
             favor_nara "Uma pessoa quis saber por que guardei a impressão torta. Ela tinha uma receita de bolo inteira sobre isso."
+        $ favor_historia_pessoa("nara", "retorno_thinking")
         if favor_historia_valor("portfolio", "amostra") == 1:
             favor_nara "A amostra deixou curiosidade pelo ritmo. Acrescentei que o caderno tem uma história contínua."
         else:
             favor_nara "Entenderam a passagem entre páginas. Perguntaram se a última repetia a janela. Essa eu não contei."
+        $ favor_historia_pessoa("nara", "retorno_positive")
         favor_nara "A arara recebeu elogios. Está suportando dividir o corredor."
+        $ favor_historia_pessoa("nara", "retorno_neutral")
         menu (tipo="conversa"):
             "Acrescentar História em sequência à apresentação":
                 $ favor_escolher("portfolio", "historia_sequencia", True)

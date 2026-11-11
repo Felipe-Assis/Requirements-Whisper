@@ -6,6 +6,7 @@
 # o calendário, a ordem e a presença de quem convida permitem; o jogador escolhe
 # se vai, e a ordem entre favores diferentes nunca é imposta.
 init 6 python:
+    import types as _fv_types
 
     # ---------------- etapas ----------------
 
@@ -217,10 +218,15 @@ init 6 python:
         return saida
 
     def favor_portas(poi_id, semana):
-        """Portas desta sala para salas do mesmo prédio que estão abertas agora (0 min)."""
+        """Passagens desta sala para salas do mesmo prédio que estão abertas agora (0 min).
+        (destino, retângulo, rótulo); o retângulo de um atalho é um dos encaixes de FAVORES_ATALHOS."""
         abertas = {p["id"] for p in im_salas_predio(semana)}
         return [(destino, rect, __(rotulo)) for destino, rect, rotulo in FAVORES_PORTAS.get(poi_id, [])
                 if destino in abertas and destino != poi_id]
+
+    def favor_porta_atalho(rect):
+        """Atalho de saída (pílula fora da arte) ou hotspot sobre uma porta que existe no fundo."""
+        return tuple(rect) in FAVORES_ATALHOS
 
     # ---------------- objetos das salas ----------------
 
@@ -371,8 +377,7 @@ init 6 python:
             for cid, ligado in ctx["disp"].items():
                 setattr(store, "disponivel_" + cid, ligado)
         store.favores_ctx = None
-        for tag in ("favor_pessoa", "favor_banco", "joice", "npc_roommate"):
-            renpy.hide(tag)
+        favor_cena_limpar()
         if resultado is True:
             favor_retornar(a["favor"], a["etapa"])
         iniciada = a["jardim"] or favor_aceito(a["favor"])
@@ -596,3 +601,68 @@ init 6 python:
         if not renpy.loadable(caminho):
             return Solid("#46525e", xysize=(lado, lado))
         return Transform(caminho, crop=(200, 0, 580, 580), xysize=(lado, lado))
+
+    # ---------------- apresentação das cenas: sprites, fundos e limpeza ----------------
+
+    # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
+    # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
+    FAVORES_TAGS_CENA = ("favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate")
+
+    # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
+    # decisão (`show expression` não guarda atributos). Fica fora do save.
+    FAVORES_DIAG = _fv_types.SimpleNamespace(joice=None, bg=None)
+
+    def favor_cena_limpar():
+        """Despachante: ao sair da etapa, esconde tudo que uma história de favor pode ter deixado."""
+        for tag in FAVORES_TAGS_CENA:
+            renpy.hide(tag)
+
+    def favor_cena_guardar():
+        """Antes da história: o que já estava na tela (tags e fundo) e que o chamador espera ver depois."""
+        return {"tags": {tag: bool(renpy.showing(tag)) for tag in FAVORES_TAGS_CENA},
+                "bg": tuple(renpy.get_attributes("bg") or ())}
+
+    def favor_cena_restaurar(antes):
+        """Depois da história: some só o que a história trouxe e devolve o fundo de antes, sem mexer
+        nas imagens do chamador (um sprite que já estava na tela continua lá)."""
+        for tag, havia in antes["tags"].items():
+            if not havia:
+                renpy.hide(tag)
+        if antes["bg"] and tuple(renpy.get_attributes("bg") or ()) != antes["bg"]:
+            renpy.show(("bg",) + antes["bg"])
+
+    def favor_joice_roupa(semana=None):
+        """Roupa da rotina de Joice naquela semana. Fora de casa, a roupa de casa vira a do campus."""
+        semana = store.im_semana_atual if semana is None else semana
+        roupa = JOICE_ROTINA.get(semana, {}).get("roupa", "campus")
+        if roupa == "casa" and getattr(store, "im_local", "") != "joice_casa":
+            roupa = "campus"
+        return roupa
+
+    def favor_joice_imagem(estado="neutral"):
+        """'joice <roupa>_<estado>' só se a imagem existe; senão a pose neutra da mesma roupa."""
+        roupa = favor_joice_roupa()
+        for candidato in (estado, "neutral"):
+            nome = "joice %s_%s" % (roupa, candidato)
+            if renpy.has_image(nome, exact=True):
+                FAVORES_DIAG.joice = nome
+                return nome
+        FAVORES_DIAG.joice = "joice campus_neutral"
+        return "joice campus_neutral"
+
+    def favor_bg_externo(base):
+        """Fundo ao ar livre pela hora do relógio (manhã, tarde, noite), com a tarde como padrão."""
+        for candidato in ("%s_%s" % (base, time_period()), base + "_tarde"):
+            if renpy.has_image("bg " + candidato):
+                FAVORES_DIAG.bg = candidato
+                return candidato
+        FAVORES_DIAG.bg = base + "_tarde"
+        return base + "_tarde"
+
+    def favor_bg_jardim():
+        """Jardim de Joice: nublado na semana de chuva da rotina, escuro à noite, senão o de dia."""
+        if JOICE_ROTINA.get(store.im_semana_atual, {}).get("roupa") == "chuva":
+            FAVORES_DIAG.bg = "favor_jardim_joice_chuva"
+        else:
+            FAVORES_DIAG.bg = "favor_jardim_joice_noite" if time_period() == "noite" else "favor_jardim_joice"
+        return FAVORES_DIAG.bg

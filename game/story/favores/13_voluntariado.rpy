@@ -3,7 +3,9 @@ label favor_historia_voluntariado(etapa="preparar"):
     $ favor_historia_pessoa("aline", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}Pela janela, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue. Aline prende uma faixa com o cotovelo.{/i}"
+        $ favor_historia_pessoa("aline", "positive")
         favor_aline "Minha terceira mão desapareceu. Deve estar na gaveta de barbante. Alcança a fita?"
+        $ favor_historia_pessoa("aline", "neutral")
         "{i}Duas oficinas, dois horários sobrepostos na faixa.{/i}"
         favor_aline "No cartaz cabe perfeitamente. Na sala, estou investigando. Me ajuda quarenta e cinco minutos? Não estou te recrutando escondido para sábado."
         call favor_historia_convite("voluntariado")
@@ -11,7 +13,9 @@ label favor_historia_voluntariado(etapa="preparar"):
             favor_aline "Pode vir conhecer uma oficina sem escala de serviço. Vou acertar o urgente com o pessoal daqui."
             return False
         call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))
+        $ favor_historia_pessoa("aline", "thinking")
         favor_aline "Li ‘ajudar’ e completei o resto sozinha. Já distribuí carimbo para uma versão imaginária de uma pessoa."
+        $ favor_historia_pessoa("aline", "neutral")
         "{i}Ela retira a fita do cartão vazio e o vira para usar como rascunho.{/i}"
         call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))
         if _return is False:
@@ -41,11 +45,14 @@ label favor_historia_voluntariado(etapa="preparar"):
         else:
             favor_aline "Terminamos os cadernos e guardamos a mesa com Rosa. Os carimbos ficaram na caixa. A próxima data ainda precisa ser combinada."
             $ favor_escolher("voluntariado", "tarde", "nao_programada")
+        $ favor_historia_pessoa("aline", "retorno_thinking")
         if favor_historia_valor("voluntariado", "mesa") == "comprida":
             favor_aline "Três pessoas procuraram a mesma tesoura. A solução foi pedir. Revolucionário."
         else:
             favor_aline "Faltou cola de um lado. Alternamos os potes. Na próxima já sei o que separar."
+        $ favor_historia_pessoa("aline", "retorno_positive")
         favor_aline "Rosa sentou para fazer um caderno também. O amarelo é meu, fiz no fim. Não vou abrir oficina de capas perfeitas."
+        $ favor_historia_pessoa("aline", "retorno_neutral")
         menu (tipo="conversa"):
             "Guardar foto consentida da mesa vazia e do caderno":
                 favor_aline "Essa lembrança pode levar, sem rostos."

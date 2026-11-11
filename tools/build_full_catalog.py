@@ -1,7 +1,9 @@
 """Gera o inventário offline do checkout atual, sem importar código do jogo.
 
 As referências são evidências estáticas, nunca uma prova de acesso em runtime.
-Somente arquivos rastreados pelo Git entram no escopo do inventário.
+Entram os arquivos rastreados pelo Git e, do checkout ainda não commitado, só
+os .rpy de produção em game/ (fora de game/tests/) e as mídias cujo caminho
+exato o runtime declara (CHECKOUT_DECLARACOES). Cada item diz o seu estado.
 """
 
 import argparse
@@ -34,6 +36,15 @@ CHARACTER_NOTES = {
 }
 
 
+# Caminhos montados no runtime a partir de um dicionário declarado. O padrão
+# precisa aparecer literalmente na fonte; se o runtime mudar, nada é incluído.
+CHECKOUT_DECLARACOES = (
+    ("CGS", "images/cgs/%s.png", "game/data/cgs.rpy"),
+    ("JOICE_LOOKS_NOVOS", "images/evolucao/figurinos/joice_%s_%s.png", "game/data/joice.rpy"),
+)
+FAVOR_ROLE = "pessoa das histórias de favor"
+
+
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args]).decode("utf-8").strip()
 
@@ -41,6 +52,43 @@ def git(repo, *args):
 def tracked_files(repo):
     raw = subprocess.check_output(["git", "-C", str(repo), "ls-files", "-z"])
     return sorted(set(raw.decode("utf-8").strip("\0").split("\0")))
+
+
+def git_list(repo, *args):
+    raw = subprocess.check_output(["git", "-C", str(repo), *args])
+    return sorted(set(p for p in raw.decode("utf-8").strip("\0").split("\0") if p))
+
+
+def untracked_files(repo):
+    return git_list(repo, "ls-files", "-z", "--others", "--exclude-standard")
+
+
+def modified_files(repo):
+    return set(git_list(repo, "diff", "--name-only", "-z", "HEAD"))
+
+
+def checkout_sources(untracked):
+    return [p for p in untracked if p.startswith("game/") and p.endswith(".rpy") and not p.startswith("game/tests/")]
+
+
+def declared_checkout_media(repo, tracked, names, sources):
+    """Mídias não commitadas cujo caminho exato vem de um dicionário do runtime."""
+    found = {}
+    tracked = set(tracked)
+    for name, pattern, source in CHECKOUT_DECLARACOES:
+        if pattern not in sources.get(source, "") or not isinstance(names.get(name), dict):
+            continue
+        for key, value in names[name].items():
+            if pattern.count("%s") == 1:
+                candidates = [pattern % key]
+            else:
+                items = value if isinstance(value, (list, tuple)) else []
+                candidates = [pattern % (key, item) for item in items]
+            for literal in candidates:
+                path = "game/" + literal
+                if path not in tracked and (repo / path).is_file():
+                    found[path] = {"source": source, "declaration": name}
+    return found
 
 
 def media_paths(paths):
@@ -146,7 +194,10 @@ def is_additional_outfit(path):
     return "/characters/" in path and (stem == "retorno" or stem.startswith("retorno_"))
 
 
-def character_coverage(character, assets, captures):
+def character_coverage(character, assets, captures, looks=None):
+    # looks: JOICE_LOOKS_NOVOS do runtime, {look: (estado, ...)}; o arquivo
+    # joice_<look>_<estado>.png pertence ao look declarado, com aquele estado.
+    looks = looks or {}
     groups = {}
     ident = character["id"]
     known_groups = {}
@@ -161,8 +212,12 @@ def character_coverage(character, assets, captures):
         expression = Path(asset["path"]).stem.split("_")[-1]
         wardrobe = "original"
         harmonized = outfit_file_info(asset["path"])
+        declared_look = next(((look, state) for look, states in looks.items() for state in states
+                              if Path(asset["path"]).stem == "joice_%s_%s" % (look, state)), None) if ident == "joice" else None
         if harmonized:
             wardrobe = harmonized[1]
+        elif declared_look:
+            wardrobe, expression = declared_look
         elif ident == "joice" and Path(asset["path"]).stem.split("_", 1)[0] in {"campus", "casa", "passeio", "chuva", "celebracao"}:
             wardrobe = Path(asset["path"]).stem.split("_", 1)[0]
         elif additional:
@@ -232,11 +287,13 @@ def declarations(sources):
             define = re.match(r"^define\s+(\w+)\s*=\s*(.*)", line)
             if define:
                 try:
-                    pending.append(([define[1]], ast.parse(define[2], mode="eval").body, path, index + 1))
+                    pending.append(([define[1]], ast.parse(define[2], mode="eval").body, path, index + 1, 0))
                 except SyntaxError:
                     pass
-            if not re.match(r"^init(?:\s+-?\d+)?\s+python(?:\s+in\s+\w+)?:\s*$", line):
+            init = re.match(r"^init(?:\s+(-?\d+))?\s+python(?:\s+in\s+\w+)?:\s*$", line)
+            if not init:
                 continue
+            priority = int(init[1] or 0)
             block = []
             for child in lines[index + 1:]:
                 if child.strip() and not child.startswith((" ", "\t", "#")):
@@ -251,34 +308,51 @@ def declarations(sources):
                         and isinstance(node.value.func, ast.Attribute) and node.value.func.attr == "update"
                         and isinstance(node.value.func.value, ast.Name)
                         and len(node.value.args) == 1 and not node.value.keywords):
-                    updates.append((node.value.func.value.id, node.value.args[0], path, index + 1 + node.lineno))
+                    updates.append((node.value.func.value.id, node.value.args[0], path, index + 1 + node.lineno, priority))
                 if isinstance(node, ast.Assign):
                     for target in node.targets:
                         try:
-                            pending.append((target_parts(target), node.value, path, index + 1 + node.lineno))
+                            pending.append((target_parts(target), node.value, path, index + 1 + node.lineno, priority))
                         except ValueError:
                             pass
     names, evidence = {}, {}
+    # Ren'Py roda init por prioridade e, empatando, por arquivo e linha; a
+    # última atribuição nessa ordem vence (ex.: um {} de reserva em
+    # logic/intermissao.rpy é substituído por data/favores_mundo.rpy).
+    order = lambda item: (item[4], item[2], item[3])
+    pending.sort(key=order)
+    updates.sort(key=order)
+
+    def assign(parts, value):
+        if len(parts) == 1:
+            names[parts[0]] = value
+        else:
+            parent = names[parts[0]]
+            for key in parts[1:-1]:
+                parent = parent[key]
+            parent[parts[-1]] = value
+
     # Resolve referências a listas declaradas em outros arquivos sem eval/exec.
+    remaining = pending
     for _ in range(4):
         unresolved = []
-        for parts, node, path, line in pending:
+        for parts, node, path, line, _priority in remaining:
             try:
-                value = safe_value(node, names)
-                if len(parts) == 1:
-                    names[parts[0]] = value
-                else:
-                    parent = names[parts[0]]
-                    for key in parts[1:-1]:
-                        parent = parent[key]
-                    parent[parts[-1]] = value
-                evidence["/".join(map(str, parts))] = {"path": path, "line": line}
+                assign(parts, safe_value(node, names))
             except (ValueError, KeyError, TypeError):
-                unresolved.append((parts, node, path, line))
-        if len(unresolved) == len(pending):
+                unresolved.append((parts, node, path, line, _priority))
+        if len(unresolved) == len(remaining):
             break
-        pending = unresolved
-    for ident, node, path, line in updates:
+        remaining = unresolved
+    # Com os nomes disponíveis, reaplica tudo na ordem de init para que o
+    # vencedor seja o mesmo do motor, não o último resolvido.
+    for parts, node, path, line, _priority in pending:
+        try:
+            assign(parts, safe_value(node, names))
+            evidence["/".join(map(str, parts))] = {"path": path, "line": line}
+        except (ValueError, KeyError, TypeError):
+            pass
+    for ident, node, path, line, _priority in updates:
         try:
             value = safe_value(node, names)
             if isinstance(names.get(ident), dict) and isinstance(value, dict):
@@ -313,6 +387,28 @@ def art_revisions(repo, paths, asset_by_path):
     return revisions
 
 
+def favor_info(character, pessoa, names, scenes):
+    """Função e descrição das pessoas dos favores a partir das cenas onde falam."""
+    catalog = names.get("FAVORES", {})
+    favors = set(pessoa.get("favores", ())) if pessoa else set()
+    for scene in scenes:
+        if character["id"] in scene["characterIds"]:
+            for label in scene["labels"]:
+                fid = label[len("favor_historia_"):] if label.startswith("favor_historia_") else None
+                if fid in catalog:
+                    favors.add(fid)
+    character["favorIds"] = sorted(favors)
+    character["role"] = FAVOR_ROLE
+    titles = [catalog[f]["titulo"] for f in sorted(favors) if isinstance(catalog.get(f), dict)]
+    where = ("Aparece em " + ", ".join("“%s”" % t for t in titles) + ". ") if titles else ""
+    if pessoa:
+        character["spriteDecision"] = "sprite produzido"
+        character["description"] = where + "Tem sprite no jogo, mostrado na história do favor e no balão do mapa."
+    else:
+        character["spriteDecision"] = "fala sem sprite"
+        character["description"] = where + "Fala sem aparecer: FAVORES_PESSOAS só lista as pessoas com sprite produzido."
+
+
 def json_safe(value):
     if isinstance(value, dict):
         # MAPA_TRAJETOS usa pares de bairros como chaves.
@@ -337,14 +433,18 @@ def route_for(path, ident=""):
 def build_data(repo):
     repo = Path(repo).resolve()
     paths = tracked_files(repo)
-    rpy_paths = [p for p in paths if p.startswith("game/") and p.endswith(".rpy")]
+    untracked = untracked_files(repo)
+    modified = modified_files(repo)
+    extra_rpy = checkout_sources(untracked)
+    rpy_paths = sorted([p for p in paths if p.startswith("game/") and p.endswith(".rpy")] + extra_rpy)
     sources = {p: (repo / p).read_text(encoding="utf-8-sig") for p in rpy_paths}
     names, evidence = declarations(sources)
+    checkout_media = declared_checkout_media(repo, paths, names, sources)
     historical = {p: json.loads((repo / p).read_text(encoding="utf-8")) for p in HISTORICAL}
     historical_characters = {c["id"]: c for c in historical[HISTORICAL[0]].get("characters", [])}
     assets = []
     asset_by_path = {}
-    for path in media_paths(paths):
+    for path in sorted(media_paths(paths) + list(checkout_media)):
         file = repo / path
         width, height = dimensions(file)
         item = {"id": path, "path": path, "url": local_url(path), "category": category(path),
@@ -353,8 +453,15 @@ def build_data(repo):
                 "characterIds": [], "variant": Path(path).stem,
                 "variantType": "figurino" if is_additional_outfit(path) else ("expressão ou pose" if category(path) == "sprite" else "arquivo"),
                 "archive": any(p.lower() in {"backup", "backups"} for p in Path(path).parts) or bool(re.search(r"(?:^|_)old$", Path(path).stem)),
-                "evidence": "arquivo rastreado; alcance em runtime não verificado"}
+                "evidence": "arquivo rastreado; alcance em runtime não verificado",
+                "checkoutState": "modificado no checkout" if path in modified else "commitado"}
         item["origin"] = "Arquivo preservado de versão anterior" if item["archive"] else "Arquivo do acervo atual"
+        if path in checkout_media:
+            declared = checkout_media[path]
+            item["checkoutState"] = "não commitado"
+            item["evidence"] = ("arquivo do checkout, ainda não commitado; caminho declarado por %s em %s; "
+                                "alcance em runtime não verificado" % (declared["declaration"], declared["source"]))
+            item["origin"] = "Arquivo em produção no checkout, ainda não commitado"
         assets.append(item)
         asset_by_path[path] = item
 
@@ -528,6 +635,17 @@ def build_data(repo):
                     and re.sub(r"_(neutral|thinking|positive)$", "", asset["path"].rsplit(".", 1)[0]) in prefixes):
                 character["assetIds"].append(asset["id"])
                 asset["characterIds"].append(ident)
+        # Pessoas dos favores usam a tag genérica favor_pessoa; a pasta do
+        # sprite vem do caminho exato em FAVORES_PESSOAS, não do id.
+        pessoa = names.get("FAVORES_PESSOAS", {}).get(ident)
+        if pessoa and isinstance(pessoa.get("arquivo"), str) and "/" in pessoa["arquivo"]:
+            folder = "game/" + pessoa["arquivo"].rsplit("/", 1)[0] + "/"
+            for asset in assets:
+                if asset["path"].startswith(folder) and asset["id"] not in character["assetIds"]:
+                    character["assetIds"].append(asset["id"])
+                    asset["characterIds"].append(ident)
+        if character["source"]["path"] == "game/data/favores_historias.rpy":
+            favor_info(character, pessoa, names, scenes)
         character["assetIds"].sort()
         character["outfitAssetIds"] = [a for a in character["assetIds"] if is_additional_outfit(a)]
 
@@ -592,10 +710,10 @@ def build_data(repo):
     for asset in assets:
         asset["sameContentAssetIds"] = sorted(p for p in same_content[asset["sha256"]] if p != asset["id"])
     for character in characters:
-        character_coverage(character, assets, captures)
+        character_coverage(character, assets, captures, names.get("JOICE_LOOKS_NOVOS"))
     revisions = art_revisions(repo, paths, asset_by_path)
     reference_paths = [p["before"]["path"] for r in revisions for p in r["poses"]]
-    inputs = sorted(set(rpy_paths + media_paths(paths) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures] + reference_paths))
+    inputs = sorted(set(rpy_paths + media_paths(paths) + list(checkout_media) + list(HISTORICAL) + [d["path"] for d in documents] + [c["path"] for c in captures] + reference_paths))
     source_hash = hashlib.sha256()
     for path in inputs:
         source_hash.update((path + "\0" + source_file_digest(repo / path) + "\n").encode("utf-8"))
@@ -613,6 +731,11 @@ def build_data(repo):
              "choiceCount": sum(s["choiceCount"] for s in scenes), "categories": dict(sorted(Counter(a["category"] for a in assets).items()))}
     return json_safe({"meta": {"schemaVersion": 2, "sourceRevision": git(repo, "log", "-1", "--format=%H", "--", "game"),
                      "scope": "Mídias rastreadas em game/, icon.ico da raiz e fontes atuais do checkout; análise estática.",
+                     "checkout": {"sourceRevisionMeaning": "último commit que tocou game/; não inclui o que ainda não foi commitado",
+                                  "uncommittedSources": extra_rpy,
+                                  "uncommittedMedia": sorted(checkout_media),
+                                  "modifiedTrackedGameFiles": len([p for p in modified if p.startswith("game/")]),
+                                  "rule": "Do que não foi commitado entram só .rpy de produção em game/ (fora de game/tests/) e mídias com caminho exato declarado pelo runtime."},
                      "documentsScope": "Documentos visuais e dados do jogo nos assets e rotas; links de apoio selecionados em game/, docs/arte, design, rotas, pesquisa e validacao. Não é um inventário de todo Markdown do repositório.",
                      "generatedFrom": inputs, "sourceDigest": source_hash.hexdigest(),
                      "method": "Git ls-files, AST de literais, referências estáticas, cabeçalhos PNG/GIF e SHA-256; sem executar Ren'Py.",

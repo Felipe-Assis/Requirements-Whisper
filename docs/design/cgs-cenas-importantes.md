@@ -62,4 +62,28 @@ Antes de gerar CGs, aproveitar a arte que já existe: jardim e gato, Pingo nas p
 
 ## Estado
 
-Este é um plano de direção de arte, ainda sem implementação de CGs no roteiro. A capa conceitual é um recurso de menu. O estudo com Joice e Emily permanece comparável no catálogo; não é apresentado como captura, cutscene entregue ou evento jogável.
+Atualizado em 11/11/2026. Este documento nasceu como plano de direção; o estado atual é outro:
+
+- **Decisão de produção:** as 14 bases viraram 17 PNGs (J1, J2 e J5 com duas imagens cada; C2 com uma base só, sem camadas de presente). Ver [decisões de produção](cgs-decisoes-producao.md) e [produção da onda 1](cgs-producao-onda1.md).
+- **Ganchos:** os 14 ganchos existem no roteiro (`game/scripts/mechanics/cgs.rpy`, `game/data/cgs.rpy`; detalhes em [integração das CGs](cgs-integracao.md)).
+- **Arquivos:** os 17 PNGs estão em `game/images/cgs/`, cada um com hash igual ao do seu manifesto em `docs/arte/cgs-gerados/` (`saude.json`: 4, `startup-corporativo.json`: 6, `joice.json`: 7) e com prancha de QA do artista com a caixa de diálogo real em `docs/arte/cgs-gerados/qa/`.
+- **O que ainda falta:** em todos os manifestos `integrado` é `false`. O QA é do artista (prévia no navegador, não execução no SDK); falta a aprovação do coordenador, que só vem depois da etapa dos fundos. Com os arquivos atuais passam `cgs` 10/10, `cgs_ganchos` 25/25, `cgs_final` 3/3, `cgs_capturas` 38/38 e `favores_historias` 13/13 (relato do dono); as diferenças de captura restantes vêm de outras frentes. Nenhuma CG está concluída nem aprovada em tela.
+- **Fundos:** o usuário alertou que um novo acabamento dos interiores pode exigir ajustes nas CGs. O plano de materiais está em [interiores-materiais-identidade.md](interiores-materiais-identidade.md); só os quatro fundos do piloto foram regerados e aplicados.
+
+## Ordem de execução (coordenador, 11/11/2026)
+
+1. Seleção dos fundos: comparar os interiores recentes e mapear quais CGs dependem de cada sala.
+2. Fundos: piloto e acabamento, preservando geometria, portas, móveis e áreas clicáveis, com as variantes de luz. Seleção informada pelo coordenador: piloto no consultório da Saúde (dia e noite), que afeta S6: as cenas 6 e 21 usam `bg escritorio_medica`, que `game/data/backgrounds.rpy:23` aponta para `images/evolucao/interiores/saude_consultorio_dia.png`, o arquivo do piloto; depois o quarto (T1), avaliado sem refazer a CG de antemão; o escritório compartilhado, de maior risco, numa fase posterior.
+3. Revisar só as CGs afetadas por um fundo alterado; as demais dos 17 PNGs são preservadas, sem regeneração completa.
+4. QA visual final e integração.
+5. Novos momentos de CG numa onda posterior.
+
+Depois do passo 4 vêm o commit e o pacote. Plano e frentes paralelas: [preparação visual e CGs](../plans/2026-11-11-preparacao-visual-cgs.md). O [levantamento de portas, objetos e áreas clicáveis](../validacao/interiores-hotspots-impacto.md) foi entregue (5 portas físicas preservadas e 13 faixas genéricas viraram atalhos rotulados fora da arte; os atalhos foram aprovados na captura; a sobreposição dos avisos sobre os objetos da sala foi corrigida e aprovada pelo coordenador na captura do balcão com 3 avisos e texto maior, com folga de cerca de 10 px e sem prova para títulos de três linhas; as demais capturas ainda não foram vistas pelo coordenador; nenhum fundo muda por isso); o [mapa de dependências entre fundos e CGs](interiores-cgs-dependencias.md) foi entregue (consultório → S6; quarto → T1 só se a mudança aparecer no ângulo da CG; escritório compartilhado depois).
+
+Frentes ativas em 11/11: piloto do consultório (dia e noite) e 2 estudos do quarto em produção em `docs/arte/interiores-piloto/`, fora de `game/`, sem integração e sem mexer em T1 até o QA; revisão visual independente de 11 CGs de Saúde e Joice em andamento. Nenhuma CG nova está sendo gerada.
+
+Testes de lógica, a correção de J2, os 77 pares e o atlas seguem em paralelo. Nenhuma CG é marcada como arte final antes dos fundos. Só os quatro fundos do piloto (consultório e quarto) foram aplicados, com backup.
+
+**Piloto dos fundos (11/11):** consultório dia e noite e quarto manhã e noite foram gerados em `docs/arte/interiores-piloto/` e aprovados pelo coordenador nas pranchas comparativas para integração e teste. Foram aplicados em `game/` pelo integrador, com os originais em `docs/arte/interiores-piloto/originais/` (hash conferido) e as trocas registradas no contrato de preservação do catálogo; o teste no SDK e o QA final ainda faltam. Revisões de CG por causa deles e da [revisão independente](../validacao/revisao-visual-cgs-saude-joice.md): S6 (materiais, 1671×941 nativos), J3 (refinamento mínimo da manga e da lateral do vestido, que corrige a contradição com o vestido sem mangas) e J5 campus (prato). O coordenador aprovou as três pranchas para teste no motor; os três arquivos estão em `game/` com hash igual aos manifestos. A rodada final no SDK com os 4 fundos e as 17 CGs passou, segundo o worker: lint e todas as suítes, com uma regressão do quarto corrigida. Faltam a conferência das capturas pelo coordenador, o commit, o pacote 1.7.0-cenas e a regeneração do atlas com o commit novo. Novas CGs só depois dessa consolidação.
+
+A capa conceitual é um recurso de menu. O estudo com Joice e Emily permanece comparável no catálogo; não é apresentado como captura, cutscene entregue ou evento jogável.

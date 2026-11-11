@@ -22,7 +22,9 @@ label favor_historia_prova(etapa="preparar"):
             "Colega da optativa" "Agora tenho uma pergunta para procurar, em vez de seis confirmações iguais."
         $ favor_retornar("prova", "preparar")
     elif etapa == "evento":
+        $ favor_historia_pessoa("helena", "positive")
         favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
+        $ favor_historia_pessoa("helena", "neutral")
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         while not fh_prova_entregue:
@@ -51,7 +53,9 @@ label favor_historia_prova(etapa="preparar"):
         $ favor_retornar("prova", "evento")
         favor_helena "Recebi. Vou devolver com os comentários ao lado das suas respostas."
     elif etapa == "retorno":
+        $ favor_historia_pessoa("helena", "retorno_thinking")
         favor_helena "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você."
+        $ favor_historia_pessoa("helena", "retorno_neutral")
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
             favor_helena "Consigo repetir sua situação e comparar o resultado. Sua resposta ficou forte aqui."
         else:

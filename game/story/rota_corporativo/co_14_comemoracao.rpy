@@ -50,11 +50,12 @@ label co_14_comemoracao:
     $ set_time(17, 30)
     scene bg escritorio_interior_festa
     with fade
+    $ cg_mostrar("c2")
 
     "{i}Bandeirinhas no teto, luz apagada, todo mundo escondido atrás das divisórias. Quando [NOME_CO_LEGADO] abre a porta, o andar inteiro grita parabéns.{/i}"
     show co_legado thinking at center_zoom
-    with dissolve
     co_legado "Mas o que é isso? Alguém quebrou o fechamento de novo?"
+    $ cg_retirar()
     play sound "audio/effects/cell_vibration.ogg"
     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
     "{i}[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.{/i}"

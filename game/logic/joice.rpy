@@ -67,12 +67,17 @@ init python:
     def joice_roupa(semana=None, poi=None):
         semana = store.im_semana_atual if semana is None else semana
         poi = store.im_local if poi is None else poi
+        # O look vale para o encontro inteiro: depende só de semana e local, que não mudam dentro da cena.
+        novo = JOICE_ROUPA_ENCONTRO.get((semana, poi))
+        if novo in JOICE_LOOKS_ATIVOS:
+            return novo
         if poi == "joice_campus" and JOICE_ROTINA.get(semana, {}).get("poi") != "joice_campus":
             return "celebracao" if semana == 8 else "campus"
         return JOICE_ROTINA.get(semana, {}).get("roupa", "campus")
 
     def joice_sprite(estado="neutral"):
-        return "joice " + joice_roupa() + "_" + estado
+        look = joice_roupa()
+        return "joice " + look + "_" + JOICE_ESTADO_NO_LOOK.get(look, {}).get(estado, estado)
 
     def joice_encontro_disponivel(semana=None):
         semana = store.im_semana_atual if semana is None else semana

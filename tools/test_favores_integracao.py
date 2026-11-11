@@ -487,6 +487,20 @@ class FavoresPreservacaoTests(unittest.TestCase):
         texto = (ROOT / "game/story/joice.rpy").read_text(encoding="utf-8")
         self.assertEqual([], re.findall(r"\[\w+\[[A-Za-z_]\w*\]", texto))
 
+    def test_historias_com_sprites_devolvem_o_cenario_e_nao_usam_scene(self):
+        for arquivo, label in (("03_concurso_joice", "favor_historia_concurso_joice"), ("08_campus_avesso", "favor_historia_campus_avesso"),
+                               ("09_foto_joice", "favor_historia_foto_joice"), ("09_foto_joice", "favor_jardim_joice"),
+                               ("14_animais", "favor_historia_animais")):
+            texto = (ROOT / "game/story/favores" / (arquivo + ".rpy")).read_text(encoding="utf-8")
+            envelope = re.search(r"^label %s\(etapa=\"\w+\"\):\n(.*?)(?=^label )" % label, texto, re.M | re.S)
+            self.assertIsNotNone(envelope, label)
+            self.assertIn("favor_cena_guardar()", envelope.group(1))
+            self.assertIn("call %s_cena(etapa)" % label, envelope.group(1))
+            self.assertIn("favor_cena_restaurar(fh_cena_antes)", envelope.group(1))
+            self.assertIn("label %s_cena(" % label, texto)
+            # `scene` apagaria os sprites do chamador; o fundo da história entra por `show ... as bg`.
+            self.assertNotRegex(texto, r"(?m)^\s+scene ")
+
     def test_epilogo_chama_a_montagem_de_astra_uma_vez(self):
         epilogo = (ROOT / "game/story/epilogue/scene_epilogo_conquistas_final.rpy").read_text(encoding="utf-8")
         self.assertEqual(1, epilogo.count("call favores_epilogo_oferecer"))

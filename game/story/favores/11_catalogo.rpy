@@ -3,9 +3,13 @@ label favor_historia_catalogo(etapa="preparar"):
     $ favor_historia_pessoa("sergio", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"
+        $ favor_historia_pessoa("sergio", "positive")
         favor_sergio "A verde está reservada. Não, não tenho uma igualzinha escondida."
+        $ favor_historia_pessoa("sergio", "neutral")
         "{i}Ele desliga, ofendido em nome da luminária.{/i}"
+        $ favor_historia_pessoa("sergio", "thinking")
         favor_sergio "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou."
+        $ favor_historia_pessoa("sergio", "neutral")
         favor_sergio "Me ajuda por quarenta e cinco minutos? Queria que encontrassem as coisas sem ligar para descobrir que já foram embora."
         call favor_historia_convite("catalogo")
         if not _return:
@@ -37,7 +41,9 @@ label favor_historia_catalogo(etapa="preparar"):
                 return False
     elif etapa == "retorno":
         "{i}A luminária saiu do balcão. Sérgio tenta limpar a espiral de poeira com a manga, percebe e busca um pano.{/i}"
+        $ favor_historia_pessoa("sergio", "retorno_positive")
         favor_sergio "Foi embora. E olha: troquei sozinho."
+        $ favor_historia_pessoa("sergio", "retorno_neutral")
         if favor_historia_valor("catalogo", "formato") == "catalogo":
             favor_sergio "A caixa continua na abertura. A luminária foi para ‘Peças que passaram por aqui’."
         else:
@@ -47,7 +53,9 @@ label favor_historia_catalogo(etapa="preparar"):
         else:
             favor_sergio "Guardei o recibo, troquei o estado. Na mesma viagem até a mesa."
         "{i}Na caixa, a descrição nova diz ‘risco pequeno’. Você pergunta: pequeno quanto?{/i}"
+        $ favor_historia_pessoa("sergio", "retorno_thinking")
         favor_sergio "Fui eu que escrevi com saudade da propaganda."
+        $ favor_historia_pessoa("sergio", "retorno_neutral")
         menu (tipo="conversa"):
             "Usar Risco visível na tampa; ver foto":
                 $ favor_escolher("catalogo", "risco", "visivel")

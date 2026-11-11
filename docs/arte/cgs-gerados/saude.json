@@ -1,0 +1,928 @@
+﻿{
+    "schema_version":  1,
+    "batch":  "cgs-onda1-saude",
+    "status":  "geracao_e_qa_concluidos_pendente_coordenador",
+    "updated_utc":  "2026-11-11T18:22:05.2355546Z",
+    "assets":  [
+                   {
+                       "id":  "T1",
+                       "path":  "game/images/cgs/t1.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "tool":  "built-in image_gen",
+                       "prompt":  "Use case precise-object-edit. Image1 exact new CG edit target, image2 canonical same-person/prop identity backup ONLY. Keep the new diagonal viewpoint, cool blue-white morning light, breeze in curtain, bed edge, room/prop identities and all artistic details. Correct only scale/framing: PULL CAMERA BACK about25% to fit ENTIRE beige backpack and ALL kit objects above60% canvas height. Backpack/chair MUST be smaller in middle distance, bottom of backpack at y520 or less on941pxhigh canvas. Entire lower40% only bedlinen/floor/chair legs, no bag/kit. Don\u0027t return to frontal camera; preserve diagonal three-quarter desk angle exactly in spirit. No hands/protagonist. Phone blank softly lit. Native SAME WIDE16:9 opaquePNG1672x941. Preserve fine dark hand-drawn textured linework and all localcolors, no photorealism/3D, no text/logos/watermark/newobjects/people.",
+                       "reference_paths":  [
+                                               "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-bcd668af-29ee-47d0-b38c-7e910d18fd62.png",
+                                               "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/items/mochila.png"
+                                           ],
+                       "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3a931b92-bd7b-4d06-9043-6c14ee15cd39.png",
+                       "canonical_reference_paths":  [
+                                                         "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                         "game/images/items/mochila.png",
+                                                         "game/images/evolucao/objetos/notebook.png",
+                                                         "game/images/evolucao/objetos/celular.png",
+                                                         "game/images/evolucao/objetos/garrafinha.png",
+                                                         "game/images/evolucao/objetos/bloco_de_notas.png",
+                                                         "game/images/evolucao/objetos/caneta.png",
+                                                         "game/images/cgs/t1.png",
+                                                         "docs/arte/referencias/estilo-c-escritorio.png"
+                                                     ],
+                       "review":  {
+                                      "status":  "revisado_worker_pendente_coordenador",
+                                      "identity":  "Sem pessoa/mãos/corpo; kit e quarto reconhecíveis.",
+                                      "safe_zone":  "Verificado visualmente na prancha com moldura real, caixas 310/390 e fontes 33/42, à escala 1280x720; rostos/mãos/objetos-chave ficam desobstruídos.",
+                                      "narrative":  "Abertura transversal sem identidade do protagonista.",
+                                      "direction":  "Nova direção de câmera oblíqua/diagonal e luz neutra específica da cena após feedback do usuário; identidades e cores locais preservadas."
+                                  },
+                       "generation_history":  [
+                                                  {
+                                                      "status":  "rejeitado",
+                                                      "path":  "docs/arte/cgs-gerados/historico/t1-v1-safezone-rejeitada.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-777b58e1-7b26-4ce7-bce5-3413e084e8be.png",
+                                                      "prompt":  "Use case: illustration-story. Asset T1: final CG for the SAME visual novel as image 1. ONE opaque PNG, WIDE 16:9 composition, native 1672x941 or larger 16:9, never 3:2. Reference roles: 1 exact bedroom architecture, furniture identity, palette and drawn style; 2 same beige backpack; 3 same dark gray laptop; 4 same dark blue phone; 5 same transparent pale-blue water bottle. Also include game\u0027s plain closed TEAL cloth-covered wire spiral notebook with two small lilac tabs and a simple clear-barrel BLUE-capped ballpoint pen, matching the existing hand-drawn items. First-person seated-on-bed view looking toward SAME small wooden desk and chair under SAME wooden-framed window with blue curtain, blue bedlinen and pale warm plaster. Early clear morning with soft window light. The desk surface is clearly visible in UPPER HALF/MIDDLE of frame, not at bottom. On it the CLOSED gray laptop, dark phone screen glowing softly blank without content, teal notebook, blue pen and pale blue bottle are recognizable exact items. Open beige backpack on chair beside desk. Furniture/window arrangements remain recognizable as same bedroom, modest lived-in room, no redesign. IMPORTANT dialogue-safe composition: entire LOWER THIRD (bottom 34%, y \u003e 620 if 941 high) contains ONLY unimportant bedsheet edge and/or floor; every kit object and backpack fully ABOVE this zone with margin. This is a POV with NO protagonist whatsoever: no hands, arms, legs, body, face, human reflection, skin or clothing. Style: match existing game\u0027s fine dark softly pencil-textured outlines and gently textured hand-painted surfaces, soft slightly desaturated colors, precise perspective, contained warm morning light, neither photorealistic nor glossy 3D nor chibi. No text, letters, numbers, logos, branding, watermarks or frame. No additional story items, no readable UI.",
+                                                      "reference_paths":  [
+                                                                              "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                              "game/images/items/mochila.png",
+                                                                              "game/images/evolucao/objetos/notebook.png",
+                                                                              "game/images/evolucao/objetos/celular.png",
+                                                                              "game/images/evolucao/objetos/garrafinha.png"
+                                                                          ],
+                                                      "reason":  "Mochila invadia terço inferior destinado à caixa de diálogo; revisão de enquadramento necessária.",
+                                                      "source_sha256":  "31f3c59e3945f7a4b8e3e550f7a6f4da6709f504552f98bc206b7e6a9928efa1",
+                                                      "output_sha256":  "31f3c59e3945f7a4b8e3e550f7a6f4da6709f504552f98bc206b7e6a9928efa1",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                               "sha256":  "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\quarto\\quarto_manha_base.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/items/mochila.png",
+                                                                               "sha256":  "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\items\\mochila.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/objetos/notebook.png",
+                                                                               "sha256":  "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\notebook.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/objetos/celular.png",
+                                                                               "sha256":  "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\celular.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/objetos/garrafinha.png",
+                                                                               "sha256":  "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\garrafinha.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "substituido_por_direcao",
+                                                      "path":  "docs/arte/cgs-gerados/historico/t1-v2-pre-direcao.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-a2c7413b-c514-49e0-9005-ff052120c15a.png",
+                                                      "prompt":  "Use case precise-object-edit. Correct ONE framing problem in the first image, keep its same bedroom, furniture identity and all six kit objects/style. Widen camera angle so desk and chair are smaller and HIGHER in frame. Entire open beige backpack on chair MUST fit completely ABOVE 60% image height. The closed laptop, phone, teal spiral notebook, blue pen, pale blue bottle and entire backpack all lie within TOP 60% of frame. Show additional unimportant floor and blue bedlinen across entire LOWER 40%, no important object anywhere in lower40. Do not place backpack on bottom right; instead chair is smaller in MIDDLE distance alongside desk, fully above y560 of941. Same window and desk materials and composition continuity. Phone screen softly LIT blank. No hands, arms, legs or protagonist anywhere. Keep same fine drawn pencil-textured line art and painted surfaces, no text/signs/logos/numbers, ONE native WIDE 16:9 PNG 1672x941 or larger 16:9. Reference1 previous image edit target; reference2 canonical bedroom; reference3 same backpack identity.",
+                                                      "reference_paths":  [
+                                                                              "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-777b58e1-7b26-4ce7-bce5-3413e084e8be.png",
+                                                                              "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                              "game/images/items/mochila.png"
+                                                                          ],
+                                                      "reason":  "Preservado após feedback do usuário: pedir cor/câmera/expressão mais específicas, menor homogeneidade quente e composição menos frontal.",
+                                                      "source_sha256":  "c48571e54a2ad47b50b13c9a05f93f3fa4495e8d0b518ff2ca02ddd2df070a47",
+                                                      "output_sha256":  "c48571e54a2ad47b50b13c9a05f93f3fa4495e8d0b518ff2ca02ddd2df070a47",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-777b58e1-7b26-4ce7-bce5-3413e084e8be.png",
+                                                                               "sha256":  "31f3c59e3945f7a4b8e3e550f7a6f4da6709f504552f98bc206b7e6a9928efa1",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-777b58e1-7b26-4ce7-bce5-3413e084e8be.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                               "sha256":  "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\quarto\\quarto_manha_base.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/items/mochila.png",
+                                                                               "sha256":  "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\items\\mochila.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "rejeitado_safezone",
+                                                      "path":  "docs/arte/cgs-gerados/historico/t1-v3-direcao-safezone.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-bcd668af-29ee-47d0-b38c-7e910d18fd62.png",
+                                                      "prompt":  "Use case illustration-story. Art-directed narrative CG T1 for same game, not a flat background or product layout. ONE opaque native WIDE16:9 PNG 1672x941 or greater16:9. Reference1 canonical exact small bedroom architecture/furniture; reference2 ONLY exact six kit objects/backpack identity, NOT its frontal camera/composition/light; reference3 hand-drawn textured environment linework. NEW CAMERA: first-person from seated bed\u0027s diagonal corner, a gently elevated three-quarter downward view across bed edge toward desk, asymmetrical diagonal framing with desk receding to right, layered depth, not frontal symmetrical still life. Intimate first minute of waking and gathering materials. SAME honey wood bed/desk/chair, wooden window with blue curtain, pale plaster and blue linen, same modest bedroom. Morning lighting is FRESH PALE BLUE-WHITE skylight and soft neutral sun, cool blue shade, natural wood stays brown, retain distinct object colors; NO orange/gold sunset wash, NO global desaturation. Small environmental detail through light/texture: curtain slightly stirred by breeze, rumpled bed edge, tiny suspended dust motes near window beam, subtle wood wear, lived-in not polished catalog. Exact props recognizable in upper half of desk: closed dark-gray laptop, blank softly lit dark-blue phone, closed teal wire-bound notebook with two small lilac tabs, clear-barrel blue-capped pen, transparent pale-blue bottle with blue cap; open BEIGE backpack on same chair. Important objects fully ABOVE60% canvas height, native941 all props incl backpack end before y560. Bottom40% only unimportant floor, bedlinen and furniture legs. This CG is about atmosphere and a specific camera moment, not isolated icons on a room backdrop. Fine dark pencil-textured outlines, hand-painted subtle material texture, precise perspective, soft simplified one-tone shadows; same existing-game style, not photo/3D/glossy anime/chibi. No humans/hands/arms/legs/protagonist/reflections, no text/letters/numbers/brands/logos/watermark/frame. Preserve room identities; no invented major furniture or extra kit objects.",
+                                                      "reference_paths":  [
+                                                                              "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                              "game/images/cgs/t1.png",
+                                                                              "docs/arte/referencias/estilo-c-escritorio.png"
+                                                                          ],
+                                                      "reason":  "Direção de cor/câmera aceita; enquadramento ainda encobria mochila ou mão/tablet na caixa de diálogo.",
+                                                      "source_sha256":  "269b15ac97b9ece8f2394ce65fbf212ae7eb7840371d4d2c2c4e25ae518a7b0b",
+                                                      "output_sha256":  "269b15ac97b9ece8f2394ce65fbf212ae7eb7840371d4d2c2c4e25ae518a7b0b",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                                               "sha256":  "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\quarto\\quarto_manha_base.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/cgs/t1.png",
+                                                                               "sha256":  "c48571e54a2ad47b50b13c9a05f93f3fa4495e8d0b518ff2ca02ddd2df070a47",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\cgs-gerados\\historico\\t1-v2-pre-direcao.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                                               "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-escritorio.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  }
+                                              ],
+                       "art_direction":  "Manhã azul-branca; diagonal/plongée suave da cama, cortina em movimento e texturas do quarto.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-bcd668af-29ee-47d0-b38c-7e910d18fd62.png",
+                                                "sha256":  "269b15ac97b9ece8f2394ce65fbf212ae7eb7840371d4d2c2c4e25ae518a7b0b",
+                                                "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-bcd668af-29ee-47d0-b38c-7e910d18fd62.png"
+                                            },
+                                            {
+                                                "path":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/items/mochila.png",
+                                                "sha256":  "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/items/mochila.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/quarto/quarto_manha_base.png",
+                                                "sha256":  "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\quarto\\quarto_manha_base.png"
+                                            },
+                                            {
+                                                "path":  "game/images/items/mochila.png",
+                                                "sha256":  "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\items\\mochila.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/objetos/notebook.png",
+                                                "sha256":  "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\notebook.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/objetos/celular.png",
+                                                "sha256":  "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\celular.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/objetos/garrafinha.png",
+                                                "sha256":  "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\garrafinha.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/objetos/bloco_de_notas.png",
+                                                "sha256":  "7c5c8d37febc98d4a7db499f3a2b685a72404801e9a0d9dedd601282495fef12",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\bloco_de_notas.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/objetos/caneta.png",
+                                                "sha256":  "806c09da464f6d4c52b38b301bc2a720d15fd839238d7f9ee63866944c50d202",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\objetos\\caneta.png"
+                                            },
+                                            {
+                                                "path":  "game/images/cgs/t1.png",
+                                                "sha256":  "c48571e54a2ad47b50b13c9a05f93f3fa4495e8d0b518ff2ca02ddd2df070a47",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\cgs-gerados\\historico\\t1-v2-pre-direcao.png"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-escritorio.png",
+                                                "sha256":  "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-escritorio.png"
+                                            }
+                                        ],
+                       "source_sha256":  "7ecde768916ac0586d71220fad553f1e4e6495f212a1039dfc19a67fc6275977",
+                       "output_sha256":  "7ecde768916ac0586d71220fad553f1e4e6495f212a1039dfc19a67fc6275977",
+                       "native_size":  [
+                                           1672,
+                                           941
+                                       ],
+                       "qa":  {
+                                  "path":  "docs/arte/cgs-gerados/qa/saude-t1-dialogo.png",
+                                  "sha256":  "89624789ed37614b0c5d8edcd559858789f99fb99dbe0d64fcd5aca49a35cf26",
+                                  "method":  "Comparativo documental no Microsoft Edge headless: asset real de moldura, crop e nine-slice do runtime; canvases em1920x1080 exibidos em1280x720. Fonte Arial de QA, sem executar RenPy.",
+                                  "runtime_reference_hashes":  [
+                                                                   {
+                                                                       "path":  "game/images/evolucao/ui/dialogue_frame.png",
+                                                                       "sha256":  "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/screens.rpy",
+                                                                       "sha256":  "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/gui.rpy",
+                                                                       "sha256":  "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                                                       "sha256":  "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+                                                                   }
+                                                               ],
+                                  "status":  "revisado_worker_pendente_coordenador"
+                              }
+                   },
+                   {
+                       "id":  "S1",
+                       "path":  "game/images/cgs/s1.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "tool":  "built-in image_gen",
+                       "prompt":  "Use case precise-object-edit. Image1 exact new CG edit target, image2 canonical same-person/prop identity backup ONLY. Preserve EXACT Emily face/skin/hair/creamshirt/pose/openhandgesture/turningsmile and NEW diagonalcamera/clear13:48whitedaylight/bluegrayoffice of image1, do not return to flat standing-sprite staging. ONLY PULL CAMERA BACK30% into a MEDIUM-WIDE shot (not close-up): Emily\u0027s whole upper body, BOTH HANDS and ENTIRE tablet must fit in TOP60% of canvas, ALL ending ABOVEy550of941 with margin. Face approx y150-350, hand indicatingroomy350-470, handholdingtablet and ENTIREtablety370-540. Bottom40% only her lower jeans/floor/doorframe. There is no hand or tablet below550. Keep shoulderrotation/turninghead/weightshift/candidpose and roomdepth; unchangedthree distantcoworkersBACKS withoutfaces. Don\u0027t putmore roomceilingabovesubject: reframe upperbody higher and leavefloorbelow. Native SAME WIDE16:9 opaquePNG1672x941. Preserve fine dark hand-drawn textured linework and all localcolors, no photorealism/3D, no text/logos/watermark/newobjects/people.",
+                       "reference_paths":  [
+                                               "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-2a0afc8c-17a8-44b5-ad75-35a5106f185f.png",
+                                               "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/enthusiastic.png"
+                                           ],
+                       "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-a316554f-62d1-4153-97fd-7e5a97ba225d.png",
+                       "canonical_reference_paths":  [
+                                                         "game/images/bg/escritorio_interior_tarde.png",
+                                                         "game/images/characters/developer_requirements/enthusiastic.png",
+                                                         "game/images/characters/developer_requirements/neutral.png",
+                                                         "docs/arte/referencias/estilo-c-rostos.png"
+                                                     ],
+                       "review":  {
+                                      "status":  "revisado_worker_pendente_coordenador",
+                                      "identity":  "Identidades, cabelos, cores de pele e roupas comparados aos sprites canônicos; traço C preservado.",
+                                      "safe_zone":  "Verificado visualmente na prancha com moldura real, caixas 310/390 e fontes 33/42, à escala 1280x720; rostos/mãos/objetos-chave ficam desobstruídos.",
+                                      "narrative":  "Emily perto; três colegas ao fundo de costas e sem rosto.",
+                                      "direction":  "Nova direção de câmera oblíqua/diagonal e luz neutra específica da cena após feedback do usuário; identidades e cores locais preservadas."
+                                  },
+                       "generation_history":  [
+                                                  {
+                                                      "status":  "substituido_por_direcao",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s1-v2-pre-direcao.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-960b2936-a4bb-462e-85cb-d3071750eea9.png",
+                                                      "prompt":  "Use case illustration-story. Final CG S1 for SAME visual novel. ONE opaque PNG WIDE 16:9 native 1672x941 or larger 16:9. Reference1 exact office layout/light/perspective; refs2+3 Emily EXACT identity, complexion, face, long BLACK hair in high ponytail with small tan tie, cream short-sleeve T shirt tucked into light blue cuffed jeans and pale blue canvas sneakers, adult body ~7.5 heads; reference4 face style only. View from office doorway first person two steps behind Emily. Emily in LEFT middle foreground turning half sideways toward viewer, welcoming warm smile, holding thin DIGITAL TABLET near chest with one hand and open other hand at chest level indicating room. Hands anatomically natural five fingers. Emily recognizable as exact sprite, same eyes/nose/brows/dark iris line art; do not lighten her skin, do not change age/hairstyle/clothes, no makeup added. Office behind matches first ref: rows of wooden computer desks, dark blue chairs, right-side windows with city view, whiteboards and colored sticky notes with no text; only THREE or FOUR TINY distant coworkers seen from BACK at desks, no visible face. No other identifiable people, no Joice. Soft clear AFTERNOON light, no excessive sunset orange. Important: entire BOTTOM THIRD must contain only floor, doorway edge and unimportant lower clothing, NO face, hand, tablet, documents or key objects; Emily\u0027s face at y180-420 and both hands/tablet entirely ABOVE y590 of941. Use slightly wide camera to give adequate space. Same hand-drawn pencil-textured dark outlines and simple soft one-tone shadows as sprite, restrained desaturated painted office surfaces, not photorealistic/3D/chibi/glossy anime. No text, numbers, logos, watermarks, frames, readable screens, badges or project branding. No visible protagonist or reflection.",
+                                                      "reference_paths":  [
+                                                                              "game/images/bg/escritorio_interior_tarde.png",
+                                                                              "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                              "game/images/characters/developer_requirements/neutral.png",
+                                                                              "docs/arte/referencias/estilo-c-rostos.png"
+                                                                          ],
+                                                      "reason":  "Preservado após feedback do usuário: pedir cor/câmera/expressão mais específicas, menor homogeneidade quente e composição menos frontal.",
+                                                      "source_sha256":  "552af84a795d977bc83a83ee32161d8a8ea1004c80c00a7b1080b8b2c28000d1",
+                                                      "output_sha256":  "552af84a795d977bc83a83ee32161d8a8ea1004c80c00a7b1080b8b2c28000d1",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                                                               "sha256":  "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_tarde.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                               "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/neutral.png",
+                                                                               "sha256":  "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\neutral.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                                               "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "rejeitado_safezone",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s1-v3-direcao-safezone.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-2a0afc8c-17a8-44b5-ad75-35a5106f185f.png",
+                                                      "prompt":  "Use case illustration-story. Art-directed narrative CG S1 for SAME game, not a standing sprite pasted onto flat background. ONE opaque native WIDE16:9 PNG1672x941 or greater16:9. Reference1 canonical office architecture/perspective/materials ONLY; its orange sunset is inconsistent with scene clock and MUST change to CLEAR NEUTRAL EARLY-AFTERNOON about13:48, blue sky, white daylight and blue-gray shadows, natural local colors no global desaturation. Refs2+3 Emily EXACT identity, warm brown skin/face/age/long black high ponytail/tan tie/cream fitted short-sleeve tee/lightblue cuffed jeans/paleblue sneakers, adult natural proportions. Ref4 simple expressive face rendering only. NEW CAMERA: oblique view from near doorjamb a little behind Emily\u0027s right shoulder, looking diagonally across room toward long window bank, asymmetrical receding desks and layered space. Emily caught MID-STEP leading viewer into team room, torso turned toward room while head turns BACK toward viewer with warmly inviting open smile, attentive raised brow and lively focused eyes, ponytail moving subtly with turn. Digital tablet tucked securely under one forearm against ribs, other arm makes a natural inviting open-hand gesture INTO the room. Specific believable body language, shoulder rotation/weight shift, NOT symmetrical neutral display pose, NOT looking straight front with both palms up. Put face and BOTH hands/tablet fully in UPPER60% frame, face aroundy180-380, hands/tablet above560of941. Entire lowerthird unimportant floor/door edge/lower clothes. SAME blue-gray office, darkblue task chairs, wood desks, whiteboard and colored sticky notes with no writing, orderly but lived-in keyboard cables/pencil cup/coffee steam at a distant desk, nuanced daylight reflecting on monitor edges. Exactly THREE tiny colleagues far background fromBACK seated working, no defined face or recognizable portrait; only Emily identifiable. No new named actors. Preserve Emily\u0027s ethnicity/skin/color/clothes as sprite; dark irises, short drawn nose, simple mouth, clean soft one-tone skin without realistic pores. Fine dark pencil-textured hand-drawn outlines and softly textured painted surfaces, not photorealistic/3D/chibi/glossy anime. No text/numbers/letters/logos/readable data/watermarks/frame, no protagonist body or reflection.",
+                                                      "reference_paths":  [
+                                                                              "game/images/bg/escritorio_interior_tarde.png",
+                                                                              "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                              "game/images/characters/developer_requirements/neutral.png",
+                                                                              "docs/arte/referencias/estilo-c-rostos.png"
+                                                                          ],
+                                                      "reason":  "Direção de cor/câmera aceita; enquadramento ainda encobria mochila ou mão/tablet na caixa de diálogo.",
+                                                      "source_sha256":  "ffc94eb91582f45b705c358259abb4139ccd9f277cdc6131375276bf262151fe",
+                                                      "output_sha256":  "ffc94eb91582f45b705c358259abb4139ccd9f277cdc6131375276bf262151fe",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                                                               "sha256":  "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_tarde.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                               "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/neutral.png",
+                                                                               "sha256":  "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\neutral.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                                               "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  }
+                                              ],
+                       "art_direction":  "Início da tarde13h48; gesto de convite em giro de Emily e câmera oblíqua à porta, céu azul e luz neutra.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-2a0afc8c-17a8-44b5-ad75-35a5106f185f.png",
+                                                "sha256":  "ffc94eb91582f45b705c358259abb4139ccd9f277cdc6131375276bf262151fe",
+                                                "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-2a0afc8c-17a8-44b5-ad75-35a5106f185f.png"
+                                            },
+                                            {
+                                                "path":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/enthusiastic.png",
+                                                "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/enthusiastic.png"
+                                            },
+                                            {
+                                                "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                                "sha256":  "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_tarde.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_requirements/neutral.png",
+                                                "sha256":  "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\neutral.png"
+                                            },
+                                            {
+                                                "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                            }
+                                        ],
+                       "source_sha256":  "a09123d105b444b8b3355189371b91f42fd45e6492a5238bd081b057e7f86a65",
+                       "output_sha256":  "a09123d105b444b8b3355189371b91f42fd45e6492a5238bd081b057e7f86a65",
+                       "native_size":  [
+                                           1672,
+                                           941
+                                       ],
+                       "qa":  {
+                                  "path":  "docs/arte/cgs-gerados/qa/saude-s1-dialogo.png",
+                                  "sha256":  "68822e84976b8608f6a5ca1d29b87b1d7d0a3ae6d0e0c5d03f8cbb0dba4c16f5",
+                                  "method":  "Comparativo documental no Microsoft Edge headless: asset real de moldura, crop e nine-slice do runtime; canvases em1920x1080 exibidos em1280x720. Fonte Arial de QA, sem executar RenPy.",
+                                  "runtime_reference_hashes":  [
+                                                                   {
+                                                                       "path":  "game/images/evolucao/ui/dialogue_frame.png",
+                                                                       "sha256":  "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/screens.rpy",
+                                                                       "sha256":  "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/gui.rpy",
+                                                                       "sha256":  "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                                                       "sha256":  "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+                                                                   }
+                                                               ],
+                                  "status":  "revisado_worker_pendente_coordenador"
+                              }
+                   },
+                   {
+                       "id":  "S4",
+                       "path":  "game/images/cgs/s4.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "tool":  "built-in image_gen",
+                       "prompt":  "Use case illustration-story. Art-directed narrative CG S4 for SAME game. ONE opaque native16:9 PNG1672x941 or greater16:9. Reference1 SAME office materials and party decorations ONLY, not oldcamera/not orange sunset. Reference2 board labels identify EXACT five people/faces/outfits, NEVER render labels. Ref3 Mateus, ref4 Daiana, ref5 Joseph exact identities. EXACTLY FIVE people, no extras. NEW CAMERA is slightly elevated three-quarter DIAGONAL view from office\u0027s opposite corner, looking past edge of a wood table toward entry doorway. Layered asymmetrical composition, NOT five sprites in a row facing viewer. Mateus near doorway upperCENTER middle distance has just entered: shoulders momentarily still, eyebrows mildly lifted, eyes widen a little, mouth slightly parted then beginning tiny smile, one hand loosely to CHEST in touched quiet surprise, other hand resting high on chest/forearm; no theatrical shock or comic symbols. Lucas/Cesar on LEFT turned3/4 toward Mateus, Daiana/Joseph RIGHT turned toward him; their face angles and eyelines all relate to THIS shared moment, candid natural shoulder/body rotation and chest-height clapping. Five faces distinct, fully visible and faithful. MATEUS fair warm skin/short swept darkhair/thick darkbrows/clean-shaven/open charcoal shirt overblacktee/lightgraytrousers. LUCAS fair skin/blondshort sideswept hair/blackRECTANGULARglasses/tinyblondgoatee/creamshortsleeve orangehibiscusshirt/backpackstraps. CESAR warmmediumskin/navycap/shorthair/ROUNDglasses/smoothblackfullbeard/navypolo/bluelanyard. DAIANA lightolivewarm skin/darkCURLYbob/largeROUNDfineglasses/goldhoops/palesageTshirt/lightjeans. JOSEPH older tanlightbrown skin/baldinggraysides/shortGRAYbeard/thickdarkbrows/BROWNblazer/charcoalshirt/bluegraytrousers, gentle modestsmile. Preserve ethnicities/ages/clothes; adultnaturalproportions, simpleEmily-style drawnfaces, no realistictexture. SAME office bluegraywalls/rightwindows/wooddesks/darkbluechairs, multicolorballoons/pennants, cableloopunderdesk, slightly displaced chair, papertexture, lived-in celebratory atmosphere. Neutral COOL-WHITE natural DAYLIGHT fromblue sky, earlyafternoon, softbluegray shade; actualskin/garments retainlocalcolor, no globaldesaturation, NOorange/goldfilter. On smaller BACK/SIDE table cake and closedblankcards all fullyvisible above60%height; table recedesDIAGONALLY. ALL faces, activehands, cake/cards ABOVE y550of941 with safety margin; figures must be small enough in widercamera to fitthis. BOTTOM40% onlyfloor/unimportanttableedge/lowerclothes, NOhands/keyobjects. No text/numbers/logos/letters/watermark, no protagonist/reflection, noEmily/Heitor/Joice. Fine dark penciltextured linework/softlypaintedmaterials/oneshadecharacters, no photo/3D/chibi/glossyanime.",
+                       "reference_paths":  [
+                                               "game/images/bg/escritorio_interior_festa.png",
+                                               "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                               "game/images/evolucao/figurinos/developer_security_base_positive.png",
+                                               "game/images/characters/developer_quality/positive.png",
+                                               "game/images/characters/developer_coding/neutral.png"
+                                           ],
+                       "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-27eb20f9-aa7c-4b21-9344-560af0776e00.png",
+                       "canonical_reference_paths":  [
+                                                         "game/images/bg/escritorio_interior_festa.png",
+                                                         "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                                         "game/images/evolucao/figurinos/developer_security_base_positive.png",
+                                                         "game/images/characters/developer_quality/positive.png",
+                                                         "game/images/characters/developer_coding/neutral.png",
+                                                         "game/images/characters/developer_ai/positive.png",
+                                                         "game/images/characters/developer_test/enthusiastic.png"
+                                                     ],
+                       "review":  {
+                                      "status":  "revisado_worker_pendente_coordenador",
+                                      "identity":  "Identidades, cabelos, cores de pele e roupas comparados aos sprites canônicos; traço C preservado.",
+                                      "safe_zone":  "Verificado visualmente na prancha com moldura real, caixas 310/390 e fontes 33/42, à escala 1280x720; rostos/mãos/objetos-chave ficam desobstruídos.",
+                                      "narrative":  "Somente Mateus, Lucas, César, Daiana e Joseph; contribuição não atribuída ao jogador.",
+                                      "direction":  "Nova direção de câmera oblíqua/diagonal e luz neutra específica da cena após feedback do usuário; identidades e cores locais preservadas."
+                                  },
+                       "generation_history":  [
+                                                  {
+                                                      "status":  "rejeitado",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s4-v1-safezone-rejeitada.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ae6bc82e-39f4-4300-a173-bf1aec0dcbd0.png",
+                                                      "prompt":  "Use case illustration-story. CG S4 for same existing visual novel. ONE opaque WIDE 16:9 PNG, native 1672x941 or larger 16:9. Reference1 office architecture and birthday decoration; reference2 canonical FIVE ACTORS BOARD with exact faces and clothes, labels are reference only NEVER render them; ref3 Mateus exact identity; ref4 Daiana exact identity; ref5 Joseph exact identity. Draw EXACTLY FIVE people, zero others, no background coworkers. Event: surprise party instant, Mateus has just entered office doorway at CENTER, surprised with slightly raised eyebrows beginning a restrained smile. Surrounding him smiling/clapping at CHEST HEIGHT: Lucas and César on LEFT, Daiana and Joseph on RIGHT. All hands anatomically natural five fingers and entirely above bottom-third boundary. Match each reference person exactly, NEVER substitute generic cast. MATEUS: young adult fair warm skin, short swept dark charcoal hair, thick straight dark eyebrows, small dark eyes, clean shaven, open charcoal button shirt over black crewneck tee, light-gray trousers. LUCAS: young fair-skinned blond man, short side-swept blonde hair, black RECTANGULAR eyeglasses, faint light-blond small goatee, cream short-sleeve shirt with pale orange hibiscus pattern, black trousers and backpack straps. CESAR: young medium warm-skinned man, navy baseball cap, short black hair, ROUND dark glasses, full simple smooth black beard, navy polo, blue lanyard. DAIANA: young light olive warm skin, short dark CURLY bob, large ROUND fine-rim eyeglasses, small gold hoops, pale sage T shirt tucked in light blue jeans. JOSEPH: older tan light-brown-skinned balding man with gray side hair and short GRAY beard, thick dark eyebrows, BROWN blazer over charcoal button shirt, blue-gray trousers; slight gentle closed-mouth smile, not a huge grin. Keep adult proportions and Emily-style simple dark irises, short drawn noses, simple mouths, no makeup/no facial photorealistic texture. Camera from group observer POV one step back, NO protagonist body. Same office: blue-gray walls, right windows, wood desks, darkblue chairs, multicolor balloons and small pennants, no writing. At middle RIGHT BACK table a plain modest birthday cake and few closed blank cards, no claim who brought them. Entire faces y180-440, all active hands and cake/cards ENTIRELY ABOVE y590 of941. Lower 36% ONLY floor and unimportant table front/lower clothing, no key objects. Wide scene, all five distinct and identifiable; don\u0027t overlap faces. Same canonical drawn hand-painted style with dark pencil-textured outlines, gently desaturated colors and simple one-tone character shadows, not photorealistic/3D/chibi/glossy anime. No extra humans, Emily, Heitor, Joice, text, letters, numbers, logos, names, watermark or decorative frame.",
+                                                      "reference_paths":  [
+                                                                              "game/images/bg/escritorio_interior_festa.png",
+                                                                              "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                                                              "game/images/evolucao/figurinos/developer_security_base_positive.png",
+                                                                              "game/images/characters/developer_quality/positive.png",
+                                                                              "game/images/characters/developer_coding/neutral.png"
+                                                                          ],
+                                                      "reason":  "Mãos e/ou notebook invadiam a zona inferior reservada à caixa de fala. Identidades aceitas; corrigir apenas pose/enquadramento.",
+                                                      "source_sha256":  "0631ac09a6feedc2451bb63b4cf8e9689005d4ec6a01e9e2fbafd02c415705b3",
+                                                      "output_sha256":  "0631ac09a6feedc2451bb63b4cf8e9689005d4ec6a01e9e2fbafd02c415705b3",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/bg/escritorio_interior_festa.png",
+                                                                               "sha256":  "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_festa.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                                                               "sha256":  "52483b924b124eadcc5140dc527f8303dce899f1111aeef4667c5f20541a0d3f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\cgs-gerados\\qa\\saude-s4-referencias.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/figurinos/developer_security_base_positive.png",
+                                                                               "sha256":  "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\developer_security_base_positive.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_quality/positive.png",
+                                                                               "sha256":  "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_quality\\positive.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_coding/neutral.png",
+                                                                               "sha256":  "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_coding\\neutral.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "substituido_por_direcao",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s4-v2-pre-direcao.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-d820ac16-e418-449a-8ccb-c7e8cf11b8f6.png",
+                                                      "prompt":  "Use case precise-object-edit. First image is exact CG edit target; second image canonical same environment, third image canonical identity reference. Change ONLY Mateus\u0027s arms/hands: center man Mateus must have both hands ABOVE his waist at upper chest height in a modest surprised reaction, relaxed fingers near his chest. Remove hand from doorknob, door remains open. There must be NO hands visible BELOW 60% height (y565 of941). Every other person, their poses and all five exact faces/identities, clothing, scene architecture, balloons, cake, cards, lighting and native framing must stay identical. Do not redraw other actors into different people. Remove yellow comic surprise marks near head. Keep all active hands within top60% and entire bottom36% free of hands/key objects. ONE opaque native WIDE16:9 PNG 1672x941 or larger16:9. Maintain fine dark hand-drawn pencil outlines, softly textured painted surfaces and canonical simplified faces. No photorealism/3D, no texts/numbers/logos/letters/watermarks.",
+                                                      "reference_paths":  [
+                                                                              "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ae6bc82e-39f4-4300-a173-bf1aec0dcbd0.png",
+                                                                              "game/images/bg/escritorio_interior_festa.png",
+                                                                              "docs/arte/cgs-gerados/qa/saude-s4-referencias.png"
+                                                                          ],
+                                                      "reason":  "Preservado após feedback do usuário: pedir cor/câmera/expressão mais específicas, menor homogeneidade quente e composição menos frontal.",
+                                                      "source_sha256":  "ee64770b9a1c9723198af25f5f42802aac556ddb609204f230e4f1eb0b8c56cf",
+                                                      "output_sha256":  "ee64770b9a1c9723198af25f5f42802aac556ddb609204f230e4f1eb0b8c56cf",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ae6bc82e-39f4-4300-a173-bf1aec0dcbd0.png",
+                                                                               "sha256":  "0631ac09a6feedc2451bb63b4cf8e9689005d4ec6a01e9e2fbafd02c415705b3",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-ae6bc82e-39f4-4300-a173-bf1aec0dcbd0.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/bg/escritorio_interior_festa.png",
+                                                                               "sha256":  "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_festa.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                                                               "sha256":  "52483b924b124eadcc5140dc527f8303dce899f1111aeef4667c5f20541a0d3f",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\cgs-gerados\\qa\\saude-s4-referencias.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  }
+                                              ],
+                       "art_direction":  "Luz diurna neutra; perspectiva do canto oposto, colegas em3/4 para Mateus e surpresa contida.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "game/images/bg/escritorio_interior_festa.png",
+                                                "sha256":  "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\bg\\escritorio_interior_festa.png"
+                                            },
+                                            {
+                                                "path":  "docs/arte/cgs-gerados/qa/saude-s4-referencias.png",
+                                                "sha256":  "52483b924b124eadcc5140dc527f8303dce899f1111aeef4667c5f20541a0d3f",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\cgs-gerados\\qa\\saude-s4-referencias.png"
+                                            },
+                                            {
+                                                "path":  "game/images/evolucao/figurinos/developer_security_base_positive.png",
+                                                "sha256":  "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\developer_security_base_positive.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_quality/positive.png",
+                                                "sha256":  "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_quality\\positive.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_coding/neutral.png",
+                                                "sha256":  "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_coding\\neutral.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_ai/positive.png",
+                                                "sha256":  "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_ai\\positive.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/developer_test/enthusiastic.png",
+                                                "sha256":  "74147a4ab4c29fe0c4ac37a248d426819cd313d060ef8e0c875bca98b200e006",
+                                                "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_test\\enthusiastic.png"
+                                            }
+                                        ],
+                       "source_sha256":  "9019b07d046376f83b2b908e31850a76b04b233303b6e647f09593d8f0cd8a1e",
+                       "output_sha256":  "9019b07d046376f83b2b908e31850a76b04b233303b6e647f09593d8f0cd8a1e",
+                       "native_size":  [
+                                           1672,
+                                           941
+                                       ],
+                       "qa":  {
+                                  "path":  "docs/arte/cgs-gerados/qa/saude-s4-dialogo.png",
+                                  "sha256":  "e8a0b73033118620cb3cb303fcbf8b474e0626028a812b7a7fc265284e58a2cb",
+                                  "method":  "Comparativo documental no Microsoft Edge headless: asset real de moldura, crop e nine-slice do runtime; canvases em1920x1080 exibidos em1280x720. Fonte Arial de QA, sem executar RenPy.",
+                                  "runtime_reference_hashes":  [
+                                                                   {
+                                                                       "path":  "game/images/evolucao/ui/dialogue_frame.png",
+                                                                       "sha256":  "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/screens.rpy",
+                                                                       "sha256":  "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/gui.rpy",
+                                                                       "sha256":  "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                                                       "sha256":  "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+                                                                   }
+                                                               ],
+                                  "status":  "revisado_worker_pendente_coordenador"
+                              }
+                   },
+                   {
+                       "id":  "S6",
+                       "path":  "game/images/cgs/s6.png",
+                       "status":  "gerado",
+                       "integrado":  false,
+                       "tool":  "built-in image_gen",
+                       "prompt":  "Use case: precise-object-edit with identity-preserve. Edit ONLY image1, the approved S6 narrative illustration, keeping its exact 1672x941 landscape framing, camera, geometry and composition. Images2 and3 are approved daytime/nighttime versions of this same clinic and are FINISH/MATERIAL references ONLY, not composition references. Images4 and5 are canonical identity support ONLY: do not copy their smiles, poses or props. Make a surgical materials-only revision of image1 so it belongs to the approved clinic: replace the large orange wooden foreground TABLE TOP with the same pale warm-gray matte laminate with subtle illustrated mottled grain as reference2; replace left bookcase carcass/shelves, small rear bookcase and rear storage cabinet surfaces with matching pale gray-beige laminate finish like reference2. Change the pale lavender patterned wall into restrained offwhite with a faint aqua undertone and delicate illustrated plaster texture like reference2. Preserve all natural wood structural beams, window frames, transom framework, picture frames and chair frames in their existing warm wood, unchanged. Floor if any visible uses light gray washable wood-look vinyl, but do not uncover any floor, move anything, or change the composition to show it. Absolutely preserve the three people pixel-for-pixel in design and layout as much as possible: Michelle seated left dark curly silver-streaked hair mediumbrown skin lavender shirt white coat hand thoughtfully near chin; Nathalia seated middle blonde low bun pen pearl studs white coat teal scrubs loose neck mask hands together; Emily right black high ponytail tan tie cream tee blue jeans leaning with one hand on chair. Preserve EXACT attentive concentrated neutral expressions, mouth shapes, gaze directions, facial proportions, skin tone, hair, clothing colors, body silhouettes, gestures and hand positions; no approving smiles, no narrative changes. Preserve laptop exact size/position/screen abstract UI, the books/plants/pictures/window/curtains/outside sky, positions and silhouettes, natural neutral daytime light, existing linework and shaded illustrated visual-novel style. No global desaturation or recoloring of skin/clothes, no new props, no additional people, no text/branding. Retain the huge blank table foreground and exact safezone: all faces, hands and laptop remain in the upper60% as image1. Enhance only subtle surface texture consistent with the approved background, no hyperrealism, no material overhaul beyond listed surfaces. Output ONLY the edited complete scene at native 1672x941 if possible; do not crop or zoom.",
+                       "reference_paths":  [
+                                               "docs/arte/cgs-gerados/historico/s6-v4-antes-materiais.png",
+                                               "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                                               "docs/arte/interiores-piloto/saude_consultorio_noite.png",
+                                               "game/images/characters/doutora_1/positive.png",
+                                               "game/images/characters/doutora_2/neutral.png"
+                                           ],
+                       "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-154b27ff-81d5-4e1a-a6db-e1a3cdfc5510.png",
+                       "canonical_reference_paths":  [
+                                                         "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                         "game/images/characters/doutora_1/positive.png",
+                                                         "game/images/characters/doutora_2/neutral.png",
+                                                         "game/images/characters/developer_requirements/enthusiastic.png",
+                                                         "docs/arte/referencias/estilo-c-rostos.png"
+                                                     ],
+                       "review":  {
+                                      "status":  "revisado_worker_pendente_coordenador",
+                                      "identity":  "Identidades, cabelos, cores de pele e roupas comparados aos sprites canônicos; traço C preservado.",
+                                      "safe_zone":  "Conferido PNG final no comparativo documental Edge com moldura real, alturas 310/390 e fontes 33/42: rostos, maos e notebook inteiros acima de ambas as caixas. QA de RenPy real fica com coordenador.",
+                                      "narrative":  "Apresentação atenta e neutra, sem aprovação/veredito.",
+                                      "direction":  "Revisao somente de acabamentos: tampo/estantes/armario em laminado cinza-bege claro e parede quase branca verde-agua, correspondentes ao piloto aprovado. Camera, roupas, pele, poses, expressoes atentas, notebook e luz natural preservados. Piso nao visivel, nao foi inventado."
+                                  },
+                       "generation_history":  [
+                                                  {
+                                                      "status":  "rejeitado",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s6-v1-safezone-rejeitada.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3a8000ed-6fb7-4279-b31f-3959e61b1cdf.png",
+                                                      "prompt":  "Use case illustration-story. Final CG S6 for existing visual novel. ONE opaque WIDE 16:9 PNG native 1672x941 or larger 16:9. Input roles: image1 exact consultation room architecture/light/palette; image2 Dra Michelle canonical identity and attire (CHANGE SMILE to NEUTRAL focused attentive expression); image3 Dra Nathalia canonical identity and attire (neutral attentive); image4 Emily canonical identity and attire (CHANGE enthusiastic smile to restrained focused expression); image5 authoritative simple drawn face style. First-person presenting a software system to attentive stakeholders, BEFORE ANY VERDICT. Across SAME warm wooden desk sit Michelle LEFT-CENTER and Nathalia RIGHT-CENTER, while Emily stands near them to RIGHT looking at screen attentively. Exactly THREE women present, no extra people or protagonist body. Michelle: older warm medium-brown skin, short dark CURLY hair with distinctive white-gray streaks at temples/front, silver hoop earrings, white medical coat over LILAC shirt, tan trousers and stethoscope. Nathalia: young fair warm skin, blonde SIDE-PART hair swept into LOW BUN with PEN tucked in, small pearl studs, white medical coat over TEAL scrubs, surgical mask loose AROUND NECK not covering face, stethoscope. Emily: warm medium-brown skin, long BLACK high ponytail with tan tie, cream short sleeve T shirt, light blue jeans. Preserve exact facial identities/ethnicities/clothes/ages from references, simple dark irises, short line noses, clean one-tone skin, no invented makeup or realistic wrinkles. All expressions are concentrated and politely NEUTRAL: no broad approving smile, no thumbs-up, no applause, no signed documents, no success/reward cues. A small laptop at LEFT middle foreground facing viewer shows interface of plain neutral rectangular blocks and lines ONLY, no readable content/patient data/name/logo. Laptop screen and entire key laptop shape ABOVE y590 of941. All faces y180-440, any visible resting hands above y590. Entire bottom 36% is plain unimportant wood tabletop edge/floor ONLY. Office matches original: bookcase LEFT, botanical framed prints, broad wood-framed window RIGHT with cream curtains, wood furniture and pale plaster, soft restrained afternoon daylight. Same clean dark pencil-textured hand-drawn outlines, softly textured painted environment, simple soft one-tone character shadows, colors gently desaturated. No photorealism, 3D, glossy anime, chibi, readable text/numbers/letters/brands/watermarks. No protagonist, reflection or skin.",
+                                                      "reference_paths":  [
+                                                                              "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                              "game/images/characters/doutora_1/positive.png",
+                                                                              "game/images/characters/doutora_2/neutral.png",
+                                                                              "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                              "docs/arte/referencias/estilo-c-rostos.png"
+                                                                          ],
+                                                      "reason":  "Mãos e/ou notebook invadiam a zona inferior reservada à caixa de fala. Identidades aceitas; corrigir apenas pose/enquadramento.",
+                                                      "source_sha256":  "d575abdbb8402601547bb4285fbe78db0a34d28efcf9fb6a73791b8773c1f2eb",
+                                                      "output_sha256":  "d575abdbb8402601547bb4285fbe78db0a34d28efcf9fb6a73791b8773c1f2eb",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                               "sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\interiores\\saude_consultorio_dia.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_1/positive.png",
+                                                                               "sha256":  "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_1\\positive.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_2/neutral.png",
+                                                                               "sha256":  "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_2\\neutral.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                               "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                                               "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "substituido_por_direcao",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s6-v2-pre-direcao.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3834ed58-a997-45d3-aa7a-4e3e14cca7e5.png",
+                                                      "prompt":  "Use case precise-object-edit. First image is exact CG edit target; second image canonical same environment, third image canonical identity reference. Correct ONLY framing for dialogue accessibility: pull camera farther back and set the entire group and laptop HIGHER and SMALLER. Three women retain EXACT facial identity/hair/attire/expression/poses of image1; same consultation room and light. Scale entire people/desk viewing arrangement smaller so ALL hands and ENTIRE laptop fit above 60% image height, y565 of941, with margin. Faces should lie y180-390, hands at y430-510, laptop fully y350-550, not lower. Show a broad plain empty wooden table foreground covering LOWER40% of image. NO hands/key objects below60% boundary. Preserve neutral attentive expressions (noapproval/noapplause). Do not merely crop lower part: widen composition to keep everyone/laptop recognizable and complete above dialogue area. Same side-positioned laptop LEFT, Michelle left-center, Nathalia right-center and Emily standing right, no new people. ONE opaque native WIDE16:9 PNG 1672x941 or larger16:9. Maintain fine dark hand-drawn pencil outlines, softly textured painted surfaces and canonical simplified faces. No photorealism/3D, no texts/numbers/logos/letters/watermarks.",
+                                                      "reference_paths":  [
+                                                                              "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3a8000ed-6fb7-4279-b31f-3959e61b1cdf.png",
+                                                                              "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                              "game/images/characters/doutora_1/positive.png"
+                                                                          ],
+                                                      "reason":  "Preservado após feedback do usuário: pedir cor/câmera/expressão mais específicas, menor homogeneidade quente e composição menos frontal.",
+                                                      "source_sha256":  "e3acea155a2a45f6fec14a9c421a534b44cc81645e2dd2def12c5ef6a0b1984e",
+                                                      "output_sha256":  "e3acea155a2a45f6fec14a9c421a534b44cc81645e2dd2def12c5ef6a0b1984e",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3a8000ed-6fb7-4279-b31f-3959e61b1cdf.png",
+                                                                               "sha256":  "d575abdbb8402601547bb4285fbe78db0a34d28efcf9fb6a73791b8773c1f2eb",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-3a8000ed-6fb7-4279-b31f-3959e61b1cdf.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                               "sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\interiores\\saude_consultorio_dia.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_1/positive.png",
+                                                                               "sha256":  "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_1\\positive.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "rejeitado_safezone",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s6-v3-direcao-safezone.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-53e3c3f9-1767-4847-884f-9bced85395df.png",
+                                                      "prompt":  "Use case illustration-story. Art-directed narrative CG S6, samegame, ONEopaquePNG WIDE16:9 native1672x941 orgreater16:9. Ref1 exact consultationroom architecture/materials but NEW CAMERA, refs2Michelle/3Nathalia/4Emily EXACTidentities/clothes, ref5drawnfacestyle. Presentation BEFOREVERDICT. NEW CAMERA from seatedpresenter\u0027s right side at a slightlyelevated obliqueangle across corner ofthetable, diagonaldeskedges, layereddepth andnot frontalrow ofsprites. Michelle upperCENTERLEFT turns3/4 toward laptop atLEFT, fingerslightlynear chin/browgentlydrawn in concentration, not frowningharshly. Nathalia upperCENTER attentivelyleansforward withoneyebrowslightlyraised and lipsrelaxedclosed as listening, her hands folded nearupperdeskedge. Emily standsbehindtotheright, leanssubtly toward screen with specificfocusedheadtilt trackingdemonstration and lipsquietlyclosed; noapprovingsmiles. Exactly3women/noextraactors/protagonist. Michelle olderwarmmediumbrown skin, darkshortCURLS with whitegrayfront/templestreaks, silverhoops, whitecoat overLILACshirt/tantrousers,stethoscope. Nathalia fairwarm skin, BLONDEsideparthairsweptLOWBUNwithPEN, pearlstuds, whitecoat overTEALscrubs, surgicalmasklooseAROUNDNECK, stethoscope. Emilywarmbrownskin/BLACKhighponytailtantie/creamshortsleeveTshirt/lightbluejeans. Preserve face/ethnicity/age/complexion/localgarmentcolors EXACTLY; matchsprites\u0027 simpledarkirises/shortdrawnnoses/oneshadowskin, no inventedmakeup/photorealism. SAMEbookcase/books, botanicalprints, woodenwindowright withcreamcurtains, woodfurniture/paleplaster, smallactualdetails likebookedges/canvaspaper/softwindowreflections; calmclinicalwhite/tealvisualrhythm. Color/light: neutral NATURALWHITEafternoon, faintgreenbluereflectedlight andcoolsoftshadows, woodremainshoneybrown, NOorangegoldoverallfilter andNOglobaldesaturation. LaptopLEFTMIDDLEGROUND above60%height withanonymousUI rectangularblocks/lines, no patientdata/name/logo. IMPORTANTWIDECAMERA: laptopENTIRELYabove y550of941, facesy180-370/handsy430-520, entirebottom40%plainemptytableforeground, nohands/notebook/UI/keyobjects there. Thisisacandidmomentofcarefulattention, notportraitdisplay. Noapplause/successdocuments/approval/verdict, no text/letters/numbers/logos/watermarks. Fine darkpenciltexturedoutlines/softlypaintedtexture, no3D/photo/chibi/glossyanime.",
+                                                      "reference_paths":  [
+                                                                              "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                              "game/images/characters/doutora_1/positive.png",
+                                                                              "game/images/characters/doutora_2/neutral.png",
+                                                                              "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                              "docs/arte/referencias/estilo-c-rostos.png"
+                                                                          ],
+                                                      "reason":  "Nova direção de câmera/cor aceita, mãos de Nathalia e notebook ainda invadem área de diálogo.",
+                                                      "source_sha256":  "4fd1f726a55f4f77d490a5a0ae62dab33c82fcc035f567673f1ae14943862a60",
+                                                      "output_sha256":  "4fd1f726a55f4f77d490a5a0ae62dab33c82fcc035f567673f1ae14943862a60",
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                               "sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\interiores\\saude_consultorio_dia.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_1/positive.png",
+                                                                               "sha256":  "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_1\\positive.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_2/neutral.png",
+                                                                               "sha256":  "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_2\\neutral.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                               "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                                               "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                                                           }
+                                                                       ],
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ]
+                                                  },
+                                                  {
+                                                      "status":  "substituido_acabamentos",
+                                                      "path":  "docs/arte/cgs-gerados/historico/s6-v4-antes-materiais.png",
+                                                      "source_output":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-1e0be702-ae98-4339-b93a-418509b45b54.png",
+                                                      "prompt":  "Use case precise-object-edit. First image exact art-directed CG target. Preserve EXACT new oblique camera/threewomenfaces/hair/skin/clothes/leaningposes/specificconcentratedexpressions/neutraldaylight/whiteandtealclinicalpalette/furniture/roomdetails/softlytexturedhanddrawnstyle. Only pull camera BACK about25% so ENTIREwomen/laptop arrangement gets smaller in MIDDLE-UPPER frame. ALL visible hands and ENTIRE laptop must lie ABOVE60% canvasheight (bottommost point at y540 or less of941). Faces aroundy140-350, hands420-510, laptop y330-535. Showextra EMPTY unimportant woodtable surface across BOTTOM40%, with noobjects/hands/keycontent there. Current imagehands/laptop too low; raise/shrink ENTIRE arrangement to fix, don\u0027tremovehands or laptop and don\u0027tchangewhopeopleare. Keep diagonalperspective, Emilyrestingonehandonchairback, Michellehandnearface/Nathaliahandsfolded. Noapprovingsmiles/applause/newpeople/protagonist/readabletext/logos/numbers/3D/photo. OneSAMEopaque native16:9PNG1672x941.",
+                                                      "reference_paths":  [
+                                                                              "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-53e3c3f9-1767-4847-884f-9bced85395df.png",
+                                                                              "game/images/characters/doutora_2/neutral.png"
+                                                                          ],
+                                                      "canonical_reference_paths":  [
+                                                                                        "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                                        "game/images/characters/doutora_1/positive.png",
+                                                                                        "game/images/characters/doutora_2/neutral.png",
+                                                                                        "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                                        "docs/arte/referencias/estilo-c-rostos.png"
+                                                                                    ],
+                                                      "input_hashes":  [
+                                                                           {
+                                                                               "path":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-53e3c3f9-1767-4847-884f-9bced85395df.png",
+                                                                               "sha256":  "4fd1f726a55f4f77d490a5a0ae62dab33c82fcc035f567673f1ae14943862a60",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca2f-c95f-7e63-95e8-c7daca1e8978\\exec-53e3c3f9-1767-4847-884f-9bced85395df.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_2/neutral.png",
+                                                                               "sha256":  "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_2\\neutral.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png",
+                                                                               "sha256":  "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\interiores\\saude_consultorio_dia.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/doutora_1/positive.png",
+                                                                               "sha256":  "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\doutora_1\\positive.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "game/images/characters/developer_requirements/enthusiastic.png",
+                                                                               "sha256":  "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\developer_requirements\\enthusiastic.png"
+                                                                           },
+                                                                           {
+                                                                               "path":  "docs/arte/referencias/estilo-c-rostos.png",
+                                                                               "sha256":  "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+                                                                               "snapshot":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png"
+                                                                           }
+                                                                       ],
+                                                      "source_sha256":  "06bc34b5e84450f983942a2bdf39189b6e01f5e50a39bd713e94bf77390b41e9",
+                                                      "output_sha256":  "06bc34b5e84450f983942a2bdf39189b6e01f5e50a39bd713e94bf77390b41e9",
+                                                      "native_size":  [
+                                                                          1672,
+                                                                          941
+                                                                      ],
+                                                      "review":  {
+                                                                     "status":  "revisado_worker_pendente_coordenador",
+                                                                     "identity":  "Identidades, cabelos, cores de pele e roupas comparados aos sprites canônicos; traço C preservado.",
+                                                                     "safe_zone":  "Verificado visualmente na prancha com moldura real, caixas 310/390 e fontes 33/42, à escala 1280x720; rostos/mãos/objetos-chave ficam desobstruídos.",
+                                                                     "narrative":  "Apresentação atenta e neutra, sem aprovação/veredito.",
+                                                                     "direction":  "Revisao somente de acabamentos: tampo/estantes/armario em laminado cinza-bege claro e parede quase branca verde-agua, correspondentes ao piloto aprovado. Camera, roupas, pele, poses, expressoes atentas, notebook e luz natural preservados. Piso nao visivel, nao foi inventado."
+                                                                 },
+                                                      "qa":  {
+                                                                 "path":  "docs/arte/cgs-gerados/qa/saude-s6-dialogo.png",
+                                                                 "sha256":  "6baae500f440f2982a9edcfc18cbf4b1598149ca2a30ee219f41f56f6958c5f7",
+                                                                 "method":  "Comparativo documental no Microsoft Edge headless: asset real de moldura, crop e nine-slice do runtime; canvases em1920x1080 exibidos em1280x720. Fonte Arial de QA, sem executar RenPy.",
+                                                                 "runtime_reference_hashes":  [
+                                                                                                  {
+                                                                                                      "path":  "game/images/evolucao/ui/dialogue_frame.png",
+                                                                                                      "sha256":  "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "path":  "game/screens.rpy",
+                                                                                                      "sha256":  "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "path":  "game/gui.rpy",
+                                                                                                      "sha256":  "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                                                                                      "sha256":  "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+                                                                                                  }
+                                                                                              ],
+                                                                 "status":  "pendente_render_materiais"
+                                                             },
+                                                      "qa_snapshot":  "docs/arte/cgs-gerados/historico/s6-v4-antes-materiais-dialogo.png",
+                                                      "reason":  "Acabamentos atualizados para combinar com consultorio dia/noite aprovados; composicao e narrativa preservadas."
+                                                  }
+                                              ],
+                       "art_direction":  "Clínica branca/verde-azulada natural; mesa diagonal e três expressões concentradas sem aprovação.",
+                       "input_hashes":  [
+                                            {
+                                                "path":  "docs/arte/cgs-gerados/historico/s6-v4-antes-materiais.png",
+                                                "sha256":  "06bc34b5e84450f983942a2bdf39189b6e01f5e50a39bd713e94bf77390b41e9",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/cgs-gerados/historico/s6-v4-antes-materiais.png"
+                                            },
+                                            {
+                                                "path":  "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+                                                "sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/interiores-piloto/saude_consultorio_dia.png"
+                                            },
+                                            {
+                                                "path":  "docs/arte/interiores-piloto/saude_consultorio_noite.png",
+                                                "sha256":  "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/interiores-piloto/saude_consultorio_noite.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/doutora_1/positive.png",
+                                                "sha256":  "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/doutora_1/positive.png"
+                                            },
+                                            {
+                                                "path":  "game/images/characters/doutora_2/neutral.png",
+                                                "sha256":  "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb",
+                                                "snapshot":  "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/doutora_2/neutral.png"
+                                            }
+                                        ],
+                       "source_sha256":  "2cdf1d42867c657e4d97fe6aa0d7e89791b6c7b7f92a0f81c4ecdbdb6a71582e",
+                       "output_sha256":  "2cdf1d42867c657e4d97fe6aa0d7e89791b6c7b7f92a0f81c4ecdbdb6a71582e",
+                       "native_size":  [
+                                           1671,
+                                           941
+                                       ],
+                       "qa":  {
+                                  "path":  "docs/arte/cgs-gerados/qa/saude-s6-dialogo.png",
+                                  "sha256":  "16e3beb6b38d178f11ebc470edee8093db0958a4202451f3d1bc3197ec473856",
+                                  "method":  "Comparativo documental no Microsoft Edge headless: asset real de moldura, crop e nine-slice do runtime; canvases em1920x1080 exibidos em1280x720. Fonte Arial de QA, sem executar RenPy.",
+                                  "runtime_reference_hashes":  [
+                                                                   {
+                                                                       "path":  "game/images/evolucao/ui/dialogue_frame.png",
+                                                                       "sha256":  "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/screens.rpy",
+                                                                       "sha256":  "0b258862a85a5747c09225151bdb9f4fc985dc99aef0f3b4dd19bed6d4e0b402"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/gui.rpy",
+                                                                       "sha256":  "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+                                                                   },
+                                                                   {
+                                                                       "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                                                       "sha256":  "ae2c0989c797347bba0cecaffea0169bc9d561f76bc0b8398547e85cdf012959"
+                                                                   }
+                                                               ],
+                                  "status":  "revisado_worker_pendente_coordenador",
+                                  "asset_native_size":  [
+                                                            1671,
+                                                            941
+                                                        ],
+                                  "native_size_note":  "Ferramenta retornou 1671x941, preservado sem resize. Cabecalho do HTML preexistente diz 1672x941; HTML nao foi alterado conforme ownership. Variacao de 1px nao altera safezone."
+                              }
+                   }
+               ],
+    "temporary_retained":  {
+                               "path":  "X:/dev-tmp/requirements-whisper/cgs-saude-qa",
+                               "owner":  "producao_fundos/cgs_saude",
+                               "purpose":  "Perfil isolado do Edge e logs para renderizar referências e QA",
+                               "bytes":  12106273,
+                               "reason":  "Limpeza por Remove-Item -LiteralPath -Recurse -Force rejeitada automaticamente: blocked by policy. Nenhum método alternativo tentado.",
+                               "active_browser_processes":  0
+                           },
+    "qa_browser_files":  [
+                             "docs/arte/cgs-gerados/qa/saude-dialogo.html",
+                             "docs/arte/cgs-gerados/qa/saude-s4-referencias.html",
+                             "docs/arte/cgs-gerados/qa/saude-s4-referencias.png"
+                         ]
+}

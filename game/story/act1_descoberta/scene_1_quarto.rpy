@@ -11,11 +11,13 @@ label scene_1_quarto:
     $ renpy.music.set_volume(1.0, delay=0, channel="sound")
     play sound "audio/effects/alarm_clock.ogg"
     play music music_home_dreamy fadein 1.5
+    $ cg_mostrar("t1")
     "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
     $ advance_minutes(2)
     pause 0.8
     "Ainda sonolento, você se senta na cama e logo se lembra: hoje é dia de buscar um estágio!"
     $ advance_minutes(1)
+    $ cg_retirar()
     pause 0.6
 
     $ show_clock = True

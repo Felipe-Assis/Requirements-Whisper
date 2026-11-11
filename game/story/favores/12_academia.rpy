@@ -3,7 +3,9 @@ label favor_historia_academia(etapa="preparar"):
     $ favor_historia_pessoa("malu", "retorno_neutral" if etapa == "retorno" else "neutral")
     if etapa == "preparar":
         "{i}Malu muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}"
+        $ favor_historia_pessoa("malu", "positive")
         favor_malu "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas."
+        $ favor_historia_pessoa("malu", "neutral")
         "{i}No quadro: ‘Quarta, 16h — turma aberta’. Na mesa: ‘Conversar com Malu para confirmar’.{/i}"
         favor_malu "‘Aberta’ queria dizer que recebe gente nova. Hoje alguém entendeu que a vaga estava certa. Você me ajuda a organizar a página? Quarenta e cinco minutos."
         call favor_historia_convite("academia")
@@ -11,7 +13,9 @@ label favor_historia_academia(etapa="preparar"):
             favor_malu "Sem corrida. O banco continua disponível."
             return False
         call screen favor_folha(_("Entrar sem adivinhar"), [(_("Quadro"), _("Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.")), (_("Caminho observado"), _("Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.")), (_("Cartão de resposta"), _("Recebido significa lido. Confirmado significa que Malu combinou a visita. Uma palavra não substitui a outra."))], origem=_("Passo Livre · recepção"), imagem=favor_historia_asset("academia_folha_mural", "artefatos"))
+        $ favor_historia_pessoa("malu", "thinking")
         favor_malu "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar."
+        $ favor_historia_pessoa("malu", "neutral")
         call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Malu responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Malu. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))
         if _return is False:
             return False
@@ -35,7 +39,9 @@ label favor_historia_academia(etapa="preparar"):
         call favor_historia_presente("academia", "academia_cartao", _("Malu oferece o cartão do grupo, ainda sem carimbo. Possuir o papel não confirma vaga nem presença."))
     elif etapa == "retorno":
         "{i}Malu está sentado no banco com um pote e uma colher pequena demais. Levanta o pote como cumprimento.{/i}"
+        $ favor_historia_pessoa("malu", "retorno_positive")
         favor_malu "Consegui sentar antes de guardar mochila aqui. Estou evoluindo."
+        $ favor_historia_pessoa("malu", "retorno_neutral")
         if favor_historia_valor("academia", "formato") == "pedido":
             favor_malu "Recebi um pedido e respondi que preciso confirmar a quarta. Continua pendente. Dessa vez ‘recebi’ não vestiu fantasia de ‘pode vir’."
         else:
@@ -44,7 +50,9 @@ label favor_historia_academia(etapa="preparar"):
             favor_malu "A pessoa soube onde me encontrar. A indicação da recepção ajudou."
         else:
             favor_malu "Perguntou o horário de chegada antes de vir. Eu costumava explicar quando a pessoa já estava aqui."
+        $ favor_historia_pessoa("malu", "retorno_thinking")
         favor_malu "A colher foi escolha minha. Confundi a gaveta. Nem toda falha precisa de uma página."
+        $ favor_historia_pessoa("malu", "retorno_neutral")
         call favor_historia_acesso("academia", _("Malu oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício."))
         $ favor_retornar("academia", "retorno")
     elif etapa == "continuidade":

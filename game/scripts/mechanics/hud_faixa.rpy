@@ -160,6 +160,46 @@ init 10 python:
         """Avisos desenhados agora; os demais esperam a vez, sem perder o tempo deles."""
         return hud_fila.itens[:1 if renpy.get_screen("im_mapa") else HUD_VISIVEIS]
 
+    # Telas que ocupam a interface por conta própria: os avisos esperam (a fila fica intacta, sem perder, duplicar
+    # nem consumir tempo) e voltam ao sair.
+    HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
+                            "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos")
+
+    def hud_avisos_esperam():
+        return any(renpy.get_screen(nome) for nome in HUD_TELAS_QUE_PAUSAM)
+
+    # "Objetos desta sala" (favor_objetos_entrada em favores_interacao.rpy e interior_exploracao_entrada em
+    # interiores_exploracao.rpy) usa xpos 180 e ypos 130 (155 no quarto), style nb_botao, texto 25 (30 com texto maior).
+    # A coluna de avisos começa abaixo dele enquanto ele estiver na tela.
+    _hud_altura_botao = {}
+
+    def _hud_botao_objetos_altura():
+        tam = 30 if texto_maior_ativo() else 25
+        if tam not in _hud_altura_botao:
+            try:
+                r = renpy.render(Text(__("Objetos desta sala"), style="nb_botao_text", size=tam), 1000, 200, 0, 0)
+                altura = int(r.height)
+            except Exception:
+                altura = int(tam * 1.25)
+            try:
+                margem = 2 * int(style.nb_botao.ypadding)
+            except Exception:
+                margem = 32   # padding (28, 16) de nb_botao
+            _hud_altura_botao[tam] = altura + margem
+        return _hud_altura_botao[tam]
+
+    def hud_avisos_topo():
+        """y da coluna de avisos na cena: abaixo da HUD e, se o botão de objetos da sala estiver na tela, abaixo dele."""
+        topo = HUD_TOPO + HUD_ALTURA + (60 if renpy.get_screen("im_interior") else 14)
+        y_botao = None
+        if favor_objetos_botao_visivel():
+            y_botao = 130
+        elif interior_exploracao_overlay_visivel():
+            y_botao = 155 if interior_sala_atual() == "quarto" else 130
+        if y_botao is None:
+            return topo
+        return max(topo, y_botao + _hud_botao_objetos_altura() + 8)
+
     def hud_notificar(mensagem):
         """config.notify: a mensagem entra na mesma fila, para não empilhar sobre os avisos."""
         if renpy.game.after_rollback or renpy.is_skipping() or hud_fora_da_cena():
@@ -563,12 +603,12 @@ screen hud_avisos():
     # Camada própria, sem botões (não captura cliques). Na cena: coluna à esquerda sob a
     # mochila, longe do diálogo, do rosto do sprite central e do cabeçalho do interior.
     # No mapa: canto direito do rodapé, um por vez. Some durante escolhas e com o
-    # notebook, mochila ou contatos abertos; os avisos esperam e voltam depois.
+    # notebook, mochila, contatos ou a exploração da sala abertos; os avisos esperam e voltam depois.
     zorder 150
     $ mover = hud_movimento()
     $ t = HUD_TEMPO
     $ no_mapa = bool(renpy.get_screen("im_mapa"))
-    if not hud_fora_da_cena() and not any(renpy.get_screen(nome) for nome in ("notebook_registros", "inventory_screen", "contacts_screen", "choice")):
+    if not hud_fora_da_cena() and not hud_avisos_esperam():
         if no_mapa:
             $ mx, my, mw = HUD_MAPA_SLOT
             vbox:
@@ -584,7 +624,7 @@ screen hud_avisos():
                     timer (3.2 * t) action Function(hud_aviso_remover, a["id"])
         else:
             vbox:
-                xpos 16 ypos (HUD_TOPO + HUD_ALTURA + (60 if renpy.get_screen("im_interior") else 14))
+                xpos 16 ypos hud_avisos_topo()
                 spacing 8
                 for a index a["id"] in hud_visiveis():
                     $ voa = mover and a.get("voo") and a.get("img") and not a.get("voado")

@@ -27,7 +27,7 @@ init 4 python:
          "sub": _("sala de estudo e criação · visita com convite"), "bg": "joice_casa_tarde",
          "abre": 1, "acoes": [], "icone": "conversando"},
         {"id": "joice_passeio", "nome": _("Passeio com Joice"), "lugar": "praca_campus",
-         "sub": _("praça das palmeiras · caminhada curta"), "bg": "fachada_instituto_tarde",
+         "sub": _("praça das palmeiras · caminhada curta"), "bg": "favor_praca_tarde",
          "abre": 1, "acoes": [], "icone": "descansando"},
     ]
     # Ponto residencial na área de casas, abaixo e à esquerda da República.
@@ -81,3 +81,25 @@ image bg joice_casa_dia = Transform("images/evolucao/joice/casa_dia.png", xysize
 image bg joice_casa_tarde = Transform("images/evolucao/joice/casa_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg joice_casa_noite = Transform("images/evolucao/joice/casa_noite.png", xysize=(1920, 1080), fit="cover")
 image bg joice_casa_chuva = Transform("images/evolucao/joice/casa_chuva.png", xysize=(1920, 1080), fit="cover")
+
+# Looks novos de Joice: casual preto no café da semana 2 e praia na praça da semana 7. A arte é a real, em
+# images/evolucao/figurinos/joice_<look>_<estado>.png; não há alias para os looks que já existiam. Cada look tem os três
+# gestos que o produtor entregou: casual preto = neutral, positive e chiclete; praia = neutral, positive e thinking.
+# favor_joice_roupa() continua lendo JOICE_ROTINA, então as CGs J2, J3 e J5 não mudam de roupa.
+init 6 python:
+    JOICE_ROUPA_ENCONTRO = {(2, "joice_cafe"): "casual_preto", (7, "joice_passeio"): "praia"}
+    JOICE_LOOKS_NOVOS = {"casual_preto": ("neutral", "positive", "chiclete"), "praia": ("neutral", "positive", "thinking")}
+    # A cena pede "thinking" (pausa antes de a conversa começar). O casual preto não tem esse gesto: ali entra o chiclete,
+    # que é um gesto próprio do look, não uma cópia de outro arquivo.
+    JOICE_ESTADO_NO_LOOK = {"casual_preto": {"thinking": "chiclete"}}
+
+    def joice_look_arquivo(look, estado):
+        return "images/evolucao/figurinos/joice_%s_%s.png" % (look, estado)
+
+    for _look, _estados in JOICE_LOOKS_NOVOS.items():
+        for _estado in _estados:
+            if renpy.loadable(joice_look_arquivo(_look, _estado)):
+                renpy.image(("joice", _look + "_" + _estado), joice_look_arquivo(_look, _estado))
+
+    # Um look só é usado com os três gestos carregáveis; os testes podem ligar e desligar este conjunto.
+    JOICE_LOOKS_ATIVOS = set(l for l, es in JOICE_LOOKS_NOVOS.items() if all(renpy.loadable(joice_look_arquivo(l, e)) for e in es))

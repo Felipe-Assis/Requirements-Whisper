@@ -1,0 +1,252 @@
+{
+ "schema_version": 1,
+ "data": "2026-11-11",
+ "tarefa": "integracao-bgs-aprovados-interiores-piloto",
+ "escopo": "Copiar os bytes nativos dos 4 BG aprovados pelo root (consultorio dia/noite, quarto manha/noite) para os caminhos ativos, preservando os originais. Sem mudar geometria, hotspots, aliases nem nenhum manifesto do produtor.",
+ "itens": [
+  {
+   "id": "saude_consultorio_dia",
+   "alias_ativo": "bg escritorio_medica (day)",
+   "alias_fonte": "game/data/backgrounds.rpy:23",
+   "origem": {
+    "caminho": "docs/arte/interiores-piloto/saude_consultorio_dia.png",
+    "sha256": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+    "manifesto_do_produtor": "docs/arte/interiores-piloto/manifesto.json",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "destino": {
+    "caminho": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+    "sha256_antes": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+    "sha256_depois": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "original_preservado": {
+    "caminho": "docs/arte/interiores-piloto/originais/saude_consultorio_dia.png",
+    "sha256": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "bytes_copiados_sem_reencode": true,
+   "geometria": "mesmo tamanho 1672x941 do original; aliases, bg_cobrir e hotspots inalterados"
+  },
+  {
+   "id": "saude_consultorio_noite",
+   "alias_ativo": "bg saude_consultorio_noite",
+   "alias_fonte": "game/data/backgrounds.rpy:24",
+   "origem": {
+    "caminho": "docs/arte/interiores-piloto/saude_consultorio_noite.png",
+    "sha256": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+    "manifesto_do_produtor": "docs/arte/interiores-piloto/manifesto.json",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "destino": {
+    "caminho": "game/images/evolucao/interiores/saude_consultorio_noite.png",
+    "sha256_antes": "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6",
+    "sha256_depois": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "original_preservado": {
+    "caminho": "docs/arte/interiores-piloto/originais/saude_consultorio_noite.png",
+    "sha256": "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "bytes_copiados_sem_reencode": true,
+   "geometria": "mesmo tamanho 1672x941 do original; aliases, bg_cobrir e hotspots inalterados"
+  },
+  {
+   "id": "quarto_manha_base",
+   "alias_ativo": "bg quarto_manha",
+   "alias_fonte": "game/data/backgrounds.rpy:42",
+   "origem": {
+    "caminho": "docs/arte/interiores-piloto/quarto_manha.png",
+    "sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+    "manifesto_do_produtor": "docs/arte/interiores-piloto/quarto-manifesto.json",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "destino": {
+    "caminho": "game/images/evolucao/quarto/quarto_manha_base.png",
+    "sha256_antes": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+    "sha256_depois": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "original_preservado": {
+    "caminho": "docs/arte/interiores-piloto/originais/quarto_manha_base.png",
+    "sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "bytes_copiados_sem_reencode": true,
+   "geometria": "mesmo tamanho 1672x941 do original; aliases, bg_cobrir e hotspots inalterados"
+  },
+  {
+   "id": "quarto_noite_base",
+   "alias_ativo": "bg quarto_noite",
+   "alias_fonte": "game/data/backgrounds.rpy:43",
+   "origem": {
+    "caminho": "docs/arte/interiores-piloto/quarto_noite.png",
+    "sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+    "manifesto_do_produtor": "docs/arte/interiores-piloto/quarto-manifesto.json",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "destino": {
+    "caminho": "game/images/evolucao/quarto/quarto_noite_base.png",
+    "sha256_antes": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+    "sha256_depois": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "original_preservado": {
+    "caminho": "docs/arte/interiores-piloto/originais/quarto_noite_base.png",
+    "sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+    "largura": 1672,
+    "altura": 941,
+    "modo": "RGB"
+   },
+   "bytes_copiados_sem_reencode": true,
+   "geometria": "mesmo tamanho 1672x941 do original; aliases, bg_cobrir e hotspots inalterados"
+  }
+ ],
+ "qa": {
+  "root": {
+   "status": "aprovado_pelo_coordenador",
+   "evidencia": [
+    "docs/arte/interiores-piloto/qa/comparativo.png",
+    "docs/arte/interiores-piloto/quarto-qa-comparativa.png"
+   ],
+   "sha256_evidencia": {
+    "qa/comparativo.png": "561736c58935851209f96036f3dc9b9920ca58870e7a1639f52eb035c718dcf8",
+    "quarto-qa-comparativa.png": "3a7d27829c0963bbd2a1447d3203b68a4a09ef11e8beef5e575bf82c66ec0c1f"
+   },
+   "nota": "Aprovacao dos 4 comparativos relatada pelo coordenador; este manifesto nao a substitui."
+  },
+  "sdk": {
+   "status": "verde_na_ultima_rodada",
+   "sdk": "Ren'Py 8.5.3, um processo por vez; saidas em X:/dev-tmp/requirements-whisper/interiores-integracao/sdk e sdk2",
+   "arte_usada": "as 4 BG deste manifesto e as 17 CGs finais (j3 2603fd61, j5_campus 28bdaa6f, s6 2cdf1d42); hashes iguais antes e depois das rodadas",
+   "rodada_1": {
+    "lint": "limpo",
+    "quarto_interativo": "3/3",
+    "objetos_uso": "12/12",
+    "cgs": "10/10",
+    "cgs_ganchos": "25/25",
+    "cgs_final": "3/3",
+    "cgs_capturas": "38/38 (normal e maior)",
+    "ponta_a_ponta": "8/8",
+    "falhas": [
+     "interiores_integracao: 3 casos (assert not screen quarto_ambiente)",
+     "interiores_exploracao: 1 captura (joice_casa_pedido_agua_real)"
+    ],
+    "causa": "guarda de label da CG reabria quarto_ambiente ao fechar uma CG de T1 que sobrou de um Jump dos testes; nao tem relacao com os BG"
+   },
+   "correcao": "cg_guarda_de_label passou a fechar a CG sem reabrir telas (cg_retirar(restaurar=False)); caso novo salto_de_label_nao_deixa_cg_para_tras confere",
+   "rodada_2": {
+    "lint": "limpo",
+    "cgs": "10/10",
+    "interiores_exploracao": "13/13",
+    "interiores_integracao": "36/36",
+    "quarto_interativo": "3/3",
+    "objetos_uso": "12/12",
+    "favores_historias": "13/13",
+    "cgs_final": "3/3"
+   },
+   "capturas": {
+    "cgs": "X:/dev-tmp/requirements-whisper/cgs-onda1/ (17 CGs, normal e maior)",
+    "interiores": "X:/dev-tmp/requirements-whisper/integracao-rotas/capturas/bg_integracao/ (nao comparado com bases; bases nao alteradas)"
+   },
+   "comparacao_joice_casa_pedido_agua_real": "Base 08:54 x captura atual: 7,76% de pixels, so HUD (local, mochila, relogio) e avisos no topo; o fundo da casa de Joice nao e um dos 4 BG e nao mudou. Base nao atualizada.",
+   "limites": "Capturas dos 4 BG no motor so cobrem o que os testes montam; a QA visual dos fundos com personagens e do coordenador. Nenhuma baseline foi atualizada.",
+   "capturas_dos_4_bg": {
+    "teste": "game/tests/interiores_piloto_capturas.rpy (opt-in; RW_INSPECAO_FASE=bg_integracao; fixtures de horario preparado, nao cenas canonicas ineditas)",
+    "resultado": "lint limpo; 18 casos, 30 asserts; nenhuma CG na camada cg em nenhuma captura",
+    "pasta": "X:/dev-tmp/requirements-whisper/integracao-rotas/capturas/bg_integracao/",
+    "arquivos": {
+     "consultorio_dia_bloco.png": "b738568bfa30",
+     "consultorio_dia_bloco_maior.png": "658aaa544728",
+     "consultorio_dia_fonte_nota.png": "200930f00687",
+     "consultorio_dia_fonte_nota_maior.png": "91f07610c382",
+     "consultorio_dia_fonte_npc.png": "01e4561ca06f",
+     "consultorio_dia_fonte_npc_maior.png": "a1951b766e82",
+     "consultorio_dia_garrafa.png": "6fd93b8940dc",
+     "consultorio_dia_garrafa_maior.png": "f0a364ee41ab",
+     "consultorio_noite_bloco.png": "ec5defdba39c",
+     "consultorio_noite_bloco_maior.png": "217effb733ba",
+     "consultorio_noite_fonte_nota.png": "fdd0d3f765e7",
+     "consultorio_noite_fonte_nota_maior.png": "de8e84f2fc91",
+     "consultorio_noite_fonte_npc.png": "e7eca2725241",
+     "consultorio_noite_fonte_npc_maior.png": "03cc2f69107e",
+     "consultorio_noite_garrafa.png": "06ce6a4777ee",
+     "consultorio_noite_garrafa_maior.png": "210d4d0680b0",
+     "quarto_manha_depois_de_pegar.png": "09d32f07a81b",
+     "quarto_manha_depois_de_pegar_maior.png": "e5522d031353",
+     "quarto_manha_explorar.png": "2f0666bbf3d6",
+     "quarto_manha_explorar_maior.png": "08610f744e16",
+     "quarto_manha_pegar_celular.png": "804a1a9dcd7d",
+     "quarto_manha_pegar_celular_maior.png": "8354aeaa490e",
+     "quarto_manha_pegar_notebook.png": "c3b88c154bdb",
+     "quarto_manha_pegar_notebook_maior.png": "0c32df65f5b1",
+     "quarto_manha_recompensas_antes.png": "3a533f42bb72",
+     "quarto_manha_recompensas_depois.png": "6978bd7d9745",
+     "quarto_noite_explorar.png": "501d82013b99",
+     "quarto_noite_explorar_maior.png": "60cd1c751eb0",
+     "quarto_noite_recompensas_antes.png": "b578c8c0b751",
+     "quarto_noite_recompensas_depois.png": "7462fe7f1c41"
+    },
+    "folhas_de_contato": "X:/dev-tmp/requirements-whisper/interiores-integracao/folhas/",
+    "nota": "Os avisos de favor aceito/na mochila foram silenciados so nas fixtures de recompensas (hud_avisar trocado e restaurado); a miniatura emoldurada na parede do quarto e o item da recompensa (varal_impressao)."
+   }
+  }
+ },
+ "conferencias_t1_s6": {
+  "t1": "BG quarto_manha novo x CG t1: mesmo quarto (colcha azul, moveis de madeira, cortina azul); conferencia visual em X:/dev-tmp/requirements-whisper/interiores-integracao/t1_bg_novo_vs_cg.png. Sem necessidade de regerar a priori.",
+  "s6": "S6 final (2cdf1d42, 1671x941) alinhada ao consultorio novo: paredes azul claro, estantes cinza, mesa laminada; captura s6_maior sem a caixa cobrir rostos nem notebook."
+ },
+ "contrato_catalogo": {
+  "status": "aplicado_pelo_auditor_html (check_catalog_preservation sem falhas)",
+  "nota": "tools/check_catalog_preservation.py aponta asset.drift nos 4 arquivos. Precisam de reviewed_asset_changes em docs/catalogo/preservation-contract.json (original_sha256 igual ao contrato, reviewed_sha256 = sha256_depois deste manifesto, review_document = este documento). Arquivo do catalogo nao foi editado.",
+  "reviewed_asset_changes_proposto": {
+   "game/images/evolucao/interiores/saude_consultorio_dia.png": {
+    "original_sha256": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
+    "reviewed_sha256": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+    "justification": "Acabamento revisto sem mudar geometria, hotspots nem alias; original conferido e preservado em docs/arte/interiores-piloto/originais/.",
+    "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+   },
+   "game/images/evolucao/interiores/saude_consultorio_noite.png": {
+    "original_sha256": "23b675e7a0c694a2b1843d3f647e73645a8a5378922efce5105b31d24d2b24b6",
+    "reviewed_sha256": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+    "justification": "Acabamento revisto sem mudar geometria, hotspots nem alias; original conferido e preservado em docs/arte/interiores-piloto/originais/.",
+    "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+   },
+   "game/images/evolucao/quarto/quarto_manha_base.png": {
+    "original_sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+    "reviewed_sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+    "justification": "Acabamento revisto sem mudar geometria, hotspots nem alias; original conferido e preservado em docs/arte/interiores-piloto/originais/.",
+    "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+   },
+   "game/images/evolucao/quarto/quarto_noite_base.png": {
+    "original_sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+    "reviewed_sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+    "justification": "Acabamento revisto sem mudar geometria, hotspots nem alias; original conferido e preservado em docs/arte/interiores-piloto/originais/.",
+    "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+   }
+  }
+ }
+}

@@ -1,6 +1,21 @@
+# O corpo da história está em favor_historia_concurso_joice_cena. Este envelope garante a limpeza da cena (sprites
+# de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
+# história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_historia_concurso_joice(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_concurso_joice_cena(etapa) from _favor_historia_concurso_joice_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_concurso_joice_cena(etapa="preparar"):
     $ set_available("all")
-    show joice campus_thinking at right_zoom
+    # Roupa da rotina da semana (no evento, a de passeio) e sem antecipar resultado nem peça nova.
+    if etapa == "evento":
+        show expression favor_joice_imagem("neutral") as joice at right_zoom
+    else:
+        show expression favor_joice_imagem("thinking") as joice at right_zoom
     if etapa == "preparar":
         joice "Tem um concurso no Mercado das Oficinas. Passei duas vezes pelo cartaz fingindo que olhava a loja do lado. Na terceira, peguei o regulamento."
         joice "Quero levar aquela peça que venho estudando. Quarenta e cinco minutos no ateliê: você anota enquanto eu observo?"
@@ -46,8 +61,10 @@ label favor_historia_concurso_joice(etapa="preparar"):
         $ favor_escolher("concurso_joice", "imagem", "peca_manequim")
         $ favor_retornar("concurso_joice", "confirmar")
     elif etapa == "evento":
+        $ cg_mostrar("j3")
         joice "Passei a semana tirando excesso e vim vestida de sobra."
-        "{i}Ela encontra um fio na própria manga, tira e respira quando chamam seu nome.{/i}"
+        "{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}"
+        $ cg_retirar()
         if favor_historia_valor("concurso_joice", "modalidade") == "acabada":
             joice "Reduzi os recortes para acompanhar dois movimentos que observamos."
             "{i}O júri elogia a clareza e pede mais variedade. A peça não fica entre as premiadas.{/i}"

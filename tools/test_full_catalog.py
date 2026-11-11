@@ -26,7 +26,8 @@ class CurrentCheckoutTests(unittest.TestCase):
         cls.data = catalog.build_data(ROOT)
 
     def test_all_tracked_media_have_one_entry_and_valid_local_urls(self):
-        expected = set(catalog.media_paths(catalog.tracked_files(ROOT)))
+        uncommitted = set(self.data["meta"]["checkout"]["uncommittedMedia"])
+        expected = set(catalog.media_paths(catalog.tracked_files(ROOT))) | uncommitted
         self.assertEqual(expected, {a["path"] for a in self.data["assets"]})
         self.assertEqual(len(expected), len(self.data["assets"]))
         for asset in self.data["assets"]:
@@ -43,24 +44,80 @@ class CurrentCheckoutTests(unittest.TestCase):
                 ids.update(re.findall(r"^define\s+(\w+)\s*=\s*Character\(", (ROOT / path).read_text(encoding="utf-8-sig"), re.M))
         self.assertEqual(ids, {c["id"] for c in self.data["characters"]})
         sprites = {a["id"] for a in self.data["assets"] if a["category"] == "sprite"}
-        expected = {p for p in catalog.media_paths(catalog.tracked_files(ROOT))
-                    if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p}
+        scope = set(catalog.media_paths(catalog.tracked_files(ROOT))) | set(self.data["meta"]["checkout"]["uncommittedMedia"])
+        expected = {p for p in scope if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p}
         self.assertEqual(expected, sprites)
         outfits = {a["id"] for a in self.data["assets"] if a["variantType"] == "figurino"}
-        expected_outfits = {p for p in catalog.media_paths(catalog.tracked_files(ROOT))
-                            if catalog.is_additional_outfit(p)}
+        expected_outfits = {p for p in scope if catalog.is_additional_outfit(p)}
         self.assertEqual(expected_outfits, outfits)
         self.assertEqual(outfits, {a for c in self.data["characters"] for a in c["outfitAssetIds"]})
         self.assertTrue(all(not a.endswith("/thinking.png") for a in outfits))
 
     def test_map_and_schedules_come_from_current_source(self):
-        self.assertEqual(13, len(self.data["maps"]["locations"]))
+        # Conta pela própria declaração em vez de um número fixo, que envelhece
+        # a cada lugar novo da cidade.
+        source = "game/data/mapa_cidade.rpy"
+        alone, _ = catalog.declarations({source: (ROOT / source).read_text(encoding="utf-8-sig")})
+        ids = {l["id"] for l in self.data["maps"]["locations"]}
+        self.assertTrue(set(alone["MAPA_LUGARES"]) <= ids)
+        # Lugares acrescentados por outros arquivos (favores) precisam existir como chave literal.
+        texts = "\n".join((ROOT / p).read_text(encoding="utf-8-sig") for p in catalog.tracked_files(ROOT)
+                          if p.startswith("game/") and p.endswith(".rpy"))
+        self.assertTrue(all('"%s"' % ident in texts for ident in ids))
+        self.assertGreaterEqual(len(ids), 13)
         self.assertEqual({"saude", "startup", "corporativo"}, {p["route"] for p in self.data["maps"]["pois"]})
         for route in ("saude", "startup", "corporativo"):
             self.assertEqual(set(range(1, 9)), {w["week"] for w in self.data["maps"]["weeks"] if w["route"] == route})
             self.assertEqual(1, sum(p["id"] == "campus_sala" and p["route"] == route
                                     for p in self.data["maps"]["pois"]))
         self.assertEqual(8, len(self.data["routes"]["saude"]["team"]))
+
+    def test_favor_people_get_the_sprite_folder_declared_by_runtime(self):
+        # Fonte independente da resolução global: só os dois arquivos dos favores.
+        files = ("game/data/favores_historias.rpy", "game/data/favores_mundo.rpy")
+        alone, _ = catalog.declarations({f: (ROOT / f).read_text(encoding="utf-8-sig") for f in files})
+        people = alone["FAVORES_PESSOAS"]
+        self.assertTrue(people)
+        by_id = {c["id"]: c for c in self.data["characters"]}
+        assets = {a["id"]: a for a in self.data["assets"]}
+        favor_ids = [c for c in by_id if by_id[c]["source"]["path"] == files[0]]
+        self.assertTrue(set(people) <= set(favor_ids))
+        for ident in favor_ids:
+            character = by_id[ident]
+            self.assertTrue(character["favorIds"], ident)
+            self.assertNotEqual("NPC", character["role"])
+            if ident in people:
+                declared = "game/" + people[ident]["arquivo"]
+                folder = declared.rsplit("/", 1)[0] + "/"
+                self.assertIn(declared, character["assetIds"])
+                self.assertTrue(all(a.startswith(folder) for a in character["assetIds"]), ident)
+                self.assertTrue(all(assets[a]["category"] == "sprite" for a in character["assetIds"]), ident)
+                self.assertEqual("sprite produzido", character["spriteDecision"])
+                self.assertTrue((ROOT / declared).is_file())
+            else:
+                self.assertEqual([], character["assetIds"], ident)
+                self.assertEqual("fala sem sprite", character["spriteDecision"])
+
+    def test_uncommitted_media_are_only_runtime_declared_files(self):
+        checkout = self.data["meta"]["checkout"]
+        tracked = set(catalog.tracked_files(ROOT))
+        assets = {a["id"]: a for a in self.data["assets"]}
+        for path in checkout["uncommittedMedia"]:
+            self.assertNotIn(path, tracked)
+            self.assertTrue((ROOT / path).is_file())
+            self.assertEqual("não commitado", assets[path]["checkoutState"])
+        # Os CGs do checkout batem com os manifestos de produção, fonte independente.
+        manifest_paths = set()
+        for name in ("saude.json", "startup-corporativo.json", "joice.json"):
+            manifest = ROOT / "docs/arte/cgs-gerados" / name
+            if manifest.is_file():
+                manifest_paths.update("game/" + a["path"].split("game/", 1)[-1]
+                                      for a in json.loads(manifest.read_text(encoding="utf-8-sig"))["assets"])
+        in_data = {a for a in assets if a.startswith("game/images/cgs/")}
+        if manifest_paths:
+            self.assertEqual(manifest_paths, in_data)
+        self.assertTrue(all(not p.startswith("game/tests/") for p in checkout["uncommittedSources"]))
+        self.assertIn("sourceRevisionMeaning", checkout)
 
     def test_references_and_aliases_point_to_existing_sources(self):
         assets = {a["id"]: a for a in self.data["assets"]}
@@ -164,6 +221,39 @@ class IsolatedSourceTests(unittest.TestCase):
 
     def command(self, *args):
         return subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True)
+
+    def test_init_priority_decides_which_assignment_wins(self):
+        sources = {
+            "game/data/a.rpy": "init 5 python:\n    PESSOAS = {'helena': 1}\n",
+            "game/logic/z.rpy": "init python:\n    PESSOAS = {}\n    MESMA = 1\n",
+            "game/logic/zz.rpy": "init python:\n    MESMA = 2\n",
+        }
+        names, evidence = catalog.declarations(sources)
+        self.assertEqual({"helena": 1}, names["PESSOAS"])
+        self.assertEqual("game/data/a.rpy", evidence["PESSOAS"]["path"])
+        self.assertEqual(2, names["MESMA"])
+
+    def test_uncommitted_media_enter_only_with_exact_runtime_declaration(self):
+        image = (self.repo / "game/images/a.png").read_bytes()
+        (self.repo / "game/images/cgs").mkdir(parents=True)
+        for name in ("t1", "solto"):
+            (self.repo / "game/images/cgs" / (name + ".png")).write_bytes(image)
+        (self.repo / "game/data").mkdir(parents=True)
+        (self.repo / "game/data/cgs.rpy").write_text(
+            'init python:\n    CGS = {"t1": {}}\n    for _c in CGS:\n        CGS[_c]["arquivo"] = "images/cgs/%s.png" % _c\n',
+            encoding="utf-8")
+        (self.repo / "game/tests").mkdir(parents=True)
+        (self.repo / "game/tests/teste.rpy").write_text('init python:\n    CGS = {"solto": {}}\n', encoding="utf-8")
+        data = catalog.build_data(self.repo)
+        paths = {a["path"]: a for a in data["assets"]}
+        self.assertIn("game/images/cgs/t1.png", paths)
+        self.assertNotIn("game/images/cgs/solto.png", paths)
+        self.assertEqual("não commitado", paths["game/images/cgs/t1.png"]["checkoutState"])
+        self.assertEqual("commitado", paths["game/images/a.png"]["checkoutState"])
+        self.assertEqual(["game/data/cgs.rpy"], data["meta"]["checkout"]["uncommittedSources"])
+        # Sem o padrão literal na fonte, nada do checkout entra por adivinhação.
+        (self.repo / "game/data/cgs.rpy").write_text('init python:\n    CGS = {"t1": {}}\n', encoding="utf-8")
+        self.assertNotIn("game/images/cgs/t1.png", {a["path"] for a in catalog.build_data(self.repo)["assets"]})
 
     def test_check_detects_stale_source_media_and_new_tracked_media(self):
         original = {p: (self.repo / p).read_bytes() for p in catalog.HISTORICAL}

@@ -3,7 +3,9 @@ label favor_historia_mostra(etapa="preparar"):
     $ favor_historia_pessoa("helena", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}Uma caixa de bases de papelão não cabe embaixo da mesa. [NOME_FAVOR_HELENA] tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
+        $ favor_historia_pessoa("helena", "positive")
         favor_helena "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
+        $ favor_historia_pessoa("helena", "neutral")
         favor_helena "Semana que vem, na Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem."
         call favor_historia_convite("mostra")
         if not _return:
@@ -27,7 +29,9 @@ label favor_historia_mostra(etapa="preparar"):
             favor_helena "Achei que fosse etiqueta de preço. Conta logo o que está sendo emprestado."
         else:
             favor_helena "Duas pessoas conseguiram. Duas de quantas? Pode ser uma pergunta para deixar aqui."
+        $ favor_historia_pessoa("helena", "thinking")
         favor_helena "E quem fez essa parte com você?"
+        $ favor_historia_pessoa("helena", "neutral")
         "{i}O exemplo é do grupo da optativa. Você ainda não confirmou nomes individuais para a exposição.{/i}"
         menu (tipo="conversa"):
             "Usar crédito coletivo e identificar minha montagem":
@@ -65,7 +69,9 @@ label favor_historia_mostra(etapa="preparar"):
         call favor_historia_presente("mostra", "cartoes_mostra", _("Helena devolve os três cartões que vocês realmente usaram. Você quer guardar?"))
         call favor_historia_presente("mostra", "passe_colaborador", _("Ela oferece um passe de colaborador desta edição. Uma visita aos bastidores ainda precisa de horário e vaga."))
     elif etapa == "retorno":
+        $ favor_historia_pessoa("helena", "retorno_thinking")
         favor_helena "Trouxe a pergunta que sobrou. Quer conversar ou guardar?"
+        $ favor_historia_pessoa("helena", "retorno_neutral")
         menu (tipo="conversa"):
             "Perguntar onde seria registrada a devolução em outra sala":
                 favor_helena "Eu ia dizer ‘na nossa ficha’. Mas a outra sala tem outra ficha. Primeiro precisamos ouvir quem recebe."
@@ -73,12 +79,14 @@ label favor_historia_mostra(etapa="preparar"):
             "Guardar como pergunta em aberto":
                 favor_helena "Então fica como pergunta. Não vou escrever ‘resolvido’ por cima."
                 $ favor_escolher("mostra", "retorno_pergunta", "guardada")
+        $ favor_historia_pessoa("helena", "retorno_positive")
         if favor_historia_valor("mostra", "formato") == "seta":
             favor_helena "A seta gigante aparece na foto do mural. Ocupa quase tanto espaço quanto a caixa."
         elif favor_historia_valor("mostra", "formato") == "mesa":
             favor_helena "Na foto, dá para ver o semicírculo que vocês fizeram em volta da mesa."
         else:
             favor_helena "Na foto ficaram nossos dois lugares de fala e os cartões entre eles."
+        $ favor_historia_pessoa("helena", "retorno_neutral")
         call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))
         $ favor_retornar("mostra", "retorno")
     elif etapa == "continuidade":

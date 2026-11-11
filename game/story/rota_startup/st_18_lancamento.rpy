@@ -237,10 +237,12 @@ label st_18_lancamento:
     show st_estudante neutral at center_zoom
     with dissolve
 
+    $ cg_mostrar("u5")
     st_estudante "Oi. Eu sou a Bia, faço Engenharia Ambiental e sou bolsista."
     st_estudante "Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias."
     st_estudante "Semana passada lancei o bandejão, R$ 4,50, dentro do túnel. Apareceu uma vez só. E quando lancei errado, consegui apagar."
     st_estudante "Tipo assim: eu só quero saber quanto sobra até a bolsa cair. Agora eu sei."
+    $ cg_retirar()
     window hide
     call screen projeto_painel("startup", em_cena=True, publicar=True)
     window auto

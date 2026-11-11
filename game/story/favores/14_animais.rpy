@@ -1,10 +1,30 @@
+# O corpo da história está em favor_historia_animais_cena. Este envelope garante a limpeza da cena (sprites
+# de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
+# história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_historia_animais(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_animais_cena(etapa) from _favor_historia_animais_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_animais_cena(etapa="preparar"):
     $ set_available("all")
     $ favor_historia_pessoa("bento", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
+    # Pingo no chão, à esquerda de Bento, na pose da ação real e em escala de cão ao lado de uma pessoa.
+    if etapa in ("preparar", "retorno"):
+        show favor_animal pingo_deitado at favor_chao(480, 700, 0.20)
+    elif etapa == "continuidade":
+        show favor_animal pingo_sentado at favor_chao(790, 688, 0.12)
     if etapa == "preparar":
         "{i}No plantão do Pátio Animal, Bento endireita os folhetos. Pingo, seu cão caramelo, dorme fora da passagem. Uma orelha se mexe quando a cadeira range.{/i}"
+        $ favor_historia_pessoa("bento", "positive")
         favor_bento "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também."
+        $ favor_historia_pessoa("bento", "neutral")
+        $ favor_historia_pessoa("bento", "thinking")
         favor_bento "Na foto é Jujuba, acolhida por alguém da equipe enquanto procuram um próximo lar. A foto parece lamber a tela; meu texto parece dar bronca."
+        $ favor_historia_pessoa("bento", "neutral")
         favor_bento "Me ajuda quarenta e cinco minutos? Queria dar vontade de conhecer e de perguntar."
         call favor_historia_convite("animais")
         if not _return:
@@ -51,13 +71,17 @@ label favor_historia_animais(etapa="preparar"):
             favor_bento "Perguntaram como a Jujuba começa uma brincadeira. Conversamos sobre o tempo dela antes de falar em visita."
         else:
             favor_bento "Alguém perguntou como funciona conhecer a Jujuba. Ainda pensa no horário. Combinamos conversar de novo, não uma chegada surpresa."
+        $ favor_historia_pessoa("bento", "retorno_thinking")
         favor_bento "A pergunta sobre outros animais continua. Não vou preencher só para o cartaz parecer pronto."
+        $ favor_historia_pessoa("bento", "retorno_neutral")
         if favor_historia_valor("animais", "pingo") == "foto_autorizada":
             favor_bento "A foto ficou a cara da despedida. Ele dormiu até eu guardar os folhetos."
         else:
             favor_bento "Pingo dormiu enquanto guardava tudo. A pausa venceu."
         "{i}Bento deixa os papéis que insistem em abrir e puxa uma cadeira.{/i}"
+        $ favor_historia_pessoa("bento", "retorno_positive")
         favor_bento "Hoje quem precisava aprender a sentar um pouco era eu."
+        $ favor_historia_pessoa("bento", "retorno_neutral")
         $ favor_retornar("animais", "retorno")
         $ favor_concluir("animais", "apresentacao_e_devolutiva")
         call favor_historia_presente("animais", "bento_caderno_campo", _("Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas."))
@@ -75,6 +99,12 @@ label favor_historia_animais(etapa="preparar"):
             "Preferir conversar no banco":
                 favor_bento "Também cabe. A volta com ele faço depois; não vou registrar passeio seu por ter vindo conversar."
                 $ favor_escolher("animais", "passeio", "banco")
+        # O passeio só aparece se aconteceu: ao escolher o banco, Pingo fica descansando. Na entrada ele fica no
+        # patamar diante da porta, onde o chão é real (nunca sobre o gradil, a mureta ou o portão), menor por estar mais longe.
+        if favor_historia_valor("animais", "passeio") != "banco":
+            show favor_animal pingo_guia at favor_chao(790, 688, 0.15)
+        else:
+            show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)
         if favor_historia_valor("animais", "passeio") != "banco":
             favor_bento "Acho que o passeio dele tem capítulos. Sempre relê esse canto."
             if favor_historia_valor("animais", "presente_bento_caderno_campo"):

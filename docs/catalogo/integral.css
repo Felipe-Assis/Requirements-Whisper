@@ -22,3 +22,9 @@ dialog{border:1px solid var(--line);border-radius:6px;width:min(1100px,94vw);max
 @media(max-width:1100px){#joice-wardrobes{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson-grid{grid-template-columns:1fr}}
 @media(max-width:760px){#joice-wardrobes{grid-template-columns:repeat(2,minmax(0,1fr))}#joice-homes{grid-template-columns:1fr}.brand-icon{width:42px;height:42px}.wordmark{gap:10px}#edition-iteration{max-width:290px}}
 .joice-quick-links a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white)}.joice-quick-links a:hover{background:var(--paper)}
+
+/* Miniaturas da seção de gestos por roupa */
+.gestos-thumbs{display:flex;flex-wrap:wrap;gap:4px}.gestos-thumbs img{width:44px;height:66px;object-fit:contain;background:#e7eee9;border:1px solid var(--line)}
+
+/* Caminhos longos da lista de documentos não podem alargar a página no celular. */
+#repo-docs a{overflow-wrap:anywhere}

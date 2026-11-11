@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "status": "Três gestos extras gerados e verificados em QA; não integrados.",
+  "scope": "Completa somente os looks inativos casual_preto e praia. Não ativa figurinos no fluxo narrativo nem altera scripts ou HTML.",
+  "assets": [
+    {
+      "id": "joice_casual_preto_positive",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/evolucao/figurinos/joice_casual_preto_positive.png",
+      "prompt": "Use case: identity-preserve. Asset type: ONE full-body standing transparent PNG character sprite for actual Ren'Py visual novel, portrait2:3 target1024x1536, head-to-toe adult figure centered with margins ~20px all around; entire hair, both hands, both FEET AND SHOES INCLUDED, no crop. First image is EXACT OUTFIT/Hair/Body anchor; second and third are current Joice identity/face references ONLY. Preserve JOICE'S same adult age, exact face/eyebrows/brown eyes/warm brown skin, approved adult CURVY body/proportions ~7.5heads, long voluminous COOL BLACK CURLS (never brown/auburn/highlightorange). Do NOT slim, change curves, enlarge head or make chibi. Exact same outfit pieces/material/colors/details as FIRST image; never copy campus jacket/book or change look due identity refs. Actual hand-drawn VN dark pencil contour, restrained texture and one soft shadowtone; not photoreal/3D. Real clean alpha0 background, no glow/halo, fakecheckerboard, floor, cast shadow, border, words/logos/watermarks. One sprite only, no duplicate poses/sheet. Primary request: SAME woman in EXACT casual black outfit from image1: black asymmetric sleeveless short dress with diagonal neckline and pleated short skirt, integrated black choker/collar detail, black ankle-strap lowblockheel sandals, silver hoop earrings. Keep dress hem at EXACT same proportionate thigh position, same neckline and shoes, NO necklace added. NEW DISTINCT POSITIVE INVITING BODY GESTURE: one arm bent and extended to side with PALM OPEN UP in welcoming invitation, fingers anatomically clear; other arm relaxed near side rather than both hands unchanged onhip. Weight comfortable on one leg, head gently tilted, OPEN LAUGH with eyes partly smiling closed as actual Joice positive. Newbodygesture not just changing mouth. Preserve base long black curls and adultcurves. Nothing held.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/joice/casual-preto.png",
+          "role": "âncora exata de figurino e proporções",
+          "sha256": "9b0f3a59585de298813cb449520511782abecef0b6b65f929e7561ca73c31826"
+        },
+        {
+          "path": "game/images/characters/joice/campus_neutral.png",
+          "role": "identidade atual de Joice",
+          "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb"
+        },
+        {
+          "path": "game/images/characters/joice/portrait.png",
+          "role": "identidade atual de Joice",
+          "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-ee04cc46-e678-44d6-a7b2-4cf3dbacf05d.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": true,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Comparado à âncora original lado a lado no navegador em branco, cinza e preto. Figurino, cabelo preto, rosto e curvas preservados; gesto corporal distinto; mãos e pés completos, sem halo visível. Amax254 é nativo; pixels residuais de alpha baixo não cortam a silhueta. Gerado, não integrado."
+      },
+      "generated_source_sha256": "c9148080b0a190f56d72b20707b7d167b8cd38a18f7938c837445b5d05ea6fb0",
+      "output_sha256": "c9148080b0a190f56d72b20707b7d167b8cd38a18f7938c837445b5d05ea6fb0",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        59,
+        1,
+        1000,
+        1527
+      ],
+      "visible_alpha_bbox": [
+        224,
+        11,
+        910,
+        1525
+      ]
+    },
+    {
+      "id": "joice_praia_positive",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/evolucao/figurinos/joice_praia_positive.png",
+      "prompt": "Use case: identity-preserve. Asset type: ONE full-body standing transparent PNG character sprite for actual Ren'Py visual novel, portrait2:3 target1024x1536, head-to-toe adult figure centered with margins ~20px all around; entire hair, both hands, both FEET AND SHOES INCLUDED, no crop. First image is EXACT OUTFIT/Hair/Body anchor; second and third are current Joice identity/face references ONLY. Preserve JOICE'S same adult age, exact face/eyebrows/brown eyes/warm brown skin, approved adult CURVY body/proportions ~7.5heads, long voluminous COOL BLACK CURLS (never brown/auburn/highlightorange). Do NOT slim, change curves, enlarge head or make chibi. Exact same outfit pieces/material/colors/details as FIRST image; never copy campus jacket/book or change look due identity refs. Actual hand-drawn VN dark pencil contour, restrained texture and one soft shadowtone; not photoreal/3D. Real clean alpha0 background, no glow/halo, fakecheckerboard, floor, cast shadow, border, words/logos/watermarks. One sprite only, no duplicate poses/sheet. Primary request: EXACT beach-walk outfit from image1, unchanged: LOOSE OPEN BLUE-AND-WHITE VERTICAL STRIPED BUTTON SHIRT, collar/pocket/whitebuttons/rolledsleeves, black tanktop under it, off-white cuffed tailored SHORTS with tanbutton/beltloops, blue-strap tan FLIP-FLOPS, layered small beadnecklace and turquoiseheart, GOLD-FRAME SUNGLASSES RESTING ON HAIR (not on face). NEW POSITIVE GESTURE: one hand lifted in a small friendly OPEN-HAND WAVE at shoulder height, other arm relaxed, weight shifted to OPPOSITE leg versus anchor, natural joyful openlaugh/smilingeyes. Hands/shoulders/weight visibly different from base hand-onwaist pose. Same longcoolblackcurls/curves/face. No bikini, new accessories or held props, no actualbeachbackground.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/joice/praia.png",
+          "role": "âncora exata de figurino e proporções",
+          "sha256": "63d4597a8b8eddfa7aaff241d87c2e8342f573fb2d23e02b4e3e074bcb918b0a"
+        },
+        {
+          "path": "game/images/characters/joice/campus_neutral.png",
+          "role": "identidade atual de Joice",
+          "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb"
+        },
+        {
+          "path": "game/images/characters/joice/portrait.png",
+          "role": "identidade atual de Joice",
+          "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-7ec317f6-35c5-4434-a694-c3c04600e826.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": true,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Comparado à âncora original lado a lado no navegador em branco, cinza e preto. Figurino, cabelo preto, rosto e curvas preservados; gesto corporal distinto; mãos e pés completos, sem halo visível. Amax254 é nativo; pixels residuais de alpha baixo não cortam a silhueta. Gerado, não integrado."
+      },
+      "generated_source_sha256": "b9c5fd02fab88bf86261526df513249c0bd2027dc827958e63624282e49c70e9",
+      "output_sha256": "b9c5fd02fab88bf86261526df513249c0bd2027dc827958e63624282e49c70e9",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        27,
+        2,
+        1010,
+        1536
+      ],
+      "visible_alpha_bbox": [
+        226,
+        12,
+        766,
+        1524
+      ]
+    },
+    {
+      "id": "joice_praia_thinking",
+      "status": "gerado",
+      "integrado": false,
+      "path": "game/images/evolucao/figurinos/joice_praia_thinking.png",
+      "prompt": "Use case: identity-preserve. Asset type: ONE full-body standing transparent PNG character sprite for actual Ren'Py visual novel, portrait2:3 target1024x1536, head-to-toe adult figure centered with margins ~20px all around; entire hair, both hands, both FEET AND SHOES INCLUDED, no crop. First image is EXACT OUTFIT/Hair/Body anchor; second and third are current Joice identity/face references ONLY. Preserve JOICE'S same adult age, exact face/eyebrows/brown eyes/warm brown skin, approved adult CURVY body/proportions ~7.5heads, long voluminous COOL BLACK CURLS (never brown/auburn/highlightorange). Do NOT slim, change curves, enlarge head or make chibi. Exact same outfit pieces/material/colors/details as FIRST image; never copy campus jacket/book or change look due identity refs. Actual hand-drawn VN dark pencil contour, restrained texture and one soft shadowtone; not photoreal/3D. Real clean alpha0 background, no glow/halo, fakecheckerboard, floor, cast shadow, border, words/logos/watermarks. One sprite only, no duplicate poses/sheet. Primary request: EXACT SAME beach-walk outfit from image1, unchanged: loose OPEN BLUE/WHITE VERTICAL STRIPED SHIRT with collar/pocket/whitebuttons/rolledsleeves, blacktanktop, off-white cuffed tailoredSHORTS/tanbutton/beltloops, blue-strap tanFLIP-FLOPS, layeredbeads/turquoiseheartnecklace, GOLD-FRAME SUNGLASSES STAY ON TOP OF HAIR. NEW THINKING POSE: one hand gently at CHIN, that elbow loosely supported by other hand/forearm across waist, quiet reflective sideways gaze as if observing waterfront OFF FRAME, eyebrow lightly knitted, mouth relaxed closed. Real pause, not anger or exaggerated worry; bodygesture distinct from base and wavepose. Same identity/curvyadultbody/longcoolBLACKcurls; no new clothing/objects/setting. All anatomy/feet included.",
+      "inputs": [
+        {
+          "path": "docs/arte/sidequests/joice/praia.png",
+          "role": "âncora exata de figurino e proporções",
+          "sha256": "63d4597a8b8eddfa7aaff241d87c2e8342f573fb2d23e02b4e3e074bcb918b0a"
+        },
+        {
+          "path": "game/images/characters/joice/campus_neutral.png",
+          "role": "identidade atual de Joice",
+          "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb"
+        },
+        {
+          "path": "game/images/characters/joice/portrait.png",
+          "role": "identidade atual de Joice",
+          "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3"
+        }
+      ],
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1ca30-c366-7ab0-aaa8-ffa154f42954\\exec-6f11cabd-00ba-4814-8956-a13f74f90c22.png",
+      "tool": "Codex built-in image_gen",
+      "transparent_background": true,
+      "review": {
+        "status": "verificado_em_qa",
+        "observacao": "Comparado à âncora original lado a lado no navegador em branco, cinza e preto. Figurino, cabelo preto, rosto e curvas preservados; gesto corporal distinto; mãos e pés completos, sem halo visível. Amax254 é nativo; pixels residuais de alpha baixo não cortam a silhueta. Gerado, não integrado."
+      },
+      "generated_source_sha256": "0e75795e44ceb34caa01eb55a24f535c6dae156b247bfa83322c0adbac98aff8",
+      "output_sha256": "0e75795e44ceb34caa01eb55a24f535c6dae156b247bfa83322c0adbac98aff8",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1004,
+        1527
+      ],
+      "visible_alpha_bbox": [
+        228,
+        9,
+        704,
+        1522
+      ]
+    }
+  ],
+  "qa": {
+    "method": "Composição real em navegador Edge sobre branco, cinza e preto, com as âncoras originais e os três novos gestos lado a lado.",
+    "paths": [
+      "docs/arte/qa/joice-gestos-extras-branco.png",
+      "docs/arte/qa/joice-gestos-extras-cinza.png",
+      "docs/arte/qa/joice-gestos-extras-preto.png"
+    ]
+  },
+  "validation": {
+    "errors": [],
+    "assets": 3,
+    "native_bytes_preserved": true,
+    "references_preserved": true,
+    "qa_browser_backgrounds": [
+      "white",
+      "gray",
+      "black"
+    ],
+    "qa_review": "passou"
+  }
+}
