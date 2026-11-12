@@ -3,7 +3,7 @@
   "tool": "image_gen built-in",
   "status": "Arte inspecionada; integracao e QA no motor pendentes",
   "alignment": "ctx_025ed6959295 / msg_d6aad24bd8d2 confirmou sete caminhos e janelas noturnas antes da geracao",
-  "original": "originais/refeitorios/refeitorio_tarde.png",
+  "original": "_deprecated/originais/refeitorios/refeitorio_tarde.png",
   "assets": [
     {
       "path": "game/images/bg/refeitorio_tarde.png",
@@ -97,19 +97,19 @@
   ],
   "preserved": [
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/bandejao-estudo.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/bandejao-estudo.png",
       "sha256": "0a29ea6196f877bf9c136bc3ecedb6de30d5992a38d57704a35b33b76dce399b"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/copa-estudo.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/copa-estudo.png",
       "sha256": "294d4ad1cb5d285b2d774ee73de72e0c5cd67173dad9aa56b6b80e0f760f9a65"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/polo-estudo.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/polo-estudo.png",
       "sha256": "c5cfb7492fb842c59979be1db7d3864fafed9bb658ed654852c62d07752e8850"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
       "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b"
     }
   ],

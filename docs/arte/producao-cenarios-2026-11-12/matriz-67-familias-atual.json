@@ -450,12 +450,12 @@
       "risk": "Alias central_atendimento aponta ao farol novo, não a estes arquivos.",
       "files": [
         {
-          "path": "game/images/bg/central_atendimento_manha.png",
+          "path": "game/images/_deprecated/bg/central_atendimento_manha.png",
           "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
           "consumers": []
         },
         {
-          "path": "game/images/bg/central_atendimento_tarde.png",
+          "path": "game/images/_deprecated/bg/central_atendimento_tarde.png",
           "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
           "consumers": []
         }
@@ -1052,7 +1052,7 @@
       "risk": "Evento e língua da faixa não devem ser transplantados para Compasso.",
       "files": [
         {
-          "path": "game/images/bg/escritorio_festa.png",
+          "path": "game/images/_deprecated/bg/escritorio_festa.png",
           "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
           "consumers": []
         }
@@ -1380,7 +1380,7 @@
       "risk": "Não restaurar bagunça clínica como decoração do cenário atual.",
       "files": [
         {
-          "path": "game/images/bg/escritorio_medica.png",
+          "path": "game/images/_deprecated/bg/escritorio_medica.png",
           "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
           "consumers": []
         }
@@ -1450,12 +1450,12 @@
       "risk": "Não duplicar objetos móveis do inventário.",
       "files": [
         {
-          "path": "game/images/bg/quarto_manha.png",
+          "path": "game/images/_deprecated/bg/quarto_manha.png",
           "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
           "consumers": []
         },
         {
-          "path": "game/images/bg/quarto_noite.png",
+          "path": "game/images/_deprecated/bg/quarto_noite.png",
           "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
           "consumers": []
         }
@@ -2343,7 +2343,7 @@
       "risk": "Letreiro nomeia destino específico e não cabe em toda viagem.",
       "files": [
         {
-          "path": "game/images/bg/transito_dia.png",
+          "path": "game/images/_deprecated/bg/transito_dia.png",
           "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
           "consumers": []
         }

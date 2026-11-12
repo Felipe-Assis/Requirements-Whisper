@@ -24,23 +24,23 @@
               ],
     "originals":  [
                       {
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
                           "sha256":  "F6E5E83CCD4DCAF6DA06D0636071DBE3F7CE856F418372DE96596FB60540DA7E"
                       },
                       {
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
                           "sha256":  "FCBEC3927FF2A5E8F77AFA61910414A64D415A7E2C2BFD48A5DFE22049930E45"
                       },
                       {
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
                           "sha256":  "3871134FCC9AD60B5E27F844BE82B03D9FF2AD0AE2870BF9E15085275581DF8D"
                       },
                       {
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
                           "sha256":  "F1A175085CB334ED0E4336B8AE6207E5D2B60E454064BDD67DFCF7B70C1C0EBF"
                       },
                       {
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
                           "sha256":  "8A59463D05BA5AAA64D7DC0C64626CD411EEE7483F445CB0F20E053E65259983"
                       }
                   ],
@@ -75,7 +75,7 @@
                     {
                         "path":  "game/images/bg/escritorio_interior_tarde.png",
                         "refs":  [
-                                     "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                                     "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
                                      "game/images/favores/bg/academia_recepcao_manha.png",
                                      "game/images/bg/empresa_exterior_manha.png"
                                  ],
@@ -87,7 +87,7 @@
                         "height":  1024,
                         "references":  [
                                            {
-                                               "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                                               "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
                                                "sha256":  "FCBEC3927FF2A5E8F77AFA61910414A64D415A7E2C2BFD48A5DFE22049930E45"
                                            },
                                            {

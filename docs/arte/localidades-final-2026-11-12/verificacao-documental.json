@@ -1,0 +1,41 @@
+{
+  "inventory": 754,
+  "current": 747,
+  "archived_game": 7,
+  "reserve_unproven": 99,
+  "links": 2868,
+  "moves_integrity": 83,
+  "classification_regressions": 3,
+  "full_catalog_unit_tests": 32,
+  "deterministic_outputs": 4,
+  "runtime_selective_paths": 145,
+  "browser": {
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "places": 19,
+    "cineclube_files": 30,
+    "load_more": [
+      24,
+      30
+    ],
+    "empty_and_clear": true,
+    "lightbox_original": true,
+    "escape_focus_restore": true,
+    "horizontal_overflow": false,
+    "broken_src_in_sample": [],
+    "history_redirect": true
+  },
+  "limits": [
+    "Static consumer mapping is not full campaign execution",
+    "No artistic listening; dummy audio",
+    "Premium scoped audit has three event-listener false positives; browser actions exercised"
+  ]
+}

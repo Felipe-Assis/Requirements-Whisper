@@ -10,7 +10,7 @@
   "sha256": "DDE8F3D85129E317FAA45946052360B8955C10B8507797E9FEFAC14A00241F29",
   "base": "game/images/bg/copa_casarao_tarde.png",
   "base_sha256": "9802EE5D7864A0B6D81695CEAB71D158D432DC08A432489F8721FD6339F737C6",
-  "backup": "docs/arte/producao-cenarios-2026-11-12/copa-casarao-almoco-originais/copa_casarao_tarde.png",
+  "backup": "docs/arte/producao-cenarios-2026-11-12/_deprecated/copa-casarao-almoco-originais/copa_casarao_tarde.png",
   "inspected": [
     "Base final via view_image",
     "evidencias-audio-contextos/copa_startup_False.png via view_image",

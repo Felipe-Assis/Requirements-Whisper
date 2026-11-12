@@ -7,6 +7,7 @@ image bg favor_academia_estudio = Transform("images/favores/bg/academia_estudio.
 image bg favor_academia_recepcao_manha = Transform("images/favores/bg/academia_recepcao_manha.png", xysize=(1920, 1080), fit="cover")
 image bg favor_academia_recepcao_tarde = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_aterro_abrigo = Transform("images/favores/bg/aterro_abrigo.png", xysize=(1920, 1080), fit="cover")
+image bg favor_aterro_abrigo_exposicao = Transform("images/favores/bg/aterro_abrigo_exposicao.png", xysize=(1920, 1080), fit="cover")
 image bg favor_cine_foyer = bg_cobrir("images/favores/bg/cine_foyer_tarde.png")
 image bg favor_cine_sala_acesa = bg_cobrir("images/favores/bg/cine_sala_acesa.png")
 image bg favor_cine_sala_escura = bg_cobrir("images/favores/bg/cine_sala_escura.png")

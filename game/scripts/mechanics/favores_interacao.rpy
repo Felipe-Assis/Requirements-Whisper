@@ -136,10 +136,13 @@ screen favor_explorar(sala):
     $ objetos = favor_objetos_visiveis(sala)
     $ tam = 32 if texto_maior_ativo() else 27
     $ painel_x, painel_y, painel_w, painel_h = FAVORES_OBJETOS_PAINEL.get(sala, (1260, 150, 620, 760))
+    if sala == "favor_cine_foyer":
+        $ painel_x, painel_y, painel_w, painel_h = (40, 180, 300, 720)
     key "game_menu" action Return()
     key "K_BACKSPACE" action Return()
 
     add im_bg_disp(im_poi_bg(sala, im_semana_atual))
+    use localidade_camadas_visita(sala)
     add Solid("#07131b18")
     frame:
         background Solid("#101820eb")

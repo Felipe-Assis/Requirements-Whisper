@@ -51,7 +51,7 @@ Aceite desta frente: inspeção visual das oito imagens produzidas e comparaçã
 
 ## Preservação e proveniência
 
-O ônibus anterior foi copiado antes da substituição para `originais-transicoes/transicao_onibus.png`, com SHA-256 `1867CA98B46A9A1512D7B3512DDF3B82432B9AED6538A7BFFC33B3EC6A1DC6A8`. As outras cinco bases permanecem nos caminhos originais com bytes mantidos. A primeira referência do prompt do ônibus aponta para o caminho ativo de então; seu insumo histórico é a cópia preservada, não a nova âncora. Dia/noite do ônibus derivam da nova âncora `AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9`.
+O ônibus anterior foi copiado antes da substituição para `_deprecated/originais-transicoes/transicao_onibus.png`, com SHA-256 `1867CA98B46A9A1512D7B3512DDF3B82432B9AED6538A7BFFC33B3EC6A1DC6A8`. As outras cinco bases permanecem nos caminhos originais com bytes mantidos. A primeira referência do prompt do ônibus aponta para o caminho ativo de então; seu insumo histórico é a cópia preservada, não a nova âncora. Dia/noite do ônibus derivam da nova âncora `AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9`.
 
 Origem anterior das bases: acervo preexistente do projeto; autor/modelo/data original não foram inferidos. Saídas novas: ferramenta built-in nesta sessão, fontes nativas listadas no JSON. Arquivos do gerador no diretório gerenciado do Codex foram mantidos por orientação da ferramenta; todas as entregas estão copiadas no repositório. A remoção da pasta temporária vazia `X:\dev-tmp\requirements-whisper\transicoes` foi bloqueada pela política da ferramenta; fica para limpeza pelo coordenador. Sem Docker ou dependências instaladas.
 

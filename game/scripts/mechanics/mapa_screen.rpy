@@ -697,7 +697,7 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
                         action Return(("visitar", sala["id"]))
                         sensitive im_visita_disponivel(sala["id"], im_semana_atual)
                 if not sala["gente"]:
-                    text _("Ninguém agora.") style "nb_dica" size 18
+                    text (_("Celina confere o programa no foyer.") if sala["id"] == "favor_cine_foyer" else _("Visitantes observam a exposição; sem conversa disponível agora.") if sala["id"] == "favor_aterro" and "exposicao" in (sala["bg"] or "") else _("Ninguém agora.")) style "nb_dica" size 18
                 for p in sala["gente"]:
                     hbox:
                         spacing 12

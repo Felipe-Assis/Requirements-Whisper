@@ -1,0 +1,553 @@
+{
+  "moves": [
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "sha256": "ceb2536daad2a0da188337b70af79335a4f1d50e60472b404c3d668ac7d8453a",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "sha256": "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "sha256": "a7e5b9333b7e4f9fc23e2730266449184b807c0586c7c97339702842b3a9ceec",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_noite.png",
+      "sha256": "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_tarde.png",
+      "sha256": "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "sha256": "d92a0b857f6dc502b9368b914107c7bb8ede75afbc782ebe366b5d7da2bed916",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "sha256": "930e39c4a683feec2e37572997bfc87e5bf137f8ca84b13e063f3ef8bdc5bbaa",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c1.png",
+      "sha256": "74629f5ded3e8fbbb1a93e6bbc42f8d8ebff6bca68b73f39d458fd2685974b30",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c2.png",
+      "sha256": "17485e3ac6a52dfe4e7bb1d21a397d2e6ac9c8c096311bd54c8e02a214a42d88",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c3.png",
+      "sha256": "42125d91fcf10dd656fd966988ba9e4ec5c3b07a4d086a00ed364d0c9d23ac62",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s1.png",
+      "sha256": "a09123d105b444b8b3355189371b91f42fd45e6492a5238bd081b057e7f86a65",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+      "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4.png",
+      "sha256": "9019b07d046376f83b2b908e31850a76b04b233303b6e647f09593d8f0cd8a1e",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/copa-casarao-almoco-originais/copa_casarao_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/copa-casarao-almoco-originais/copa_casarao_tarde.png",
+      "sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
+      "sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
+      "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
+      "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
+      "sha256": "eb7603bc1101fa54cde581bca73fa0393d2aa509217c1bcbbf08d97721eb9633",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "sha256": "c1902fe0e7511dfe015b34b25a8267a7f13c2a348aadc269c084b2e9b65d5a44",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "sha256": "03706ba6d5d00c8451b762bd2760902a15ecb1935f0b548ba064a90810bb95ab",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "sha256": "653a5904d78a13dae91d81215e694fdbdb540d205d208209745571d311f4cab1",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "sha256": "0ff66f912454c7ff3fe4dc63467456efa45a3e52b93c2d9d6eb8e6fbc97c4b39",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "sha256": "b59787302af97f5a6e124ac32e1cc18d68156f22eb6939692ec4cebfa930340a",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "sha256": "37f8b29460dec0f1b478611338946362d8aa5a9dde1880c47bf0e6fbc2ad7f59",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "sha256": "468ceefb62496d1b9ee8c98e0a58a7de1932d84ad2df65efc72dcbc8de9bc8c3",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "sha256": "4121a77087708b8c57d59d8164167bbf2dab64ef5fb29c2d13a1149601aa5466",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "sha256": "195ae99ab1e47c216ec68538d826de8fb3e789b3cf51b79581bf96efa22562c1",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "sha256": "49c00c029dee57cb875a318facb9170d53c763dc5328a2580174a72ddff8bb3b",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "sha256": "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "sha256": "92fd376c9f6cc8ea3491d35ba0c6c28ff06c6005a54955d44e0188a50caeb528",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "sha256": "68cb71411c4408f2e95ff3636daacf5ad0f14d24c22842f4aedee1ff533e8a15",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "sha256": "c1d82352d253aef7e4755c3eaed0f99b5f8228cb6aacea01a116c2dfa3ea7fea",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "sha256": "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "sha256": "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
+      "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
+      "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
+      "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
+      "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
+      "sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
+      "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png",
+      "sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
+      "sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/bandejao-estudo.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/bandejao-estudo.png",
+      "sha256": "0a29ea6196f877bf9c136bc3ecedb6de30d5992a38d57704a35b33b76dce399b",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/copa-estudo.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/copa-estudo.png",
+      "sha256": "294d4ad1cb5d285b2d774ee73de72e0c5cd67173dad9aa56b6b80e0f760f9a65",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/polo-estudo.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/polo-estudo.png",
+      "sha256": "c5cfb7492fb842c59979be1db7d3864fafed9bb658ed654852c62d07752e8850",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
+      "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/j2_cafe.png",
+      "sha256": "642331c63b9ff2d6eb20eb78e6e21bb5434a56588847151ea49fa05ce9be412e",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/u2.png",
+      "sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_manha.png",
+      "sha256": "0b18ac4ee99c935d8a7e8e161f2192699b09baff6009345f8ebd9ac0ddacfe0a",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_noite.png",
+      "sha256": "5bb4c0af0c68ab072dd3ceabe8aebf4b84abd1a6cda73d08d37e2e4b0d0ac029",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_tarde.png",
+      "sha256": "25a0777509518a4814817a7e151cc3056266eb776d87abff94251b6dcd720817",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/transito_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/transito_manha.png",
+      "sha256": "7baa42c5e9d2b381b399c124aeebab9862ff94e25abfef9e6a6f7d48d6041c03",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
+      "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
+      "sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
+      "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
+      "sha256": "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
+      "sha256": "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
+      "sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "sha256": "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
+      "sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
+      "sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
+      "sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
+      "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
+      "sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
+      "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
+      "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
+      "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "sha256": "d16bece0dd4913ff6734cc9d8f1f7655264b6612221734140a41db80e6e9788e",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_torre_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_torre_tarde.png",
+      "sha256": "3c87f80df83b13b041df771d46fa750922035aedc4060d1ffacd7afb5d97f004",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_manha.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_manha.png",
+      "sha256": "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_tarde.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_tarde.png",
+      "sha256": "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/praca_feira.png",
+      "to": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/praca_feira.png",
+      "sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
+      "reason": "Original preservado de lote entregue; documentação histórica."
+    },
+    {
+      "from": "game/images/bg/central_atendimento_manha.png",
+      "to": "game/images/_deprecated/bg/central_atendimento_manha.png",
+      "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/central_atendimento_tarde.png",
+      "to": "game/images/_deprecated/bg/central_atendimento_tarde.png",
+      "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/escritorio_festa.png",
+      "to": "game/images/_deprecated/bg/escritorio_festa.png",
+      "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/escritorio_medica.png",
+      "to": "game/images/_deprecated/bg/escritorio_medica.png",
+      "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/quarto_manha.png",
+      "to": "game/images/_deprecated/bg/quarto_manha.png",
+      "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/quarto_noite.png",
+      "to": "game/images/_deprecated/bg/quarto_noite.png",
+      "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    },
+    {
+      "from": "game/images/bg/transito_dia.png",
+      "to": "game/images/_deprecated/bg/transito_dia.png",
+      "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
+      "reason": "Legado sem caminho literal runtime; seletores dinâmicos restringem prefixos transicao/fachada e aliases atuais apontam substitutos."
+    }
+  ],
+  "status": "83 movimentos verificados por SHA-256; nenhum conteúdo apagado",
+  "references_updated": [
+    "docs/arte/integracao-quarto.md",
+    "docs/arte/auditoria-conteudo-fundos-2026-11-12/inventario.json",
+    "docs/arte/localidades-final-2026-11-12/matriz-uso.json",
+    "docs/arte/localidades-final-2026-11-12/matriz-uso.md",
+    "docs/arte/producao-cenarios-2026-11-12/arquivos-arte-commit.json",
+    "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida.json",
+    "docs/arte/producao-cenarios-2026-11-12/celina-transito-medidas.json",
+    "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida.json",
+    "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json",
+    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios.json",
+    "docs/arte/producao-cenarios-2026-11-12/cgs-s4-continuidade-vida.json",
+    "docs/arte/producao-cenarios-2026-11-12/cgs-s4-continuidade-vida.md",
+    "docs/arte/producao-cenarios-2026-11-12/copa-casarao-almoco.json",
+    "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema.json",
+    "docs/arte/producao-cenarios-2026-11-12/correcao-telas-transito.json",
+    "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes.json",
+    "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas.json",
+    "docs/arte/producao-cenarios-2026-11-12/coworking-telas.json",
+    "docs/arte/producao-cenarios-2026-11-12/escritorios.json",
+    "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes.json",
+    "docs/arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json",
+    "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+    "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.json",
+    "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.md",
+    "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.json",
+    "docs/arte/producao-cenarios-2026-11-12/polo-refinos.json",
+    "docs/arte/producao-cenarios-2026-11-12/refeitorios.json",
+    "docs/arte/producao-cenarios-2026-11-12/refeitorios.md",
+    "docs/arte/producao-cenarios-2026-11-12/revisao-fechamento-conteudo.json",
+    "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+    "docs/arte/producao-cenarios-2026-11-12/transicoes.json",
+    "docs/arte/producao-cenarios-2026-11-12/transicoes.md",
+    "docs/arte/producao-cenarios-2026-11-12/transito.json",
+    "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas.json",
+    "docs/arte/prompts/estilo-c.json",
+    "docs/catalogo/cenarios-direcao-arte-data.js",
+    "docs/catalogo/cenarios-direcao-arte.html",
+    "docs/catalogo/fundos-conteudo-auditoria.html",
+    "docs/catalogo/index.html",
+    "docs/catalogo/integral-data.js",
+    "docs/catalogo/localidades-data.js",
+    "docs/catalogo/preservation-contract.json",
+    "docs/catalogo/sidequests.html",
+    "docs/catalogo/_deprecated/integral-antes-localidades-2026-11-12.html",
+    "docs/catalogo/_deprecated/integral-data-antes-localidades-2026-11-12.js",
+    "docs/design/auditoria-cenarios-mapeamento-2026-11-11.json",
+    "docs/design/auditoria-cenarios-mapeamento-2026-11-11.md",
+    "docs/design/auditoria-cenarios-parecer-visual-2026-11-11.md"
+  ]
+}

@@ -2064,6 +2064,12 @@
       "ambience": "audio/local/ambience/startup_vidro.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg favor_aterro_abrigo_exposicao": {
+      "music": "audio/local/music/varal.ogg",
+      "ambience": "audio/local/ambience/chuva_abrigo.ogg",
+      "route_music": {},
+      "layers": []
     }
   },
   "legacy_sfx": {

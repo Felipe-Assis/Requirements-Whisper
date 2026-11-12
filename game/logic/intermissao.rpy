@@ -928,6 +928,7 @@ init python:
             elif op["poi"] == "favor_cine_foyer":
                 etapa = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
                 localidades_conteudo_mostrar("foyer", etapa)
+                celina_mostrar("preparo", "conferir")
 
     def im_tocar_musica(rota=None):
         nome = im_mapa_dados(rota).get("musica")

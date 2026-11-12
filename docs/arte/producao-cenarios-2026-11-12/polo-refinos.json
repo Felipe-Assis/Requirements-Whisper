@@ -20,26 +20,26 @@
     {
       "id": "empresa_cafe_tarde",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/escritorio_interior_tarde.png"
       ],
       "prompt": "Refine reference 1 as an empty 2D hand-painted visual novel background, same 1536x1024 framing and exact room geometry. This is the familiar university Polo staff kitchenette, NOT public cafe, clinic or high-rise. Keep exact L wood counter, blue-gray upper/lower cabinets, sink and wooden window right, potted plant sill, THREE wooden stools at same positions and caramel armchair left, cork notice board left, wood floor. Ref2 only materials/painterly finish and low campus context. Remove ALL loose cups/saucers/sugar pot from counter to create continuous usable empty prop surface between coffee machine left and countertop microwave at corner. Keep existing two appliances microwave upper shelf and microwave countertop, toaster near sink, coffee machine and soap dispenser as fixed fittings, all displays unlit/no status. Remove wall clock completely leaving plain plaster; no painted time. Remove papers from cork board leaving clean cork surface. No people, food, bags, laptops, dishes, written notices or loose mutable props. Improve fine wood grain, cabinet paint texture, brushed stainless sink, precise faucet glass/metal highlights, restrained transparent reflections on appliance doors, soft contact shadows and woven armchair texture. Lighting explicitly ordinary 13:00 to mid-afternoon DAYTIME: blue sky white clouds, trees and modest campus rooftops visible slightly above treetops from second floor, neutral daylight from right, short well-motivated window light pools and soft bounce, NO orange sunset sky, NO long low sunset stripes, NO warm wash. Retain native blue/wood color identity. Add a discreet small neutral flush ceiling light fixture in visible ceiling for night continuity, currently OFF. Calm familiar space, full image, no text or watermark.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ba6410be-a4bf-43b2-8203-ad2d2358d4e7.png",
       "qa": "Âncora aprovada visualmente: geometria L, 3 bancos e poltrona preservados, bancada livre, relógio/papéis removidos, luz diurna neutra e campus baixo.",
       "path": "game/images/bg/empresa_cafe_tarde.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png"
     },
     {
       "id": "sala_reunioes_tarde",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/escritorio_interior_tarde.png"
       ],
       "prompt": "Refine image1 into finished detailed 2D painted visual novel background, exact 1536x1024 camera and familiar Polo university meeting room layout. Preserve the long rectangular GLASS meeting table in identical perspective/position, all EIGHT blue upholstered rolling office chairs in same positions, patterned blue/beige rug, wooden floor, cream plaster walls/wood trim, THREE framed art pictures (sea, abstract blue, flower vase) unchanged, large plant rear left and small potted plant right, wooden window right and tied cream curtains. No redesign into high-rise corporate space. Ref2 only material quality and university campus through window: trees and modest low academic buildings from third floor, NO tower skyline. Empty clear table, no laptops, cups, papers, pens, food, screens, people or loose props. Refine glass thickness green edge and physically plausible restrained window reflections with chairs beneath visible, brushed metal/wood table legs, woven upholstery and seams, soft rug fibers, natural wood grain, curtain fabric. Afternoon 14:00-16:00 neutral daylight blue sky white clouds, soft directional window illumination right and gentle bounce, no orange sunset sky, no uniform warm wash, no low sunset streaks. Preserve usable table surface and room circulation/foreground. Add discreet flush neutral ceiling fixture visible near top center, OFF in daytime and consistent for later night. Painterly anime background with accurate architecture, quiet human-scale institutional room, no text/watermark.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f06d0545-7af0-4e17-ab63-09ea3a7936fc.png",
       "qa": "Âncora aprovada: mesa de vidro vazia, cadeiras nas posições originais, quadros/cortinas/plantas preservados, materiais refinados e campus diurno. O prompt contou oito cadeiras equivocadamente; inspeção mostra nove como no original.",
       "path": "game/images/bg/sala_reunioes_tarde.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png"
     },
     {
       "id": "empresa_cafe_manha",
@@ -50,7 +50,7 @@
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-119fc4a4-65ee-4213-9101-cacce427bf68.png",
       "qa": "Manhã aprovada: câmera/mobiliário e apoios mantidos, luz oblíqua mais fresca, reflexos locais nos eletrodomésticos; superfícies vazias.",
       "path": "game/images/bg/empresa_cafe_manha.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png"
     },
     {
       "id": "empresa_cafe_noite",
@@ -72,7 +72,7 @@
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-bb503104-9526-4716-b4d9-ef8610c912ba.png",
       "qa": "Manhã aprovada: nove cadeiras e mesa preservadas, sombras de janela/planta e reflexão do céu no vidro com luz fresca; sem props narrativos.",
       "path": "game/images/bg/sala_reunioes_manha.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png"
     },
     {
       "id": "sala_reunioes_noite",
@@ -103,7 +103,7 @@
       "sha256": "C1D82352D253AEF7E4755C3EAED0F99B5F8228CB6AACEA01A116C2DFA3EA7FEA"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "57E6A14C4FBA47435BDE23DEB1137A0695EAA4EB3D6B1A532CE468BC54761556"
@@ -127,7 +127,7 @@
       "sha256": "44F1EE2307C314EA648C7F6DEA5F445FACDBD45FC19E90585CB60026D407FC86"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "2F39A20062285A8840A2569811A6385A07E615ED5589C88EEBA112778012B505"
@@ -193,25 +193,25 @@
       "sha256": "E775E5A38AA6A60F741D21943EDE0ECD18DC3EE507F104ADC0A6256DEF495EDA"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "DFAFC31621AAF34AE23B9AFBD77BE5B3B7C40EA9CD1C7658B61B1FA725AAA5F3"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "57E6A14C4FBA47435BDE23DEB1137A0695EAA4EB3D6B1A532CE468BC54761556"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "B8F31DC6B791DE0475C539302167854D990A7D7499F41CD9D3E11E0B9D05E3DF"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "2F39A20062285A8840A2569811A6385A07E615ED5589C88EEBA112778012B505"

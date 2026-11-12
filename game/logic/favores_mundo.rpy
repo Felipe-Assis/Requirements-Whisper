@@ -189,6 +189,8 @@ init 6 python:
         return _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
 
     def _favor_sala_bg_dia(poi_id, semana):
+        if poi_id == "favor_aterro" and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
+            return "favor_aterro_abrigo_exposicao"
         if poi_id == "favor_quarto":
             return "quarto_manha"
         if poi_id == "favor_praca":

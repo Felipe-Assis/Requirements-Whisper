@@ -1,5 +1,19 @@
 # Consulta complementar: os artefatos obrigatórios do roteiro continuam no lugar.
 # Não há estado próprio persistido; a tela relê as escolhas após load e rollback.
+# Estas telas redesenham o fundo e encobrem master; as camadas físicas precisam
+# participar da mesma composição, antes dos painéis de navegação/inspeção.
+screen localidade_camadas_visita(sala):
+    add DynamicDisplayable(cenario_servico_material)
+    if sala == "favor_cine_foyer":
+        $ etapa_cartaz = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
+        add DynamicDisplayable(foyer_cartaz_dinamico, etapa_cartaz)
+        add celina_imagem("preparo", "conferir", foyer=True)
+    elif sala == "favor_aterro" and favor_estado("varal_chuva")["concluido"]:
+        add DynamicDisplayable(varal_exposicao_material)
+    elif (im_poi_bg(sala, im_semana_atual) or "").startswith("startup_coworking_"):
+        $ etapa_painel = "lancamento" if im_semana_atual == 8 else "kanban" if im_semana_atual >= 6 else "metricas"
+        add DynamicDisplayable(coworking_tela_dinamica, etapa_painel)
+
 init python:
     def localidades_conteudo(local, etapa):
         if local == "coworking":
@@ -98,6 +112,9 @@ init python:
                     _("Revisão entregue a Aline; ainda não é oficina realizada.") if escolhas.get("calendario_aprovado") else
                     _("Rascunho: não substitui o aviso confirmado."))]
                 imagem = favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos")
+                if plano == "turnos":
+                    imagem = favor_historia_asset("pontes_arranjo_dois_turnos")
+                    cartoes.append((_("Proposta de materiais"), _("Ilustração do plano: a tarde depende de confirmação. Não registra oficina realizada.")))
             else:
                 return None
             return {"titulo": _("Centro Pontes · oficina"), "cartoes": cartoes,

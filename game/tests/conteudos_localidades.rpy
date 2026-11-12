@@ -40,6 +40,8 @@ testsuite conteudos_localidades:
         $ favores_aceitos = {"voluntariado": {}}
         $ favor_escolher("voluntariado", "plano", "turnos")
         assert eval "pendente" in str(localidades_conteudo("pontes", "preparar")["cartoes"])
+        assert eval localidades_conteudo("pontes", "preparar")["imagem"].endswith("pontes_arranjo_dois_turnos.png")
+        assert eval "Não registra oficina realizada" in str(localidades_conteudo("pontes", "preparar")["cartoes"])
         assert eval localidades_conteudo("pontes", "continuidade") is None
         $ favor_escolher("voluntariado", "tarde", "adiada")
         assert eval "não houve" in str(localidades_conteudo("pontes", "retorno")["cartoes"])
@@ -118,6 +120,7 @@ testsuite conteudos_localidades_visual:
         run Start()
         pause until screen "say"
         run Hide("quarto_ambiente")
+        $ cg_retirar(False, False)
         $ _preferences.text_cps = 0
         $ hud_avisos_limpar()
         $ renpy.set_physical_size((1920, 1080))
@@ -129,6 +132,25 @@ testsuite conteudos_localidades_visual:
 
     after testcase:
         $ localidades_conteudo_limpar()
+
+    testcase proposta_pontes_nao_e_oficina_realizada:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_cl_local, rw_cl_etapa, rw_cl_bg = "pontes", "preparar", "favor_pontes_sala_janela"
+        $ favor_escolher("voluntariado", "plano", "turnos")
+        $ rw_cl_estado = repr((favores_dados, favores_aceitos, favores_itens))
+        run Jump("rw_conteudos_localidades_cena")
+        advance until "Material da cena"
+        click id "localidades_consultar"
+        pause until screen "favor_folha"
+        assert eval renpy.get_screen("favor_folha").scope["imagem"].endswith("pontes_arranjo_dois_turnos.png")
+        assert eval "Não registra oficina realizada" in str(localidades_conteudo("pontes", "preparar")["cartoes"])
+        pause .2
+        $ renpy.screenshot("X:/dev-tmp/requirements-whisper/localidades-final/pontes_proposta_%s.png" % maior)
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        assert eval _return == "consulta_preserva_retorno"
+        assert eval repr((favores_dados, favores_aceitos, favores_itens)) == rw_cl_estado
 
     testcase seis_bases_e_leitura:
         parameter caso = [("foyer", "preparar", "favor_cine_foyer"), ("atelie", "preparar", "favor_mercado_atelie"), ("pontes", "preparar", "favor_pontes_sala_fazer")]

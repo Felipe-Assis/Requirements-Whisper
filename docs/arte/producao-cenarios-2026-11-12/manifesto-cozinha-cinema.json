@@ -9,7 +9,7 @@
                         "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-afe19e93-48d6-4e35-8c53-232e580d098d.png",
                         "prompt":  "Use case precise-object-edit / material refinement. Edit image 1, the wide shared student kitchen; image 2 gallery is STYLE quality only. Keep EXACT 3:2 camera, framing, every cabinet outline, shelf, fridge, cooker, sink, microwave, little left table, window, ceiling fixture and floor grout position. Preserve clear central passage and completely bare worktops for gameplay props. Improve 2D painted stylized realism with subtle texture and contact shadows. Distinguish brushed stainless cooker/hood/sink, lightly worn OFFWHITE enamel two-door fridge, muted sage-grey painted cabinet doors, warm beige matte laminate counter, offwhite plaster backsplash and low-sheen ceramic floor. Same furniture designs as original. Permanent signs of economical shared use: restrained handle wear, small repaired cabinet edge, a few stacked plain spare plates and plain empty mugs on TOP shelf only; remaining shelves empty for state-dependent food. No pots, food, jars, letters, notes, towels on counters, bowl, inventory, text or people. No extra furniture. Neutral early afternoon DAY around 14h, clear daylight through existing left window, realistic window shadows not sunset, ceiling lighting secondary. Keep material colors readable, no blue/grey veil or glossy marble. One opaque background, preserve original 1536x1024 ratio.",
                         "refs":  [
-                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+                                     "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
                                      "game/images/favores/bg/galeria_corredor_tarde.png"
                                  ],
                         "qa":  "Âncora aceita após inspeção: eletrodomésticos/apoios e corredor conservados; materiais distintos, desgaste localizado, louça permanente na prateleira alta. Sem comida/panela/bilhete fixo.",
@@ -20,7 +20,7 @@
                         "reference_hashes":  [
                                                  {
                                                      "sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
-                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png"
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png"
                                                  },
                                                  {
                                                      "sha256":  "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9",
@@ -52,7 +52,7 @@
                         "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-18f113e0-b9b7-4ac5-93c0-4e3e52954f62.png",
                         "prompt":  "Use case precise-object-edit. Image 1 is TARGET close kitchen camera; image 2 is approved MATERIAL/IDENTITY reference of SAME kitchen wider view at night. Preserve EXACT camera/framing and outlines of target image 1: hood left, cooker, L countertop, sink, microwave, 2-door fridge right, cabinet doors and ceiling pendant, floor grout. Do not copy image2 wider camera or add its window/shelf/table. Match same home\u0027s materials from image2: muted sage-grey cabinet paint, offwhite enamel fridge with restrained lower edge wear, brushed stainless hood/cooker/sink, matte beige laminate counter, offwhite plaster and low sheen ceramic. Refine texture, soft contact shadows and slight cabinet wear. NIGHT light from original pendant and hood, neutral-warm localized pools, no sun/no global blue. Remove the two mugs from countertop because props must be separate, leave all worktops clear. No pots, food, jars, notes, papers, bowl, phone, screen, people or text. Keep existing appliance model/handles and all supports aligned. Painterly 2D stylized realism matching approved wider version, not photoreal/3D. Same 3:2 opaque image.",
                         "refs":  [
-                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png",
+                                     "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
                                      "game/images/favores/bg/republica_cozinha_noite.png"
                                  ],
                         "qa":  "Câmera fechada aceita: mesma organização fogão/pia/microondas/geladeira, materiais e reparo alinhados à vista ampla; canecas removidas do tampo. Continua uma residência compartilhada pelas rotas.",
@@ -63,7 +63,7 @@
                         "reference_hashes":  [
                                                  {
                                                      "sha256":  "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
-                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png"
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png"
                                                  },
                                                  {
                                                      "sha256":  "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
@@ -76,7 +76,7 @@
                         "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-25fa52e0-f009-45fa-b72f-ab4a14d79417.png",
                         "prompt":  "Use case precise-object-edit / lighting. Image 1 TARGET established small Brazilian cineclub auditorium. Image2 STYLE-only material and light quality reference, do not copy architecture. Preserve EXACT 3:2 camera, every seat row/chair, right aisle/steps, screen rectangle/frame corners, walls, ceiling grid, vents and all fixture positions. Improve painted 2D stylized realism: burgundy fabric with subtle pile and seat-edge wear, wood wainscot grain and restrained sheen, matte acoustic/plaster walls, carpet absorbs light, metal trim distinct. STATE: house lights ON for welcoming and conversation AFTER film, no projection. Ceiling lights neutral warm and sconces create localized pools, aisle safety lights remain. Screen is unlit matte light-grey fabric, softly lit by room, NOT luminous white rectangle. Remove all five anonymous seated figures: audience/presence must be separate scene layers; seats behind them stay in place. No new objects, people, posters, writing, movie frames, logos, equipment or doors. Do not rearrange into a circle; same fixed seat geometry. Keep same exact screen corners and crop for contextual layer later. Room lit clearly, not orange veil. One opaque image.",
                         "refs":  [
-                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+                                     "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
                                      "game/images/bg/transicao_elevador.png"
                                  ],
                         "qa":  "Âncora cinema aceita: fileiras e corredor conservados, tecido/madeira/acústica distintos; tela fosca sem projeção, sala iluminada para acolhimento/conversa. Figurantes removidos para presença contextual.",
@@ -87,7 +87,7 @@
                         "reference_hashes":  [
                                                  {
                                                      "sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
-                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png"
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png"
                                                  },
                                                  {
                                                      "sha256":  "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
@@ -137,19 +137,19 @@
     "originals":  [
                       {
                           "sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png"
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png"
                       },
                       {
                           "sha256":  "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png"
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png"
                       },
                       {
                           "sha256":  "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png"
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png"
                       },
                       {
                           "sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
-                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png"
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png"
                       }
                   ]
 }

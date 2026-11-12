@@ -548,7 +548,7 @@
   "id": "bg__quarto_manha",
   "prompt": "A PRIMEIRA imagem é o fundo atual 'quarto_manha'. Redesenhe o MESMO ambiente, com a mesma composição, móveis, objetos, horário e enquadramento, no estilo da SEGUNDA imagem (só referência de estilo).\n\nEstilo C dos fundos (aprovado): paleta suave e levemente dessaturada, leve textura de papel, clima de ilustração feita à mão, perspectiva precisa, linhas limpas, objetos bem definidos, luz clara porém contida. Figurantes só ao longe, de costas e sem rosto. Sem texto legível. Fundo de visual novel em paisagem 3:2.",
   "refs": [
-   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/bg/quarto_manha.png",
+   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/_deprecated/bg/quarto_manha.png",
    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/docs/arte/referencias/estilo-c-escritorio.png"
   ]
  },
@@ -556,7 +556,7 @@
   "id": "bg__quarto_noite",
   "prompt": "A PRIMEIRA imagem é o ambiente já no estilo final. A SEGUNDA é a variante atual 'quarto_noite' (outro horário ou situação). Desenhe o MESMO ambiente da primeira, com o mesmo enquadramento e móveis, mas com a iluminação, o horário e os elementos da segunda, no estilo da primeira.\n\nEstilo C dos fundos (aprovado): paleta suave e levemente dessaturada, leve textura de papel, clima de ilustração feita à mão, perspectiva precisa, linhas limpas, objetos bem definidos, luz clara porém contida. Figurantes só ao longe, de costas e sem rosto. Sem texto legível. Fundo de visual novel em paisagem 3:2.",
   "refs": [
-   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/bg/quarto_noite.png"
+   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/_deprecated/bg/quarto_noite.png"
   ],
   "depends": "bg__quarto_manha"
  },
@@ -660,7 +660,7 @@
   "id": "bg__central_atendimento_manha",
   "prompt": "A PRIMEIRA imagem é o fundo atual 'central_atendimento_manha'. Redesenhe o MESMO ambiente, com a mesma composição, móveis, objetos, horário e enquadramento, no estilo da SEGUNDA imagem (só referência de estilo).\n\nEstilo C dos fundos (aprovado): paleta suave e levemente dessaturada, leve textura de papel, clima de ilustração feita à mão, perspectiva precisa, linhas limpas, objetos bem definidos, luz clara porém contida. Figurantes só ao longe, de costas e sem rosto. Sem texto legível. Fundo de visual novel em paisagem 3:2.",
   "refs": [
-   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/bg/central_atendimento_manha.png",
+   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/_deprecated/bg/central_atendimento_manha.png",
    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/docs/arte/referencias/estilo-c-escritorio.png"
   ]
  },
@@ -668,7 +668,7 @@
   "id": "bg__central_atendimento_tarde",
   "prompt": "A PRIMEIRA imagem é o ambiente já no estilo final. A SEGUNDA é a variante atual 'central_atendimento_tarde' (outro horário ou situação). Desenhe o MESMO ambiente da primeira, com o mesmo enquadramento e móveis, mas com a iluminação, o horário e os elementos da segunda, no estilo da primeira.\n\nEstilo C dos fundos (aprovado): paleta suave e levemente dessaturada, leve textura de papel, clima de ilustração feita à mão, perspectiva precisa, linhas limpas, objetos bem definidos, luz clara porém contida. Figurantes só ao longe, de costas e sem rosto. Sem texto legível. Fundo de visual novel em paisagem 3:2.",
   "refs": [
-   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/bg/central_atendimento_tarde.png"
+   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/_deprecated/bg/central_atendimento_tarde.png"
   ],
   "depends": "bg__central_atendimento_manha"
  },
@@ -692,7 +692,7 @@
   "id": "bg__escritorio_medica",
   "prompt": "A PRIMEIRA imagem é o fundo atual 'escritorio_medica'. Redesenhe o MESMO ambiente, com a mesma composição, móveis, objetos, horário e enquadramento, no estilo da SEGUNDA imagem (só referência de estilo).\n\nEstilo C dos fundos (aprovado): paleta suave e levemente dessaturada, leve textura de papel, clima de ilustração feita à mão, perspectiva precisa, linhas limpas, objetos bem definidos, luz clara porém contida. Figurantes só ao longe, de costas e sem rosto. Sem texto legível. Fundo de visual novel em paisagem 3:2.",
   "refs": [
-   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/bg/escritorio_medica.png",
+   "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/game/images/_deprecated/bg/escritorio_medica.png",
    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper-evolucao/docs/arte/referencias/estilo-c-escritorio.png"
   ]
  },

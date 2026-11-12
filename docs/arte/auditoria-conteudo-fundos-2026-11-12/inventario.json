@@ -1984,7 +1984,7 @@
       "status": "referenciado estaticamente"
     },
     {
-      "path": "game/images/bg/central_atendimento_manha.png",
+      "path": "game/images/_deprecated/bg/central_atendimento_manha.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
@@ -2008,7 +2008,7 @@
       "status": "referenciado estaticamente"
     },
     {
-      "path": "game/images/bg/central_atendimento_tarde.png",
+      "path": "game/images/_deprecated/bg/central_atendimento_tarde.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
@@ -2608,7 +2608,7 @@
       "status": "sem referência literal; verificar seleção dinâmica/legado"
     },
     {
-      "path": "game/images/bg/escritorio_festa.png",
+      "path": "game/images/_deprecated/bg/escritorio_festa.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
@@ -2956,7 +2956,7 @@
       "status": "referenciado estaticamente"
     },
     {
-      "path": "game/images/bg/escritorio_medica.png",
+      "path": "game/images/_deprecated/bg/escritorio_medica.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
@@ -3068,7 +3068,7 @@
       "status": "referenciado estaticamente"
     },
     {
-      "path": "game/images/bg/quarto_manha.png",
+      "path": "game/images/_deprecated/bg/quarto_manha.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
@@ -3122,7 +3122,7 @@
       "status": "referenciado estaticamente"
     },
     {
-      "path": "game/images/bg/quarto_noite.png",
+      "path": "game/images/_deprecated/bg/quarto_noite.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
@@ -4194,7 +4194,7 @@
       "status": "sem referência literal; verificar seleção dinâmica/legado"
     },
     {
-      "path": "game/images/bg/transito_dia.png",
+      "path": "game/images/_deprecated/bg/transito_dia.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
@@ -14878,7 +14878,7 @@
       "snapshot_sha256": "d525806e3d9791053a3fb8ba6b329d4bf4a9087ecb5e86eb789edcea5d43b6e1",
       "current_sha256": "d525806e3d9791053a3fb8ba6b329d4bf4a9087ecb5e86eb789edcea5d43b6e1",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
       "variant_label": "cafe_casarao_dia",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -14928,7 +14928,7 @@
       "snapshot_sha256": "1b8952affa7037ef8366c9ade632bb89ba0c5ca6661a3740563e0446a2ca7071",
       "current_sha256": "1b8952affa7037ef8366c9ade632bb89ba0c5ca6661a3740563e0446a2ca7071",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
       "variant_label": "cafe_casarao_noite",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -14983,7 +14983,7 @@
       "snapshot_sha256": "e48f2ed547d1ce8c897f9f7118604fb2ec78cb9a13b6a68b48dbdabb6fb9e9f2",
       "current_sha256": "e48f2ed547d1ce8c897f9f7118604fb2ec78cb9a13b6a68b48dbdabb6fb9e9f2",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
       "variant_label": "cafe_casarao_tarde",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15043,7 +15043,7 @@
       "snapshot_sha256": "b5bbb571ce36e16435d5523fbc908dc7eba163c3eb6aa588da847e1769b16fae",
       "current_sha256": "b5bbb571ce36e16435d5523fbc908dc7eba163c3eb6aa588da847e1769b16fae",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
       "variant_label": "cafe_esquina_chuva",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15103,7 +15103,7 @@
       "snapshot_sha256": "7218183d56e7c3fab069710dfc35a60dbe09f1cc5af8c7547374f23f9bf3da88",
       "current_sha256": "7218183d56e7c3fab069710dfc35a60dbe09f1cc5af8c7547374f23f9bf3da88",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
       "variant_label": "cafe_esquina_chuva_noite",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15153,7 +15153,7 @@
       "snapshot_sha256": "a609f758e898083fbf2d4b857d66cc2c4990600404a08350901467769136025f",
       "current_sha256": "a609f758e898083fbf2d4b857d66cc2c4990600404a08350901467769136025f",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
       "variant_label": "cafe_esquina_manha",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15203,7 +15203,7 @@
       "snapshot_sha256": "4134bf5d25eac7bffe68928f589ad4d9239036a2d3b35a770e7a70707ef8deb1",
       "current_sha256": "4134bf5d25eac7bffe68928f589ad4d9239036a2d3b35a770e7a70707ef8deb1",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
       "variant_label": "cafe_esquina_noite",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15253,7 +15253,7 @@
       "snapshot_sha256": "f787fe23c3a57f7fd88096dd55e87abb6ca8464e2b6184a2eaa7cc468a9cfdcc",
       "current_sha256": "f787fe23c3a57f7fd88096dd55e87abb6ca8464e2b6184a2eaa7cc468a9cfdcc",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
       "variant_label": "cafe_esquina_tarde",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15303,7 +15303,7 @@
       "snapshot_sha256": "021952452393b92ec85c00ef5ba20700d69bc83152dbd18f56da243d8492f99a",
       "current_sha256": "021952452393b92ec85c00ef5ba20700d69bc83152dbd18f56da243d8492f99a",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
       "variant_label": "cafe_torre_terreo_dia",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15353,7 +15353,7 @@
       "snapshot_sha256": "6588c2739540bca91886f763909231f0a3f7168bf1c82090bcd10ea031498a9d",
       "current_sha256": "6588c2739540bca91886f763909231f0a3f7168bf1c82090bcd10ea031498a9d",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
       "variant_label": "cafe_torre_terreo_noite",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "review_history": [
@@ -15505,7 +15505,7 @@
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/central_atendimento_manha.png",
+      "path": "game/images/_deprecated/bg/central_atendimento_manha.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
@@ -15528,7 +15528,7 @@
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/central_atendimento_tarde.png",
+      "path": "game/images/_deprecated/bg/central_atendimento_tarde.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
@@ -15765,7 +15765,7 @@
       "snapshot_sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6",
       "current_sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_casarao_tarde.png",
       "variant_label": "copa_casarao_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa.",
@@ -15813,7 +15813,7 @@
       "snapshot_sha256": "3b47b07c32863c8a710fa1ce9840e2e8e1c270fed92007eb1f184363ad09a059",
       "current_sha256": "3b47b07c32863c8a710fa1ce9840e2e8e1c270fed92007eb1f184363ad09a059",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_torre_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_torre_tarde.png",
       "variant_label": "copa_torre_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa.",
@@ -15871,7 +15871,7 @@
       "snapshot_sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152",
       "current_sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
       "variant_label": "cozinha_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b",
@@ -15879,7 +15879,7 @@
         {
           "snapshot_sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152",
           "sheet": "sheet-03.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": null
         }
@@ -15978,7 +15978,7 @@
       "snapshot_sha256": "6dd00d1e3db4c094f2da27a1ac75ee24e468e5ebe1aa19e07d30e3487afd6c5b",
       "current_sha256": "6dd00d1e3db4c094f2da27a1ac75ee24e468e5ebe1aa19e07d30e3487afd6c5b",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
       "variant_label": "empresa_cafe_manha",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "92fd376c9f6cc8ea3491d35ba0c6c28ff06c6005a54955d44e0188a50caeb528",
@@ -15986,7 +15986,7 @@
         {
           "snapshot_sha256": "92fd376c9f6cc8ea3491d35ba0c6c28ff06c6005a54955d44e0188a50caeb528",
           "sheet": "sheet-03.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": null
         }
@@ -16028,7 +16028,7 @@
       "snapshot_sha256": "ac7da24927d81d5002631a266b0a87eab5c69a32131cac244dcd0643b8b20abb",
       "current_sha256": "ac7da24927d81d5002631a266b0a87eab5c69a32131cac244dcd0643b8b20abb",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
       "variant_label": "empresa_cafe_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "review_history": [
@@ -16088,7 +16088,7 @@
       "snapshot_sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1",
       "current_sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
       "variant_label": "empresa_cafe_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "c1d82352d253aef7e4755c3eaed0f99b5f8228cb6aacea01a116c2dfa3ea7fea",
@@ -16096,7 +16096,7 @@
         {
           "snapshot_sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1",
           "sheet": "sheet-03.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": null
         }
@@ -16138,7 +16138,7 @@
       "snapshot_sha256": "9b764897741e450067ad4891b05a077d9eec44dd6937bdaaaa9c36085f9020aa",
       "current_sha256": "9b764897741e450067ad4891b05a077d9eec44dd6937bdaaaa9c36085f9020aa",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
       "variant_label": "empresa_exterior_manha",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
@@ -16176,7 +16176,7 @@
       "snapshot_sha256": "c09ff27db82dee7819a1cea80ace25c3f558001503b60db2e5fa13ecc01f2f9d",
       "current_sha256": "c09ff27db82dee7819a1cea80ace25c3f558001503b60db2e5fa13ecc01f2f9d",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png",
       "variant_label": "empresa_exterior_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614",
@@ -16210,7 +16210,7 @@
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/escritorio_festa.png",
+      "path": "game/images/_deprecated/bg/escritorio_festa.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
@@ -16284,7 +16284,7 @@
       "snapshot_sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
       "current_sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
       "variant_label": "escritorio_interior_festa",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
@@ -16322,7 +16322,7 @@
       "snapshot_sha256": "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64",
       "current_sha256": "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
       "variant_label": "escritorio_interior_manha",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
@@ -16405,7 +16405,7 @@
       "snapshot_sha256": "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839",
       "current_sha256": "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
       "variant_label": "escritorio_interior_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d",
@@ -16448,7 +16448,7 @@
       "snapshot_sha256": "455e6ff626d51e1ea989da3b3015463d0afdbca1b6e0e4be43e549979e3e5a12",
       "current_sha256": "455e6ff626d51e1ea989da3b3015463d0afdbca1b6e0e4be43e549979e3e5a12",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
       "variant_label": "escritorio_interior_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
@@ -16486,14 +16486,14 @@
       "snapshot_sha256": "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1",
       "current_sha256": "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
       "variant_label": "escritorio_interior_vazio",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf",
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/escritorio_medica.png",
+      "path": "game/images/_deprecated/bg/escritorio_medica.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
@@ -16601,14 +16601,14 @@
       "snapshot_sha256": "51cb2540676d25606adfe6e6f90f90339ab3e7c046bee34ee76f0d04771248cb",
       "current_sha256": "51cb2540676d25606adfe6e6f90f90339ab3e7c046bee34ee76f0d04771248cb",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
       "variant_label": "fachada_instituto_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b",
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/quarto_manha.png",
+      "path": "game/images/_deprecated/bg/quarto_manha.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
@@ -16631,7 +16631,7 @@
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/quarto_noite.png",
+      "path": "game/images/_deprecated/bg/quarto_noite.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
@@ -16722,7 +16722,7 @@
       "snapshot_sha256": "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
       "current_sha256": "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
       "variant_label": "refeitorio_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b",
@@ -16876,7 +16876,7 @@
       "snapshot_sha256": "9ddbea164f3d21071f7f1dbbd66e9b310613b2e09559ece7b25a9717899b249e",
       "current_sha256": "9ddbea164f3d21071f7f1dbbd66e9b310613b2e09559ece7b25a9717899b249e",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
       "variant_label": "sala_reunioes_manha",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
@@ -16956,7 +16956,7 @@
       "snapshot_sha256": "44f1ee2307c314ea648c7f6dea5f445facdbd45fc19e90585cb60026d407fc86",
       "current_sha256": "44f1ee2307c314ea648c7f6dea5f445facdbd45fc19e90585cb60026d407fc86",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "variant_label": "sala_reunioes_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
@@ -17086,7 +17086,7 @@
       "snapshot_sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c",
       "current_sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
       "reinspection_previous_hash": "0b18ac4ee99c935d8a7e8e161f2192699b09baff6009345f8ebd9ac0ddacfe0a",
       "variant_note": "Inspeção individual posterior: dois trabalhadores ao fundo, notebook focal com código, outro com telas de app e três celulares de teste; canecas permanecem.",
       "reinspection_sheet": "reinspecao-01.jpg",
@@ -17148,7 +17148,7 @@
       "snapshot_sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678",
       "current_sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
       "reinspection_previous_hash": "5bb4c0af0c68ab072dd3ceabe8aebf4b84abd1a6cda73d08d37e2e4b0d0ac029",
       "variant_note": "Inspeção individual posterior: trabalhadores e telas de código/app agora presentes também à noite; verificar se turno noturno exige esse pessoal fixo.",
       "reinspection_sheet": "reinspecao-01.jpg",
@@ -17245,7 +17245,7 @@
       "snapshot_sha256": "33f5dae65a210f49d54f5a4fe91dc7a6b41ab1308dabb525d125e24121a49db7",
       "current_sha256": "33f5dae65a210f49d54f5a4fe91dc7a6b41ab1308dabb525d125e24121a49db7",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
       "variant_label": "startup_coworking_tarde",
       "time_note": "Seletor cenario_cafe_luz: diurno antes16h, tarde16–17h59 onde existe, noite18h+ ou antes6h; acesso depende do bloco. Chuva é contextual.",
       "original_sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
@@ -17861,7 +17861,7 @@
       "snapshot_sha256": "ab56aa85240e967f4b062c1fd7c4f1fedc9779ade6e19af29ada07f394b104b9",
       "current_sha256": "ab56aa85240e967f4b062c1fd7c4f1fedc9779ade6e19af29ada07f394b104b9",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
       "dynamic_evidence": [
         "game/logic/cenarios_novos.rpy",
         "game/data/cenarios_novos.rpy"
@@ -17926,7 +17926,7 @@
       "runtime_snapshot_match": "Hash coincide com snapshot da rodada parcial; não prova teste individual ou campanha completa."
     },
     {
-      "path": "game/images/bg/transito_dia.png",
+      "path": "game/images/_deprecated/bg/transito_dia.png",
       "category": "fundo",
       "reason": "Família de fundos.",
       "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
@@ -17990,7 +17990,7 @@
       "snapshot_sha256": "209079a5847ca72deab92e0229904d1a1952e7c4933cd9f4ef0f59fa9641e691",
       "current_sha256": "209079a5847ca72deab92e0229904d1a1952e7c4933cd9f4ef0f59fa9641e691",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
       "variant_label": "transito_manha",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22",
@@ -18026,7 +18026,7 @@
       "snapshot_sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79",
       "current_sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_noite.png",
       "variant_label": "transito_noite",
       "time_note": "Estado noturno condicionado ao acesso real; não abre local por existir imagem.",
       "original_sha256": "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
@@ -18034,7 +18034,7 @@
         {
           "snapshot_sha256": "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
           "sheet": "sheet-07.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados"
         }
       ],
@@ -18073,7 +18073,7 @@
       "snapshot_sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc",
       "current_sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_tarde.png",
       "variant_label": "transito_tarde",
       "time_note": "Estado diurno; seleção narrativa depende da integração.",
       "original_sha256": "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
@@ -18081,7 +18081,7 @@
         {
           "snapshot_sha256": "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
           "sheet": "sheet-07.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados"
         }
       ],
@@ -19379,7 +19379,7 @@
       "snapshot_sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d",
       "current_sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
       "variant_label": "cine_foyer_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
@@ -19448,7 +19448,7 @@
       "snapshot_sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
       "current_sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
       "variant_label": "cine_sala_acesa",
       "time_note": "Estado da sessão (acesa/escura/projeção e público), não horário externo; filme é camada separada.",
       "original_sha256": "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
@@ -19554,7 +19554,7 @@
       "snapshot_sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
       "current_sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
       "variant_label": "cine_sala_escura",
       "time_note": "Estado da sessão (acesa/escura/projeção e público), não horário externo; filme é camada separada.",
       "original_sha256": "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
@@ -19926,7 +19926,7 @@
       "snapshot_sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b",
       "current_sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_noite.png",
       "variant_label": "mercado_atelie_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "review_history": [
@@ -19977,7 +19977,7 @@
       "snapshot_sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53",
       "current_sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
       "reinspection_previous_hash": "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c",
       "variant_note": "Entrega e conteúdo reinspecionados; não validado no motor. Apoio dos props, sprites e HUD pendentes. Ateliê tem variação local aproximada de 15 px no tampo traseiro, relatada pelo produtor; não é preservação pixel a pixel.",
       "reinspection_sheet": "atelie-pontes-vida-comparacao.jpg",
@@ -19988,7 +19988,7 @@
         {
           "snapshot_sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53",
           "sheet": "sheet-11.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
           "original_sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": "Inspeção individual posterior: máquina de costura, dois cones de linha, tesoura, tecidos dobrados, fita/régua e molde na mesa/parede agora presentes. Noite ainda exige conferência de continuidade da nova entrega."
@@ -20210,7 +20210,7 @@
       "snapshot_sha256": "b1e904fb83a17649a6f78827537de50d53550a28220422b33e410ad03a6228c7",
       "current_sha256": "b1e904fb83a17649a6f78827537de50d53550a28220422b33e410ad03a6228c7",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer.png",
       "variant_label": "pontes_sala_fazer",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
@@ -20218,7 +20218,7 @@
         {
           "snapshot_sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
           "sheet": "sheet-11.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
           "original_sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": null
@@ -20261,7 +20261,7 @@
       "snapshot_sha256": "7622f162d9915fad662ac6239285206016bd42951794daf76cc69188847e6d06",
       "current_sha256": "7622f162d9915fad662ac6239285206016bd42951794daf76cc69188847e6d06",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
       "variant_label": "pontes_sala_fazer_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "review_history": [
@@ -20312,7 +20312,7 @@
       "snapshot_sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a",
       "current_sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_manha.png",
       "variant_label": "pontes_sala_manha",
       "time_note": "Estado diurno; não autoriza evento ou abertura fora do roteiro.",
       "review_history": [
@@ -20361,7 +20361,7 @@
       "snapshot_sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415",
       "current_sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_tarde.png",
       "variant_label": "pontes_sala_tarde",
       "time_note": "Estado diurno; não autoriza evento ou abertura fora do roteiro.",
       "review_history": [
@@ -20543,7 +20543,7 @@
       "snapshot_sha256": "69fb3f230f75db51ce1f7801f85dddc8d54a0ad4742d97a6aafe7b49a1e337a0",
       "current_sha256": "69fb3f230f75db51ce1f7801f85dddc8d54a0ad4742d97a6aafe7b49a1e337a0",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
       "variant_label": "republica_cozinha_noite",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "review_history": [
@@ -20593,7 +20593,7 @@
       "snapshot_sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f",
       "current_sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f",
       "current_review_valid": true,
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
       "variant_label": "republica_cozinha_tarde",
       "time_note": "Nome da variante é rótulo de arquivo, não prova de horário alcançável; conferir consumidores abaixo.",
       "original_sha256": "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
@@ -20601,7 +20601,7 @@
         {
           "snapshot_sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f",
           "sheet": "sheet-12.jpg",
-          "original": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+          "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
           "visual_review": "Inspecionado em prancha de conteúdo; texto miúdo/apoio pixel a pixel não certificados",
           "variant_note": null
         }
@@ -21250,7 +21250,7 @@
       "sheet": "vida-pontes-feira-1.jpg",
       "reinspection_sheet": "vida-pontes-feira-1.jpg",
       "visual_review": "Comparação com originais/referências inspecionada, hash conferido com manifesto; não é teste no motor.",
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_manha.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_manha.png",
       "original_sha256": "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
       "variant_label": "pontes_sala_manha_noite",
       "time_note": "Variante noturna própria; gate de acesso e atividade continua dependente do roteiro.",
@@ -21291,7 +21291,7 @@
       "sheet": "vida-pontes-feira-2.jpg",
       "reinspection_sheet": "vida-pontes-feira-2.jpg",
       "visual_review": "Comparação com originais/referências inspecionada, hash conferido com manifesto; não é teste no motor.",
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/pontes_sala_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_tarde.png",
       "original_sha256": "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
       "variant_label": "pontes_sala_tarde_noite",
       "time_note": "Variante noturna própria; gate de acesso e atividade continua dependente do roteiro.",
@@ -21337,7 +21337,7 @@
       "sheet": "vida-pontes-feira-2.jpg",
       "reinspection_sheet": "vida-pontes-feira-2.jpg",
       "visual_review": "Comparação com originais/referências inspecionada, hash conferido com manifesto; não é teste no motor.",
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/praca_feira.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/praca_feira.png",
       "original_sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
       "variant_label": "praca_feira_ocupada",
       "time_note": "Estado diurno; não autoriza evento ou abertura fora do roteiro.",
@@ -21383,7 +21383,7 @@
       "sheet": "vida-pontes-feira-2.jpg",
       "reinspection_sheet": "vida-pontes-feira-2.jpg",
       "visual_review": "Comparação com originais/referências inspecionada, hash conferido com manifesto; não é teste no motor.",
-      "original": "docs/arte/producao-cenarios-2026-11-12/vida-pontes-feira-originais/praca_feira.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/praca_feira.png",
       "original_sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
       "variant_label": "praca_feira_ocupada_noite",
       "time_note": "Variante noturna própria; gate de acesso e atividade continua dependente do roteiro.",
@@ -23438,111 +23438,111 @@
   "original_pairs": [
     {
       "current": "game/images/bg/transicao_onibus.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png"
     },
     {
       "current": "game/images/bg/empresa_exterior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png"
     },
     {
       "current": "game/images/bg/fachada_instituto_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png"
     },
     {
       "current": "game/images/bg/empresa_exterior_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_noite.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png"
     },
     {
       "current": "game/images/bg/transito_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png"
     },
     {
       "current": "game/images/bg/transito_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png"
     },
     {
       "current": "game/images/bg/transito_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png"
     },
     {
       "current": "game/images/bg/escritorio_interior_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png"
     },
     {
       "current": "game/images/bg/escritorio_interior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png"
     },
     {
       "current": "game/images/bg/escritorio_interior_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png"
     },
     {
       "current": "game/images/bg/escritorio_interior_vazio.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png"
     },
     {
       "current": "game/images/bg/escritorio_interior_festa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png"
     },
     {
       "current": "game/images/bg/refeitorio_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png"
     },
     {
       "current": "game/images/favores/bg/republica_cozinha_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png"
     },
     {
       "current": "game/images/bg/cozinha_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png"
     },
     {
       "current": "game/images/favores/bg/cine_sala_acesa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png"
     },
     {
       "current": "game/images/favores/bg/cine_sala_escura.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png"
     },
     {
       "current": "game/images/bg/empresa_cafe_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png"
     },
     {
       "current": "game/images/bg/sala_reunioes_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png"
     },
     {
       "current": "game/images/bg/empresa_cafe_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png"
     },
     {
       "current": "game/images/bg/sala_reunioes_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png"
     },
     {
       "current": "game/images/bg/startup_coworking_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png"
     },
     {
       "current": "game/images/bg/startup_coworking_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png"
     },
     {
       "current": "game/images/bg/startup_coworking_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png"
     },
     {
       "current": "game/images/favores/bg/cine_foyer_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png"
     },
     {
       "current": "game/images/favores/bg/mercado_atelie_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png"
     },
     {
       "current": "game/images/favores/bg/pontes_sala_fazer.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png"
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png"
     }
   ],
   "coverage": {

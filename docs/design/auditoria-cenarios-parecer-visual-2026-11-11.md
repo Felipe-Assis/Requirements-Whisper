@@ -27,7 +27,7 @@ Intervenção **leve** nestas linhas significa preservar a base; não autoriza r
 
 ## Cinco arquivos citados como fracos
 
-### 1. `game/images/bg/escritorio_festa.png` — forte se reutilizado; legado, sem produção prioritária
+### 1. `game/images/_deprecated/bg/escritorio_festa.png` — forte se reutilizado; legado, sem produção prioritária
 
 **Diagnóstico.** Há bastante detalhe, mas a dominante esverdeada e o grão uniforme aproximam teto, parede, madeira e roupa em valores parecidos. A janela azul pouco separa planos; o bolo tem velas locais, mas a festa é visualmente menos convincente que o volume de balões sugere. Os quatro trabalhadores continuam dirigidos às telas, em vez de participar de uma ação festiva. Todos os equipamentos mostram variações da mesma linguagem de gráficos. A faixa inglesa pintada também fixa uma ocasião específica que precisa conferir com a cena usada.
 
@@ -59,7 +59,7 @@ Intervenção **leve** nestas linhas significa preservar a base; não autoriza r
 
 **Risco.** Alto: reposicionar mesa, notebook, prancheta, janela ou armários pode quebrar ações e correspondência com S6. Não aprovar nova geometria isoladamente; comparar base, camadas, sprite e CG no mesmo enquadramento. Esta auditoria não escolhe entre propostas piloto nem muda alias.
 
-### 4. `game/images/bg/transito_dia.png` — forte se reutilizado; legado, sem produção prioritária
+### 4. `game/images/_deprecated/bg/transito_dia.png` — forte se reutilizado; legado, sem produção prioritária
 
 **Diagnóstico.** Ônibus, fila de veículos, palmeiras e morro comunicam trânsito local. Contudo, textura/grão e contraste semelhantes tornam céu, vegetação, lataria e asfalto próximos em acabamento. O ônibus ocupa quase todo o primeiro plano sem ganhar reflexos proporcionais: os vidros são grandes massas azuladas e a lataria parece fosca como o papel. O plano distante tem menos diferenciação do que a calçada de referência. Faróis acesos de dia são plausíveis; não são erro por si só.
 
@@ -87,7 +87,7 @@ A seleção cobre institucional, faculdade, central e escritório, dois estados 
 |---|---|---|---|
 | `game/images/bg/fachada_instituto_tarde.png` — leve, P3 | Diferenciar discretamente vidro, concreto e lataria em eventual manutenção; a função institucional é reconhecível pela entrada e veículo, sem precisar adicionar letreiro fictício. | Reflexos de árvores/nuvens, acesso, paisagismo e figuras em deslocamento dão escala. A luz quente tem fonte visível. | Médio: entrada/escada e pedestre próximo são marcos de navegação/composição; não tapar com sinalização nova. |
 | `game/images/evolucao/campus/campus_mesa.png` — leve, P2 | Se a cena exigir menos calor, redesenhar relação sol/preenchimento na variante correspondente, preservando verde/azul. Separar a luz sobre o tampo de sua cor própria; não copiar objetos para outros interiores só para detalhá-los. | Mochila, livro aberto, térmica, canetas, quadro e jardim tornam estudo/convivência claros; materiais e planos são bons. | Alto: objetos pessoais separados não podem virar duplicatas dos pintados; quadro e mesa têm uso de exploração. Comparar J5_campus após alterações. |
-| `game/images/bg/central_atendimento_tarde.png` — média, P1 nas telas | As estações e painel repetem gráficos de barras/pizza. Usar nos terminais a estrutura do atendimento/chamados realmente prevista, reservando métricas agregadas ao painel somente se a cena as justificar. Tratar emissão proporcional ao sol; não fazer monitores luminárias da sala. | Baias, headsets, equipe ao fundo e corredor dizem como funciona uma central. Luz de persianas e carpete são úteis; não esvaziar toda a equipe. | Alto: terminal/documento interativo e posições dos profissionais. Não pintar estados como Resolvido em todas as telas nem inventar dados operacionais. |
+| `game/images/_deprecated/bg/central_atendimento_tarde.png` — média, P1 nas telas | As estações e painel repetem gráficos de barras/pizza. Usar nos terminais a estrutura do atendimento/chamados realmente prevista, reservando métricas agregadas ao painel somente se a cena as justificar. Tratar emissão proporcional ao sol; não fazer monitores luminárias da sala. | Baias, headsets, equipe ao fundo e corredor dizem como funciona uma central. Luz de persianas e carpete são úteis; não esvaziar toda a equipe. | Alto: terminal/documento interativo e posições dos profissionais. Não pintar estados como Resolvido em todas as telas nem inventar dados operacionais. |
 | `game/images/bg/escritorio_interior_tarde.png` — média, P2 | Separar o acabamento de madeira/plástico/tecido; trocar gráficos repetitivos por trabalho coerente com a tarefa. A forte presença de pôr do sol deve ficar no estado de horário apropriado. | Distribuição das mesas, janela, estante, cadeiras e quatro trabalhadores; o recorte de luz dá mais volume que em escritorio_festa. | Alto: manter correspondência com variantes e cenas/CGs de escritório. Não mudar todos os estados porque esta tarde é quente. |
 | `game/images/favores/bg/cine_sala_escura.png` — média, P1, junto da acesa | O painel preto sozinho não estabelece projeção: teto e arandelas seguem muito presentes. Projetar estados de espera, exibição e fim; luz emitida só quando houver conteúdo. Roda de relatos não é variante de brilho. | Mesmas poltronas, moldura, corredores, público discreto e materiais da acesa. | Alto: casar a troca de estado com o conteúdo autorizado do roteiro; tela/cabine não são equivalentes por alias apenas. |
 | `game/images/favores/bg/cine_foyer_tarde.png` — leve, P2 condicionado ao uso | Bilheteria com fechamento e moldura vazia podem ser estados intencionais. Se o foyer estiver recebendo a sessão, representar abertura/atividade compatível e cartaz real previsto, em vez de quadro decorativo genérico. Não adicionar vendedor se Celina/sprite já ocupa essa função. | Granilite com reflexo baixo, vidro canelado, madeira, vinho e luz da porta diferenciam o cinema. | Alto na porta da sala e na moldura do cartaz. Não mover entrada; manter área limpa para personagem e interação. |
@@ -126,14 +126,14 @@ Visualização dos PNGs originais, sem processamento. Caminhos relativos à base
 | boas | `game/images/favores/bg/academia_recepcao_tarde.png` | 1536×1024 | `cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2` |
 | boas | `game/images/favores/bg/galeria_corredor_tarde.png` | 1536×1024 | `c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9` |
 | boas | `game/images/bg/startup_coworking_tarde.png` | 1536×1024 | `5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5` |
-| citadas | `game/images/bg/escritorio_festa.png` | 1536×1024 | `8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999` |
+| citadas | `game/images/_deprecated/bg/escritorio_festa.png` | 1536×1024 | `8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999` |
 | citadas | `game/images/favores/bg/republica_cozinha_tarde.png` | 1536×1024 | `7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140` |
 | citadas | `game/images/evolucao/interiores/saude_consultorio_dia.png` | 1672×941 | `6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425` |
-| citadas | `game/images/bg/transito_dia.png` | 1536×1024 | `9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635` |
+| citadas | `game/images/_deprecated/bg/transito_dia.png` | 1536×1024 | `9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635` |
 | citadas | `game/images/favores/bg/cine_sala_acesa.png` | 1536×1024 | `920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0` |
 | extras | `game/images/bg/fachada_instituto_tarde.png` | 1536×1024 | `90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b` |
 | extras | `game/images/evolucao/campus/campus_mesa.png` | 1672×941 | `a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25` |
-| extras | `game/images/bg/central_atendimento_tarde.png` | 1536×1024 | `6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5` |
+| extras | `game/images/_deprecated/bg/central_atendimento_tarde.png` | 1536×1024 | `6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5` |
 | extras | `game/images/bg/escritorio_interior_tarde.png` | 1536×1024 | `fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45` |
 | extras | `game/images/favores/bg/cine_sala_escura.png` | 1536×1024 | `cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6` |
 | extras | `game/images/favores/bg/cine_foyer_tarde.png` | 1536×1024 | `e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1` |

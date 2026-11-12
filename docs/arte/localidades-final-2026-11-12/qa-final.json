@@ -1,0 +1,316 @@
+{
+  "scope": "Rodada final localizada; SDL_AUDIODRIVER=dummy, sem audição artística; não campanha inteira nem Web",
+  "tests": {
+    "joice_cgs_figurinos": {
+      "cases": 50,
+      "assertions": 326
+    },
+    "joice_rollback_noturno": {
+      "cases": 1,
+      "assertions": 5
+    },
+    "localidades_finais": {
+      "cases": 11,
+      "assertions": 56
+    },
+    "conteudos_localidades": {
+      "cases": 9,
+      "assertions": 30
+    },
+    "pontes_proposta_visual": {
+      "cases": 2,
+      "assertions": 8
+    }
+  },
+  "lint": "2026-11-12 19:36:40, limpo",
+  "evidence": [
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_14_False.png",
+      "sha256": "6836edfd06f1251c01e97b1ebfacfb6a70a2b1881240525a345878a212b7e0a5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_14_True.png",
+      "sha256": "7b2ca7bd4a8e70e046b2b31f0febe28b1a45bbcb9586219e47750655e9d8abcd"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_19_False.png",
+      "sha256": "bf578e0de4e3145f90130bd2284af49f33c363b406709be59821414f952fdcd5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_19_True.png",
+      "sha256": "a666bfef9cffb87c6dce5782e7704a0c8d28f529bf7529d2b5cab9ee003037ad"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-corporativo.json",
+      "sha256": "256910e11c13f5bfd32dc2a963874e7c70bc8d3ddd1237d5c87df75ea3aae5c1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-saude.json",
+      "sha256": "dae1de4a904f89c3dab7ab4e613622b639e0dd4c4ac089feded3f633dd7c8fdb"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-startup.json",
+      "sha256": "9e2e633033f8f846f9ab965eaa311ecb149b6a8989de47ea8e21fb7e23961cda"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_corporativo_False.png",
+      "sha256": "16bf6d3fddcdeb7e2678aa40e0a7a319a94e1c35b9a09fecda3f25e24acee8ff"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_corporativo_True.png",
+      "sha256": "91e5b89f14911ca21ad028d0028093e8686acace73db97abc7f75f596eb2073a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_corporativo_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_corporativo_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_saude_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_saude_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_startup_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_startup_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_saude_False.png",
+      "sha256": "ece089513d613895524a7e1d3ce70f017a689714cbddca89bc78464f54c7c750"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_saude_True.png",
+      "sha256": "96efac258ae1721a6f7806ff36bec67c7dcb9a1620f91f38755d24906c53f5f3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_startup_False.png",
+      "sha256": "3fc0019402c336dc6468f1822e21553fee5a4c9b286a2c68a2716cd39e28202a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_startup_True.png",
+      "sha256": "07c8501e1d3eb450d7fb3cde0af26c0e114fb98eb137cb53bdbb6f169e062fae"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/inspecao_joice_False.jpg",
+      "sha256": "a182c2e96697f4e6e1656297b0c745cf705f62ef42dd424aadf74f8234b78b7a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/inspecao_joice_True.jpg",
+      "sha256": "dcd02e1b4dba2427f808896d691a8e24f7f8b2503c7757390dad35c5c595ade1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_False.png",
+      "sha256": "d3e1a956c958efe0a73bed1ec3fce72ccfaba05c42e7623e129ca712a87b4815"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_True.png",
+      "sha256": "99f6d118e70ef6272e60c4191f7c5001d21be614ed40f3b32f4587e87330b450"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_False.png",
+      "sha256": "773ff68824936db2eaba59791cb6c096d450f7347cb79d716731bce3a09a28ce"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_True.png",
+      "sha256": "253c10b715a8b5a24cedbb6546e1cbb4bfdf5cc5e2826793ed0b6b9ec9788998"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_False.png",
+      "sha256": "fe0fc7b66b7c646b873e2e77e11f26503c20ae20250b934e379efdea966953ff"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_True.png",
+      "sha256": "7ed5cf16c8412d678a6ad0f554f86a636c04ac90a824464dfd69bba8f724c3b0"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_False.png",
+      "sha256": "65236d8a69e3fe7977adfc02aa73b219282be344e229a81a565fd6ac04489e1f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_True.png",
+      "sha256": "788f94671050e1cafd1c11ba7065aa77e64227ae4c4b5129a175c8b3b632e2f5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_False.png",
+      "sha256": "5fab27058fc212bd6edc545d24b0feb2bfe3175ddce45755ac6eea0c7a8d2a08"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_True.png",
+      "sha256": "1d4817fb628b807428e9c757bd43a3d3e060233a03bcd32a15cee010fb4f3bd9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_False.png",
+      "sha256": "5427a90f027f23dd2a0f8c726616077160fa3e8c854c48915fca84de34a2b6e3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_True.png",
+      "sha256": "5ffcffbe9f81c9c87144c5663062f024287ef117f2a4a29de5b8a99c52c5b041"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j10_praia_startup_False.png",
+      "sha256": "b0e100710c082378c11e8cb987b646a2b87a4a3beea041100cc1359ddf7105eb"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j10_praia_startup_True.png",
+      "sha256": "32d33990bd1a53f22076ff9239fcc190247922a2c4000dceea364e3de05c2729"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.diff.png",
+      "sha256": "d93411958eebd079a20effba7e209da80325fdc7d34825997a3550468e75762f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.new.png",
+      "sha256": "cb2e77cf3d2aadd9586f3b7b7731b12e1a5505875f028b5b660877a9e20a022e"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.png",
+      "sha256": "6352bb9f054c8c01d509457668511f19657d1687584f5c3341b1177f13050dd3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_True.png",
+      "sha256": "191ad51069af75f651e19890bc9c61e1ee529cf9027e30d0c0b01502775a16be"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.diff.png",
+      "sha256": "6744c417d2b9fda265d8b8e3ebf60946d7272a474b6af4fd1af072f7faf96085"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.new.png",
+      "sha256": "24b83bf71fa60c5e59e479a2974f81375cd50263bf24faf0b5f7468efb921809"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.png",
+      "sha256": "915600b90ddd7c811d878cde309f764c0294089af13caa8a9cf94d1a48743602"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_True.png",
+      "sha256": "9f27e4223b0e3693c12994ea669cd69843848d9af4fcfd80d147a646cee635f4"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j8_chuva_startup_False.png",
+      "sha256": "1e0c8055f7f91f231020b7ef7b578a63d565882a93f2ad57178e890859adc96b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j8_chuva_startup_True.png",
+      "sha256": "f58994acb5e5bba8fb686e2acbd8e1eb23fb2d577c44cb0955a310c0552e6cca"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_noite_startup_False.png",
+      "sha256": "061a8b45094ade5b043f6be4952760c9e42c0c64e11f51f8edc61f7456f2e372"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_noite_startup_True.png",
+      "sha256": "76aa5725d3b5159a58fcf0fd0295c869b3c192d2b051eff66ed11cd8a187e283"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_startup_False.png",
+      "sha256": "ebacf43820fc491870f98d12afb21435c04b0b6e630eafdf6746fafbf94edbb7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_startup_True.png",
+      "sha256": "405aa96e9d2468f242fa6ddfd30d331b3799fd7031dd87e0c7ebf7f64fd91837"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j10_praia_startup_False.png",
+      "sha256": "a36635f17c55a3398d3fbca12a8bd69615d3d93dc6d0d5dd4ef461c10091669a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j10_praia_startup_True.png",
+      "sha256": "ccef2e6003c256aa593da68292ecd7e1357cbdd96c688666362d5b9a815172c9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j6_campus_startup_False.png",
+      "sha256": "657a09eb34d12c87be1f26d34fa817fa2e44015ff7605885396e3bd9b42f4814"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j6_campus_startup_True.png",
+      "sha256": "1336fc8ac83ecbf38b704074a8e8ed3dc04dcfca77f7d42c67268e11ff0df54c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j7_casual_preto_startup_False.png",
+      "sha256": "8d50457ed6a3eb10bf60ee25e2b9fd2a7b7229f351fae661cae4eafd2a41ca0b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j7_casual_preto_startup_True.png",
+      "sha256": "ad96632425293f8cfb04547e9d279814333de597b9074b196d09cfc9da38bb7c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j8_chuva_startup_False.png",
+      "sha256": "e07e63e3f03f7323d47e41ef4b4a0407b14dddab3dc4de1b0823d7fb63300f4c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j8_chuva_startup_True.png",
+      "sha256": "1a1ccfbff5ed0c80d8b9bd4b4129f2ae95109f0dcb083a62241d1fbd8e350c1b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_noite_startup_False.png",
+      "sha256": "265d5c8b1d4e3cd129f8e9e24fb0c83d2858fa583a842551c5173db4b7e6b049"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_noite_startup_True.png",
+      "sha256": "4f2cad64bd9286f2ac5b234a81d0e6f3a3cc0acd1e32409d9b6f3a9336368f82"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_startup_False.png",
+      "sha256": "756102cb25d69d8d367a633cb43bae3b2b552a45c78667542932617d3cedd762"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_startup_True.png",
+      "sha256": "505ffca5a48c2e141619e25ecfdab9ef370e4489e678b143b41af45864b6e8db"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/lint-final.txt",
+      "sha256": "2debac450546a4cb14b47966177044cd101a108d5ef588bee64d78bea614c8db"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/pontes_proposta_False.png",
+      "sha256": "691d15f0f37879f9ca2eaaf1c6cd4a4cea1d2a0c118fd0369e8839ada1f93ce9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/pontes_proposta_True.png",
+      "sha256": "9e6f2d35e0134fad231eafaa7c2f6bd6ccaeb72c01ffbebfa384fb9e6ba4f43f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-cgs.txt",
+      "sha256": "c0cd3683af223e990f779f303dda5e173b5dfed4c364f114e23edbae6089aefc"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-conteudos_localidades-final.txt",
+      "sha256": "29167cfcb9b61fe9fe64cc81cc702dc5ddede221d4fc9e91d9ce0550c4e03275"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-conteudos_localidades_visual-proposta_pontes_nao_e_oficina_realizada-final.txt",
+      "sha256": "a3db7448972e4165c775834d82820ffb3ef8723627fd2a0d049a87b55e4f445c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-gestos_figurinos_joice.txt",
+      "sha256": "bb9d914360cbc6de8285f42cccca97f86b326c5e895797cfaa1bddbf6f34c6a9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+      "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-rollback-final.txt",
+      "sha256": "1244d53bcd7f1bf9c2b48a1cfc13dcadfc2a5120231c79e0ba79ea7b4abc2d05"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice_percurso.txt",
+      "sha256": "4122ed22b9c507cf55e493acb6118112b3711136bfe422d5d42efd239f72d02e"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-localidades_finais-final.txt",
+      "sha256": "f4c48f95e95a516ca519b57f70e6a9cffa1c2d7ba8f7ace3600c35b9d405bdbc"
+    }
+  ]
+}

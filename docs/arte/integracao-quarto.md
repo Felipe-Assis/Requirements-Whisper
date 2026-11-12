@@ -16,7 +16,7 @@ TodoWrite não está disponível nas ferramentas desta sessão. Registro equival
 
 Preservar cama à esquerda, janela central, criado-mudo à esquerda da cama e escrivaninha à direita. O quarto do doador serve apenas de referência de acabamento. Nenhum original será sobrescrito. Teto inicial deste lote: três chamadas integradas (uma base e até dois objetos), ampliado pelo coordenador para quatro com a variante noturna da mesma base; nenhuma CLI ou chamada de API. A ferramenta não informa preço monetário por chamada.
 
-Referências inspecionadas com `view_image`: `game/images/bg/quarto_manha.png`, `game/images/items/{notebook_fechado,celular,garrafinha,caneta,bloco_de_notas}.png`, `DOADOR/images/bg/quarto_dia.png` e `DOADOR/images/objects/{laptop,phone}.png`. DOADOR = `X:/dev-tmp/Requirements-Whisper/campanha-completa/worktree`.
+Referências inspecionadas com `view_image`: `game/images/_deprecated/bg/quarto_manha.png`, `game/images/items/{notebook_fechado,celular,garrafinha,caneta,bloco_de_notas}.png`, `DOADOR/images/bg/quarto_dia.png` e `DOADOR/images/objects/{laptop,phone}.png`. DOADOR = `X:/dev-tmp/Requirements-Whisper/campanha-completa/worktree`.
 
 Os cinco itens originais são ícones frontais; não têm perspectiva adequada para pousar sobre uma mesa. O laptop do doador é aberto e o telefone está em um suporte vertical. Depois de inspecionar a base, decidiu-se gerar os dois props deitados e compatíveis com os tampos.
 

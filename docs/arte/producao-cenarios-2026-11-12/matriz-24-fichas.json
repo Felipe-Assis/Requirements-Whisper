@@ -113,7 +113,7 @@
     {
       "id": "escritorio-compartilhado",
       "file": "game/images/bg/escritorio_interior_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
       "locality": "Polo Saúde / Torre Compasso",
       "decision": "refinar",
       "status": "parcial",
@@ -546,7 +546,7 @@
     {
       "id": "fachada-compartilhada",
       "file": "game/images/bg/empresa_exterior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
       "locality": "Polo / Torre Vértice",
       "decision": "substituir",
       "status": "parcial",
@@ -702,7 +702,7 @@
     {
       "id": "cozinha-republica",
       "file": "game/images/favores/bg/republica_cozinha_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
       "locality": "República: duas câmeras da mesma cozinha",
       "decision": "refinar",
       "status": "parcial",
@@ -774,7 +774,7 @@
     {
       "id": "cinema-aceso",
       "file": "game/images/favores/bg/cine_sala_acesa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
       "locality": "Cineclube: auditório aceso",
       "decision": "refinar",
       "status": "parcial",
@@ -871,7 +871,7 @@
     {
       "id": "cinema-escuro",
       "file": "game/images/favores/bg/cine_sala_escura.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
       "locality": "Cineclube: blackout e projeção",
       "decision": "refinar",
       "status": "parcial",
@@ -987,8 +987,8 @@
     },
     {
       "id": "festa-legado",
-      "file": "game/images/bg/escritorio_festa.png",
-      "before": "game/images/bg/escritorio_festa.png",
+      "file": "game/images/_deprecated/bg/escritorio_festa.png",
+      "before": "game/images/_deprecated/bg/escritorio_festa.png",
       "locality": "Acervo: escritório de festa antigo",
       "decision": "legado",
       "status": "legado triado",
@@ -1002,8 +1002,8 @@
     },
     {
       "id": "transito-legado",
-      "file": "game/images/bg/transito_dia.png",
-      "before": "game/images/bg/transito_dia.png",
+      "file": "game/images/_deprecated/bg/transito_dia.png",
+      "before": "game/images/_deprecated/bg/transito_dia.png",
       "locality": "Acervo: trânsito dia antigo",
       "decision": "legado",
       "status": "legado triado",
@@ -1018,7 +1018,7 @@
     {
       "id": "festa-ativa",
       "file": "game/images/bg/escritorio_interior_festa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
       "locality": "Festa Polo / celebração Compasso",
       "decision": "refinar",
       "status": "parcial",
@@ -1093,7 +1093,7 @@
     {
       "id": "transito-ativo",
       "file": "game/images/bg/transito_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
       "locality": "Via urbana: trânsito ativo",
       "decision": "refinar",
       "status": "parcial",
@@ -1239,7 +1239,7 @@
     {
       "id": "coworking-telas",
       "file": "game/images/bg/startup_coworking_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
       "locality": "Casarão: coworking GranaGo",
       "decision": "manter",
       "status": "parcial",
@@ -1431,7 +1431,7 @@
     {
       "id": "reuniao-compartilhada",
       "file": "game/images/bg/sala_reunioes_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "locality": "Polo / Casarão / Torre equipe / CAB",
       "decision": "manter",
       "status": "parcial",
@@ -1640,7 +1640,7 @@
     {
       "id": "cafe-compartilhado",
       "file": "game/images/bg/empresa_cafe_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
       "locality": "Copa Polo / esquina / Casarão térreo / Torre térreo e copa",
       "decision": "manter",
       "status": "parcial",
@@ -1888,7 +1888,7 @@
     {
       "id": "instituto-fachada",
       "file": "game/images/bg/fachada_instituto_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
       "locality": "Instituto: entrada pública",
       "decision": "refinar",
       "status": "parcial",
@@ -2124,8 +2124,8 @@
     },
     {
       "id": "central-legado",
-      "file": "game/images/bg/central_atendimento_tarde.png",
-      "before": "game/images/bg/central_atendimento_tarde.png",
+      "file": "game/images/_deprecated/bg/central_atendimento_tarde.png",
+      "before": "game/images/_deprecated/bg/central_atendimento_tarde.png",
       "locality": "Acervo: central de atendimento antiga",
       "decision": "legado",
       "status": "legado triado",
@@ -2140,7 +2140,7 @@
     {
       "id": "cinema-foyer",
       "file": "game/images/favores/bg/cine_foyer_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
       "locality": "Cineclube: foyer/bilheteria",
       "decision": "refinar",
       "status": "parcial",
@@ -2200,7 +2200,7 @@
     {
       "id": "mercado-atelie",
       "file": "game/images/favores/bg/mercado_atelie_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
       "locality": "Mercado das Oficinas: ateliê",
       "decision": "refinar",
       "status": "parcial",
@@ -2265,7 +2265,7 @@
     {
       "id": "pontes-fazer",
       "file": "game/images/favores/bg/pontes_sala_fazer.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
       "locality": "Centro Pontes: sala de fazer",
       "decision": "refinar",
       "status": "parcial",
@@ -2856,7 +2856,7 @@
     {
       "id": "onibus-ancora",
       "file": "game/images/bg/transicao_onibus.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
       "locality": "Ônibus: viagem urbana",
       "decision": "refinar",
       "status": "parcial",

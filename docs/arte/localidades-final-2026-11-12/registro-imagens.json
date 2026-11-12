@@ -1,0 +1,2224 @@
+{
+  "game/images/_deprecated/bg/central_atendimento_manha.png": [
+    "central_atendimento_manha"
+  ],
+  "game/images/_deprecated/bg/central_atendimento_tarde.png": [
+    "central_atendimento_tarde"
+  ],
+  "game/images/_deprecated/bg/escritorio_festa.png": [
+    "escritorio_festa"
+  ],
+  "game/images/_deprecated/bg/escritorio_medica.png": [
+    "escritorio_medica"
+  ],
+  "game/images/_deprecated/bg/quarto_manha.png": [
+    "quarto_manha"
+  ],
+  "game/images/_deprecated/bg/quarto_noite.png": [
+    "quarto_noite"
+  ],
+  "game/images/_deprecated/bg/transito_dia.png": [
+    "transito_dia"
+  ],
+  "game/images/artifacts/cadastro_screen.png": [
+    "cadastro_screen"
+  ],
+  "game/images/artifacts/co_farol_arquitetura.png": [
+    "co_farol_arquitetura"
+  ],
+  "game/images/artifacts/co_farol_auditoria.png": [
+    "co_farol_auditoria"
+  ],
+  "game/images/artifacts/co_farol_consulta.png": [
+    "co_farol_consulta"
+  ],
+  "game/images/artifacts/co_sgc_legado.png": [
+    "co_sgc_legado",
+    "cg_c1"
+  ],
+  "game/images/artifacts/listagem_screen.png": [
+    "listagem_screen"
+  ],
+  "game/images/artifacts/main_screen.png": [
+    "main_screen"
+  ],
+  "game/images/artifacts/main_screen_old.png": [
+    "main_screen_old"
+  ],
+  "game/images/artifacts/st_app_gastos.png": [
+    "st_app_gastos"
+  ],
+  "game/images/artifacts/st_diagrama_arquitetura.png": [
+    "st_diagrama_arquitetura"
+  ],
+  "game/images/artifacts/st_painel_metricas.png": [
+    "st_painel_metricas"
+  ],
+  "game/images/artifacts/st_quadro_kanban.png": [
+    "st_quadro_kanban"
+  ],
+  "game/images/bg/aterro_parque_dia.png": [
+    "aterro_parque_dia",
+    "bg aterro_parque_dia"
+  ],
+  "game/images/bg/aterro_parque_noite.png": [
+    "aterro_parque_noite",
+    "bg aterro_parque_noite"
+  ],
+  "game/images/bg/aterro_parque_tarde.png": [
+    "aterro_parque_tarde",
+    "bg aterro_parque_tarde"
+  ],
+  "game/images/bg/bandejao_universitario_noite.png": [
+    "bandejao_universitario_noite",
+    "bg bandejao_universitario_noite"
+  ],
+  "game/images/bg/bandejao_universitario_noite_ocupado.png": [
+    "bandejao_universitario_noite_ocupado",
+    "bg bandejao_universitario_noite_ocupado"
+  ],
+  "game/images/bg/bandejao_universitario_tarde.png": [
+    "bandejao_universitario_tarde",
+    "bg bandejao_universitario_tarde"
+  ],
+  "game/images/bg/bandejao_universitario_tarde_ocupado.png": [
+    "bandejao_universitario_tarde_ocupado",
+    "bg bandejao_universitario_tarde_ocupado"
+  ],
+  "game/images/bg/cafe_casarao_dia.png": [
+    "cafe_casarao_dia",
+    "bg cafe_casarao_dia"
+  ],
+  "game/images/bg/cafe_casarao_noite.png": [
+    "cafe_casarao_noite",
+    "bg cafe_casarao_noite"
+  ],
+  "game/images/bg/cafe_casarao_tarde.png": [
+    "cafe_casarao_tarde",
+    "bg cafe_casarao_tarde"
+  ],
+  "game/images/bg/cafe_esquina_chuva.png": [
+    "cafe_esquina_chuva",
+    "bg cafe_esquina_chuva"
+  ],
+  "game/images/bg/cafe_esquina_chuva_noite.png": [
+    "cafe_esquina_chuva_noite",
+    "bg cafe_esquina_chuva_noite"
+  ],
+  "game/images/bg/cafe_esquina_manha.png": [
+    "cafe_esquina_manha",
+    "bg cafe_esquina_manha"
+  ],
+  "game/images/bg/cafe_esquina_noite.png": [
+    "cafe_esquina_noite",
+    "bg cafe_esquina_noite"
+  ],
+  "game/images/bg/cafe_esquina_tarde.png": [
+    "cafe_esquina_tarde",
+    "bg cafe_esquina_tarde"
+  ],
+  "game/images/bg/cafe_torre_terreo_dia.png": [
+    "cafe_torre_terreo_dia",
+    "bg cafe_torre_terreo_dia"
+  ],
+  "game/images/bg/cafe_torre_terreo_noite.png": [
+    "cafe_torre_terreo_noite",
+    "bg cafe_torre_terreo_noite"
+  ],
+  "game/images/bg/casarao_exterior_manha.png": [
+    "casarao_exterior_manha"
+  ],
+  "game/images/bg/casarao_exterior_noite.png": [
+    "casarao_exterior_noite"
+  ],
+  "game/images/bg/casarao_exterior_tarde.png": [
+    "casarao_exterior_tarde"
+  ],
+  "game/images/bg/casarao_reuniao_dia.png": [
+    "casarao_reuniao_dia",
+    "bg casarao_reuniao_dia"
+  ],
+  "game/images/bg/compasso_escritorio_festa.png": [
+    "compasso_escritorio_festa",
+    "bg compasso_escritorio_festa"
+  ],
+  "game/images/bg/compasso_escritorio_manha.png": [
+    "compasso_escritorio_manha",
+    "bg compasso_escritorio_manha"
+  ],
+  "game/images/bg/compasso_escritorio_manha_ocupado.png": [
+    "compasso_escritorio_manha_ocupado",
+    "bg compasso_escritorio_manha_ocupado"
+  ],
+  "game/images/bg/compasso_escritorio_noite.png": [
+    "compasso_escritorio_noite",
+    "bg compasso_escritorio_noite"
+  ],
+  "game/images/bg/compasso_escritorio_noite_ocupado.png": [
+    "compasso_escritorio_noite_ocupado",
+    "bg compasso_escritorio_noite_ocupado"
+  ],
+  "game/images/bg/compasso_escritorio_tarde.png": [
+    "compasso_escritorio_tarde",
+    "bg compasso_escritorio_tarde"
+  ],
+  "game/images/bg/compasso_escritorio_tarde_ocupado.png": [
+    "compasso_escritorio_tarde_ocupado",
+    "bg compasso_escritorio_tarde_ocupado"
+  ],
+  "game/images/bg/copa_casarao_almoco.png": [
+    "copa_casarao_almoco",
+    "bg copa_casarao_almoco"
+  ],
+  "game/images/bg/copa_casarao_tarde.png": [
+    "copa_casarao_tarde",
+    "bg copa_casarao_tarde"
+  ],
+  "game/images/bg/copa_torre_tarde.png": [
+    "copa_torre_tarde",
+    "bg copa_torre_tarde"
+  ],
+  "game/images/bg/cozinha_noite.png": [
+    "cozinha_noite",
+    "bg cozinha_noite"
+  ],
+  "game/images/bg/demo_day_auditorio.png": [
+    "demo_day_auditorio",
+    "bg demo_day_auditorio"
+  ],
+  "game/images/bg/empresa_cafe_manha.png": [
+    "empresa_cafe_manha",
+    "bg empresa_cafe_manha"
+  ],
+  "game/images/bg/empresa_cafe_noite.png": [
+    "empresa_cafe_noite",
+    "bg empresa_cafe_noite"
+  ],
+  "game/images/bg/empresa_cafe_tarde.png": [
+    "empresa_cafe_tarde",
+    "bg empresa_cafe_tarde"
+  ],
+  "game/images/bg/empresa_exterior_manha.png": [
+    "empresa_exterior_manha",
+    "bg empresa_exterior_manha"
+  ],
+  "game/images/bg/empresa_exterior_noite.png": [
+    "empresa_exterior_noite",
+    "bg empresa_exterior_noite"
+  ],
+  "game/images/bg/empresa_exterior_tarde.png": [
+    "empresa_exterior_tarde"
+  ],
+  "game/images/bg/escritorio_interior_festa.png": [
+    "escritorio_interior_festa",
+    "cg_rw_teste",
+    "bg escritorio_interior_festa"
+  ],
+  "game/images/bg/escritorio_interior_manha.png": [
+    "escritorio_interior_manha",
+    "bg escritorio_interior_manha"
+  ],
+  "game/images/bg/escritorio_interior_manha_ocupado.png": [
+    "escritorio_interior_manha_ocupado",
+    "bg escritorio_interior_manha_ocupado"
+  ],
+  "game/images/bg/escritorio_interior_noite.png": [
+    "escritorio_interior_noite",
+    "bg escritorio_interior_noite"
+  ],
+  "game/images/bg/escritorio_interior_noite_ocupado.png": [
+    "escritorio_interior_noite_ocupado",
+    "bg escritorio_interior_noite_ocupado"
+  ],
+  "game/images/bg/escritorio_interior_tarde.png": [
+    "escritorio_interior_tarde",
+    "bg escritorio_interior_tarde"
+  ],
+  "game/images/bg/escritorio_interior_tarde_ocupado.png": [
+    "escritorio_interior_tarde_ocupado",
+    "bg escritorio_interior_tarde_ocupado"
+  ],
+  "game/images/bg/escritorio_interior_vazio.png": [
+    "escritorio_interior_vazio",
+    "bg escritorio_interior_vazio"
+  ],
+  "game/images/bg/fachada_instituto_manha.png": [
+    "fachada_instituto_manha"
+  ],
+  "game/images/bg/fachada_instituto_noite.png": [
+    "fachada_instituto_noite"
+  ],
+  "game/images/bg/fachada_instituto_tarde.png": [
+    "fachada_instituto_tarde",
+    "bg fachada_instituto_tarde"
+  ],
+  "game/images/bg/mostra_auditorio.png": [
+    "mostra_auditorio",
+    "bg mostra_auditorio"
+  ],
+  "game/images/bg/refeitorio_noite.png": [
+    "refeitorio_noite",
+    "bg refeitorio_noite"
+  ],
+  "game/images/bg/refeitorio_noite_ocupado.png": [
+    "refeitorio_noite_ocupado",
+    "bg refeitorio_noite_ocupado"
+  ],
+  "game/images/bg/refeitorio_tarde.png": [
+    "refeitorio_tarde",
+    "bg refeitorio_tarde"
+  ],
+  "game/images/bg/refeitorio_tarde_ocupado.png": [
+    "refeitorio_tarde_ocupado",
+    "bg refeitorio_tarde_ocupado"
+  ],
+  "game/images/bg/refeitorio_torre_noite.png": [
+    "refeitorio_torre_noite",
+    "bg refeitorio_torre_noite"
+  ],
+  "game/images/bg/refeitorio_torre_noite_ocupado.png": [
+    "refeitorio_torre_noite_ocupado",
+    "bg refeitorio_torre_noite_ocupado"
+  ],
+  "game/images/bg/refeitorio_torre_tarde.png": [
+    "refeitorio_torre_tarde",
+    "bg refeitorio_torre_tarde"
+  ],
+  "game/images/bg/refeitorio_torre_tarde_ocupado.png": [
+    "refeitorio_torre_tarde_ocupado",
+    "bg refeitorio_torre_tarde_ocupado"
+  ],
+  "game/images/bg/sala_arquivo_tarde.png": [
+    "sala_arquivo_tarde",
+    "bg sala_arquivo_tarde"
+  ],
+  "game/images/bg/sala_reunioes_manha.png": [
+    "sala_reunioes_manha",
+    "bg sala_reunioes_manha"
+  ],
+  "game/images/bg/sala_reunioes_noite.png": [
+    "sala_reunioes_noite",
+    "bg sala_reunioes_noite"
+  ],
+  "game/images/bg/sala_reunioes_tarde.png": [
+    "sala_reunioes_tarde",
+    "bg sala_reunioes_tarde"
+  ],
+  "game/images/bg/sala_servidores.png": [
+    "sala_servidores",
+    "bg sala_servidores"
+  ],
+  "game/images/bg/startup_coworking_manha.png": [
+    "startup_coworking_manha",
+    "bg startup_coworking_manha"
+  ],
+  "game/images/bg/startup_coworking_noite.png": [
+    "startup_coworking_noite",
+    "bg startup_coworking_noite"
+  ],
+  "game/images/bg/startup_coworking_tarde.png": [
+    "startup_coworking_tarde",
+    "bg startup_coworking_tarde"
+  ],
+  "game/images/bg/startup_terraco_noite.png": [
+    "startup_terraco_noite",
+    "bg startup_terraco_noite"
+  ],
+  "game/images/bg/tela_conquistas.png": [
+    "tela_conquistas",
+    "bg tela_conquistas",
+    "bg creditos"
+  ],
+  "game/images/bg/torre_cab_dia.png": [
+    "torre_cab_dia",
+    "bg torre_cab_dia"
+  ],
+  "game/images/bg/torre_cab_noite.png": [
+    "torre_cab_noite",
+    "bg torre_cab_noite"
+  ],
+  "game/images/bg/torre_reuniao_dia.png": [
+    "torre_reuniao_dia",
+    "bg torre_reuniao_dia"
+  ],
+  "game/images/bg/torre_vertice_exterior_manha.png": [
+    "torre_vertice_exterior_manha"
+  ],
+  "game/images/bg/torre_vertice_exterior_noite.png": [
+    "torre_vertice_exterior_noite"
+  ],
+  "game/images/bg/torre_vertice_exterior_tarde.png": [
+    "torre_vertice_exterior_tarde"
+  ],
+  "game/images/bg/transicao_calcada.png": [
+    "transicao_calcada"
+  ],
+  "game/images/bg/transicao_calcada_noite.png": [
+    "transicao_calcada_noite"
+  ],
+  "game/images/bg/transicao_campus.png": [
+    "transicao_campus"
+  ],
+  "game/images/bg/transicao_campus_noite.png": [
+    "transicao_campus_noite"
+  ],
+  "game/images/bg/transicao_elevador.png": [
+    "transicao_elevador"
+  ],
+  "game/images/bg/transicao_elevador_noite.png": [
+    "transicao_elevador_noite"
+  ],
+  "game/images/bg/transicao_escada.png": [
+    "transicao_escada"
+  ],
+  "game/images/bg/transicao_escada_dia.png": [
+    "transicao_escada_dia"
+  ],
+  "game/images/bg/transicao_escada_noite.png": [
+    "transicao_escada_noite"
+  ],
+  "game/images/bg/transicao_metro.png": [
+    "transicao_metro"
+  ],
+  "game/images/bg/transicao_onibus.png": [
+    "transicao_onibus"
+  ],
+  "game/images/bg/transicao_onibus_dia.png": [
+    "transicao_onibus_dia"
+  ],
+  "game/images/bg/transicao_onibus_noite.png": [
+    "transicao_onibus_noite"
+  ],
+  "game/images/bg/transito_botafogo_manha.png": [
+    "transito_botafogo_manha",
+    "bg transito_botafogo_manha"
+  ],
+  "game/images/bg/transito_manha.png": [
+    "transito_manha",
+    "bg transito_manha"
+  ],
+  "game/images/bg/transito_noite.png": [
+    "transito_noite",
+    "bg transito_noite"
+  ],
+  "game/images/bg/transito_tarde.png": [
+    "transito_tarde",
+    "bg transito_tarde"
+  ],
+  "game/images/brands/byebyefumo_icon.png": [
+    "byebyefumo_icon"
+  ],
+  "game/images/brands/compasso_icon.png": [
+    "compasso_icon"
+  ],
+  "game/images/brands/granago_icon.png": [
+    "granago_icon"
+  ],
+  "game/images/cgs/c1.png": [
+    "c1",
+    "cg_c1"
+  ],
+  "game/images/cgs/c2.png": [
+    "c2",
+    "cg_c2"
+  ],
+  "game/images/cgs/c3.png": [
+    "c3",
+    "cg_c3"
+  ],
+  "game/images/cgs/j10_praia.png": [
+    "j10_praia",
+    "cg_j10_praia"
+  ],
+  "game/images/cgs/j1_chuva.png": [
+    "j1_chuva",
+    "cg_j1_chuva"
+  ],
+  "game/images/cgs/j1_seco.png": [
+    "j1_seco",
+    "cg_j1_seco"
+  ],
+  "game/images/cgs/j2_cafe.png": [
+    "j2_cafe",
+    "cg_j2_cafe"
+  ],
+  "game/images/cgs/j2_cafe_noite.png": [
+    "j2_cafe_noite",
+    "cg_j2_cafe_noite"
+  ],
+  "game/images/cgs/j2_orla.png": [
+    "j2_orla",
+    "cg_j2_orla"
+  ],
+  "game/images/cgs/j3.png": [
+    "j3",
+    "cg_j3"
+  ],
+  "game/images/cgs/j5_campus.png": [
+    "j5_campus",
+    "cg_j5_campus"
+  ],
+  "game/images/cgs/j5_casa.png": [
+    "j5_casa",
+    "cg_j5_casa"
+  ],
+  "game/images/cgs/j6_campus.png": [
+    "j6_campus",
+    "cg_j6_campus"
+  ],
+  "game/images/cgs/j7_casual_preto.png": [
+    "j7_casual_preto",
+    "cg_j7_casual_preto"
+  ],
+  "game/images/cgs/j8_chuva.png": [
+    "j8_chuva",
+    "cg_j8_chuva"
+  ],
+  "game/images/cgs/j9_casa.png": [
+    "j9_casa",
+    "cg_j9_casa"
+  ],
+  "game/images/cgs/j9_casa_noite.png": [
+    "j9_casa_noite",
+    "cg_j9_casa_noite"
+  ],
+  "game/images/cgs/s1.png": [
+    "s1",
+    "cg_s1"
+  ],
+  "game/images/cgs/s4.png": [
+    "s4",
+    "cg_s4"
+  ],
+  "game/images/cgs/s6.png": [
+    "s6",
+    "cg_s6"
+  ],
+  "game/images/cgs/t1.png": [
+    "t1",
+    "cg_t1"
+  ],
+  "game/images/cgs/u1.png": [
+    "u1",
+    "cg_u1"
+  ],
+  "game/images/cgs/u2.png": [
+    "u2",
+    "cg_u2"
+  ],
+  "game/images/cgs/u5.png": [
+    "u5",
+    "cg_u5"
+  ],
+  "game/images/characters/aline/neutral.png": [
+    "neutral"
+  ],
+  "game/images/characters/aline/positive.png": [
+    "positive"
+  ],
+  "game/images/characters/aline/retorno_neutral.png": [
+    "retorno_neutral"
+  ],
+  "game/images/characters/aline/retorno_positive.png": [
+    "retorno_positive"
+  ],
+  "game/images/characters/aline/retorno_thinking.png": [
+    "retorno_thinking"
+  ],
+  "game/images/characters/aline/thinking.png": [
+    "thinking"
+  ],
+  "game/images/characters/amigo/base.png": [
+    "base",
+    "npc_roommate neutral"
+  ],
+  "game/images/characters/amigo/portrait.png": [
+    "portrait"
+  ],
+  "game/images/characters/co_dev/serious.png": [
+    "serious",
+    "co_dev serious"
+  ],
+  "game/images/characters/developer_ai/concentrated.png": [
+    "concentrated",
+    "developer_ai concentrated"
+  ],
+  "game/images/characters/developer_project/confident.png": [
+    "confident",
+    "developer_project confident",
+    "developer_project neutral",
+    "developer_project positive"
+  ],
+  "game/images/characters/developer_requirements/enthusiastic.png": [
+    "enthusiastic",
+    "developer_requirements enthusiastic",
+    "developer_requirements positive"
+  ],
+  "game/images/characters/joice/campus_caring.png": [
+    "campus_caring",
+    "joice campus_caring"
+  ],
+  "game/images/characters/joice/campus_laugh.png": [
+    "campus_laugh",
+    "joice campus_laugh"
+  ],
+  "game/images/characters/joice/campus_neutral.png": [
+    "campus_neutral",
+    "joice campus_neutral"
+  ],
+  "game/images/characters/joice/campus_positive.png": [
+    "campus_positive",
+    "joice campus_positive"
+  ],
+  "game/images/characters/joice/campus_thinking.png": [
+    "campus_thinking",
+    "joice campus_thinking"
+  ],
+  "game/images/characters/joice/casa_neutral.png": [
+    "casa_neutral",
+    "joice casa_neutral"
+  ],
+  "game/images/characters/joice/casa_positive.png": [
+    "casa_positive",
+    "joice casa_positive"
+  ],
+  "game/images/characters/joice/casa_thinking.png": [
+    "casa_thinking",
+    "joice casa_thinking"
+  ],
+  "game/images/characters/joice/celebracao_neutral.png": [
+    "celebracao_neutral",
+    "joice celebracao_neutral"
+  ],
+  "game/images/characters/joice/celebracao_positive.png": [
+    "celebracao_positive",
+    "joice celebracao_positive"
+  ],
+  "game/images/characters/joice/celebracao_thinking.png": [
+    "celebracao_thinking",
+    "joice celebracao_thinking"
+  ],
+  "game/images/characters/joice/chuva_neutral.png": [
+    "chuva_neutral",
+    "joice chuva_neutral"
+  ],
+  "game/images/characters/joice/chuva_positive.png": [
+    "chuva_positive",
+    "joice chuva_positive"
+  ],
+  "game/images/characters/joice/chuva_thinking.png": [
+    "chuva_thinking",
+    "joice chuva_thinking"
+  ],
+  "game/images/characters/joice/passeio_neutral.png": [
+    "passeio_neutral",
+    "joice passeio_neutral"
+  ],
+  "game/images/characters/joice/passeio_positive.png": [
+    "passeio_positive",
+    "joice passeio_positive"
+  ],
+  "game/images/characters/joice/passeio_thinking.png": [
+    "passeio_thinking",
+    "joice passeio_thinking"
+  ],
+  "game/images/eileen happy.png": [
+    "eileen happy"
+  ],
+  "game/images/evolucao/campus/biblioteca_dia.png": [
+    "biblioteca_dia",
+    "bg biblioteca_dia"
+  ],
+  "game/images/evolucao/campus/biblioteca_noite.png": [
+    "biblioteca_noite",
+    "bg biblioteca_noite"
+  ],
+  "game/images/evolucao/campus/campus_mesa.png": [
+    "campus_mesa",
+    "bg campus_sala_dia"
+  ],
+  "game/images/evolucao/campus/campus_noite_mesa.png": [
+    "campus_noite_mesa",
+    "bg campus_sala_noite"
+  ],
+  "game/images/evolucao/campus/laboratorio_dia.png": [
+    "laboratorio_dia",
+    "bg laboratorio_dia"
+  ],
+  "game/images/evolucao/campus/laboratorio_dia_ativo.png": [
+    "laboratorio_dia_ativo",
+    "bg laboratorio_dia_ativo"
+  ],
+  "game/images/evolucao/campus/laboratorio_noite.png": [
+    "laboratorio_noite",
+    "bg laboratorio_noite"
+  ],
+  "game/images/evolucao/campus/laboratorio_noite_ativo.png": [
+    "laboratorio_noite_ativo",
+    "bg laboratorio_noite_ativo"
+  ],
+  "game/images/evolucao/cidade/praia_areia_manha.png": [
+    "praia_areia_manha",
+    "bg praia_areia_manha"
+  ],
+  "game/images/evolucao/cidade/praia_areia_noite.png": [
+    "praia_areia_noite",
+    "bg praia_areia_noite"
+  ],
+  "game/images/evolucao/cidade/praia_areia_tarde.png": [
+    "praia_areia_tarde",
+    "bg praia_areia_tarde"
+  ],
+  "game/images/evolucao/figurinos/co_dev_retorno.png": [
+    "co_dev_retorno",
+    "co_dev retorno"
+  ],
+  "game/images/evolucao/figurinos/co_dev_retorno_positive.png": [
+    "co_dev_retorno_positive",
+    "co_dev retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/co_dev_retorno_thinking.png": [
+    "co_dev_retorno_thinking",
+    "co_dev retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/co_mentora_retorno.png": [
+    "co_mentora_retorno",
+    "co_mentora retorno"
+  ],
+  "game/images/evolucao/figurinos/co_mentora_retorno_positive.png": [
+    "co_mentora_retorno_positive",
+    "co_mentora retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/co_mentora_retorno_thinking.png": [
+    "co_mentora_retorno_thinking",
+    "co_mentora retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/co_qualidade_retorno.png": [
+    "co_qualidade_retorno",
+    "co_qualidade retorno"
+  ],
+  "game/images/evolucao/figurinos/co_qualidade_retorno_positive.png": [
+    "co_qualidade_retorno_positive",
+    "co_qualidade retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/co_qualidade_retorno_thinking.png": [
+    "co_qualidade_retorno_thinking",
+    "co_qualidade retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/co_solicitante_base_positive.png": [
+    "co_solicitante_base_positive",
+    "co_solicitante base_positive"
+  ],
+  "game/images/evolucao/figurinos/co_solicitante_retorno.png": [
+    "co_solicitante_retorno",
+    "co_solicitante retorno"
+  ],
+  "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png": [
+    "co_solicitante_retorno_positive",
+    "co_solicitante retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png": [
+    "co_solicitante_retorno_thinking",
+    "co_solicitante retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/co_supervisora_base_positive.png": [
+    "co_supervisora_base_positive",
+    "co_supervisora base_positive"
+  ],
+  "game/images/evolucao/figurinos/co_supervisora_retorno.png": [
+    "co_supervisora_retorno",
+    "co_supervisora retorno"
+  ],
+  "game/images/evolucao/figurinos/co_supervisora_retorno_positive.png": [
+    "co_supervisora_retorno_positive",
+    "co_supervisora retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/co_supervisora_retorno_thinking.png": [
+    "co_supervisora_retorno_thinking",
+    "co_supervisora retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_ai_retorno.png": [
+    "developer_ai_retorno",
+    "developer_ai retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_ai_retorno_positive.png": [
+    "developer_ai_retorno_positive",
+    "developer_ai retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_ai_retorno_thinking.png": [
+    "developer_ai_retorno_thinking",
+    "developer_ai retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_coding_retorno.png": [
+    "developer_coding_retorno",
+    "developer_coding retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_coding_retorno_positive.png": [
+    "developer_coding_retorno_positive",
+    "developer_coding retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_coding_retorno_thinking.png": [
+    "developer_coding_retorno_thinking",
+    "developer_coding retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_management_base_positive.png": [
+    "developer_management_base_positive",
+    "developer_management base_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_management_retorno.png": [
+    "developer_management_retorno",
+    "developer_management retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_management_retorno_positive.png": [
+    "developer_management_retorno_positive",
+    "developer_management retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_management_retorno_thinking.png": [
+    "developer_management_retorno_thinking",
+    "developer_management retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_project_retorno.png": [
+    "developer_project_retorno",
+    "developer_project retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_project_retorno_positive.png": [
+    "developer_project_retorno_positive",
+    "developer_project retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_project_retorno_thinking.png": [
+    "developer_project_retorno_thinking",
+    "developer_project retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_quality_retorno.png": [
+    "developer_quality_retorno",
+    "developer_quality retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_quality_retorno_positive.png": [
+    "developer_quality_retorno_positive",
+    "developer_quality retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_quality_retorno_thinking.png": [
+    "developer_quality_retorno_thinking",
+    "developer_quality retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_security_base_positive.png": [
+    "developer_security_base_positive",
+    "developer_security base_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_security_retorno.png": [
+    "developer_security_retorno",
+    "developer_security retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_security_retorno_positive.png": [
+    "developer_security_retorno_positive",
+    "developer_security retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_security_retorno_thinking.png": [
+    "developer_security_retorno_thinking",
+    "developer_security retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/developer_test_retorno.png": [
+    "developer_test_retorno",
+    "developer_test retorno"
+  ],
+  "game/images/evolucao/figurinos/developer_test_retorno_positive.png": [
+    "developer_test_retorno_positive",
+    "developer_test retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/developer_test_retorno_thinking.png": [
+    "developer_test_retorno_thinking",
+    "developer_test retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/doutora_1_retorno.png": [
+    "doutora_1_retorno",
+    "doutora_1 retorno"
+  ],
+  "game/images/evolucao/figurinos/doutora_1_retorno_positive.png": [
+    "doutora_1_retorno_positive",
+    "doutora_1 retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/doutora_1_retorno_thinking.png": [
+    "doutora_1_retorno_thinking",
+    "doutora_1 retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/doutora_2_retorno.png": [
+    "doutora_2_retorno",
+    "doutora_2 retorno"
+  ],
+  "game/images/evolucao/figurinos/doutora_2_retorno_positive.png": [
+    "doutora_2_retorno_positive",
+    "doutora_2 retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/doutora_2_retorno_thinking.png": [
+    "doutora_2_retorno_thinking",
+    "doutora_2 retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/emily_campo_neutral.png": [
+    "emily_campo_neutral",
+    "developer_requirements campo_neutral"
+  ],
+  "game/images/evolucao/figurinos/emily_campo_positive.png": [
+    "emily_campo_positive",
+    "developer_requirements campo_positive"
+  ],
+  "game/images/evolucao/figurinos/emily_campo_thinking.png": [
+    "emily_campo_thinking",
+    "developer_requirements campo_thinking"
+  ],
+  "game/images/evolucao/figurinos/joice_casual_preto_chiclete.png": [
+    "joice_casual_preto_chiclete",
+    "joice casual_preto_chiclete"
+  ],
+  "game/images/evolucao/figurinos/joice_casual_preto_neutral.png": [
+    "joice_casual_preto_neutral",
+    "joice casual_preto_neutral"
+  ],
+  "game/images/evolucao/figurinos/joice_casual_preto_positive.png": [
+    "joice_casual_preto_positive",
+    "joice casual_preto_positive"
+  ],
+  "game/images/evolucao/figurinos/joice_praia_neutral.png": [
+    "joice_praia_neutral",
+    "joice praia_neutral"
+  ],
+  "game/images/evolucao/figurinos/joice_praia_positive.png": [
+    "joice_praia_positive",
+    "joice praia_positive"
+  ],
+  "game/images/evolucao/figurinos/joice_praia_thinking.png": [
+    "joice_praia_thinking",
+    "joice praia_thinking"
+  ],
+  "game/images/evolucao/figurinos/jorge_arquivo_neutral.png": [
+    "jorge_arquivo_neutral",
+    "co_legado arquivo_neutral"
+  ],
+  "game/images/evolucao/figurinos/jorge_arquivo_positive.png": [
+    "jorge_arquivo_positive",
+    "co_legado arquivo_positive"
+  ],
+  "game/images/evolucao/figurinos/jorge_arquivo_thinking.png": [
+    "jorge_arquivo_thinking",
+    "co_legado arquivo_thinking"
+  ],
+  "game/images/evolucao/figurinos/lorena_pesquisa_neutral.png": [
+    "lorena_pesquisa_neutral"
+  ],
+  "game/images/evolucao/figurinos/lorena_pesquisa_positive.png": [
+    "lorena_pesquisa_positive"
+  ],
+  "game/images/evolucao/figurinos/lorena_pesquisa_thinking.png": [
+    "lorena_pesquisa_thinking"
+  ],
+  "game/images/evolucao/figurinos/npc_roommate_base_positive.png": [
+    "npc_roommate_base_positive",
+    "npc_roommate base_positive"
+  ],
+  "game/images/evolucao/figurinos/npc_roommate_base_thinking.png": [
+    "npc_roommate_base_thinking",
+    "npc_roommate base_thinking"
+  ],
+  "game/images/evolucao/figurinos/npc_roommate_retorno.png": [
+    "npc_roommate_retorno",
+    "npc_roommate retorno"
+  ],
+  "game/images/evolucao/figurinos/npc_roommate_retorno_positive.png": [
+    "npc_roommate_retorno_positive",
+    "npc_roommate retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png": [
+    "npc_roommate_retorno_thinking",
+    "npc_roommate retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/st_ceo_base_positive.png": [
+    "st_ceo_base_positive",
+    "st_ceo base_positive"
+  ],
+  "game/images/evolucao/figurinos/st_ceo_retorno.png": [
+    "st_ceo_retorno",
+    "st_ceo retorno"
+  ],
+  "game/images/evolucao/figurinos/st_ceo_retorno_positive.png": [
+    "st_ceo_retorno_positive",
+    "st_ceo retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/st_ceo_retorno_thinking.png": [
+    "st_ceo_retorno_thinking",
+    "st_ceo retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/st_estudante_base_positive.png": [
+    "st_estudante_base_positive"
+  ],
+  "game/images/evolucao/figurinos/st_estudante_retorno.png": [
+    "st_estudante_retorno"
+  ],
+  "game/images/evolucao/figurinos/st_estudante_retorno_positive.png": [
+    "st_estudante_retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/st_estudante_retorno_thinking.png": [
+    "st_estudante_retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/st_mentora_retorno.png": [
+    "st_mentora_retorno",
+    "st_mentora retorno"
+  ],
+  "game/images/evolucao/figurinos/st_mentora_retorno_positive.png": [
+    "st_mentora_retorno_positive",
+    "st_mentora retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/st_mentora_retorno_thinking.png": [
+    "st_mentora_retorno_thinking",
+    "st_mentora retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/st_mobile_retorno.png": [
+    "st_mobile_retorno",
+    "st_mobile retorno"
+  ],
+  "game/images/evolucao/figurinos/st_mobile_retorno_positive.png": [
+    "st_mobile_retorno_positive",
+    "st_mobile retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/st_mobile_retorno_thinking.png": [
+    "st_mobile_retorno_thinking",
+    "st_mobile retorno_thinking"
+  ],
+  "game/images/evolucao/figurinos/st_techlead_retorno.png": [
+    "st_techlead_retorno",
+    "st_techlead retorno"
+  ],
+  "game/images/evolucao/figurinos/st_techlead_retorno_positive.png": [
+    "st_techlead_retorno_positive",
+    "st_techlead retorno_positive"
+  ],
+  "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png": [
+    "st_techlead_retorno_thinking",
+    "st_techlead retorno_thinking"
+  ],
+  "game/images/evolucao/harmonizacao/bia_base_neutral.png": [
+    "bia_base_neutral",
+    "st_estudante neutral",
+    "st_estudante confident",
+    "st_estudante concentrated"
+  ],
+  "game/images/evolucao/harmonizacao/bia_base_positive.png": [
+    "bia_base_positive",
+    "st_estudante positive",
+    "st_estudante enthusiastic",
+    "st_estudante base_positive"
+  ],
+  "game/images/evolucao/harmonizacao/bia_base_thinking.png": [
+    "bia_base_thinking",
+    "st_estudante thinking",
+    "st_estudante serious"
+  ],
+  "game/images/evolucao/harmonizacao/bia_portrait.png": [
+    "bia_portrait",
+    "st_estudante portrait"
+  ],
+  "game/images/evolucao/harmonizacao/bia_retorno_neutral.png": [
+    "bia_retorno_neutral",
+    "st_estudante retorno"
+  ],
+  "game/images/evolucao/harmonizacao/bia_retorno_positive.png": [
+    "bia_retorno_positive",
+    "st_estudante retorno_positive"
+  ],
+  "game/images/evolucao/harmonizacao/bia_retorno_thinking.png": [
+    "bia_retorno_thinking",
+    "st_estudante retorno_thinking"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_original_neutral.png": [
+    "lorena_original_neutral",
+    "st_qualidade neutral",
+    "st_qualidade confident",
+    "st_qualidade concentrated"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_original_positive.png": [
+    "lorena_original_positive",
+    "st_qualidade positive",
+    "st_qualidade enthusiastic"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_original_serious.png": [
+    "lorena_original_serious",
+    "st_qualidade serious"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_original_thinking.png": [
+    "lorena_original_thinking",
+    "st_qualidade thinking"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_portrait.png": [
+    "lorena_portrait",
+    "st_qualidade portrait"
+  ],
+  "game/images/evolucao/interiores/farol_central_dia.png": [
+    "farol_central_dia"
+  ],
+  "game/images/evolucao/interiores/farol_central_dia_ocupado.png": [
+    "farol_central_dia_ocupado",
+    "bg central_atendimento_manha",
+    "bg central_atendimento_tarde"
+  ],
+  "game/images/evolucao/interiores/farol_central_noite.png": [
+    "farol_central_noite"
+  ],
+  "game/images/evolucao/interiores/farol_central_noite_ocupado.png": [
+    "farol_central_noite_ocupado",
+    "bg central_atendimento_noite"
+  ],
+  "game/images/evolucao/interiores/farol_terminal.png": [
+    "farol_terminal"
+  ],
+  "game/images/evolucao/interiores/saude_atendimento_dia.png": [
+    "saude_atendimento_dia",
+    "bg saude_atendimento_dia"
+  ],
+  "game/images/evolucao/interiores/saude_atendimento_noite.png": [
+    "saude_atendimento_noite",
+    "bg saude_atendimento_noite"
+  ],
+  "game/images/evolucao/interiores/saude_consultorio_dia.png": [
+    "saude_consultorio_dia",
+    "bg escritorio_medica"
+  ],
+  "game/images/evolucao/interiores/saude_consultorio_noite.png": [
+    "saude_consultorio_noite",
+    "bg saude_consultorio_noite"
+  ],
+  "game/images/evolucao/interiores/saude_prancheta.png": [
+    "saude_prancheta"
+  ],
+  "game/images/evolucao/interiores/saude_recepcao_dia.png": [
+    "saude_recepcao_dia",
+    "bg saude_recepcao_dia"
+  ],
+  "game/images/evolucao/interiores/saude_recepcao_noite.png": [
+    "saude_recepcao_noite",
+    "bg saude_recepcao_noite"
+  ],
+  "game/images/evolucao/interiores/trocado_entrevista_dia.png": [
+    "trocado_entrevista_dia",
+    "bg startup_sala_vidro_dia"
+  ],
+  "game/images/evolucao/interiores/trocado_entrevista_noite.png": [
+    "trocado_entrevista_noite",
+    "bg startup_sala_vidro_noite"
+  ],
+  "game/images/evolucao/interiores/trocado_pasta_recibo.png": [
+    "trocado_pasta_recibo"
+  ],
+  "game/images/evolucao/joice/amostras_tecido.png": [
+    "amostras_tecido"
+  ],
+  "game/images/evolucao/joice/caderno_colecao.png": [
+    "caderno_colecao"
+  ],
+  "game/images/evolucao/joice/casa_chuva.png": [
+    "casa_chuva",
+    "bg joice_casa_chuva"
+  ],
+  "game/images/evolucao/joice/casa_dia.png": [
+    "casa_dia",
+    "bg joice_casa_dia"
+  ],
+  "game/images/evolucao/joice/casa_noite.png": [
+    "casa_noite",
+    "bg joice_casa_noite"
+  ],
+  "game/images/evolucao/joice/casa_tarde.png": [
+    "casa_tarde",
+    "bg joice_casa_tarde"
+  ],
+  "game/images/evolucao/objetos/bloco_de_notas.png": [
+    "bloco_de_notas",
+    "item bloco_de_notas",
+    "item bloco_de_notas_small",
+    "item bloco_de_notas_idle",
+    "item bloco_de_notas_hover"
+  ],
+  "game/images/evolucao/objetos/caneta.png": [
+    "caneta",
+    "item caneta",
+    "item caneta_small",
+    "item caneta_idle",
+    "item caneta_hover"
+  ],
+  "game/images/evolucao/objetos/celular.png": [
+    "celular",
+    "item celular",
+    "item celular_small",
+    "item celular_idle",
+    "item celular_hover"
+  ],
+  "game/images/evolucao/objetos/garrafinha.png": [
+    "garrafinha",
+    "item garrafinha",
+    "item garrafinha_small",
+    "item garrafinha_idle",
+    "item garrafinha_hover"
+  ],
+  "game/images/evolucao/objetos/notebook.png": [
+    "notebook",
+    "item notebook",
+    "item notebook_idle",
+    "item notebook_hover",
+    "item notebook_aberto",
+    "item notebook_aberto_small",
+    "item notebook_aberto_idle",
+    "item notebook_aberto_hover",
+    "item notebook_fechado",
+    "item notebook_fechado_small",
+    "item notebook_fechado_idle",
+    "item notebook_fechado_hover"
+  ],
+  "game/images/evolucao/quarto/celular_manha.png": [
+    "celular_manha"
+  ],
+  "game/images/evolucao/quarto/notebook_fechado_manha.png": [
+    "notebook_fechado_manha"
+  ],
+  "game/images/evolucao/quarto/quarto_manha_base.png": [
+    "quarto_manha_base",
+    "bg quarto_manha"
+  ],
+  "game/images/evolucao/quarto/quarto_noite_base.png": [
+    "quarto_noite_base",
+    "bg quarto_noite"
+  ],
+  "game/images/evolucao/ui/dialogue_frame.png": [
+    "dialogue_frame"
+  ],
+  "game/images/favores/animais/gato_deitado.png": [
+    "gato_deitado",
+    "favor_animal gato"
+  ],
+  "game/images/favores/animais/pingo_deitado.png": [
+    "pingo_deitado",
+    "favor_animal pingo_deitado"
+  ],
+  "game/images/favores/animais/pingo_guia.png": [
+    "pingo_guia",
+    "favor_animal pingo_guia"
+  ],
+  "game/images/favores/animais/pingo_sentado.png": [
+    "pingo_sentado",
+    "favor_animal pingo_sentado"
+  ],
+  "game/images/favores/artefatos/academia_folha_mural_aberta.png": [
+    "academia_folha_mural_aberta"
+  ],
+  "game/images/favores/artefatos/academia_folha_mural_confirmacao.png": [
+    "academia_folha_mural_confirmacao"
+  ],
+  "game/images/favores/artefatos/aviso_prova.png": [
+    "aviso_prova"
+  ],
+  "game/images/favores/artefatos/bento_cartaz_encontro.png": [
+    "bento_cartaz_encontro"
+  ],
+  "game/images/favores/artefatos/bento_cartaz_rotina.png": [
+    "bento_cartaz_rotina"
+  ],
+  "game/images/favores/artefatos/bento_folheto_perguntas.png": [
+    "bento_folheto_perguntas"
+  ],
+  "game/images/favores/artefatos/bento_folheto_primeiro_contato.png": [
+    "bento_folheto_primeiro_contato"
+  ],
+  "game/images/favores/artefatos/bento_folheto_rotina.png": [
+    "bento_folheto_rotina"
+  ],
+  "game/images/favores/artefatos/campus_foto_banco.png": [
+    "campus_foto_banco"
+  ],
+  "game/images/favores/artefatos/campus_foto_bebedouro.png": [
+    "campus_foto_bebedouro"
+  ],
+  "game/images/favores/artefatos/campus_foto_corredor.png": [
+    "campus_foto_corredor"
+  ],
+  "game/images/favores/artefatos/cine_cartaz_corrigido.png": [
+    "cine_cartaz_corrigido"
+  ],
+  "game/images/favores/artefatos/cine_cartaz_corte_curto.png": [
+    "cine_cartaz_corte_curto"
+  ],
+  "game/images/favores/artefatos/cine_cartaz_roda.png": [
+    "cine_cartaz_roda"
+  ],
+  "game/images/favores/artefatos/cine_foto_ademar.png": [
+    "cine_foto_ademar"
+  ],
+  "game/images/favores/artefatos/cine_quadro_conversa_parada.png": [
+    "cine_quadro_conversa_parada"
+  ],
+  "game/images/favores/artefatos/cine_quadro_frutas.png": [
+    "cine_quadro_frutas"
+  ],
+  "game/images/favores/artefatos/cine_quadro_onibus.png": [
+    "cine_quadro_onibus"
+  ],
+  "game/images/favores/artefatos/cine_quadro_portao.png": [
+    "cine_quadro_portao"
+  ],
+  "game/images/favores/artefatos/cine_quadro_toalha.png": [
+    "cine_quadro_toalha"
+  ],
+  "game/images/favores/artefatos/concurso_convite_mostra_aberta.png": [
+    "concurso_convite_mostra_aberta"
+  ],
+  "game/images/favores/artefatos/concurso_ficha.png": [
+    "concurso_ficha"
+  ],
+  "game/images/favores/artefatos/concurso_regulamento.png": [
+    "concurso_regulamento"
+  ],
+  "game/images/favores/artefatos/folha_prova_corrigida.png": [
+    "folha_prova_corrigida"
+  ],
+  "game/images/favores/artefatos/folha_prova_em_branco.png": [
+    "folha_prova_em_branco"
+  ],
+  "game/images/favores/artefatos/folha_prova_respostas.png": [
+    "folha_prova_respostas"
+  ],
+  "game/images/favores/artefatos/folha_prova_revisada.png": [
+    "folha_prova_revisada"
+  ],
+  "game/images/favores/artefatos/foto_joice_banco_riso.png": [
+    "foto_joice_banco_riso"
+  ],
+  "game/images/favores/artefatos/foto_joice_cafe_cadeira_riso.png": [
+    "foto_joice_cafe_cadeira_riso"
+  ],
+  "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png": [
+    "foto_joice_cafe_reflexo_tranquila"
+  ],
+  "game/images/favores/artefatos/foto_joice_mureta_tranquila.png": [
+    "foto_joice_mureta_tranquila"
+  ],
+  "game/images/favores/artefatos/jantar_receita.png": [
+    "jantar_receita"
+  ],
+  "game/images/favores/artefatos/jujuba_foto_bola.png": [
+    "jujuba_foto_bola"
+  ],
+  "game/images/favores/artefatos/jujuba_foto_focinho.png": [
+    "jujuba_foto_focinho"
+  ],
+  "game/images/favores/artefatos/jujuba_foto_retrato.png": [
+    "jujuba_foto_retrato"
+  ],
+  "game/images/favores/artefatos/nara_obra_ave.png": [
+    "nara_obra_ave"
+  ],
+  "game/images/favores/artefatos/nara_obra_casa.png": [
+    "nara_obra_casa"
+  ],
+  "game/images/favores/artefatos/nara_obra_janela.png": [
+    "nara_obra_janela"
+  ],
+  "game/images/favores/artefatos/pontes_disponibilidade_aline.png": [
+    "pontes_disponibilidade_aline"
+  ],
+  "game/images/favores/artefatos/pontes_disponibilidade_davi.png": [
+    "pontes_disponibilidade_davi"
+  ],
+  "game/images/favores/artefatos/pontes_disponibilidade_extra.png": [
+    "pontes_disponibilidade_extra"
+  ],
+  "game/images/favores/artefatos/pontes_disponibilidade_rosa.png": [
+    "pontes_disponibilidade_rosa"
+  ],
+  "game/images/favores/artefatos/sergio_cartao_caixa.png": [
+    "sergio_cartao_caixa"
+  ],
+  "game/images/favores/artefatos/sergio_cartao_luminaria.png": [
+    "sergio_cartao_luminaria"
+  ],
+  "game/images/favores/artefatos/sergio_cartao_vaso.png": [
+    "sergio_cartao_vaso"
+  ],
+  "game/images/favores/artefatos/sergio_folha_catalogo.png": [
+    "sergio_folha_catalogo"
+  ],
+  "game/images/favores/artefatos/varal_impressao_manha.png": [
+    "varal_impressao_manha"
+  ],
+  "game/images/favores/artefatos/varal_impressao_noite.png": [
+    "varal_impressao_noite"
+  ],
+  "game/images/favores/artefatos/varal_impressao_tarde.png": [
+    "varal_impressao_tarde"
+  ],
+  "game/images/favores/bg/academia_estudio.png": [
+    "academia_estudio",
+    "bg favor_academia_estudio",
+    "bg favor_academia_estudio_noite"
+  ],
+  "game/images/favores/bg/academia_recepcao_manha.png": [
+    "academia_recepcao_manha",
+    "bg favor_academia_recepcao_manha"
+  ],
+  "game/images/favores/bg/academia_recepcao_tarde.png": [
+    "academia_recepcao_tarde",
+    "bg favor_academia_recepcao_tarde",
+    "bg favor_academia_recepcao_noite"
+  ],
+  "game/images/favores/bg/aterro_abrigo.png": [
+    "aterro_abrigo",
+    "bg favor_aterro_abrigo",
+    "bg favor_aterro_abrigo_noite"
+  ],
+  "game/images/favores/bg/aterro_abrigo_exposicao.png": [
+    "aterro_abrigo_exposicao",
+    "bg favor_aterro_abrigo_exposicao"
+  ],
+  "game/images/favores/bg/cine_foyer_noite.png": [
+    "cine_foyer_noite",
+    "bg favor_cine_foyer_noite"
+  ],
+  "game/images/favores/bg/cine_foyer_tarde.png": [
+    "cine_foyer_tarde",
+    "bg favor_cine_foyer"
+  ],
+  "game/images/favores/bg/cine_sala_acesa.png": [
+    "cine_sala_acesa",
+    "bg favor_cine_sala_acesa",
+    "bg favor_cine_sala_acesa_noite"
+  ],
+  "game/images/favores/bg/cine_sala_acesa_publico.png": [
+    "cine_sala_acesa_publico",
+    "bg favor_cine_sala_acesa_publico"
+  ],
+  "game/images/favores/bg/cine_sala_escura.png": [
+    "cine_sala_escura",
+    "bg favor_cine_sala_escura",
+    "bg favor_cine_sala_escura_noite"
+  ],
+  "game/images/favores/bg/cine_sala_escura_publico.png": [
+    "cine_sala_escura_publico",
+    "bg favor_cine_sala_escura_publico"
+  ],
+  "game/images/favores/bg/cine_sala_projecao.png": [
+    "cine_sala_projecao",
+    "bg favor_cine_sala_projecao"
+  ],
+  "game/images/favores/bg/cine_sala_projecao_publico.png": [
+    "cine_sala_projecao_publico",
+    "bg favor_cine_sala_projecao_publico"
+  ],
+  "game/images/favores/bg/galeria_balcao_tarde.png": [
+    "galeria_balcao_tarde",
+    "bg favor_galeria_balcao",
+    "bg favor_galeria_balcao_noite"
+  ],
+  "game/images/favores/bg/galeria_bancada.png": [
+    "galeria_bancada",
+    "bg favor_galeria_bancada",
+    "bg favor_galeria_bancada_noite"
+  ],
+  "game/images/favores/bg/galeria_corredor_tarde.png": [
+    "galeria_corredor_tarde",
+    "bg favor_galeria_corredor",
+    "bg favor_galeria_corredor_noite"
+  ],
+  "game/images/favores/bg/jardim_joice.png": [
+    "jardim_joice",
+    "bg favor_jardim_joice",
+    "bg favor_jardim_joice_chuva",
+    "bg favor_jardim_joice_noite"
+  ],
+  "game/images/favores/bg/mercado_atelie_noite.png": [
+    "mercado_atelie_noite",
+    "bg favor_mercado_atelie_noite"
+  ],
+  "game/images/favores/bg/mercado_atelie_tarde.png": [
+    "mercado_atelie_tarde",
+    "bg favor_mercado_atelie"
+  ],
+  "game/images/favores/bg/mercado_salao.png": [
+    "mercado_salao",
+    "bg favor_mercado_salao",
+    "bg favor_mercado_salao_noite"
+  ],
+  "game/images/favores/bg/orla_manha.png": [
+    "orla_manha",
+    "bg favor_orla_manha"
+  ],
+  "game/images/favores/bg/orla_tarde.png": [
+    "orla_tarde",
+    "bg favor_orla_tarde",
+    "bg favor_orla_noite"
+  ],
+  "game/images/favores/bg/pontes_exterior.png": [
+    "pontes_exterior",
+    "bg favor_pontes_entrada",
+    "bg favor_pontes_entrada_noite"
+  ],
+  "game/images/favores/bg/pontes_sala_fazer.png": [
+    "pontes_sala_fazer",
+    "bg favor_pontes_sala_fazer"
+  ],
+  "game/images/favores/bg/pontes_sala_fazer_noite.png": [
+    "pontes_sala_fazer_noite",
+    "bg favor_pontes_sala_fazer_noite"
+  ],
+  "game/images/favores/bg/pontes_sala_manha.png": [
+    "pontes_sala_manha",
+    "bg favor_pontes_sala_janela"
+  ],
+  "game/images/favores/bg/pontes_sala_manha_noite.png": [
+    "pontes_sala_manha_noite",
+    "bg favor_pontes_sala_janela_noite"
+  ],
+  "game/images/favores/bg/pontes_sala_tarde.png": [
+    "pontes_sala_tarde",
+    "bg favor_pontes_sala_plantao"
+  ],
+  "game/images/favores/bg/pontes_sala_tarde_noite.png": [
+    "pontes_sala_tarde_noite",
+    "bg favor_pontes_sala_plantao_noite"
+  ],
+  "game/images/favores/bg/praca_feira.png": [
+    "praca_feira",
+    "bg favor_praca_feira",
+    "bg favor_praca_feira_noite"
+  ],
+  "game/images/favores/bg/praca_feira_ocupada.png": [
+    "praca_feira_ocupada",
+    "bg favor_praca_feira_ocupada"
+  ],
+  "game/images/favores/bg/praca_feira_ocupada_noite.png": [
+    "praca_feira_ocupada_noite",
+    "bg favor_praca_feira_ocupada_noite"
+  ],
+  "game/images/favores/bg/praca_manha.png": [
+    "praca_manha",
+    "bg favor_praca_manha"
+  ],
+  "game/images/favores/bg/praca_tarde.png": [
+    "praca_tarde",
+    "bg favor_praca_tarde",
+    "bg favor_praca_noite"
+  ],
+  "game/images/favores/bg/republica_cozinha_noite.png": [
+    "republica_cozinha_noite",
+    "bg favor_republica_cozinha_noite"
+  ],
+  "game/images/favores/bg/republica_cozinha_tarde.png": [
+    "republica_cozinha_tarde",
+    "bg favor_republica_cozinha"
+  ],
+  "game/images/favores/bg/republica_porta.png": [
+    "republica_porta",
+    "bg favor_republica_porta",
+    "bg favor_republica_porta_noite"
+  ],
+  "game/images/favores/cinema/cidade_orbital_01.png": [
+    "cidade_orbital_01"
+  ],
+  "game/images/favores/cinema/cidade_orbital_02.png": [
+    "cidade_orbital_02"
+  ],
+  "game/images/favores/cinema/cidade_orbital_03.png": [
+    "cidade_orbital_03"
+  ],
+  "game/images/favores/cinema/mare_estrelas_01_nave.png": [
+    "mare_estrelas_01_nave"
+  ],
+  "game/images/favores/cinema/mare_estrelas_02_observatorio.png": [
+    "mare_estrelas_02_observatorio"
+  ],
+  "game/images/favores/cinema/mare_estrelas_03_aurora.png": [
+    "mare_estrelas_03_aurora"
+  ],
+  "game/images/favores/cinema/ponte_nuvens_01.png": [
+    "ponte_nuvens_01"
+  ],
+  "game/images/favores/cinema/ponte_nuvens_02.png": [
+    "ponte_nuvens_02"
+  ],
+  "game/images/favores/cinema/ponte_nuvens_03.png": [
+    "ponte_nuvens_03"
+  ],
+  "game/images/favores/objetos/academia_banco.png": [
+    "academia_banco"
+  ],
+  "game/images/favores/objetos/academia_cartao_com_carimbos.png": [
+    "academia_cartao_com_carimbos"
+  ],
+  "game/images/favores/objetos/academia_cartao_sem_carimbos.png": [
+    "academia_cartao_sem_carimbos"
+  ],
+  "game/images/favores/objetos/amostra_tecido.png": [
+    "amostra_tecido"
+  ],
+  "game/images/favores/objetos/bento_caderno_campo.png": [
+    "bento_caderno_campo"
+  ],
+  "game/images/favores/objetos/bento_tigela.png": [
+    "bento_tigela"
+  ],
+  "game/images/favores/objetos/campus_camera.png": [
+    "campus_camera"
+  ],
+  "game/images/favores/objetos/campus_suporte_fotos.png": [
+    "campus_suporte_fotos"
+  ],
+  "game/images/favores/objetos/carretel_coral.png": [
+    "carretel_coral"
+  ],
+  "game/images/favores/objetos/cartoes_mostra_amarelo.png": [
+    "cartoes_mostra_amarelo"
+  ],
+  "game/images/favores/objetos/cartoes_mostra_branco.png": [
+    "cartoes_mostra_branco"
+  ],
+  "game/images/favores/objetos/cartoes_mostra_petroleo.png": [
+    "cartoes_mostra_petroleo"
+  ],
+  "game/images/favores/objetos/cine_cartao_participante.png": [
+    "cine_cartao_participante"
+  ],
+  "game/images/favores/objetos/cine_envelope.png": [
+    "cine_envelope"
+  ],
+  "game/images/favores/objetos/cine_programa.png": [
+    "cine_programa"
+  ],
+  "game/images/favores/objetos/feira_bolsa.png": [
+    "feira_bolsa"
+  ],
+  "game/images/favores/objetos/feira_caderno_receitas.png": [
+    "feira_caderno_receitas"
+  ],
+  "game/images/favores/objetos/feira_caixa_costura.png": [
+    "feira_caixa_costura"
+  ],
+  "game/images/favores/objetos/feira_camera.png": [
+    "feira_camera"
+  ],
+  "game/images/favores/objetos/feira_luminaria.png": [
+    "feira_luminaria"
+  ],
+  "game/images/favores/objetos/feira_porta_retrato.png": [
+    "feira_porta_retrato"
+  ],
+  "game/images/favores/objetos/feira_radio.png": [
+    "feira_radio"
+  ],
+  "game/images/favores/objetos/foto_joice_bilhete.png": [
+    "foto_joice_bilhete"
+  ],
+  "game/images/favores/objetos/foto_joice_moldura.png": [
+    "foto_joice_moldura"
+  ],
+  "game/images/favores/objetos/jantar_bilhete_tigela.png": [
+    "jantar_bilhete_tigela"
+  ],
+  "game/images/favores/objetos/jantar_mesa_aberta.png": [
+    "jantar_mesa_aberta"
+  ],
+  "game/images/favores/objetos/jantar_mesa_recolhida.png": [
+    "jantar_mesa_recolhida"
+  ],
+  "game/images/favores/objetos/jantar_panela_funda.png": [
+    "jantar_panela_funda"
+  ],
+  "game/images/favores/objetos/jantar_prateleira_comunitaria.png": [
+    "jantar_prateleira_comunitaria"
+  ],
+  "game/images/favores/objetos/jardim_tigela.png": [
+    "jardim_tigela"
+  ],
+  "game/images/favores/objetos/manequim_peca.png": [
+    "manequim_peca"
+  ],
+  "game/images/favores/objetos/nara_expositor.png": [
+    "nara_expositor"
+  ],
+  "game/images/favores/objetos/nara_placa_processo.png": [
+    "nara_placa_processo"
+  ],
+  "game/images/favores/objetos/nara_placa_tema.png": [
+    "nara_placa_tema"
+  ],
+  "game/images/favores/objetos/nara_zine.png": [
+    "nara_zine"
+  ],
+  "game/images/favores/objetos/passe_colaborador.png": [
+    "passe_colaborador"
+  ],
+  "game/images/favores/objetos/peca_cadeira_original.png": [
+    "peca_cadeira_original"
+  ],
+  "game/images/favores/objetos/peca_cadeira_simplificada.png": [
+    "peca_cadeira_simplificada"
+  ],
+  "game/images/favores/objetos/pontes_arranjo_dois_turnos.png": [
+    "pontes_arranjo_dois_turnos"
+  ],
+  "game/images/favores/objetos/pontes_arranjo_oficina_menor.png": [
+    "pontes_arranjo_oficina_menor"
+  ],
+  "game/images/favores/objetos/pontes_caderno_amarelo.png": [
+    "pontes_caderno_amarelo"
+  ],
+  "game/images/favores/objetos/pontes_faixa_dobrada.png": [
+    "pontes_faixa_dobrada"
+  ],
+  "game/images/favores/objetos/pontes_faixa_estendida.png": [
+    "pontes_faixa_estendida"
+  ],
+  "game/images/favores/objetos/pontes_gancho_com_chave.png": [
+    "pontes_gancho_com_chave"
+  ],
+  "game/images/favores/objetos/pontes_gancho_vazio.png": [
+    "pontes_gancho_vazio"
+  ],
+  "game/images/favores/objetos/sergio_caixa.png": [
+    "sergio_caixa"
+  ],
+  "game/images/favores/objetos/sergio_expositor_catalogo.png": [
+    "sergio_expositor_catalogo"
+  ],
+  "game/images/favores/objetos/sergio_expositor_vitrine.png": [
+    "sergio_expositor_vitrine"
+  ],
+  "game/images/favores/objetos/sergio_luminaria.png": [
+    "sergio_luminaria"
+  ],
+  "game/images/favores/objetos/sergio_vaso.png": [
+    "sergio_vaso"
+  ],
+  "game/images/favores/objetos/varal_linha.png": [
+    "varal_linha"
+  ],
+  "game/images/favores/personagens/celina_portrait.png": [
+    "celina_portrait"
+  ],
+  "game/images/favores/personagens/celina_preparo_acolher.png": [
+    "celina_preparo_acolher"
+  ],
+  "game/images/favores/personagens/celina_preparo_conferir.png": [
+    "celina_preparo_conferir"
+  ],
+  "game/images/favores/personagens/celina_preparo_explicar.png": [
+    "celina_preparo_explicar"
+  ],
+  "game/images/favores/personagens/celina_sessao_acolher.png": [
+    "celina_sessao_acolher"
+  ],
+  "game/images/favores/personagens/celina_sessao_conferir.png": [
+    "celina_sessao_conferir"
+  ],
+  "game/images/favores/personagens/celina_sessao_explicar.png": [
+    "celina_sessao_explicar"
+  ],
+  "game/images/items/alarme.png": [
+    "alarme"
+  ],
+  "game/images/items/armario.png": [
+    "armario"
+  ],
+  "game/images/items/clock.png": [
+    "clock"
+  ],
+  "game/images/items/mochila_aberta_vazia.png": [
+    "mochila_aberta_vazia"
+  ],
+  "game/images/items/mochila_com_agua.png": [
+    "mochila_com_agua"
+  ],
+  "game/images/items/mochila_com_notebook.png": [
+    "mochila_com_notebook"
+  ],
+  "game/images/items/notebook_aberto.png": [
+    "notebook_aberto"
+  ],
+  "game/images/items/notebook_fechado.png": [
+    "notebook_fechado"
+  ],
+  "game/images/mapa/cidade_base.png": [
+    "cidade_base"
+  ],
+  "game/images/mapa/cidade_noite.png": [
+    "cidade_noite"
+  ],
+  "game/images/mapa/cidade_tarde.png": [
+    "cidade_tarde"
+  ],
+  "game/images/mapa/icones/cafe.png": [
+    "cafe"
+  ],
+  "game/images/mapa/icones/conversando.png": [
+    "conversando"
+  ],
+  "game/images/mapa/icones/descansando.png": [
+    "descansando"
+  ],
+  "game/images/mapa/icones/estudando.png": [
+    "estudando"
+  ],
+  "game/images/mapa/icones/observando.png": [
+    "observando"
+  ],
+  "game/images/mapa/icones/programando.png": [
+    "programando"
+  ],
+  "game/images/mapa/icones/reuniao.png": [
+    "reuniao"
+  ],
+  "game/images/mapa/lugares/academia.png": [
+    "academia"
+  ],
+  "game/images/mapa/lugares/aceleradora.png": [
+    "aceleradora"
+  ],
+  "game/images/mapa/lugares/aterro.png": [
+    "aterro"
+  ],
+  "game/images/mapa/lugares/bandejao.png": [
+    "bandejao"
+  ],
+  "game/images/mapa/lugares/cafe_esquina.png": [
+    "cafe_esquina"
+  ],
+  "game/images/mapa/lugares/casa_joice.png": [
+    "casa_joice"
+  ],
+  "game/images/mapa/lugares/casarao.png": [
+    "casarao"
+  ],
+  "game/images/mapa/lugares/cineclube.png": [
+    "cineclube"
+  ],
+  "game/images/mapa/lugares/galeria.png": [
+    "galeria"
+  ],
+  "game/images/mapa/lugares/instituto.png": [
+    "instituto"
+  ],
+  "game/images/mapa/lugares/mercado.png": [
+    "mercado"
+  ],
+  "game/images/mapa/lugares/orla.png": [
+    "orla"
+  ],
+  "game/images/mapa/lugares/pontes.png": [
+    "pontes"
+  ],
+  "game/images/mapa/lugares/praca_campus.png": [
+    "praca_campus"
+  ],
+  "game/images/mapa/lugares/predio_projeto.png": [
+    "predio_projeto"
+  ],
+  "game/images/mapa/lugares/republica.png": [
+    "republica"
+  ],
+  "game/images/mapa/lugares/subestacao.png": [
+    "subestacao"
+  ],
+  "game/images/mapa/lugares/torre_vertice.png": [
+    "torre_vertice"
+  ],
+  "game/images/mapa/voce.png": [
+    "voce"
+  ],
+  "game/images/characters/doutora_1/portrait.png": [
+    "doutora_1 portrait"
+  ],
+  "game/images/characters/doutora_1/neutral.png": [
+    "doutora_1 neutral"
+  ],
+  "game/images/characters/doutora_1/serious.png": [
+    "doutora_1 serious"
+  ],
+  "game/images/characters/doutora_1/thinking.png": [
+    "doutora_1 thinking"
+  ],
+  "game/images/characters/doutora_1/positive.png": [
+    "doutora_1 positive"
+  ],
+  "game/images/characters/doutora_2/portrait.png": [
+    "doutora_2 portrait"
+  ],
+  "game/images/characters/doutora_2/neutral.png": [
+    "doutora_2 neutral"
+  ],
+  "game/images/characters/doutora_2/serious.png": [
+    "doutora_2 serious"
+  ],
+  "game/images/characters/doutora_2/thinking.png": [
+    "doutora_2 thinking"
+  ],
+  "game/images/characters/doutora_2/positive.png": [
+    "doutora_2 positive"
+  ],
+  "game/images/characters/developer_ai/portrait.png": [
+    "developer_ai portrait"
+  ],
+  "game/images/characters/developer_ai/positive.png": [
+    "developer_ai positive",
+    "developer_ai enthusiastic"
+  ],
+  "game/images/characters/developer_ai/thinking.png": [
+    "developer_ai thinking"
+  ],
+  "game/images/characters/developer_coding/portrait.png": [
+    "developer_coding portrait"
+  ],
+  "game/images/characters/developer_coding/neutral.png": [
+    "developer_coding neutral",
+    "developer_coding positive"
+  ],
+  "game/images/characters/developer_coding/serious.png": [
+    "developer_coding serious"
+  ],
+  "game/images/characters/developer_coding/thinking.png": [
+    "developer_coding thinking"
+  ],
+  "game/images/characters/developer_management/portrait.png": [
+    "developer_management portrait"
+  ],
+  "game/images/characters/developer_management/serious.png": [
+    "developer_management serious"
+  ],
+  "game/images/characters/developer_management/thinking.png": [
+    "developer_management thinking",
+    "developer_management positive",
+    "developer_management enthusiastic"
+  ],
+  "game/images/characters/developer_project/portrait.png": [
+    "developer_project portrait"
+  ],
+  "game/images/characters/developer_project/serious.png": [
+    "developer_project serious"
+  ],
+  "game/images/characters/developer_project/thinking.png": [
+    "developer_project thinking"
+  ],
+  "game/images/characters/developer_quality/portrait.png": [
+    "developer_quality portrait"
+  ],
+  "game/images/characters/developer_quality/positive.png": [
+    "developer_quality positive",
+    "developer_quality enthusiastic"
+  ],
+  "game/images/characters/developer_quality/serious.png": [
+    "developer_quality serious"
+  ],
+  "game/images/characters/developer_quality/thinking.png": [
+    "developer_quality thinking"
+  ],
+  "game/images/characters/developer_requirements/portrait.png": [
+    "developer_requirements portrait"
+  ],
+  "game/images/characters/developer_requirements/neutral.png": [
+    "developer_requirements neutral"
+  ],
+  "game/images/characters/developer_requirements/serious.png": [
+    "developer_requirements serious"
+  ],
+  "game/images/characters/developer_requirements/thinking.png": [
+    "developer_requirements thinking"
+  ],
+  "game/images/characters/developer_security/portrait.png": [
+    "developer_security portrait"
+  ],
+  "game/images/characters/developer_security/serious.png": [
+    "developer_security serious"
+  ],
+  "game/images/characters/developer_security/thinking.png": [
+    "developer_security thinking",
+    "developer_security enthusiastic"
+  ],
+  "game/images/characters/developer_test/portrait.png": [
+    "developer_test portrait"
+  ],
+  "game/images/characters/developer_test/confident.png": [
+    "developer_test confident",
+    "developer_test positive"
+  ],
+  "game/images/characters/developer_test/enthusiastic.png": [
+    "developer_test enthusiastic"
+  ],
+  "game/images/characters/developer_test/serious.png": [
+    "developer_test serious"
+  ],
+  "game/images/characters/developer_test/thinking.png": [
+    "developer_test thinking"
+  ],
+  "game/images/characters/st_mentora/portrait.png": [
+    "st_mentora portrait"
+  ],
+  "game/images/characters/st_mentora/neutral.png": [
+    "st_mentora neutral",
+    "st_mentora positive",
+    "st_mentora enthusiastic",
+    "st_mentora confident",
+    "st_mentora concentrated"
+  ],
+  "game/images/characters/st_mentora/thinking.png": [
+    "st_mentora thinking"
+  ],
+  "game/images/characters/st_mentora/serious.png": [
+    "st_mentora serious"
+  ],
+  "game/images/characters/st_techlead/portrait.png": [
+    "st_techlead portrait"
+  ],
+  "game/images/characters/st_techlead/neutral.png": [
+    "st_techlead neutral",
+    "st_techlead positive",
+    "st_techlead enthusiastic",
+    "st_techlead confident",
+    "st_techlead concentrated"
+  ],
+  "game/images/characters/st_techlead/thinking.png": [
+    "st_techlead thinking"
+  ],
+  "game/images/characters/st_techlead/serious.png": [
+    "st_techlead serious"
+  ],
+  "game/images/characters/st_mobile/portrait.png": [
+    "st_mobile portrait"
+  ],
+  "game/images/characters/st_mobile/neutral.png": [
+    "st_mobile neutral",
+    "st_mobile positive",
+    "st_mobile enthusiastic",
+    "st_mobile confident",
+    "st_mobile concentrated"
+  ],
+  "game/images/characters/st_mobile/thinking.png": [
+    "st_mobile thinking"
+  ],
+  "game/images/characters/st_mobile/serious.png": [
+    "st_mobile serious"
+  ],
+  "game/images/characters/st_ceo/portrait.png": [
+    "st_ceo portrait"
+  ],
+  "game/images/characters/st_ceo/neutral.png": [
+    "st_ceo neutral",
+    "st_ceo positive",
+    "st_ceo enthusiastic",
+    "st_ceo confident",
+    "st_ceo concentrated"
+  ],
+  "game/images/characters/st_ceo/thinking.png": [
+    "st_ceo thinking",
+    "st_ceo serious"
+  ],
+  "game/images/characters/co_mentora/portrait.png": [
+    "co_mentora portrait"
+  ],
+  "game/images/characters/co_mentora/neutral.png": [
+    "co_mentora neutral",
+    "co_mentora positive",
+    "co_mentora enthusiastic",
+    "co_mentora confident",
+    "co_mentora concentrated"
+  ],
+  "game/images/characters/co_mentora/thinking.png": [
+    "co_mentora thinking"
+  ],
+  "game/images/characters/co_mentora/serious.png": [
+    "co_mentora serious"
+  ],
+  "game/images/characters/co_legado/portrait.png": [
+    "co_legado portrait"
+  ],
+  "game/images/characters/co_legado/neutral.png": [
+    "co_legado neutral",
+    "co_legado positive",
+    "co_legado enthusiastic",
+    "co_legado confident",
+    "co_legado concentrated"
+  ],
+  "game/images/characters/co_legado/thinking.png": [
+    "co_legado thinking"
+  ],
+  "game/images/characters/co_legado/serious.png": [
+    "co_legado serious"
+  ],
+  "game/images/characters/co_dev/portrait.png": [
+    "co_dev portrait"
+  ],
+  "game/images/characters/co_dev/neutral.png": [
+    "co_dev neutral",
+    "co_dev positive",
+    "co_dev enthusiastic",
+    "co_dev confident",
+    "co_dev concentrated"
+  ],
+  "game/images/characters/co_dev/thinking.png": [
+    "co_dev thinking"
+  ],
+  "game/images/characters/co_qualidade/portrait.png": [
+    "co_qualidade portrait"
+  ],
+  "game/images/characters/co_qualidade/neutral.png": [
+    "co_qualidade neutral",
+    "co_qualidade positive",
+    "co_qualidade enthusiastic",
+    "co_qualidade confident",
+    "co_qualidade concentrated"
+  ],
+  "game/images/characters/co_qualidade/thinking.png": [
+    "co_qualidade thinking"
+  ],
+  "game/images/characters/co_qualidade/serious.png": [
+    "co_qualidade serious"
+  ],
+  "game/images/characters/co_supervisora/portrait.png": [
+    "co_supervisora portrait"
+  ],
+  "game/images/characters/co_supervisora/neutral.png": [
+    "co_supervisora neutral",
+    "co_supervisora positive",
+    "co_supervisora enthusiastic",
+    "co_supervisora confident",
+    "co_supervisora concentrated"
+  ],
+  "game/images/characters/co_supervisora/thinking.png": [
+    "co_supervisora thinking",
+    "co_supervisora serious"
+  ],
+  "game/images/characters/co_solicitante/portrait.png": [
+    "co_solicitante portrait"
+  ],
+  "game/images/characters/co_solicitante/neutral.png": [
+    "co_solicitante neutral",
+    "co_solicitante positive",
+    "co_solicitante enthusiastic",
+    "co_solicitante confident",
+    "co_solicitante concentrated"
+  ],
+  "game/images/characters/co_solicitante/thinking.png": [
+    "co_solicitante thinking",
+    "co_solicitante serious"
+  ],
+  "game/images/characters/saude_npc_recepcao/neutral.png": [
+    "saude_npc_recepcao neutral"
+  ],
+  "game/images/characters/saude_npc_recepcao/thinking.png": [
+    "saude_npc_recepcao thinking"
+  ],
+  "game/images/characters/saude_npc_recepcao/positive.png": [
+    "saude_npc_recepcao positive"
+  ],
+  "game/images/characters/saude_npc_ivo/neutral.png": [
+    "saude_npc_ivo neutral"
+  ],
+  "game/images/characters/saude_npc_ivo/thinking.png": [
+    "saude_npc_ivo thinking"
+  ],
+  "game/images/characters/saude_npc_ivo/positive.png": [
+    "saude_npc_ivo positive"
+  ],
+  "game/images/characters/saude_npc_celia/neutral.png": [
+    "saude_npc_celia neutral"
+  ],
+  "game/images/characters/saude_npc_celia/thinking.png": [
+    "saude_npc_celia thinking"
+  ],
+  "game/images/characters/saude_npc_celia/positive.png": [
+    "saude_npc_celia positive"
+  ],
+  "game/images/characters/st_npc_joana/neutral.png": [
+    "st_npc_joana neutral"
+  ],
+  "game/images/characters/st_npc_joana/thinking.png": [
+    "st_npc_joana thinking"
+  ],
+  "game/images/characters/st_npc_joana/positive.png": [
+    "st_npc_joana positive"
+  ],
+  "game/images/characters/st_npc_rayane/neutral.png": [
+    "st_npc_rayane neutral"
+  ],
+  "game/images/characters/st_npc_rayane/thinking.png": [
+    "st_npc_rayane thinking"
+  ],
+  "game/images/characters/st_npc_rayane/positive.png": [
+    "st_npc_rayane positive"
+  ],
+  "game/images/characters/st_npc_italo/neutral.png": [
+    "st_npc_italo neutral"
+  ],
+  "game/images/characters/st_npc_italo/thinking.png": [
+    "st_npc_italo thinking"
+  ],
+  "game/images/characters/st_npc_italo/positive.png": [
+    "st_npc_italo positive"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png": [
+    "st_qualidade pesquisa_positive"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png": [
+    "st_qualidade pesquisa_neutral"
+  ],
+  "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png": [
+    "st_qualidade pesquisa_thinking"
+  ],
+  "game/images/characters/saude_npc_recepcao/retorno_neutral.png": [
+    "saude_npc_recepcao retorno_neutral"
+  ],
+  "game/images/characters/saude_npc_recepcao/retorno_thinking.png": [
+    "saude_npc_recepcao retorno_thinking"
+  ],
+  "game/images/characters/saude_npc_recepcao/retorno_positive.png": [
+    "saude_npc_recepcao retorno_positive"
+  ],
+  "game/images/characters/saude_npc_ivo/retorno_neutral.png": [
+    "saude_npc_ivo retorno_neutral"
+  ],
+  "game/images/characters/saude_npc_ivo/retorno_thinking.png": [
+    "saude_npc_ivo retorno_thinking"
+  ],
+  "game/images/characters/saude_npc_ivo/retorno_positive.png": [
+    "saude_npc_ivo retorno_positive"
+  ],
+  "game/images/characters/saude_npc_celia/retorno_neutral.png": [
+    "saude_npc_celia retorno_neutral"
+  ],
+  "game/images/characters/saude_npc_celia/retorno_thinking.png": [
+    "saude_npc_celia retorno_thinking"
+  ],
+  "game/images/characters/saude_npc_celia/retorno_positive.png": [
+    "saude_npc_celia retorno_positive"
+  ],
+  "game/images/characters/st_npc_joana/retorno_neutral.png": [
+    "st_npc_joana retorno_neutral"
+  ],
+  "game/images/characters/st_npc_joana/retorno_thinking.png": [
+    "st_npc_joana retorno_thinking"
+  ],
+  "game/images/characters/st_npc_joana/retorno_positive.png": [
+    "st_npc_joana retorno_positive"
+  ],
+  "game/images/characters/st_npc_rayane/retorno_neutral.png": [
+    "st_npc_rayane retorno_neutral"
+  ],
+  "game/images/characters/st_npc_rayane/retorno_thinking.png": [
+    "st_npc_rayane retorno_thinking"
+  ],
+  "game/images/characters/st_npc_rayane/retorno_positive.png": [
+    "st_npc_rayane retorno_positive"
+  ],
+  "game/images/characters/st_npc_italo/retorno_neutral.png": [
+    "st_npc_italo retorno_neutral"
+  ],
+  "game/images/characters/st_npc_italo/retorno_thinking.png": [
+    "st_npc_italo retorno_thinking"
+  ],
+  "game/images/characters/st_npc_italo/retorno_positive.png": [
+    "st_npc_italo retorno_positive"
+  ],
+  "game/images/characters/joice/portrait.png": [
+    "joice portrait"
+  ]
+}

@@ -293,13 +293,13 @@ Uso mostra até dois labels com comando de cena encontrado; POIs e seletores din
 
 | Arquivo | Classificação | Nativa | SHA-256 (12) |
 | --- | --- | --- | --- |
-| `game/images/bg/central_atendimento_manha.png` | sem_referencia_estatica_encontrada | 1536×1024 | `5c3b3c4fd38e` |
-| `game/images/bg/central_atendimento_tarde.png` | sem_referencia_estatica_encontrada | 1536×1024 | `6d4fdbbf3130` |
-| `game/images/bg/escritorio_festa.png` | sem_referencia_estatica_encontrada | 1536×1024 | `8e7b9dbaac2d` |
-| `game/images/bg/escritorio_medica.png` | sem_referencia_estatica_encontrada | 1536×1024 | `101126c5f777` |
-| `game/images/bg/quarto_manha.png` | sem_referencia_estatica_encontrada | 1536×1024 | `a7b2ef70488e` |
-| `game/images/bg/quarto_noite.png` | sem_referencia_estatica_encontrada | 1536×1024 | `05869f50d5cc` |
-| `game/images/bg/transito_dia.png` | sem_referencia_estatica_encontrada | 1536×1024 | `9c224df48815` |
+| `game/images/_deprecated/bg/central_atendimento_manha.png` | sem_referencia_estatica_encontrada | 1536×1024 | `5c3b3c4fd38e` |
+| `game/images/_deprecated/bg/central_atendimento_tarde.png` | sem_referencia_estatica_encontrada | 1536×1024 | `6d4fdbbf3130` |
+| `game/images/_deprecated/bg/escritorio_festa.png` | sem_referencia_estatica_encontrada | 1536×1024 | `8e7b9dbaac2d` |
+| `game/images/_deprecated/bg/escritorio_medica.png` | sem_referencia_estatica_encontrada | 1536×1024 | `101126c5f777` |
+| `game/images/_deprecated/bg/quarto_manha.png` | sem_referencia_estatica_encontrada | 1536×1024 | `a7b2ef70488e` |
+| `game/images/_deprecated/bg/quarto_noite.png` | sem_referencia_estatica_encontrada | 1536×1024 | `05869f50d5cc` |
+| `game/images/_deprecated/bg/transito_dia.png` | sem_referencia_estatica_encontrada | 1536×1024 | `9c224df48815` |
 | `game/images/evolucao/interiores/farol_terminal.png` | objeto_camada_nao_fundo | 1536×1024 | `7cdbd211847d` |
 | `game/images/evolucao/interiores/saude_prancheta.png` | objeto_camada_nao_fundo | 2172×724 | `0ace0ddaacee` |
 | `game/images/evolucao/interiores/trocado_pasta_recibo.png` | objeto_camada_nao_fundo | 2172×724 | `efcdd86d2900` |

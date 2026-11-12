@@ -8,6 +8,6 @@ Uma edição com image_gen, usando S4 como alvo e o fundo apenas como referênci
 
 Inspeção integral comparada com o original: exatamente cinco pessoas, mantendo identidades, roupas, expressões, palmas e mão do aniversariante no peito. Bolo/velas/carrinho, balões/bandeirolas, móveis, janela, câmera e luz geral permanecem visualmente consistentes. Não foram trazidos os figurantes do outro ângulo. Edição generativa não oferece garantia de igualdade pixel a pixel fora das telas; não se afirma essa igualdade.
 
-Original preservado em `cgs-escritorios-originais/s4-antes-continuidade-vida.png`, SHA-256 `15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39`. Saída SHA-256 `dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe`. Referências, prompt exato e arquivo nativo estão no JSON homônimo. Bytes nativos copiados sem edição programática ou redimensionamento.
+Original preservado em `_deprecated/cgs-escritorios-originais/s4-antes-continuidade-vida.png`, SHA-256 `15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39`. Saída SHA-256 `dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe`. Referências, prompt exato e arquivo nativo estão no JSON homônimo. Bytes nativos copiados sem edição programática ou redimensionamento.
 
 Sem alterações de SDK/runtime/HTML/áudio/J2 e sem commits. Falta somente ao integrador verificar a transição com a arte final no motor. Nenhum temporário de teste foi criado; capturas preexistentes do integrador foram preservadas. TodoWrite indisponível nas ferramentas desta sessão.

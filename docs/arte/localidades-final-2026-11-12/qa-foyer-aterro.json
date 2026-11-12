@@ -1,0 +1,160 @@
+{
+  "scope": "Correções foyer e integração Aterro; não cobre cinco CGs Joice em produção",
+  "sdk": "janela exclusiva encerrada em 12/11/2026; lint final limpo",
+  "tests": {
+    "localidades_finais": {
+      "cases": 11,
+      "assertions": 56
+    },
+    "cinema_localidades": {
+      "cases": 43,
+      "assertions": 99
+    }
+  },
+  "files": [
+    {
+      "path": "game/logic/celina_cena.rpy",
+      "sha256": "77eb266ba103a0fc4a379f17300641025828e6342bfaafdb7ddd41636d329751"
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "sha256": "6eed05d1b191de99bbaba812add2d4ba5815d9778872f19f3512373d62ce7a57"
+    },
+    {
+      "path": "game/data/audio_local.json",
+      "sha256": "9e14fb06e9a8c319ce182b76d5de9eec5fe16b78074173ea915bb61f3aa468f3"
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+      "sha256": "1280933cab3a5474425e6bfac1fba3b371c3a90d22cc768a4e6f497b98e52901"
+    },
+    {
+      "path": "game/scripts/mechanics/coworking_tela.rpy",
+      "sha256": "d609e4d8210b4865c9ae19045adc6f5403d455ed95c94984433053f406b731fc"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy",
+      "sha256": "56842077c7b6da81cb440e5416b982d7d251572fcbcf26fd06bec19cede276ae"
+    },
+    {
+      "path": "game/scripts/mechanics/mundo_rotina.rpy",
+      "sha256": "57f7a5bca20527769645886c8a3dd3a6423af416c5e4da38148da6462e554201"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "sha256": "7a1e89456f531d2d199be1aa58ece42fa115968070a96240aaf5d7515d06ee18"
+    },
+    {
+      "path": "game/scripts/mechanics/materiais_cenas.rpy",
+      "sha256": "69b34ee7dd2a8682ebb0f9f27b7eace36902c02ff8b4d040ce4adfba91bd6061"
+    },
+    {
+      "path": "game/tests/localidades_finais.rpy",
+      "sha256": "502845e3672154e343b06a1c6b633d62551e6b709a36ae0ab9f6d4f862c6aa4f"
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_14_False.png",
+      "sha256": "7af4dc8c0a97ef60d473f74fffd4fe8de2ef2ea0f8149ea7d69be6454e4058f5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_14_True.png",
+      "sha256": "4b07ab00bcfa61fbce970b1706d5ab920c0443cd1b562cee11ecde7c235a1c2a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_19_False.png",
+      "sha256": "2e1cb665ed4ae7b857253a8fbf95a120577b3f9fd7f8c40980c55c2cfb20184a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_19_True.png",
+      "sha256": "7ed0e49ad45dc41751dccf31faa4397080022ec8f23e6beb515e9be54e26e4cf"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_corporativo_False.png",
+      "sha256": "cbc1b1b8887e249ee0e995597f5edcf469a8a575ad841b3e60609721c642817d"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_corporativo_True.png",
+      "sha256": "fb173d41e36543ccc840d2db7dcdb7941991ba00b2b30d50410f1153dd8aab96"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_corporativo_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_corporativo_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_saude_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_saude_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_startup_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_startup_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_saude_False.png",
+      "sha256": "39e22d9b846b78c58d700b9557430a14abf55d54b38764aca66fd0efb6d0bb7b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_saude_True.png",
+      "sha256": "be0e8f01028a498660329d102153f05a997be5c3bbee25c855d532acf9f824c6"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_startup_False.png",
+      "sha256": "a2a99038d3633124b1ffc62636babef5b329f81905016260b092d5f787b5d185"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_startup_True.png",
+      "sha256": "5a2ec929c7cceaa6c8842baeb2e4cd60dd0fc06b88dffc5117840cd5e928152c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_corporativo_False.png",
+      "sha256": "7aeedffc44cdb22e486e2de3294dba4b59a026cbc26044cc35b0bf8c9cc4bea7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_corporativo_True.png",
+      "sha256": "add79d49c0062461ec532042db99e09a14efdd39defb6ba5787443cd7541a396"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_saude_False.png",
+      "sha256": "8f7a80cc577a22ff9f1ea849eee7abb790f673ee7a3f68ec64ef41040708e1ee"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_saude_True.png",
+      "sha256": "af8ad44cb4c4d1a7be0563d874f22afbd8bcc1fb426984f6a72cd3c897f5cbd7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_startup_False.png",
+      "sha256": "0ae2fa54e5c6313d3266b60f691e4006d0bc1142f29ac4a3c7bbc28855bd6fab"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_startup_True.png",
+      "sha256": "02e9f07572027d6c9b637939e99aa15cd0d2577d9d299125b48f740615d425ab"
+    }
+  ],
+  "limits": [
+    "Teste localizado; não campanha inteira ou Web",
+    "Não foi realizada audição artística",
+    "Painéis de navegação ocultam parte inferior dos atores e lateral direita do abrigo; rosto/cartaz/fotos inspecionados",
+    "Noite do abrigo preserva base original sem visitantes; seletor evita variante diurna à noite"
+  ]
+}

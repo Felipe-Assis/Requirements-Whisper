@@ -18,122 +18,122 @@
     {
       "id": "cafe_esquina_chuva",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/galeria_corredor_tarde.png"
       ],
       "prompt": "EDIT image1 exact1536x1024, preserve architecture/camera/lighting/colors and RAINY DAY outside. Ref2 ONLY quality of ceramics/display detail. This OPEN small neighborhood cafe needs believable service and NEW decoration. Fill existing brass glass display left with modest tidy trays: top several small pão-de-queijo buns and two croissants, lower three slices of simple carrot cake with thin chocolate icing on white plates. Keep glass shelf geometry/reflections. Add stacks of cream espresso cups/saucers and two glass coffee/tea jars on existing wall shelves between trailing plants, plus a small framed botanical coffee-branch illustration on shelf (no text). Add two folded service cloths and stainless milk pitcher near espresso machine, not on customer table. One discreet background attendant BEHIND existing counter, at far left partly occluded by espresso machine: middle-aged dark-skinned man with very short salt/pepper hair, muted light gray shirt and dark green apron, looking down polishing a cup, head small relative room and lower body hidden behind counter, natural correct hands. Not Joice and not named protagonist, no other people. Must NOT enlarge counter or move wall, door, shelves, display, furniture. Keep ENTIRE round window table and BOTH chairs EMPTY/unoccupied for Joice and player, foreground/walkway clear. Rain on window and wet street preserved; interior dry with mixed soft overcast daylight and pendant pools exactly current mood, no orange recolor. Rich glass/wood/food/ceramic textures, ordinary service not crowded buffet, no logos/prices/menu scribbles or text.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3076b53d-bd27-4e9a-9792-cf4f6b8a553a.png",
       "qa": "Âncora chuva aprovada: atendente discreto atrás balcão, produtos em vitrine, louça/jarras/quadro novos, mesa/cadeiras livres. Máquina discretamente compactada para acesso do atendente; balcão/circulação intactos.",
       "path": "game/images/bg/cafe_esquina_chuva.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png"
     },
     {
       "id": "cafe_esquina_chuva_noite",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3076b53d-bd27-4e9a-9792-cf4f6b8a553a.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png"
       ],
       "prompt": "Edit image1 into RAINY NIGHT. Preserve ALL image1 camera/architecture/furniture, EXACT same small dark-skinned middle-aged male attendant short salt-pepper hair gray shirt/green apron polishing cup behind counter, all pastry trays and cake slices, shelf cups/saucers/jars/botanical picture/plants, milk pitcher/cloth, table and BOTH chairs EMPTY. No new people or objects.1536x1024 detailed painted VN. Image2 only weather/light target: never restore its empty display/shelves or remove attendant. Keep same open foreground and seating geometry, no text. Match image2 dark exterior, rain on glass, wet street with lamp reflections, warm localized pendants and cool faint window fill. Interior floor stays DRY. Natural skin, no orange global filter or daylight outside. Preserve all new decor and service.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-268081c8-5241-466f-815d-c0a83e4e418a.png",
       "qa": "Chuva noturna aprovada: mesmo figurante e serviço, rua molhada noturna, assentos livres.",
       "path": "game/images/bg/cafe_esquina_chuva_noite.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png"
     },
     {
       "id": "cafe_esquina_manha",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3076b53d-bd27-4e9a-9792-cf4f6b8a553a.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png"
       ],
       "prompt": "Edit image1 into clear DRY MORNING. Preserve ALL image1 camera/architecture/furniture, EXACT same small dark-skinned middle-aged male attendant short salt-pepper hair gray shirt/green apron polishing cup behind counter, all pastry trays and cake slices, shelf cups/saucers/jars/botanical picture/plants, milk pitcher/cloth, table and BOTH chairs EMPTY. No new people or objects.1536x1024 detailed painted VN. Image2 only weather/light target: never restore its empty display/shelves or remove attendant. Keep same open foreground and seating geometry, no text. Match image2 blue sky, dry street, clean dry window without raindrops/streaks, patterned leaf morning sunshine on wooden floor/table, existing warm small pendant pools. No rain/puddles. Natural skin and gray shirt, retain green woodwork. The stocked case and background worker/new decor remain unchanged.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-dee20752-d8fe-4e4a-9607-75f9e8687015.png",
       "qa": "Manhã aprovada: rua seca, sol de janela, serviço/decoração preservados e lugares livres; pequenas marcas/reflexos no vidro permanecem.",
       "path": "game/images/bg/cafe_esquina_manha.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png"
     },
     {
       "id": "cafe_esquina_tarde",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-dee20752-d8fe-4e4a-9607-75f9e8687015.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png"
       ],
       "prompt": "Edit image1 into dry LATE AFTERNOON16:30. Preserve ALL image1 camera/architecture/furniture, EXACT same small dark-skinned middle-aged male attendant short salt-pepper hair gray shirt/green apron polishing cup behind counter, all pastry trays and cake slices, shelf cups/saucers/jars/botanical picture/plants, milk pitcher/cloth, table and BOTH chairs EMPTY. No new people or objects.1536x1024 detailed painted VN. Image2 only weather/light target: never restore its empty display/shelves or remove attendant. Keep same open foreground and seating geometry, no text. Match image2 later low sunlight localized on table/right window and floor, cooler shade left, no orange overall filter. DRY glass and street, no rain or droplet streaks. Preserve all stocked display/attendant/new decor, exact geometry and empty table.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-28da1fcf-6d5d-4ce9-b45b-225702bc4342.png",
       "qa": "Tarde aprovada: composição preservada, serviço e decoração constantes, luz lateral compatível com base, sem chuva.",
       "path": "game/images/bg/cafe_esquina_tarde.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png"
     },
     {
       "id": "cafe_esquina_noite",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3076b53d-bd27-4e9a-9792-cf4f6b8a553a.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png"
       ],
       "prompt": "Edit image1 into DRY NIGHT. Preserve ALL image1 camera/architecture/furniture, EXACT same small dark-skinned middle-aged male attendant short salt-pepper hair gray shirt/green apron polishing cup behind counter, all pastry trays and cake slices, shelf cups/saucers/jars/botanical picture/plants, milk pitcher/cloth, table and BOTH chairs EMPTY. No new people or objects.1536x1024 detailed painted VN. Image2 only weather/light target: never restore its empty display/shelves or remove attendant. Keep same open foreground and seating geometry, no text. Match image2 dark DRY exterior/street, no rain or wet asphalt, no droplets/streaks on glass, subtle window reflections of pendants. Localized pendant illumination and cool faint exterior fill, no sunshine or universal orange wash. Keep background attendant and all new decoration/display unchanged. Customer seats and table remain free.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1474ac6e-7b90-4d4b-8cb9-0ec890cd65ba.png",
       "qa": "Noite seca aprovada: exterior seco escuro, pendentes/reflexos, mesmos produtos/figurante, mesa livre.",
       "path": "game/images/bg/cafe_esquina_noite.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png"
     },
     {
       "id": "cafe_casarao_dia",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/galeria_corredor_tarde.png"
       ],
       "prompt": "EDIT image1 exact1536x1024 camera/architecture/colors/neutral day lighting; ref2 ONLY local ceramic/art display quality. This is open public cafe in historic yellow Casarao, keep arches/green shutters/tiles/brick patches and central stairs passage EXACTLY. Add tasteful life/new decor: fill existing curved glass display right with tidy trays of small pão-de-queijo, golden empadas and several slices of simple coconut cake, white plates, no labels. Existing shelf far-right: retain plant, add two small handmade cream/teal ceramic mugs and lidded jar. On blank yellow wall left of central doorway above tile, add two small tasteful framed drawings of historic Rio house facades, no text, not covering brick repair. Espresso machine top a neat small stack of cups, service pitcher/folded towel beside it. ONE discreet attendant behind far-right counter near display: middle-aged medium-brown-skinned woman with dark hair tied in low bun, muted slate-blue shirt and beige apron, looking down arranging a cup, lower body hidden, head small in background, no named character likeness. Do not place her in doorway or stairs, do not widen counter. Keep left table and ALL chairs empty, tabletop clear for interactive props, entire center floor/door/stair circulation open. No extra customers, bags, posters with gibberish, logos or quest objects. Rich restrained glass reflections, ceramic glaze and use detail; maintain approved day light and green/yellow palette, not recolor.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-83f8da32-f91c-4fea-bf5a-b9474d3a6351.png",
       "qa": "Casarão dia aprovado: atendente ao fundo direita, produtos/louça e gravuras/cerâmica, passagem central e mesas vazias, identidade preservada.",
       "path": "game/images/bg/cafe_casarao_dia.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png"
     },
     {
       "id": "cafe_casarao_tarde",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-83f8da32-f91c-4fea-bf5a-b9474d3a6351.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png"
       ],
       "prompt": "Image1 is approved stocked cafe anchor. Preserve exact1536x1024 camera/geometry/arches/tiles/stairs/table and three chairs, EMPTY table and open center passage. SAME middle-aged medium-brown woman dark low bun slate-blue shirt beige apron behind right counter working with cup, same products pão-de-queijo/empadas/coconut cake, cups/pitcher/cloth, two historic-house prints left and ceramic shelf mugs/jar. Image2 ONLY original period lighting, never restore its empty display or remove decor/person. Same painted VN materials; no additional objects or text. Relight to approved late afternoon16:30 in image2 with directional warm sunlight from left window and rear stair window, patterned shadows on floor, yellow plaster and green woodwork distinct. Warmth has local source, maintain cooler shade and natural skin, no flat orange filter. Dry weather, preserve scenery outside.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-4a80d70c-4caf-4e9d-90c3-278fa87825e0.png",
       "qa": "Casarão tarde aprovado: mesmas adições, sombras das janelas e luz quente da base, circulação livre.",
       "path": "game/images/bg/cafe_casarao_tarde.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png"
     },
     {
       "id": "cafe_casarao_noite",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-83f8da32-f91c-4fea-bf5a-b9474d3a6351.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png"
       ],
       "prompt": "Image1 is approved stocked cafe anchor. Preserve exact1536x1024 camera/geometry/arches/tiles/stairs/table and three chairs, EMPTY table and open center passage. SAME middle-aged medium-brown woman dark low bun slate-blue shirt beige apron behind right counter working with cup, same products pão-de-queijo/empadas/coconut cake, cups/pitcher/cloth, two historic-house prints left and ceramic shelf mugs/jar. Image2 ONLY original period lighting, never restore its empty display or remove decor/person. Same painted VN materials; no additional objects or text. Relight to real NIGHT matching image2: exterior dark, both front and rear windows no sun, pendants and stair sconces lit, localized pools and reflections, no sunlight stripes. Same yellow plaster/green timber identity, natural woman skin, shadow contrast, not uniform orange filter. Dry weather, keep table empty.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ba2ea68c-8f0f-4449-b7a7-6698dbd0b2d2.png",
       "qa": "Casarão noite aprovado: mesmas adições e figurante, postes/luzes internas sem sol, circulação e mesas preservadas.",
       "path": "game/images/bg/cafe_casarao_noite.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png"
     },
     {
       "id": "cafe_torre_terreo_dia",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/galeria_corredor_tarde.png"
       ],
       "prompt": "EDIT image1 exact1536x1024, preserve modern ground-floor public cafe architecture, full glass doors/window left, counter and all seating, lighting/colors. Ref2 ONLY detail finish ceramic/glass/art, not architecture. Stock EXISTING small display case back-left with neat trays of mini sandwiches (bread/cheese/lettuce), two croissants and a few simple muffins, grounded on original shelves, no price labels. Add a modest stack of white cups on espresso machine, steel milk pitcher and service towel by it. Add a small water carafe and two clear tumblers on a neat tray at counter near attendant, leaves counter customer pickup area accessible. NEW decor: two small understated framed abstract botanical prints with cream/blue/olive shapes on wood wall ABOVE equipment, a small ceramic succulent pot at far-left corner of counter, do not duplicate floor plants. ONE discreet background attendant behind counter BETWEEN display and espresso machine: adult East Asian man short straight black hair, muted charcoal short-sleeve shirt, stone-gray apron, looking down pouring water into glass, lower body concealed, normal hands, small room-scale head. No named NPC, no badge/text, no other people. Preserve BOTH customer tables ENTIRELY empty and all chairs unoccupied for mentor/player, entrance mat/central passage clear. Accurate steel/glass/stone reflections, office-lobby cafe identity; current neutral day sunlight unchanged, no recolor or geometry changes, no menus/gibberish.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-e0d1ec6f-935b-48ed-a931-91dd31fcd2a2.png",
       "qa": "Torre dia aprovada: atendente servindo água atrás balcão, vitrine com sanduíches/pães/bolinhos, louça e arte botânica/suculenta novas; assentos/mesas e entrada livres.",
       "path": "game/images/bg/cafe_torre_terreo_dia.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png"
     },
     {
       "id": "cafe_torre_terreo_noite",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-e0d1ec6f-935b-48ed-a931-91dd31fcd2a2.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png"
       ],
       "prompt": "Edit IMAGE1 approved populated modern public cafe into NIGHT, exact1536x1024 geometry and camera. Image2 ONLY original nighttime lighting/exterior reference, NEVER restore its empty showcase. Preserve same adult East Asian male attendant short black hair charcoal shirt gray apron pouring water behind counter, same carafe/glasses, display mini sandwiches/croissants/muffins, stacked cups on machine/pitcher/towel, two botanical art prints and succulent. Same glass entrance/column/plants/tables/chairs, all customer tables and seats EMPTY, central floor and entrance mat clear. Outside dark office street with lit windows/lamps, glass reflects ceiling lights; neutral ceiling and under-cabinet light illuminate service and reflective stone locally. REMOVE all sunny window floor shadows, no blue filter or allover orange wash, natural skin/materials. No rain/new objects/people/text. Retain every newly added item and its exact position.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-2d3d5948-894b-4441-8b20-86dc59a39fbb.png",
       "qa": "Torre noite aprovada: atendimento/serviço constantes, noite real e reflexos de teto, piso sem faixas solares, mesas e entrada livres.",
       "path": "game/images/bg/cafe_torre_terreo_noite.png",
-      "original": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png"
+      "original": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png"
     }
   ],
   "files": [
@@ -144,7 +144,7 @@
       "sha256": "B5BBB571CE36E16435D5523FBC908DC7EBA163C3EB6AA588DA847E1769B16FAE"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
       "width": 1536,
       "height": 1024,
       "sha256": "0FF66F912454C7FF3FE4DC63467456EFA45A3E52B93C2D9D6EB8E6FBC97C4B39"
@@ -162,7 +162,7 @@
       "sha256": "B5BBB571CE36E16435D5523FBC908DC7EBA163C3EB6AA588DA847E1769B16FAE"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
       "width": 1536,
       "height": 1024,
       "sha256": "0FF66F912454C7FF3FE4DC63467456EFA45A3E52B93C2D9D6EB8E6FBC97C4B39"
@@ -174,7 +174,7 @@
       "sha256": "7218183D56E7C3FAB069710DFC35A60DBE09F1CC5AF8C7547374F23F9BF3DA88"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "B59787302AF97F5A6E124AC32E1CC18D68156F22EB6939692EC4CEBFA930340A"
@@ -186,7 +186,7 @@
       "sha256": "7218183D56E7C3FAB069710DFC35A60DBE09F1CC5AF8C7547374F23F9BF3DA88"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "B59787302AF97F5A6E124AC32E1CC18D68156F22EB6939692EC4CEBFA930340A"
@@ -198,7 +198,7 @@
       "sha256": "A609F758E898083FBF2D4B857D66CC2C4990600404A08350901467769136025F"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "37F8B29460DEC0F1B478611338946362D8AA5A9DDE1880C47BF0E6FBC2AD7F59"
@@ -210,7 +210,7 @@
       "sha256": "A609F758E898083FBF2D4B857D66CC2C4990600404A08350901467769136025F"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "37F8B29460DEC0F1B478611338946362D8AA5A9DDE1880C47BF0E6FBC2AD7F59"
@@ -222,7 +222,7 @@
       "sha256": "F787FE23C3A57F7FD88096DD55E87ABB6CA8464E2B6184A2EAA7CC468A9CFDCC"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "4121A77087708B8C57D59D8164167BBF2DAB64EF5FB29C2D13A1149601AA5466"
@@ -234,7 +234,7 @@
       "sha256": "F787FE23C3A57F7FD88096DD55E87ABB6CA8464E2B6184A2EAA7CC468A9CFDCC"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "4121A77087708B8C57D59D8164167BBF2DAB64EF5FB29C2D13A1149601AA5466"
@@ -246,7 +246,7 @@
       "sha256": "4134BF5D25EAC7BFFE68928F589AD4D9239036A2D3B35A770E7A70707EF8DEB1"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "468CEEFB62496D1B9EE8C98E0A58A7DE1932D84AD2DF65EFC72DCBC8DE9BC8C3"
@@ -258,7 +258,7 @@
       "sha256": "4134BF5D25EAC7BFFE68928F589AD4D9239036A2D3B35A770E7A70707EF8DEB1"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "468CEEFB62496D1B9EE8C98E0A58A7DE1932D84AD2DF65EFC72DCBC8DE9BC8C3"
@@ -270,7 +270,7 @@
       "sha256": "D525806E3D9791053A3FB8BA6B329D4BF4A9087ECB5E86EB789EDCEA5D43B6E1"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
       "width": 1536,
       "height": 1024,
       "sha256": "C1902FE0E7511DFE015B34B25A8267A7F13C2A348AADC269C084B2E9B65D5A44"
@@ -282,7 +282,7 @@
       "sha256": "D525806E3D9791053A3FB8BA6B329D4BF4A9087ECB5E86EB789EDCEA5D43B6E1"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
       "width": 1536,
       "height": 1024,
       "sha256": "C1902FE0E7511DFE015B34B25A8267A7F13C2A348AADC269C084B2E9B65D5A44"
@@ -294,7 +294,7 @@
       "sha256": "E48F2ED547D1CE8C897F9F7118604FB2EC78CB9A13B6A68B48DBDABB6FB9E9F2"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "653A5904D78A13DAE91D81215E694FDBDB540D205D208209745571D311F4CAB1"
@@ -306,7 +306,7 @@
       "sha256": "E48F2ED547D1CE8C897F9F7118604FB2EC78CB9A13B6A68B48DBDABB6FB9E9F2"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "653A5904D78A13DAE91D81215E694FDBDB540D205D208209745571D311F4CAB1"
@@ -318,7 +318,7 @@
       "sha256": "1B8952AFFA7037EF8366C9ADE632BB89BA0C5CA6661A3740563E0446A2CA7071"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "03706BA6D5D00C8451B762BD2760902A15ECB1935F0B548BA064A90810BB95AB"
@@ -330,7 +330,7 @@
       "sha256": "1B8952AFFA7037EF8366C9ADE632BB89BA0C5CA6661A3740563E0446A2CA7071"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "03706BA6D5D00C8451B762BD2760902A15ECB1935F0B548BA064A90810BB95AB"
@@ -342,7 +342,7 @@
       "sha256": "021952452393B92EC85C00EF5BA20700D69BC83152DBD18F56DA243D8492F99A"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
       "width": 1536,
       "height": 1024,
       "sha256": "195AE99AB1E47C216EC68538D826DE8FB3E789B3CF51B79581BF96EFA22562C1"
@@ -354,7 +354,7 @@
       "sha256": "021952452393B92EC85C00EF5BA20700D69BC83152DBD18F56DA243D8492F99A"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
       "width": 1536,
       "height": 1024,
       "sha256": "195AE99AB1E47C216EC68538D826DE8FB3E789B3CF51B79581BF96EFA22562C1"
@@ -366,7 +366,7 @@
       "sha256": "6588C2739540BCA91886F763909231F0A3F7168BF1C82090BCD10EA031498A9D"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "49C00C029DEE57CB875A318FACB9170D53C763DC5328A2580174A72DDFF8BB3B"
@@ -378,7 +378,7 @@
       "sha256": "6588C2739540BCA91886F763909231F0A3F7168BF1C82090BCD10EA031498A9D"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "49C00C029DEE57CB875A318FACB9170D53C763DC5328A2580174A72DDFF8BB3B"

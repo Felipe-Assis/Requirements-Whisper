@@ -66,25 +66,25 @@
   ],
   "originals": [
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
       "sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
       "width": 1536,
       "height": 1024
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
       "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
       "width": 1536,
       "height": 1024
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
       "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
       "width": 1536,
       "height": 1024
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
       "sha256": "eb7603bc1101fa54cde581bca73fa0393d2aa509217c1bcbbf08d97721eb9633",
       "width": 1536,
       "height": 1024

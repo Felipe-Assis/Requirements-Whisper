@@ -1,0 +1,1490 @@
+{
+  "scope": "Fontes e evidências documentais próprias/consolidadas; preservar hunks de outras sessões em arquivos compartilhados. Não é autorização de stage global. Manifesto exclui seu próprio hash.",
+  "count": 371,
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "sha256": "7c90e5c264fc3bf78c71898a2950b5665780023e34284440e605f04756946403"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/atelie-pontes-vida-comparacao.jpg",
+      "sha256": "f6b79cc667493fbbd02fce5d2d2e6c604001fc344309162a26fcbc7368c2a343"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/celina-revisao.jpg",
+      "sha256": "4701adab820e55a6f9f454a5a7ae7df32da2ddfb1256d817b68255740d98c8de"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-desktop.png",
+      "sha256": "c424d4cb87b391af06ffbd03de7110feb143496c7194b616da8bbc04805ee51a"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-mobile.png",
+      "sha256": "b9f8f9c9afd0b6dad184efbd74b9afee5c04515294b312d5a3693ad38af47910"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/inventario.json",
+      "sha256": "1416260af9b56d7bbbefef27943a71a9a8ab5e6a88fe69a3bc95d4c5d7db88d2"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/j2-continuidade-comparacao.jpg",
+      "sha256": "9ab1ba5d40ba7da3b210c0f00097143df3ffd69b6ed37c2b2d4cdc090a581220"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/novos-snapshot-01.jpg",
+      "sha256": "9d95fd5fdfc57fd3e69332a817868b8f0c04ffe5d536cda764958ec28897d136"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-01.jpg",
+      "sha256": "389103edf24b32433507c3675d008e36137fc4167a878de0bae3a9827fdce8b4"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-02.jpg",
+      "sha256": "e147fa551f4551006e31747b20b5420de006edec817b114ea65a6cb9b45dc9bd"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-03.jpg",
+      "sha256": "21b3b426cdd06d6beb188ea4ca9c2c83169160eebcfd8411415a6d57e7b20568"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/qa-vida9-11-amostras.jpg",
+      "sha256": "29f12b2421dcf0b47cd14867230c973ec2fac555e5c69f940ee424c695d280a9"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reconciliacao-celina-html.png",
+      "sha256": "c04e00cd6ab89d90047d5a35cc4f0499e5fca38ebdf918cbaec6c750513fa9d4"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reinspecao-01.jpg",
+      "sha256": "1fe51fb6bbac72681bb0df762a942d968d8ae8711c5029570426301e303310da"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/relatorio.md",
+      "sha256": "984d82dc45a5ccdab841c0bc16c4a098201e67bdec5304de9049feeb3b8719b2"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-01.jpg",
+      "sha256": "701bc33fd4148faffcd49e34b5dd79a861d18e9a66331d7bd4e0e17e3ca23525"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-02.jpg",
+      "sha256": "dcd274c7f9c833acd631e9a00de7da7cb89801353c782beff577b22d25802bb0"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-03.jpg",
+      "sha256": "aa4e8009484c4e3dba9e2189b5a8403dd4dd45511ee7318157a6874032233dbe"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-04.jpg",
+      "sha256": "629f89307a3421dde00adb5b6cf97482fc48fa1cc96838a1e0145486097fe7a8"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-05.jpg",
+      "sha256": "43358a467798c39183b0dbee7d285e4458881ef34af5373de8f631589845ad24"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-06.jpg",
+      "sha256": "9f2267877f79f2594220bea37bc6e1576b2c0de39987d82fc3d5588710fabedc"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-07.jpg",
+      "sha256": "a9ce9c6fea328f0340949fd7f653f0aedf9b70e12aa41b23a01480eedd1c9535"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-08.jpg",
+      "sha256": "f56cc572d8f16bc240e9aceca6a5b0bf8bb19ffdeec94da714547841bfd56c23"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-09.jpg",
+      "sha256": "44430c8fe2b30a442998f806e61476a90dab20a2ab0eb7939eab0b701dedd9a1"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-10.jpg",
+      "sha256": "2ce78a5933e0bac0d57932262839938f7ba08165f1b63a432cde2bae23f536c0"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-11.jpg",
+      "sha256": "e8115ae3aa350972e161f98f7a2548a75261f8ea07915aa4c45690b8e40c2eb5"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-12.jpg",
+      "sha256": "259f08ae4a27cf18fb60cad2f4c4dacf3fd93659e5a26854ca96d076b78ab58c"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-originais.jpg",
+      "sha256": "1be46feb4d0735b5614575add4f64cbe05fd20da571e60a4322fa47309ac23fb"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-revisao.jpg",
+      "sha256": "5487ec926f156d395e95ba24691715439d96f626ceccfcbe4fe40d97ce53cd60"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-1.jpg",
+      "sha256": "9068bf606fcb1376e037ca592bfd61fa5e0b556c3463b0729f2d6db73a0b456e"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-2.jpg",
+      "sha256": "b3315acc51bcb789be2f8f35511cbcbf79f10511782073458a20017f5305345a"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-3.jpg",
+      "sha256": "763134ef6a09159454771e2da0cbd9b0f66265606eacd705e74ec2ceeb21891d"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-4.jpg",
+      "sha256": "d44a895478302df2c7f354862b1225d526f8a0427a7b13871362fce15aac8709"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-1.jpg",
+      "sha256": "938c65b099a6c8915a9f70979aaac8834838085527df15df02ff69943fbf7ff6"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-2.jpg",
+      "sha256": "6075ea5f7e67b222f0988aea79f95425446e0d1ae68c5745495a0591e2c8368a"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-1.jpg",
+      "sha256": "bbcc95b5cb97a3f23cdd6bee8efaf46124ef78726be95810415d0c11850d4042"
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-2.jpg",
+      "sha256": "8576dba180e935dace0db651cd1b302bbc56be739eb0231b4cc4ce0e75ae75d6"
+    },
+    {
+      "path": "docs/arte/favores-producao.json",
+      "sha256": "143614f2ae00e2b11530bbcbcd369acfb2c50a6ca9ca506da9d54cf8bc8b93b1"
+    },
+    {
+      "path": "docs/arte/integracao-quarto.md",
+      "sha256": "67286d218d3c509c274a3ecd506539769a4e854bc410ac57a183573594c585c7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-desktop-final.png",
+      "sha256": "b34d69e61455fc9a9fcf0ecc96df2a44d66c818d3264165ea7b9c3509d152944"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-desktop.png",
+      "sha256": "bdaa870738b653cca0506ec63263a11f898ee035f9892e34a1a80b18b0813d27"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-galeria-final.png",
+      "sha256": "7cead95c4ab973486a9f21d51365a8d974390307cbd1933545e075b7814eceb1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-mobile-filtros-final.png",
+      "sha256": "c014e3d8ddcaa6722aa9d512662ac579f2881aacd3a5e10d033951dba82e3695"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-mobile-final.png",
+      "sha256": "fa53109b0a6053c73e382b8baf2675f001162cd55322a3b2f3866dd0194f1e50"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/catalogo-mobile-vazio.png",
+      "sha256": "c8bc723fc96bf270471c053b479b8ab8f21aa0ce4864b79153d7da0b8bb90d35"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/determinismo.json",
+      "sha256": "5168e7e6b5e839994cc1a32d9135f1fa36b5f8a4cad5933275075e5db07af114"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/docs-final.txt",
+      "sha256": "4fe4d520ac4a6bbf6bd5a5514005374fcc07e12f25d5d9b09eb46b5c7d1175d1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_14_False.png",
+      "sha256": "6836edfd06f1251c01e97b1ebfacfb6a70a2b1881240525a345878a212b7e0a5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_14_True.png",
+      "sha256": "7b2ca7bd4a8e70e046b2b31f0febe28b1a45bbcb9586219e47750655e9d8abcd"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_19_False.png",
+      "sha256": "bf578e0de4e3145f90130bd2284af49f33c363b406709be59821414f952fdcd5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/abrigo_19_True.png",
+      "sha256": "a666bfef9cffb87c6dce5782e7704a0c8d28f529bf7529d2b5cab9ee003037ad"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-corporativo.json",
+      "sha256": "256910e11c13f5bfd32dc2a963874e7c70bc8d3ddd1237d5c87df75ea3aae5c1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-saude.json",
+      "sha256": "dae1de4a904f89c3dab7ab4e613622b639e0dd4c4ac089feded3f633dd7c8fdb"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/alcance-joice-startup.json",
+      "sha256": "9e2e633033f8f846f9ab965eaa311ecb149b6a8989de47ea8e21fb7e23961cda"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_corporativo_False.png",
+      "sha256": "16bf6d3fddcdeb7e2678aa40e0a7a319a94e1c35b9a09fecda3f25e24acee8ff"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_corporativo_True.png",
+      "sha256": "91e5b89f14911ca21ad028d0028093e8686acace73db97abc7f75f596eb2073a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_corporativo_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_corporativo_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_saude_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_saude_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_startup_False.png",
+      "sha256": "94a1fb80ace47ad378f1b3f5d62e9836e14104d07cbdcbcc47bc668535954e6a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_objetos_startup_True.png",
+      "sha256": "c0ce81a8768088675135e65ae83a334f778e7551251fb8a642c6f81e30c30f89"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_saude_False.png",
+      "sha256": "ece089513d613895524a7e1d3ce70f017a689714cbddca89bc78464f54c7c750"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_saude_True.png",
+      "sha256": "96efac258ae1721a6f7806ff36bec67c7dcb9a1620f91f38755d24906c53f5f3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_startup_False.png",
+      "sha256": "3fc0019402c336dc6468f1822e21553fee5a4c9b286a2c68a2716cd39e28202a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/foyer_startup_True.png",
+      "sha256": "07c8501e1d3eb450d7fb3cde0af26c0e114fb98eb137cb53bdbb6f169e062fae"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/inspecao_joice_False.jpg",
+      "sha256": "a182c2e96697f4e6e1656297b0c745cf705f62ef42dd424aadf74f8234b78b7a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/inspecao_joice_True.jpg",
+      "sha256": "dcd02e1b4dba2427f808896d691a8e24f7f8b2503c7757390dad35c5c595ade1"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_False.png",
+      "sha256": "d3e1a956c958efe0a73bed1ec3fce72ccfaba05c42e7623e129ca712a87b4815"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_True.png",
+      "sha256": "99f6d118e70ef6272e60c4191f7c5001d21be614ed40f3b32f4587e87330b450"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_False.png",
+      "sha256": "773ff68824936db2eaba59791cb6c096d450f7347cb79d716731bce3a09a28ce"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_True.png",
+      "sha256": "253c10b715a8b5a24cedbb6546e1cbb4bfdf5cc5e2826793ed0b6b9ec9788998"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_False.png",
+      "sha256": "fe0fc7b66b7c646b873e2e77e11f26503c20ae20250b934e379efdea966953ff"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_True.png",
+      "sha256": "7ed5cf16c8412d678a6ad0f554f86a636c04ac90a824464dfd69bba8f724c3b0"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_False.png",
+      "sha256": "65236d8a69e3fe7977adfc02aa73b219282be344e229a81a565fd6ac04489e1f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_True.png",
+      "sha256": "788f94671050e1cafd1c11ba7065aa77e64227ae4c4b5129a175c8b3b632e2f5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_False.png",
+      "sha256": "5fab27058fc212bd6edc545d24b0feb2bfe3175ddce45755ac6eea0c7a8d2a08"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_True.png",
+      "sha256": "1d4817fb628b807428e9c757bd43a3d3e060233a03bcd32a15cee010fb4f3bd9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_False.png",
+      "sha256": "5427a90f027f23dd2a0f8c726616077160fa3e8c854c48915fca84de34a2b6e3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_True.png",
+      "sha256": "5ffcffbe9f81c9c87144c5663062f024287ef117f2a4a29de5b8a99c52c5b041"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j10_praia_startup_False.png",
+      "sha256": "b0e100710c082378c11e8cb987b646a2b87a4a3beea041100cc1359ddf7105eb"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j10_praia_startup_True.png",
+      "sha256": "32d33990bd1a53f22076ff9239fcc190247922a2c4000dceea364e3de05c2729"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.diff.png",
+      "sha256": "d93411958eebd079a20effba7e209da80325fdc7d34825997a3550468e75762f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.new.png",
+      "sha256": "cb2e77cf3d2aadd9586f3b7b7731b12e1a5505875f028b5b660877a9e20a022e"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_False.png",
+      "sha256": "6352bb9f054c8c01d509457668511f19657d1687584f5c3341b1177f13050dd3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j6_campus_startup_True.png",
+      "sha256": "191ad51069af75f651e19890bc9c61e1ee529cf9027e30d0c0b01502775a16be"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.diff.png",
+      "sha256": "6744c417d2b9fda265d8b8e3ebf60946d7272a474b6af4fd1af072f7faf96085"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.new.png",
+      "sha256": "24b83bf71fa60c5e59e479a2974f81375cd50263bf24faf0b5f7468efb921809"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_False.png",
+      "sha256": "915600b90ddd7c811d878cde309f764c0294089af13caa8a9cf94d1a48743602"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j7_casual_preto_startup_True.png",
+      "sha256": "9f27e4223b0e3693c12994ea669cd69843848d9af4fcfd80d147a646cee635f4"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j8_chuva_startup_False.png",
+      "sha256": "1e0c8055f7f91f231020b7ef7b578a63d565882a93f2ad57178e890859adc96b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j8_chuva_startup_True.png",
+      "sha256": "f58994acb5e5bba8fb686e2acbd8e1eb23fb2d577c44cb0955a310c0552e6cca"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_noite_startup_False.png",
+      "sha256": "061a8b45094ade5b043f6be4952760c9e42c0c64e11f51f8edc61f7456f2e372"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_noite_startup_True.png",
+      "sha256": "76aa5725d3b5159a58fcf0fd0295c869b3c192d2b051eff66ed11cd8a187e283"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_startup_False.png",
+      "sha256": "ebacf43820fc491870f98d12afb21435c04b0b6e630eafdf6746fafbf94edbb7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_j9_casa_startup_True.png",
+      "sha256": "405aa96e9d2468f242fa6ddfd30d331b3799fd7031dd87e0c7ebf7f64fd91837"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j10_praia_startup_False.png",
+      "sha256": "a36635f17c55a3398d3fbca12a8bd69615d3d93dc6d0d5dd4ef461c10091669a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j10_praia_startup_True.png",
+      "sha256": "ccef2e6003c256aa593da68292ecd7e1357cbdd96c688666362d5b9a815172c9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j6_campus_startup_False.png",
+      "sha256": "657a09eb34d12c87be1f26d34fa817fa2e44015ff7605885396e3bd9b42f4814"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j6_campus_startup_True.png",
+      "sha256": "1336fc8ac83ecbf38b704074a8e8ed3dc04dcfca77f7d42c67268e11ff0df54c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j7_casual_preto_startup_False.png",
+      "sha256": "8d50457ed6a3eb10bf60ee25e2b9fd2a7b7229f351fae661cae4eafd2a41ca0b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j7_casual_preto_startup_True.png",
+      "sha256": "ad96632425293f8cfb04547e9d279814333de597b9074b196d09cfc9da38bb7c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j8_chuva_startup_False.png",
+      "sha256": "e07e63e3f03f7323d47e41ef4b4a0407b14dddab3dc4de1b0823d7fb63300f4c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j8_chuva_startup_True.png",
+      "sha256": "1a1ccfbff5ed0c80d8b9bd4b4129f2ae95109f0dcb083a62241d1fbd8e350c1b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_noite_startup_False.png",
+      "sha256": "265d5c8b1d4e3cd129f8e9e24fb0c83d2858fa583a842551c5173db4b7e6b049"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_noite_startup_True.png",
+      "sha256": "4f2cad64bd9286f2ac5b234a81d0e6f3a3cc0acd1e32409d9b6f3a9336368f82"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_startup_False.png",
+      "sha256": "756102cb25d69d8d367a633cb43bae3b2b552a45c78667542932617d3cedd762"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_retorno_j9_casa_startup_True.png",
+      "sha256": "505ffca5a48c2e141619e25ecfdab9ef370e4489e678b143b41af45864b6e8db"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/lint-final.txt",
+      "sha256": "2debac450546a4cb14b47966177044cd101a108d5ef588bee64d78bea614c8db"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/pontes_proposta_False.png",
+      "sha256": "691d15f0f37879f9ca2eaaf1c6cd4a4cea1d2a0c118fd0369e8839ada1f93ce9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/pontes_proposta_True.png",
+      "sha256": "9e6f2d35e0134fad231eafaa7c2f6bd6ccaeb72c01ffbebfa384fb9e6ba4f43f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-cgs.txt",
+      "sha256": "c0cd3683af223e990f779f303dda5e173b5dfed4c364f114e23edbae6089aefc"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-conteudos_localidades-final.txt",
+      "sha256": "29167cfcb9b61fe9fe64cc81cc702dc5ddede221d4fc9e91d9ce0550c4e03275"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-conteudos_localidades_visual-proposta_pontes_nao_e_oficina_realizada-final.txt",
+      "sha256": "a3db7448972e4165c775834d82820ffb3ef8723627fd2a0d049a87b55e4f445c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-gestos_figurinos_joice.txt",
+      "sha256": "bb9d914360cbc6de8285f42cccca97f86b326c5e895797cfaa1bddbf6f34c6a9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+      "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-rollback-final.txt",
+      "sha256": "1244d53bcd7f1bf9c2b48a1cfc13dcadfc2a5120231c79e0ba79ea7b4abc2d05"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice_percurso.txt",
+      "sha256": "4122ed22b9c507cf55e493acb6118112b3711136bfe422d5d42efd239f72d02e"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-localidades_finais-final.txt",
+      "sha256": "f4c48f95e95a516ca519b57f70e6a9cffa1c2d7ba8f7ace3600c35b9d405bdbc"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_14_False.png",
+      "sha256": "7af4dc8c0a97ef60d473f74fffd4fe8de2ef2ea0f8149ea7d69be6454e4058f5"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_14_True.png",
+      "sha256": "4b07ab00bcfa61fbce970b1706d5ab920c0443cd1b562cee11ecde7c235a1c2a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_19_False.png",
+      "sha256": "2e1cb665ed4ae7b857253a8fbf95a120577b3f9fd7f8c40980c55c2cfb20184a"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/abrigo_19_True.png",
+      "sha256": "7ed0e49ad45dc41751dccf31faa4397080022ec8f23e6beb515e9be54e26e4cf"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/cinema.txt",
+      "sha256": "98dcf257d7fb72c15e7eada57df880f813fa1d36deabe95581cc94c665f974de"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_corporativo_False.png",
+      "sha256": "cbc1b1b8887e249ee0e995597f5edcf469a8a575ad841b3e60609721c642817d"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_corporativo_True.png",
+      "sha256": "fb173d41e36543ccc840d2db7dcdb7941991ba00b2b30d50410f1153dd8aab96"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_corporativo_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_corporativo_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_saude_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_saude_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_startup_False.png",
+      "sha256": "ed7fdb62d6e5bbb16e527e56b46237a54232dc34e07ffc1f510f50199de6dba8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_objetos_startup_True.png",
+      "sha256": "57a22f29927d9aa6f587873a371b6cc7f58946b6bd9e7cc8beebb3ac59bceab8"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_saude_False.png",
+      "sha256": "39e22d9b846b78c58d700b9557430a14abf55d54b38764aca66fd0efb6d0bb7b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_saude_True.png",
+      "sha256": "be0e8f01028a498660329d102153f05a997be5c3bbee25c855d532acf9f824c6"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_startup_False.png",
+      "sha256": "a2a99038d3633124b1ffc62636babef5b329f81905016260b092d5f787b5d185"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/foyer_startup_True.png",
+      "sha256": "5a2ec929c7cceaa6c8842baeb2e4cd60dd0fc06b88dffc5117840cd5e928152c"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/lint-final.txt",
+      "sha256": "2ef30ab6d1e5ad0715f217c3845bc6cb03e239d101eb0429dc43c4ac4e0fc846"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_corporativo_False.png",
+      "sha256": "7aeedffc44cdb22e486e2de3294dba4b59a026cbc26044cc35b0bf8c9cc4bea7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_corporativo_True.png",
+      "sha256": "add79d49c0062461ec532042db99e09a14efdd39defb6ba5787443cd7541a396"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_saude_False.png",
+      "sha256": "8f7a80cc577a22ff9f1ea849eee7abb790f673ee7a3f68ec64ef41040708e1ee"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_saude_True.png",
+      "sha256": "af8ad44cb4c4d1a7be0563d874f22afbd8bcc1fb426984f6a72cd3c897f5cbd7"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_startup_False.png",
+      "sha256": "0ae2fa54e5c6313d3266b60f691e4006d0bc1142f29ac4a3c7bbc28855bd6fab"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/mapa_startup_True.png",
+      "sha256": "02e9f07572027d6c9b637939e99aa15cd0d2577d9d299125b48f740615d425ab"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/evidencias-runtime/test-final.txt",
+      "sha256": "0bc43555003560b63bd59331a26f69779fe6154ddbb96f8c67af86d2579ab768"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/fechamento.md",
+      "sha256": "130e4fc70718d58666fa34991e8af29fb9f33deb323b8db730f46b4894a11bbb"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/matriz-uso.json",
+      "sha256": "632c3617b6ed76a3286e2ac8607b62df149c479ef8709d66bbead98d6f090410"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/matriz-uso.md",
+      "sha256": "3a436b000422d72cb6cb7ac51443d66de368c2c390e6b97606b147c1c0f283e3"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/origens-movidas.txt",
+      "sha256": "203c25f0e248e8555b3386e39e0985f4e1eaa009876d1ac2203a6124ac49eff2"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/pendencias-iniciais.md",
+      "sha256": "faa7e1cbdd0cd82395accc7804501298b4caa8f4ac8d9ec3253dce5943599587"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/premium-scoped.json",
+      "sha256": "5d5026e6011708f846e86a9fb6b300217174a91d01ceddd9b30e28637fd0fd7d"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/qa-final.json",
+      "sha256": "cd68554ce33f2df78749f671ae72f7df179dd2992879f62de735252a55dea293"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/qa-foyer-aterro.json",
+      "sha256": "83596048118ce228420e0731abeef52f2acd50aace11687f8c1a1ad85c7b354e"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/qa-foyer-aterro.md",
+      "sha256": "076b4e227c0914560ca1813e2284bb828e31ac4c853444aed093328c46cefeb6"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/registro-imagens.json",
+      "sha256": "5d57593c0b4ef1e395fb71aef971556b9c3e684385cfb8b5c62476cd4551abd9"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/reservas.md",
+      "sha256": "b96598c466dc5141bcf09c61cbe3f7f4a9010af0c15297fdb14929dafc20a49b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/runtime-final.json",
+      "sha256": "29919a2822317c9f3c50f3e6a064f577b0201dc5d492a7cda41406a390759f79"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/runtime-final.txt",
+      "sha256": "09bac283fbb802507ab5f6eccdb8698e20831f0da4eac165eba51ee9e44d7e4f"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/verificacao-documental.json",
+      "sha256": "2acd341498b246026ecbf1e35facb4266d0efd5983f5759844180fc07d6b374a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "sha256": "ceb2536daad2a0da188337b70af79335a4f1d50e60472b404c3d668ac7d8453a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "sha256": "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "sha256": "a7e5b9333b7e4f9fc23e2730266449184b807c0586c7c97339702842b3a9ceec"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_noite.png",
+      "sha256": "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_tarde.png",
+      "sha256": "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "sha256": "d92a0b857f6dc502b9368b914107c7bb8ede75afbc782ebe366b5d7da2bed916"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "sha256": "930e39c4a683feec2e37572997bfc87e5bf137f8ca84b13e063f3ef8bdc5bbaa"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c1.png",
+      "sha256": "74629f5ded3e8fbbb1a93e6bbc42f8d8ebff6bca68b73f39d458fd2685974b30"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c2.png",
+      "sha256": "17485e3ac6a52dfe4e7bb1d21a397d2e6ac9c8c096311bd54c8e02a214a42d88"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c3.png",
+      "sha256": "42125d91fcf10dd656fd966988ba9e4ec5c3b07a4d086a00ed364d0c9d23ac62"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s1.png",
+      "sha256": "a09123d105b444b8b3355189371b91f42fd45e6492a5238bd081b057e7f86a65"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+      "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4.png",
+      "sha256": "9019b07d046376f83b2b908e31850a76b04b233303b6e647f09593d8f0cd8a1e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/copa-casarao-almoco-originais/copa_casarao_tarde.png",
+      "sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
+      "sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
+      "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
+      "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
+      "sha256": "eb7603bc1101fa54cde581bca73fa0393d2aa509217c1bcbbf08d97721eb9633"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "sha256": "c1902fe0e7511dfe015b34b25a8267a7f13c2a348aadc269c084b2e9b65d5a44"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "sha256": "03706ba6d5d00c8451b762bd2760902a15ecb1935f0b548ba064a90810bb95ab"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "sha256": "653a5904d78a13dae91d81215e694fdbdb540d205d208209745571d311f4cab1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "sha256": "0ff66f912454c7ff3fe4dc63467456efa45a3e52b93c2d9d6eb8e6fbc97c4b39"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "sha256": "b59787302af97f5a6e124ac32e1cc18d68156f22eb6939692ec4cebfa930340a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "sha256": "37f8b29460dec0f1b478611338946362d8aa5a9dde1880c47bf0e6fbc2ad7f59"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "sha256": "468ceefb62496d1b9ee8c98e0a58a7de1932d84ad2df65efc72dcbc8de9bc8c3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "sha256": "4121a77087708b8c57d59d8164167bbf2dab64ef5fb29c2d13a1149601aa5466"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "sha256": "195ae99ab1e47c216ec68538d826de8fb3e789b3cf51b79581bf96efa22562c1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "sha256": "49c00c029dee57cb875a318facb9170d53c763dc5328a2580174a72ddff8bb3b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "sha256": "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "sha256": "92fd376c9f6cc8ea3491d35ba0c6c28ff06c6005a54955d44e0188a50caeb528"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "sha256": "68cb71411c4408f2e95ff3636daacf5ad0f14d24c22842f4aedee1ff533e8a15"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "sha256": "c1d82352d253aef7e4755c3eaed0f99b5f8228cb6aacea01a116c2dfa3ea7fea"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "sha256": "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "sha256": "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
+      "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
+      "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
+      "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
+      "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
+      "sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
+      "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png",
+      "sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
+      "sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/j2_cafe.png",
+      "sha256": "642331c63b9ff2d6eb20eb78e6e21bb5434a56588847151ea49fa05ce9be412e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/u2.png",
+      "sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_manha.png",
+      "sha256": "0b18ac4ee99c935d8a7e8e161f2192699b09baff6009345f8ebd9ac0ddacfe0a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_noite.png",
+      "sha256": "5bb4c0af0c68ab072dd3ceabe8aebf4b84abd1a6cda73d08d37e2e4b0d0ac029"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/startup_coworking_tarde.png",
+      "sha256": "25a0777509518a4814817a7e151cc3056266eb776d87abff94251b6dcd720817"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-correcao-telas-transito/transito_manha.png",
+      "sha256": "7baa42c5e9d2b381b399c124aeebab9862ff94e25abfef9e6a6f7d48d6041c03"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
+      "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
+      "sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
+      "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
+      "sha256": "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
+      "sha256": "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
+      "sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "sha256": "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
+      "sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
+      "sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
+      "sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
+      "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/bandejao-estudo.png",
+      "sha256": "0a29ea6196f877bf9c136bc3ecedb6de30d5992a38d57704a35b33b76dce399b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/copa-estudo.png",
+      "sha256": "294d4ad1cb5d285b2d774ee73de72e0c5cd67173dad9aa56b6b80e0f760f9a65"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/polo-estudo.png",
+      "sha256": "c5cfb7492fb842c59979be1db7d3864fafed9bb658ed654852c62d07752e8850"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
+      "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
+      "sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
+      "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
+      "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
+      "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "sha256": "d16bece0dd4913ff6734cc9d8f1f7655264b6612221734140a41db80e6e9788e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_torre_tarde.png",
+      "sha256": "3c87f80df83b13b041df771d46fa750922035aedc4060d1ffacd7afb5d97f004"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_manha.png",
+      "sha256": "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/pontes_sala_tarde.png",
+      "sha256": "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-pontes-feira-originais/praca_feira.png",
+      "sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/arquivos-arte-commit.json",
+      "sha256": "b8c09657d788e4a22131ef322b4d091500dab43be0bd49f3b4946c4623a3bbe6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/arquivos-runtime-consolidados-final.json",
+      "sha256": "e27ab88c17feef945653d606a292a3458d1e9b5edd109086ea0877204c69e7be"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/arquivos-runtime-consolidados-final.txt",
+      "sha256": "4b93bf9fd8a9f2d3e8048432cfbbb5eace137dcead07939a292758b4232deb73"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida.json",
+      "sha256": "a3853ea89b51f5291518f8e3e96d13dce6602b8eae215e570f1850c079aa602d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/celina-transito-medidas.json",
+      "sha256": "f4ba09a51a149e877360be7ad792d186cf69f193749ef7930ed56701e928ba3e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida.json",
+      "sha256": "f393db1d30d6e8845a7743e19e74e60e7582375cecd4739e313a2d20b0273043"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json",
+      "sha256": "b41a6b2d7c183137e8008f5289622ed7ce4372ce2f0bb4d26d92f2ac8b8221c1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios.json",
+      "sha256": "bfc878ce973385bdef7d8931fd19a82b35513ffa38a5a82b4fad03a57ec06578"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-s4-continuidade-vida.json",
+      "sha256": "d2cc59446fbf09bd8c45947cac1ae8681273d0beffb64070d9ab27fb603462f5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-s4-continuidade-vida.md",
+      "sha256": "71a49ba5a88cd98bce5be20c5c1a205c92d62ae93a516c1117d0d84fc9d457d9"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/copa-casarao-almoco.json",
+      "sha256": "bbf2fad8c23a306bd2e465a3c11eb5e54f24ab6f6f50916ec62e10566fa675c0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema.json",
+      "sha256": "98fdd7bde71b2521edec64ad8be508e9eb6393a7796a344e7823b5da068858d8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-telas-transito.json",
+      "sha256": "15c20464487062e92ac6b987c6df9cb1f8150e4c1fc55ec4157d050986ca4f15"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes.json",
+      "sha256": "df5ca002ae8674d7970f1e8da72885610073f371d54e89714c979bb659f4478c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas.json",
+      "sha256": "001d7560b9e49c6baf1be63d3c17c2155948ae02ddbce16beb37d73afa13ad64"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/coworking-telas.json",
+      "sha256": "c924177b570e0f48caba4386b979106020d96853dcea29a38f826492412016eb"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/diagnostico-bad-request.md",
+      "sha256": "6dc896bb05dc2456a170209a0d29a3003b4390ae5d0e4a13c9b935d784831899"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/escritorios.json",
+      "sha256": "40c16734ba241e93d0277dfc1774170f89969e241fba69447a9eb16c316caa74"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_local.json.diff",
+      "sha256": "cf3fa1b385706d1cc66c39f4cdb235e2a22dccb9d860e68e3ad29a3d8869eec7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_local.rpy.diff",
+      "sha256": "6793a6d8931ad1d488dd8740c9f846009c516052deec19034f88537e2563717b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_sfx_cues.json.diff",
+      "sha256": "2dbaf77e2bf708bd2e756f604574ac9691edc77868d03a7c7f1d0515ae21f5e3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_transition_cues.json.diff",
+      "sha256": "e3680ef7ce244db91412fdd711b2f579842b3da5822614d57c5cbba1d0c80d41"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_voice_cues.json.diff",
+      "sha256": "200e3ce80d8cb5c8b96af172468f1e7098933241fd6e6b222f385258dd3c8ef6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/cinema_projecao.rpy.diff",
+      "sha256": "c9270cb6b58e6e7806e9f14fafc254b2723c86e7535e10afc641e15331b0adf8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/contextos-verificado.txt",
+      "sha256": "da7ae0789c9bd18bf2498ee5ae371dd3479698669ca659ab2f31493f043b3e6a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_corporativo_False.png",
+      "sha256": "0ebd77b89a82cfc9a934ec95a6da4851122fe452c16f22aa5edb599a0f21e31c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_corporativo_True.png",
+      "sha256": "8f2eeca075ab7f04fdd30876cde86ea405fd75d9177ea32a9ba3c0233f1f3376"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_startup_False.png",
+      "sha256": "5fc5cda1f4f4372f09d70f872d8fa98415bc3023e5f8bfd94e96343a3b412453"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_startup_True.png",
+      "sha256": "039e758c8b560668c502e6d2d3b2e0c6aa4eb5739332d2126f385c2e26046650"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/cpu.txt",
+      "sha256": "d1e6cc9cffb1a576a9b6af195d4e84a8e69ed5000873369b0ba4db847fe93001"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/direction.txt",
+      "sha256": "532d9b4b26271e35a078e219502f365a60269ed2ea858137e45fdd6d56e2a196"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/lint-final.txt",
+      "sha256": "0d4885bf926f48686695e45284ecccaa054653cf7413d9e4e917003e41e98c6e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/local.txt",
+      "sha256": "22583b2a29c820b247781aee1c9dd07ad0174fb3f5c0760a81100d741fab1c70"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/mixer.json",
+      "sha256": "715a24f3d171e5eba198b8b558311accaafe3a285c37efa0d28744689cb30274"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-documentais-finais/auditoria.png",
+      "sha256": "ee196edf95532e09573d38b59a6f7cb6046532e57945e6afe71f8962e8de261c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-documentais-finais/cenarios-direcao-arte.png",
+      "sha256": "cc67056cdc5371c833ecb7c800367251a78bff40a8f071cffd22c744b5222505"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-documentais-finais/integral.png",
+      "sha256": "81bfadc2a9515678c328378ae35aeee41bf211044c9bd33af11051a8839fe094"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-documentais-finais/navegacao.png",
+      "sha256": "f80a5ee58a096afbe005f8102592d19d668751744d5c17111c668228cae0f7e3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-documentais-finais/sidequests.png",
+      "sha256": "de08f60ad50bcb6872d2b6c7d176801808347d253850e2965ff501faf5e6788d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/07_varal.rpy.diff",
+      "sha256": "4bb52bcf7c230f6ec29ce1bb639c159f8d25bc863465629b1db1a50ce042c7dd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco-final.txt",
+      "sha256": "9b77213394ca0f07580644dbf84c97e7bcd7c3c301bec98fd56400bf638ef8b5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_False.png",
+      "sha256": "7cc5576349367f4cb8b31ec5c5d3e34713fc9e7eb8e82debafac20f3d09fff11"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_True.png",
+      "sha256": "c7ee3bd8b6b1d4987979e494102549cb63488e6398d2aff9e37feb6026885eb3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_conversa_False.png",
+      "sha256": "043d6bc80c7ea92d877a239d3d24cac9fc40d7f89a4e6b61dcaa5289727c5881"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_conversa_True.png",
+      "sha256": "fbda12bcda38020d84e742aff37fd601cae4f3d6b94f91655f558dccc1f4e0a5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_farofa_fora_False.png",
+      "sha256": "2574ee9cbf25b35ded38fd90e2a90538ef2f9905cafb2ecad87ac090d74630a6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_farofa_fora_True.png",
+      "sha256": "8ba3aaa8ffcf70f2aad09a85ebe187ccf9e437e2f264f5b03646f3cc9047e03b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_retorno_False.png",
+      "sha256": "34e49ad5574f605956d76e617efa51eb3a1956bd8f10bbe17c6ce447ddbba93e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_retorno_True.png",
+      "sha256": "edac86074e8a0eea3a6836e42c8e65ea19da4b954f0db775acb00619922f6530"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio-cpu.txt",
+      "sha256": "12273c50babc8286c50a1dea9ecdae23019487b1a090a41ff7ceedecef89e3a3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_cenarios.rpy.diff",
+      "sha256": "d48a945640a36718cd7072c5a7b24adbde06397dfe5880d070772fa9416303cd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_local.json.diff",
+      "sha256": "b5939ca0141c99b03a48696eb1320ebc156ab6780f73fddeecec9cb779425af4"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_sfx_cues.json.diff",
+      "sha256": "28cda3aecaab071732b5c4f8ae7ebbbe5ed6c093949cba7f128242bc5cad6cf9"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_voice_cues.json.diff",
+      "sha256": "230f2e5df6a8425ec91f76195ca3f52a4b0ab12a79cb972d738c9c6ef1983e14"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_False.png",
+      "sha256": "db484d26f9fe4360097da9d395e198a807d06fc9ef2cf361c3070aacb1eda5f6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_True.png",
+      "sha256": "9380dafc5154934e404844cdde46996d4de1dd207f63656daed5ad1008a4ca37"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_apoio_False.png",
+      "sha256": "b5ff71ad42921e62389df8bfa63c2c1bb0ae92a0984b77e60f4f786a36a90192"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_apoio_True.png",
+      "sha256": "b5ff71ad42921e62389df8bfa63c2c1bb0ae92a0984b77e60f4f786a36a90192"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/cenarios_novos.rpy.diff",
+      "sha256": "9c5ec5fce4a93c6d31d857ca8b7be5598fdeaca2ca7d058673c9902865121c06"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/final.txt",
+      "sha256": "48c19b4a0c07443f8e4820155c15baed87fbe4cf330a1fb38bc7e53778d88e9c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/lint.txt",
+      "sha256": "dfd31a677158781fefe075c4db8381252635f0792b7e1756486458b9a984e2c3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/polo_False.png",
+      "sha256": "c41c99130a7420e1a179a7d72410bab91b6181ead0a21fd439a42f9f8cfca8f7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/polo_True.png",
+      "sha256": "c72e24fd9c9353fff82de6e14e657e24a16768c6c81d511f5dc3373bf65c8a1f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/pontes_False.png",
+      "sha256": "80d3785c4d4e3e488ac2c3a58b3994bed2dbbf3d6e5079655a07226f54906195"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/pontes_True.png",
+      "sha256": "b415614c3ad2e45aafbc346948e48b82b15b811b4a4c227e3dabe563584b2f91"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/saude_False.png",
+      "sha256": "14aec40bd82553689c94d52d964de0dd2a043e18b224e46b59b18bb1187cefa1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/saude_True.png",
+      "sha256": "b79595498a71d33cca26cf714c36c59b79d17022ab79cc5800ab50eb6f52e839"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/scene_3_reuniao_inicial.rpy.diff",
+      "sha256": "539ece11f11032121aa924b8d240e816a4878a0b7d4c3b3b9d29f29ac21edbd5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/scene_6_entrevista_stakeholders.rpy.diff",
+      "sha256": "08abc4f28566b2719ed3fbd29cb02a5fff2fa73e22bf8b0bca8adc9bd7e00a5f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/st_10_almoco.rpy.diff",
+      "sha256": "693956bd2432af3129e67a4fa779bd251b83dfa781c1d78c2e5e6b63cc97ab4a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/universidade.rpy.diff",
+      "sha256": "09465242d95d72ed5d8727c426403270436129ef9cb9ecf772ddfc518d51a58d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/validacao_False.png",
+      "sha256": "52133d462a103bc62ba932de63d45e9e284c9123dd508e5f75906ad48737fe73"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/validacao_True.png",
+      "sha256": "68a82672e3ba3b434b547221cd8422df16f9a232d00a5a5ec648f46a6963f05c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_historia_False.png",
+      "sha256": "9c9186f4f7d86ec7bd5e1418aa02b944b1622fe043f2835aa35c2546f3eb192f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_historia_True.png",
+      "sha256": "53f48b44f632229205da9b84a3860aed1bd2b084eadfc8536629da0f5d83681c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_rodizio_False.png",
+      "sha256": "89c63721fe2280a3abe3f7cd7247d5e24bb8b993ae59a7970589cb9cea32d218"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_rodizio_True.png",
+      "sha256": "f3ba1c6b9fe7229279158f8a5b477e649cf36d5834b3b077346438b72825f900"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_segunda_etapa_False.png",
+      "sha256": "f92d7aef1c48efb7160c395e128f325fdaeabe2959040a1e30f7f889e0b6e1d4"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_segunda_etapa_True.png",
+      "sha256": "6c200404c8e3a61e09265d731f07d1b33878e7835e8f969cfb921dfbe621cdb2"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/fechamento-documental-final.md",
+      "sha256": "5696ee1db80b8a34436c7f72445797ea847eba2c79a17dc3942909cd673239fd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes.json",
+      "sha256": "5003e06c1e98c2da56a19295c8a9df1496cb050d2cda3290bb926e392dd3fd70"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/integracao-audio-contextos.md",
+      "sha256": "39c2dcbd56ee611ddf5aac584e6b31a6f2c321ace841500f5036c7ec4e8517f7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/lista-seletiva-seis-pontos.txt",
+      "sha256": "6bd0421fc708507d918b30d842d099cf7bde87b46fd16991ad9fb67c022a28fb"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-audio-contextos.json",
+      "sha256": "dbcd67e00e62146332573cccbfd5612859998970bd5f87a22510d50b090a4619"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json",
+      "sha256": "e28df95d373fb1ea96e83689bc624297c0c7f32972f470c9c78a907da1814f14"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+      "sha256": "41f66265a6a486e6b4d50f372369472d99fe681b7cebe41ed616aca7fce75447"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-seis-pontos-espaciais.json",
+      "sha256": "2557acd17e09829d4581bd3e9c2071bcdeb307b073d5cf098169381eb349c2bd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.json",
+      "sha256": "9eebb0f8c0136cb60d12e160039fec5f52eb6b65cd163912718fe2ef015b4724"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.md",
+      "sha256": "ba9576edd3517cb7f28cdb49d69ce25525f6d125c7419f34e0c3ac1b9e30276a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.json",
+      "sha256": "b9d5e1974a9771052c73dd39f7ee91c8a3ec5d08a9011c04e3c38f0994fb6352"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.md",
+      "sha256": "e4be9a79cf9f6bc08c3c555d33632dfb3a4b68fbafe680e1f4a4e315b8c6140e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-estados-cozinhas-cafes.json",
+      "sha256": "045788db5a91c84caa68da5798af6c753fd9f0e4df74a16677fccbf99689137d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos.json",
+      "sha256": "7b2ee1677d1f7c5224acd721d2e7fea0eb7481f4c8b3668d5a4d515e235ff7e5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/preparacao-freeze-documental.json",
+      "sha256": "d8211cc6f33bb2f841a0715969bbc8429dda4ef726fd36e57456cf99c4cf7923"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/preparacao-freeze-documental.md",
+      "sha256": "a7d48e63faa185f4525e3cdb6a80c8b9736ad23f7a989b1b992c0aa9d8c611af"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/qa-seis-pontos-espaciais.md",
+      "sha256": "56edfc60c86021e255311d658beab0d7f2d77d8e9e68b0639d07dbc75bae59a7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida12.json",
+      "sha256": "10334fd9628378f92275d6fcc89def41ac3c4d6e8f9db83ed01640e051a47da5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida14.json",
+      "sha256": "ac360efd8676bb9f1df2753e15901ac02657db5554685103ab77cd1ba214a6ff"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida9-11.json",
+      "sha256": "3f9799bb558fb3adb5fbde48ac53674027c30485ec329a5dcd8ea3fe524e83bb"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/refeitorios.json",
+      "sha256": "610089d8d4089c512c2aacea0cc294a23d6e1c73468d1d642fcbb589437e1d90"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/refeitorios.md",
+      "sha256": "ef9feefa0dba71626a87366325e20686dd55493850ae31d0fed694f5cbce2c5a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/revisao-fechamento-conteudo.json",
+      "sha256": "66865717f2cfbdd03b6809ac9b6e64181936e756af7778e370a071a992f137af"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+      "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/transicoes.json",
+      "sha256": "b8ea921fe53ab352700117d67f3aa3cbf73a0716843404a45fde6f4da3abb35b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/transicoes.md",
+      "sha256": "7a188268e8ac8383523b0a3e8ab83dc171486cb06845c563772452d8c40a4b6f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/transito.json",
+      "sha256": "c2d71b098ff347773beb373d81f259e4df5e5203b5963ec507e5e8385ae7f723"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/verificacao-documental-final.json",
+      "sha256": "6e1ffdc664b7c88ca4858a45662d3db89faac3af9903695146742523e3f89db4"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas.json",
+      "sha256": "61d9305f621ec8b58cfe1fc8e8aa778ee2384b168bcbb59d67d9afc6ae10315e"
+    },
+    {
+      "path": "docs/arte/prompts/estilo-c.json",
+      "sha256": "19a52d94a62a2d78aa0b4dd82472ac43d886c3b8d6663cef7649906b5c960c4d"
+    },
+    {
+      "path": "docs/catalogo/_deprecated/integral-antes-localidades-2026-11-12.html",
+      "sha256": "26765466ba9a4239454a27c7f4ca135fb7c3de61ec90e3db447476b2dd33ba69"
+    },
+    {
+      "path": "docs/catalogo/_deprecated/integral-data-antes-localidades-2026-11-12.js",
+      "sha256": "61942bf86a5069b78ff7e202a795f978508fe40e8c6da678f8094e271e3942a8"
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte-data.js",
+      "sha256": "aebdcdbead6d2205f745030aac64d8a5b92d356eb065f54a55f678b783bef233"
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte.css",
+      "sha256": "834648af5de855302b8290b7db00848cb73b24f8b7dc17071bad89687a80371a"
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte.html",
+      "sha256": "78b20ae46cdfc7f89034bfa1ea4ce3e9548ae3465b3fabcb5c07623124b25ce6"
+    },
+    {
+      "path": "docs/catalogo/fundos-conteudo-auditoria.html",
+      "sha256": "9617d45699a2c69c79424a881589a2f359e54063f21b86360cd5338fa89d89fb"
+    },
+    {
+      "path": "docs/catalogo/index.html",
+      "sha256": "caf402732b1549dd9ff3c0fda20634aa749b5903a08050d0b065726fb1bffa20"
+    },
+    {
+      "path": "docs/catalogo/integral-data.js",
+      "sha256": "30cbf34a2886d308c67d60f724dd6dd9bacfcf2c4e6ccc4376686775088549f3"
+    },
+    {
+      "path": "docs/catalogo/integral.html",
+      "sha256": "3dd4f022a92c43cccad323028ecf149f9bbc0ea30eedc9223dc81c4e4d0f369f"
+    },
+    {
+      "path": "docs/catalogo/localidades-data.js",
+      "sha256": "d191f36dec42fbf648f0a757f3f83ba68a45bc83171bdf1d86922dd487ff2bf0"
+    },
+    {
+      "path": "docs/catalogo/localidades.css",
+      "sha256": "c4ff02d71b578bc789ead375aa3b75d6f4f9990b995d41616f5fb2bf8901cc9f"
+    },
+    {
+      "path": "docs/catalogo/localidades.js",
+      "sha256": "3384f63c2b0fadf110071db5e446a7a4622745cb8ec2df55eec65563a8cb2fbf"
+    },
+    {
+      "path": "docs/catalogo/navegacao.html",
+      "sha256": "0c9dda149833dc8a8a7f30541ac89853038172847cd284c7eaf0ddef18ca5285"
+    },
+    {
+      "path": "docs/catalogo/preservation-contract.json",
+      "sha256": "c4d1e6f9a14f02fecd6084a6b1d6099ff0dc7c87ccacf0cf922bd2f4fcc2ba63"
+    },
+    {
+      "path": "docs/catalogo/sidequests.html",
+      "sha256": "c9a29cc13481c6c3f863ceeae33d0556a931ce51f5fae15415fae9b2297184a2"
+    },
+    {
+      "path": "docs/catalogo/sidequests.js",
+      "sha256": "db16fbcbf080a21b50a5435be209665ddd88c9fbe1d799c673f772c3d5f36939"
+    },
+    {
+      "path": "docs/design/auditoria-cenarios-mapeamento-2026-11-11.json",
+      "sha256": "e492bbf21229c5ed8f2f0f35981b97af9f5df96f2dc761264cf105388bcd3021"
+    },
+    {
+      "path": "docs/design/auditoria-cenarios-mapeamento-2026-11-11.md",
+      "sha256": "f8a9542710a00c0706078f3a822bd77ce8b019ab817230512e0abf99eeade144"
+    },
+    {
+      "path": "docs/design/auditoria-cenarios-parecer-visual-2026-11-11.md",
+      "sha256": "de0a7eb151a8f0cabccd0e1eca7e8a1966671ef05078e57e474cda30e1e5f35d"
+    },
+    {
+      "path": "docs/plans/2026-11-12-final-localidades-joice.md",
+      "sha256": "aa5c88324c04bf61d7dd84e3fc9f07fdb063c1d68ac56afb1ed9b9c1b7306de6"
+    },
+    {
+      "path": "docs/plans/2026-11-12-producao-cenarios.md",
+      "sha256": "ec3be458a9b4b84b25a0b17708ec93c133edd4976d4a68037a23e4e8e4a1fcc1"
+    },
+    {
+      "path": "tools/build_background_content_audit.py",
+      "sha256": "af310bbc24497f02251f31265b47aace1d80f420d8581cdb7f7275496d939fc5"
+    },
+    {
+      "path": "tools/build_favores_producao.py",
+      "sha256": "3db528862e264b8a52b6cf92154fffd23858c1e9482056446d135ee75723a6dd"
+    },
+    {
+      "path": "tools/build_full_catalog.py",
+      "sha256": "63a5511dec8438990dd0e084a10182d83029b80206a22dab6b75a585e824e949"
+    },
+    {
+      "path": "tools/build_locality_catalog.py",
+      "sha256": "013ce5524bfbdf3429875d3613ab43a045dac292d5c1f296a85de6a62202f8de"
+    },
+    {
+      "path": "tools/check_locality_catalog.py",
+      "sha256": "10aeb73d8cdaf2fe85ee5162bacc7c2466ea74f9d3463ff25ff9d576f3d78e71"
+    },
+    {
+      "path": "tools/test_full_catalog.py",
+      "sha256": "13f69f6d177639ba2242590c3ea99eb04c5ce666ea8d38584938602a4fa8226f"
+    }
+  ]
+}

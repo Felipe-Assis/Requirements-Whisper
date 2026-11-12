@@ -31,8 +31,10 @@ init python:
         imagens = ("manha", "tarde", "noite") if composicao == "rodizio" and troca else (("tarde",) if composicao == "historia" else ())
         partes = [(0, 0), Solid("#00000000", xysize=(1920, 1080))]
         for i, periodo in enumerate(imagens):
-            partes += [(610 + i * 220, 388), Transform("images/favores/artefatos/varal_impressao_" + periodo + ".png", xysize=(175, 130), fit="contain")]
-            partes += [(690 + i * 220, 374), Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(12, 30))]
+            # O abrigo usa Transform fit=cover, não o crop central de bg_cobrir.
+            # A corda pintada cruza y≈588 na cena 1920×1080.
+            partes += [(610 + i * 220, 600 + i * 2), Transform("images/favores/artefatos/varal_impressao_" + periodo + ".png", xysize=(175, 130), fit="contain")]
+            partes += [(690 + i * 220, 586 + i * 2), Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(12, 30))]
         return Composite((1920, 1080), *partes), None
 
 image polo_pauta = polo_pauta_material()

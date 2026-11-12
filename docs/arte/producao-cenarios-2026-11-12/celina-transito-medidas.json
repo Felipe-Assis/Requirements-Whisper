@@ -135,7 +135,7 @@
                             ]
     },
     {
-        "path":  "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_noite.png",
+        "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_noite.png",
         "sha256":  "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
         "width":  1536,
         "height":  1024,
@@ -150,7 +150,7 @@
                             ]
     },
     {
-        "path":  "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_tarde.png",
+        "path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_tarde.png",
         "sha256":  "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
         "width":  1536,
         "height":  1024,

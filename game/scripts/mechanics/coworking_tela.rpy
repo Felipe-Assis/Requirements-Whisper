@@ -108,6 +108,10 @@ init python:
                   (35, 35), Text(titulo, size=42, color="#30291f", xmaximum=530, text_align=0.5)]
         if conteudo and conteudo.get("imagem"):
             partes += [(40, 240), Transform(conteudo["imagem"], xysize=(520, 600), fit="contain")]
+        else:
+            # Uma imagem de divulgação não confirma formato, licença ou sessão.
+            partes += [(40, 240), Transform("images/favores/artefatos/cine_quadro_portao.png", xysize=(520, 480), fit="contain"),
+                       (40, 770), Text(_("Imagem de divulgação\nPrograma a confirmar"), size=30, color="#30291f", xmaximum=520, text_align=0.5)]
         material = Composite((600, 900), *partes)
         quad = ((1221, 233), (1411, 172), (1411, 506), (1221, 500))
         return localidade_material_projetado(material, quad), None

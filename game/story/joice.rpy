@@ -87,7 +87,16 @@ label joice_semana_1:
     joice "É um estudo para a minha coleção. Eu queria mostrar tudo de uma vez. Aí olhei de longe e não enxerguei nada. Um sucesso ao contrário."
     call joice_olhar_caderno from _joice_caderno_s1
     show joice campus_laugh
-    joice "Me conta para onde seu olho foi primeiro. Estou desconfiando que esse ombro roubou a cena."
+    "{i}Ela gira uma folha e a segura com a palma para que não deslize.{/i}"
+    if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18:
+        $ cg_mostrar("j6_campus")
+        window hide
+        pause 1.0
+        window auto
+    joice "Pronto. Virei a folha e o ombro continuou mandando na conversa."
+    "{i}Ela encosta o lápis na cintura do desenho, mas olha para você antes de marcar.{/i}"
+    joice "Era aqui que eu queria que o olho chegasse. Onde o seu parou?"
+    $ cg_retirar()
     menu (tipo="conversa"):
         "Olhar os rascunhos e ouvir o que ela queria destacar":
             $ joice_escolha = "ouvir"
@@ -140,10 +149,29 @@ label joice_semana_2:
         "Ficar um pouco sem discutir trabalho":
             $ joice_escolha = "pausa"
             show expression joice_sprite("positive") as joice
-            joice "Perfeito. Minha primeira pergunta sem importância: essa cadeira é confortável ou a gente está só com medo de levantar?"
+            if im_local == "joice_cafe":
+                "{i}O café chega. Joice vira o celular para baixo e testa o encosto com um movimento cauteloso.{/i}"
+            else:
+                "{i}Joice fecha a garrafa e testa o encosto com um movimento cauteloso.{/i}"
+            if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18:
+                $ cg_mostrar("j7_casual_preto")
+                window hide
+                pause 1.0
+                window auto
+            joice "Essa cadeira é confortável ou a gente está com medo de levantar?"
+            "{i}Ela se inclina um pouco, escuta o rangido e ri antes que você responda.{/i}"
+            joice "Retiro a pergunta. Ela já deu opinião."
+            $ cg_retirar()
+            menu (tipo="conversa"):
+                "Ela pediu mais cinco minutos.":
+                    joice "Vou respeitar. Raramente um móvel me entende."
+                "Eu também precisava sentar.":
+                    joice "Então fica. Não precisa inventar assunto."
     show expression joice_sprite("positive") as joice
     if im_local == "joice_cafe":
-        "{i}O café chega. Por alguns minutos ninguém tenta aproveitar a pausa para produzir mais alguma coisa.{/i}"
+        if joice_escolha != "pausa":
+            "{i}O café chega.{/i}"
+        "{i}Por alguns minutos ninguém tenta aproveitar a pausa para produzir mais alguma coisa.{/i}"
     else:
         "{i}Ela abre a garrafa e toma um gole. Por alguns minutos, a mesa do campus fica sem caderno aberto e sem pressa de fazer outra coisa.{/i}"
     return
@@ -232,7 +260,21 @@ label joice_semana_5:
         "Propor um intervalo sem assuntos de trabalho":
             $ joice_escolha = "pausa"
             show expression joice_sprite("neutral") as joice
-            joice "Fechado. Vamos dar nome para essas nuvens. Aquela parece uma bolsa que eu teria vergonha de vender."
+            "{i}Joice acompanha uma borda escura da nuvem com o dedo no ar.{/i}"
+            if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and 6 <= game_hour < 18:
+                $ cg_mostrar("j8_chuva")
+                window hide
+                pause 1.0
+                window auto
+            joice "Aquela parece uma bolsa que eu teria vergonha de vender."
+            "{i}Ela desenha uma alça invisível, inclina a cabeça e desiste com uma risada curta.{/i}"
+            joice "Ficou pior. Agora parece que eu tentei."
+            $ cg_retirar()
+            menu (tipo="conversa"):
+                "Serve para guardar preocupação.":
+                    joice "Só se tiver fundo. Hoje eu trouxe bastante."
+                "Eu levaria um lanche.":
+                    joice "Prioridade correta. A minha ia sair com fome e uma ideia ruim."
     show expression joice_sprite("positive") as joice
     "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela puxa a cadeira um pouco mais para perto e continua a conversa.{/i}"
     return
@@ -250,7 +292,21 @@ label joice_semana_6:
     menu (tipo="conversa"):
         "Pedir que ela conte a decisão que deu mais trabalho":
             $ joice_escolha = "ouvir"
-            joice "Essa linha. Estava em todos os desenhos desde o começo. Eu precisei testar, desmanchar e dormir antes de aceitar que ela estava no caminho."
+            "{i}Joice alisa a folha mais antiga. Uma ponta insiste em levantar.{/i}"
+            if im_semana_atual == 6 and im_local == "joice_casa" and joice_roupa() == "casa" and (game_hour >= 16 or game_hour < 6):
+                $ cg_mostrar("j9_casa_noite" if time_period() == "noite" else "j9_casa")
+                window hide
+                pause 1.0
+                window auto
+            joice "Essa linha estava em tudo. Tirei e fiquei procurando onde ela tinha ido."
+            "{i}Ela aproxima a versão nova sem cobrir a primeira.{/i}"
+            joice "Aqui ficou melhor para mover o braço. Mas eu precisei daquela bagunça para perceber."
+            $ cg_retirar()
+            menu (tipo="conversa"):
+                "Guardar as duas lado a lado.":
+                    joice "Sim. Não quero que pareça que comecei sabendo."
+                "Pedir que conte o que mudou no teste.":
+                    joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema."
             "{i}Você acompanha a explicação. Ela guarda os dois desenhos, sem esconder o primeiro.{/i}"
         "Compartilhar uma revisão que você viveu no estágio":
             $ joice_escolha = "compartilhar"
@@ -268,6 +324,15 @@ label joice_semana_7:
     else:
         "{i}Pela janela da sala do campus, vocês veem a luz atravessar as folhas das palmeiras. [NOME_JOICE] deixa o celular guardado na bolsa.{/i}"
     joice "Gosto dessa sombra. Parece uma estampa que muda toda vez que a gente tenta olhar de novo."
+    "{i}Joice abre a mão sob uma faixa de sombra. Quando tenta alinhar os dedos, o vento desmonta a forma.{/i}"
+    if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and 6 <= game_hour < 18:
+        $ cg_mostrar("j10_praia")
+        window hide
+        pause 1.0
+        window auto
+    joice "Ficou boa. Durou meio segundo."
+    joice "Hoje essa pode existir sem virar arquivo."
+    $ cg_retirar()
     show expression joice_sprite("thinking") as joice
     joice "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo."
     menu (tipo="conversa"):

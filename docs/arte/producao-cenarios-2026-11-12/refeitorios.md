@@ -13,7 +13,7 @@ Os nomes `tarde` mantêm o contrato combinado, mas representam luz diurna neutra
 
 ## Identidade e revisão
 
-Polo: reconstrução funcional do restaurante/bar legado, com bandejas, distribuição, mesas laváveis, vidro e concreto ligados ao edifício baixo. O original está preservado em `originais/refeitorios/refeitorio_tarde.png`. A primeira geração parecia render arquitetônico; o estudo foi preservado e o acabamento revisto com a academia como referência.
+Polo: reconstrução funcional do restaurante/bar legado, com bandejas, distribuição, mesas laváveis, vidro e concreto ligados ao edifício baixo. O original está preservado em `_deprecated/originais/refeitorios/refeitorio_tarde.png`. A primeira geração parecia render arquitetônico; o estudo foi preservado e o acabamento revisto com a academia como referência.
 
 Torre: salão amplo, infraestrutura de bufê e devolução, pedra clara, esquadrias escuras e vista à altura das copas das árvores. Mesa da janela e mesa central correspondem às alternativas de co_10. A linguagem é mais sóbria que a do Casarão.
 

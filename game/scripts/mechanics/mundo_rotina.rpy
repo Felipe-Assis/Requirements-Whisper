@@ -64,11 +64,13 @@ screen im_interior(semana):
     $ sala_atual = next(s for s in lugar["salas"] if s["id"] == im_local)
     $ painel = dict(lugar, salas=[sala_atual], pessoas=[])
     $ salas = im_salas_predio(semana)
+    $ foyer_visita = im_local == "favor_cine_foyer"
     key "game_menu" action Return("mapa")
     key "K_BACKSPACE" action Return("mapa")
     key "alt_K_DOWN" action Function(im_rolar_salas, rolagem_salas, 170)
     key "alt_K_UP" action Function(im_rolar_salas, rolagem_salas, -170)
     add im_bg_disp(im_poi_bg(im_local, semana))
+    use localidade_camadas_visita(im_local)
     add Solid("#07131b38")
 
     frame:
@@ -82,11 +84,11 @@ screen im_interior(semana):
 
     frame:
         style "nb_painel"
-        xpos 1260 ypos 190 xsize 620 ysize 710
+        xpos 1260 ypos (570 if foyer_visita else 190) xsize 620 ysize (330 if foyer_visita else 710)
         padding (24, 22)
         viewport:
             id "im_interior_acoes"
-            ysize 666
+            ysize (286 if foyer_visita else 666)
             yadjustment rolagem_acoes
             mousewheel True
             draggable True

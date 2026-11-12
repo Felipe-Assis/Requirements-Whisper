@@ -9,7 +9,7 @@
                                      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/transito_manha.png"
                                  ],
                         "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-e1f8cfb5-ba62-4f06-9efc-689093df1d0c.png",
-                        "original":  "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+                        "original":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
                         "decision":  "refinar",
                         "qa_visual":  "Inspecionado e aceito pelo produtor; QA no motor pendente",
                         "width":  1536,
@@ -25,7 +25,7 @@
                                      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/transito_manha.png"
                                  ],
                         "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-227a0180-b5a3-4c0c-aa4e-095163e42655.png",
-                        "original":  "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png",
+                        "original":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
                         "decision":  "refinar",
                         "qa_visual":  "Inspecionado e aceito pelo produtor; QA no motor pendente",
                         "width":  1536,
@@ -41,7 +41,7 @@
                                      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/transito_manha.png"
                                  ],
                         "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-298455e6-0367-46d0-ba1a-823e1367eb13.png",
-                        "original":  "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png",
+                        "original":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
                         "decision":  "refinar",
                         "qa_visual":  "Inspecionado e aceito pelo produtor; QA no motor pendente",
                         "width":  1536,
@@ -50,7 +50,7 @@
                         "original_sha256":  "64EA01B5890E76C8128ABB906FD9829E55EAC039CBEBCC73FB7E0FCA3D7F8B0A"
                     }
                 ],
-    "legacy_untouched":  "game/images/bg/transito_dia.png",
+    "legacy_untouched":  "game/images/_deprecated/bg/transito_dia.png",
     "notes":  [
                   "Manha aprovada antes de referencia de acabamento das demais",
                   "Cada horario preserva geografia propria preexistente; noite chuvosa tem predios ausentes nas vistas diurnas",

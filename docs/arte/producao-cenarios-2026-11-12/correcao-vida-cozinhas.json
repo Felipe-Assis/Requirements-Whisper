@@ -7,7 +7,7 @@
     {
       "path": "game/images/favores/bg/republica_cozinha_tarde.png",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/galeria_corredor_tarde.png"
       ],
       "prompt": "EDIT image1, exact1536x1024 geometry/camera/lighting of this lived-in student shared kitchen. Image2 is ONLY a material finish reference for detailed ceramics/wood/glass; do not copy its architecture. User wants actual shared household life, not empty showroom. Populate the existing open tall shelf on far right: top same plate stack and three mismatched mugs; next shelf a tidy stack of shared blue/cream bowls, two clear drinking glasses, one plain glass jar; next shelf three closed reusable food-storage tubs and a plain ceramic serving jug; bottom shelf two modest stainless cooking pots with lids nested neatly. All grounded correctly on existing shelves, ordinary shared crockery, no brand/labels/text. Add a small utensil crock with wooden spoons and spatula at rear corner to RIGHT of sink just LEFT of microwave; folded tea towel draped neatly on drawer handle below microwave, a small sponge/soap beside sink. On the FAR LEFT SIDE narrow cabinet top immediately left of stove, add a compact metal coffee flask and ONE cream cup with coffee on saucer, clustered at back-left so front edge remains free. Keep freestanding wood table at left completely empty for story props. CRITICAL preserve stove top completely empty and preserve counter LEFT of sink completely empty (native x590..710 y430..495) for conditional bowl/note; no pot on stove, no quest notes, no recipe papers or phone. Preserve center floor corridor entirely empty, exact refrigerator/sink/stove/hood/window/cabinets placement, green cabinet repaired corner and worn fridge. Refine subtle dish glazing, restrained steel reflection, use wear but hygienic not dirty. Keep existing neutral daylight from left and soft practical lights, no uniform orange wash, no people, no text, no wall changes.",
@@ -18,7 +18,7 @@
       "path": "game/images/favores/bg/republica_cozinha_noite.png",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1f5ca7a5-d5c7-4b0c-88b1-23bf857a4294.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png"
       ],
       "prompt": "Make image1 the NIGHT counterpart with exact1536x1024 geometry and EVERY newly populated shared household object in identical positions. Image2 only supplies approved night lighting/window state. Preserve image1 shelf plate/mug stack, blue/cream bowls, glasses and jar, two stacked storage tubs/jug and two steel reserve pots; same utensil crock/soap to right of sink, blue-white towel at drawer, metal coffee flask and cream cup/saucer on left cabinet. Entire stove top, counter LEFT of sink and freestanding table remain EMPTY for quest layers, floor passage empty. Match image2 real night: dark exterior with distant city lights and tree silhouettes, ceiling and hood/under-cabinet lamps motivate local light, window reflections, REMOVE all sunshine strips and daylight shadows. Keep ceramic, metal and glass materials with local reflections, cabinet green and natural beige identifiable, not overall blue filter or uniform orange tint. No new objects/people/text/quest papers/food/pot on stove, no geometry or camera changes, detailed painted VN finish.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-b49c8601-a416-4b0e-8494-67eb6e158e50.png",
@@ -27,7 +27,7 @@
     {
       "path": "game/images/bg/cozinha_noite.png",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-b49c8601-a416-4b0e-8494-67eb6e158e50.png"
       ],
       "prompt": "EDIT image1 exact1536x1024 close-camera kitchen, preserve ALL architecture and camera, original pendant lamp and warm local nighttime lights. Image2 is updated WIDE view of SAME kitchen: carry over ONLY visible new shared-use items into correct positions from this closer viewpoint. Add matching small stainless coffee flask with black handle and ONE cream coffee cup/saucer on back-left of narrow cabinet immediately LEFT of stove (image1 far-left counter), leaving front counter edge free. Add matching cream utensil crock holding three wooden spoons/spatula directly RIGHT of sink and LEFT of microwave, same clear soap dispenser and small yellow/green sponge behind-right sink. Add same blue/white striped tea towel neatly hanging from drawer handle beneath microwave. Preserve stove completely empty and countertop LEFT of sink empty, no cooking pot/note/bowl/phone/quest objects. DO NOT add shelf into this camera (wide view shelf is outside right frame). Keep old repaired green cabinet, worn cream fridge, beige laminate and tile, exact stove/sink/microwave positions and empty passage. Detailed ceramic/steel reflections matching ref2, lived-in but clean; no new text, people, food or changes in lighting fixtures.",
@@ -37,7 +37,7 @@
     {
       "path": "game/images/bg/empresa_cafe_tarde.png",
       "refs": [
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
         "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/galeria_corredor_tarde.png"
       ],
       "prompt": "EDIT image1 exact1536x1024 kitchen camera and geometry, same blue cabinets, L wooden counter, three stools, left armchair, sink/window/plant and day13:00 light. Image2 ONLY material quality reference, no architecture copying. Correct duplicated microwave: REMOVE the microwave standing on counter near corner completely, KEEP ONLY microwave mounted on upper shelf. In freed rear counter area near corner left of toaster/sink add a modest compact stainless DISH DRAINER with three clean plates upright, two inverted cups, small cutlery compartment; all physically grounded, no overlap with sink. At left coffee machine add dark coffee visible in glass carafe and a small tray holding two mismatched ceramic cups on saucers, one small plain lidded sugar jar; keep this cluster immediately right of machine x440..610, leave central counter x640..810 clear for optional actors/props. Add clean blue/cream tea towel folded beside drainer and subtle faint cup-ring wear on wood, no dirty mess. Cork board left: TWO legible simple Portuguese notices, large clean print only, exact text 'LAVE SUA XÍCARA' on white card with simple blue cup icon; second pale yellow card 'APAGUE A LUZ AO SAIR' with simple lamp icon. No small illegible lines or signatures, no dates, no invented business metrics, no scribbles. Keep all room layout and daytime campus window, ceiling light OFF, restrained realistic ceramic/steel reflections and wood wear. No new furniture/people/phones/laptops/quest papers, no second microwave, no architecture changes. Same detailed painted VN style, not recolor.",
@@ -48,7 +48,7 @@
       "path": "game/images/bg/empresa_cafe_manha.png",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-603f9422-2f15-45de-bb59-7a3e2821efeb.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png"
       ],
       "prompt": "Image1 is approved populated Polo kitchenette. Create exact1536x1024 MORNING counterpart, reference2 only original morning lighting. Preserve every object and position from IMAGE1: ONLY ONE microwave mounted on shelf, dish drainer where lower microwave was removed, three plates and two inverted clear glasses/cutlery, folded blue/white towel, coffee in carafe, tray with floral cream cup and green cup plus sugar jar. Preserve legible notices exactly 'LAVE SUA XÍCARA' and 'APAGUE A LUZ AO SAIR' with cup/lamp icons. Same exact L counter/cabinets/stools/armchair/window/plant/ceiling light geometry. Morning09:00 neutral fresh blue skylight, pale oblique morning sunlight and local appliance/sink reflections, no orange wash. Ceiling light OFF. Center counter between tray and towel remains free. Do NOT bring back second microwave from reference2 or blank the board, do not remove dishes. No new objects, people, clock or paperwork. Same material detail and painted VN style.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-2ad61ef0-9eed-4d0b-823c-9d23afe667ae.png",
@@ -58,7 +58,7 @@
       "path": "game/images/bg/empresa_cafe_noite.png",
       "refs": [
         "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-603f9422-2f15-45de-bb59-7a3e2821efeb.png",
-        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png"
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png"
       ],
       "prompt": "Image1 is approved populated Polo kitchenette. Create exact1536x1024 REAL NIGHT counterpart, reference2 only original night lighting. Preserve EVERY object and position from IMAGE1: ONLY ONE microwave mounted on shelf, dish drainer in former lower microwave space, three plates/two inverted clear glasses/cutlery, folded blue-white towel, coffee in carafe, tray with floral cream cup and green cup plus sugar jar. Preserve legible notices exactly 'LAVE SUA XÍCARA' and 'APAGUE A LUZ AO SAIR' with cup/lamp icons. Same geometry of L counter/blue cabinets/three stools/armchair/window/plant. Night19:00: ceiling light ON with neutral-white local illumination, dark navy exterior with distant campus lit windows and dark trees, room reflection in window. Remove all solar stripes and sunny shadows, replace with soft overhead shadows, metal/ceramic local highlights. Cabinet blue-gray and wood natural color, no global blue filter or orange wash. Keep center counter clear between tray and towel. Do NOT resurrect second microwave from ref2 or erase notices/dishes. No new people/clock/laptop/quest props, maintain painting detail.",
       "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-67e44ab6-8a35-4437-aaa3-4a0ff17166e5.png",
@@ -79,7 +79,7 @@
       "sha256": "EC14B45A6A10D37FFC6856CDAA290983FAA7F2A3405B7575A871C08B4F31A81F"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "75574B8EF4B4E893CECBD38138777F964CAA1BDB8A1CCA102847D4F8650A5131"
@@ -91,7 +91,7 @@
       "sha256": "C171EFFE99F53464E8040CECE55D7E8505738C441FABB1B3E878BD0C007740D9"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "75574B8EF4B4E893CECBD38138777F964CAA1BDB8A1CCA102847D4F8650A5131"
@@ -109,13 +109,13 @@
       "sha256": "69FB3F230F75DB51CE1F7801F85DDDC8D54A0AD4742D97A6AAFE7B49A1E337A0"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "95672602A8A24F2E1FE1FD3CBF767A454684D06DC18B1FFFEB6DCD82982FD0C7"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "95672602A8A24F2E1FE1FD3CBF767A454684D06DC18B1FFFEB6DCD82982FD0C7"
@@ -133,13 +133,13 @@
       "sha256": "A972AFD34079C4A5FCFEEA07DCD101E0F8D35269B99A036444B30E702F4C9152"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "B9832D63E6CB719952A709C1A634983EB48B1905783C688F40D19A6B64F35B8B"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "B9832D63E6CB719952A709C1A634983EB48B1905783C688F40D19A6B64F35B8B"
@@ -157,13 +157,13 @@
       "sha256": "6082704123977EA9671009DBDA3C84228361B8F72237995209DDDEBBE980DCE1"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "C1D82352D253AEF7E4755C3EAED0F99B5F8228CB6AACEA01A116C2DFA3EA7FEA"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
       "width": 1536,
       "height": 1024,
       "sha256": "C1D82352D253AEF7E4755C3EAED0F99B5F8228CB6AACEA01A116C2DFA3EA7FEA"
@@ -181,13 +181,13 @@
       "sha256": "6DD00D1E3DB4C094F2DA27A1AC75EE24E468E5EBE1AA19E07D30E3487AFD6C5B"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "92FD376C9F6CC8EA3491D35BA0C6C28FF06C6005A54955D44E0188A50CAEB528"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
       "width": 1536,
       "height": 1024,
       "sha256": "92FD376C9F6CC8EA3491D35BA0C6C28FF06C6005A54955D44E0188A50CAEB528"
@@ -205,13 +205,13 @@
       "sha256": "AC7DA24927D81D5002631A266B0A87EAB5C69A32131CAC244DCD0643B8B20ABB"
     },
     {
-      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "68CB71411C4408F2E95FF3636DAACF5AD0F14D24C22842F4AEDEE1FF533E8A15"
     },
     {
-      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
       "width": 1536,
       "height": 1024,
       "sha256": "68CB71411C4408F2E95FF3636DAACF5AD0F14D24C22842F4AEDEE1FF533E8A15"

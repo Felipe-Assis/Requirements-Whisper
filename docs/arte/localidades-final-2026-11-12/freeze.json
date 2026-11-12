@@ -1,0 +1,25 @@
+{
+  "status": "Freeze da frente; commit pelo coordenador ainda pendente",
+  "manifests": [
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/docs-final.json",
+      "sha256": "8452976f574c3abc25dcce191a5f242c653d7f55c8f9128157bc7cbdb3d97b1b"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/runtime-final.json",
+      "sha256": "29919a2822317c9f3c50f3e6a064f577b0201dc5d492a7cda41406a390759f79"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/qa-final.json",
+      "sha256": "cd68554ce33f2df78749f671ae72f7df179dd2992879f62de735252a55dea293"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/determinismo.json",
+      "sha256": "5168e7e6b5e839994cc1a32d9135f1fa36b5f8a4cad5933275075e5db07af114"
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/verificacao-documental.json",
+      "sha256": "2acd341498b246026ecbf1e35facb4266d0efd5983f5759844180fc07d6b374a"
+    }
+  ]
+}

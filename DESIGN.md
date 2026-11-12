@@ -44,3 +44,17 @@ O calendário do campus usa duas páginas de papel, uma por noite disponível, c
 As consultas de artefatos vivos usam a moldura `nb_*` e os estilos do produto por dentro. O Kanban separa escolhas do ciclo, itens adiados e evidências do ensaio. Cadastro e Compasso mostram antes/depois somente quando a evidência corresponde à revisão e à amostra. Abrir o documento não executa teste, não publica uma entrega e não altera o estado do projeto.
 
 Os estilos em `game/scripts/mechanics/notebook_screen.rpy` são a fonte de papel, tinta, títulos, foco e rolagem (`nb_documento*`, `nb_botao*`, `nb_vscrollbar`). A agenda e o painel de entrega herdam esses estilos. A faixa de duração usa as cores do produto já estabelecidas acima; não cria um segundo calendário nem relógio.
+
+## Catálogo HTML por localidade
+
+O atlas é uma ferramenta de consulta, em português, organizada pelos lugares do mapa. A navegação por lugar e a imagem individual são o elemento principal; comparações antigas ficam em `_deprecated`. Não traduzir contagem de arquivos em aprovação de campanha.
+
+Os tokens canônicos permanecem em `docs/catalogo/integral.css`: tinta `--ink` #102a36, papel `--paper` #f1f5f1, destaque `--mint` #7dc7b5, âmbar `--amber` #edbe6b e foco `--focus` #954c00. `localidades.css` consome esses tokens; títulos editoriais e corpo Segoe UI preservam o atlas existente. Sem novo sistema de tema.
+
+Lugar, busca, tipo e horário são restauráveis pela URL. Filtros vazios têm recuperação explícita; paginação usa Mostrar mais. Cada imagem abre diálogo nativo com Escape, retorno de foco e link original em tamanho completo. A galeria atual exclui `_deprecated`; o histórico preserva origem, hashes e links redirecionados. Verificar teclado, viewport estreito, estado sem resultados e falha de imagem.
+
+| Capability | Canonical owner | Source of truth | Allowed variants | Verification |
+|---|---|---|---|---|
+| Select/Listbox | native | `integral.html` e `localidades.js` | Tipo e horário, sem escolhas obrigatórias | Teclado e URL |
+| Form | filtros locais | `localidades.js` | Consulta sem envio e sem validação de dados | Vazio e limpar |
+| Scrollbar | navegador | `localidades.css` | Rolagem de página e diálogo | Teclado e viewport estreito |

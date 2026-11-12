@@ -88,7 +88,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "S1/C1/C3 integradas e capturadas; C1 já tem overlay SGC no novo monitor. Restam aceite final, todas as falas e conteúdo contextual por etapa; QA parcial em integracao-localidades.md. Feedback posterior: A festa está sem pessoas e sem conteúdo nas telas. Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs. Owner ctx_c50e343fe49c.",
       "id": "escritorio-compartilhado",
       "title": "Escritórios: Saúde/Polo e Compasso/Torre",
-      "path": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
       "reference": "game/images/bg/transicao_elevador.png",
       "summary": "Diagnóstico histórico: a mesma sala representava dois endereços. Entrega de 12/11 refina Saúde preservando sua câmera e cria arquitetura própria para Compasso; separação por localidade, não uma imagem por rota. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/bg/escritorio_interior_tarde.png",
@@ -122,7 +122,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Primeira onda tem amostras; repetir continuidade mapa→fachada→andar no checkout final, sem generalizar QA anterior.",
       "id": "fachada-compartilhada",
       "title": "Fachadas Saúde e Corporativo: chegada incompatível com o mapa",
-      "path": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
       "reference": "game/images/bg/transicao_campus.png",
       "summary": "Os ícones do mapa são distintos, mas a chegada narrativa aos dois prédios mostra a mesma fachada baixa. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/bg/empresa_exterior_manha.png"
@@ -185,7 +185,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Alias noturno amplo ainda usa tarde com matriz no snapshot; ligar noite real, conferir panela/bilhete/tigela e mesa extensível, sem comida fixa nem corredor bloqueado. Feedback posterior: A cozinha da República ainda parece vazia. Rever sinais de uso e composição; conservar identidade da mesma residência e estados de objetos. Owner ctx_5f233e1f0587.",
       "id": "cozinha-republica",
       "title": "República: cozinha habitada e passagem utilizável",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
       "reference": "game/images/favores/bg/galeria_corredor_tarde.png",
       "summary": "A cozinha tem fontes de luz plausíveis, porém materiais e sinais de uso compartilhado ainda são pouco distintos. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/favores/bg/republica_cozinha_tarde.png",
@@ -220,7 +220,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Selecionar acesa antes/depois; retirar tint noturno externo de sala sem janela, rever presença/poses; roda não é fileira de cinema. Amostra cinema2/cine_quadro_portao_maior.png: coordenador aprovou encaixe dentro da moldura, sem aceite global; texto de abertura no fluxo alternativo encaminhado para correção. Maré de Estrelas será sessão opcional em revisita/outro dia, não abertura antes da missão; preservar Portão/Quando a rua acorda e aguardar entrega final dos três quadros. Feedback posterior: O cinema precisa de variante com público. Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos. Owner ctx_c50e343fe49c.",
       "id": "cinema-aceso",
       "title": "Cineclube: entrada e preparação com luz de sala",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
       "reference": "game/images/bg/transicao_elevador.png",
       "summary": "A sala tem materiais e fileiras plausíveis; falta diferenciar melhor preparação, exibição e conversa. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/favores/bg/cine_sala_acesa.png",
@@ -253,7 +253,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Ligar base projeção ao filme autorizado portão→toalha→frutas→ônibus, encaixar quadrilátero/letterbox e trocar luz no fim; cabine ainda usa auditório, não existe câmera própria entregue. Amostra cinema2/cine_quadro_portao_maior.png: coordenador aprovou encaixe dentro da moldura, sem aceite global; texto de abertura no fluxo alternativo encaminhado para correção. Maré de Estrelas será sessão opcional em revisita/outro dia, não abertura antes da missão; preservar Portão/Quando a rua acorda e aguardar entrega final dos três quadros. Feedback posterior: O cinema precisa de variante com público. Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos. Owner ctx_c50e343fe49c.",
       "id": "cinema-escuro",
       "title": "Cineclube: tela preta não basta para encenar projeção",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
       "reference": "game/images/favores/bg/cine_sala_acesa.png",
       "summary": "Este arquivo existente deve ser comparado por estado de uso, não tratado como uma versão final nova da sala acesa. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/favores/bg/cine_sala_escura.png",
@@ -287,7 +287,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Sem consumidor exato encontrado; conservar acervo, reabrir somente se uso aparecer. Festa ativa tratada em ficha separada.",
       "id": "festa-legado",
       "title": "Escritório de festa citado: arquivo legado",
-      "path": "game/images/bg/escritorio_festa.png",
+      "path": "game/images/_deprecated/bg/escritorio_festa.png",
       "activePath": "game/images/bg/escritorio_interior_festa.png",
       "reference": "game/images/bg/startup_coworking_tarde.png",
       "summary": "Serve ao diagnóstico de acabamento; regenerá-lo não corrigiria a festa que o roteiro atual chama."
@@ -319,7 +319,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Sem consumidor exato encontrado; não apagar nem confundir com manhã/tarde/noite ativos.",
       "id": "transito-legado",
       "title": "Trânsito dia citado: legado separado das variantes ativas",
-      "path": "game/images/bg/transito_dia.png",
+      "path": "game/images/_deprecated/bg/transito_dia.png",
       "activePath": "game/images/bg/transito_manha.png",
       "reference": "game/images/bg/transicao_calcada.png",
       "summary": "O ônibus esmaecido pertence ao acervo; as transições atuais usam manhã, tarde e noite em outros PNGs."
@@ -353,7 +353,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "S4/C2 integradas e capturadas. Aniversário Saúde e 25 anos Compasso preservados; captura não certifica toda a campanha nem solução do chamado. Feedback posterior: A festa está sem pessoas e sem conteúdo nas telas. Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs. Owner ctx_c50e343fe49c.",
       "id": "festa-ativa",
       "title": "Festa ativa: mesma base nas duas rotas",
-      "path": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
       "reference": "game/images/bg/startup_coworking_tarde.png",
       "summary": "Esta é a festa chamada pelos roteiros, com acabamento mais definido que o legado citado. A prioridade é decidir a que prédio pertence. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/bg/escritorio_interior_festa.png",
@@ -386,7 +386,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Trânsito ativo refinado e família própria Aterro dia/tarde/noite entregue para POI existente. Remapeamento, exceção semanal antiga, corte e horários precisam de QA; Aterro é parque, não abrigo nem nova missão, manhã não produzida sem consumidor confirmado. Feedback posterior: O letreiro do ônibus está ilegível. Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue. Owner ctx_9a56a628d0ef.",
       "id": "transito-ativo",
       "title": "Trânsito ativo: horário e lugar de destino",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
       "reference": "game/images/bg/transicao_calcada.png",
       "summary": "Manhã, tarde e noite são arquivos diferentes do legado transito_dia. O plano precisa resolver tanto horário quanto adequação do lugar. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/bg/transito_manha.png",
@@ -420,7 +420,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Três bases sem dashboards entregues; quad inclinado preservado e artefato legível na UI conforme decisão do integrador. Camadas por etapa, seleção diurna até15h e estado 1.0/quarta seguem com ctx_23a0fb0ed56e; QA pendente. U1/U5 inspecionadas pelo produtor, mantidas sem edição. Feedback posterior: As telas do coworking estão vazias. Rever conteúdo visível nas telas por etapa; consulta em UI não encerra este feedback espacial. Owner ctx_9a56a628d0ef.",
       "id": "coworking-telas",
       "title": "GranaGo: preservar o coworking, corrigir o conteúdo",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
       "reference": "game/images/bg/transicao_elevador.png",
       "summary": "Arquitetura, profundidade e materiais são referência boa escolhida pelo usuário. As telas pedem uma intervenção localizada e orientada pela etapa.",
       "after": "game/images/bg/startup_coworking_tarde.png",
@@ -454,7 +454,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "U2 integrada e capturada; celular de costas preservado. Caixa ampliada cobre parte das mãos/objetos inferiores. Pauta contextual, poses sentadas, reflexos e máscaras não ficam certificados por esse teste.",
       "id": "reuniao-compartilhada",
       "title": "Sala de reunião: conteúdo e identidade por contexto",
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "reference": "game/images/bg/startup_coworking_tarde.png",
       "summary": "Sala compartilhada tem usos legítimos diferentes. O contexto Startup não significa que U2 ocorre automaticamente na sala de vidro. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "after": "game/images/bg/sala_reunioes_tarde.png",
@@ -488,7 +488,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "J2 dia/noite integrada, seletor sem matriz e restauração de fundo documentados. Caixa ampliada cobre parte das mãos/objetos inferiores; fotografias e composição de todos os cafés continuam sem aceite global. Feedback posterior: A copa empresa_cafe tem dois micro-ondas, quadro vazio e falta de xícaras. Rever equipamentos, quadro e xícaras; comparar com a versão entregue e validar apoios/estados. Owner ctx_5f233e1f0587.",
       "id": "cafe-compartilhado",
       "title": "Cafés: mesmo PNG, endereços diferentes",
-      "path": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
       "reference": "game/images/favores/bg/galeria_corredor_tarde.png",
       "summary": "O arquivo parece uma copa e é reutilizado em vários prédios e no café da esquina. Isso é um limite de identidade dos lugares, não defeito exclusivo de J2_cafe. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "after": "game/images/bg/empresa_cafe_tarde.png",
@@ -520,7 +520,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Confirmar continuidade dos três períodos e acessos no checkout final; fachada não concede acesso clínico. QA disponível é amostral da primeira onda.",
       "id": "instituto-fachada",
       "title": "Instituto: fachada existente e horários futuros",
-      "path": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
       "reference": "game/images/bg/transicao_campus.png",
       "summary": "Entrada, paisagismo, vidro e figuras dão escala institucional. Só a variante tarde está declarada nesta família. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "activePath": "game/images/bg/fachada_instituto_tarde.png"
@@ -585,7 +585,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Sem consumidor exato encontrado; não renomear para Compasso nem apagar por inferência.",
       "id": "central-legado",
       "title": "Central de atendimento citada na amostra: acervo",
-      "path": "game/images/bg/central_atendimento_tarde.png",
+      "path": "game/images/_deprecated/bg/central_atendimento_tarde.png",
       "reference": "game/images/bg/transicao_elevador.png",
       "summary": "Baias, equipe e headsets são funcionais, mas este PNG não foi encontrado nos usos atuais. Sua crítica não deve virar alteração da base corporativa ativa."
     },
@@ -616,7 +616,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Foyer diurno refinado e noite real entregues; cartaz contextual e envelope no balcão ainda exigem camada/apoio. Celina por presença, porta e teclado, crop e fonte maior pendentes com ctx_23a0fb0ed56e/integrador.",
       "id": "cinema-foyer",
       "title": "Cineclube: bilheteria, cartaz e estado de acolhimento",
-      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
       "reference": "game/images/favores/bg/galeria_corredor_tarde.png",
       "summary": "Granilite, vidro canelado e madeira já distinguem o foyer. Bilheteria fechada e moldura vazia precisam corresponder ao momento, não ser preenchidas genericamente.",
       "after": "game/images/favores/bg/cine_foyer_tarde.png",
@@ -649,7 +649,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Ateliê diurno refinado e noite real entregues; peça/cadeira/retalho/carretel dependem do estado e de apoio/oclusão. Espelho não cria reflexos dinâmicos; J3 permanece no salão, outra sala. Camadas em implementação e QA pendente.",
       "id": "mercado-atelie",
       "title": "Mercado: ateliê com materiais e peça em estado correto",
-      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
       "reference": "game/images/favores/bg/galeria_corredor_tarde.png",
       "summary": "Estrutura verde, araras, espelho e relação com o salão já dão identidade própria; o refinamento pode ser localizado.",
       "after": "game/images/favores/bg/mercado_atelie_tarde.png",
@@ -681,7 +681,7 @@ window.RW_BG_REVIEW = {
       "dependencies": "Pontes dia refinado e noite real entregues; bancada/varal livres não representam caderno concluído. Materiais condicionais, ferramenta, reserva/chave e presença de Aline continuam com camadas em implementação; montagem sentada exige pose/oclusão e QA.",
       "id": "pontes-fazer",
       "title": "Pontes: sala de fazer durante a sessão",
-      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
       "reference": "game/images/favores/bg/academia_recepcao_manha.png",
       "summary": "Turquesa, cerâmica, teto e bancada dão identidade. A sala precisa revelar atividade quando ocupada sem perder estado vazio.",
       "after": "game/images/favores/bg/pontes_sala_fazer.png",
@@ -826,7 +826,7 @@ window.RW_BG_REVIEW = {
         "ambiente"
       ],
       "fileLabel": "Original preservado · diagnóstico de 11/11",
-      "path": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
       "reference": "game/images/bg/transicao_elevador.png",
       "summary": "Reaproveitar a câmera interna e a função de viagem não significa aprovar os pixels atuais. A âncora pode precisar de novo desenho, além das futuras variantes. Estado de 12/11: entrega parcial; a matriz de cobertura discrimina o que falta.",
       "problems": [
@@ -931,7 +931,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a"
     },
-    "game/images/bg/escritorio_festa.png": {
+    "game/images/_deprecated/bg/escritorio_festa.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999"
@@ -941,7 +941,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae"
     },
-    "game/images/bg/transito_dia.png": {
+    "game/images/_deprecated/bg/transito_dia.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635"
@@ -971,7 +971,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
     },
-    "game/images/bg/central_atendimento_tarde.png": {
+    "game/images/_deprecated/bg/central_atendimento_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5"
@@ -1146,27 +1146,27 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "46449d8d7fed3e8317f836eb74d86485fa6101834b494eef57f3f1901bfe7713"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8"
     },
-    "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3"
     },
-    "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_noite.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614"
     },
-    "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22"
@@ -1176,7 +1176,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
@@ -1186,12 +1186,12 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a"
     },
-    "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45"
@@ -1206,7 +1206,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64"
     },
-    "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
@@ -1216,7 +1216,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839"
     },
-    "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
@@ -1226,12 +1226,12 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1"
     },
-    "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf"
     },
-    "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
@@ -1271,7 +1271,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "40b75c57e7acfd3db08a3910b0ed0dd4ada3dd5368514d126b657d8d9f65b893"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140"
@@ -1326,7 +1326,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "3c87f80df83b13b041df771d46fa750922035aedc4060d1ffacd7afb5d97f004"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b"
@@ -1371,7 +1371,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "290728e20a0c2c1bed0406b4f73075467319b3ec3cdc417fbcf7804c04b7f0ec"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/j2_cafe.png": {
       "width": 1672,
       "height": 941,
       "sha256": "642331c63b9ff2d6eb20eb78e6e21bb5434a56588847151ea49fa05ce9be412e"
@@ -1381,7 +1381,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "349d8f49048d9135c933432556287b98afed5a60b4e75069239e595f91a4619b"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/u2.png": {
       "width": 1671,
       "height": 941,
       "sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232"
@@ -1401,7 +1401,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "174DE547274E21EC8FA2C422C471A6CBB6A0253494F69AD255B0510C59B6229B"
     },
-    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s1.png": {
       "width": 1672,
       "height": 941,
       "sha256": "A09123D105B444B8B3355189371B91F42FD45E6492A5238BD081B057E7F86A65"
@@ -1411,7 +1411,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe"
     },
-    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4.png": {
       "width": 1672,
       "height": 941,
       "sha256": "9019B07D046376F83B2B908E31850A76B04B233303B6E647F09593D8F0CD8A1E"
@@ -1421,7 +1421,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "7ACF697F6811D01483A9A1FFD40C42CD5002DC1A829665817B85AA4FAF920234"
     },
-    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c1.png": {
       "width": 1671,
       "height": 941,
       "sha256": "74629F5DED3E8FBBB1A93E6BBC42F8D8EBFF6BCA68B73F39D458FD2685974B30"
@@ -1431,7 +1431,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "177D7A5BAF39A79A4DAC6987C2143EDCEA3508B6161722A5561AE78B5AB100DC"
     },
-    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c2.png": {
       "width": 1672,
       "height": 941,
       "sha256": "17485E3AC6A52DFE4E7BB1D21A397D2E6AC9C8C096311BD54C8E02A214A42D88"
@@ -1441,7 +1441,7 @@ window.RW_BG_REVIEW = {
       "height": 941,
       "sha256": "2070D36AC7FA7D7DA0A354637B89ABA482557B7E8D48A6DF6B9AD817881D32C0"
     },
-    "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c3.png": {
       "width": 1672,
       "height": 941,
       "sha256": "42125D91FCF10DD656FD966988BA9E4EC5C3B07A4D086A00ED364D0C9D23AC62"
@@ -1456,17 +1456,17 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6"
@@ -1476,17 +1476,17 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f"
     },
-    "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556"
     },
-    "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
     },
-    "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3"
@@ -1501,7 +1501,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "ac7da24927d81d5002631a266b0a87eab5c69a32131cac244dcd0643b8b20abb"
     },
-    "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df"
@@ -1516,7 +1516,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "e775e5a38aa6a60f741d21943ede0ecd18dc3ee507f104adc0a6256def495eda"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
@@ -1526,12 +1526,12 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5"
     },
-    "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8"
@@ -1541,7 +1541,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678"
     },
-    "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1"
@@ -1551,7 +1551,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "420063b9fa46648b325543857ece517c4b93747cfe880c07198946277f93ea0e"
     },
-    "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164"
@@ -1561,7 +1561,7 @@ window.RW_BG_REVIEW = {
       "height": 1024,
       "sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b"
     },
-    "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png": {
+    "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png": {
       "width": 1536,
       "height": 1024,
       "sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52"
@@ -2100,7 +2100,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Transições",
       "path": "game/images/bg/transicao_onibus.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
       "title": "transicao onibus",
       "width": 1536,
       "height": 1024,
@@ -2249,7 +2249,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Fachadas",
       "path": "game/images/bg/empresa_exterior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
       "title": "empresa exterior manha",
       "width": 1536,
       "height": 1024,
@@ -2263,7 +2263,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Fachadas",
       "path": "game/images/bg/fachada_instituto_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
       "title": "fachada instituto tarde",
       "width": 1536,
       "height": 1024,
@@ -2347,7 +2347,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Fachadas",
       "path": "game/images/bg/empresa_exterior_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png",
       "title": "empresa exterior noite",
       "width": 1536,
       "height": 1024,
@@ -2543,7 +2543,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Trânsito ativo",
       "path": "game/images/bg/transito_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
       "title": "transito manha",
       "width": 1536,
       "height": 1024,
@@ -2559,7 +2559,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Trânsito ativo",
           "path": "game/images/bg/transito_manha.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
           "title": "transito manha",
           "width": 1536,
           "height": 1024,
@@ -2578,7 +2578,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Trânsito ativo",
       "path": "game/images/bg/transito_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_tarde.png",
       "title": "transito tarde",
       "width": 1536,
       "height": 1024,
@@ -2594,7 +2594,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Trânsito ativo",
           "path": "game/images/bg/transito_tarde.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_tarde.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
           "title": "transito tarde",
           "width": 1536,
           "height": 1024,
@@ -2613,7 +2613,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Trânsito ativo",
       "path": "game/images/bg/transito_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/celina-transito-originais/transito_noite.png",
       "title": "transito noite",
       "width": 1536,
       "height": 1024,
@@ -2629,7 +2629,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Trânsito ativo",
           "path": "game/images/bg/transito_noite.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_noite.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
           "title": "transito noite",
           "width": 1536,
           "height": 1024,
@@ -2648,7 +2648,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Escritórios por localidade",
       "path": "game/images/bg/escritorio_interior_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
       "title": "escritorio interior tarde",
       "width": 1536,
       "height": 1024,
@@ -2674,7 +2674,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Escritórios por localidade",
       "path": "game/images/bg/escritorio_interior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
       "title": "escritorio interior manha",
       "width": 1536,
       "height": 1024,
@@ -2687,7 +2687,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Escritórios por localidade",
       "path": "game/images/bg/escritorio_interior_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
       "title": "escritorio interior noite",
       "width": 1536,
       "height": 1024,
@@ -2700,7 +2700,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Escritórios por localidade",
       "path": "game/images/bg/escritorio_interior_vazio.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
       "title": "escritorio interior vazio",
       "width": 1536,
       "height": 1024,
@@ -2713,7 +2713,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Escritórios por localidade",
       "path": "game/images/bg/escritorio_interior_festa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
       "title": "escritorio interior festa",
       "width": 1536,
       "height": 1024,
@@ -2729,7 +2729,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Escritórios por localidade",
           "path": "game/images/bg/escritorio_interior_festa.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
           "title": "escritorio interior festa",
           "width": 1536,
           "height": 1024,
@@ -2842,7 +2842,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café da esquina",
       "path": "game/images/bg/cafe_esquina_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_manha.png",
       "title": "cafe esquina manha",
       "width": 1536,
       "height": 1024,
@@ -2871,7 +2871,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café da esquina",
       "path": "game/images/bg/cafe_esquina_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_tarde.png",
       "title": "cafe esquina tarde",
       "width": 1536,
       "height": 1024,
@@ -2900,7 +2900,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café da esquina",
       "path": "game/images/bg/cafe_esquina_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_noite.png",
       "title": "cafe esquina noite",
       "width": 1536,
       "height": 1024,
@@ -2929,7 +2929,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café da esquina",
       "path": "game/images/bg/cafe_esquina_chuva.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva.png",
       "title": "cafe esquina chuva",
       "width": 1536,
       "height": 1024,
@@ -2958,7 +2958,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café público · térreo Casarão",
       "path": "game/images/bg/cafe_casarao_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_tarde.png",
       "title": "cafe casarao tarde",
       "width": 1536,
       "height": 1024,
@@ -2987,7 +2987,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café público · térreo Casarão",
       "path": "game/images/bg/cafe_casarao_dia.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_dia.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_dia.png",
       "title": "cafe casarao dia",
       "width": 1536,
       "height": 1024,
@@ -3016,7 +3016,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café público · térreo Casarão",
       "path": "game/images/bg/cafe_casarao_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_casarao_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_casarao_noite.png",
       "title": "cafe casarao noite",
       "width": 1536,
       "height": 1024,
@@ -3045,7 +3045,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café público · térreo Torre",
       "path": "game/images/bg/cafe_torre_terreo_dia.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_dia.png",
       "title": "cafe torre terreo dia",
       "width": 1536,
       "height": 1024,
@@ -3074,7 +3074,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café público · térreo Torre",
       "path": "game/images/bg/cafe_torre_terreo_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_torre_terreo_noite.png",
       "title": "cafe torre terreo noite",
       "width": 1536,
       "height": 1024,
@@ -3103,7 +3103,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Copa interna · Torre",
       "path": "game/images/bg/copa_torre_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_torre_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_torre_tarde.png",
       "title": "copa torre tarde",
       "width": 1536,
       "height": 1024,
@@ -3123,7 +3123,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Refeitório · Polo",
       "path": "game/images/bg/refeitorio_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
       "title": "refeitorio tarde",
       "width": 1672,
       "height": 941,
@@ -3201,7 +3201,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Copa interna · Casarão",
       "path": "game/images/bg/copa_casarao_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/vida-copas-internas-originais/copa_casarao_tarde.png",
       "title": "copa casarao tarde",
       "width": 1672,
       "height": 941,
@@ -3221,7 +3221,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG café e entrevista",
       "path": "game/images/cgs/j2_cafe.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
       "title": "j2 cafe",
       "width": 1672,
       "height": 941,
@@ -3237,7 +3237,7 @@ window.RW_BG_REVIEW = {
       "versionHistory": [
         {
           "sha256": "d92a0b857f6dc502b9368b914107c7bb8ede75afbc782ebe366b5d7da2bed916",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/j2_cafe.png",
           "review": "Produtor inspecionou a saída e suas referências. J2 preserva Joice/pose/chuva; U2 preserva atuação/props com arquitetura do Casarão. Revisar mãos, mesas e diálogo ampliado; seletores noturnos e QA no motor pendentes.",
           "runtimeCapture": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_j2_cafe_maior.png",
           "runtimeLimit": "J2/U2: caixa ampliada cobre objetos inferiores e parte das mãos; rostos e gesto principal preservados. Ocultar interface permite ver a composição inteira."
@@ -3248,7 +3248,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG café e entrevista",
       "path": "game/images/cgs/u2.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cgs-cafe-entrevista/u2.png",
       "title": "u2",
       "width": 1672,
       "height": 941,
@@ -3265,7 +3265,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG café e entrevista",
       "path": "game/images/cgs/j2_cafe_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
       "title": "j2 cafe noite",
       "width": 1672,
       "height": 941,
@@ -3292,7 +3292,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Café da esquina · chuva noturna",
       "path": "game/images/bg/cafe_esquina_chuva_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cafes-originais/cafe_esquina_chuva_noite.png",
       "title": "cafe esquina chuva noite",
       "width": 1536,
       "height": 1024,
@@ -3321,7 +3321,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG escritórios · Polo Saúde",
       "path": "game/images/cgs/s1.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s1.png",
       "title": "S1",
       "width": 1672,
       "height": 941,
@@ -3338,7 +3338,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG escritórios · Polo Saúde",
       "path": "game/images/cgs/s4.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
       "title": "S4",
       "width": 1672,
       "height": 941,
@@ -3354,7 +3354,7 @@ window.RW_BG_REVIEW = {
       "versionHistory": [
         {
           "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39",
-          "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4.png",
           "review": "Revisão do produtor: Aceita: cinco pessoas/roupas preservadas, aniversário e contracampo mantidos; carrinho lateral, campus e monitores desligados. Velas acesas pertencem ao instante da CG, anterior BG tinha preparação. Integração e QA final pendentes.",
           "runtimeCapture": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_s4_maior.png",
           "runtimeLimit": "Captura de composição não aprova todas as falas e estados da campanha."
@@ -3364,7 +3364,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG escritórios · Torre Compasso",
       "path": "game/images/cgs/c1.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c1.png",
       "title": "C1",
       "width": 1672,
       "height": 941,
@@ -3381,7 +3381,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG escritórios · Torre Compasso",
       "path": "game/images/cgs/c2.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c2.png",
       "title": "C2",
       "width": 1672,
       "height": 941,
@@ -3398,7 +3398,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "CG escritórios · Torre Compasso",
       "path": "game/images/cgs/c3.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/c3.png",
       "title": "C3",
       "width": 1672,
       "height": 941,
@@ -3415,7 +3415,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Cozinha · República",
       "path": "game/images/favores/bg/republica_cozinha_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_tarde.png",
       "title": "republica cozinha tarde",
       "width": 1536,
       "height": 1024,
@@ -3431,7 +3431,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Cozinha · República",
           "path": "game/images/favores/bg/republica_cozinha_tarde.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
           "title": "republica cozinha tarde",
           "width": 1536,
           "height": 1024,
@@ -3450,7 +3450,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Cozinha · República",
       "path": "game/images/favores/bg/republica_cozinha_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/republica_cozinha_noite.png",
       "title": "republica cozinha noite",
       "width": 1536,
       "height": 1024,
@@ -3485,7 +3485,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Cozinha · República",
       "path": "game/images/bg/cozinha_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/cozinha_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/cozinha_noite.png",
       "title": "cozinha noite",
       "width": 1536,
       "height": 1024,
@@ -3501,7 +3501,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Cozinha · República",
           "path": "game/images/bg/cozinha_noite.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
           "title": "cozinha noite",
           "width": 1536,
           "height": 1024,
@@ -3520,7 +3520,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Cinema · auditório",
       "path": "game/images/favores/bg/cine_sala_acesa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
       "title": "cine sala acesa",
       "width": 1536,
       "height": 1024,
@@ -3536,7 +3536,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Cinema · auditório",
       "path": "game/images/favores/bg/cine_sala_escura.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
       "title": "cine sala escura",
       "width": 1536,
       "height": 1024,
@@ -3568,7 +3568,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Polo · copa e reunião",
       "path": "game/images/bg/empresa_cafe_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_tarde.png",
       "title": "empresa cafe tarde",
       "width": 1536,
       "height": 1024,
@@ -3584,7 +3584,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Polo · copa e reunião",
           "path": "game/images/bg/empresa_cafe_tarde.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
           "title": "empresa cafe tarde",
           "width": 1536,
           "height": 1024,
@@ -3603,7 +3603,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Polo · copa e reunião",
       "path": "game/images/bg/sala_reunioes_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "title": "sala reunioes tarde",
       "width": 1536,
       "height": 1024,
@@ -3616,7 +3616,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Polo · copa e reunião",
       "path": "game/images/bg/empresa_cafe_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_manha.png",
       "title": "empresa cafe manha",
       "width": 1536,
       "height": 1024,
@@ -3632,7 +3632,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Polo · copa e reunião",
           "path": "game/images/bg/empresa_cafe_manha.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_manha.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
           "title": "empresa cafe manha",
           "width": 1536,
           "height": 1024,
@@ -3651,7 +3651,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Polo · copa e reunião",
       "path": "game/images/bg/empresa_cafe_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/correcao-vida-cozinhas-originais/empresa_cafe_noite.png",
       "title": "empresa cafe noite",
       "width": 1536,
       "height": 1024,
@@ -3686,7 +3686,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Polo · copa e reunião",
       "path": "game/images/bg/sala_reunioes_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
       "title": "sala reunioes manha",
       "width": 1536,
       "height": 1024,
@@ -3712,7 +3712,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Casarão · coworking",
       "path": "game/images/bg/startup_coworking_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
       "title": "startup coworking manha",
       "width": 1536,
       "height": 1024,
@@ -3728,7 +3728,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Casarão · coworking",
           "path": "game/images/bg/startup_coworking_manha.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_manha.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
           "title": "startup coworking manha",
           "width": 1536,
           "height": 1024,
@@ -3747,7 +3747,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Casarão · coworking",
       "path": "game/images/bg/startup_coworking_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
       "title": "startup coworking tarde",
       "width": 1536,
       "height": 1024,
@@ -3763,7 +3763,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Casarão · coworking",
           "path": "game/images/bg/startup_coworking_tarde.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
           "title": "startup coworking tarde",
           "width": 1536,
           "height": 1024,
@@ -3782,7 +3782,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Casarão · coworking",
       "path": "game/images/bg/startup_coworking_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
       "title": "startup coworking noite",
       "width": 1536,
       "height": 1024,
@@ -3798,7 +3798,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Casarão · coworking",
           "path": "game/images/bg/startup_coworking_noite.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_noite.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
           "title": "startup coworking noite",
           "width": 1536,
           "height": 1024,
@@ -3817,7 +3817,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Foyer, ateliê e Pontes",
       "path": "game/images/favores/bg/cine_foyer_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
       "title": "cine foyer tarde",
       "width": 1536,
       "height": 1024,
@@ -3843,7 +3843,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Foyer, ateliê e Pontes",
       "path": "game/images/favores/bg/mercado_atelie_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
       "title": "mercado atelie tarde",
       "width": 1536,
       "height": 1024,
@@ -3856,7 +3856,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Foyer, ateliê e Pontes",
           "path": "game/images/favores/bg/mercado_atelie_tarde.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
           "title": "mercado atelie tarde",
           "width": 1536,
           "height": 1024,
@@ -3872,7 +3872,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Foyer, ateliê e Pontes",
       "path": "game/images/favores/bg/mercado_atelie_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/mercado_atelie_noite.png",
       "title": "mercado atelie noite",
       "width": 1536,
       "height": 1024,
@@ -3901,7 +3901,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Foyer, ateliê e Pontes",
       "path": "game/images/favores/bg/pontes_sala_fazer.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer.png",
       "title": "pontes sala fazer",
       "width": 1536,
       "height": 1024,
@@ -3914,7 +3914,7 @@ window.RW_BG_REVIEW = {
         {
           "group": "Foyer, ateliê e Pontes",
           "path": "game/images/favores/bg/pontes_sala_fazer.png",
-          "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+          "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
           "title": "pontes sala fazer",
           "width": 1536,
           "height": 1024,
@@ -3930,7 +3930,7 @@ window.RW_BG_REVIEW = {
     {
       "group": "Foyer, ateliê e Pontes",
       "path": "game/images/favores/bg/pontes_sala_fazer_noite.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
       "title": "pontes sala fazer noite",
       "width": 1536,
       "height": 1024,
@@ -4030,7 +4030,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "escritorio-compartilhado",
       "file": "game/images/bg/escritorio_interior_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
       "locality": "Polo Saúde / Torre Compasso",
       "decision": "refinar",
       "status": "parcial",
@@ -4463,7 +4463,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "fachada-compartilhada",
       "file": "game/images/bg/empresa_exterior_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
       "locality": "Polo / Torre Vértice",
       "decision": "substituir",
       "status": "parcial",
@@ -4619,7 +4619,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "cozinha-republica",
       "file": "game/images/favores/bg/republica_cozinha_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/republica_cozinha_tarde.png",
       "locality": "República: duas câmeras da mesma cozinha",
       "decision": "refinar",
       "status": "parcial",
@@ -4691,7 +4691,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "cinema-aceso",
       "file": "game/images/favores/bg/cine_sala_acesa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_acesa.png",
       "locality": "Cineclube: auditório aceso",
       "decision": "refinar",
       "status": "parcial",
@@ -4788,7 +4788,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "cinema-escuro",
       "file": "game/images/favores/bg/cine_sala_escura.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cine_sala_escura.png",
       "locality": "Cineclube: blackout e projeção",
       "decision": "refinar",
       "status": "parcial",
@@ -4904,8 +4904,8 @@ window.RW_BG_REVIEW = {
     },
     {
       "id": "festa-legado",
-      "file": "game/images/bg/escritorio_festa.png",
-      "before": "game/images/bg/escritorio_festa.png",
+      "file": "game/images/_deprecated/bg/escritorio_festa.png",
+      "before": "game/images/_deprecated/bg/escritorio_festa.png",
       "locality": "Acervo: escritório de festa antigo",
       "decision": "legado",
       "status": "legado triado",
@@ -4919,8 +4919,8 @@ window.RW_BG_REVIEW = {
     },
     {
       "id": "transito-legado",
-      "file": "game/images/bg/transito_dia.png",
-      "before": "game/images/bg/transito_dia.png",
+      "file": "game/images/_deprecated/bg/transito_dia.png",
+      "before": "game/images/_deprecated/bg/transito_dia.png",
       "locality": "Acervo: trânsito dia antigo",
       "decision": "legado",
       "status": "legado triado",
@@ -4935,7 +4935,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "festa-ativa",
       "file": "game/images/bg/escritorio_interior_festa.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
       "locality": "Festa Polo / celebração Compasso",
       "decision": "refinar",
       "status": "parcial",
@@ -5010,7 +5010,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "transito-ativo",
       "file": "game/images/bg/transito_manha.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
       "locality": "Via urbana: trânsito ativo",
       "decision": "refinar",
       "status": "parcial",
@@ -5156,7 +5156,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "coworking-telas",
       "file": "game/images/bg/startup_coworking_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
       "locality": "Casarão: coworking GranaGo",
       "decision": "manter",
       "status": "parcial",
@@ -5348,7 +5348,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "reuniao-compartilhada",
       "file": "game/images/bg/sala_reunioes_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
       "locality": "Polo / Casarão / Torre equipe / CAB",
       "decision": "manter",
       "status": "parcial",
@@ -5557,7 +5557,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "cafe-compartilhado",
       "file": "game/images/bg/empresa_cafe_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
       "locality": "Copa Polo / esquina / Casarão térreo / Torre térreo e copa",
       "decision": "manter",
       "status": "parcial",
@@ -5805,7 +5805,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "instituto-fachada",
       "file": "game/images/bg/fachada_instituto_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
       "locality": "Instituto: entrada pública",
       "decision": "refinar",
       "status": "parcial",
@@ -6041,8 +6041,8 @@ window.RW_BG_REVIEW = {
     },
     {
       "id": "central-legado",
-      "file": "game/images/bg/central_atendimento_tarde.png",
-      "before": "game/images/bg/central_atendimento_tarde.png",
+      "file": "game/images/_deprecated/bg/central_atendimento_tarde.png",
+      "before": "game/images/_deprecated/bg/central_atendimento_tarde.png",
       "locality": "Acervo: central de atendimento antiga",
       "decision": "legado",
       "status": "legado triado",
@@ -6057,7 +6057,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "cinema-foyer",
       "file": "game/images/favores/bg/cine_foyer_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
       "locality": "Cineclube: foyer/bilheteria",
       "decision": "refinar",
       "status": "parcial",
@@ -6117,7 +6117,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "mercado-atelie",
       "file": "game/images/favores/bg/mercado_atelie_tarde.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
       "locality": "Mercado das Oficinas: ateliê",
       "decision": "refinar",
       "status": "parcial",
@@ -6182,7 +6182,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "pontes-fazer",
       "file": "game/images/favores/bg/pontes_sala_fazer.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
       "locality": "Centro Pontes: sala de fazer",
       "decision": "refinar",
       "status": "parcial",
@@ -6773,7 +6773,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "onibus-ancora",
       "file": "game/images/bg/transicao_onibus.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
       "locality": "Ônibus: viagem urbana",
       "decision": "refinar",
       "status": "parcial",
@@ -7020,7 +7020,7 @@ window.RW_BG_REVIEW = {
     {
       "id": "s4-vida",
       "path": "game/images/cgs/s4.png",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
       "sha256": "dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe",
       "status": "Transição final vida11 aprovada1/2 no hash registrado; demais limites globais preservados"
     },
@@ -7028,7 +7028,7 @@ window.RW_BG_REVIEW = {
       "id": "j2_cafe-vida",
       "path": "game/images/cgs/j2_cafe.png",
       "sha256": "290728e20a0c2c1bed0406b4f73075467319b3ec3cdc417fbcf7804c04b7f0ec",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
       "status": "QA vida12 aprovado: 4 casos/12 asserções no conjunto dia/noite normal/ampliada e retorno",
       "runtimeStatus": "QA vida12 aprovado: 4 casos/12 asserções no conjunto dia/noite normal/ampliada e retorno",
       "runtimeLimit": "Diálogo ampliado cobre mãos e parte da mesa; rosto/reflexo/atendente livres. Sem aprovação de áudio final/web/campanha inteira.",
@@ -7038,7 +7038,7 @@ window.RW_BG_REVIEW = {
       "id": "j2_cafe_noite-vida",
       "path": "game/images/cgs/j2_cafe_noite.png",
       "sha256": "f17595742558286619adf234e8fbc048447f7732c4b5917b1caded8e33d994b0",
-      "before": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/_deprecated/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
       "status": "QA vida12 aprovado: 4 casos/12 asserções no conjunto dia/noite normal/ampliada e retorno",
       "runtimeStatus": "QA vida12 aprovado: 4 casos/12 asserções no conjunto dia/noite normal/ampliada e retorno",
       "runtimeLimit": "Diálogo ampliado cobre mãos e parte da mesa; rosto/reflexo/atendente livres. Sem aprovação de áudio final/web/campanha inteira.",

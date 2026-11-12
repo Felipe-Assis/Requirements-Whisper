@@ -33,6 +33,12 @@ init -2 python:
         "j3": {"momento": "favor_historia_concurso_joice"},
         "j5_casa": {"noite": True, "momento": "joice_semana_8"},
         "j5_campus": {"noite": True, "momento": "joice_semana_8"},
+        "j6_campus": {"momento": "joice_semana_1"},
+        "j7_casual_preto": {"momento": "joice_semana_2"},
+        "j8_chuva": {"momento": "joice_semana_5"},
+        "j9_casa": {"momento": "joice_semana_6"},
+        "j9_casa_noite": {"momento": "joice_semana_6"},
+        "j10_praia": {"momento": "joice_semana_7"},
     }
 
     for _cid, _dados in CGS.items():
@@ -82,3 +88,9 @@ image cg_j3 = cg_cobrir(CGS["j3"]["arquivo"])
 image cg_j5_casa = cg_cobrir(CGS["j5_casa"]["arquivo"])
 image cg_j5_campus = cg_cobrir(CGS["j5_campus"]["arquivo"])
 image cg_c1 = cg_composta("c1")
+image cg_j6_campus = cg_cobrir(CGS["j6_campus"]["arquivo"])
+image cg_j7_casual_preto = cg_cobrir(CGS["j7_casual_preto"]["arquivo"])
+image cg_j8_chuva = cg_cobrir(CGS["j8_chuva"]["arquivo"])
+image cg_j9_casa = cg_cobrir(CGS["j9_casa"]["arquivo"])
+image cg_j9_casa_noite = cg_cobrir(CGS["j9_casa_noite"]["arquivo"])
+image cg_j10_praia = cg_cobrir(CGS["j10_praia"]["arquivo"])

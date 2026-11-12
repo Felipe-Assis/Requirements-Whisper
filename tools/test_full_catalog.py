@@ -140,6 +140,12 @@ class CurrentCheckoutTests(unittest.TestCase):
         newer = ROOT / "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json"
         if newer.is_file():
             manifest_paths.update(a["file"] for a in json.loads(newer.read_text(encoding="utf-8-sig"))["outputs"])
+        outfits = ROOT / "docs/arte/producao-cenarios-2026-11-12/joice-cgs-figurinos.json"
+        if outfits.is_file():
+            manifest_paths.update(a["path"] for a in json.loads(outfits.read_text(encoding="utf-8-sig"))["new_assets"])
+        night = ROOT / "docs/arte/producao-cenarios-2026-11-12/j9-casa-noite.json"
+        if night.is_file():
+            manifest_paths.add(json.loads(night.read_text(encoding="utf-8-sig"))["file"])
         in_data = {a for a in assets if a.startswith("game/images/cgs/")}
         if manifest_paths:
             self.assertEqual(manifest_paths, in_data)

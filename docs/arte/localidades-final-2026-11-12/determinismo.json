@@ -1,0 +1,9 @@
+{
+  "equal": true,
+  "files": {
+    "docs/catalogo/integral-data.js": "30cbf34a2886d308c67d60f724dd6dd9bacfcf2c4e6ccc4376686775088549f3",
+    "docs/catalogo/localidades-data.js": "d191f36dec42fbf648f0a757f3f83ba68a45bc83171bdf1d86922dd487ff2bf0",
+    "docs/arte/localidades-final-2026-11-12/matriz-uso.json": "632c3617b6ed76a3286e2ac8607b62df149c479ef8709d66bbead98d6f090410",
+    "docs/arte/localidades-final-2026-11-12/matriz-uso.md": "3a436b000422d72cb6cb7ac51443d66de368c2c390e6b97606b147c1c0f283e3"
+  }
+}

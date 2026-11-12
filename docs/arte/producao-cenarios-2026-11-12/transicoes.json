@@ -4,7 +4,7 @@
     "status":  "Arte produzida e inspecionada; integração e QA no motor pendentes",
     "new_variants":  7,
     "replacements":  1,
-    "original_preserved":  "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+    "original_preserved":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
     "outputs":  [
                     {
                         "file":  "transicao_onibus.png",
@@ -108,7 +108,7 @@
                   {
                       "path":  "game/images/bg/transicao_onibus.png",
                       "decision":  "refinar",
-                      "original_path":  "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+                      "original_path":  "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
                       "original_sha256":  "1867CA98B46A9A1512D7B3512DDF3B82432B9AED6538A7BFFC33B3EC6A1DC6A8",
                       "current_sha256":  "AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9"
                   },

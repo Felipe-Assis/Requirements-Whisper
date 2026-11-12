@@ -51,7 +51,7 @@ def git(repo, *args):
 
 def tracked_files(repo):
     raw = subprocess.check_output(["git", "-C", str(repo), "ls-files", "-z"])
-    return sorted(set(raw.decode("utf-8").strip("\0").split("\0")))
+    return sorted(p for p in set(raw.decode("utf-8").strip("\0").split("\0")) if p and (Path(repo) / p).is_file())
 
 
 def git_list(repo, *args):
@@ -102,7 +102,7 @@ def declared_checkout_media(repo, tracked, names, sources):
 
 def media_paths(paths):
     return [p for p in paths if (p.startswith("game/") or p == "icon.ico") and Path(p).suffix.lower() in MEDIA_EXTENSIONS
-            and not any(part in {"cache", "saves"} for part in Path(p).parts)]
+            and not any(part in {"cache", "saves", "_deprecated"} for part in Path(p).parts)]
 
 
 def digest_file(path):
