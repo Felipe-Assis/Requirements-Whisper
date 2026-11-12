@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-12",
+  "task": "task_5e4bd33dab85",
+  "file": "game/images/cgs/j9_casa_noite.png",
+  "sha256": "26A14908E227114A58FF7F0B2E231B4E9AEB920F83EBE7FA340BE3D21F0986F6",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-7dc1d22b-be7d-46be-9303-df4e0ea0bd68.png",
+  "tool": "image_gen built-in",
+  "prompt": "Edit FIRST reference CG into NIGHT, output same1672x941. Preserve EXACT camera/composition, adult Joice identity face expression gaze, very long BLACK curls, skin tone, sage cable-knit cardigan over cream shirt, rust trousers, silver hoops and heart necklace, both hand poses, every fashion drawing on both sheets, furniture layout and all objects. FIRST image is authority for all content. SECOND reference is only approved NIGHT lighting/environment authority: same home at night with dark navy sky, dark mountain silhouette, scattered lit neighborhood windows and illuminated distant monument. Remove sunset orange/pink sky and all direct sun beams/bright diagonal sun patches on desk, floor, cardigan and paper. Relight with plausible warm-neutral ceiling room lamps OFF CAMERA above, producing localized soft downward illumination on Joice face, paper and desk and gentle shadow under hands; room corners subdued, slight cool night window edge light, restrained interior reflection in window glass without reflected person. Material-specific light: black curls retain black body with silver highlights, green knit stays green, cream paper readable not orange, rust pants remain rust, brass/clothing rack subtly reflects lamp, wood satin highlights coherent. Do NOT apply a global blue or amber filter. No new visible lamp or furniture needed because ceiling fixture outside frame; match overhead warm source direction of second BG. Do not add or remove any person/item or change papers/hands/outfit/camera; no text or UI. Detailed illustration fidelity and exact original proportions.",
+  "references": [
+    {
+      "path": "game/images/cgs/j9_casa.png",
+      "sha256": "361160BF9A9FE8AAD6A0817BF41F1C116DD9CDA54CF0D68310184586D134520E",
+      "backup": "docs/arte/producao-cenarios-2026-11-12/j9-casa-noite-originais/j9_casa.png",
+      "view_image": true
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_noite.png",
+      "sha256": "31F558B82E7181561C432DE8EB047CBFD8F3461D3D71C6A7EB57E9BEAF34B27F",
+      "view_image": true
+    }
+  ],
+  "qa": "Saida inspecionada: composicao, rosto, cachos pretos, roupa casa, maos e folhas preservados visualmente. Janela escura com luzes pontuais; manchas solares removidas da mesa/chao; iluminacao superior quente localizada, materiais e cores distinguiveis.",
+  "consumer": "joice_semana_6, ramo ouvir, im_local joice_casa e look casa; periodo noturno. Mesmo bloco nas tres rotas; resolve Startup a partir18h.",
+  "cost": "Mesmos30min de conversar, energia0 e amizade sujeita ao fluxo existente; nao adiantar relogio.",
+  "limits": [
+    "Sem SDK/captura runtime; integrador verifica com UI e transicoes.",
+    "Nao aplicar cg_noite adicional: arte ja noturna.",
+    "Fidelidade visual, nao garantia de identidade pixel a pixel."
+  ]
+}

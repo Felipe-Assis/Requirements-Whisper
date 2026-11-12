@@ -16,3 +16,9 @@
 Reusar HTML/CSS/JS e geradores existentes, sem dependências novas. A entrada do catálogo será a cidade: lugares do mapa com uma imagem representativa e contagem; abrir um lugar revela fachadas, ambientes, objetos e transições vinculadas. Busca e filtros persistem na URL; cada imagem abre diálogo acessível com legenda, horário e vínculo de uso. Preservar a identidade azul-petróleo e tipografia editorial existente, usando a relação geográfica como elemento distintivo. Histórico não concorre com o acervo atual e permanece acessível por link próprio.
 
 A aprovação dos cenários recentes é artística; consumidor declarado não prova alcance narrativo. Não alterar custos, abertura ou condições das três rotas. Nenhum arquivamento por simples ausência de referência literal: verificar seletores, nomes construídos e fallback antes.
+
+## Encerramento
+
+Commit principal `2e59e29`, 287 arquivos alterados nesta rodada, com83movimentos preservados. Revalida??o do coordenador:32testes do cat?logo e checker754arquivos/2868links/83movimentos/3regress?es aprovados,63arquivos autorais preservados. Manifesta??es de arte Joice/J9/foyer e roteiro Astra anexados na consolida??o documental. N?o houve necessidade de novo NPC nem refatora??o ampla de nomes.
+
+H?99reservas explicitamente classificadas, n?o apresentadas como cenas executadas. Variantes vazias ainda necess?rias n?o foram depreciadas; os novos fundos finais possuem destinos de uso ou fun??o consult?vel discriminados na matriz. Limites de campanha integral, Web e audi??o art?stica permanecem. Nenhum novo execut?vel empacotado.

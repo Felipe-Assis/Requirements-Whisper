@@ -1,0 +1,110 @@
+﻿{
+    "version":  1,
+    "date":  "2026-11-12",
+    "dispatch":  "ctx_40515b6871e1",
+    "tool":  "image_gen built-in",
+    "scope":  "Arte contextual foyer e abrigo; nenhum runtime, HTML, audio, CG ou SDK alterado.",
+    "outputs":  [
+                    {
+                        "path":  "game/images/favores/bg/aterro_abrigo_exposicao.png",
+                        "sha256":  "AE50B4418AF87454A479B72CA5ED3E895D0D9D701DF25E3E83A7362C2ED6FCDF",
+                        "dimensions":  [
+                                           1536,
+                                           1024
+                                       ],
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-4813007a-4695-4b4b-bee3-8ae61538cdbe.png",
+                        "prompt":  "Edit the supplied illustrated visual novel background, preserving EXACT original 1536x1024 composition, camera, concrete roof/columns, four ceiling lights, daylight after rain, shadows, palette, park and the two freestanding boards and central rope positions. This is a contextual exhibition-in-progress variant, not a redesign. Add modest life ONLY at the lateral edges: at far left beside the outer side of the left board, one anonymous adult male visitor with short dark hair and a muted ochre casual shirt seen in profile/back looking toward the exhibit; at far right outside the right board one anonymous adult male visitor with dark skin, short curly hair and muted blue casual clothes in three-quarter back view. Both naturally scaled to the distant boards, small background figures, no prominent faces, no women resembling named characters. Put two or three small modest watercolor studies of leaves and simple geometric colors on each side board, with believable paper clips; no text, no photographs of windows, no awards or finished project claims. Add one closed waterproof portfolio and small lidded supply box beside the far left column on the dry floor. Keep central rope from x510 to1030 entirely bare, center exhibition layer region and broad central walkway empty. Do not change board geometry or move anything. No crowd, no new furniture, no figures in foreground, no logos. Match existing refined hand-painted anime environment finish, not photography. Preserve all architectural lines, lighting and saturated green park color exactly.",
+                        "consumer_proposed":  "Varal: dia, somente etapa realizada, conforme contrato msg_99a13020f837 do integrador ctx_33c1729bbc0a.",
+                        "fixed":  "Dois visitantes masculinos anonimos nas extremidades, quatro estudos genericos de folhas/geometria nos paineis, portfolio e caixa fechados.",
+                        "conditional_layers":  "Fotos de Iara, pregadores e composicao do varal continuam em materiais_cenas.rpy; nenhuma foto de janela pintada.",
+                        "qa":  "Inspecao visual da saida original e copia final via view_image. Geometria, enquadramento, luz e cores visualmente continuos; nao afirmamos identidade pixel a pixel. Centro/corda livres. Sem teste runtime nesta entrega.",
+                        "integration":  "Pendente sob ownership do integrador; caminho/hash enviados em msg_7e112db1c6b9."
+                    }
+                ],
+    "preserved":  [
+                      {
+                          "path":  "game/images/favores/bg/aterro_abrigo.png",
+                          "sha256":  "9635B11C8D52EE9E323FE5D41502035D33F08F29DAA7FC4F300A96F93B491F92",
+                          "reason":  "Original ativo preservado no mesmo caminho, serve preparo, intimidade, chuva e demais contextos; nao foi sobrescrito."
+                      },
+                      {
+                          "path":  "game/images/favores/bg/cine_foyer_tarde.png",
+                          "sha256":  "05C98E1CC4F284F2B53641D2C4D5F397324501055713956749BA0549832B4F8D"
+                      },
+                      {
+                          "path":  "game/images/favores/bg/cine_foyer_noite.png",
+                          "sha256":  "420063B9FA46648B325543857ECE517C4B93747CFE880C07198946277F93EA0E"
+                      }
+                  ],
+    "foyer":  {
+                  "decision":  "Reutilizar arte; nao gerar outro fundo nem pintar Celina. Integrador confirmou fundo opaco em im_interior/favor_explorar ocultando master.",
+                  "quad_native":  [
+                                      [
+                                          1221,
+                                          233
+                                      ],
+                                      [
+                                          1411,
+                                          172
+                                      ],
+                                      [
+                                          1411,
+                                          506
+                                      ],
+                                      [
+                                          1221,
+                                          500
+                                      ]
+                                  ],
+                  "native_size":  [
+                                      1536,
+                                      1024
+                                  ],
+                  "material_size":  [
+                                        600,
+                                        900
+                                    ],
+                  "image_region":  [
+                                       40,
+                                       240,
+                                       520,
+                                       600
+                                   ],
+                  "title_region":  [
+                                       35,
+                                       35,
+                                       530
+                                   ],
+                  "film_art":  [
+                                   {
+                                       "title":  "Quando a rua acorda",
+                                       "path":  "game/images/favores/artefatos/cine_cartaz_corrigido.png",
+                                       "rule":  "Respeitar formato e autorizacao; curta usa cine_cartaz_corte_curto; roda usa cine_cartaz_roda. Portao e quadro inicial, nao outro filme.",
+                                       "sha256":  "8FAC77892EC546D28ACDC4716C1F5929C871CA70C977DEEE693CBA036699557A"
+                                   },
+                                   {
+                                       "title":  "Mare de Estrelas",
+                                       "path":  "game/images/favores/cinema/mare_estrelas_01_nave.png",
+                                       "sha256":  "6B5FAFFA65143504481141E9B89EF1C04B543F28461674D3F85293E85D795FB7"
+                                   },
+                                   {
+                                       "title":  "Ponte das Nuvens",
+                                       "path":  "game/images/favores/cinema/ponte_nuvens_01.png",
+                                       "sha256":  "66ECF6E7EA8F411A7BC0C343C134A6F113E3F66BCBE16A20CC4B8A37A8704904"
+                                   },
+                                   {
+                                       "title":  "Cidade Orbital",
+                                       "path":  "game/images/favores/cinema/cidade_orbital_01.png",
+                                       "sha256":  "5400F78F22776D79094383B725EE05412B4B92E945B1C9A3FCF0DC39A8C86F60"
+                                   }
+                               ],
+                  "rule":  "Selecionar imagem e titulo da sessao atual em camada; nao congelar programacao no fundo. Manter contain para nao cortar arte e evitar quadros finais que antecipam desfecho.",
+                  "celina":  "Sprite existente; presenca e roupa conforme atendimento. Nao incluir na base."
+              },
+    "limits":  [
+                   "Sem variante noturna nova: nenhum consumidor confirmado pelo integrador.",
+                   "Nao executar SDK; validacao de camadas, clipping, horario, atores e rollback fica com integrador.",
+                   "Dois visitantes fazem parte desta variante; voltar a base vazia quando contexto exigir.",
+                   "Nenhuma CG alterada; comparacao de CGs nao valida nova cena em runtime."
+               ]
+}

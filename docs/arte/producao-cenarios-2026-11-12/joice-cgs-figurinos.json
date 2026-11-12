@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-12",
+  "task": "task_d197cb2fa57d",
+  "dispatch": "ctx_2064dac786c1",
+  "text_model": {
+    "reported": "codex/gpt-6-astra",
+    "evidence": "Coordenador verificou worker-list; mensagem msg_5d82862bbdd7, evidencia externa."
+  },
+  "image_tool": "image_gen built-in",
+  "design": "docs/design/joice-cgs-por-figurino.md",
+  "new_assets": [
+    {
+      "id": "j6_campus",
+      "outfit": "campus",
+      "refs": [
+        "game/images/characters/joice/campus_neutral.png",
+        "game/images/evolucao/campus/campus_mesa.png",
+        "game/images/evolucao/joice/caderno_colecao.png"
+      ],
+      "prompt": "Create one 1672x941 landscape cinematic visual novel CG, detailed hand-painted illustration with delicate linework matching references. Ref1 is STRICT identity and outfit: adult Joice, long voluminous BLACK curls swept to her right (viewer left), medium tan complexion, brown almond eyes, strong brows, silver hoop earrings and heart necklace, charcoal denim jacket over brown high-neck shirt, blue jeans, natural adult proportions. Ref2 is exact approved campus room/material/location: green window frames, blue chairs, books/plants, cream-and-teal wall. Ref3 is her study notebook ONLY for drawing language; do not copy full finalized later design into an early beat. NEW expressive camera: slightly high oblique three-quarter medium shot looking along wooden study table, Joice seated in upper right two-thirds, leaning forward with a surprised amused open smile, one hand pinning a loose sheet and other holding her own ordinary wooden pencil just above an exaggerated shoulder design. Three loose early fashion sketches and small sage/ochre fabric swatches in foreground, no legible lettering. Moment: she laughs that the drawn shoulder stole attention from the waist. Curls fall naturally as she bends, jacket seams and woven denim clear, hands anatomically correct. Warm localized window sun on paper, neutral skylight on face and cooler green bounce in shadows, no uniform orange grading. No other people/player body or UI. Face and both hands above lower 28 percent dialogue zone. Strong depth and spontaneous gesture, not a pasted standing sprite, not fashion glamour. Keep room identity with different cinematic angle. Exact1672x941.",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-30af34f2-5d64-4e51-8e1d-c1ca1309306e.png",
+      "path": "game/images/cgs/j6_campus.png",
+      "sha256": "AEEAF8E8FC614D45732801015662F6FE1B27E79015E81EF7443CE031BF8EAEE0",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "qa_visual": "Jaqueta carvao/gola marrom/jeans e colar corretos; cabelo preto; riso espontaneo, lapis proprio e tres desenhos iniciais; folhas e parte da mao sob faixa de dialogo, requer entrada limpa.",
+      "status": "aprovada visualmente; teste runtime delegado",
+      "generation_attempts": 1
+    },
+    {
+      "id": "j7_casual_preto",
+      "outfit": "casual_preto",
+      "refs": [
+        "game/images/evolucao/figurinos/joice_casual_preto_neutral.png",
+        "game/images/bg/cafe_esquina_tarde.png"
+      ],
+      "prompt": "Create1672x941 landscape cinematic visual novel CG in detailed painted linework matching refs. Ref1 STRICT adult Joice identity/outfit: same long BLACK curls, tan skin, brown almond eyes, brows, silver hoops, asymmetric sleeveless BLACK top with separate black neck band/choker, short black pleated skirt, burgundy nails, natural adult proportions; NO heart necklace in this outfit. Ref2 approved cafe architecture green frames striped awning round wood table bentwood chairs. NEW low tabletop-level medium three-quarter seated camera from across table, Joice center-left turns toward offscreen friend with delighted genuine laugh, shoulders relaxed. One hand has just rested palm-down on face-down smartphone near her elbow, other lightly holds handle of small plain white coffee cup on saucer; both hands clear and anatomically correct. Black pleated skirt partly visible below table edge but modest nonsexual everyday framing. Narrative: after choosing not to discuss work, she tests chair with tiny lean and jokes about its comfort. Dry afternoon, window daylight mainly cool neutral shade on face, thin warm side rim from late sun, restrained pendant pool on wood, precise ceramic glint; BLACK hair remains black not brown. Crop toward window so no commercial worker is visible or needed, do not invent reflections of people. Background recognize green paneling and awning, subtle foliage outside, no unrelated building. No text/screens/names/UI, no additional people. Face and hands above lower28 percent. A spontaneous friendship moment, different angle than J2 portrait. Output1672x941.",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-edf53486-af7d-488d-8f25-1dce7deb2cc2.png",
+      "path": "game/images/cgs/j7_casual_preto.png",
+      "sha256": "D0EE343359CD9C906D147E61EAB2B253592D60E88823FFABD8B9B854151AED75",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "qa_visual": "Top assimetrico, faixa preta separada e saia plissada visivel; sem colar indevido; celular de costas e xicara coerentes, cabelo preto; janela verde/toldo reconheciveis, nenhum atendente inventado; mostrar limpa antes dialogo para gesto das maos.",
+      "status": "aprovada visualmente; teste runtime delegado",
+      "generation_attempts": 1
+    },
+    {
+      "id": "j8_chuva",
+      "outfit": "chuva",
+      "refs": [
+        "game/images/characters/joice/chuva_neutral.png",
+        "game/images/evolucao/joice/casa_chuva.png"
+      ],
+      "prompt": "Create one1672x941 landscape cinematic visual novel CG, detailed painted illustration. Ref1 strict identity/outfit adult Joice: very long voluminous BLACK curly hair, tan skin brown eyes thick brows silver hoops heart necklace, unzipped muted teal BLUE rain jacket hood down, cream T-shirt, dark indigo jeans, black boots. Ref2 approved home exact architectural identity green sofa left, salmon curtains and wood window with rainy mountain view, study area right. New close side-on three-quarter composition near rain-streaked window, Joice seated in green sofa on left-center, torso turned back toward offscreen friend, playful crooked smile and one lifted brow, her right hand raised with index finger gently tracing an imaginary absurd cloud-shaped handbag in air without touching glass, left hand relaxed on sofa arm. No literal handbag in sky. Closed teal umbrella rests safely on small mat by distant doorway, away from fabrics. Rain only outside, interior dry. Cool gray natural rain daylight edges individual BLACK curls and blue jacket folds, subtle warm room bounce from wood, no amber wash, no artificial blanket-blue filter. Framed from waist up; face and gesture in upper65percent with low sofa edge below for dialogue. No other people, no text, no UI, no romantic pose, not pasted sprite. Exact1672x941.",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-856eacc0-d2c7-438a-803c-af232e34192f.png",
+      "path": "game/images/cgs/j8_chuva.png",
+      "sha256": "C5C9DCA300FA82F380038379AE5A93F08F2F8E2E04CFA0CD4EC53D04EDBEEE73",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "qa_visual": "Corta-vento azul-petroleo, camiseta creme, jeans e colar corretos; cabelo preto; gesto legivel acima do dialogo, guarda-chuva junto a porta, interior seco e chuva externa; luz fria motivada.",
+      "status": "aprovada visualmente; teste runtime delegado",
+      "generation_attempts": 1
+    },
+    {
+      "id": "j9_casa",
+      "outfit": "casa",
+      "refs": [
+        "game/images/characters/joice/casa_neutral.png",
+        "game/images/evolucao/joice/casa_tarde.png",
+        "game/images/evolucao/joice/caderno_colecao.png"
+      ],
+      "prompt": "Create one1672x941 cinematic landscape visual novel illustration. Strict first reference identity/outfit adult Joice long BLACK curly hair, tan skin brown almond eyes bold brows silver hoops silver heart necklace; sage-green long cable-knit cardigan with patch pockets over plain cream shirt, rust terracotta loose trousers, cream slippers; correct natural proportions. Home architecture/materials from second reference: green sofa, salmon walls/curtains, wood window and study desk with fabric board, retain identity but NEW CAMERA. Medium wide oblique view from desk corner, Joice seated sideways at study desk toward right of picture, both shoulders and knees visible, thoughtfully tender small smile looking at TWO fashion study sheets side by side. Left hand gently presses older complex sketch flat rather than throwing it away; right hand holds simpler revised sheet by its bottom corner. Third reference guides sketches: earlier layered yellow garment versus simplified yellow dress, schematic not readable text. No scissors in hands. Late afternoon motivated sun edge only across papers and cardigan shoulder; shaded face lit by neutral sky bounce, natural green knit distinct from rust trousers, precise wood and paper texture, no global warm tint. Curls BLACK with restrained gray highlights. Keep eyes and hands within upper65percent; foreground desk lower strip available for dialogue. No extra people, romance, awards, finished-collection claims, text, UI or duplicated hands. Narrative quiet pride in revision and keeping the first attempt. Exact1672x941.",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-293e5dce-23fd-4a60-b277-3b550134d713.png",
+      "path": "game/images/cgs/j9_casa.png",
+      "sha256": "361160BF9A9FE8AAD6A0817BF41F1C116DD9CDA54CF0D68310184586D134520E",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "qa_visual": "Cardiga verde de trancas, camiseta creme, calca terracota, brincos/colar corretos; cabelo preto; desenho antigo apoiado e novo levantado, sem jogar fora; luz quente localizada de fim de tarde; detalhes baixos precisam entrada limpa.",
+      "status": "aprovada visualmente; teste runtime delegado",
+      "generation_attempts": 1
+    },
+    {
+      "id": "j10_praia",
+      "outfit": "praia",
+      "refs": [
+        "game/images/evolucao/figurinos/joice_praia_neutral.png",
+        "game/images/favores/bg/praca_tarde.png"
+      ],
+      "prompt": "Create one1672x941 landscape cinematic visual novel CG with richly detailed illustrated linework. STRICT adult Joice identity/outfit from first ref: tan skin brown almond eyes thick eyebrows very long BLACK curls, gold-rim sunglasses ON TOP OF HEAD, silver hoop earrings, delicate blue-white beaded necklace AND blue heart pendant, open blue/white VERTICAL striped long sleeve shirt rolled to elbows over black tank, high-waisted cream shorts with cuffs, blue flip-flops, burgundy nails, natural proportions. Location is second reference PALM CAMPUS PLAZA, NOT BEACH: cream low university buildings green framed windows terracotta roofs, paved walkway palm rows, bench. NEW lively low oblique wide-medium three-quarter walking shot. Joice mid-step near foreground left, pauses to hold one palm open at chest level in a patch of dappled palm-leaf shade, playfully tries catching moving leaf shadow, looking up toward offscreen friend at camera-right with broad amused smile. Her other hand loosely at side; slight breeze lifts shirt hem and a few BLACK curls. A small plain crossbody bag at hip holds phone fully out of sight. No notebook/camera/phone in hands. Bright clean blue-sky afternoon, neutral sunlight and cool leaf shadows moving over pavement, vivid but restrained colors, not orange sunset. Show from head through knees, expressive face/hand above lower28percent dialogue area, palm canopy layered into depth, no extra people, text/UI, beach sand or water. This outfit named praia is actually used on a campus stroll. Natural candid friendship, not a pinup or pasted sprite. Exact1672x941.",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-47e10bdf-58d8-4b15-b6db-630ec8c6cee7.png",
+      "path": "game/images/cgs/j10_praia.png",
+      "sha256": "ECEFBD6110DA115FBAA0EDAAC23E52E3BDA2BA1B56A380E41DE9D5E7E7113F3B",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "qa_visual": "Camisa listrada, regata preta, short creme, chinelo azul parcial, oculos sobre cabelo e dois colares correspondem; cabelo preto; palma sombreada e movimento legiveis; praca do campus reconhecivel, bolsa com celular guardado.",
+      "status": "aprovada visualmente; teste runtime delegado",
+      "generation_attempts": 1
+    }
+  ],
+  "references": [
+    {
+      "path": "game/images/characters/joice/campus_neutral.png",
+      "sha256": "C7B1AEB5CE9906A46090AC85EB34FCF2541E5F4BD00F53D743A2BEEA315FB8CB",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/campus/campus_mesa.png",
+      "sha256": "A7B67B597395EDECF0678C8BE2FA7E8E7C5515A2D8E8042C297C1D722D27CD25",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/joice/caderno_colecao.png",
+      "sha256": "0527620CB37BB47656A065B29344D68501F592EC1088481CB79FCE06E8AAE9A3",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_casual_preto_neutral.png",
+      "sha256": "9B0F3A59585DE298813CB449520511782ABECEF0B6B65F929E7561CA73C31826",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_tarde.png",
+      "sha256": "F787FE23C3A57F7FD88096DD55E87ABB6CA8464E2B6184A2EAA7CC468A9CFDCC",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/characters/joice/chuva_neutral.png",
+      "sha256": "846A3E1A5C08F919E154B9AA0F90760CDA3742BC6B5E33AC8D1C99F47738AD0A",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_chuva.png",
+      "sha256": "0BDCDB9727151E9EB574930778E7AEFEFAD6D82C9423DCFB8D7603AB062B3481",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/characters/joice/casa_neutral.png",
+      "sha256": "D8E9C03DA804BC53EC46973F03224200F6CCDE2BA198B6402FD16795C37E9042",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_tarde.png",
+      "sha256": "8A9A57990F8A132A9829828C424801D0664FA5DC0379CA1D9C0197E18215E60D",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_praia_neutral.png",
+      "sha256": "63D4597A8B8EDDFA7AAFF241D87C2E8342F573FB2D23E02B4E3E074BCB918B0A",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    },
+    {
+      "path": "game/images/favores/bg/praca_tarde.png",
+      "sha256": "A036C09F84C00233F95D590A23F661E9D5DC41D77DB9A6AD3F8B3035EE9B9DEA",
+      "view_image_before_generation": true,
+      "preserved_in_place": true
+    }
+  ],
+  "reused": {
+    "passeio": [
+      "game/images/cgs/j2_cafe.png",
+      "game/images/cgs/j2_cafe_noite.png",
+      "game/images/cgs/j2_orla.png",
+      "game/images/cgs/j3.png"
+    ],
+    "celebracao": [
+      "game/images/cgs/j5_casa.png",
+      "game/images/cgs/j5_campus.png"
+    ]
+  },
+  "excluded": {
+    "j1": "Sem Joice; nao cobre outfit",
+    "chiclete": "Gesto do look casual_preto",
+    "manequim": "Estudo de roupa, nao figurino adicional vestivel"
+  },
+  "preservation": "Somente novos arquivos; nenhuma CG, sprite ou BG anterior sobrescrito. Fontes nativas permanecem em source; hashes das referencias registram proveniencia sem duplicar binarios intactos.",
+  "runtime_contract": {
+    "routes": [
+      "saude",
+      "startup",
+      "corporativo"
+    ],
+    "cost": "30 min de conversar, energia0, amizade0.5 sujeita aos tetos existentes; trajeto calculado pelo mapa; sem cobranca/recompensa extra.",
+    "time": "6<=hora<18 para j6,j7,j8,j10;16<=hora<18 para j9. Fora dessas janelas manter encontro sem CG.",
+    "look": "Exigir joice_roupa() exata e POI correspondente; fallback campus nao veste outra roupa.",
+    "review": "Entrada limpa da CG com window hide e avancar por clique; restaurar janela e retirarCG antes menu/artefato/retorno."
+  },
+  "limits": [
+    "Nao executado SDK; capturas com UI, transicoes/save/load e acesso efetivo em3rotas delegados ao integrador.",
+    "Enquadramento nao mostra todos os calcados; correspondencia visual usa roupas/acessorios visiveis e referencia exata.",
+    "BGs preservam identidade e materiais com nova camera; nao sao copias pixel a pixel.",
+    "Nao e necessario NPCnovo.",
+    "TodoWrite indisponivel; checklist no roteiro registra etapas."
+  ]
+}
