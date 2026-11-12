@@ -13,13 +13,13 @@ label im_corporativo_abertura_4:
     with dissolve
     "{i}Sexta, uma da tarde. O andar ainda cheira a almoço, e o diagrama de terça continua no quadro, com a figueira desenhada num canto.{/i}"
     if energia_exaustao():
-        show co_mentora serious at center_zoom
+        show co_mentora serious at compasso_posicao(center_zoom)
         with dissolve
         co_mentora "Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
-        show co_mentora neutral at center_zoom
+        show co_mentora neutral at compasso_posicao(center_zoom)
         with dissolve
         co_mentora "Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo."
         hide co_mentora
@@ -30,17 +30,17 @@ label im_corporativo_abertura_4:
 
 label im_corporativo_s4_conversar_co_legado:
     "{i}Na baia do Compasso, [NOME_CO_LEGADO] tira uma folha da impressora, lê a primeira linha e vira o papel para baixo quando você chega.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Papelada do RH. Coisa chata, não repara."
     co_legado "Senta aí, [player_name]. A reunião de terça foi boa. A figueira mata-pau ganhou nome técnico."
     co_legado "Em 2016 a gente chamava de reescrita e prometia tudo para um sábado. Deu catorze meses e uma caixa de CDs no arquivo."
     "{i}Você pergunta o que ele achou do desenho de microsserviços do [NOME_CO_DEV].{/i}"
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Bonito. Sério. Ele desenha melhor que eu."
     co_legado "Só que desenho não mostra o que está pendurado no sistema. Quem mostra é quem já foi acordado por ele às 3h da manhã."
     "{i}Ele olha o relógio de pulso e empilha a papelada, ainda virada para baixo.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Às quatro tenho diretoria. Se eu não voltar, a Tia Neide herda a caneca."
     hide co_legado
     with dissolve
@@ -51,7 +51,7 @@ label im_corporativo_s4_conversar_co_legado:
 
 label im_corporativo_s4_conversar_co_supervisora:
     "{i}Na central, [NOME_CO_SUPERVISORA] está de pé ao lado do painel de filas, com um fichário grosso debaixo do braço.{/i}"
-    show co_supervisora retorno at center_zoom
+    show co_supervisora retorno at compasso_posicao(center_zoom)
     "{i}[NOME_CO_SUPERVISORA] trocou a camisa verde por um blazer vinho. Os fones continuam no pescoço, prontos para a próxima chamada.{/i}"
     with dissolve
     co_supervisora "Fiquei sabendo da terça. Uma tabela que guarda quem mudou o quê, e ninguém apaga. É isso mesmo?"
@@ -59,10 +59,10 @@ label im_corporativo_s4_conversar_co_supervisora:
     co_supervisora "Então olha isso."
     "{i}Ela abre o fichário. É a planilha da auditoria de 2021, impressa. Cada aba tem uma cor e um nome escrito à caneta.{/i}"
     co_supervisora "Uma semana inteira cruzando e-mail, print e memória de atendente para explicar chamado fechado."
-    show co_supervisora retorno_thinking at center_zoom
+    show co_supervisora retorno_thinking at compasso_posicao(center_zoom)
     co_supervisora "Só um pedido. Essa trilha tem que ser lida por quem não é da TI. Pela auditoria, por mim, pela Neusa."
     co_supervisora "Se eu precisar de alguém do lado traduzindo código, não me serve."
-    show co_supervisora retorno_positive at center_zoom
+    show co_supervisora retorno_positive at compasso_posicao(center_zoom)
     co_supervisora "Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer."
     hide co_supervisora
     with dissolve
@@ -71,7 +71,7 @@ label im_corporativo_s4_conversar_co_supervisora:
 label im_corporativo_s4_observar_central:
     "{i}A central almoça em turnos, do meio-dia às três. Metade das baias está vazia.{/i}"
     "{i}[NOME_CO_SUPERVISORA] deixa você sentar ao lado da Neusa, com um headset sem microfone, só para ouvir.{/i}"
-    show co_supervisora thinking at right_zoom
+    show co_supervisora thinking at compasso_posicao(right_zoom)
     with dissolve
     co_supervisora "Hoje são sete atendentes para catorze posições. Repara no painel."
     "{i}No painel, duas barras crescem ao mesmo tempo: a fila geral e a fila de senha.{/i}"
@@ -81,7 +81,7 @@ label im_corporativo_s4_observar_central:
     co_supervisora "Então segura até o próximo. A Neusa almoça primeiro, que ela já está na terceira de senha seguida."
     "{i}Em cinco minutos, a barra da fila de senha para de crescer. A da fila geral desce um pouco.{/i}"
     "{i}Você anota no caderno: mudou a escala, mudou a espera. Sem tela nova, sem sistema novo.{/i}"
-    show co_supervisora neutral at right_zoom
+    show co_supervisora neutral at compasso_posicao(right_zoom)
     co_supervisora "Ninguém trabalhou mais rápido. Eu só mudei quem senta onde, e quando."
     co_supervisora "Quando o Compasso entrar, quero ver se ele me ajuda nisso ou se é só mais uma aba para abrir."
     co_supervisora "Hora do almoço é quando o SLA mostra quem planejou e quem torceu."
@@ -95,7 +95,7 @@ label im_corporativo_s4_observar_central:
 
 label im_corporativo_s4_conversar_co_mentora:
     "{i}No café do térreo, [NOME_CO_MENTORA] tem o caderno vinho aberto ao lado de um pão de queijo pela metade. Ela puxa uma banqueta para você.{/i}"
-    show co_mentora retorno at center_zoom
+    show co_mentora retorno at compasso_posicao(center_zoom)
     "{i}[NOME_CO_MENTORA] veste um cardigã azul-petróleo nesta sexta. As pastas vinho vieram junto.{/i}"
     with dissolve
     if co_negociacao_opcao == "investigar_agora":
@@ -106,10 +106,10 @@ label im_corporativo_s4_conversar_co_mentora:
         co_mentora "Quem pergunta da próxima rodada aceitou esta. É um bom sinal."
     co_mentora "E você? O que achou de conduzir aquela conversa?"
     "{i}Você conta que o mais difícil foi não prometer nada antes de saber o tamanho.{/i}"
-    show co_mentora retorno_thinking at center_zoom
+    show co_mentora retorno_thinking at compasso_posicao(center_zoom)
     co_mentora "Eu aprendi isso do outro lado, quando era atendente na central. A TI dizia \"não dá\" para tudo que a gente pedia, e ninguém explicava o motivo."
     co_mentora "Um dia um analista levou uma folha: para caber o nosso pedido, saía isso e isso. Pela primeira vez, a central aceitou esperar."
-    show co_mentora retorno_positive at center_zoom
+    show co_mentora retorno_positive at compasso_posicao(center_zoom)
     co_mentora "Quem diz só \"não cabe\" perde a conversa. Quem mostra o que sai para caber, ganha um acordo."
     hide co_mentora
     with dissolve
@@ -117,16 +117,16 @@ label im_corporativo_s4_conversar_co_mentora:
 
 label im_corporativo_s4_conversar_co_qualidade:
     "{i}Na mesinha da janela, [NOME_CO_QUALIDADE] tem o tablet apoiado no açucareiro. Na tela, um modelo de RFC quase em branco.{/i}"
-    show co_qualidade retorno at center_zoom
+    show co_qualidade retorno at compasso_posicao(center_zoom)
     "{i}[NOME_CO_QUALIDADE] está com um colete de bolsos sobre a camiseta clara, tablet e caneta já na mão.{/i}"
     with dissolve
     co_qualidade "Já abri a RFC do Compasso. Preenchi o título. É um começo."
     co_qualidade "Semana que vem é semana de calendário: janela, CAB, quem fica de plantão. Eu chamo de semana de agenda cheia e unha roída."
     "{i}Você pergunta por onde ela começaria, se a RFC fosse dela sozinha.{/i}"
-    show co_qualidade retorno_thinking at center_zoom
+    show co_qualidade retorno_thinking at compasso_posicao(center_zoom)
     co_qualidade "Pelo fim. O CAB lê primeiro o plano de volta. Se não tem, nem lê o resto."
     co_qualidade "Depois o impacto: quem usa, que tabela mexe, o que para se der errado. O que muda, todo mundo sabe escrever."
-    show co_qualidade retorno_positive at center_zoom
+    show co_qualidade retorno_positive at compasso_posicao(center_zoom)
     co_qualidade "RFC é como mala de viagem. Você descobre o que esqueceu quando já está longe."
     co_qualidade "Por isso eu faço lista. Registrada, claro."
     hide co_qualidade
@@ -138,18 +138,18 @@ label im_corporativo_s4_conversar_co_qualidade:
 
 label im_corporativo_s4_conversar_co_dev:
     "{i}No refeitório quase vazio, [NOME_CO_DEV] almoça atrasado, com os fones no pescoço e o celular apoiado no copo de suco.{/i}"
-    show co_dev retorno at center_zoom
+    show co_dev retorno at compasso_posicao(center_zoom)
     "{i}[NOME_CO_DEV] aparece de jaqueta jeans, sem largar o notebook com os adesivos de natureza.{/i}"
     with dissolve
     co_dev "Bora, senta! Almoço atrasado. O melhor horário: ninguém na fila do bufê."
     if co_negociacao_opcao == "investigar_agora":
         "{i}Na tela do celular, a documentação da API oficial do WhatsApp, cheia de trechos marcados em amarelo.{/i}"
         co_dev "Estou lendo as regras do provedor. Tem mais termo de uso do que código. O jurídico vai se divertir."
-    show co_dev retorno_thinking at center_zoom
+    show co_dev retorno_thinking at compasso_posicao(center_zoom)
     co_dev "Vou ser sincero. Ainda sinto falta da reescrita. Eu tinha desenhado até o nome de cada serviço."
     co_dev "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro."
     "{i}Você pergunta o que ele vai fazer primeiro na camada.{/i}"
-    show co_dev retorno_positive at center_zoom
+    show co_dev retorno_positive at compasso_posicao(center_zoom)
     co_dev "Traduzir estado. O SGC fala código 3, o Compasso fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs."
     co_dev "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial."
     hide co_dev

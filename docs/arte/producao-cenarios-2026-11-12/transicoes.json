@@ -1,0 +1,198 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "image_gen built-in",
+    "status":  "Arte produzida e inspecionada; integração e QA no motor pendentes",
+    "new_variants":  7,
+    "replacements":  1,
+    "original_preserved":  "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+    "outputs":  [
+                    {
+                        "file":  "transicao_onibus.png",
+                        "prompt":  "Edit target image 1 bus, style/material quality reference image 2 elevator hall only. Produce ONE finished 1536x1024 2D illustrated visual novel background, same camera and exact layout of bus, blue fabric seats, yellow rails, anonymous seated passengers seen from behind, aisle and windows. Refine/redraw materials and depth to match reference quality: crisp brushed frame edges, realistic restrained glass reflections of rails over transparent exterior, woven matte upholstery with seams and local wear, rubber aisle with contact shadows, less uniform grain/haze. Replace ALL coastal sea/mountain landmark scenery with softly motion-blurred ordinary Brazilian urban avenue, mixed low buildings, trees, sidewalk; no ocean, landmarks, invented route text. Late afternoon low warm sunlight entering left windows, cool neutral sky fill in shadow, localized cast shadows, no uniform orange wash. Preserve human scale, passenger silhouettes, vanishing point, seating and framing. No text, logos or watermarks, no additional people, no photographic or glossy 3D look.",
+                        "refs":  [
+                                     "game/images/bg/transicao_onibus.png",
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-83dd4783-ad04-47b9-8fc2-49fd69e03c2b.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9"
+                    },
+                    {
+                        "file":  "transicao_onibus_dia.png",
+                        "prompt":  "Use case lighting-weather. Edit the provided bus illustration into bright neutral MORNING/DAY, one 1536x1024 background. Keep EXACT camera, geometry, all seats, blue upholstery patterns, rails, passengers, buildings, framing and illustrated finish. Sun higher in sky, shorter softer shadows across aisle, neutral daylight and cool sky fill, morning blue sky; remove low golden sunset glow, no uniform filter. Interior ceiling lights off. Preserve differentiated woven fabric, rubber, metal and window reflections, urban avenue outside with movement blur, NO ocean or coastal landmarks. No text, watermarks or layout changes.",
+                        "refs":  [
+                                     "game/images/bg/transicao_onibus.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-035858b6-91e0-49b9-a3cf-62962f07f744.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "D38B8D72F7F3B81CCEE72EC234A2554145EBEA6A7EEC07AAF33106F03A7FBC7E"
+                    },
+                    {
+                        "file":  "transicao_onibus_noite.png",
+                        "prompt":  "Use case lighting-weather. Edit the bus reference into NIGHT, one 1536x1024 2D illustrated background. Preserve EXACT camera, geometry, seats, passengers, rails, upholstery and framing. It is fully dark outside: dark sky, urban buildings with a few lit windows, street lamps creating isolated warm pools on dry road, faint motion trails. Turn on existing ceiling fixtures, neutral warm white interior lighting now PRIMARY source, downward pools on seat tops and aisle, restrained yellow rail highlights. Glass reflects interior ceiling lights and rails more strongly while street remains visible. No sunlight or golden diagonal sun shadows; no global blue wash; blue seats remain blue, matte woven fabric and metal distinct. No ocean, landmarks, text, logos or rain. Interior remains comfortably readable.",
+                        "refs":  [
+                                     "game/images/bg/transicao_onibus.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-a36b5599-2177-4245-acf7-eedaaa813e39.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "633FF85BBE4853906908E5D17502A2BC564B444B3802AF0A9434D52A83705985"
+                    },
+                    {
+                        "file":  "transicao_calcada_noite.png",
+                        "prompt":  "Use case lighting-weather. Transform this exact approved Brazilian sidewalk illustration into NIGHT. One finished 1536x1024 2D visual novel background, preserve exact camera, framing, tree trunk/roots, mosaic pavement, facades and windows, kiosk, distant hill landmark, scale and small anonymous pedestrians. Replace daylight and leaf sun shadows with motivated localized pools from street lights along curb and a subtle warm kiosk lamp, a few lit home windows; deep night sky with natural dark silhouette of hill, dim landmark illumination. Warm light near fixtures, subdued neutral cool ambient fill elsewhere; dry mosaic stays matte, detailed tree bark, localized glass reflections. Buildings retain colors near lights, no global blue filter, no sunset, no rain, no wet mirror pavement, no text. Keep sidewalk usable and recognizable, same geometry.",
+                        "refs":  [
+                                     "game/images/bg/transicao_calcada.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-0437272f-0055-4bbb-b479-3184acb5a10e.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "C95D2077E7F027CBC7E9BF52056F8A49791689581D6981945D7C9AD42B27E938"
+                    },
+                    {
+                        "file":  "transicao_campus_noite.png",
+                        "prompt":  "Use case lighting-weather. Edit this precise campus illustration into NIGHT, one 1536x1024 finished 2D painted VN background. Preserve exact geometry, open entrance gates, guard booth, lanterns, bicycles, palm-lined path, concrete university buildings, water and bridge distant silhouette, camera, pedestrians and framing. Turn on existing gate lanterns with soft warm light onto stone piers, add restrained campus path lighting with isolated pools at distance, a few lit classrooms and light under colonnade. Night sky and dark water; subtle bridge lights only. Natural cool ambient fill, no sun patches or sharp daytime foliage shadows; detailed matte concrete/paving and subtle reflective windows, no wet ground. Retain deep planes and readable approach. No uniform blue filter, new buildings, new signs, text or watermarks.",
+                        "refs":  [
+                                     "game/images/bg/transicao_campus.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-381a9a9d-4589-4907-9208-3d629c4da5dd.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "71FE0DA10D91526FD43471C5F1D7BCFC8CEA15AE2A3D539A78DD4D0526452B32"
+                    },
+                    {
+                        "file":  "transicao_elevador_noite.png",
+                        "prompt":  "Use case lighting-weather. Edit the exact reference into NIGHT: one 1536x1024 2D illustrated visual novel background. This is a GROUND FLOOR OFFICE LOBBY, preserve exact framing, camera, all glass curtain walls, turnstiles, security desk/guard, plant, stone panels, open elevator on right, and furniture. Outside is genuinely night with dark sky, a few lit office windows and streetlights, no daytime sun or sky. Existing ceiling downlights and warm open elevator cabin are primary interior sources; localized pools and physically coherent restrained reflections on polished stone floor, brushed steel and glass reflecting lit interior. Remove ALL diagonal sunlight bands on walls/floor; maintain readable neutral gray stone and green plant. Same geometry and identity, dry floor, no uniform blue wash, no extra signs/text or floor numbers. Do not transform into an elevator cabin.",
+                        "refs":  [
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-7299894f-b2e6-4623-af0a-bb8bd7bc13e1.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "81FE2C3784D4B05C35816A42787A0D5CFA8B9A0770628106F6661F39AE02506A"
+                    },
+                    {
+                        "file":  "transicao_escada_dia.png",
+                        "prompt":  "Use case lighting-weather. Produce DAY/MORNING variant of exact staircase reference, one finished 1536x1024 2D illustrated VN background. Lock exact architecture, framing, camera, stair treads/balusters/newel, tiles, open green arched coworking door, landing arched window/shutters, plant and room furniture. Replace sunset lighting with bright neutral morning skylight through landing and coworking windows. Outside foliage natural green, blue daylight sky. Higher sun yields shorter neutral soft-edged window shadows, no long orange strips or sunset sky. Plaster light beige with subtle cool shadow fill, aged wood brown with grain and restrained shine, tiles retain pattern, glass restrained reflections. Keep depth into room. Existing pendant lights low incidental warm glow, daylight dominant. No people, new furniture, text or signs, no global color filter.",
+                        "refs":  [
+                                     "game/images/bg/transicao_escada.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-2b5a47e5-90b2-41cf-b78b-5a3ee639a0ab.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "1D99A3E46540EF6687634ACAF9700E0C462031D53C8EA51DBE6BDA465DA6F961"
+                    },
+                    {
+                        "file":  "transicao_escada_noite.png",
+                        "prompt":  "Use case lighting-weather. Create NIGHT variant of the exact approved staircase illustration, one 1536x1024 2D painted visual novel background. Preserve exact camera, architecture, stairs and wooden railing, tile patterns, plant, arched landing window, open green coworking door and visible furniture. Outside all windows dark night sky and dim foliage, no sunset. Existing coworking pendant and table lamps cast warm localized light through doorway on left floor. Add one discreet period-compatible warm wall sconce HIGH on right plaster wall to illuminate stair tread safety and landing, without shifting architecture. Natural dim cool sky fill at landing window, warm brown wood in lamp reach, legible shadow texture, restrained worn varnish reflections. Remove all sunbeams and diagonal sunset patterns, glass now faintly reflects lit room. No global blue or orange wash, no people, signs or text, no redesign or new furniture.",
+                        "refs":  [
+                                     "game/images/bg/transicao_escada.png"
+                                 ],
+                        "generated_source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-22d0c2b9-f8f6-4b20-b9a8-b64b7b8db607.png",
+                        "visual_review":  "Aceita por inspeção visual da saída nativa; não testada no motor.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "98338EA48465B0C87DA73F535D0AB45EEAE158588E9602AB711D7380AF56155D"
+                    }
+                ],
+    "bases":  [
+                  {
+                      "path":  "game/images/bg/transicao_onibus.png",
+                      "decision":  "refinar",
+                      "original_path":  "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+                      "original_sha256":  "1867CA98B46A9A1512D7B3512DDF3B82432B9AED6538A7BFFC33B3EC6A1DC6A8",
+                      "current_sha256":  "AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9"
+                  },
+                  {
+                      "path":  "game/images/bg/transicao_metro.png",
+                      "decision":  "manter",
+                      "original_path":  "game/images/bg/transicao_metro.png",
+                      "original_sha256":  "FDCF2026A9D50D3EF3F6F0836F61EBBCE0138C4CBBACA080C0FDDAF24B961193",
+                      "current_sha256":  "FDCF2026A9D50D3EF3F6F0836F61EBBCE0138C4CBBACA080C0FDDAF24B961193"
+                  },
+                  {
+                      "path":  "game/images/bg/transicao_calcada.png",
+                      "decision":  "manter",
+                      "original_path":  "game/images/bg/transicao_calcada.png",
+                      "original_sha256":  "E5205F5F9D9D23EEB457DB9DC37061E7890702381C4EBC4B5E58DC45D2EEDEAA",
+                      "current_sha256":  "E5205F5F9D9D23EEB457DB9DC37061E7890702381C4EBC4B5E58DC45D2EEDEAA"
+                  },
+                  {
+                      "path":  "game/images/bg/transicao_campus.png",
+                      "decision":  "manter",
+                      "original_path":  "game/images/bg/transicao_campus.png",
+                      "original_sha256":  "9754346FC89D5C3DA94AF417552FCDD0A30B86D20541E225A2D014624900DE71",
+                      "current_sha256":  "9754346FC89D5C3DA94AF417552FCDD0A30B86D20541E225A2D014624900DE71"
+                  },
+                  {
+                      "path":  "game/images/bg/transicao_elevador.png",
+                      "decision":  "manter",
+                      "original_path":  "game/images/bg/transicao_elevador.png",
+                      "original_sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7",
+                      "current_sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7"
+                  },
+                  {
+                      "path":  "game/images/bg/transicao_escada.png",
+                      "decision":  "manter",
+                      "original_path":  "game/images/bg/transicao_escada.png",
+                      "original_sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442",
+                      "current_sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442"
+                  }
+              ],
+    "inspected_references":  [
+                                 {
+                                     "path":  "game/images/bg/transicao_calcada.png",
+                                     "sha256":  "E5205F5F9D9D23EEB457DB9DC37061E7890702381C4EBC4B5E58DC45D2EEDEAA",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/bg/transicao_campus.png",
+                                     "sha256":  "9754346FC89D5C3DA94AF417552FCDD0A30B86D20541E225A2D014624900DE71",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/bg/transicao_elevador.png",
+                                     "sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/bg/transicao_escada.png",
+                                     "sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/bg/transicao_metro.png",
+                                     "sha256":  "FDCF2026A9D50D3EF3F6F0836F61EBBCE0138C4CBBACA080C0FDDAF24B961193",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/favores/bg/academia_recepcao_manha.png",
+                                     "sha256":  "6A9FBEDA832BEB407892E6CD95B5F6CA46351F8EA13B047D6769806CD289BD22",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/favores/bg/academia_recepcao_tarde.png",
+                                     "sha256":  "CEE0BD69846CD6D892B3F071056D5A0BD3CA873BE31EA2CEB2700B6A89BD33E2",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/favores/bg/galeria_corredor_tarde.png",
+                                     "sha256":  "C171EFFE99F53464E8040CECE55D7E8505738C441FABB1B3E878BD0C007740D9",
+                                     "viewed_before_generation":  true
+                                 },
+                                 {
+                                     "path":  "game/images/bg/startup_coworking_tarde.png",
+                                     "sha256":  "5ACFD65BF3E7745E3EC2B8A101CFAA38EDA2B51F8BC1CDDC3E6D1CFC0AFCD7B5",
+                                     "viewed_before_generation":  true
+                                 }
+                             ]
+}

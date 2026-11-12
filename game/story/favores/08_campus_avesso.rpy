@@ -14,7 +14,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
     # O segundo passeio acontece ao ar livre: a praça, na luz do horário (a semana pede "outra luz").
     if etapa == "evento":
         show expression ("bg " + favor_bg_externo("favor_praca")) as bg
-    show expression favor_joice_imagem("neutral") as joice at right_zoom
+    show expression favor_joice_imagem("neutral") as joice at campus_enquadramento()
     if etapa == "preparar":
         "{i}[NOME_JOICE] alinha o cartaz com a quina do mural, dá um passo para trás e desiste.{/i}"
         joice "Agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três imagens. Concurso, mural ou álbum: a gente escolhe depois."

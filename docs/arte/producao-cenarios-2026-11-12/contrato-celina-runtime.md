@@ -1,0 +1,17 @@
+# Celina — presença e gestos no cineclube
+
+Autorização do coordenador em `msg_7329d2021f42`: substituir a restrição histórica de personagem só por fala por arte própria, com duas roupas e três gestos por roupa. Não cria missão, contato ou recompensa. Identidade visual a produzir; o roteiro não fixa idade numérica nem aparência. Celina é adulta, organiza o cineclube, confere cópias e autorizações e assume a correção do programa. Não é Célia.
+
+Caminhos propostos ao produtor: `game/images/favores/personagens/celina_preparo_{acolher,conferir,explicar}.png` e `celina_sessao_{acolher,conferir,explicar}.png`. Seis recortes transparentes de corpo inteiro, mesma câmera, escala e base dos pés. Roupa funcional para preparação/cabine e roupa cotidiana arrumada para sessão/retorno. Acolher com mão aberta, conferir programa, explicar com gesto contido. Aguardar confirmação de dimensões e nomes antes de registrar imagens no runtime; ausência não será tratada como presença invisível.
+
+Usos concretos no label existente `favor_historia_cineclube`: preparação usa acolher no convite, conferir ao descobrir a duração e explicar ao ajustar o cartaz; evento usa acolher antes da sessão e conferir na autorização/apresentação da cópia; retorno usa explicar ao oferecer visita acompanhada. Continuidade usa roupa de preparo ao conferir e explicar os arquivos autorizados. Nenhum gesto dependerá de nova quest.
+
+Foyer: presença ao lado do balcão esquerdo, mantendo porta central e cartaz direito livres. Não posicionar corpo inteiro na frente do balcão como se estivesse atrás dele. Caso o enquadramento exija atendimento atrás do vidro, será necessária oclusão correspondente e nova captura; não prometer esse efeito antes do teste. Sala: lateral durante falas, ocultar durante projeção e restaurar apenas ao retornar à conversa. Limpar ao sair/cancelar e preservar restauração por save/rollback. Não pintar atendente duplicada no fundo.
+
+QA pendente de arte estável e nova janela exclusiva SDK: seis gestos em seus consumidores, fontes normal/ampliada, cartaz/porta, projeção sem sprite, cancelamento, retorno, save/load e rollback. Os documentos históricos que diziam `sem_sprite` descrevem a decisão anterior; não constituem aceite da nova presença.
+
+Contrato confirmado pelo produtor em `msg_89863267a364`: seis nomes acima, canvas e linha dos pés uniformes, duas roupas e personagem inteira ao lado do balcão. Portrait será derivado da âncora; dimensões finais ainda não entregues. Correções dos letreiros de trânsito foram encaminhadas pelo produtor ao coordenador para atribuição separada e continuam pendentes.
+
+Proposta visual recebida em `msg_5ce37749c1d6`: adulta de cabelo bob castanho-avermelhado, óculos retangulares verde-escuros e pele oliva clara. Preparo: camisa utilitária teal, camiseta creme, calça carvão e sapato baixo ferrugem. Sessão: blusa ameixa, calça clara e sapato baixo. Canvas alvo 1024×1536, pés em y1480; bounds reais serão medidos pelo produtor antes de ajustar os transforms. `celina_portrait.png` derivado da âncora. Esta é uma proposta de produção, ainda sem inspeção ou aceite das imagens finais.
+
+Entrega integrada em 12/11 às 15h55: seis PNGs 1024×1536, pés reais y1514/preparo e y1511/sessão, portrait 1254². Todos vistos individualmente e em composição SDK. Seis poses passam limpeza; save/load restaurou conferir no foyer. Cinema passou 39 casos/87 assertions, incluindo formatos originais e rollback. Evidências vida9 preservadas; letreiros URBANO tarde/noite recebidos e vistos.

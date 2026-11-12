@@ -141,14 +141,14 @@ label im_saude_s5_observar_ambulatorio:
     "{i}Um senhor se levanta e vai até o balcão.{/i}"
     "Paciente" "Eu cheguei antes daquela moça. Por que ela vai entrar primeiro?"
     $ npc_encontro_registrar("saude_npc_recepcao")
-    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at left_zoom
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "Ela está grávida, senhor. Gestante entra antes. Está escrito aqui, ó."
     "{i}Sônia, a recepcionista, vira o cartão para ele ler. Ele resmunga, mas volta para a cadeira.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Esse cartão já evitou muita briga. E muita injustiça também."
     "{i}Você pergunta por que a recaída vem antes da primeira consulta.{/i}"
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "Quem recaiu esta semana está por um fio. Se esperar duas horas na cadeira, vai embora e não volta."
     doutora_2 "Quem veio pela primeira vez ainda tem a coragem do primeiro dia. Aguenta esperar um pouco."
     "{i}Na meia hora seguinte, você conta seis pacientes chamados, todos na ordem do cartão.{/i}"
@@ -162,7 +162,7 @@ label im_saude_s5_observar_ambulatorio:
     doutora_2 "Isso. Se o sistema ignorar o cartão, a Sônia imprime outra lista e ignora o sistema."
     "{i}Você lembra do plano da manhã: duas vagas na primeira entrega, e o critério veio antes da vontade de cada um. Aqui é igual, só que com gente esperando na cadeira.{/i}"
     hide doutora_2
-    show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at left_zoom
+    show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "O cartão precisa continuar valendo quando eu saio. Se forem pôr na tela, lembrem disso."
     hide saude_npc_recepcao
     with dissolve

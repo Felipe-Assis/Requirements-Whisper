@@ -31,7 +31,7 @@ label co_08_casa_sem2:
     $ advance_minutes(20)
 
     play sound "audio/effects/cell_vibration.ogg"
-    show co_dev portrait at left_zoom
+    show co_dev portrait at retrato_remoto
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada, com uma plaquinha embaixo: \"Patrimônio tombado\".{/i}"
@@ -47,7 +47,7 @@ label co_08_casa_sem2:
         "Encaminho ao [NOME_CO_LEGADO] pedindo a história completa.":
             $ add_friendship_point("co_legado", 1)
             hide co_dev
-            show co_legado portrait at left_zoom
+            show co_legado portrait at retrato_remoto
             with dissolve
             "{i}Dez minutos depois, chega uma mensagem do [NOME_CO_LEGADO]. É longa.{/i}"
             co_legado "(mensagem) Era sexta, 2010, onze da noite. O prazo do SLA estava contando o Carnaval como dia útil e a diretoria queria o relatório na segunda."

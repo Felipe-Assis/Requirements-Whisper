@@ -114,7 +114,7 @@ label st_09_historias:
     $ advance_minutes(25)
 
     play sound "audio/effects/cell_vibration.ogg"
-    show st_estudante portrait at center_zoom
+    show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, ficou bonito! Mas tipo assim: e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus."
     hide st_estudante
@@ -173,7 +173,7 @@ label st_09_historias:
     "{i}Tainá manda os dois critérios para a Bia. A resposta chega em poucos minutos.{/i}"
 
     play sound "audio/effects/cell_vibration.ogg"
-    show st_estudante portrait at center_zoom
+    show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) É isso. Cem, tira vinte, fica oitenta. E se eu desistir, fica tudo como estava. Pode fazer!"
     hide st_estudante

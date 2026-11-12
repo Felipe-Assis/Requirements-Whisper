@@ -1,5 +1,8 @@
 label favor_historia_mostra(etapa="preparar"):
     $ set_available("all")
+    if etapa in ("evento", "continuidade"):
+        scene bg mostra_auditorio
+    show screen informacoes_mostra(etapa)
     $ favor_historia_pessoa("helena", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}Uma caixa de bases de papelão não cabe embaixo da mesa. [NOME_FAVOR_HELENA] tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
@@ -10,6 +13,8 @@ label favor_historia_mostra(etapa="preparar"):
         call favor_historia_convite("mostra")
         if not _return:
             favor_helena "Está bem. Se passar por lá, não vou te puxar para o palco."
+            $ renpy.hide("mostra_cartoes")
+            hide screen informacoes_mostra
             return False
         menu (tipo="conversa"):
             "Apresentar uma tentativa com o exemplo da optativa":
@@ -21,6 +26,8 @@ label favor_historia_mostra(etapa="preparar"):
         call screen favor_folha(_("Os três cartões"), [(_("Problema"), _("As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.")), (_("Tentativa"), _("Etiquetas no suporte indicam o que pode ser retirado.")), (_("Resultado observado"), _("Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada."))], [("problema", _("Começar pelo problema"), _("Problema → etiquetas → duas retiradas; devolução em aberto.")), ("tentativa", _("Começar pelas etiquetas"), _("Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.")), ("resultado", _("Começar pelo resultado"), _("Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta."))], origem=_("Exemplo ficcional da optativa · montagem local"), imagem=favor_historia_asset("cartoes_mostra"))
         if _return is False:
             favor_helena "Deixo os cartões separados. Ainda não vou chamar isso de ensaio pronto."
+            $ renpy.hide("mostra_cartoes")
+            hide screen informacoes_mostra
             return False
         $ favor_escolher("mostra", "ordem", _return)
         if _return == "problema":
@@ -41,15 +48,20 @@ label favor_historia_mostra(etapa="preparar"):
         favor_helena "Sem resposta, continua coletivo. Agora conseguimos ler o começo de longe."
         $ favor_retornar("mostra", "preparar")
     elif etapa == "evento":
+        $ mostra_cartoes_mostrar(corrigido=False)
         "{i}A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.{/i}"
         "Pessoa no fundo" "Isso é uma seta ou sujeira?"
         favor_helena "Ainda temos os cartões. Não vamos gastar seus três minutos discutindo com a persiana."
         "{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de apresentar.{/i}"
+        $ mostra_cartoes_mostrar()
         call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))
         if _return is False:
             favor_helena "Posso segurar seu lugar enquanto você decide. Não vou anunciar que você apresentou."
+            $ renpy.hide("mostra_cartoes")
+            hide screen informacoes_mostra
             return False
         $ favor_escolher("mostra", "formato", _return)
+        $ mostra_cartoes_mostrar()
         if _return == "mesa":
             "{i}Você chama o público para perto. Duas pessoas ficam no fundo; você separa os cartões ampliados para elas.{/i}"
             "Visitante" "E se eu devolver em outra sala?"
@@ -90,6 +102,7 @@ label favor_historia_mostra(etapa="preparar"):
         call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))
         $ favor_retornar("mostra", "retorno")
     elif etapa == "continuidade":
+        $ mostra_cartoes_mostrar()
         favor_helena "Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra."
         "{i}Helena confirma a mesa reservada. Vocês reaproveitam a ordem escolhida, sem mudar a pergunta em aberto por um resultado inventado.{/i}"
         menu (tipo="conversa"):
@@ -101,4 +114,6 @@ label favor_historia_mostra(etapa="preparar"):
         $ favor_retornar("mostra", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
+    $ renpy.hide("mostra_cartoes")
+    hide screen informacoes_mostra
     return True

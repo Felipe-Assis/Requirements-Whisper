@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-12",
+  "task": "task_ec533b91f034",
+  "status": "Duas CGs estáveis, inspecionadas nativamente e em prévia fit-cover1920x1080",
+  "outputs": [
+    {
+      "id": "j2_cafe",
+      "refs": [
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/cafe_esquina_chuva.png"
+      ],
+      "prompt": "LOCAL BACKGROUND CONTINUITY EDIT ONLY to image1, return same1672x941 cinematic frame. Image1 is locked approved CG: preserve Joice EXACTLY unchanged, black long curls, face/eyes/expression/skin/proportions, mustard halter jumpsuit, heart necklace/earrings/belt, folded hands/red nails, chair/pose. Preserve her existing SINGLE window reflection exactly, do NOT add any other reflection/person duplicate. Preserve round table placement/wood, white sugar pot, steaming white coffee cup/saucer, rain/window/street, lighting/exposure/composition. Do not restyle or redraw main character. ONLY change far LEFT cafe background to match image2: populate existing glass display top shelf with small pão-de-queijo buns and croissants, lower with three carrot-cake slices on white plates; add cream cups/saucers on lower wood wall shelf and two glass coffee/tea jars plus small framed coffee-branch botanical picture on upper shelf between existing plants. Milk pitcher/folded towels beside machine where space allows. Add SAME discreet middle-aged dark-skinned man short salt-pepper hair gray shirt dark-green apron polishing cup BEHIND far-left counter, partially occluded by espresso machine, small scale as image2, head below lower shelf, no extra reflection, no other people. Only if visible behind counter without changing geometry. Keep exact cabinet/display/door geometry, do not widen room or move anything. Image2 provides props/attendant identity only, NOT camera or lighting. Joice and her table/reflection are immutable foreground. No logos/text/new foreground props.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-7a292ab0-f714-4187-960d-60186a7b706a.png",
+      "qa": "Aprovada visualmente: Joice/cabelo/gesto/roupa/reflexo e objetos preservados; serviço/decoração localizados no fundo esquerdo, sem novo reflexo.",
+      "path": "game/images/cgs/j2_cafe.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png"
+    },
+    {
+      "id": "j2_cafe_noite",
+      "refs": [
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/cafe_esquina_chuva_noite.png",
+        "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-7a292ab0-f714-4187-960d-60186a7b706a.png"
+      ],
+      "prompt": "LOCAL BACKGROUND CONTINUITY EDIT ONLY to image1, return same1672x941 cinematic frame. Image1 is locked approved CG: preserve Joice EXACTLY unchanged, black long curls, face/eyes/expression/skin/proportions, mustard halter jumpsuit, heart necklace/earrings/belt, folded hands/red nails, chair/pose. Preserve her existing SINGLE window reflection exactly, do NOT add any other reflection/person duplicate. Preserve round table placement/wood, white sugar pot, steaming white coffee cup/saucer, rain/window/street, lighting/exposure/composition. Do not restyle or redraw main character. ONLY change far LEFT cafe background to match image2: populate existing glass display top shelf with small pão-de-queijo buns and croissants, lower with three carrot-cake slices on white plates; add cream cups/saucers on lower wood wall shelf and two glass coffee/tea jars plus small framed coffee-branch botanical picture on upper shelf between existing plants. Milk pitcher/folded towels beside machine where space allows. Add SAME discreet middle-aged dark-skinned man short salt-pepper hair gray shirt dark-green apron polishing cup BEHIND far-left counter, partially occluded by espresso machine, small scale as image2, head below lower shelf, no extra reflection, no other people. Only if visible behind counter without changing geometry. Keep exact cabinet/display/door geometry, do not widen room or move anything. Image2 provides props/attendant identity only, NOT camera or lighting. Joice and her table/reflection are immutable foreground. No logos/text/new foreground props. IMPORTANT image1 now is approved NIGHT original, preserve that exact night exposure/window street light and rain, not day. Image2 is matching night BG. Image3 is completed daytime CG ONLY for precise placement of new background items and attendant; do NOT copy its daylight or change Joice. Keep native1672x941, new details exclusively far-left cafe area.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-5a269f15-30b8-41f8-a0ea-484f02b15a51.png",
+      "qa": "Noturna aprovada visualmente: mesma Joice/roupa/gesto/reflexo, exterior noturno chuvoso, adições localizadas fundo esquerdo.",
+      "path": "game/images/cgs/j2_cafe_noite.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-7a292ab0-f714-4187-960d-60186a7b706a.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "290728E20A0C2C1BED0406B4F73075467319B3EC3CDC417FBCF7804C04B7F0EC"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "D92A0B857F6DC502B9368B914107C7BB8EDE75AFBC782EBE366B5D7DA2BED916"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/cafe_esquina_chuva.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "B5BBB571CE36E16435D5523FBC908DC7EBA163C3EB6AA588DA847E1769B16FAE"
+    },
+    {
+      "path": "game/images/cgs/j2_cafe.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "290728E20A0C2C1BED0406B4F73075467319B3EC3CDC417FBCF7804C04B7F0EC"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "D92A0B857F6DC502B9368B914107C7BB8EDE75AFBC782EBE366B5D7DA2BED916"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-5a269f15-30b8-41f8-a0ea-484f02b15a51.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "F17595742558286619ADF234E8FBC048447F7732C4B5917B1CADED8E33D994B0"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "930E39C4A683FEEC2E37572997BFC87E5BF137F8CA84B13E063F3EF8BDC5BBAA"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/cafe_esquina_chuva_noite.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7218183D56E7C3FAB069710DFC35A60DBE09F1CC5AF8C7547374F23F9BF3DA88"
+    },
+    {
+      "path": "game/images/cgs/j2_cafe_noite.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "F17595742558286619ADF234E8FBC048447F7732C4B5917B1CADED8E33D994B0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-continuidade-vida-originais/j2_cafe_noite.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "930E39C4A683FEEC2E37572997BFC87E5BF137F8CA84B13E063F3EF8BDC5BBAA"
+    }
+  ],
+  "qa": {
+    "method": "Dois edits image_gen com CG original e BG final vistos antes; revisão visual de Joice, cabelo preto, expressão, roupa/gesto/proporções, objetos e reflexo. Nenhuma edição nos fundos.",
+    "game_crop": "cg_cobrir em game/data/cgs.rpy usa fit cover. Renderização de inspeção via System.Drawing para1920x1080, escala uniforme e centralização, vista via view_image. Fonte1672x941 resulta em corte vertical total inferior a1px nativo. Arquivos ativos mantêm bytes nativos do gerador.",
+    "findings": "Vitrine/prateleiras/decoração abastecidas e atendente parcialmente oculto à esquerda compatível com câmera; apenas reflexo preexistente de Joice na janela; nenhum reflexo de atendente adicionado.",
+    "limits": "Verificação visual não demonstra igualdade pixel a pixel de personagem após geração. Sem SDK/UI, prévia verifica recorte e enquadramento apenas, não substitui QA de diálogo em jogo."
+  }
+}

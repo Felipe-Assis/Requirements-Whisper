@@ -1,0 +1,108 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.cenarios_ambientes
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + cenarios_ambientes
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=9)
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=9) (1.630 s)
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=15)
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=15) (1.413 s)
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=19)
+[rpytest] [exc]     - fachadas(lugar='predio_projeto', hora=19) (1.610 s)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=9)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=9) (1.529 s)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=15)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=15) (1.708 s)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=19)
+[rpytest] [exc]     - fachadas(lugar='instituto', hora=19) (1.734 s)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=9)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=9) (1.894 s)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=15)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=15) (1.571 s)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=19)
+[rpytest] [exc]     - fachadas(lugar='casarao', hora=19) (1.725 s)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=9)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=9) (1.671 s)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=15)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=15) (1.550 s)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=19)
+[rpytest] [exc]     - fachadas(lugar='torre_vertice', hora=19) (1.546 s)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=9)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=9) (1.373 s)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=15)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=15) (1.679 s)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=19)
+[rpytest] [exc]     - ambientes(local='praia_areia', hora=19) (1.564 s)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=9)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=9) (1.606 s)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=15)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=15) (1.850 s)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=19)
+[rpytest] [exc]     - ambientes(local='biblioteca', hora=19) (1.548 s)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=9)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=9) (1.392 s)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=15)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=15) (1.323 s)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=19)
+[rpytest] [exc]     - ambientes(local='laboratorio', hora=19) (1.535 s)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=9)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=9) (1.305 s)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=15)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=15) (1.186 s)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=19)
+[rpytest] [exc]     - ambientes(local='saude_recepcao', hora=19) (1.102 s)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=9)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=9) (1.346 s)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=15)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=15) (1.419 s)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=19)
+[rpytest] [exc]     - ambientes(local='saude_atendimento', hora=19) (1.084 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (85.418 s [01:25])
+[rpytest]   PASSED  cenarios_ambientes   - (83.705 s [01:23])
+[rpytest]     PASSED  fachadas(lugar='predio_projeto', hora=9) - (1.630 s)
+[rpytest]     PASSED  fachadas(lugar='predio_projeto', hora=15) - (1.413 s)
+[rpytest]     PASSED  fachadas(lugar='predio_projeto', hora=19) - (1.610 s)
+[rpytest]     PASSED  fachadas(lugar='instituto', hora=9) - (1.529 s)
+[rpytest]     PASSED  fachadas(lugar='instituto', hora=15) - (1.708 s)
+[rpytest]     PASSED  fachadas(lugar='instituto', hora=19) - (1.734 s)
+[rpytest]     PASSED  fachadas(lugar='casarao', hora=9) - (1.894 s)
+[rpytest]     PASSED  fachadas(lugar='casarao', hora=15) - (1.571 s)
+[rpytest]     PASSED  fachadas(lugar='casarao', hora=19) - (1.725 s)
+[rpytest]     PASSED  fachadas(lugar='torre_vertice', hora=9) - (1.671 s)
+[rpytest]     PASSED  fachadas(lugar='torre_vertice', hora=15) - (1.550 s)
+[rpytest]     PASSED  fachadas(lugar='torre_vertice', hora=19) - (1.546 s)
+[rpytest]     PASSED  ambientes(local='praia_areia', hora=9) - (1.373 s)
+[rpytest]     PASSED  ambientes(local='praia_areia', hora=15) - (1.679 s)
+[rpytest]     PASSED  ambientes(local='praia_areia', hora=19) - (1.564 s)
+[rpytest]     PASSED  ambientes(local='biblioteca', hora=9) - (1.606 s)
+[rpytest]     PASSED  ambientes(local='biblioteca', hora=15) - (1.850 s)
+[rpytest]     PASSED  ambientes(local='biblioteca', hora=19) - (1.548 s)
+[rpytest]     PASSED  ambientes(local='laboratorio', hora=9) - (1.392 s)
+[rpytest]     PASSED  ambientes(local='laboratorio', hora=15) - (1.323 s)
+[rpytest]     PASSED  ambientes(local='laboratorio', hora=19) - (1.535 s)
+[rpytest]     PASSED  ambientes(local='saude_recepcao', hora=9) - (1.305 s)
+[rpytest]     PASSED  ambientes(local='saude_recepcao', hora=15) - (1.186 s)
+[rpytest]     PASSED  ambientes(local='saude_recepcao', hora=19) - (1.102 s)
+[rpytest]     PASSED  ambientes(local='saude_atendimento', hora=9) - (1.346 s)
+[rpytest]     PASSED  ambientes(local='saude_atendimento', hora=15) - (1.419 s)
+[rpytest]     PASSED  ambientes(local='saude_atendimento', hora=19) - (1.084 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:    82 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |    80 skipped |     0 not run
+[rpytest] Test cases :  1376 |    27 passed |     0 xfailed |     0 failed |     0 xpassed |  1349 skipped |     0 not run
+[rpytest] Test hooks :    28 |    28 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 85.424 s [01:25]
+[rpytest] Status: PASSED 
+

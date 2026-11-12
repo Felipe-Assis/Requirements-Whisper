@@ -1,0 +1,619 @@
+{
+  "status": "Supersedido pelo fechamento-documental-final.json; pronto para consolidação, commit pendente",
+  "files": [
+    {
+      "path": "tools/build_background_content_audit.py",
+      "sha256_final": "8e541d75eefa6c8ed3851de58b68dd4cce8ccf89dd5045ab9ad39cf7fad0ac8b",
+      "review_before_stage": true
+    },
+    {
+      "path": "tools/build_favores_producao.py",
+      "sha256_final": "3db528862e264b8a52b6cf92154fffd23858c1e9482056446d135ee75723a6dd",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte.html",
+      "sha256_final": "ea28a05e002ea1724f05b2663c096d1c32e935c38a6c4bf88e3092c1e0b9bfee",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte-data.js",
+      "sha256_final": "2e2e211791dcf53a33f01f88f7d0fa7f72b2de3589182cc02805eecca8c917ad",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/fundos-conteudo-auditoria.html",
+      "sha256_final": "a2f6b0fe5ce6cdc06dffa937186b9b4b28ecba89455aae071093539fadb4a0cc",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/integral.html",
+      "sha256_final": "f48b7cdf57fa5f2563682b9852d2f825ac0cca9d0b22073e33406169b2427ebb",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/sidequests.html",
+      "sha256_final": "32232f82cecc6d3cab4a4cebdca5bc67a7072e4101f50de02d6502ea2fc0b770",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/sidequests.js",
+      "sha256_final": "db16fbcbf080a21b50a5435be209665ddd88c9fbe1d799c673f772c3d5f36939",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/favores-producao.json",
+      "sha256_final": "143614f2ae00e2b11530bbcbcd369acfb2c50a6ca9ca506da9d54cf8bc8b93b1",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/plans/2026-11-12-producao-cenarios.md",
+      "sha256_final": "31d5f2272b264c2e065d58a267eb0107723cae0d0729c4d6136d39d6e14c12e6",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/atelie-pontes-vida-comparacao.jpg",
+      "sha256_final": "f6b79cc667493fbbd02fce5d2d2e6c604001fc344309162a26fcbc7368c2a343",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/celina-revisao.jpg",
+      "sha256_final": "4701adab820e55a6f9f454a5a7ae7df32da2ddfb1256d817b68255740d98c8de",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-desktop.png",
+      "sha256_final": "c424d4cb87b391af06ffbd03de7110feb143496c7194b616da8bbc04805ee51a",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-mobile.png",
+      "sha256_final": "b9f8f9c9afd0b6dad184efbd74b9afee5c04515294b312d5a3693ad38af47910",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/inventario.json",
+      "sha256_final": "40217d6a9726c36ca6d1410cc4245f19651af80e6e57188dcad057f6efed849f",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/j2-continuidade-comparacao.jpg",
+      "sha256_final": "9ab1ba5d40ba7da3b210c0f00097143df3ffd69b6ed37c2b2d4cdc090a581220",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/novos-snapshot-01.jpg",
+      "sha256_final": "9d95fd5fdfc57fd3e69332a817868b8f0c04ffe5d536cda764958ec28897d136",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-01.jpg",
+      "sha256_final": "389103edf24b32433507c3675d008e36137fc4167a878de0bae3a9827fdce8b4",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-02.jpg",
+      "sha256_final": "e147fa551f4551006e31747b20b5420de006edec817b114ea65a6cb9b45dc9bd",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-03.jpg",
+      "sha256_final": "21b3b426cdd06d6beb188ea4ca9c2c83169160eebcfd8411415a6d57e7b20568",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/qa-vida9-11-amostras.jpg",
+      "sha256_final": "29f12b2421dcf0b47cd14867230c973ec2fac555e5c69f940ee424c695d280a9",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reconciliacao-celina-html.png",
+      "sha256_final": "c04e00cd6ab89d90047d5a35cc4f0499e5fca38ebdf918cbaec6c750513fa9d4",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reinspecao-01.jpg",
+      "sha256_final": "1fe51fb6bbac72681bb0df762a942d968d8ae8711c5029570426301e303310da",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/relatorio.md",
+      "sha256_final": "984d82dc45a5ccdab841c0bc16c4a098201e67bdec5304de9049feeb3b8719b2",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-01.jpg",
+      "sha256_final": "701bc33fd4148faffcd49e34b5dd79a861d18e9a66331d7bd4e0e17e3ca23525",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-02.jpg",
+      "sha256_final": "dcd274c7f9c833acd631e9a00de7da7cb89801353c782beff577b22d25802bb0",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-03.jpg",
+      "sha256_final": "aa4e8009484c4e3dba9e2189b5a8403dd4dd45511ee7318157a6874032233dbe",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-04.jpg",
+      "sha256_final": "629f89307a3421dde00adb5b6cf97482fc48fa1cc96838a1e0145486097fe7a8",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-05.jpg",
+      "sha256_final": "43358a467798c39183b0dbee7d285e4458881ef34af5373de8f631589845ad24",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-06.jpg",
+      "sha256_final": "9f2267877f79f2594220bea37bc6e1576b2c0de39987d82fc3d5588710fabedc",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-07.jpg",
+      "sha256_final": "a9ce9c6fea328f0340949fd7f653f0aedf9b70e12aa41b23a01480eedd1c9535",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-08.jpg",
+      "sha256_final": "f56cc572d8f16bc240e9aceca6a5b0bf8bb19ffdeec94da714547841bfd56c23",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-09.jpg",
+      "sha256_final": "44430c8fe2b30a442998f806e61476a90dab20a2ab0eb7939eab0b701dedd9a1",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-10.jpg",
+      "sha256_final": "2ce78a5933e0bac0d57932262839938f7ba08165f1b63a432cde2bae23f536c0",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-11.jpg",
+      "sha256_final": "e8115ae3aa350972e161f98f7a2548a75261f8ea07915aa4c45690b8e40c2eb5",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-12.jpg",
+      "sha256_final": "259f08ae4a27cf18fb60cad2f4c4dacf3fd93659e5a26854ca96d076b78ab58c",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-originais.jpg",
+      "sha256_final": "1be46feb4d0735b5614575add4f64cbe05fd20da571e60a4322fa47309ac23fb",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-revisao.jpg",
+      "sha256_final": "5487ec926f156d395e95ba24691715439d96f626ceccfcbe4fe40d97ce53cd60",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-1.jpg",
+      "sha256_final": "9068bf606fcb1376e037ca592bfd61fa5e0b556c3463b0729f2d6db73a0b456e",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-2.jpg",
+      "sha256_final": "b3315acc51bcb789be2f8f35511cbcbf79f10511782073458a20017f5305345a",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-3.jpg",
+      "sha256_final": "763134ef6a09159454771e2da0cbd9b0f66265606eacd705e74ec2ceeb21891d",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-4.jpg",
+      "sha256_final": "d44a895478302df2c7f354862b1225d526f8a0427a7b13871362fce15aac8709",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-1.jpg",
+      "sha256_final": "938c65b099a6c8915a9f70979aaac8834838085527df15df02ff69943fbf7ff6",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-2.jpg",
+      "sha256_final": "6075ea5f7e67b222f0988aea79f95425446e0d1ae68c5745495a0591e2c8368a",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-1.jpg",
+      "sha256_final": "bbcc95b5cb97a3f23cdd6bee8efaf46124ef78726be95810415d0c11850d4042",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-2.jpg",
+      "sha256_final": "8576dba180e935dace0db651cd1b302bbc56be739eb0231b4cc4ce0e75ae75d6",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.json",
+      "sha256_final": "ba4c5d12592b011d16e20084087590b7a8117eedcf2590540288573be3c75527",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.md",
+      "sha256_final": "202883c645106539e1fe642766af39e43d136ec663a178af4fa9f0b0437ab391",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-estados-cozinhas-cafes.json",
+      "sha256_final": "045788db5a91c84caa68da5798af6c753fd9f0e4df74a16677fccbf99689137d",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida9-11.json",
+      "sha256_final": "3f9799bb558fb3adb5fbde48ac53674027c30485ec329a5dcd8ea3fe524e83bb",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/diagnostico-bad-request.md",
+      "sha256_final": "6dc896bb05dc2456a170209a0d29a3003b4390ae5d0e4a13c9b935d784831899",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/catalogo/cenarios-direcao-arte.css",
+      "sha256_final": "834648af5de855302b8290b7db00848cb73b24f8b7dc17071bad89687a80371a",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida12.json",
+      "sha256_final": "10334fd9628378f92275d6fcc89def41ac3c4d6e8f9db83ed01640e051a47da5",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida14.json",
+      "sha256_final": "ac360efd8676bb9f1df2753e15901ac02657db5554685103ab77cd1ba214a6ff",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.json",
+      "sha256_final": "fed86c260f01c0d51cd77021d8ec427223779fa093fc71668abcc4b6edfe649c",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.md",
+      "sha256_final": "e4be9a79cf9f6bc08c3c555d33632dfb3a4b68fbafe680e1f4a4e315b8c6140e",
+      "review_before_stage": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/preparacao-freeze-documental.md",
+      "sha256_final": "a7d48e63faa185f4525e3cdb6a80c8b9736ad23f7a989b1b992c0aa9d8c611af",
+      "review_before_stage": true
+    }
+  ],
+  "excluded": "Não incluir game/, áudio, originais/manifests dos produtores, capturas do integrador ou integral-data.js como ownership deste worker; arquivos compartilhados exigem revisão do diff pelo coordenador.",
+  "self_path": "docs/arte/producao-cenarios-2026-11-12/preparacao-freeze-documental.json",
+  "self_hash": "Não incluído para evitar autorreferência; este JSON também integra a lista seletiva",
+  "verification": {
+    "final_report": "fechamento-documental-final.md",
+    "deterministic": true
+  },
+  "historical_snapshot": {
+    "status": "Snapshot documental final conferido após vida14; aceite global e commit com coordenador",
+    "files": [
+      {
+        "path": "tools/build_background_content_audit.py",
+        "sha256_final": "ed27513b71ac43fd44ab1355c95acab41cfad1f21131f2b14b3bcf05111eb27d",
+        "review_before_stage": true
+      },
+      {
+        "path": "tools/build_favores_producao.py",
+        "sha256_final": "3db528862e264b8a52b6cf92154fffd23858c1e9482056446d135ee75723a6dd",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/cenarios-direcao-arte.html",
+        "sha256_final": "ad5b51f4b96fc5a38a58cd576a68a43f25bc84e32292b0bb08cddd401bebbffd",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/cenarios-direcao-arte-data.js",
+        "sha256_final": "6c64a1eec2ed04f5710fe17d826898b6bca36afaa6841c43354d872df1f61ec7",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/fundos-conteudo-auditoria.html",
+        "sha256_final": "51bdce68a152525f95191086467f1ecba7a09346b70c4a91a79a8f1c35cfebc3",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/integral.html",
+        "sha256_final": "148bd99e9b856c43e997c5aecb7aa927c4bd3ebc0f0fec466ec419dc01c80f2f",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/sidequests.html",
+        "sha256_final": "ab38066268c22d91c693dad294c62f60c751cbcc029ebad3ee18d4cd03e63337",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/sidequests.js",
+        "sha256_final": "da9a0044e296d5332d448be6881389f9173c21c9e3ae1ecf11dc591b4a42979a",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/favores-producao.json",
+        "sha256_final": "af939a615c8776ba33827c32c7e14b38f73cab17e2b9b5a7b9f66d699715c0da",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/plans/2026-11-12-producao-cenarios.md",
+        "sha256_final": "5941ca299c7fa30d2906003b2945fb3743ffea69b8f5deb4c99eb814e54ef84c",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/atelie-pontes-vida-comparacao.jpg",
+        "sha256_final": "f6b79cc667493fbbd02fce5d2d2e6c604001fc344309162a26fcbc7368c2a343",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/celina-revisao.jpg",
+        "sha256_final": "4701adab820e55a6f9f454a5a7ae7df32da2ddfb1256d817b68255740d98c8de",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-desktop.png",
+        "sha256_final": "c424d4cb87b391af06ffbd03de7110feb143496c7194b616da8bbc04805ee51a",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/html-mobile.png",
+        "sha256_final": "b9f8f9c9afd0b6dad184efbd74b9afee5c04515294b312d5a3693ad38af47910",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/inventario.json",
+        "sha256_final": "af9852352845d88c84fa7b913f30ae85be31d47079e27e1bab0b7a9c1dfccf47",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/j2-continuidade-comparacao.jpg",
+        "sha256_final": "9ab1ba5d40ba7da3b210c0f00097143df3ffd69b6ed37c2b2d4cdc090a581220",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/novos-snapshot-01.jpg",
+        "sha256_final": "9d95fd5fdfc57fd3e69332a817868b8f0c04ffe5d536cda764958ec28897d136",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-01.jpg",
+        "sha256_final": "389103edf24b32433507c3675d008e36137fc4167a878de0bae3a9827fdce8b4",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-02.jpg",
+        "sha256_final": "e147fa551f4551006e31747b20b5420de006edec817b114ea65a6cb9b45dc9bd",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/original-03.jpg",
+        "sha256_final": "21b3b426cdd06d6beb188ea4ca9c2c83169160eebcfd8411415a6d57e7b20568",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/qa-vida9-11-amostras.jpg",
+        "sha256_final": "29f12b2421dcf0b47cd14867230c973ec2fac555e5c69f940ee424c695d280a9",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reconciliacao-celina-html.png",
+        "sha256_final": "c04e00cd6ab89d90047d5a35cc4f0499e5fca38ebdf918cbaec6c750513fa9d4",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/reinspecao-01.jpg",
+        "sha256_final": "1fe51fb6bbac72681bb0df762a942d968d8ae8711c5029570426301e303310da",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/relatorio.md",
+        "sha256_final": "984d82dc45a5ccdab841c0bc16c4a098201e67bdec5304de9049feeb3b8719b2",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-01.jpg",
+        "sha256_final": "701bc33fd4148faffcd49e34b5dd79a861d18e9a66331d7bd4e0e17e3ca23525",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-02.jpg",
+        "sha256_final": "dcd274c7f9c833acd631e9a00de7da7cb89801353c782beff577b22d25802bb0",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-03.jpg",
+        "sha256_final": "aa4e8009484c4e3dba9e2189b5a8403dd4dd45511ee7318157a6874032233dbe",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-04.jpg",
+        "sha256_final": "629f89307a3421dde00adb5b6cf97482fc48fa1cc96838a1e0145486097fe7a8",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-05.jpg",
+        "sha256_final": "43358a467798c39183b0dbee7d285e4458881ef34af5373de8f631589845ad24",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-06.jpg",
+        "sha256_final": "9f2267877f79f2594220bea37bc6e1576b2c0de39987d82fc3d5588710fabedc",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-07.jpg",
+        "sha256_final": "a9ce9c6fea328f0340949fd7f653f0aedf9b70e12aa41b23a01480eedd1c9535",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-08.jpg",
+        "sha256_final": "f56cc572d8f16bc240e9aceca6a5b0bf8bb19ffdeec94da714547841bfd56c23",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-09.jpg",
+        "sha256_final": "44430c8fe2b30a442998f806e61476a90dab20a2ab0eb7939eab0b701dedd9a1",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-10.jpg",
+        "sha256_final": "2ce78a5933e0bac0d57932262839938f7ba08165f1b63a432cde2bae23f536c0",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-11.jpg",
+        "sha256_final": "e8115ae3aa350972e161f98f7a2548a75261f8ea07915aa4c45690b8e40c2eb5",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/sheet-12.jpg",
+        "sha256_final": "259f08ae4a27cf18fb60cad2f4c4dacf3fd93659e5a26854ca96d076b78ab58c",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-originais.jpg",
+        "sha256_final": "1be46feb4d0735b5614575add4f64cbe05fd20da571e60a4322fa47309ac23fb",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/transito-lab-farol-revisao.jpg",
+        "sha256_final": "5487ec926f156d395e95ba24691715439d96f626ceccfcbe4fe40d97ce53cd60",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-1.jpg",
+        "sha256_final": "9068bf606fcb1376e037ca592bfd61fa5e0b556c3463b0729f2d6db73a0b456e",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-2.jpg",
+        "sha256_final": "b3315acc51bcb789be2f8f35511cbcbf79f10511782073458a20017f5305345a",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-3.jpg",
+        "sha256_final": "763134ef6a09159454771e2da0cbd9b0f66265606eacd705e74ec2ceeb21891d",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-cozinhas-cafes-4.jpg",
+        "sha256_final": "d44a895478302df2c7f354862b1225d526f8a0427a7b13871362fce15aac8709",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-1.jpg",
+        "sha256_final": "938c65b099a6c8915a9f70979aaac8834838085527df15df02ff69943fbf7ff6",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-pontes-feira-2.jpg",
+        "sha256_final": "6075ea5f7e67b222f0988aea79f95425446e0d1ae68c5745495a0591e2c8368a",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-1.jpg",
+        "sha256_final": "bbcc95b5cb97a3f23cdd6bee8efaf46124ef78726be95810415d0c11850d4042",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/auditoria-conteudo-fundos-2026-11-12/vida-refeitorios-2.jpg",
+        "sha256_final": "8576dba180e935dace0db651cd1b302bbc56be739eb0231b4cc4ce0e75ae75d6",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.json",
+        "sha256_final": "ba4c5d12592b011d16e20084087590b7a8117eedcf2590540288573be3c75527",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/matriz-24-fichas.md",
+        "sha256_final": "202883c645106539e1fe642766af39e43d136ec663a178af4fa9f0b0437ab391",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/matriz-estados-cozinhas-cafes.json",
+        "sha256_final": "045788db5a91c84caa68da5798af6c753fd9f0e4df74a16677fccbf99689137d",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida9-11.json",
+        "sha256_final": "3f9799bb558fb3adb5fbde48ac53674027c30485ec329a5dcd8ea3fe524e83bb",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/diagnostico-bad-request.md",
+        "sha256_final": "6dc896bb05dc2456a170209a0d29a3003b4390ae5d0e4a13c9b935d784831899",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/catalogo/cenarios-direcao-arte.css",
+        "sha256_final": "834648af5de855302b8290b7db00848cb73b24f8b7dc17071bad89687a80371a",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida12.json",
+        "sha256_final": "10334fd9628378f92275d6fcc89def41ac3c4d6e8f9db83ed01640e051a47da5",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/reconciliacao-qa-vida14.json",
+        "sha256_final": "ac360efd8676bb9f1df2753e15901ac02657db5554685103ab77cd1ba214a6ff",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.json",
+        "sha256_final": "fcbe3611e846db4540bd39a9ba14bd079af05a1a06e2d70e606a5ae8b9200c29",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/matriz-67-familias-atual.md",
+        "sha256_final": "d470a16a7fd87cdf51d679859917aab20a97ff49e631b7b809812b3bb23d6a21",
+        "review_before_stage": true
+      },
+      {
+        "path": "docs/arte/producao-cenarios-2026-11-12/preparacao-freeze-documental.md",
+        "sha256_final": "88937f7924dd370386bf0e56960a56ea37bf71712934677af52437991a9842d5",
+        "review_before_stage": true
+      }
+    ],
+    "verification": {
+      "links": {
+        "cenarios-direcao-arte.html": {
+          "references": 159,
+          "missing": []
+        },
+        "integral.html": {
+          "references": 525,
+          "missing": []
+        },
+        "sidequests.html": {
+          "references": 261,
+          "missing": []
+        },
+        "fundos-conteudo-auditoria.html": {
+          "references": 2212,
+          "missing": []
+        }
+      },
+      "deterministic_outputs": {
+        "docs/catalogo/fundos-conteudo-auditoria.html": "51bdce68a152525f95191086467f1ecba7a09346b70c4a91a79a8f1c35cfebc3",
+        "docs/arte/favores-producao.json": "af939a615c8776ba33827c32c7e14b38f73cab17e2b9b5a7b9f66d699715c0da",
+        "docs/catalogo/sidequests.js": "da9a0044e296d5332d448be6881389f9173c21c9e3ae1ecf11dc591b4a42979a"
+      },
+      "browser": "4 páginas sem erros de console ou src quebrado; desktop e celular390px inspecionados; overflow histórico corrigido",
+      "scope": "Sem SDK/runtime/arte/áudio; sem campanha/web/áudio final",
+      "gallery_historical_hash_differences": [],
+      "gallery_current_hashes_verified": 98,
+      "historical_versions_preserved": 27,
+      "own_temporary_screenshots_removed": true,
+      "browser_tab_closed": true
+    }
+  }
+}

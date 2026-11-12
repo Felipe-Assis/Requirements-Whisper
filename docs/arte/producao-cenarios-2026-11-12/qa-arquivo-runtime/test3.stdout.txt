@@ -1,0 +1,133 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.cenarios_novos
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + cenarios_novos
+[rpytest] [exc]     - cruzamento_noite
+[rpytest] [exc]     - cruzamento_noite (0.006 s)
+[rpytest] [exc]     - custo_unico_e_descanso
+[rpytest] [exc]     - custo_unico_e_descanso (0.050 s)
+[rpytest] [exc]     - janelas_e_privacidade
+[rpytest] [exc]     - janelas_e_privacidade (0.006 s)
+[rpytest] [exc]     - nota_convite_save_load
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1312, in execute
+    raise RenpyTestTimeoutError(msg)
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 5.0 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 5.0 seconds.
+File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+  "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 57, in testsuite global
+    testsuite cenarios_novos:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 102, in testsuite cenarios_novos
+    testcase nota_convite_save_load:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 111, in testcase nota_convite_save_load
+    pause until eval laboratorio_observado
+
+====================
+[rpytest] [exc]     - nota_convite_save_load (5.542 s)
+[rpytest] [exc]     - nota_convite_save_load (5.542 s)
+[rpytest] [exc]     - revisita_e_convite
+[rpytest] [exc]     - revisita_e_convite (0.009 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='saude')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='saude') (1.608 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='startup')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='startup') (1.747 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='corporativo')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='corporativo') (1.465 s)
+[rpytest] [exc]     - companhia_combinada_sem_recompensa
+[rpytest] [exc]     - companhia_combinada_sem_recompensa (0.053 s)
+[rpytest] [exc]     - bancada_na_mesma_aula
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 462, in execute
+    self.check_for_timeout(now)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "renpy/test/testexecution.py", line 508, in check_for_timeout
+    raise RenpyTestTimeoutError(f"TestCase timed out after {_test.timeout} seconds.")
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: TestCase timed out after 5.0 seconds.
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\script.rpy", line 9, in script call
+    call rota_startup from _rota_startup
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\story\rota_startup\rota_startup.rpy", line 9, in script call
+    call st_01_chegada from _st_01_chegada
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\story\rota_startup\st_01_chegada.rpy", line 132, in script
+    menu (tipo="conversa"):
+
+During testcase execution:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 57, in testsuite global
+    testsuite cenarios_novos:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 157, in testsuite cenarios_novos
+    testcase bancada_na_mesma_aula:
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\game\tests\cenarios_novos.rpy", line 166, in testcase bancada_na_mesma_aula
+    click "Ir à bancada do laboratório"
+
+====================
+[rpytest] [exc]     - bancada_na_mesma_aula (6.879 s)
+[rpytest] [exc]     - bancada_na_mesma_aula (6.879 s)
+[rpytest] [exc]     - retrato_e_notebook(maior=False)
+[rpytest] [exc]     - retrato_e_notebook(maior=False) (1.706 s)
+[rpytest] [exc]     - retrato_e_notebook(maior=True)
+[rpytest] [exc]     - retrato_e_notebook(maior=True) (1.766 s)
+[rpytest] [exc]     - campus(maior=False)
+[rpytest] [exc]     - campus(maior=False) (1.752 s)
+[rpytest] [exc]     - campus(maior=True)
+[rpytest] [exc]     - campus(maior=True) (1.586 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] FAILED  global               - (47.730 s)
+[rpytest]   FAILED  cenarios_novos       - (45.991 s)
+[rpytest]     PASSED  cruzamento_noite     - (0.006 s)
+[rpytest]     PASSED  custo_unico_e_descanso - (0.050 s)
+[rpytest]     PASSED  janelas_e_privacidade - (0.006 s)
+[rpytest]     FAILED  nota_convite_save_load - (5.542 s)
+[rpytest]     PASSED  revisita_e_convite   - (0.009 s)
+[rpytest]     PASSED  leitura_retorna_sem_custo_duplo(rota='saude') - (1.608 s)
+[rpytest]     PASSED  leitura_retorna_sem_custo_duplo(rota='startup') - (1.747 s)
+[rpytest]     PASSED  leitura_retorna_sem_custo_duplo(rota='corporativo') - (1.465 s)
+[rpytest]     PASSED  companhia_combinada_sem_recompensa - (0.053 s)
+[rpytest]     FAILED  bancada_na_mesma_aula - (6.879 s)
+[rpytest]     PASSED  retrato_e_notebook(maior=False) - (1.706 s)
+[rpytest]     PASSED  retrato_e_notebook(maior=True) - (1.766 s)
+[rpytest]     PASSED  campus(maior=False)  - (1.752 s)
+[rpytest]     PASSED  campus(maior=True)   - (1.586 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:    82 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |    80 skipped |     0 not run
+[rpytest] Test cases :  1376 |    12 passed |     0 xfailed |     2 failed |     0 xpassed |  1362 skipped |     0 not run
+[rpytest] Test hooks :    15 |    15 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    26 |    26 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 47.736 s
+[rpytest] Status: FAILED 
+

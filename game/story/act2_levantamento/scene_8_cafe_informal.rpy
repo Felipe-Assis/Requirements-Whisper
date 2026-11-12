@@ -90,7 +90,7 @@ label scene_8_cafe_informal:
     hide developer_coding
 
     play music music_office_relaxed fadein 1.5
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(7)
     "{i}Com energia renovada pelo café e pela conversa, você volta ao trabalho com novas ideias e a certeza de que não está enfrentando essa jornada sem apoio.{/i}"

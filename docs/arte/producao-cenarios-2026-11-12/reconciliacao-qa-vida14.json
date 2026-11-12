@@ -1,0 +1,31 @@
+{
+  "status": "QA localizado concluído",
+  "scope": "informacoes_cenarios vida14, 41 casos/99 asserções; seis combinações mostra ordem/formato × texto normal/ampliado, entrada/continuidade/saída/save/load/rollback",
+  "lint": "16:29:38 limpo; 6114 falas/366 menus/493 imagens/129 screens",
+  "asset": "game/images/bg/mostra_auditorio.png",
+  "sha256": "6f90a326a163d7268297fd1f67e3cde88788cbd1bd147fdfddd9383eaf3fc784",
+  "captures": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida14-mostra_antes_2.png",
+      "sha256": "c5e1e79b85be8012421cb08af339811a8893bfb4a27ee1f2fb97a4ae70beae8a",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida14-mostra_continuidade_2_maior.png",
+      "sha256": "c0bfc2e0cee60eb13b87bb65f26913ce6f2265946a5448b3e7772d11ff9e9591",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida14-mostra_depois_1_maior.png",
+      "sha256": "b862efafdf26e91b972a7e2c2a3ed11128d079fd004e614b682e0364f86f3a5b",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida14-mostra_leitura_0_maior.png",
+      "sha256": "01ecd328007b72dffcde973a985480cbd07e6ffe3eefb6e3e052fd1701892efb",
+      "visually_reviewed": true
+    }
+  ],
+  "assets_verified_count": 77,
+  "limits": "Quatro capturas selecionadas inspecionadas; não toda captura nem campanha inteira/web. Áudio dummy. Cartões resumidos pequenos; leitura ampliada complementa. Sem prometer resultado da devolução."
+}

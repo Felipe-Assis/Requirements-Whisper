@@ -1,0 +1,147 @@
+{
+  "scope": "Rodada parcial SDK15h44–15h59, ANGLE2 Windows; áudio dummy, não campanha inteira nem web. Conferência documental posterior, sem executar SDK.",
+  "snapshot": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+  "png_snapshot_count": 731,
+  "png_matching": 728,
+  "different": [
+    "game/images/cgs/j2_cafe.png",
+    "game/images/cgs/j2_cafe_noite.png",
+    "game/images/cgs/s4.png"
+  ],
+  "s4_final_sha256": "dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe",
+  "results": {
+    "servicos_celina": [
+      35,
+      39
+    ],
+    "localidades_3rotas": [
+      25,
+      68
+    ],
+    "novos_ambientes": [
+      15,
+      39
+    ],
+    "cinema": [
+      39,
+      87
+    ],
+    "conteudos": [
+      9,
+      28
+    ],
+    "visuais": [
+      13,
+      38
+    ],
+    "salas_capturas": 78,
+    "coworking": [
+      12,
+      24
+    ],
+    "save_cg_rollback": [
+      1,
+      5
+    ],
+    "s4_transicao": [
+      1,
+      2
+    ]
+  },
+  "captures": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida10-tela_demonstracao_tarde.png",
+      "sha256": "fa3c4ab24194de6053173734c1d1d69a0f0090bc159064517403a945c3d47e48"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida10-tela_kanban_manha.png",
+      "sha256": "2c41213d9d9ea6ee60553670283c9279219d679d37e7d74bd4b9a2a91f6b8667"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida11-festa_antes_s4.png",
+      "sha256": "f3ddc246def17595685600a0faf180bf9f7b21ae2b26003a82ae42e634c2322f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida11-festa_depois_s4.png",
+      "sha256": "d0eae74d970aef26afacaff7882984c2111572652acfddfe06bf1550335c3918"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida11-festa_s4.png",
+      "sha256": "c444bc246ee34ce78828c566ba67c523983b7084dccb0fed340ba4ac0fb3e582"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_preparo_acolher.png",
+      "sha256": "f3cf5b145000d631252f70b3db73a2258572a0b0b56f38c60284a55e6c94b50b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_preparo_conferir.png",
+      "sha256": "4ae87116a40fb541a57a21abd0a4a28f734f21eb9ca593021c9b0be200670549"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_preparo_explicar.png",
+      "sha256": "24c18af3fa208d170b2c42b31417e11bd3e7e192e84734ca6fd366231161c82c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_save_restaurado.png",
+      "sha256": "4ae87116a40fb541a57a21abd0a4a28f734f21eb9ca593021c9b0be200670549"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_sessao_acolher.png",
+      "sha256": "7e1111a21ce231ef464777e4516afa4142616bb96fcf4bbf786569689214cde0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_sessao_conferir.png",
+      "sha256": "d5da6796b03b1b1877955995dd676162a920b2397a29dde57a2154447961281a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-celina_sessao_explicar.png",
+      "sha256": "b1021b2bb418dbbd1f84104929c2fc3968b98a3fdff3dbecc50e3d81abeb3071"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-central_atendimento_manha_material.png",
+      "sha256": "ba27a3ec25e44a7c4823a69c856172cc8841442bfe2111b957724f177f45e8aa"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-farol_amostra_atual.png",
+      "sha256": "bf671038ad0ee086381f65fa59b8db7dc91c4e4ce25b9e2ddb632eede15c2d88"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-favor_pontes_sala_janela_conteudo.png",
+      "sha256": "a809168e8bf8620c6c16f10f23e1394833f84984416861a4fab95d762672fadc"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-favor_praca_feira_ocupada_conteudo.png",
+      "sha256": "a07d67b61ad9f0c15e7c3cbadc9da238afc666fb522be2ffd6fbf04e4cb4fea0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-laboratorio_dia_ativo_material.png",
+      "sha256": "cfe9636bca613789fbb377d672625f60f7d6fdac062f4f0144e2eb9dee89fe31"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-laboratorio_noite_ativo_material.png",
+      "sha256": "b40e330c702be4f1abb8dac1f29e14c0cd5f79d5a0fda80855934683d2afdb83"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-servico_bandejao_universitario_tarde_ocupado.png",
+      "sha256": "23da41dad016331131e68475026147560dfa0961ab3d2a4634dcc3c313ba6dc0"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-servico_favor_academia_recepcao_tarde.png",
+      "sha256": "3bc4681ce50ccb8468bb1b4d3e579cb0b1472eec16897a48f592561d3a47f648"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-servico_favor_galeria_balcao.png",
+      "sha256": "e04056ecf6a526d78a105e4d34d4e6ec6e97336dd11b1fcfda5465ff9df15dce"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida9-servico_refeitorio_torre_noite_ocupado.png",
+      "sha256": "ca0f2b62ea15fb1cf25b8da8362a47477dc0bcec1ecdbc073da320fcbb5b3e31"
+    }
+  ],
+  "pending": [
+    "J2/J2noite: arquivos mudaram, entrega e QA de continuidade não reconciliados nesta rodada",
+    "mostra_auditorio: variante mesa/cartões/persiana em produção",
+    "áudio final",
+    "freeze, determinismo documental e commit pelo coordenador"
+  ]
+}

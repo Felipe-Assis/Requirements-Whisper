@@ -10,14 +10,14 @@ label im_corporativo_abertura_1:
     # Tutorial (guia: Valéria). Mostra o fundo do local de partida.
     $ im_mostrar_local({"poi": im_local})
     with dissolve
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "Sexta à tarde a torre fica mais calma. Até as cinco, o tempo é seu."
     co_mentora "Vamos por partes. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Cada ação diz quanto tempo custa."
-    show co_mentora thinking at center_zoom
+    show co_mentora thinking at compasso_posicao(center_zoom)
     co_mentora "Não cabe tudo. Escolher o que fica de fora também é planejamento. Você vai ver isso de novo no projeto."
     co_mentora "A energia aparece embaixo do relógio. Ajudar e estudar cansam. Descansar recupera."
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     co_mentora "Se você observar alguém usando o sistema de verdade, pode sair com uma pista. Ela volta numa conversa mais adiante."
     co_mentora "E nada aqui é obrigatório para aprender. O que o projeto precisa acontece no trabalho. Aqui é o seu tempo."
     co_mentora "Eu vou descer para o café do térreo. Se quiser companhia, já sabe onde me achar."
@@ -30,17 +30,17 @@ label im_corporativo_abertura_1:
 # Baia do Compasso
 # -------------------------------
 label im_corporativo_s1_conversar_co_dev:
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}[NOME_CO_DEV] está de fone, com três abas abertas sobre inteligência artificial para prever pico de chamados. O notebook prateado tem mais adesivo do que tampa.{/i}"
     co_dev "Bora! Senta aí. Se o [NOME_CO_LEGADO] perguntar, eu estava lendo documentação do Oracle."
     co_dev "Olha esse aqui: um modelo que tenta adivinhar a fila da central de manhã. Ia ser lindo. Ia ser inútil, provavelmente, mas lindo."
     "{i}Ele mostra os adesivos um por um: um foguete, um pato de borracha e um \"funciona na minha máquina\" meio descascado.{/i}"
     co_dev "O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim."
-    show co_dev thinking at center_zoom
+    show co_dev thinking at compasso_posicao(center_zoom)
     co_dev "Sinceridade? Num fim de semana bem dormido, eu reescrevia o SGC inteiro."
     co_dev "Tá, talvez dois. E o [NOME_CO_LEGADO] ia me olhar daquele jeito."
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade."
     "\"Barulhenta\", você responde. \"E gelada.\""
     co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado. Respeito. Um pouco de medo, mas respeito."
@@ -49,14 +49,14 @@ label im_corporativo_s1_conversar_co_dev:
     return
 
 label im_corporativo_s1_ajudar_co_dev:
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     with dissolve
     co_dev "Sua máquina nova chegou? Então hoje a gente monta o ambiente. Em pair: eu digito, você pergunta."
     "{i}Vocês puxam duas cadeiras para a mesa dele. A caixa do notebook ainda tem cheiro de plástico.{/i}"
     co_dev "Primeiro o acesso ao repositório. Depois o banco de teste. Depois a parte divertida."
     "{i}Ele abre duas pastas lado a lado. Uma se chama farol: arquivos novos, nomes claros e uma pasta de testes cheia.{/i}"
     co_dev "Esse é o Compasso. Tudo com teste. Se alguém quebrar alguma coisa, a tela fica vermelha antes do café esfriar."
-    show co_dev thinking at center_zoom
+    show co_dev thinking at compasso_posicao(center_zoom)
     "{i}A outra pasta se chama sgc-ponte. Tem arquivos com nomes como ajuste_final_2.sql e ajuste_final_2_agora_vai.sql.{/i}"
     co_dev "E aqui mora o mistério. É o código que conversa com o SGC. Quem escreveu metade disso já saiu da empresa."
     "{i}Você lê os passos da instalação em voz alta, um por um, e pergunta o que cada um faz.{/i}"
@@ -64,10 +64,10 @@ label im_corporativo_s1_ajudar_co_dev:
     "{i}No quinto passo, a instalação para com um erro vermelho. Falta uma variável de ambiente que não aparece em lugar nenhum da lista.{/i}"
     "{i}Você pergunta de onde ela vem.{/i}"
     co_dev "Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki."
-    show co_dev serious at center_zoom
+    show co_dev serious at compasso_posicao(center_zoom)
     co_dev "Ou seja: todo mundo que chegou depois de mim passou uma tarde travado nisso. E ninguém reclamou."
     co_dev "Ou reclamaram baixinho. Pior ainda."
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     "{i}Ele abre o wiki da equipe e acrescenta o passo que faltava, com um exemplo e o nome do arquivo.{/i}"
     co_dev "Pronto. Agora existe. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
     "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. A tela de consulta abre, ainda sem dados, com um chamado de exemplo.{/i}"
@@ -82,15 +82,15 @@ label im_corporativo_s1_ajudar_co_dev:
 # Central de atendimento
 # -------------------------------
 label im_corporativo_s1_conversar_co_supervisora:
-    show co_supervisora neutral at center_zoom
+    show co_supervisora neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}Ao lado do painel de filas, uma mulher de headset no pescoço confere as barras na TV e anota alguma coisa num relatório impresso.{/i}"
     co_supervisora "Você é da equipe do Compasso? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Fala rápido, que a fila não espera."
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
-    show co_supervisora thinking at center_zoom
+    show co_supervisora thinking at compasso_posicao(center_zoom)
     co_supervisora "Meu tempo médio de atendimento está em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."
     co_supervisora "Então um pedido: traz pergunta boa. Já veio muita gente aqui com tela pronta perguntando se a gente gostou."
-    show co_supervisora neutral at center_zoom
+    show co_supervisora neutral at compasso_posicao(center_zoom)
     co_supervisora "Quarta a gente conversa direito. Traz pergunta, não traz solução pronta."
     "{i}Um atendente levanta a mão do outro lado da fileira. Ela já está andando antes de terminar a frase.{/i}"
     hide co_supervisora
@@ -98,7 +98,7 @@ label im_corporativo_s1_conversar_co_supervisora:
     return
 
 label im_corporativo_s1_observar_central:
-    show co_supervisora neutral at right_zoom
+    show co_supervisora neutral at compasso_posicao(right_zoom)
     with dissolve
     "{i}Você pede para ver como é o atendimento de perto. A supervisora da central olha o crachá provisório e pensa um segundo.{/i}"
     co_supervisora "Pode. Senta do lado do Paulo e não toca em nada. Ele está na fila de cobrança hoje."
@@ -121,7 +121,7 @@ label im_corporativo_s1_observar_central:
     "{i}Vinte minutos. Três ligações. Nenhuma delas era um problema novo: as três só queriam saber o que já tinha acontecido.{/i}"
     "{i}Paulo olha o post-it e solta o ar.{/i}"
     "{i}\"Três. E ainda nem deu quatro horas.\"{/i}"
-    show co_supervisora thinking at center_zoom
+    show co_supervisora thinking at compasso_posicao(center_zoom)
     with dissolve
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"
     co_supervisora "Viu o post-it? Ele faz isso há meses. Eu nunca perguntei o total."
@@ -139,16 +139,16 @@ label im_corporativo_s1_observar_central:
 # Café do térreo
 # -------------------------------
 label im_corporativo_s1_conversar_co_mentora:
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}[NOME_CO_MENTORA] está numa mesinha perto da porta giratória, com um café coado e o caderno vinho fechado ao lado.{/i}"
     co_mentora "Senta. Primeira semana inteira. O que ficou de dúvida?"
     "{i}Você fala do chamado 48213, resolvido sem uma linha escrita.{/i}"
-    show co_mentora thinking at center_zoom
+    show co_mentora thinking at compasso_posicao(center_zoom)
     co_mentora "E por que você acha que ninguém escreveu?"
     "{i}Você arrisca: preguiça? Pressa?{/i}"
     co_mentora "Pode ser. Pode ser outra coisa. Vamos por partes. Primeiro, o que você viu. Depois, o que você acha."
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     co_mentora "Estou separando uns chamados reais para a gente ler junto na segunda. Sem dados pessoais, claro."
     call objeto_emprestimo_caneta("co_mentora") from _objeto_caneta_corporativo
     "{i}Ela abre o caderno vinho e anota o número do chamado que você mencionou.{/i}"
@@ -186,13 +186,13 @@ label im_corporativo_s1_descansar_refeitorio:
 # Sala do arquivo
 # -------------------------------
 label im_corporativo_s1_conversar_co_legado:
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     with dissolve
     "{i}No subsolo, [NOME_CO_LEGADO] está de joelhos diante de uma estante, tirando e devolvendo caixas-arquivo.{/i}"
     co_legado "[player_name]! Me ajuda com os olhos. Uma caixa de CDs com a etiqueta \"Renova 2016\"."
     co_legado "É o que sobrou da reescrita cancelada. Código, atas, apresentação bonita. Tudo em CD, que em 2016 já era coisa de museu."
     "{i}Vocês procuram por uns dez minutos. Nada.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Talvez seja melhor assim. Tem coisa que a gente procura mais por saudade do que por necessidade."
     "{i}Você aproveita e pergunta por que o servidor se chama Tia Neide.{/i}"
     co_legado "Essa história só com crachá definitivo. Regra é regra."

@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-12",
+  "task": "task_afdde71ce377",
+  "tool": "image_gen built-in",
+  "outputs": [
+    {
+      "file": "mercado_atelie_tarde.png",
+      "prompt": "Edit ONLY add small sewing objects to this exact original image, no room reconstruction whatsoever. Keep table edges, legs, camera, original daylight shadows, colors and ALL furniture pixels aligned. 1536x1024. Put cream sewing machine on left small cabinet, blue/cream spools and small closed scissors nearby. Add THREE SMALL groups on existing rear tabletop WITHOUT altering its geometry: folded patterned fabric near left end, a small thin kraft paper sewing pattern with pencil construction marks lying flat center, rolled tape measure and small ruler near center-right. Keep tabletop front edge at its ORIGINAL y435: absolutely do not lower/extend/deepen table to fit objects; objects must be small enough to fit existing shallow top. One pinned paper bodice pattern above table. Central chair remains empty. Keep right end of rear tabletop free. No coral spool, no character dress, no people. Preserve mirror/racks/roof/camera/lighting/colors exactly. 2D illustrated detail original. Sewing machine and materials only additions.",
+      "refs": [
+        "game/images/favores/bg/mercado_atelie_tarde.png"
+      ],
+      "initial_prompt": "Use case: precise-object-edit. Restore lived-in sewing workshop detail to this exact image. STRICT preserve 1536x1024 canvas, geometry/camera, all existing colors, daytime lighting, chair, tables, mirror, clothing-stock racks and roof. ADD ONLY tools and materials: a believable compact cream mechanical sewing machine on the small LEFT cabinet tabletop with needle/presser foot/base supported and cable discreetly behind cabinet; small blue and cream thread spools (NOT coral), pincushion and closed scissors beside it. On REAR large worktable add an in-progress generic linen seam sample, folded uncut patterned fabric, rolled kraft paper pattern templates with hand-drawn construction lines, measuring tape and metal ruler. Confine additions to rear/left portions of worktops, maintain free right portion for contextual offcuts. A couple paper sewing pattern sheets pinned to rear plaster above table, visually modest with construction line drawings, not text-heavy. These are ordinary shared workshop materials, not Joice's specific garment, no finished dress or award. Keep CENTRAL CHAIR completely empty and its silhouette unchanged for conditional garment layer, leave all walking floor free. Mirror architecture unchanged; added items are outside its reflected field, no phantom person. Preserve warm afternoon palette exactly, existing shadows, do not relight or repaint room, no new people. Refined hand-painted illustrated 2D style matching original. The purpose is an active credible atelier, not sterile empty surfaces.",
+      "path": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53",
+      "width": 1536,
+      "height": 1024,
+      "generated_original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-dc542b0d-7aec-48f1-a05c-66519ee92906.png",
+      "inspected": true
+    },
+    {
+      "file": "mercado_atelie_noite.png",
+      "prompt": "Use case lighting-weather. Image1 is final atelier with sewing machine, two spools, scissors, folded fabric, pattern on table and pinned wall pattern, measuring tape/ruler. Preserve EXACT positions of all these objects and all chair/table/mirror geometry from image1. Change only illumination to match image2 original NIGHT room: pendant warm localized pool, dark market outside with distant existing shop lights, no sun shadows, same restrained warm palette and dark corners as image2. 1536x1024 original camera. Central chair empty; rightmost table end clear for conditional coral spool. Mirror night architecture only, no daylight. Do not add or remove objects, do not redesign or lower tabletop. Painted 2D original style. All additions fixed generic workshop equipment, not completed Joice garment.",
+      "refs": [
+        "game/images/favores/bg/mercado_atelie_tarde.png",
+        "game/images/favores/bg/mercado_atelie_noite.png"
+      ],
+      "path": "game/images/favores/bg/mercado_atelie_noite.png",
+      "sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b",
+      "width": 1536,
+      "height": 1024,
+      "generated_original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-00f7349e-0161-482a-91e7-a0b8a39f44f1.png",
+      "inspected": true
+    },
+    {
+      "file": "pontes_sala_fazer.png",
+      "prompt": "Precise additive edit of this original Centro Pontes craft room. Preserve exact 1536x1024 camera, geometry, colors and daylight/shadows, all 5 stools, baskets, plant, lowered paper cutter, windows, door, counter. Restore everyday workshop life: clip THREE small finished colorful drawings from PRIOR community workshops onto EXISTING wall cord: simple painted flower, small house and leafy branch, different hands/mediums, no text. These are permanent community display, NOT player outcomes. Add modest supplies on rear bench: stack of cream paper and colored cardstock at left-middle near shelf; small shared cup with pencils and brushes; two small capped glue bottles; folded scrap-paper offcuts, short ruler and scissors grouped toward rear-center-left. Leave central-right work patch around x780-950/y485-512 clear for current player's paper and notebook. Keep materials in perspective and fully supported on original narrow countertop; do not expand or move counter to fit. No finished notebook or named character project, no extra furniture, no people, do not erase existing details. Same illustrated painted 2D style, practical slightly used supplies, not sterile showroom. Daylight colors unaltered.",
+      "refs": [
+        "game/images/favores/bg/pontes_sala_fazer.png"
+      ],
+      "path": "game/images/favores/bg/pontes_sala_fazer.png",
+      "sha256": "b1e904fb83a17649a6f78827537de50d53550a28220422b33e410ad03a6228c7",
+      "width": 1536,
+      "height": 1024,
+      "generated_original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-c711da8a-857b-43fc-95b1-426b86f618ae.png",
+      "inspected": true
+    },
+    {
+      "file": "pontes_sala_fazer_noite.png",
+      "prompt": "Lighting-only conversion. Preserve image1 exact room geometry, camera, 1536x1024, every object and its position: three flower/house/leaf prior-workshop drawings, colored paper stack, brush cup, two glue bottles, offcuts, ruler, scissors, five stools, paper cutter, doorway. Match original NIGHT image2 illumination and colors: same two warm pendants and wall sconce, dark street/windows with small warm house lights, no sun patches on tile floor, subtle warm pools. Do not shift bench or drawings, no new furniture/people or completed notebook. Right workspace still free for current project. Keep illustrated 2D finish and original architectural colors, no blue filter. Additions are only ordinary community workshop supplies and previous activity display; no player result.",
+      "refs": [
+        "game/images/favores/bg/pontes_sala_fazer.png",
+        "game/images/favores/bg/pontes_sala_fazer_noite.png"
+      ],
+      "path": "game/images/favores/bg/pontes_sala_fazer_noite.png",
+      "sha256": "7622f162d9915fad662ac6239285206016bd42951794daf76cc69188847e6d06",
+      "width": 1536,
+      "height": 1024,
+      "generated_original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-db90e31e-5184-4927-b085-ebefb4840f49.png",
+      "inspected": true
+    }
+  ],
+  "originals": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_noite.png",
+      "sha256": "ceb2536daad2a0da188337b70af79335a4f1d50e60472b404c3d668ac7d8453a",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/mercado_atelie_tarde.png",
+      "sha256": "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer.png",
+      "sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/atelie-pontes-vida-originais/pontes_sala_fazer_noite.png",
+      "sha256": "a7e5b9333b7e4f9fc23e2730266449184b807c0586c7c97339702842b3a9ceec",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "discarded": [
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-7100cac4-ce35-43f4-a27d-725bfa55872d.png",
+      "reason": "Tampo traseiro baixou demais",
+      "prompt": "Use case: precise-object-edit. Restore lived-in sewing workshop detail to this exact image. STRICT preserve 1536x1024 canvas, geometry/camera, all existing colors, daytime lighting, chair, tables, mirror, clothing-stock racks and roof. ADD ONLY tools and materials: a believable compact cream mechanical sewing machine on the small LEFT cabinet tabletop with needle/presser foot/base supported and cable discreetly behind cabinet; small blue and cream thread spools (NOT coral), pincushion and closed scissors beside it. On REAR large worktable add an in-progress generic linen seam sample, folded uncut patterned fabric, rolled kraft paper pattern templates with hand-drawn construction lines, measuring tape and metal ruler. Confine additions to rear/left portions of worktops, maintain free right portion for contextual offcuts. A couple paper sewing pattern sheets pinned to rear plaster above table, visually modest with construction line drawings, not text-heavy. These are ordinary shared workshop materials, not Joice's specific garment, no finished dress or award. Keep CENTRAL CHAIR completely empty and its silhouette unchanged for conditional garment layer, leave all walking floor free. Mirror architecture unchanged; added items are outside its reflected field, no phantom person. Preserve warm afternoon palette exactly, existing shadows, do not relight or repaint room, no new people. Refined hand-painted illustrated 2D style matching original. The purpose is an active credible atelier, not sterile empty surfaces."
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-7d85a61a-4691-4a61-86e6-c6b631821a54.png",
+      "reason": "Correcao parcial ainda deslocou tampo",
+      "prompt": "Precise correction. Image1 is the desired additions reference (sewing machine/tools/fabrics/patterns); image2 is the STRICT original room geometry and daylight/color target. Reapply additions from image1 to image2 WITHOUT moving ANY existing furniture. In particular large rear table MUST have its front tabletop edge at y435 approximately, NOT y490; its legs and rear structure remain exact original image2. Small left cabinet machine remains at original tabletop y500; center chair, mirror, roof, window geometry identical image2. Keep original image2 pixel composition and 1536x1024 canvas. Fit fabrics/pattern rolls/tape/scissors on the original higher rear tabletop, leave rightmost 60 pixels of that tabletop free. No coral spool. Use original image2 lighting/colors/shadows unchanged. Only add useful shared sewing equipment and craft material, no completed character garment, no people. Chair completely empty. Illustrated 2D finish original.",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-7100cac4-ce35-43f4-a27d-725bfa55872d.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/mercado_atelie_tarde.png"
+      ]
+    }
+  ],
+  "fixed": {
+    "atelie": [
+      "maquina costura",
+      "linhas azul/creme",
+      "tesoura",
+      "tecido estampado estoque",
+      "molde generico de trabalho",
+      "molde exposto parede",
+      "fita metrica/regua"
+    ],
+    "pontes": [
+      "desenhos flor/casa/ramo de oficinas anteriores",
+      "porta-pinceis ceramico decorado",
+      "papel/cartolina estoque",
+      "colas comuns",
+      "retalhos papel",
+      "regua/tesoura",
+      "cortador preexistente"
+    ]
+  },
+  "conditional": {
+    "atelie": [
+      "carretel coral",
+      "peca original/simplificada Joice",
+      "manequim com peca",
+      "retalho da atividade atual"
+    ],
+    "pontes": [
+      "papel do jogador",
+      "caderno pessoal montado",
+      "escolha reforcar/manter dobra",
+      "chave retirada/devolvida"
+    ]
+  },
+  "supports": {
+    "coordinate_space": "1536x1024 nativo, aproximacao visual",
+    "coral_new_center_base": [
+      700,
+      439
+    ],
+    "pontes_clear_patch": [
+      820,
+      488,
+      130,
+      20
+    ],
+    "chair": "central mantida livre",
+    "warnings": [
+      "Maquina ocupa antigo ponto do carretel; integrador informado msg_a267f2f72302.",
+      "Tampo traseiro atelie sofreu variacao local aproximada15px e pequeno arredondamento, apesar duas correcoes; nao afirmar geometria pixel-exata.",
+      "Converter coordenadas pelo bg_cobrir efetivo e conferir com captura."
+    ]
+  },
+  "qa": {
+    "native_dimensions": "1536x1024 nas4saidas",
+    "all_outputs_viewed": true,
+    "lighting": "Preservada direcao/paleta por periodo e luminarias; noites sem sol, sem filtro azul sobre dia.",
+    "layout": "Cadeira, espelho, araras, janelas, portas e circulacao preservadas visualmente; Pontes cinco bancos e bancada coerentes.",
+    "extra_decor": "Molde de parede e porta-pinceis decorado novos; desenhos expostos e estoque/material devolvem atividade sem representar conquista.",
+    "limits": [
+      "Sem SDK/runtime/HUD/props compostos validados.",
+      "Espelho tem apenas arquitetura estatica; nao certifica reflexo de personagens e props.",
+      "Nenhum NPC novo ou atendente sem identidade, nenhum balcao comercial aberto nesses ambientes.",
+      "Festa/cinema ja entregues na tarefa anterior e nao alterados nesta rodada.",
+      "Manifests anteriores permanecem historicos; hashes correntes destes4arquivos neste manifesto."
+    ]
+  },
+  "tracking": "TodoWrite indisponivel; etapas rastreio/contrato, producao/QA, manifesto concluidas."
+}

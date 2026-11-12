@@ -37,13 +37,13 @@ label joice_encontro:
     $ joice_escolha = "conversar"
     $ disponivel_joice = False
     if not joice_conhecida:
-        show joice campus_neutral at center_zoom
+        show joice campus_neutral at campus_enquadramento()
         with dissolve
         joice "Oi. Eu sou a [NOME_JOICE]. Vim comparar uns desenhos com o pessoal. Senta aqui, se estiver com um tempinho."
         joice "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas."
         $ joice_apresentar()
         "{i}Vocês trocam contato. Ela afasta a pasta para abrir espaço na mesa.{/i}"
-    show expression joice_sprite("neutral") as joice at center_zoom
+    show expression joice_sprite("neutral") as joice at campus_enquadramento()
     with dissolve
     if caneta_emprestada_para == "joice":
         $ joice_devolver_caneta()

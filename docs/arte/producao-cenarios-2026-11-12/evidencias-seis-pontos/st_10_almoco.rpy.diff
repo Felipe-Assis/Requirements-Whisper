@@ -1,0 +1,21 @@
+--- game/story/rota_startup/st_10_almoco.rpy (antes desta janela)
++++ game/story/rota_startup/st_10_almoco.rpy
+@@ -7,7 +7,7 @@
+     $ set_time(12, 30)
+ 
+     play music music_coffee_break_friendly fadein 1.0
+-    scene bg copa_casarao_tarde
++    scene bg copa_casarao_almoco
+     with fade
+ 
+     "{i}Terça é dia de marmita coletiva na copa do coworking. Cada pessoa traz um prato, e a mesa comprida vira um bufê improvisado.{/i}"
+@@ -111,6 +111,9 @@
+     hide st_ceo
+     with dissolve
+ 
++    # A conversa fecha no lado do bolo; a travessa esvaziada fica fora do quadro.
++    show bg copa_casarao_almoco at Transform(zoom=2.0, xalign=1.0, yalign=0.5)
++    with dissolve
+     "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
+ 
+     show st_qualidade thinking at left_zoom

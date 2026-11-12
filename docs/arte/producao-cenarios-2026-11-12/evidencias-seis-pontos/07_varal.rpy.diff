@@ -1,0 +1,30 @@
+--- game/story/favores/07_varal.rpy (antes desta janela)
++++ game/story/favores/07_varal.rpy
+@@ -1,4 +1,5 @@
+ label favor_historia_varal_chuva(etapa="preparar"):
++    show varal_exposicao behind favor_pessoa, favor_pessoa_2
+     $ set_available("all")
+     if etapa == "preparar":
+         "{i}A chuva forte já passou. No abrigo, Dora retira uma etiqueta molhada; Iara mantém um envelope seco sob o braço.{/i}"
+@@ -8,6 +9,7 @@
+         call favor_historia_convite("varal_chuva")
+         if not _return:
+             favor_iara "Vai por ali, que o chão está menos encharcado. A gente decide a montagem por aqui."
++            hide varal_exposicao
+             return False
+         favor_iara "São três fotos da minha janela. Tirando duas, parece que só fotografei janela. Com as três, parece que passei o dia fazendo isso."
+         "{i}Ela ri primeiro e alisa o envelope.{/i}"
+@@ -17,6 +19,7 @@
+         if _return is False:
+             favor_dora "Obrigada pela ajuda até aqui. Eu assumo a montagem; sua saída não confirma uma composição."
+             $ favor_escolher("varal_chuva", "ajuda_parcial", True)
++            hide varal_exposicao
+             return False
+         $ favor_escolher("varal_chuva", "composicao", _return)
+         if _return == "rodizio":
+@@ -61,4 +64,5 @@
+         else:
+             favor_iara "A cópia que te mostrei ficou comigo. Trouxe junto das outras para a próxima conversa."
+         $ favor_retornar("varal_chuva", "continuidade")
++    hide varal_exposicao
+     return True

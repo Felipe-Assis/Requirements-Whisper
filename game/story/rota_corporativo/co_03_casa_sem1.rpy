@@ -21,7 +21,7 @@ label co_03_casa_sem1:
     scene bg cozinha_noite
     with fade
 
-    show npc_roommate neutral at right_zoom
+    show npc_roommate neutral at compasso_posicao(right_zoom)
     with dissolve
     npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
@@ -51,7 +51,7 @@ label co_03_casa_sem1:
 
     play sound "audio/effects/cell_vibration.ogg"
     "{i}O celular vibra em cima da cama.{/i}"
-    show co_mentora portrait at left_zoom
+    show co_mentora portrait at retrato_remoto
     with dissolve
     co_mentora "(mensagem) Oi, [player_name]! Separei 30 chamados reais do mês passado, já sem dados pessoais. Segunda a gente lê junto e procura o que se repete."
     hide co_mentora

@@ -22,7 +22,7 @@ label st_08_casa_sem2:
 
     "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
     play sound "audio/effects/cell_vibration.ogg"
-    show st_estudante portrait at left_zoom
+    show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso."
     "{i}Chega uma foto: um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3.{/i}"
@@ -33,7 +33,7 @@ label st_08_casa_sem2:
 
     $ advance_minutes(15)
     play sound "audio/effects/cell_vibration.ogg"
-    show st_techlead portrait at left_zoom
+    show st_techlead portrait at retrato_remoto
     with dissolve
     st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."
     st_techlead "(mensagem) Veja bem: fiquei curioso. Você lembra o horário exato? Se tiver, quero cruzar com os registros do servidor."

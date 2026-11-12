@@ -1,0 +1,4222 @@
+{
+  "inicio": "2026-11-12T15:45:32.502223",
+  "nota": "Snapshot durante inicio da suite vida4; nenhum arquivo de arte editado pelo integrador.",
+  "files": [
+    {
+      "path": "game/data/ambiguidade_dados.rpy",
+      "sha256": "d6061a90bb1a87aafc0137a1ea95216d0168c37e98909009ffbed8f3df197702"
+    },
+    {
+      "path": "game/data/audio_library.rpy",
+      "sha256": "fcfb5e1fcd01f1fa7fc37cad768daf89ffcb6f3edc50656f70b695974b824be5"
+    },
+    {
+      "path": "game/data/backgrounds.rpy",
+      "sha256": "4989381d6b0e54ca2e8d9fb11e3179079488d16fe6340cdc229cf88e68f9250d"
+    },
+    {
+      "path": "game/data/campus_rotina.rpy",
+      "sha256": "1a4c6326e960d5f26199991fafc1e94b7c16e2b4c4fe42fbcb8adc55996c04bc"
+    },
+    {
+      "path": "game/data/cenarios_novos.rpy",
+      "sha256": "028015b6eca23ece8b51a614c312bee27714dd6ff098e07b604fdf5bb6ab8f9c"
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "sha256": "54c100f1ad7a0f2749c3c1fd9f7e7abf5edf691e425a4116f40b79b338cd766d"
+    },
+    {
+      "path": "game/data/character_names.rpy",
+      "sha256": "ca46845565ac7773ce53814b45e0482e36d2785c46f0d179d03e5093804f60eb"
+    },
+    {
+      "path": "game/data/characters.rpy",
+      "sha256": "97b59fb9765c141f8672d1b9f8ae5338fe35aabc2e271f204967eddb5412c8fd"
+    },
+    {
+      "path": "game/data/chat_fatos.rpy",
+      "sha256": "ab16a287b1e4eb493f7d08c5c383045c2ee361b1ebfc0a943574e6f6b91d6fdf"
+    },
+    {
+      "path": "game/data/cidade_aberta.rpy",
+      "sha256": "4ee9614a209f10009eb410b62f3f792f30bdb8cbd3d06417918a7686ecf396d6"
+    },
+    {
+      "path": "game/data/favores.rpy",
+      "sha256": "9e5e2945090441c862ca2545ee36d62e60063b7d8275b4cf950f82d10ccbfa0a"
+    },
+    {
+      "path": "game/data/favores_historias.rpy",
+      "sha256": "1cdce4089b196bcc856571a04bcc147f68b8816f284250872918dee3e8fd7b8d"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "sha256": "b9e06b53860126c23dd67a392f31bbf2d950356680dec2c5dbaa41a95f25fb69"
+    },
+    {
+      "path": "game/data/figurinos_expressoes.rpy",
+      "sha256": "1b9583c86edd03b14c6bcd88d29ac12ea1abc85349d6692baecfc9934cb3055d"
+    },
+    {
+      "path": "game/data/figurinos_integracao.rpy",
+      "sha256": "74778b1b84e6e026f50ba41762a662cf7da66717f7724d22e015ae46f663c0df"
+    },
+    {
+      "path": "game/data/friends_data.rpy",
+      "sha256": "8eba19bc00b5fde866d94dd89b3df40c24e876928cdb81a8d38be8554660b783"
+    },
+    {
+      "path": "game/data/interiores_exploracao.rpy",
+      "sha256": "33c4f5153c76db8556439120d4569e9d955eda09d7f72278e6979c060312dfd6"
+    },
+    {
+      "path": "game/data/intermissoes_corporativo.rpy",
+      "sha256": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d"
+    },
+    {
+      "path": "game/data/intermissoes_saude.rpy",
+      "sha256": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2"
+    },
+    {
+      "path": "game/data/intermissoes_startup.rpy",
+      "sha256": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50"
+    },
+    {
+      "path": "game/data/items.rpy",
+      "sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1"
+    },
+    {
+      "path": "game/data/joice.rpy",
+      "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+    },
+    {
+      "path": "game/data/mapa_cidade.rpy",
+      "sha256": "97acf1bf767fa5b7857b97408d621961953805c5d2f5e167b44a4b8f966feafa"
+    },
+    {
+      "path": "game/data/rastreabilidade_dados.rpy",
+      "sha256": "e8fa1f2006c5d32b248d13d0899f2d017a117178cd9b79a553224136f37d5123"
+    },
+    {
+      "path": "game/data/routes.rpy",
+      "sha256": "c6737eafea727a4cf20529bc2b7351492ecb260b05aadb6c55d9169c38389e6b"
+    },
+    {
+      "path": "game/data/universidade.rpy",
+      "sha256": "f9935c274a2af76dcfe3049ffc4d0ab4464ba82658c2f89bdedc18bd5f72711b"
+    },
+    {
+      "path": "game/gui/bar/bottom.png",
+      "sha256": "abce926e4f853fbb0f5c2539bbb2b7f8deb0e4e2d67040a4cc3b4cff23132262"
+    },
+    {
+      "path": "game/gui/bar/left.png",
+      "sha256": "450e7407107cbb9d4ddf3674a32879348e474724690666867c0321feecd5d4cd"
+    },
+    {
+      "path": "game/gui/bar/right.png",
+      "sha256": "02a47547a88fcbb90b24f7808c74a7fca61e2433431ac5e331fa7da54e84bc3d"
+    },
+    {
+      "path": "game/gui/bar/top.png",
+      "sha256": "26e3e29fadf946b9f2cbca0ad7c17509c9c7533a8bfe508a22ea2b4861ee0cfe"
+    },
+    {
+      "path": "game/gui/bubble.png",
+      "sha256": "a1d09a38be1acf64e305e225614f994c6ca758a38908f2f8cd87ea5714947133"
+    },
+    {
+      "path": "game/gui/button/check_foreground.png",
+      "sha256": "2f8e60679950e9aa2671e926fdf1cd70892d3c4057787a5e02321b2479174976"
+    },
+    {
+      "path": "game/gui/button/check_selected_foreground.png",
+      "sha256": "60e05a75e9d63911eb7da99ea659e9a0329b0e0d841fc9a81d40c3331710e7a5"
+    },
+    {
+      "path": "game/gui/button/choice_hover_background.png",
+      "sha256": "f3845b659956c577b42681a9ef6d911307c842886f72c98f5df8f228c0da1bfb"
+    },
+    {
+      "path": "game/gui/button/choice_idle_background.png",
+      "sha256": "1122357988027d85f509c6b22fa6b862912eee5c42dd875b55f36a40baf190ed"
+    },
+    {
+      "path": "game/gui/button/hover_background.png",
+      "sha256": "b0661913b07f0b8587dbe490ed0d9fd6dfec4e201c73abaa976f55927e2655b4"
+    },
+    {
+      "path": "game/gui/button/idle_background.png",
+      "sha256": "b0661913b07f0b8587dbe490ed0d9fd6dfec4e201c73abaa976f55927e2655b4"
+    },
+    {
+      "path": "game/gui/button/quick_hover_background.png",
+      "sha256": "3efa671f9e4ed150296323e94272fb25a2992e1fc96add96bb75b451aac0d220"
+    },
+    {
+      "path": "game/gui/button/quick_idle_background.png",
+      "sha256": "3efa671f9e4ed150296323e94272fb25a2992e1fc96add96bb75b451aac0d220"
+    },
+    {
+      "path": "game/gui/button/radio_foreground.png",
+      "sha256": "2f8e60679950e9aa2671e926fdf1cd70892d3c4057787a5e02321b2479174976"
+    },
+    {
+      "path": "game/gui/button/radio_selected_foreground.png",
+      "sha256": "60e05a75e9d63911eb7da99ea659e9a0329b0e0d841fc9a81d40c3331710e7a5"
+    },
+    {
+      "path": "game/gui/button/slot_hover_background.png",
+      "sha256": "543bc7163e83af9445933a150ffadc288eb6b385a1e181528019ba3c666ae578"
+    },
+    {
+      "path": "game/gui/button/slot_idle_background.png",
+      "sha256": "786d247ddcdda2f5acfc810b7a92a2638f970486a9bec7efae3ab1825789db25"
+    },
+    {
+      "path": "game/gui/frame.png",
+      "sha256": "3e6d3b65dafb593bd4763794c28ed5e9ada45c3aeacf00569b2a78cf90407daf"
+    },
+    {
+      "path": "game/gui/game_menu.png",
+      "sha256": "d6f4ddf03b5ba3be095e2ff00cb2659cd5d44807f51fd4984d7f46588d270267"
+    },
+    {
+      "path": "game/gui/main_menu.png",
+      "sha256": "d06451cb2aa6520dff2f9c6c4d31a4deebb7104bf365147c3b702f9d0a450302"
+    },
+    {
+      "path": "game/gui/main_menu_cidade_2026.png",
+      "sha256": "0b20dbedcb6fa9b2c6c38ad581a021e330b8b1b827717c50128f04c581baf984"
+    },
+    {
+      "path": "game/gui/main_menu_conceitual_2026.png",
+      "sha256": "bce8e43575889f55e061cd7a84b13c6216427fa751334bcb784b9e56269abcce"
+    },
+    {
+      "path": "game/gui/main_menu_old.png",
+      "sha256": "d6f4ddf03b5ba3be095e2ff00cb2659cd5d44807f51fd4984d7f46588d270267"
+    },
+    {
+      "path": "game/gui/namebox.png",
+      "sha256": "c7ed2d17e775f0d27678d8fd13fc397b4002b4b63afad9b1e898e4371118e188"
+    },
+    {
+      "path": "game/gui/notify.png",
+      "sha256": "12c305b3a4179855df91db413a4af47157afcbda35efdf43c8c0c073f117d7dc"
+    },
+    {
+      "path": "game/gui/nvl.png",
+      "sha256": "a721abf9727990df75b6b84adbf83da5d02deda15842f43d7805eb579bc40987"
+    },
+    {
+      "path": "game/gui/overlay/confirm.png",
+      "sha256": "84aa6930a281ee78d0e2d55b056814f0a670ba5f432bcf5918971ebd1a621ec5"
+    },
+    {
+      "path": "game/gui/overlay/game_menu.png",
+      "sha256": "8c787ab666dda79d3087df6d2b2b20edf2942425bec1b4caecd4d265721fd402"
+    },
+    {
+      "path": "game/gui/overlay/main_menu.png",
+      "sha256": "8e59cc3984676db3636b9e449dcc841d3d68a89cf6c869df6d17fd225b5dd646"
+    },
+    {
+      "path": "game/gui/phone/bar/bottom.png",
+      "sha256": "abce926e4f853fbb0f5c2539bbb2b7f8deb0e4e2d67040a4cc3b4cff23132262"
+    },
+    {
+      "path": "game/gui/phone/bar/left.png",
+      "sha256": "450e7407107cbb9d4ddf3674a32879348e474724690666867c0321feecd5d4cd"
+    },
+    {
+      "path": "game/gui/phone/bar/right.png",
+      "sha256": "02a47547a88fcbb90b24f7808c74a7fca61e2433431ac5e331fa7da54e84bc3d"
+    },
+    {
+      "path": "game/gui/phone/bar/top.png",
+      "sha256": "26e3e29fadf946b9f2cbca0ad7c17509c9c7533a8bfe508a22ea2b4861ee0cfe"
+    },
+    {
+      "path": "game/gui/phone/button/check_foreground.png",
+      "sha256": "ee80391a52680b9a7fde3b2a16d8da1d6188e3b14117e7819516bf4b833bebc1"
+    },
+    {
+      "path": "game/gui/phone/button/check_selected_foreground.png",
+      "sha256": "0eb5d2e66c27ef790f3937d3bd3d10c1e8b78ea98773bcab17bd51e609d0a0b0"
+    },
+    {
+      "path": "game/gui/phone/button/choice_hover_background.png",
+      "sha256": "f3845b659956c577b42681a9ef6d911307c842886f72c98f5df8f228c0da1bfb"
+    },
+    {
+      "path": "game/gui/phone/button/choice_idle_background.png",
+      "sha256": "1122357988027d85f509c6b22fa6b862912eee5c42dd875b55f36a40baf190ed"
+    },
+    {
+      "path": "game/gui/phone/button/hover_background.png",
+      "sha256": "e66c6217a2c5475e05a4ce8eee0966e5314ef01251afe80a3b353138ebdc1524"
+    },
+    {
+      "path": "game/gui/phone/button/idle_background.png",
+      "sha256": "e66c6217a2c5475e05a4ce8eee0966e5314ef01251afe80a3b353138ebdc1524"
+    },
+    {
+      "path": "game/gui/phone/button/radio_foreground.png",
+      "sha256": "ee80391a52680b9a7fde3b2a16d8da1d6188e3b14117e7819516bf4b833bebc1"
+    },
+    {
+      "path": "game/gui/phone/button/radio_selected_foreground.png",
+      "sha256": "0eb5d2e66c27ef790f3937d3bd3d10c1e8b78ea98773bcab17bd51e609d0a0b0"
+    },
+    {
+      "path": "game/gui/phone/button/slot_hover_background.png",
+      "sha256": "543bc7163e83af9445933a150ffadc288eb6b385a1e181528019ba3c666ae578"
+    },
+    {
+      "path": "game/gui/phone/button/slot_idle_background.png",
+      "sha256": "786d247ddcdda2f5acfc810b7a92a2638f970486a9bec7efae3ab1825789db25"
+    },
+    {
+      "path": "game/gui/phone/nvl.png",
+      "sha256": "b15baebee61a5f4cac37a72d97f186de29d7a66c568a50acd1cbc8b7eb18d9e5"
+    },
+    {
+      "path": "game/gui/phone/overlay/game_menu.png",
+      "sha256": "e4a893762510f8afe699fb04783576d8248cf99ece086c21adebfd5925290df3"
+    },
+    {
+      "path": "game/gui/phone/overlay/main_menu.png",
+      "sha256": "9b79d0739ba2b7ff678247d3d3741d83c552caf5db74a360ca24b1f58b09996c"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/horizontal_hover_bar.png",
+      "sha256": "52c30fc87dcf0830a977e106a3cc86a965ccbece532bd979035199b74d7f1273"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/horizontal_hover_thumb.png",
+      "sha256": "b12ef1052ab9ad366bb79612ff65e44a3885d5bb3989db18340207cee7403609"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/horizontal_idle_bar.png",
+      "sha256": "b20f5ed6e07cfa323a1837bdda895601b1955cf5c92c11cc0a1eaff463995623"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/horizontal_idle_thumb.png",
+      "sha256": "c98df0d05712d0a6572536afa2b72e8768dec2d71179dcaa5d9fadfa481edc46"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/vertical_hover_bar.png",
+      "sha256": "9d791ed4c1102162a6830f2386a2532551069fc1f14a6c562f85492abbc095f9"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/vertical_hover_thumb.png",
+      "sha256": "da8c950e2d9f1b2708c071f6a94ca0bf40481745ed7f5cab812c09c3d6132e28"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/vertical_idle_bar.png",
+      "sha256": "c52425ab014266fc99f12b93665d3e19e88fc0acf99dbb3a5d8d8fa004742829"
+    },
+    {
+      "path": "game/gui/phone/scrollbar/vertical_idle_thumb.png",
+      "sha256": "0e96326df26d6bcb89a3c190c20c1d51cd40d98fccfc1ae819611ab1c4caf6a9"
+    },
+    {
+      "path": "game/gui/phone/slider/horizontal_hover_bar.png",
+      "sha256": "986811788b17523c44519fcd4f234471551fb6ddb28874e2cafddf0733847303"
+    },
+    {
+      "path": "game/gui/phone/slider/horizontal_hover_thumb.png",
+      "sha256": "b6e57f535ad5e11cc1a59b82f802f2e7d549f43d59675d80446655000347838c"
+    },
+    {
+      "path": "game/gui/phone/slider/horizontal_idle_bar.png",
+      "sha256": "4b1253d1884853143594b85b32219f38481dad0a2103504918c0cf93d375f00b"
+    },
+    {
+      "path": "game/gui/phone/slider/horizontal_idle_thumb.png",
+      "sha256": "65ef0152d0771830c9a8bcda94c69ef6613e1cd4b5e4484fbefe0a59b8991c64"
+    },
+    {
+      "path": "game/gui/phone/slider/vertical_hover_bar.png",
+      "sha256": "86edf4569c9551cb31800423102ee7d432124e673cbe95399e07e895fabed262"
+    },
+    {
+      "path": "game/gui/phone/slider/vertical_hover_thumb.png",
+      "sha256": "b361c0d9313b1c2cec240620f897348b4ea047a2bb6bb5af5c6f444bc6b42ba9"
+    },
+    {
+      "path": "game/gui/phone/slider/vertical_idle_bar.png",
+      "sha256": "65eca7e1b0ebbba2334c5f275779228bd78c35a1c7be3a6e4308fdd537425ebb"
+    },
+    {
+      "path": "game/gui/phone/slider/vertical_idle_thumb.png",
+      "sha256": "2ae9af14c4ce1faa050d2135992a7640ee988635672fd25bd00dd3ece5fafdb7"
+    },
+    {
+      "path": "game/gui/phone/textbox.png",
+      "sha256": "360da233431bb2c1bfcb3cc5f60b08ae52687cdbc2a35ba12f247ef23b9094d0"
+    },
+    {
+      "path": "game/gui/scrollbar/horizontal_hover_bar.png",
+      "sha256": "52c30fc87dcf0830a977e106a3cc86a965ccbece532bd979035199b74d7f1273"
+    },
+    {
+      "path": "game/gui/scrollbar/horizontal_hover_thumb.png",
+      "sha256": "b12ef1052ab9ad366bb79612ff65e44a3885d5bb3989db18340207cee7403609"
+    },
+    {
+      "path": "game/gui/scrollbar/horizontal_idle_bar.png",
+      "sha256": "b20f5ed6e07cfa323a1837bdda895601b1955cf5c92c11cc0a1eaff463995623"
+    },
+    {
+      "path": "game/gui/scrollbar/horizontal_idle_thumb.png",
+      "sha256": "c98df0d05712d0a6572536afa2b72e8768dec2d71179dcaa5d9fadfa481edc46"
+    },
+    {
+      "path": "game/gui/scrollbar/vertical_hover_bar.png",
+      "sha256": "9d791ed4c1102162a6830f2386a2532551069fc1f14a6c562f85492abbc095f9"
+    },
+    {
+      "path": "game/gui/scrollbar/vertical_hover_thumb.png",
+      "sha256": "da8c950e2d9f1b2708c071f6a94ca0bf40481745ed7f5cab812c09c3d6132e28"
+    },
+    {
+      "path": "game/gui/scrollbar/vertical_idle_bar.png",
+      "sha256": "c52425ab014266fc99f12b93665d3e19e88fc0acf99dbb3a5d8d8fa004742829"
+    },
+    {
+      "path": "game/gui/scrollbar/vertical_idle_thumb.png",
+      "sha256": "0e96326df26d6bcb89a3c190c20c1d51cd40d98fccfc1ae819611ab1c4caf6a9"
+    },
+    {
+      "path": "game/gui/skip.png",
+      "sha256": "f7c3fdf094b9ccff6eb291b2ac9fa7a4b8232462b7efa4b674ea1e27ba6c6e8a"
+    },
+    {
+      "path": "game/gui/slider/horizontal_hover_bar.png",
+      "sha256": "196818704c1a2203bc444436ed4d521877e6e460ca31c636f375fe1df83618de"
+    },
+    {
+      "path": "game/gui/slider/horizontal_hover_thumb.png",
+      "sha256": "3e88883425961ecbf6ed4df9f1a9decad8face7525448dc35643a0c73fb39981"
+    },
+    {
+      "path": "game/gui/slider/horizontal_idle_bar.png",
+      "sha256": "02a47547a88fcbb90b24f7808c74a7fca61e2433431ac5e331fa7da54e84bc3d"
+    },
+    {
+      "path": "game/gui/slider/horizontal_idle_thumb.png",
+      "sha256": "87e58301864fb500b9f66c0cac7f8b433f24d654f328bf39c2169eb08bd890cd"
+    },
+    {
+      "path": "game/gui/slider/vertical_hover_bar.png",
+      "sha256": "9b2bc82b5ab0d4745fb7277116c79d48cd6d5a575d8d7961d451e05fd9092bc7"
+    },
+    {
+      "path": "game/gui/slider/vertical_hover_thumb.png",
+      "sha256": "18a4769ea17c0422b591a705e6acfe54026a13f252f39e7bd0266dfba8af27de"
+    },
+    {
+      "path": "game/gui/slider/vertical_idle_bar.png",
+      "sha256": "26e3e29fadf946b9f2cbca0ad7c17509c9c7533a8bfe508a22ea2b4861ee0cfe"
+    },
+    {
+      "path": "game/gui/slider/vertical_idle_thumb.png",
+      "sha256": "70574a0fa8d63704fe00996a201c41b43cc81524d775b4178c787b10e5f5d2da"
+    },
+    {
+      "path": "game/gui/textbox.png",
+      "sha256": "571bac3863d680750407f4e5491b8a6990a889bdf3b668dddad3f5edbf412ba2"
+    },
+    {
+      "path": "game/gui/thoughtbubble.png",
+      "sha256": "fd012edefef7819e06b1dbb380a125d34d35bc71e4f5952fcd59067f4d96869c"
+    },
+    {
+      "path": "game/gui/window_icon.png",
+      "sha256": "1c7861b376465f5e6b72c70538ab09b847fabd127fb9fd148fc953f727f38778"
+    },
+    {
+      "path": "game/gui.rpy",
+      "sha256": "52923c08adb02b3ee1765a1312ed45b57ae0820dc1e0353ceb034af587852de3"
+    },
+    {
+      "path": "game/images/artifacts/cadastro_screen.png",
+      "sha256": "51705bb674c984aa8250a6791e05be2e89bcf6efea3ac49f530eaa8856228049"
+    },
+    {
+      "path": "game/images/artifacts/co_farol_arquitetura.png",
+      "sha256": "c69a07909aed170954d1d882056579959816e2d60c52ac1cfedcde0f0ac58908"
+    },
+    {
+      "path": "game/images/artifacts/co_farol_auditoria.png",
+      "sha256": "19efe2ef0bc42e433a93a1b9071ed043c60fc8b54da42112e4909f3c7f85bbd9"
+    },
+    {
+      "path": "game/images/artifacts/co_farol_consulta.png",
+      "sha256": "166f150d9349b2d079a1258e26a4e4fc483f5fd4ca6a2a0b52d45175376d1dc7"
+    },
+    {
+      "path": "game/images/artifacts/co_sgc_legado.png",
+      "sha256": "382cb5f278fabd90f4ed2346afd62712de1bc8d8b1d4db822bfa3f7c72f2cebf"
+    },
+    {
+      "path": "game/images/artifacts/listagem_screen.png",
+      "sha256": "d4931cc36a969f79d2e2c3e3d4e367eb3326046a2370d7507d7efc400ea64f3c"
+    },
+    {
+      "path": "game/images/artifacts/main_screen.png",
+      "sha256": "ff0bbc6b24360345355ba700d74a522fb3a49657539aa4e1c45c31146e8ac58e"
+    },
+    {
+      "path": "game/images/artifacts/main_screen_old.png",
+      "sha256": "2223a1d7a9e544631011930ef90b6d09ccc1e817dbb1c01a56fe56c6b5dab26c"
+    },
+    {
+      "path": "game/images/artifacts/st_app_gastos.png",
+      "sha256": "e9ba04de30430131e32d1257acdca67a76d23078abec45820a85002136d1823f"
+    },
+    {
+      "path": "game/images/artifacts/st_diagrama_arquitetura.png",
+      "sha256": "f5998dfd484efa7887f08b8d1905d55d47ed04e6f443b299e135a134bfb550da"
+    },
+    {
+      "path": "game/images/artifacts/st_painel_metricas.png",
+      "sha256": "50fb642ab6882b58e54ba88a608fab108df2792a1f10110b8f60ecb2a986449a"
+    },
+    {
+      "path": "game/images/artifacts/st_quadro_kanban.png",
+      "sha256": "ea2a1cd28a4c3a44b02f4fbad9ea7f7047896c6d76886ed7d392aa3819f50e09"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_dia.png",
+      "sha256": "69aefff1a34e1d03127e778f630c210d8bc9dfd1c0012ef2aef9c7113c0623b8"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_noite.png",
+      "sha256": "f1ad63fa849c5db69e799e208a8355daa3b1e3e1fd2a114f7215b983f9bccd8f"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_tarde.png",
+      "sha256": "e67d03d77a6acd241c978536f57de360c3bff37a7702721315ce7a9edf736507"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_noite.png",
+      "sha256": "c7f517661defc7e09bdbbeef4ee7a7fc8a65cd3e74f0d6f5d30808c6b695f6cb"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_noite_ocupado.png",
+      "sha256": "a13cac7ba3ebe6a66abca0d1bff095c458a4c1b5ae24334af4349f08c3345241"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_tarde.png",
+      "sha256": "ff604b199c8181358f9ead4e29915b42b02371caedb26e61a1938424cb08dfdf"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_tarde_ocupado.png",
+      "sha256": "4c973e1462d93993c6077926fde774f7d6b27b74f5bd89f2fa3a1f1b07848b37"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_dia.png",
+      "sha256": "d525806e3d9791053a3fb8ba6b329d4bf4a9087ecb5e86eb789edcea5d43b6e1"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_noite.png",
+      "sha256": "1b8952affa7037ef8366c9ade632bb89ba0c5ca6661a3740563e0446a2ca7071"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_tarde.png",
+      "sha256": "e48f2ed547d1ce8c897f9f7118604fb2ec78cb9a13b6a68b48dbdabb6fb9e9f2"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_chuva.png",
+      "sha256": "b5bbb571ce36e16435d5523fbc908dc7eba163c3eb6aa588da847e1769b16fae"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_chuva_noite.png",
+      "sha256": "7218183d56e7c3fab069710dfc35a60dbe09f1cc5af8c7547374f23f9bf3da88"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_manha.png",
+      "sha256": "a609f758e898083fbf2d4b857d66cc2c4990600404a08350901467769136025f"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_noite.png",
+      "sha256": "4134bf5d25eac7bffe68928f589ad4d9239036a2d3b35a770e7a70707ef8deb1"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_tarde.png",
+      "sha256": "f787fe23c3a57f7fd88096dd55e87abb6ca8464e2b6184a2eaa7cc468a9cfdcc"
+    },
+    {
+      "path": "game/images/bg/cafe_torre_terreo_dia.png",
+      "sha256": "021952452393b92ec85c00ef5ba20700d69bc83152dbd18f56da243d8492f99a"
+    },
+    {
+      "path": "game/images/bg/cafe_torre_terreo_noite.png",
+      "sha256": "6588c2739540bca91886f763909231f0a3f7168bf1c82090bcd10ea031498a9d"
+    },
+    {
+      "path": "game/images/bg/casarao_exterior_manha.png",
+      "sha256": "7bbe5bf60b019d0b91452f5edaa8df8c17a03c878d664f3457bec0847ed446ba"
+    },
+    {
+      "path": "game/images/bg/casarao_exterior_noite.png",
+      "sha256": "69a874d33f71f52bd85568147f0e2b5fb459008c184a7a30936bff3643236f64"
+    },
+    {
+      "path": "game/images/bg/casarao_exterior_tarde.png",
+      "sha256": "65616174990dcc5e467b2a9e680ff96df4ce46d9a61f6e514ef2822bdef81c21"
+    },
+    {
+      "path": "game/images/bg/casarao_reuniao_dia.png",
+      "sha256": "93c01932d764568c46061bd5851fc4ef2c932a0bc8c68529acac29442c3d4fa5"
+    },
+    {
+      "path": "game/images/bg/central_atendimento_manha.png",
+      "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0"
+    },
+    {
+      "path": "game/images/bg/central_atendimento_tarde.png",
+      "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_festa.png",
+      "sha256": "70c64ad8497e8778315e989027e53e6d642db4905fc77a3b574303b5ac8c692f"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_manha.png",
+      "sha256": "727f3eaa1a250646798032e33dac99b0508dfece6bf1ffd2ed5d41b68389e464"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_manha_ocupado.png",
+      "sha256": "e79000fcc3da2156c161ef1fc510f4b19181dd8026956da1643863c7088ffc14"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_noite.png",
+      "sha256": "b6aa60e8da58d2d19f1d23cdf7ae0f84295052c1d1c3dcf1d7d0e80d170e4cee"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_noite_ocupado.png",
+      "sha256": "b14babe8e0b657783ccaca25724884b777a727c32465d71d31ffc2662477a3b5"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_tarde.png",
+      "sha256": "3f35bf0e9d0a93ecbd3f2befc1f94c4916f7da2a1caa382de43b318117c16340"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_tarde_ocupado.png",
+      "sha256": "5eba9d892fcda794668abc9877887becd77f621a84a869acd641036b41639772"
+    },
+    {
+      "path": "game/images/bg/copa_casarao_tarde.png",
+      "sha256": "d16bece0dd4913ff6734cc9d8f1f7655264b6612221734140a41db80e6e9788e"
+    },
+    {
+      "path": "game/images/bg/copa_torre_tarde.png",
+      "sha256": "3c87f80df83b13b041df771d46fa750922035aedc4060d1ffacd7afb5d97f004"
+    },
+    {
+      "path": "game/images/bg/cozinha_noite.png",
+      "sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152"
+    },
+    {
+      "path": "game/images/bg/demo_day_auditorio.png",
+      "sha256": "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_manha.png",
+      "sha256": "6dd00d1e3db4c094f2da27a1ac75ee24e468e5ebe1aa19e07d30e3487afd6c5b"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_noite.png",
+      "sha256": "ac7da24927d81d5002631a266b0a87eab5c69a32131cac244dcd0643b8b20abb"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_tarde.png",
+      "sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1"
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_manha.png",
+      "sha256": "9b764897741e450067ad4891b05a077d9eec44dd6937bdaaaa9c36085f9020aa"
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_noite.png",
+      "sha256": "c09ff27db82dee7819a1cea80ace25c3f558001503b60db2e5fa13ecc01f2f9d"
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_tarde.png",
+      "sha256": "c595290645a43404672ee26aabc920a9563f7f68718f626e631c4eed16ce0ec6"
+    },
+    {
+      "path": "game/images/bg/escritorio_festa.png",
+      "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_manha.png",
+      "sha256": "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_manha_ocupado.png",
+      "sha256": "cd87ad2c27e9850cfb694c61a20327f15858d584a29bc50641142ae8093c36ec"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_noite.png",
+      "sha256": "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_noite_ocupado.png",
+      "sha256": "0cdad800e5078820b2fa4df1c09e631f37b529174528f3667d24d67c8e573694"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde.png",
+      "sha256": "455e6ff626d51e1ea989da3b3015463d0afdbca1b6e0e4be43e549979e3e5a12"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde_ocupado.png",
+      "sha256": "4435e27285dd403cb9d13129d116969c6a79bf3ee611a9d594de5cf930ebfa8f"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_vazio.png",
+      "sha256": "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1"
+    },
+    {
+      "path": "game/images/bg/escritorio_medica.png",
+      "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206"
+    },
+    {
+      "path": "game/images/bg/fachada_instituto_manha.png",
+      "sha256": "fb76b7bb8ba9771205dc8d0bd96d1236d6324c3bbbd4220b15ecf7c4222a1749"
+    },
+    {
+      "path": "game/images/bg/fachada_instituto_noite.png",
+      "sha256": "8aa70067ee2af7ee7750bc303d62e6898a1092dfa9d27972a4cf0fa8f369e391"
+    },
+    {
+      "path": "game/images/bg/fachada_instituto_tarde.png",
+      "sha256": "51cb2540676d25606adfe6e6f90f90339ab3e7c046bee34ee76f0d04771248cb"
+    },
+    {
+      "path": "game/images/bg/quarto_manha.png",
+      "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886"
+    },
+    {
+      "path": "game/images/bg/quarto_noite.png",
+      "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74"
+    },
+    {
+      "path": "game/images/bg/refeitorio_noite.png",
+      "sha256": "77285b20480f4744fbe8d0ae2a5cc26fb448ca67b5fafaf5e868a5de48d28be0"
+    },
+    {
+      "path": "game/images/bg/refeitorio_noite_ocupado.png",
+      "sha256": "efb2d0f54cc374caf70b40af52fcda0a8fe68054a8b0a2656607516a592e662f"
+    },
+    {
+      "path": "game/images/bg/refeitorio_tarde.png",
+      "sha256": "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe"
+    },
+    {
+      "path": "game/images/bg/refeitorio_tarde_ocupado.png",
+      "sha256": "a7fa880962dad17984eac39ec0d2d06555471f30596510bfc72fe349d12af57d"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_noite.png",
+      "sha256": "c670b5039d575e53a39a1ab677f91440d5ec10114dcebd31fe4f2551b33a6ea0"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_noite_ocupado.png",
+      "sha256": "2205683f8e5bae335a75077f94727a1bfa86989d303ba70ef9ccd3a8d70608b4"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_tarde.png",
+      "sha256": "84c015371e84cb024fa1125edba0b5943ba31d4dbe1eba2f1a8c4e1b8a0a302e"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_tarde_ocupado.png",
+      "sha256": "88df0573093465eea09e417cb9e7f18a291eb2dd6097b78b63c1b3210e50fac8"
+    },
+    {
+      "path": "game/images/bg/sala_arquivo_tarde.png",
+      "sha256": "651365c8a60dacc7e74cab26594e20cd125e5660a2319a00e2a72801841e8a47"
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_manha.png",
+      "sha256": "9ddbea164f3d21071f7f1dbbd66e9b310613b2e09559ece7b25a9717899b249e"
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_noite.png",
+      "sha256": "e775e5a38aa6a60f741d21943ede0ecd18dc3ee507f104adc0a6256def495eda"
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_tarde.png",
+      "sha256": "44f1ee2307c314ea648c7f6dea5f445facdbd45fc19e90585cb60026d407fc86"
+    },
+    {
+      "path": "game/images/bg/sala_servidores.png",
+      "sha256": "5ea60f07394358ce2b71f77317228cf8218e9c8d4244aad84b2b37d8af9d55ed"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_manha.png",
+      "sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_noite.png",
+      "sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_tarde.png",
+      "sha256": "33f5dae65a210f49d54f5a4fe91dc7a6b41ab1308dabb525d125e24121a49db7"
+    },
+    {
+      "path": "game/images/bg/startup_terraco_noite.png",
+      "sha256": "7938c9321537fcd5b9edddc20e7f4810af29e1e74df1de1f0cfeb9d4e3b13cce"
+    },
+    {
+      "path": "game/images/bg/tela_conquistas.png",
+      "sha256": "d06451cb2aa6520dff2f9c6c4d31a4deebb7104bf365147c3b702f9d0a450302"
+    },
+    {
+      "path": "game/images/bg/torre_cab_dia.png",
+      "sha256": "a794d5771b1ce3fea6bcd23a63010982882f4b0833e3f20050b87b2fae90cf5c"
+    },
+    {
+      "path": "game/images/bg/torre_cab_noite.png",
+      "sha256": "40b75c57e7acfd3db08a3910b0ed0dd4ada3dd5368514d126b657d8d9f65b893"
+    },
+    {
+      "path": "game/images/bg/torre_reuniao_dia.png",
+      "sha256": "b55c5e2f2d0dfb30de9341b433cc554dde3ea2286c39e23ee794eff398984188"
+    },
+    {
+      "path": "game/images/bg/torre_vertice_exterior_manha.png",
+      "sha256": "74ed253955cb2be338114223e72f472e83940c734add5370ed81e49531711d5b"
+    },
+    {
+      "path": "game/images/bg/torre_vertice_exterior_noite.png",
+      "sha256": "7907b69169c0ad199860e8203dba0fba76550c1acd7848af831a7ce81d66d767"
+    },
+    {
+      "path": "game/images/bg/torre_vertice_exterior_tarde.png",
+      "sha256": "991c07017d7f6886317be36f795b75246ec874973877d397cab3feb3a9c35c45"
+    },
+    {
+      "path": "game/images/bg/transicao_calcada.png",
+      "sha256": "e5205f5f9d9d23eeb457db9dc37061e7890702381c4ebc4b5e58dc45d2eedeaa"
+    },
+    {
+      "path": "game/images/bg/transicao_calcada_noite.png",
+      "sha256": "c95d2077e7f027cbc7e9bf52056f8a49791689581d6981945d7c9ad42b27e938"
+    },
+    {
+      "path": "game/images/bg/transicao_campus.png",
+      "sha256": "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71"
+    },
+    {
+      "path": "game/images/bg/transicao_campus_noite.png",
+      "sha256": "71fe0da10d91526fd43471c5f1d7bcfc8cea15ae2a3d539a78dd4d0526452b32"
+    },
+    {
+      "path": "game/images/bg/transicao_elevador.png",
+      "sha256": "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7"
+    },
+    {
+      "path": "game/images/bg/transicao_elevador_noite.png",
+      "sha256": "81fe2c3784d4b05c35816a42787a0d5cfa8b9a0770628106f6661f39ae02506a"
+    },
+    {
+      "path": "game/images/bg/transicao_escada.png",
+      "sha256": "b833e103e4866ef26b610a86b0699d70e765a8736efe2c1ecd7a860d876ea442"
+    },
+    {
+      "path": "game/images/bg/transicao_escada_dia.png",
+      "sha256": "1d99a3e46540ef6687634acaf9700e0c462031d53c8ea51dbe6bda465da6f961"
+    },
+    {
+      "path": "game/images/bg/transicao_escada_noite.png",
+      "sha256": "98338ea48465b0c87da73f535d0ab45eeae158588e9602ab711d7380af56155d"
+    },
+    {
+      "path": "game/images/bg/transicao_metro.png",
+      "sha256": "fdcf2026a9d50d3ef3f6f0836f61ebbce0138c4cbbaca080c0fddaf24b961193"
+    },
+    {
+      "path": "game/images/bg/transicao_onibus.png",
+      "sha256": "ab56aa85240e967f4b062c1fd7c4f1fedc9779ade6e19af29ada07f394b104b9"
+    },
+    {
+      "path": "game/images/bg/transicao_onibus_dia.png",
+      "sha256": "d38b8d72f7f3b81ccee72ec234a2554145ebea6a7eec07aaf33106f03a7fbc7e"
+    },
+    {
+      "path": "game/images/bg/transicao_onibus_noite.png",
+      "sha256": "633ff85bbe4853906908e5d17502a2bc564b444b3802af0a9434d52a83705985"
+    },
+    {
+      "path": "game/images/bg/transito_botafogo_manha.png",
+      "sha256": "7714edecd880f6698dcca5b0f12b3a49bae5e7af25eea6e58ce63f499592ff61"
+    },
+    {
+      "path": "game/images/bg/transito_dia.png",
+      "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635"
+    },
+    {
+      "path": "game/images/bg/transito_manha.png",
+      "sha256": "209079a5847ca72deab92e0229904d1a1952e7c4933cd9f4ef0f59fa9641e691"
+    },
+    {
+      "path": "game/images/bg/transito_noite.png",
+      "sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79"
+    },
+    {
+      "path": "game/images/bg/transito_tarde.png",
+      "sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc"
+    },
+    {
+      "path": "game/images/brands/byebyefumo_icon.png",
+      "sha256": "c3a58f2532701829ed1815a4939cee39a79e2c2c6ebd2f7c024f17442c424b68"
+    },
+    {
+      "path": "game/images/brands/compasso_icon.png",
+      "sha256": "5e963198d6694c9634553d929eead4bd856566ef6fcd0a07fad8aedf7c83e0cd"
+    },
+    {
+      "path": "game/images/brands/granago_icon.png",
+      "sha256": "3f8a03142d1b56ac7dcd1d998a0bd03fa0b221830f7b8d1fbc8107a5d72c9177"
+    },
+    {
+      "path": "game/images/cgs/c1.png",
+      "sha256": "7acf697f6811d01483a9a1ffd40c42cd5002dc1a829665817b85aa4faf920234"
+    },
+    {
+      "path": "game/images/cgs/c2.png",
+      "sha256": "177d7a5baf39a79a4dac6987c2143edcea3508b6161722a5561ae78b5ab100dc"
+    },
+    {
+      "path": "game/images/cgs/c3.png",
+      "sha256": "2070d36ac7fa7d7da0a354637b89aba482557b7e8d48a6df6b9ad817881d32c0"
+    },
+    {
+      "path": "game/images/cgs/j1_chuva.png",
+      "sha256": "373c7958fd82953faf01ddb04b9c0d4f057732024f21fb1534b1ab42c9ee4489"
+    },
+    {
+      "path": "game/images/cgs/j1_seco.png",
+      "sha256": "68f6e747f51b3f82527c7344ad41f0106348cb3dacaa4b4bd92147346cc7d9d5"
+    },
+    {
+      "path": "game/images/cgs/j2_cafe.png",
+      "sha256": "d92a0b857f6dc502b9368b914107c7bb8ede75afbc782ebe366b5d7da2bed916"
+    },
+    {
+      "path": "game/images/cgs/j2_cafe_noite.png",
+      "sha256": "930e39c4a683feec2e37572997bfc87e5bf137f8ca84b13e063f3ef8bdc5bbaa"
+    },
+    {
+      "path": "game/images/cgs/j2_orla.png",
+      "sha256": "a379317ff64542e399a3efd9296ebc91872046b88625776ac4737c667585dec8"
+    },
+    {
+      "path": "game/images/cgs/j3.png",
+      "sha256": "2603fd618950b5e03ef52173b0f43ea2b148584826633d731caaa4ec80460db9"
+    },
+    {
+      "path": "game/images/cgs/j5_campus.png",
+      "sha256": "28bdaa6fb32ecdef4f2840684c598c8e219c31d00d0d5f4e7fa6b0d2f423dddf"
+    },
+    {
+      "path": "game/images/cgs/j5_casa.png",
+      "sha256": "b0ed4dac23d88ff6c8701dc9f29f1d364119e9e5ecf0338f0b55a6ebd3cbe7ce"
+    },
+    {
+      "path": "game/images/cgs/s1.png",
+      "sha256": "174de547274e21ec8fa2c422c471a6cbb6a0253494f69ad255b0510c59b6229b"
+    },
+    {
+      "path": "game/images/cgs/s4.png",
+      "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39"
+    },
+    {
+      "path": "game/images/cgs/s6.png",
+      "sha256": "2cdf1d42867c657e4d97fe6aa0d7e89791b6c7b7f92a0f81c4ecdbdb6a71582e"
+    },
+    {
+      "path": "game/images/cgs/t1.png",
+      "sha256": "7ecde768916ac0586d71220fad553f1e4e6495f212a1039dfc19a67fc6275977"
+    },
+    {
+      "path": "game/images/cgs/u1.png",
+      "sha256": "493632fcee7b53b2928957ec8120ba1a3aa7f2f6ece53ea495e5641389880c32"
+    },
+    {
+      "path": "game/images/cgs/u2.png",
+      "sha256": "349d8f49048d9135c933432556287b98afed5a60b4e75069239e595f91a4619b"
+    },
+    {
+      "path": "game/images/cgs/u5.png",
+      "sha256": "dc32b494f4c708293ac2cfc70ffcec0ed7a55edfc8614f78992a413d2310db11"
+    },
+    {
+      "path": "game/images/characters/aline/neutral.png",
+      "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+    },
+    {
+      "path": "game/images/characters/aline/positive.png",
+      "sha256": "72d53bd73458e5bb65b3c1a5f28ddd22f2e4e26218a8c1854a8026ffcaa7ca27"
+    },
+    {
+      "path": "game/images/characters/aline/retorno_neutral.png",
+      "sha256": "9db3eea8a975da442860801445043aa2f34451e4360d3e628e337a9e2b22854f"
+    },
+    {
+      "path": "game/images/characters/aline/retorno_positive.png",
+      "sha256": "64d152257f5184b9efb7c460163c83d43e3960cb89aa3978032e3781e2be33fe"
+    },
+    {
+      "path": "game/images/characters/aline/retorno_thinking.png",
+      "sha256": "56922faaca98f83e3d0bbf1358184c4bd3c6dd8a38ec76cdc1f5988015c3d8ef"
+    },
+    {
+      "path": "game/images/characters/aline/thinking.png",
+      "sha256": "77f532970a7b404ddeadbc37cee626e19f3d28ed31823d93c1bed1712ee4be00"
+    },
+    {
+      "path": "game/images/characters/amigo/base.png",
+      "sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73"
+    },
+    {
+      "path": "game/images/characters/amigo/portrait.png",
+      "sha256": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c"
+    },
+    {
+      "path": "game/images/characters/bento/neutral.png",
+      "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+    },
+    {
+      "path": "game/images/characters/bento/positive.png",
+      "sha256": "613a79731d3016b154e9b1fb41546edd57b92392a8e1aaf660b75440d7dc5ace"
+    },
+    {
+      "path": "game/images/characters/bento/retorno_neutral.png",
+      "sha256": "513f6ddb770cf81f2db70474bf5534ca45ec794285e04648d57001732b75c986"
+    },
+    {
+      "path": "game/images/characters/bento/retorno_positive.png",
+      "sha256": "8dcbafb4adc7cae75638441c816c46218a755c7b75272d2ce33413613c28d6b8"
+    },
+    {
+      "path": "game/images/characters/bento/retorno_thinking.png",
+      "sha256": "77a5470e49b5ee5275a227c50840083e198c005e38b4f26831e586893214e6e4"
+    },
+    {
+      "path": "game/images/characters/bento/thinking.png",
+      "sha256": "7f1c05a2f003c7de4a2fe3ec73c13c0d62608c751004392856e8324f1ec37e5f"
+    },
+    {
+      "path": "game/images/characters/co_dev/neutral.png",
+      "sha256": "37fcb470d3f787de30852aa2efef47c6da47658e9038cb29cae590c7b2788712"
+    },
+    {
+      "path": "game/images/characters/co_dev/portrait.png",
+      "sha256": "4cb8344ca0efe962936a84546e58687014023dfa6e17f3c6291a9a9135627118"
+    },
+    {
+      "path": "game/images/characters/co_dev/serious.png",
+      "sha256": "aa0a7243ee1f47d59b83f12c066b056408847c7dbb35a16a62806b5593128dc6"
+    },
+    {
+      "path": "game/images/characters/co_dev/thinking.png",
+      "sha256": "69edad16de760873a93337d26945e7539910f7299810670793e189e21d93252b"
+    },
+    {
+      "path": "game/images/characters/co_legado/neutral.png",
+      "sha256": "7e9035bc18d178e00bde2f2101a84a62d680bf19e77285544b06a89d29cbc924"
+    },
+    {
+      "path": "game/images/characters/co_legado/portrait.png",
+      "sha256": "9c6bd76a33779e46107a1d0d97ccd50a2c1652f18b1e3d9935f965ae7e8bbd32"
+    },
+    {
+      "path": "game/images/characters/co_legado/serious.png",
+      "sha256": "a0d8a6bed6552ab8cf271d5256b493e4787ad5ea96550b5e08c47a0d7678f313"
+    },
+    {
+      "path": "game/images/characters/co_legado/thinking.png",
+      "sha256": "42df9ea73418b0134a390509d5d23d1585568dff50542adeff58096aa552576f"
+    },
+    {
+      "path": "game/images/characters/co_mentora/neutral.png",
+      "sha256": "9ae5e7fb5f161a3eddd1f4b619df76ececcea451047c25e2db52c15ad2a18286"
+    },
+    {
+      "path": "game/images/characters/co_mentora/portrait.png",
+      "sha256": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814"
+    },
+    {
+      "path": "game/images/characters/co_mentora/serious.png",
+      "sha256": "40a440a9f0fe265453c39f712537f8c26e64b94cfce0b988658e79cbe63fc29d"
+    },
+    {
+      "path": "game/images/characters/co_mentora/thinking.png",
+      "sha256": "6d49e3479d086a4b8d11cbf0b481f85e647831e7f0ff377673aaf3e856c5e319"
+    },
+    {
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9"
+    },
+    {
+      "path": "game/images/characters/co_qualidade/portrait.png",
+      "sha256": "fb4a2fa03b47bd0cc7be0bb20707b43eaad73357937cc4335e64932e99533796"
+    },
+    {
+      "path": "game/images/characters/co_qualidade/serious.png",
+      "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc"
+    },
+    {
+      "path": "game/images/characters/co_qualidade/thinking.png",
+      "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93"
+    },
+    {
+      "path": "game/images/characters/co_supervisora/neutral.png",
+      "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b"
+    },
+    {
+      "path": "game/images/characters/co_supervisora/portrait.png",
+      "sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c"
+    },
+    {
+      "path": "game/images/characters/co_supervisora/thinking.png",
+      "sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418"
+    },
+    {
+      "path": "game/images/characters/developer_ai/concentrated.png",
+      "sha256": "383b0b539a548b94ae6722c33903962fac228e67b8a3163176433e2aff8379df"
+    },
+    {
+      "path": "game/images/characters/developer_ai/portrait.png",
+      "sha256": "7b028bed440bfb8c7e17e9ed674e34b6434136b8c6722745ccb557ecb3e19704"
+    },
+    {
+      "path": "game/images/characters/developer_ai/positive.png",
+      "sha256": "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e"
+    },
+    {
+      "path": "game/images/characters/developer_ai/thinking.png",
+      "sha256": "1a8fe512490014da94f4a212834775e5cccd86bb942ebc9079fad12f38a38f2b"
+    },
+    {
+      "path": "game/images/characters/developer_coding/neutral.png",
+      "sha256": "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d"
+    },
+    {
+      "path": "game/images/characters/developer_coding/portrait.png",
+      "sha256": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929"
+    },
+    {
+      "path": "game/images/characters/developer_coding/serious.png",
+      "sha256": "265cface91f822f76f6d8182089f146c78f000434993dc4ce85c9f92de39fd26"
+    },
+    {
+      "path": "game/images/characters/developer_coding/thinking.png",
+      "sha256": "8c790a2e7c02eafcf952f6ee6829d6f25a789b928d269cbde86aaeedaef8d38f"
+    },
+    {
+      "path": "game/images/characters/developer_management/portrait.png",
+      "sha256": "a0d64e4bcc9a9aac66fc74a576d22ae5b174c052e2b7135aecc554aadf173fc1"
+    },
+    {
+      "path": "game/images/characters/developer_management/serious.png",
+      "sha256": "1ad3161f1f8e914db0711fcd51e39bd4b8f486fa15dbd29717ada2e008ee13df"
+    },
+    {
+      "path": "game/images/characters/developer_management/thinking.png",
+      "sha256": "7a88eb1ffbb1ad0c4631b81d8e63c341b9e89c7714fe8f7670ff1cc6e950e777"
+    },
+    {
+      "path": "game/images/characters/developer_project/confident.png",
+      "sha256": "5e4933ea70ad93b1ac2e029c78970faaa4cdd1870e7c8f7d359fe0acaac4155b"
+    },
+    {
+      "path": "game/images/characters/developer_project/portrait.png",
+      "sha256": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a"
+    },
+    {
+      "path": "game/images/characters/developer_project/serious.png",
+      "sha256": "2e7b57aae6a164c6adaebf10c678d33068de99777fa57c173cab7a3463274b5a"
+    },
+    {
+      "path": "game/images/characters/developer_project/thinking.png",
+      "sha256": "330d65fe241363e4a3d2fc5d387f6db4d231175f77bffd70620218c25558172a"
+    },
+    {
+      "path": "game/images/characters/developer_quality/portrait.png",
+      "sha256": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5"
+    },
+    {
+      "path": "game/images/characters/developer_quality/positive.png",
+      "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4"
+    },
+    {
+      "path": "game/images/characters/developer_quality/serious.png",
+      "sha256": "244674b00b2bcdaf8f5e35d0a8719588225e9383b274fa671434f2687a2b2be8"
+    },
+    {
+      "path": "game/images/characters/developer_quality/thinking.png",
+      "sha256": "e5d343a1ae222bef711446f5a4a372b8a20ff33284e8bcc19d7939fc099c2a16"
+    },
+    {
+      "path": "game/images/characters/developer_requirements/enthusiastic.png",
+      "sha256": "59568f0f1bd002cf6dddf024b485348686924e4637a5a50d49c6ad0b42a747ea"
+    },
+    {
+      "path": "game/images/characters/developer_requirements/neutral.png",
+      "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f"
+    },
+    {
+      "path": "game/images/characters/developer_requirements/portrait.png",
+      "sha256": "5846f5a36350c76a8e517ea6d522d8e1e95ba94c72de575b0c1d3f28b65c6b25"
+    },
+    {
+      "path": "game/images/characters/developer_requirements/serious.png",
+      "sha256": "9748c58e7a47ebed57448acefd62c92f798ec32fb2d3bfa146d571fda06fb62a"
+    },
+    {
+      "path": "game/images/characters/developer_requirements/thinking.png",
+      "sha256": "e5f5a85326789d542a0614bf3cc9bc293bc56a8e7645d255c2b21db2ab26bc98"
+    },
+    {
+      "path": "game/images/characters/developer_security/portrait.png",
+      "sha256": "ffecb888f777d9312eaad025cc67f0e4290ab719ccc5b9984593d29b26dd7301"
+    },
+    {
+      "path": "game/images/characters/developer_security/serious.png",
+      "sha256": "91fca18b9d4f377403211bdbe06113eb212ed4174969d96df51ccfac21a08f78"
+    },
+    {
+      "path": "game/images/characters/developer_security/thinking.png",
+      "sha256": "8ced56e89ef09f7bd24569b86a67795c4acc8813d48666fc749b3f3e85c15c21"
+    },
+    {
+      "path": "game/images/characters/developer_test/confident.png",
+      "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09"
+    },
+    {
+      "path": "game/images/characters/developer_test/enthusiastic.png",
+      "sha256": "74147a4ab4c29fe0c4ac37a248d426819cd313d060ef8e0c875bca98b200e006"
+    },
+    {
+      "path": "game/images/characters/developer_test/portrait.png",
+      "sha256": "6b8d63d2757e731493e2b99ab9f5889f37439ebee0b93df00125951702129f18"
+    },
+    {
+      "path": "game/images/characters/developer_test/serious.png",
+      "sha256": "99cbef64e7bd4d14288f84d9a0d94b0205d4b8dfde57e8c0ad01ffa618754c49"
+    },
+    {
+      "path": "game/images/characters/developer_test/thinking.png",
+      "sha256": "9b576a4291442e71a9056ba13f6dbffd435a3b4ba9e48317fccc443d61b837ba"
+    },
+    {
+      "path": "game/images/characters/doutora_1/neutral.png",
+      "sha256": "b581d167e2d06265341dbe191d191aa0c9879fa9131f7da38c613ff8889ece2e"
+    },
+    {
+      "path": "game/images/characters/doutora_1/portrait.png",
+      "sha256": "197d724a5637eb00d2f075bda805f493afd47e1b48047cdacfa888d5937bb67e"
+    },
+    {
+      "path": "game/images/characters/doutora_1/positive.png",
+      "sha256": "d9c3d004a038fb9b4855b4ee1621677528f1068d6a77e9102f86de1ae9589511"
+    },
+    {
+      "path": "game/images/characters/doutora_1/serious.png",
+      "sha256": "435314497bedb6266cdebcec1eb35c2c54c50d5e9b39bf0082b5cb9b6a92b08f"
+    },
+    {
+      "path": "game/images/characters/doutora_1/thinking.png",
+      "sha256": "a69c7a35bed54219731bf1924949332e83d1d01a2e2dd32fb32238c71277aa6c"
+    },
+    {
+      "path": "game/images/characters/doutora_2/neutral.png",
+      "sha256": "8846b1f408931e67a4f807dbe7d330c09958b2ae2b595d0a12c713a9f89928bb"
+    },
+    {
+      "path": "game/images/characters/doutora_2/portrait.png",
+      "sha256": "90efa26e7525f31ac0816bdbbd7f98df83bb4fd39ca84241034368e6e8eb576b"
+    },
+    {
+      "path": "game/images/characters/doutora_2/positive.png",
+      "sha256": "ae91801374ff92cf06b4a69aec5bb833044a5a3bed8479ffd55e8626c0c06696"
+    },
+    {
+      "path": "game/images/characters/doutora_2/serious.png",
+      "sha256": "cc7b1f0aa0ecbdb5cbe1e8c3ebd40c6b825f5b723e1494413e03a163ea90d0b2"
+    },
+    {
+      "path": "game/images/characters/doutora_2/thinking.png",
+      "sha256": "fbcc37014ef921ff63bcf367a808c9ca6b1e5d42ddd186007d2b4517b5b3bf68"
+    },
+    {
+      "path": "game/images/characters/helena/neutral.png",
+      "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+    },
+    {
+      "path": "game/images/characters/helena/positive.png",
+      "sha256": "8d3113f2d2da0d1bb11c114ec4740c9ae9d69a8e824df6ea3ef3fe35cafa7655"
+    },
+    {
+      "path": "game/images/characters/helena/retorno_neutral.png",
+      "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29"
+    },
+    {
+      "path": "game/images/characters/helena/retorno_positive.png",
+      "sha256": "0585900f01c338555f68b1e07c28121c4a6b3aca2284213296a5e9632e27a942"
+    },
+    {
+      "path": "game/images/characters/helena/retorno_thinking.png",
+      "sha256": "ebbc49c15ec65c5c5f21e547c22d72f2ba22e30a9ded37ef25351d6dc209b29c"
+    },
+    {
+      "path": "game/images/characters/helena/thinking.png",
+      "sha256": "d5f639c9f18209eac2e53354a20421a2a90a61b83c13fb91a7b7dbacd45759fa"
+    },
+    {
+      "path": "game/images/characters/joice/campus_caring.png",
+      "sha256": "abc78a5967cd372c39bf6cf535c05ff46645d13e2e722a64186d43849c30273c"
+    },
+    {
+      "path": "game/images/characters/joice/campus_laugh.png",
+      "sha256": "6e80f7bd10ed370283ca2733d9c93c7dfbc26b841f65dd3d9d3f3ff5f70ddb1f"
+    },
+    {
+      "path": "game/images/characters/joice/campus_neutral.png",
+      "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb"
+    },
+    {
+      "path": "game/images/characters/joice/campus_positive.png",
+      "sha256": "8050e8dd4b94199dce2708e373b5f6e07683f54eba0feeef8f73f8c3f55cff78"
+    },
+    {
+      "path": "game/images/characters/joice/campus_thinking.png",
+      "sha256": "1bc143a1090cd580aac10c1685c9082db5d8bc9767b7412be166d0afb82e326b"
+    },
+    {
+      "path": "game/images/characters/joice/casa_neutral.png",
+      "sha256": "d8e9c03da804bc53ec46973f03224200f6ccde2ba198b6402fd16795c37e9042"
+    },
+    {
+      "path": "game/images/characters/joice/casa_positive.png",
+      "sha256": "8c42aa6539f1670d811057a955c83997d5af2549b5de65b9f12d60c6196bcf3c"
+    },
+    {
+      "path": "game/images/characters/joice/casa_thinking.png",
+      "sha256": "efd4a6fd4f7938a6754dc000fc0b9635ac06adb9c77b50a477b75b31c080bc19"
+    },
+    {
+      "path": "game/images/characters/joice/celebracao_neutral.png",
+      "sha256": "960578587bec086d363b4591f8a254fc081ea5591a043da823853eca725b52ab"
+    },
+    {
+      "path": "game/images/characters/joice/celebracao_positive.png",
+      "sha256": "02e0b56aa917afeccfc210ff22f8bae5d6de06690d44c0927b094f061a8a04a3"
+    },
+    {
+      "path": "game/images/characters/joice/celebracao_thinking.png",
+      "sha256": "ff289727520b81f7a91fd401325e5be414a8e8334be12a9a443fdc43f0282938"
+    },
+    {
+      "path": "game/images/characters/joice/chuva_neutral.png",
+      "sha256": "846a3e1a5c08f919e154b9aa0f90760cda3742bc6b5e33ac8d1c99f47738ad0a"
+    },
+    {
+      "path": "game/images/characters/joice/chuva_positive.png",
+      "sha256": "935f381e89e1dd82ae593b3b6e1b618677ba27f94f5352db0dd1be45dbe4c855"
+    },
+    {
+      "path": "game/images/characters/joice/chuva_thinking.png",
+      "sha256": "b73748abdb1dfca17046918230d8230930f6eecd635ccb2eaa0d7a5eb89ba549"
+    },
+    {
+      "path": "game/images/characters/joice/passeio_neutral.png",
+      "sha256": "cec746013b10d8d1af760056e9a59a224c2fda93bb13c46cafa1fc634f4db917"
+    },
+    {
+      "path": "game/images/characters/joice/passeio_positive.png",
+      "sha256": "78fd54a80bc1efa49d8cc5ae805aff2cb4bb4472d2082a7dec427159156bdf70"
+    },
+    {
+      "path": "game/images/characters/joice/passeio_thinking.png",
+      "sha256": "17d21d16e1dcd16a32775edfd4064f229e19e0fb7221f913cb34575fcba3ab28"
+    },
+    {
+      "path": "game/images/characters/joice/portrait.png",
+      "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3"
+    },
+    {
+      "path": "game/images/characters/malu/neutral.png",
+      "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+    },
+    {
+      "path": "game/images/characters/malu/positive.png",
+      "sha256": "5e99e3e03fdd626f9d7a1d3159e5f66b0f071cf187a45f43684a426732c9d042"
+    },
+    {
+      "path": "game/images/characters/malu/retorno_neutral.png",
+      "sha256": "6bd81119d175ed39c037606a50bf1e52a244e4bab861df21b57aca35aed243a0"
+    },
+    {
+      "path": "game/images/characters/malu/retorno_positive.png",
+      "sha256": "00177ba98cb6ea58fb2a86a1893efa7b5aef34bce89e20c669ab47ed5771de44"
+    },
+    {
+      "path": "game/images/characters/malu/retorno_thinking.png",
+      "sha256": "6ef66b1146160508fbc7e13543514ccbc8b2c1e85240dc30eedfaa18373b6626"
+    },
+    {
+      "path": "game/images/characters/malu/thinking.png",
+      "sha256": "c01eb01f251a0caeb910cee249d6b3eb84f4778b596c956ebc13cf16317db399"
+    },
+    {
+      "path": "game/images/characters/nara/neutral.png",
+      "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+    },
+    {
+      "path": "game/images/characters/nara/positive.png",
+      "sha256": "0e24e30558f61b0014d920317772f024cfb915a4355c815ef7cf78550c6556da"
+    },
+    {
+      "path": "game/images/characters/nara/retorno_neutral.png",
+      "sha256": "61c6ce21b53ebc5aba258defdffc2b07d152f294dc0d87738a8280335cf18912"
+    },
+    {
+      "path": "game/images/characters/nara/retorno_positive.png",
+      "sha256": "b154eb84fc565397f942da3207583cefbaed9f0136126d58643eb0d2453f6bc9"
+    },
+    {
+      "path": "game/images/characters/nara/retorno_thinking.png",
+      "sha256": "f404e9e62bd85046269cc5339bc68598642720f51387d94e82f9d335bef82421"
+    },
+    {
+      "path": "game/images/characters/nara/thinking.png",
+      "sha256": "746155084a59265ff4d8abcfee5939a4939fb6743548d11b6d5ed384e5acb88e"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/neutral.png",
+      "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/positive.png",
+      "sha256": "dec0f643262c6d1ec2cdf9f0505fd5047b10eadd7d2007c6c4892cb668e8d279"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/retorno_neutral.png",
+      "sha256": "d5707392ead5075a034256282bd6adadd37a73a5eb959b17bf09234941e143b2"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/retorno_positive.png",
+      "sha256": "e852573162b16555ba78cb51fddc1a54c6a108c3bcbe0d633d9be30d31e195cd"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/retorno_thinking.png",
+      "sha256": "22133e547ab884e9ca5928f621c360de161922bb5b8dd0f92e1bdf611ef1c7f5"
+    },
+    {
+      "path": "game/images/characters/saude_npc_celia/thinking.png",
+      "sha256": "76369d05b231ae0112907b97b2c74e3a782f555a34cb5c6a0095d79ee0cd9000"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/neutral.png",
+      "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/positive.png",
+      "sha256": "282dd2dcce2dc82457afe72987ff0e83944b677c91f09b9b5683e261ddb28235"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/retorno_neutral.png",
+      "sha256": "6fe6c081730ef881fcced03ace1f308166db408ee57853ebeab6a47dd5e1074d"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/retorno_positive.png",
+      "sha256": "12b09a16bd8414f56845c4399c1d2ed212542ffce73b7cc9c751551dc273bfb6"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/retorno_thinking.png",
+      "sha256": "53a2723207a7df8073253172c6a4b6caee903a3bbe0a950bfb11277df80b09da"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/thinking.png",
+      "sha256": "84c5021a8bef7294929284be23745f202a878b7f395a413dc86c870a3ed97cd1"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/neutral.png",
+      "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/positive.png",
+      "sha256": "fe9f0f419e6ecdbfba86f1dcd24be7d631b8b358960eeb0ebd72006a8cbc5e13"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/retorno_neutral.png",
+      "sha256": "594e81b8316c0a149acb0423649ac8fc37327861b6ede676e2963080e54ad6c6"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/retorno_positive.png",
+      "sha256": "34a6f925574159a17ffeb953dd88c9b0c77f3decd149fcc93c2f20384c61e8ce"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/retorno_thinking.png",
+      "sha256": "660a1c37c97c1a4123c455f2f340973e3e8cfd588c85a48508a7569514444f7a"
+    },
+    {
+      "path": "game/images/characters/saude_npc_recepcao/thinking.png",
+      "sha256": "ebcf0523a8d3e7e53376db6cd505db8a793e454f5cb4381236676b89b466521d"
+    },
+    {
+      "path": "game/images/characters/sergio/neutral.png",
+      "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+    },
+    {
+      "path": "game/images/characters/sergio/positive.png",
+      "sha256": "a02fc8a013b106834062e3a6da69c87031720eaf02d76f0d66145f9cb0708add"
+    },
+    {
+      "path": "game/images/characters/sergio/retorno_neutral.png",
+      "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+    },
+    {
+      "path": "game/images/characters/sergio/retorno_positive.png",
+      "sha256": "8334d3a9985dce6deee89746cb92f759f51752977f97be50f7c358e633bf2dfa"
+    },
+    {
+      "path": "game/images/characters/sergio/retorno_thinking.png",
+      "sha256": "0c2803abb9a69c5e1077f257fe31c025046f3184ce7305c9e1c92109ab813d43"
+    },
+    {
+      "path": "game/images/characters/sergio/thinking.png",
+      "sha256": "c5af7a2b23fd47d2cf33cdae6d5e8becaedf2a60eedd686184cd8e6011c1b3ba"
+    },
+    {
+      "path": "game/images/characters/st_ceo/neutral.png",
+      "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074"
+    },
+    {
+      "path": "game/images/characters/st_ceo/portrait.png",
+      "sha256": "9beafc61370b52f3891e94ecd0bb99b3aa218604cc7c058a6b387c1f5744c0b8"
+    },
+    {
+      "path": "game/images/characters/st_ceo/thinking.png",
+      "sha256": "3e1390f9ce998328a8b37a2eb68b460bfe6777ea4c2a99bca5f58602267ffcbb"
+    },
+    {
+      "path": "game/images/characters/st_estudante/neutral.png",
+      "sha256": "1357477391d18ffabaaf747a6929d8efdd0dafe0eb76e9aed0322f5861ef30e4"
+    },
+    {
+      "path": "game/images/characters/st_estudante/portrait.png",
+      "sha256": "de3753d74905244e891624ed31e7b879c349613b75314c9a8842b55a0ed5ccc2"
+    },
+    {
+      "path": "game/images/characters/st_estudante/thinking.png",
+      "sha256": "6e24f2f1c7a058a009b1a9bec5535f4e91735c1246bd45725e74059c89012219"
+    },
+    {
+      "path": "game/images/characters/st_mentora/neutral.png",
+      "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9"
+    },
+    {
+      "path": "game/images/characters/st_mentora/portrait.png",
+      "sha256": "e6ab64d818714c13dbf804f814784c13bba8d2a3a03ed4a5f840f5b17cfd822e"
+    },
+    {
+      "path": "game/images/characters/st_mentora/serious.png",
+      "sha256": "554e82b49bbe6832abfa4e0369e0d4fddca109db87319afcedc293d4ddb7c489"
+    },
+    {
+      "path": "game/images/characters/st_mentora/thinking.png",
+      "sha256": "a136078cce945b5cc6bfa7d44f40fce0ea1a4af691aea0cf3c32433f9958c2eb"
+    },
+    {
+      "path": "game/images/characters/st_mobile/neutral.png",
+      "sha256": "bbe72116334beb2ac493f06fb0f530376135faceeae71759f5acae1dacda0263"
+    },
+    {
+      "path": "game/images/characters/st_mobile/portrait.png",
+      "sha256": "1649dbb77bda7fec49451a107ba10d5e4c2323aa37c17f057d1ed16cbec81ccc"
+    },
+    {
+      "path": "game/images/characters/st_mobile/serious.png",
+      "sha256": "6fdadb80e8a4f86340a8be9b27d6055c9d7aa394c94fb7915bb2bd7489174542"
+    },
+    {
+      "path": "game/images/characters/st_mobile/thinking.png",
+      "sha256": "0690739649cdb21e082e6e558511b149d9b47ab8c3ed005bf120dc9f7e8c3b61"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/neutral.png",
+      "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/positive.png",
+      "sha256": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/retorno_neutral.png",
+      "sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/retorno_positive.png",
+      "sha256": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/retorno_thinking.png",
+      "sha256": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83"
+    },
+    {
+      "path": "game/images/characters/st_npc_italo/thinking.png",
+      "sha256": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/neutral.png",
+      "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/positive.png",
+      "sha256": "fae707a98bccd10b98843bd12259c8b05c345f0c2afe940b8fdceccd9b9fd899"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/retorno_neutral.png",
+      "sha256": "917e29c56b2023664bbec8b10ef63bf3dceb8af2f2d8ea1583d303b84715577e"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/retorno_positive.png",
+      "sha256": "2ae08c95f18b8789bcd875c536a3eddacd2508b754456822394bd76899b627b7"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/retorno_thinking.png",
+      "sha256": "13ed055405e15158ff6f8408f75756e6cab0662d82965e6f298c9beb9ebf2a66"
+    },
+    {
+      "path": "game/images/characters/st_npc_joana/thinking.png",
+      "sha256": "753d329efa18f452cf525f892229c2a38da8612244ae3c08daa5874a87f4ae2a"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/neutral.png",
+      "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/positive.png",
+      "sha256": "fceda1876f0804da419ec4bc5171e26ca886fa5d5768a3719615e585208b4b66"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/retorno_neutral.png",
+      "sha256": "93d6c72cccf68b29e51d28216c6f2926c27d0e6f322b6f3bc5b3e43dbc8a814c"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/retorno_positive.png",
+      "sha256": "5e7c5fa705d07cee3c40b4e109927f6633393d9996c00c51db733ae94beb79f8"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/retorno_thinking.png",
+      "sha256": "f91c3296ea64f43b427d973bed16be16d6279787d18bd447e47cbef0de5577fe"
+    },
+    {
+      "path": "game/images/characters/st_npc_rayane/thinking.png",
+      "sha256": "9f086a22290aa3a0dc0d94af76ea2bf9732c54f25d5e4fcda8f4f50c65de6f5f"
+    },
+    {
+      "path": "game/images/characters/st_qualidade/neutral.png",
+      "sha256": "583e845d5e616f7a5251289152c6893bc5eb99890b15029d568e08f5c8d5b280"
+    },
+    {
+      "path": "game/images/characters/st_qualidade/portrait.png",
+      "sha256": "d392618e012209ff33b49bc3dc361249c01ea0df486e787e3cd6594cac75caa0"
+    },
+    {
+      "path": "game/images/characters/st_qualidade/serious.png",
+      "sha256": "1ab98c1c2187bad81bc3100cef0156b043f53d077a1c46bcfa8f8d1050feaf7b"
+    },
+    {
+      "path": "game/images/characters/st_qualidade/thinking.png",
+      "sha256": "7c34fb41b5e86ea86765781d98e8e963337b2fe5cd95f46f6fa1e801ea5d0a6f"
+    },
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e"
+    },
+    {
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6"
+    },
+    {
+      "path": "game/images/characters/st_techlead/serious.png",
+      "sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28"
+    },
+    {
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6"
+    },
+    {
+      "path": "game/images/eileen happy.png",
+      "sha256": "4005913f69468ac596f2c81291d64ebcf79158eacfc380f007f0e17c7be523ff"
+    },
+    {
+      "path": "game/images/evolucao/campus/biblioteca_dia.png",
+      "sha256": "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4"
+    },
+    {
+      "path": "game/images/evolucao/campus/biblioteca_noite.png",
+      "sha256": "2963bf44c8da9025cb742eb5ffcde3c5a2142e6e0025a74fdd911c438a7d410b"
+    },
+    {
+      "path": "game/images/evolucao/campus/campus_mesa.png",
+      "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25"
+    },
+    {
+      "path": "game/images/evolucao/campus/campus_noite_mesa.png",
+      "sha256": "ff16b1b15e89b0ba302ecdab29881e1a3006e36bfc455a0323daa10bbc88e10f"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_dia.png",
+      "sha256": "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_dia_ativo.png",
+      "sha256": "f6de1f75f2dc437610bfd59f869328f72b04b39dcaceffdc89d4cb466119f7dc"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_noite.png",
+      "sha256": "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_noite_ativo.png",
+      "sha256": "a6a1fb6316b0a1c43e832bd20043b2e7573c7c844cfc28bfdc6afbb5b2381c0a"
+    },
+    {
+      "path": "game/images/evolucao/cidade/praia_areia_manha.png",
+      "sha256": "7a5e387a1eadc252f67363d2eeb51c006f2b14de24061b19619e39a078ba12e1"
+    },
+    {
+      "path": "game/images/evolucao/cidade/praia_areia_noite.png",
+      "sha256": "46449d8d7fed3e8317f836eb74d86485fa6101834b494eef57f3f1901bfe7713"
+    },
+    {
+      "path": "game/images/evolucao/cidade/praia_areia_tarde.png",
+      "sha256": "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_dev_retorno.png",
+      "sha256": "5f1e1578dca7ddf136dad481d53342e16f2d4636dfa0dd508ae13cf9361c3ebf"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_dev_retorno_positive.png",
+      "sha256": "b8594defb917dcc6290260d8f520bff096ebcec982f6cf52e31980c0967cba71"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_dev_retorno_thinking.png",
+      "sha256": "af4b1449d2ee137e7f13e816f38ac68b2c9a2b5b27c5d8486f02405f4a3ed987"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_mentora_retorno.png",
+      "sha256": "679ddd17a96b3af6c6028873a3be0240a1828dd5cefe8e2e3695ed4fd22beda9"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_mentora_retorno_positive.png",
+      "sha256": "6d1fb3a3dc414842a45bff294b3dcc5add456b00ac3cebe48e9e8e628f353926"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_mentora_retorno_thinking.png",
+      "sha256": "f3e8a6cfdef58cd9be3975d3dddc8c97c008a11ddbdf3f2aca856db3fb8c69bd"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno.png",
+      "sha256": "a670310a6422b696104b3ef4f295d74b2e52f28711983e5c5ce4b4c595cfdc7f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno_positive.png",
+      "sha256": "69656e0da4336b83fb31774c467ef863edaaf6eaf96a6ce7a4502972cd9f0561"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno_thinking.png",
+      "sha256": "ffda93b3e94fdb833e9a13cfa0677322b75a0ad9900d9d31fa229a16a1ea2643"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "sha256": "f07985321fb3b070c9505ebc338600f356a04426aafd8d4ba0d7a2e09e297e5e"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png",
+      "sha256": "1a340bb9419e46703323fce6f049297cde57d2812647928a9b706cdf0895bbba"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png",
+      "sha256": "92019f92392e26f203f8bc5bc19f1cf69c64473ba0d8cf4609ad9aa1d6a4c885"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_supervisora_base_positive.png",
+      "sha256": "2416b444934fd27a76ff834d285ab32438c8dd3eaebabe69c71e5019d288aa3d"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno.png",
+      "sha256": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno_positive.png",
+      "sha256": "a54aa43a365e06b0a815d3e5979a3f7c54b2743aa8e825b980014a884c1b9b03"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno_thinking.png",
+      "sha256": "381856fbfcd8d20c7bca1f37d74e785daae9a53e8f3b28ffdd5811a8c9623356"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_ai_retorno.png",
+      "sha256": "b5af0f5fe4795d5d804a4427dbb68de0b951945a7e425d044b2db7d2f924a33c"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_ai_retorno_positive.png",
+      "sha256": "d03bff015f9adee561a7bfa35d92c1c6cd9aff302adcdb634645cb9c5330e72f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_ai_retorno_thinking.png",
+      "sha256": "3d96d2638f03efc03f2f06a212f4bbad39f3bdff1a5d68cd2cb5d9f0fa7d1eec"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_coding_retorno.png",
+      "sha256": "9492e8f16304d9e3e01fae98694813982c603e0f2fb391ce81b3475b92c927f1"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_coding_retorno_positive.png",
+      "sha256": "23e238cdb772b40996beda99ce5831e478297bdbd98951b216f2d8cb53cdf7ab"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_coding_retorno_thinking.png",
+      "sha256": "851bc6375b525e6b7b9c2c015f100a4afba38cf3d7e487bf4cf726c83d1165fd"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_management_base_positive.png",
+      "sha256": "5cf84d875cddfe66e17883f56de9866450cef6d55138bf66ba39fa6fe6966c3e"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_management_retorno.png",
+      "sha256": "1d1bd551c601b31dadd352aa09826706497efaec363e10bc93fef3bdf02b7394"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_management_retorno_positive.png",
+      "sha256": "e30de9b21ba588785f2af792f73cf3a8d80a6d0db9f74bca27c816624c04b9d3"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_management_retorno_thinking.png",
+      "sha256": "22d3a35e3774c1a998b33ea3d7353318833dc5e71983b1e5a3cb1a038c044bd9"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_project_retorno.png",
+      "sha256": "3bf7848d3bf266ef2193da7f5d845655102a048cd6713781bc4570a0b7fe4693"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_project_retorno_positive.png",
+      "sha256": "5ad6412439ea9f5190cead6d5ef83141d7b108c4ac1174da0c66771e081aaed3"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_project_retorno_thinking.png",
+      "sha256": "b08afec12ca6baf42512b215dc4d0775853d675f33f5b83b050ccdd8a7ec850e"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_quality_retorno.png",
+      "sha256": "208806568ebce9cadfb5c0a2d7c4955f64cf2b348b2c1e41439b78e526203d99"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_quality_retorno_positive.png",
+      "sha256": "530634d19eb357a810d51c6f9a1105a6e82703881c96d0779367a98afdda11eb"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_quality_retorno_thinking.png",
+      "sha256": "0fd9735d8bf88402883041615ea5566335e10f3bb72539099cebfd0191d35576"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_security_base_positive.png",
+      "sha256": "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_security_retorno.png",
+      "sha256": "0bae30a6139270c46a98ed6a344151a46c778a9adb2a9b0711bacbd1c86121ab"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_security_retorno_positive.png",
+      "sha256": "b186f74c7f2dcd9c5840a80144dc44274f378556ed6405b9a9f10160aa8324c4"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_security_retorno_thinking.png",
+      "sha256": "fa9dac4eb2e461b4c1295472c8c02bebc86f1bceab89a54db4188796cbd4ff67"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_test_retorno.png",
+      "sha256": "ad1b57af2e45e012a6b38db639e390d09855c75129137dc57f0779b1ce40f5a4"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_test_retorno_positive.png",
+      "sha256": "cd9bafd94414f5e97a5bd88ecd5a50798bfec72683250d2a03f14a82b34148de"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_test_retorno_thinking.png",
+      "sha256": "a29aa4f9afc0f9712a5ab79a5db6a4f8ffb9f6af5931d29170b40f583c84ebcd"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_1_retorno.png",
+      "sha256": "bd87cf403a53f80c291477c71be9e5b8ce55fb95a4b92db40f15432b5e328c23"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_1_retorno_positive.png",
+      "sha256": "46bd0e98d1903e2b321923d36ea84466bae4da3da32ba92704bb43f0d00c2f50"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_1_retorno_thinking.png",
+      "sha256": "3f4e3c36c4b7fef02bee9fef0ac569701cf706b9b68044e774f73f2606d98543"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_2_retorno.png",
+      "sha256": "210e9c470c97b835654dc885004bc5d50238f0e06e6d4651a30d6d7474da3a80"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_2_retorno_positive.png",
+      "sha256": "ae304e8cd93e1f23e14cd10c7b8fb0bc07deb004a9101993456628fc2c370d2c"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/doutora_2_retorno_thinking.png",
+      "sha256": "107d8e0dcb1ad449c488b645d61a88584c9446b90ce5e13bc21768de3798d0dd"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/emily_campo_neutral.png",
+      "sha256": "036640e32e3e4d0e49fd810d384bdafffa94f9f7cf8fbe89d4ebc755364b3a2f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/emily_campo_positive.png",
+      "sha256": "ba31472223635f11a1366932fb3ebfa003c0b951bdda1ea55dfae8a4aad7165a"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/emily_campo_thinking.png",
+      "sha256": "c3a1181be4bfbce1ec8ed804336c18eade8bb42be5ee88f0c991fb9f9244381f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_casual_preto_chiclete.png",
+      "sha256": "043a234bb45c1961665d52abc33f4a06eea9352f6b4a0909105912d7d2e57756"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_casual_preto_neutral.png",
+      "sha256": "9b0f3a59585de298813cb449520511782abecef0b6b65f929e7561ca73c31826"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_casual_preto_positive.png",
+      "sha256": "c9148080b0a190f56d72b20707b7d167b8cd38a18f7938c837445b5d05ea6fb0"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_praia_neutral.png",
+      "sha256": "63d4597a8b8eddfa7aaff241d87c2e8342f573fb2d23e02b4e3e074bcb918b0a"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_praia_positive.png",
+      "sha256": "b9c5fd02fab88bf86261526df513249c0bd2027dc827958e63624282e49c70e9"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/joice_praia_thinking.png",
+      "sha256": "0e75795e44ceb34caa01eb55a24f535c6dae156b247bfa83322c0adbac98aff8"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/jorge_arquivo_neutral.png",
+      "sha256": "396775845d6df640b5413fbd09782e4da3ca4b4fb0029bb0fd5ba6c5e2353545"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/jorge_arquivo_positive.png",
+      "sha256": "fe5cb09f0d47bc7d5f44543de3460015b86c82476fb1b3c3e06d85d03ac81587"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/jorge_arquivo_thinking.png",
+      "sha256": "55e02f25ec06a03eff1b5ac337bef25f241689601343d825f174e673b96f7f94"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/lorena_pesquisa_neutral.png",
+      "sha256": "aa540f7193318c02704d468f721b031331a0d481b812bb9584f40963d034321a"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/lorena_pesquisa_positive.png",
+      "sha256": "ebc8610e9ba7180ba94eaa506bda9382b4d4996ccd973a76483f20366dfad5f0"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/lorena_pesquisa_thinking.png",
+      "sha256": "f4793e680ae5e1a29f8ae768f94212a7a4d615ec1d01757f3ee97720b3a4159f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+      "sha256": "22dc123ec766dc5ff41e72a7522531b9b8a928a84bf1c4eb856b33d08a92b33e"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/npc_roommate_base_thinking.png",
+      "sha256": "14966258d89ea29f96f4d826f4bd521e2083db844ae9777a39340b80ad455314"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno.png",
+      "sha256": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno_positive.png",
+      "sha256": "c4de6be358bc7ad3ed86fadd285c8571d26b44c83ed488540f16dbcd067f3ff3"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png",
+      "sha256": "2a182dceab232c256802cd37dff96e00cf8bdd9b42a02ba3a19d11ed349329b3"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_ceo_base_positive.png",
+      "sha256": "0e4d94ef7742e38a8359275d77207086c29e6c96e6d07f77f3950e4d109e265b"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno.png",
+      "sha256": "74c6041d459d3103a24dc3940e46b4d2d5df7439ebd2959764767de17ee5fe6f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno_positive.png",
+      "sha256": "490ce02d18916b47d3c1ca708ead2932ffbdfc8f917911f800fe4e64163f4384"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno_thinking.png",
+      "sha256": "e08c6fc0518dfd9e269766f79f52fd781b6f66856b47d6cca90c80312e7cca57"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_estudante_base_positive.png",
+      "sha256": "6900f87e7855c0d47a2e1df9f6f5161846bc38db6b33655f6ab190cb1a6396f2"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_estudante_retorno.png",
+      "sha256": "f946209959f6ac25e21629e823ca1dcc5ff54bfef6c969414ff755201ea01422"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_estudante_retorno_positive.png",
+      "sha256": "0f45c2f673c01d15b87648f08b8363b4c44ffb6f85ae137026046effc8de343b"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_estudante_retorno_thinking.png",
+      "sha256": "c47b3a0ba783eada67a3c7494ef520f920e7d67d2207fd3632f805b868215b2b"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mentora_retorno.png",
+      "sha256": "70c2ed00bdb52b55f9626651d949fbee90b75f0a04cbd0b95a96d4e846b9ff6c"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mentora_retorno_positive.png",
+      "sha256": "dd461b8e3a3cb47aec5c1d83aae31e8852727a4a5dea8675497f31be675ca178"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mentora_retorno_thinking.png",
+      "sha256": "3bdb2a4d6f2fe2bec76a75e0978f5e453a9c454e96f364861ce27412893ca414"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mobile_retorno.png",
+      "sha256": "443d1aadfc39ab3ba01cd350f42ced372a46fbb6b482b71f16be4a3a45c1aa02"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mobile_retorno_positive.png",
+      "sha256": "1b2dca1e49b7dbcc4ff9858bb7b1eb3194cfd74958d945f83319b78038d4c50f"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_mobile_retorno_thinking.png",
+      "sha256": "45a5a9fef13f6b6ecf615247011f4624a4b5564c42ea929b55f74749a241e348"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_positive.png",
+      "sha256": "3c1af1ecb2ef003488429ec5fde9700037792fbdcfe4062b51552ea332e78fe6"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png",
+      "sha256": "5962543ac80c873ccbf41a1e5fa95582b93552e6bc74991b91c7f61567667c89"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_base_neutral.png",
+      "sha256": "f363160623c0712b57ce43b06925ef2079c39432176b203d65dbc6eabffb9774"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_base_positive.png",
+      "sha256": "4bfd6638497e82b671185fc4007fa47bb7d6d97558f67b431254da321bd7d312"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_base_thinking.png",
+      "sha256": "72c1483fea1b1cb1730c9ea16ace53a286084ffdfaff332a134a59d3319085af"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_portrait.png",
+      "sha256": "635d3d20f63a298501adc5362484b411d28fb9e0e74ae795aa13925388f9f7c3"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_retorno_neutral.png",
+      "sha256": "11673cf94b723ea640077e891c47c0d46e7b4716c127cba67d86df69f6daca7c"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_retorno_positive.png",
+      "sha256": "634e5265b4cb6cb9535a8427890b03a48ed5266ee5b7c83840772c0742e3f612"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/bia_retorno_thinking.png",
+      "sha256": "26201cfb2afa92c112fe0dc7cf3b1b75ac0f3aac922c2992bc8be4fcafc81451"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_original_neutral.png",
+      "sha256": "0e826d1fa2dd203e1b560dd4431a60c36f031bfdf63dd9359a17584026d6dcb8"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_original_positive.png",
+      "sha256": "9843346cc938c691f82e97b3cd20a3984e61058979b07550bfa4205cafd9b25a"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_original_serious.png",
+      "sha256": "9792178a604df3f9128ce336397ac8fb17c4daf084eda55429a98108b713497b"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_original_thinking.png",
+      "sha256": "dd9c86e234b16eb1fd285216f5d65e4ab3d832de79ef95a6d64a19cd7e378144"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png",
+      "sha256": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png",
+      "sha256": "dd0f4152199ab69b3c60af8a2c04928b8df9cdab9d849bb4abf889f22e199456"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png",
+      "sha256": "42ae8b7acde9f68c40073aefe57d730085ce3fd3e325a27c24bc738e5154e884"
+    },
+    {
+      "path": "game/images/evolucao/harmonizacao/lorena_portrait.png",
+      "sha256": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_dia.png",
+      "sha256": "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_dia_ocupado.png",
+      "sha256": "a8f3b2d06a09984848af7d4fe36d35fa93f423bf7938959717b2b36f6d871954"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_noite.png",
+      "sha256": "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_noite_ocupado.png",
+      "sha256": "cf7f0ad5e1c38b663e8e7561cf1d0eb4536b210c4fd0470b5c554ea50141822d"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_terminal.png",
+      "sha256": "7cdbd211847dd22ca2524068a6c0feb8686615d97ebad132db83dabf17f5ce61"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_atendimento_dia.png",
+      "sha256": "7908eb61e63dda2de712e7522a633f7e82eed137692c5cb5ca2527c76637acd2"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_atendimento_noite.png",
+      "sha256": "40abd71c12ffe6fca73f5e5d49bd063b2635a1b3d9ec07e2945bc65df8720b73"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+      "sha256": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_consultorio_noite.png",
+      "sha256": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_prancheta.png",
+      "sha256": "0ace0ddaaceefd9e02ea432bfc418756d0256f7b66db24e2a64793caba6364a2"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_recepcao_dia.png",
+      "sha256": "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_recepcao_noite.png",
+      "sha256": "d4cac54491a67953768f6a7f111fe581d345d062b29393abe45e73cc05cbfd64"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_entrevista_dia.png",
+      "sha256": "adbd5e6d5e7e6a93f9b7e8c63a608fbdf2ab31794834ade2baa1a1989349914c"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_entrevista_noite.png",
+      "sha256": "506801a9642d6231f5140e82fa84bec3da2495b92762005bef33eb88a748fce8"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_pasta_recibo.png",
+      "sha256": "efcdd86d2900c874f7814f234923af6ad7fb26ecaf07782e049ba30257e81fc7"
+    },
+    {
+      "path": "game/images/evolucao/joice/amostras_tecido.png",
+      "sha256": "252d6e0e7224f4e14947e76b9a92067f25b91aece0f5bfafe082a77ea71248a3"
+    },
+    {
+      "path": "game/images/evolucao/joice/caderno_colecao.png",
+      "sha256": "0527620cb37bb47656a065b29344d68501f592ec1088481cb79fce06e8aae9a3"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_chuva.png",
+      "sha256": "0bdcdb9727151e9eb574930778e7aefefad6d82c9423dcfb8d7603ab062b3481"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_dia.png",
+      "sha256": "1e7626d5ccbbfa79fbc8956f162805089662832ddeb67e38cf6cd5ac5ca45280"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_noite.png",
+      "sha256": "31f558b82e7181561c432de8eb047cbfd8f3461d3d71c6a7eb57e9beaf34b27f"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_tarde.png",
+      "sha256": "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d"
+    },
+    {
+      "path": "game/images/evolucao/objetos/bloco_de_notas.png",
+      "sha256": "7c5c8d37febc98d4a7db499f3a2b685a72404801e9a0d9dedd601282495fef12"
+    },
+    {
+      "path": "game/images/evolucao/objetos/caneta.png",
+      "sha256": "806c09da464f6d4c52b38b301bc2a720d15fd839238d7f9ee63866944c50d202"
+    },
+    {
+      "path": "game/images/evolucao/objetos/celular.png",
+      "sha256": "00d339383b262743a007b79d4a7d28f4ed96140a1a553337408d04faf473ddff"
+    },
+    {
+      "path": "game/images/evolucao/objetos/garrafinha.png",
+      "sha256": "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3"
+    },
+    {
+      "path": "game/images/evolucao/objetos/notebook.png",
+      "sha256": "05f0beec4709b704b215385297e69187b79df795e47b26cadea9dd19916d7edd"
+    },
+    {
+      "path": "game/images/evolucao/quarto/celular_manha.png",
+      "sha256": "85ec9b2f14e02a76af346f2bf2e44e949d0e116dd954076543bab14cb9947bfc"
+    },
+    {
+      "path": "game/images/evolucao/quarto/notebook_fechado_manha.png",
+      "sha256": "b6425154e7ba41f71a9899fcdecf4dd9d778085967ff8e9ab20c61bf225712a9"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150"
+    },
+    {
+      "path": "game/images/evolucao/ui/dialogue_frame.png",
+      "sha256": "d91e0f2e2602eb9b34c514ddf7bd852af3423d138129e649d9ff7fc46f550502"
+    },
+    {
+      "path": "game/images/favores/animais/gato_deitado.png",
+      "sha256": "5474b785648bfb84d46af019a5225b10f90b925afe501408bcf94770aa35185b"
+    },
+    {
+      "path": "game/images/favores/animais/pingo_deitado.png",
+      "sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8"
+    },
+    {
+      "path": "game/images/favores/animais/pingo_guia.png",
+      "sha256": "af9eb0af602cd4dc7753de33a8528770e82e94ddfe5b5f5748a15cadb2a3ced4"
+    },
+    {
+      "path": "game/images/favores/animais/pingo_sentado.png",
+      "sha256": "ae9792ff78ef0bf298cf03f0974bcef54dababa18503f880b79e08ededee0e21"
+    },
+    {
+      "path": "game/images/favores/artefatos/academia_folha_mural_aberta.png",
+      "sha256": "7af1ba71e2cb03e14bbcac2c2c07400760ff64c4b628ad090f47f04a5f4290c7"
+    },
+    {
+      "path": "game/images/favores/artefatos/academia_folha_mural_confirmacao.png",
+      "sha256": "106f015a418317e50c9c3918565b8a47c0309083ffd3e4f4691ca4005361774a"
+    },
+    {
+      "path": "game/images/favores/artefatos/aviso_prova.png",
+      "sha256": "31c9e502a5efc94e10e38863158cac83f297cd98c50894d682a17eebeda735d2"
+    },
+    {
+      "path": "game/images/favores/artefatos/bento_cartaz_encontro.png",
+      "sha256": "d66b90198fa3792a23eb5e1d358698270a4bd1a141ee2124403df9e1d8ba0148"
+    },
+    {
+      "path": "game/images/favores/artefatos/bento_cartaz_rotina.png",
+      "sha256": "82a960ca48d6d6fdbac815d3e6ce2e3426a3dd79e5cd7376a3563149a210b375"
+    },
+    {
+      "path": "game/images/favores/artefatos/bento_folheto_perguntas.png",
+      "sha256": "1d47b3f27c356f057418a9a382286d779acf01eeb5e9208947c88990c5965520"
+    },
+    {
+      "path": "game/images/favores/artefatos/bento_folheto_primeiro_contato.png",
+      "sha256": "2d8cfc2f7cb5bd509bdb1da846c275668b315db9fdc7b2a7baeafde520678ea7"
+    },
+    {
+      "path": "game/images/favores/artefatos/bento_folheto_rotina.png",
+      "sha256": "9ec44b3d71e090a412151cfebe77aede26fdde70e99b9e25dd7b55b0156ceaac"
+    },
+    {
+      "path": "game/images/favores/artefatos/campus_foto_banco.png",
+      "sha256": "efdc3a2211fb84e61ad8a4d97e74671bfa156a843fba4c58002a39f1487f0454"
+    },
+    {
+      "path": "game/images/favores/artefatos/campus_foto_bebedouro.png",
+      "sha256": "9112de620fe3fcdd0c0fad082c8bed32f59e2a5f911cfca85ea4fcdf2a49b302"
+    },
+    {
+      "path": "game/images/favores/artefatos/campus_foto_corredor.png",
+      "sha256": "99e8fccb9b6bb1fe5996b6aacf19b4adeea99482f0d540fc5a8bd7607fa0373c"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_cartaz_corrigido.png",
+      "sha256": "8fac77892ec546d28acdc4716c1f5929c871ca70c977deee693cba036699557a"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_cartaz_corte_curto.png",
+      "sha256": "d60e8b9d65d4b0fe7991b3621e1e2279220b13cd9993edb7c5415b39473557bc"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_cartaz_roda.png",
+      "sha256": "3ab1ad7878b2c64c71299be49407c6838e08137c40f99ee3592bb57b0d998261"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_foto_ademar.png",
+      "sha256": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_quadro_conversa_parada.png",
+      "sha256": "30cef9f28fc537798fcf20ad9235810978d6ccd34a064adcd4dc71fc8ff5f535"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_quadro_frutas.png",
+      "sha256": "546e9ac3a6aa8169a5e40488e159c7bee54711f5c8d2da548e7306461ed2557c"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_quadro_onibus.png",
+      "sha256": "2611bfd3d06fb37ab5b74b51995798bc7b5d5bbd649263faeec3b5114cc2e15c"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_quadro_portao.png",
+      "sha256": "168ec0d1e08196b585c10ddcdac2e4515a901a47090c7f39061f06080d78b276"
+    },
+    {
+      "path": "game/images/favores/artefatos/cine_quadro_toalha.png",
+      "sha256": "fe6d228aeed46f4534b16d2a3c82e6c7d5d45e60f172375a553f1f98227da720"
+    },
+    {
+      "path": "game/images/favores/artefatos/concurso_convite_mostra_aberta.png",
+      "sha256": "e40ac631b17e95fc1217bea8b9701ab170a781e800984ace5c7639cb4710fcf5"
+    },
+    {
+      "path": "game/images/favores/artefatos/concurso_ficha.png",
+      "sha256": "43505fa814b57dc1d9c8e7f1d4c050e65f3db6ecf9d0652b5277499444fc484d"
+    },
+    {
+      "path": "game/images/favores/artefatos/concurso_regulamento.png",
+      "sha256": "26abee3786203cce8924637acd1a1ac48888b8a9dd73a3f3cd243efbc4681e52"
+    },
+    {
+      "path": "game/images/favores/artefatos/folha_prova_corrigida.png",
+      "sha256": "8beae7b086cdcab4e1996eca29810adc5044eb9fdd8b2555f55cb6058b5beb1a"
+    },
+    {
+      "path": "game/images/favores/artefatos/folha_prova_em_branco.png",
+      "sha256": "0aaa46081c6c1f4b90d1cb35c11f6797b711a4e3b6da3fb8dc98d4d1969d5b39"
+    },
+    {
+      "path": "game/images/favores/artefatos/folha_prova_respostas.png",
+      "sha256": "5a0d591a1e3b19502d388d94e0fd9ee6f452d09f0dfe90d577d43585f6e4746c"
+    },
+    {
+      "path": "game/images/favores/artefatos/folha_prova_revisada.png",
+      "sha256": "4ab09a81fb6afcbfafc9ce16203a8cd69275f5b16c624cad104336400d4572bf"
+    },
+    {
+      "path": "game/images/favores/artefatos/foto_joice_banco_riso.png",
+      "sha256": "ff3d3e8004bbcde3034760686b9766984c2077ad5458fba8896f5ddb7f2dd10c"
+    },
+    {
+      "path": "game/images/favores/artefatos/foto_joice_cafe_cadeira_riso.png",
+      "sha256": "b659264b067ee67198a8ff14340e1cf187607a113496d4a88468cbcb2d86d82b"
+    },
+    {
+      "path": "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png",
+      "sha256": "4efe385823af9ffb850f2826eb1612a5b7578f69a3d99e9873ca49bbe778e687"
+    },
+    {
+      "path": "game/images/favores/artefatos/foto_joice_mureta_tranquila.png",
+      "sha256": "8279a83f2b1fa4e445549bddba7c6562cb9482615b78b491623a6926160080b6"
+    },
+    {
+      "path": "game/images/favores/artefatos/jantar_receita.png",
+      "sha256": "8eee60b8573c43d42d578181dbc3c38bb3e366070125d2c527c651773a6a6e7d"
+    },
+    {
+      "path": "game/images/favores/artefatos/jujuba_foto_bola.png",
+      "sha256": "35a52c2b95bc37494e29dbd7a9eee3cc7108870cdb348e84e86f5d4165e79b9b"
+    },
+    {
+      "path": "game/images/favores/artefatos/jujuba_foto_focinho.png",
+      "sha256": "521795ff69ca5857689e383f46c87ad8f9b45bd633ec17332c5a384a17915025"
+    },
+    {
+      "path": "game/images/favores/artefatos/jujuba_foto_retrato.png",
+      "sha256": "23f20be467f59a74d734fdabf0f85567937b7d612ed5eaeec239f8a51e642b8a"
+    },
+    {
+      "path": "game/images/favores/artefatos/nara_obra_ave.png",
+      "sha256": "7565a3d01e80f7d7b5ead958406985b7eaabb074d181446472903677fd3f29f4"
+    },
+    {
+      "path": "game/images/favores/artefatos/nara_obra_casa.png",
+      "sha256": "83d17441e6bc361ee2e187ed29233c2680b8c8f8005ce6836950374777bdfdf7"
+    },
+    {
+      "path": "game/images/favores/artefatos/nara_obra_janela.png",
+      "sha256": "0dcf7707858e2b0f5b46911664a90f9323269487e91dbbb12046dfd5ee0fbc4b"
+    },
+    {
+      "path": "game/images/favores/artefatos/pontes_disponibilidade_aline.png",
+      "sha256": "bb9c4643d4fac4d3e31011b3bf3d3b53669fa20aa64e972e764acff2844bc9f6"
+    },
+    {
+      "path": "game/images/favores/artefatos/pontes_disponibilidade_davi.png",
+      "sha256": "c733ed77e0edeb3a81a134d9de571ed7f2ee6d515d5167da9afceac76f9a7902"
+    },
+    {
+      "path": "game/images/favores/artefatos/pontes_disponibilidade_extra.png",
+      "sha256": "15d23883517cf22eb6e9aa70e69dd4375eba76267c0b01358a192519fbc7860b"
+    },
+    {
+      "path": "game/images/favores/artefatos/pontes_disponibilidade_rosa.png",
+      "sha256": "ee25bf4bccff8263b84a7609affbc877da09acaa4b706e6a9939d9d68679bbf7"
+    },
+    {
+      "path": "game/images/favores/artefatos/sergio_cartao_caixa.png",
+      "sha256": "fe54372b6c4a9e846bf84082ff85a9edb02c84c2cc66a871d48f7bce84e651ce"
+    },
+    {
+      "path": "game/images/favores/artefatos/sergio_cartao_luminaria.png",
+      "sha256": "9e30dc1da30c811681fb7260112ac9c376afa0824ea62e59ed4ffdd7a682e3e3"
+    },
+    {
+      "path": "game/images/favores/artefatos/sergio_cartao_vaso.png",
+      "sha256": "96922b4a3e4b287db238bf9f8b709a4dd6b86bee290c1a22e708bf0ad8b3236c"
+    },
+    {
+      "path": "game/images/favores/artefatos/sergio_folha_catalogo.png",
+      "sha256": "7ca056a01de070746c1d920a617d363b6789fa1897be7b426940fad5b02e01f1"
+    },
+    {
+      "path": "game/images/favores/artefatos/varal_impressao_manha.png",
+      "sha256": "6cc3d9dc5a71c8638d2b69596fe3cca0a635ad1cb7385d41f1d19de36cce4b20"
+    },
+    {
+      "path": "game/images/favores/artefatos/varal_impressao_noite.png",
+      "sha256": "288a62e03005d3411480d9241e3b3f1d4609e845331e5b71670f605eef09b35d"
+    },
+    {
+      "path": "game/images/favores/artefatos/varal_impressao_tarde.png",
+      "sha256": "e6cf6862d6bfcfe065a4c64458c74b8a9a7b42e54d2f8f9e0bc4a0c27ea32f81"
+    },
+    {
+      "path": "game/images/favores/bg/academia_estudio.png",
+      "sha256": "593d7aeb616c1aa46d19c4f1f69a82350b7aa67d02d7cc75e8a62b266d44c6ef"
+    },
+    {
+      "path": "game/images/favores/bg/academia_recepcao_manha.png",
+      "sha256": "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22"
+    },
+    {
+      "path": "game/images/favores/bg/academia_recepcao_tarde.png",
+      "sha256": "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2"
+    },
+    {
+      "path": "game/images/favores/bg/aterro_abrigo.png",
+      "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92"
+    },
+    {
+      "path": "game/images/favores/bg/cine_foyer_noite.png",
+      "sha256": "420063b9fa46648b325543857ece517c4b93747cfe880c07198946277f93ea0e"
+    },
+    {
+      "path": "game/images/favores/bg/cine_foyer_tarde.png",
+      "sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_acesa.png",
+      "sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_acesa_publico.png",
+      "sha256": "510606496959d5ca11c2b3ca9515c2ed65e6a565cfd33589667f2db32d978c73"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_escura.png",
+      "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_escura_publico.png",
+      "sha256": "274ad8dcc7f7d228fc57d677fbc932c9cbf39bd7b17d9f75c3de1d3616394cb4"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_projecao.png",
+      "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_projecao_publico.png",
+      "sha256": "cee00104389a018a3b11a6971ad3cd34c88f1909c7cb5fcd05e0e73687a0597e"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_balcao_tarde.png",
+      "sha256": "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_bancada.png",
+      "sha256": "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_corredor_tarde.png",
+      "sha256": "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9"
+    },
+    {
+      "path": "game/images/favores/bg/jardim_joice.png",
+      "sha256": "01d2c24456d6f54ffa7e161e8b7bb49abc4d86710e70ef8e1fec08a9224dc2e4"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_atelie_noite.png",
+      "sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_salao.png",
+      "sha256": "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25"
+    },
+    {
+      "path": "game/images/favores/bg/orla_manha.png",
+      "sha256": "ac70e2a84a30bad1e792c8a86157d373b6745b89fd0b19bf703e39f8b4887eb8"
+    },
+    {
+      "path": "game/images/favores/bg/orla_tarde.png",
+      "sha256": "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_exterior.png",
+      "sha256": "d8b5392cfc9c216c9354ee2ead81ade23985afe52196d28e720290e8247a9d50"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_fazer.png",
+      "sha256": "b1e904fb83a17649a6f78827537de50d53550a28220422b33e410ad03a6228c7"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_fazer_noite.png",
+      "sha256": "7622f162d9915fad662ac6239285206016bd42951794daf76cc69188847e6d06"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_manha.png",
+      "sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_manha_noite.png",
+      "sha256": "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_tarde.png",
+      "sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_tarde_noite.png",
+      "sha256": "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira.png",
+      "sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira_ocupada.png",
+      "sha256": "4b27b7bf304aa36063d0e61f45d3c33da69b06c9bd062b0c03c8f56b638e0c64"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira_ocupada_noite.png",
+      "sha256": "045b62d3610916f46e5a227ab9ef5745d0c78180668d00852e9f2a12f2ae8e8b"
+    },
+    {
+      "path": "game/images/favores/bg/praca_manha.png",
+      "sha256": "d88efca4daea844a62e571a5800f2f68113c738f1edc06b5f2cfc9ad99e5e7a1"
+    },
+    {
+      "path": "game/images/favores/bg/praca_tarde.png",
+      "sha256": "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea"
+    },
+    {
+      "path": "game/images/favores/bg/republica_cozinha_noite.png",
+      "sha256": "69fb3f230f75db51ce1f7801f85dddc8d54a0ad4742d97a6aafe7b49a1e337a0"
+    },
+    {
+      "path": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f"
+    },
+    {
+      "path": "game/images/favores/bg/republica_porta.png",
+      "sha256": "4cb18579ac058d85257e9f05fe0311629b06d2a025b1962c9f0617cc9b80b9e0"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_01.png",
+      "sha256": "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_02.png",
+      "sha256": "65780d1b8fa78a6a2dbe57cdc3a422dc56bb1c0b91cc3f67344cd37fb9707f59"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_03.png",
+      "sha256": "1b22db479b87236f29e887a81a4aeb51b3af14c29a5db8853eae8df765ee980a"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_01_nave.png",
+      "sha256": "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_02_observatorio.png",
+      "sha256": "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_03_aurora.png",
+      "sha256": "3d00dcabbb8010333741d4c90e8f987d28b6521ff15325634f24b623aa7c7dbe"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_01.png",
+      "sha256": "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_02.png",
+      "sha256": "cddde0e0d1fd484007dafa84fe0d55ba2ed99b5c03fe2f283e28397a212a1797"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_03.png",
+      "sha256": "8ef6421e89350ae09d2290cc9bba7b2c05696b2a1f061450b4db81a75b08307f"
+    },
+    {
+      "path": "game/images/favores/objetos/academia_banco.png",
+      "sha256": "ba20d341ff1fdb5ce6223e4561809a638bc7cd5499bd8337c0fd7723869373d6"
+    },
+    {
+      "path": "game/images/favores/objetos/academia_cartao_com_carimbos.png",
+      "sha256": "63f01fe232d0ea1868a38bbe67804d203df525d37df165e7e6a129005ba20c2f"
+    },
+    {
+      "path": "game/images/favores/objetos/academia_cartao_sem_carimbos.png",
+      "sha256": "364f274d8e468b6327bc05521743aa686660c1345ab86bdadb90f8b7646fe9f2"
+    },
+    {
+      "path": "game/images/favores/objetos/amostra_tecido.png",
+      "sha256": "527d96817f15d9676334b465017b3df041051a7ab950ba15acc174f5f7e994ae"
+    },
+    {
+      "path": "game/images/favores/objetos/bento_caderno_campo.png",
+      "sha256": "b17104ea147b620cb6a345f851f1aaee6cd54a747cdf467ae75894f030f929ef"
+    },
+    {
+      "path": "game/images/favores/objetos/bento_tigela.png",
+      "sha256": "1f5ff5f72af007ec53aa1611e7156323b6d98ad9c4aeb38e2322ebc28fd4bb72"
+    },
+    {
+      "path": "game/images/favores/objetos/campus_camera.png",
+      "sha256": "bbbdf473745db83e6df3ea87023c5744631a1e19ec877ca49e0bfeac2395e600"
+    },
+    {
+      "path": "game/images/favores/objetos/campus_suporte_fotos.png",
+      "sha256": "783688c20541690620366c7ad741c7aa823bdf0ec3e192567f5f8a2e9d39e558"
+    },
+    {
+      "path": "game/images/favores/objetos/carretel_coral.png",
+      "sha256": "8bff8a3c8abbc1fa263458ea5d2767902691d95fe59f8652eb1a0c2131a0ccce"
+    },
+    {
+      "path": "game/images/favores/objetos/cartoes_mostra_amarelo.png",
+      "sha256": "7517ee6ed85903113c0ac651fa5a9095c36f521adec386bebdf640e9742d6ae3"
+    },
+    {
+      "path": "game/images/favores/objetos/cartoes_mostra_branco.png",
+      "sha256": "f67a3a83bb7eeea1d3948c7a5aac0a5a6527630d233bb5534b29be454d46a6c1"
+    },
+    {
+      "path": "game/images/favores/objetos/cartoes_mostra_petroleo.png",
+      "sha256": "76663f02047d47af3125e175a0f92efe4693da14b91d196542a180996a6a4f8e"
+    },
+    {
+      "path": "game/images/favores/objetos/cine_cartao_participante.png",
+      "sha256": "403c719fdad878383eca77ab74ba2d559efb81feefd0127a5db6ddad564879f4"
+    },
+    {
+      "path": "game/images/favores/objetos/cine_envelope.png",
+      "sha256": "91d6e74a76ffd0e18da071e1ba342adaf330420b0a6868bf9dc81555e5292b17"
+    },
+    {
+      "path": "game/images/favores/objetos/cine_programa.png",
+      "sha256": "a5581e3f7f51ce071836ef3d34ca020865995ec0a3af666dfe79a39a59b8b2da"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_bolsa.png",
+      "sha256": "5e2bda04ebaec5756b1c61785df5a77e09e8872deec4e128b620e4e94ae64122"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_caderno_receitas.png",
+      "sha256": "90cd0ef51b1b2cbc1af266b6df463b4dd340ad47e0b9aec4903ac24dfce31195"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_caixa_costura.png",
+      "sha256": "96c2fe96c6165f308505ed7e7bc338e40ef498392cfbda963045550c0ec3b15a"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_camera.png",
+      "sha256": "b019b99b14139b4fb419a379fa5ce745084856f6de260125b1b13e1089652824"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_luminaria.png",
+      "sha256": "0bd07c3f32724b7bbaeeecc457090b63f79a03820b18e1a05de93ec0a3ac819a"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_porta_retrato.png",
+      "sha256": "48e7ebff322b240275075224a0e05a111629ae0415811f417dc6c19e43496041"
+    },
+    {
+      "path": "game/images/favores/objetos/feira_radio.png",
+      "sha256": "665767476d99b8aabbd77e1d579e5c98dc21d9d8c4b2ac7cc19a92162de67e5a"
+    },
+    {
+      "path": "game/images/favores/objetos/foto_joice_bilhete.png",
+      "sha256": "c3624a5d586cd35d6267171f56fff6d45b670aa54e6cf2b477c5d9d7fb761f55"
+    },
+    {
+      "path": "game/images/favores/objetos/foto_joice_moldura.png",
+      "sha256": "ddfa2703970864b2813c9cf3012903e880f4347aea3a236fbcc9da8969aa4c67"
+    },
+    {
+      "path": "game/images/favores/objetos/jantar_bilhete_tigela.png",
+      "sha256": "ae0b8ca7c06bf3c272b8f9029e94901fe4765d91598f4e7f359a399530d3ac5c"
+    },
+    {
+      "path": "game/images/favores/objetos/jantar_mesa_aberta.png",
+      "sha256": "a03995d495c73095b37cb0e775bdf61df6caa27cdd26e35a86f1346c12a9917a"
+    },
+    {
+      "path": "game/images/favores/objetos/jantar_mesa_recolhida.png",
+      "sha256": "e7b11ef05663ed42f3c0e35c9217c9453c4e86734ae9885a64e7fda4d1a6e042"
+    },
+    {
+      "path": "game/images/favores/objetos/jantar_panela_funda.png",
+      "sha256": "0a042c7443ba1df6b5187c142d0d587bae5146fffab454661b4aa4e43a934d56"
+    },
+    {
+      "path": "game/images/favores/objetos/jantar_prateleira_comunitaria.png",
+      "sha256": "acf36b9bcb1d6fbb9f7e34a11b41ac7a1d41e03ce822e9ea77599800e2b2044f"
+    },
+    {
+      "path": "game/images/favores/objetos/jardim_tigela.png",
+      "sha256": "cfc7ce5aa1fefd6b75ae37b8af9c8f5ff135e30935f7f4aadd36f9811d60b4e2"
+    },
+    {
+      "path": "game/images/favores/objetos/manequim_peca.png",
+      "sha256": "0778a00f2010b668c10526e313c131c4005e31258b0181c4757cb93952c594df"
+    },
+    {
+      "path": "game/images/favores/objetos/nara_expositor.png",
+      "sha256": "58a574c53f7bc287162331982260d7ef5a0587b0bded0677dbd78b602a8b3be0"
+    },
+    {
+      "path": "game/images/favores/objetos/nara_placa_processo.png",
+      "sha256": "31f71c40bbe3d16dd2be659c3c968ff6bbc6232f090f56b27ca143646dbd4c01"
+    },
+    {
+      "path": "game/images/favores/objetos/nara_placa_tema.png",
+      "sha256": "41af24001845b044ffebbff507e52331ed9c4fec88e84d18c3353ab72cee3e21"
+    },
+    {
+      "path": "game/images/favores/objetos/nara_zine.png",
+      "sha256": "ed06d649a8930d263e91823837901e215668499c39619d4b9fd869eb3bf73b24"
+    },
+    {
+      "path": "game/images/favores/objetos/passe_colaborador.png",
+      "sha256": "1543d07026767d359d0c9f93794b4ad2d75643cc3f3d01b8d47f1447117e8141"
+    },
+    {
+      "path": "game/images/favores/objetos/peca_cadeira_original.png",
+      "sha256": "04eebcfeaf915db3fa097c046e031b02e859ca1f99e2c98594c021ff6153bf1d"
+    },
+    {
+      "path": "game/images/favores/objetos/peca_cadeira_simplificada.png",
+      "sha256": "cf010a3d05621ff33f6d170dd6245b3d6095a741384ee2622674c0cfc2843b1e"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_arranjo_dois_turnos.png",
+      "sha256": "15923c06e65c2e8f4f3bd38d2bc19c7af56137cf5142efd2f5a363805f50f500"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_arranjo_oficina_menor.png",
+      "sha256": "af5f7e13be2313e288bf88fda408ca16e53572e31fc2acbe26f670bf1c7fc2a0"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_caderno_amarelo.png",
+      "sha256": "74ab19282c734725e79e7454475dcf3ebae35725eeba6e8ba6e81b482fb999d2"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_faixa_dobrada.png",
+      "sha256": "0d10183a6546762dab80ba12273c51fae293d877acce018f722c7c48b5a6af7a"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_faixa_estendida.png",
+      "sha256": "97be02dd0ff541078a520e86951e2801e8137ed3fec0e01e24e2be14e60fd183"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_gancho_com_chave.png",
+      "sha256": "3f42c2323966fd625e102c65daae0bce69562e092b4a64ff1e153e4f51ec1f0c"
+    },
+    {
+      "path": "game/images/favores/objetos/pontes_gancho_vazio.png",
+      "sha256": "dc9bd059ca147bda0400108735088af3d597e83124b9e9e258447f433ae02fd5"
+    },
+    {
+      "path": "game/images/favores/objetos/sergio_caixa.png",
+      "sha256": "f882c8aa848a1a0e3a1c73e52463ddcf5ec72cc3c68c68d5d96a4499d52e21b7"
+    },
+    {
+      "path": "game/images/favores/objetos/sergio_expositor_catalogo.png",
+      "sha256": "5b3a7806dadb6a3bea956ccce1ebf3899c4a375e94ae8b1f939d386994fc45f2"
+    },
+    {
+      "path": "game/images/favores/objetos/sergio_expositor_vitrine.png",
+      "sha256": "c7c411d12f22d466175498d1286ac1cfe9970c13bf687b1341906114bc8dbeae"
+    },
+    {
+      "path": "game/images/favores/objetos/sergio_luminaria.png",
+      "sha256": "7ac547fd3d67c5b65351f7b2c0ef7ba2ae811ac24d3b4fdce5f903d5f96e6ba9"
+    },
+    {
+      "path": "game/images/favores/objetos/sergio_vaso.png",
+      "sha256": "a21e135ead07987c3233a1cd1f3d4ae5270acb6bed44a7b9b85cd01b6eb5dab8"
+    },
+    {
+      "path": "game/images/favores/objetos/varal_linha.png",
+      "sha256": "8c8e6f5f8747f3b7bb19013eef6413a96c18409010162d0d09fd1927238fa9e9"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_portrait.png",
+      "sha256": "2eedad82fa86efff93b8a5d6a464cb6ec462d2e463cc46a064c936e67e2f683d"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_acolher.png",
+      "sha256": "1aff4dfffaf1e3355311f0cc8d5d972c539c123f339f9c328578198d956f7922"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_conferir.png",
+      "sha256": "6e740cfc062524b32b690554ad4b23f66b00a94747cba3c5dcf775c3e5ff2c23"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_explicar.png",
+      "sha256": "4c46fa3e14389224bb338d4ab011cb63a06343819d1d6db56955448aab108622"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_acolher.png",
+      "sha256": "936273b98ca7607df38bf0f60d62666824e8efc8bed53e53be93edf2f6c28224"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_conferir.png",
+      "sha256": "00d87c92fcd77e8bf5dfcc14715a264f00f54576275b1d6e3d7913e3d1df983f"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_explicar.png",
+      "sha256": "1a1178c8f5a51fc1a1bb4317a694e4884244836a4f0461c16fe2c6db0eb7040d"
+    },
+    {
+      "path": "game/images/items/alarme.png",
+      "sha256": "d83ae8273760d7cc59bf2138b42b87db6ecb8c77268861d8e5b9fe80e8225ada"
+    },
+    {
+      "path": "game/images/items/armario.png",
+      "sha256": "fa5196251cd6633d594806eef03000530367900d1badabeacbe38b77355c5b5e"
+    },
+    {
+      "path": "game/images/items/bloco_de_notas.png",
+      "sha256": "ea79b2c52f1ac54600bfb2547dc54005d8e4b40bf8047260722282066293e6be"
+    },
+    {
+      "path": "game/images/items/caneta.png",
+      "sha256": "ab597bfb0c4314cf317a60cab7cbdf14737ecb05414957a6b865dd3dd20d98c8"
+    },
+    {
+      "path": "game/images/items/celular.png",
+      "sha256": "fd318829297422baccc92f18ba880f6ba1c9690b35f262887f44f217ed71c78e"
+    },
+    {
+      "path": "game/images/items/clock.png",
+      "sha256": "df1db3d2f7cea09cd0ac3c5850f467f7e1d8f28b42eaa495458e647fe09c674b"
+    },
+    {
+      "path": "game/images/items/garrafinha.png",
+      "sha256": "9b1474d091e5ca57b6192564b15df889d8356fc45561c20e655ccb090598d218"
+    },
+    {
+      "path": "game/images/items/mochila.png",
+      "sha256": "767feb209a7696a157778bb2b475623e6dc03c691f73ca4a449d9cac1ab8a0e4"
+    },
+    {
+      "path": "game/images/items/mochila_aberta_vazia.png",
+      "sha256": "0313d8699ee47656434b5731e014b8b1577a8ff29703dd9c42f86b55bd533bba"
+    },
+    {
+      "path": "game/images/items/mochila_com_agua.png",
+      "sha256": "98907fdf394fe4ab85fb796dafcedaef075d3609280297b054a35a6af2cc8ffc"
+    },
+    {
+      "path": "game/images/items/mochila_com_notebook.png",
+      "sha256": "fbe14e9beb6e6bdb24d145c1c59e01887bae2e667674cbd4a142fd0dc8ecccab"
+    },
+    {
+      "path": "game/images/items/notebook_aberto.png",
+      "sha256": "e8a57acc8b78e23f221308f1fc22d334d524ead56cb0d1ea8181042190046287"
+    },
+    {
+      "path": "game/images/items/notebook_fechado.png",
+      "sha256": "d7dfcfafbcb8aaa9edb7b5c4c5c8eb739ee73b18fefa1e16b014dc489b8b495d"
+    },
+    {
+      "path": "game/images/mapa/cidade_base.png",
+      "sha256": "dcc33221104299a3fbc3884400e7f2f1123057dcc2923e4789254ff69835f71f"
+    },
+    {
+      "path": "game/images/mapa/cidade_noite.png",
+      "sha256": "784e76cb8ff5a8a26be43543e7b5220ee0c8c4c91127c296562702bb533d0103"
+    },
+    {
+      "path": "game/images/mapa/cidade_tarde.png",
+      "sha256": "5326e39a45ccb5d6877c3f1f120813bd771c39e764587bb5a4ab7af265a40131"
+    },
+    {
+      "path": "game/images/mapa/icones/cafe.png",
+      "sha256": "f8403a946c6eec519cf9f293876fe42645e4e4d3e480c5c7a9c88727002be52d"
+    },
+    {
+      "path": "game/images/mapa/icones/celular.png",
+      "sha256": "9c998b3f7b307c8dc4ee517dac222c8fe0b7232db14c76cd6a82c9c42de50cbf"
+    },
+    {
+      "path": "game/images/mapa/icones/conversando.png",
+      "sha256": "1a482db1fdbe264a2b72ba60dd9466e30e39ee9e909582e6c9ef426a21db01b4"
+    },
+    {
+      "path": "game/images/mapa/icones/descansando.png",
+      "sha256": "664b6354b7653fe238a88134b12308ee97b22819a07eaaf3f4498a60600977c4"
+    },
+    {
+      "path": "game/images/mapa/icones/estudando.png",
+      "sha256": "9688aa18fd49a3510a42279401f5799063af84994c05eed14fdbec863ff17286"
+    },
+    {
+      "path": "game/images/mapa/icones/observando.png",
+      "sha256": "adad94d5e87517c03d28a942b7d3b8310a10a2aff71df96e413dca29e8bf644d"
+    },
+    {
+      "path": "game/images/mapa/icones/programando.png",
+      "sha256": "8bf5fa697bf770a0e87c663569e4169ecc51a0b11a1f188676894d002fb219dd"
+    },
+    {
+      "path": "game/images/mapa/icones/reuniao.png",
+      "sha256": "63fb1d21ae33ba569a0e4c520aa49c44d9da0091e24b7dfa8331ce39b7467964"
+    },
+    {
+      "path": "game/images/mapa/lugares/academia.png",
+      "sha256": "5e32dcc91b6713ec57d1119abcf27253bfcf897679417dfd94b751bf5829d00f"
+    },
+    {
+      "path": "game/images/mapa/lugares/aceleradora.png",
+      "sha256": "d2048dfe64b909c5a331de806056bcca00ca058543f0c8fcc38a8e485e3faa3a"
+    },
+    {
+      "path": "game/images/mapa/lugares/aterro.png",
+      "sha256": "1816f304582b91ff814ea1dd1be4b2616ea2c8bb4c5ab7a28ce550c18df4617d"
+    },
+    {
+      "path": "game/images/mapa/lugares/bandejao.png",
+      "sha256": "51e9744fbcc5e1160978f76a7a8d6895c4dd883df75fa0c1eea1d788d73f11e5"
+    },
+    {
+      "path": "game/images/mapa/lugares/cafe_esquina.png",
+      "sha256": "594ce0969627da85c21bd8c56ba2a9afaa735428d4cecfe0896afbf34647cdb9"
+    },
+    {
+      "path": "game/images/mapa/lugares/casa_joice.png",
+      "sha256": "d155277dfba826f503665738f1067f6d442540a9d4ae33218e03aa7eb810ce37"
+    },
+    {
+      "path": "game/images/mapa/lugares/casarao.png",
+      "sha256": "5d64d091425e94e819d86aeb051634dca9ca277383554754efc7cb25f0627473"
+    },
+    {
+      "path": "game/images/mapa/lugares/cineclube.png",
+      "sha256": "964e4a2e8092d0313b10d06a011d9835f0c698cc9ec8c19f3f7936b7544dc2bd"
+    },
+    {
+      "path": "game/images/mapa/lugares/galeria.png",
+      "sha256": "5bc57ee5b86779661a95e10045eb07246bbe8d83317aff046b7ca2b3f6d1f762"
+    },
+    {
+      "path": "game/images/mapa/lugares/instituto.png",
+      "sha256": "df7e1856772198db08ac1f32e7f75435f6c0f947d158ea875ce47b1ce2695e1f"
+    },
+    {
+      "path": "game/images/mapa/lugares/mercado.png",
+      "sha256": "8830867b88d841ca98fa6aa5d0025c42d53844ce8473b66830804ebd0ea343d5"
+    },
+    {
+      "path": "game/images/mapa/lugares/orla.png",
+      "sha256": "88195a6b28160dfa32f3288a1a288b0ddf44ee0ff80ec1e7118c62fc47e1c476"
+    },
+    {
+      "path": "game/images/mapa/lugares/pontes.png",
+      "sha256": "a9b3c85b90e552d38ebc648b08d62794ef006e58f4f59c26136128b440762025"
+    },
+    {
+      "path": "game/images/mapa/lugares/praca_campus.png",
+      "sha256": "ff19ae4876b9170d21acf23c149c32c0b364e371c3e83c9d3a5ce9e17e5a9905"
+    },
+    {
+      "path": "game/images/mapa/lugares/predio_projeto.png",
+      "sha256": "dd1edbfbf370f674fdd95de2b4fc838ae8b990d146e8528a0769ae6365ecb5f6"
+    },
+    {
+      "path": "game/images/mapa/lugares/republica.png",
+      "sha256": "44f615f94e8eda31174fc4745cbb04be2f54df79a766524a8202a368ec82cc84"
+    },
+    {
+      "path": "game/images/mapa/lugares/subestacao.png",
+      "sha256": "f97abcddd3091e32a8af7ec8813a76167b39e822798fc21179305b2db65eb3e4"
+    },
+    {
+      "path": "game/images/mapa/lugares/torre_vertice.png",
+      "sha256": "cbb42426eac90233d5af4a79f346c25219a011d37cdd3ecf05d16ea86ce0e409"
+    },
+    {
+      "path": "game/images/mapa/voce.png",
+      "sha256": "29d644d1f98c38a18eb9f2c184449a9fd200b39f455f5b72e3c57595531d10e9"
+    },
+    {
+      "path": "game/logic/agenda_semanal.rpy",
+      "sha256": "cd72fb9bb09990e83258e7954d1b6968257aa36785a485ff0131fc5462a022e4"
+    },
+    {
+      "path": "game/logic/artefatos_vivos.rpy",
+      "sha256": "aed80af1f0aeaa324025f5e6113928756443883cd96c54388da939abe0e454ef"
+    },
+    {
+      "path": "game/logic/audio_crossfade.rpy",
+      "sha256": "9fb19cf5ff866dbb057d426d23e1ea33af056691ba91adccd31ff8e242032bca"
+    },
+    {
+      "path": "game/logic/audio_local.rpy",
+      "sha256": "0c23d438f73edf08254090a157b352972934c4c59c38121aef1f0fe124a82c11"
+    },
+    {
+      "path": "game/logic/avaliacao_projeto.rpy",
+      "sha256": "ee7cf406ce8919ba67f11f928bd6a979432c9e6fa57bdb529d165518a04091b6"
+    },
+    {
+      "path": "game/logic/celina_cena.rpy",
+      "sha256": "7b2bbcc043520f1b45b9ebffeb423289a6d13d67909bdae56134af488215cddb"
+    },
+    {
+      "path": "game/logic/cenarios_novos.rpy",
+      "sha256": "98a1e06ae537458cd58ac0f15ccf7dd1d35bc5f7796af6aea6418c28eb1caca3"
+    },
+    {
+      "path": "game/logic/chat_contexto.rpy",
+      "sha256": "aab66b8dd740932fae2f51af9807235a5766a597595d10847f3a22101104e5fd"
+    },
+    {
+      "path": "game/logic/cidade_aberta.rpy",
+      "sha256": "98cede6d17448721c01c19e558e64030d39832ff7b3ba508701a6daa972cb68d"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy",
+      "sha256": "50c77dafacab510d0c001a7228695ad12a102b8b06924e132f98ec2770a8ae2f"
+    },
+    {
+      "path": "game/logic/energia.rpy",
+      "sha256": "2581029eef6ed065e905c5202de4f67897a348a377c3afc9beb3e6f9bb173e6a"
+    },
+    {
+      "path": "game/logic/entrega_projeto.rpy",
+      "sha256": "75b444b7820a9a43a6e6e9f8fcc463489cbef74b517a39157221691a9ceb71a1"
+    },
+    {
+      "path": "game/logic/favores.rpy",
+      "sha256": "7dd89859cf4c4f910949b7016c5f62ec7f77c64ea6c8c5cd8d2dafcbf4fd2b89"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "c6c7d862e280405b297593391d16417a66ed6adc96d96984e38413856e69cfa7"
+    },
+    {
+      "path": "game/logic/friendship.rpy",
+      "sha256": "81d089333a9c1b31d4522117fdeb175ded4d6ee52d28c70e3116b4116dcf4cea"
+    },
+    {
+      "path": "game/logic/interiores_exploracao.rpy",
+      "sha256": "5e47c37e9db9dcf015ff517fd660cf15e1c0866720a2c495904ac7190cb601c3"
+    },
+    {
+      "path": "game/logic/interiores_integracao.rpy",
+      "sha256": "b321aa4dc248cf95d114cbff8febd64472b11f3e74b8a8e93e6f8eb6bfec7c74"
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "sha256": "f587cb8a1bfee95e5cdb3b699bd504a762ce21b42e6df76dc35efe68da5b150c"
+    },
+    {
+      "path": "game/logic/inventory.rpy",
+      "sha256": "010b92264bbcd2a238074c1c642f23d01cf6aa316b67e868f1ded577c075b5d5"
+    },
+    {
+      "path": "game/logic/joice.rpy",
+      "sha256": "4b953a93c723269e169845db8606fafd2ecd184ac89ec3a3d44b53509d14236f"
+    },
+    {
+      "path": "game/logic/joice_previa.rpy",
+      "sha256": "2e94c3765d9c49d32c15c5baebb412e1daf07857c7513ba852e7975d10d33165"
+    },
+    {
+      "path": "game/logic/learning.rpy",
+      "sha256": "a6bff856eb86b3378511e089e8e44d7f3e94fabeac8e20df73f45212320f7946"
+    },
+    {
+      "path": "game/logic/mundo_rotina.rpy",
+      "sha256": "1e1abd9d03684673d88300a9d17e9672eb61dd48cf4edb23b6b66c6088e690be"
+    },
+    {
+      "path": "game/logic/objetos_uso.rpy",
+      "sha256": "91f1bca0f4120c816031778516f5bd185f0f2492957cad7eb5894cdfe321fa93"
+    },
+    {
+      "path": "game/logic/oficina_farol.rpy",
+      "sha256": "7b35a77ad0c346f01651630e924bb169c4f7e850395b0fded924eed35b0c9872"
+    },
+    {
+      "path": "game/logic/oficina_saude.rpy",
+      "sha256": "7e76f93551a28e7035cbe8c14730e6e185ac84b2faf588695a344408607ea550"
+    },
+    {
+      "path": "game/logic/oficina_trocado.rpy",
+      "sha256": "42f9390f00f6c6aa19ac58085c49baa8831dd9c6d4a0db5115dd6c22368b08f2"
+    },
+    {
+      "path": "game/logic/retornos_pessoas.rpy",
+      "sha256": "86fce3823bc7c6e5bcba67fd47bd9d3d92d89b0774434213d86f383b952f790e"
+    },
+    {
+      "path": "game/logic/state_flags.rpy",
+      "sha256": "79a6c8818bab82850cfeffc8c308368161dc01cbd8a36b85fa9d9a2da1836510"
+    },
+    {
+      "path": "game/logic/state_player.rpy",
+      "sha256": "f144264f3173f633dc352a74e776c8578d24192747914e0b2fe46ee710d4a494"
+    },
+    {
+      "path": "game/logic/state_progress.rpy",
+      "sha256": "428a32f8d4b01e8b3c8235bed2b21ea2224f5f17b872f92e1a62ddeabf10cfe4"
+    },
+    {
+      "path": "game/logic/state_time.rpy",
+      "sha256": "9ecb5d36d1bb615355d073791811e6f8fc44ccd674e2a3357fa890d2f6222b3b"
+    },
+    {
+      "path": "game/logic/universidade.rpy",
+      "sha256": "83f9029a34c523af5d60fa7c3ce512cf39b5a8183ff75442730469855aee5c8e"
+    },
+    {
+      "path": "game/options.rpy",
+      "sha256": "9a428037f6e2dbd80138ce14c435b11f13e604afa74bd09bd0a0e7c657caa40b"
+    },
+    {
+      "path": "game/python/chat_backend.rpy",
+      "sha256": "fae792e3c8e2f11116be9ebe7ae468d7a4d6f7ce7fc79600b53b24b2cc29031a"
+    },
+    {
+      "path": "game/python/user_id.rpy",
+      "sha256": "34d989b2acb46a9f0a28d3d1e883505403f9cec1e89fc967d45d1c2ffe6510ed"
+    },
+    {
+      "path": "game/screens.rpy",
+      "sha256": "a3a04fc7378d58b226f9f437467140965178904cab4497a56e3e5ae8bdf4dc38"
+    },
+    {
+      "path": "game/script.rpy",
+      "sha256": "bf6c45faa90e89882cab89d5bb788b5c2c1932dfd9c9e3b00decfd3dcd0c2951"
+    },
+    {
+      "path": "game/scripts/mechanics/agenda_semanal.rpy",
+      "sha256": "39cf6ff3a9cff1ccbac056693cfd866e46d6e3934d31c6f0822477a37605b369"
+    },
+    {
+      "path": "game/scripts/mechanics/ambiguidade.rpy",
+      "sha256": "3a3f7c20df634f88717dd397bcd895b389e70707ee4d510b0bfe8a910c07fed7"
+    },
+    {
+      "path": "game/scripts/mechanics/arte_objetos.rpy",
+      "sha256": "a80b53a262d5f178549fe7ca4941942b2cb3a22c86e35123944a5e83281340b2"
+    },
+    {
+      "path": "game/scripts/mechanics/artefatos_vivos.rpy",
+      "sha256": "336eab4a4fb6331deeb1d5562389bfd8e98080393224f06506f0eb701ec92a3d"
+    },
+    {
+      "path": "game/scripts/mechanics/cgs.rpy",
+      "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+    },
+    {
+      "path": "game/scripts/mechanics/chat_screen.rpy",
+      "sha256": "03a1dc2b7de7a07f2d6b77eb5c77a4ec180e26c3780f3cb751a2c89818d71567"
+    },
+    {
+      "path": "game/scripts/mechanics/cinema_projecao.rpy",
+      "sha256": "e6b272fe2d6454b4e544a41732f46b20fb5ab2644b8797da118028d481132e50"
+    },
+    {
+      "path": "game/scripts/mechanics/clock_screen.rpy",
+      "sha256": "a01a4c13c10de7e3d90302448aa2da8e5ddc44127913b1af89566b571d962bea"
+    },
+    {
+      "path": "game/scripts/mechanics/conquistas_consulta.rpy",
+      "sha256": "5f1d1b0c8019c7ae2d883d4438a80cef379947c0be8d565f07a03971961ea16c"
+    },
+    {
+      "path": "game/scripts/mechanics/contacts_screen.rpy",
+      "sha256": "f4dec642e84c98ca83457d4a5055256ec485ada098abec353810af8e5d91b5e5"
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+      "sha256": "393803d5e0bd3122acc8b28a9d72fd976d8feaab2b4d86ff4b3a4e24a21c4bf2"
+    },
+    {
+      "path": "game/scripts/mechanics/coworking_tela.rpy",
+      "sha256": "ecf51fd47e3afb4a0495f842a3ab23bdfc1baa887da1c3f99461f9c0225338f1"
+    },
+    {
+      "path": "game/scripts/mechanics/documento_styles.rpy",
+      "sha256": "0d5fc0711a41b9b96ea74ebb2cf077a75e5113c6190e1391e8f6c79ec9ab611b"
+    },
+    {
+      "path": "game/scripts/mechanics/entrega_projeto.rpy",
+      "sha256": "96c907d6626a44ba0d684e2b43d7a3157bade92b3205775dcd73ed3e93e7c9a8"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy",
+      "sha256": "fb7c2dffc55dc9d0e60293252a6d396ac78af1a75e73afbea4178e3aeaf382e3"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_screen.rpy",
+      "sha256": "22c39aad3ea32dd4d32e14937b5b15fc5b41b0d75353ab05335e5c7b79fff225"
+    },
+    {
+      "path": "game/scripts/mechanics/hud_faixa.rpy",
+      "sha256": "e0c2fe61f1903cda58b9542cd1ee701d5edd49d927169b7b56a5051784dc2da9"
+    },
+    {
+      "path": "game/scripts/mechanics/informacoes_cenarios.rpy",
+      "sha256": "1b71ab8538c0da3cde8349a4de12c912362b168c353783f0f210efa1e4b10af6"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_exploracao.rpy",
+      "sha256": "d3b1706d294b769a7099eddb1402c3ca03a25cf7442f0cf27675be119e9ad2a1"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_integracao.rpy",
+      "sha256": "41167488099b7bb786230c79a4db4b516783e1620c1e2afe00ee3edb6159604b"
+    },
+    {
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+      "sha256": "faf7d000cba21f7d048d2cf70816c9048c7ece9940a47922d225cdd82877177f"
+    },
+    {
+      "path": "game/scripts/mechanics/inventory_screen.rpy",
+      "sha256": "68885eb0f53dba4d2418a4513e8970b7ba59d6e29dcf6321c689ea6e909e09e8"
+    },
+    {
+      "path": "game/scripts/mechanics/joice.rpy",
+      "sha256": "a1cf1d9a39c6bcbb62ac0969c54fcfa98b79df337425b591b556564f09f389de"
+    },
+    {
+      "path": "game/scripts/mechanics/joice_previa.rpy",
+      "sha256": "ee8fd67ac6b55816d14b6a8797a89b5110999f1b0748bfb995ed05b9a1bebb41"
+    },
+    {
+      "path": "game/scripts/mechanics/learning_activities.rpy",
+      "sha256": "c39737f486d7c8bcaa7888e7b9573798283f4ad98335d7c4d3dac531e10fc4b3"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "sha256": "2b1672ba0dad7e426272b3e92b378628c551536a893b14910bf50743d2d9e6a0"
+    },
+    {
+      "path": "game/scripts/mechanics/mundo_rotina.rpy",
+      "sha256": "69dff34f166360ed3599ea1f6ab10ab047fd2ac22d86f81b14b1128e80b75519"
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "sha256": "e61ff268b279d2e794326f35c45ac943fba833a65e23deb04f9052eac1e93ee9"
+    },
+    {
+      "path": "game/scripts/mechanics/objetos_uso.rpy",
+      "sha256": "0f3076fe68b4fccc90b80c48cef37f282764e24e24d62fa46f2733809eef5d82"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_farol.rpy",
+      "sha256": "3d42dce4289bcf413f7eb90753929168fd16cd6488e8a90290868aa1ab113a6a"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_saude.rpy",
+      "sha256": "f004318303bd21918f54690a58b357905ab0bb276de4310f0349df1744e9b8ca"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_trocado.rpy",
+      "sha256": "af757f5d4c21817cfd7bb662225bd43f5a6dab45a6f26bb0baff0fd0d42e3686"
+    },
+    {
+      "path": "game/scripts/mechanics/quarto_objetos.rpy",
+      "sha256": "d715106ee44911e2bf2ce0990c7a07835a89aa74e8e1f435a3b73986e07f1a92"
+    },
+    {
+      "path": "game/scripts/mechanics/rastreabilidade.rpy",
+      "sha256": "eb0409a2d0c24fdcb86a1c6bc9db567c9bdea50c9bf1ff71753ef27d32f65505"
+    },
+    {
+      "path": "game/scripts/mechanics/reacoes_visuais.rpy",
+      "sha256": "ee3bd8e3d6022568fdf64d729fe8e3a69ecbb995564970bd568d8c934cdf7f6e"
+    },
+    {
+      "path": "game/scripts/mechanics/universidade.rpy",
+      "sha256": "1d902990495e6c41a9fa246cfb9709a69113b9bd0be1673e0b6158c1948fb460"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "sha256": "ad40868dadc7ebdcc974f49ee457fd120ad56e02ad4704456314a46fabd96114"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+      "sha256": "020401af8d492dc6ca1437abbd7701ce79a731690e38d8dcc001a46c6f4a6b62"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+      "sha256": "566e82a092631e316f0a98e766f639f284e4b6aa9beccde26a51aae3fd83b7f9"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+      "sha256": "2cd62256b8cd964e5040352587327e71e958fdd5d7166cd955f8a4d5c9bddda1"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+      "sha256": "3a8ae14d19678bfe234d113387535261a2c28da7980f59f23386239add1950f6"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "sha256": "6e08c3e3be0516b18e5dd495ef5ddaefd13e846b60daf1afe13807083276182b"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "sha256": "c3b93a160600cfb071196aae0a14d072ee46fb8d15da1a744bf3515966da3c61"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+      "sha256": "e22d887940abd8e5185f20516823a6915bf114e1f91b81cc6d6a0a9a2ccd687d"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "sha256": "97532b987b21c66e16e5bb5d461a682387f4353d5184d71cbc0510d807b1a048"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "sha256": "077f53be93d948029c47654249bbde7647b3ac91ddee34c27fa40905b2280378"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+      "sha256": "b6378e8bbc108eacbd9bda47101c4d5b7651d2dc94489b68874c6a23c4ce8e2c"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "sha256": "ba10e6b50d31812784660af657da2891fba8df370f58ca4a905c7bc22ec6d34c"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "sha256": "8bb419f63dddac49d33f26345037392f505def2bd9542d490e26fd43b23ad526"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "sha256": "5850a94261f6d309e0606d3fd357acf0e52283fdf7bb4f781c2fadcea1cd7ac0"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+      "sha256": "d4adec3e457c9a6c31661a29fd3871f7830fcf27ab12e28f0d3ecb2345e35f19"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+      "sha256": "81d0fde859c540f10be771413693b41cc7e0182e203a7aefc722c5e33fe287ef"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "sha256": "8d0877f2bea04a1271b314e2f462b72eadc3857725e4a378057a4c019d548f9f"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+      "sha256": "e186f808e06f6e69ef5251e8f963babbc7d2d2a06f9899ac5b9c4079726c1d25"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "sha256": "ec5c5de05d69586caedb6c57a4bcddc6b2ff1295ee40c358da1db6ed717f908b"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "sha256": "0a9d75d440ed85f3c2b2b65427b9bbbc2e029af072d938b6757cae9b05f6f888"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+      "sha256": "58b56d9bd4d44b886c97225f33158d1d0f6cc0aae6006083ac948836d15bca58"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "sha256": "6f44b10ab4b9e231d1a7b4b19f6ca8ec3fc1dd01409fcfb3307e5d5d8263125c"
+    },
+    {
+      "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+      "sha256": "f82a79774db893932d1b7d63c236f017af754ab3ab263fca28ccee9c632c1884"
+    },
+    {
+      "path": "game/story/favores/00_comum.rpy",
+      "sha256": "a36444ad35fe1f815eb453ce97e00cbf2989e7db52c499d645ffe3040fb67185"
+    },
+    {
+      "path": "game/story/favores/01_mostra.rpy",
+      "sha256": "8128d1b51146c2ede65e6cada4b3d3932f67bdecd46d3a342bdfae0ca95d4b4d"
+    },
+    {
+      "path": "game/story/favores/02_prova.rpy",
+      "sha256": "b437f3543ff06359d6e2ea8b1a4bc04178e16fea616409bce21d8eaeaf8975ea"
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "sha256": "70eb782c4cc636775457b5bba2024661e51fe443deaec1720676c61aa372bdc1"
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy",
+      "sha256": "e16b3ba8d90758888aaaa30dc1cd4267edb7a6626f5893ef62460ffb8d8f87c8"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "1b493b7393d50c2f54f983e0fc94cbdecb954645dbec487837846bb3f7996e70"
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "sha256": "1fab823bfd5d34762e10fbeb0fdf120f7447362113440fd9a4052539cf1fe2e8"
+    },
+    {
+      "path": "game/story/favores/08_campus_avesso.rpy",
+      "sha256": "3ab9b15c66640dd984c3c772314ffd292639f5b94182a13916d33d17e281584b"
+    },
+    {
+      "path": "game/story/favores/09_foto_joice.rpy",
+      "sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+    },
+    {
+      "path": "game/story/favores/10_portfolio.rpy",
+      "sha256": "8993b24e10ede05dd2842b349b40aea98948c42a5940757578b0071a6481a4ac"
+    },
+    {
+      "path": "game/story/favores/11_catalogo.rpy",
+      "sha256": "208f604a60af166b8d0e04662bb07d21ce8833209859c10c5a9cdcb9b0742cb7"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy",
+      "sha256": "7a9caa3f52d7b1a4ab1d66b60a32cc0db47fd1b88dd66a820227feaaf856e6f7"
+    },
+    {
+      "path": "game/story/favores/13_voluntariado.rpy",
+      "sha256": "3248a695b27a715c835b1b2c001caf002c613799122abafa5b9c4c0d049b52c7"
+    },
+    {
+      "path": "game/story/favores/14_animais.rpy",
+      "sha256": "849ef566c4993e15ac9baff93c2ee61c87e3e779d4b3d7724ba55f70e2427e64"
+    },
+    {
+      "path": "game/story/favores/15_epilogo.rpy",
+      "sha256": "1a4820b5c7d66585956af2b422c60b3a552fa7ba6eefb4c26a544e1c88ca4a21"
+    },
+    {
+      "path": "game/story/interiores/cenarios_novos.rpy",
+      "sha256": "88217f4fec42181c11889207025efe994ed225066e81dbcfbb0781d5a90025ea"
+    },
+    {
+      "path": "game/story/interiores/cidade_aberta.rpy",
+      "sha256": "606d670995b0d75619e93c89199aa249e86ea10577bee4d8ef293c1ad93ecb08"
+    },
+    {
+      "path": "game/story/interiores/retornos_exploracao.rpy",
+      "sha256": "1ad04935faa36d736da0243c720e9bd000c44c43f3bbc9521f62974fd722b8ee"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/mentoria.rpy",
+      "sha256": "508c8924fb33dd5ef173e51d35b8be7c106dc1b40ca16a9afd0a5a49648a73d1"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s01.rpy",
+      "sha256": "cf9f1dee8d32137b85403e91b1aec4ae9b39e4e874f55d62744c771966b3f96e"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s02.rpy",
+      "sha256": "221c517868ae1ff8bd7909da1658df85636f3774451b3635e5d1f47057c754b6"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s03.rpy",
+      "sha256": "a84f039cb28a6dd025092dd5300441a9e3928de55ae909b2e09534fa37ec75e0"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s04.rpy",
+      "sha256": "35fb1fb85b872eead0c29ace3608786333f0ae24c5dcd77ff551ced2bb862b87"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s05.rpy",
+      "sha256": "c7a73321c463598c3d65d681ba50c2514e8cc9948b0e0d15ed7094ff3b05c2f2"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s06.rpy",
+      "sha256": "3643a9e0d1a45f9612cbdfe294f1362d3bb0e98ca89c3a5211941afff7d6c66d"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s07.rpy",
+      "sha256": "d8bd7160d80be3ba83a7b8cf12f466a1c4ac771a09a4dcc500c85cc8f083fa19"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s08.rpy",
+      "sha256": "efab3df4c291e29a96a103dbffedcbdc6b8ad78d7d4c1dc32649196cb15a9a7d"
+    },
+    {
+      "path": "game/story/intermissoes/saude/comum.rpy",
+      "sha256": "9b32ec245620270ac3421bd54f1b9e847640e5a20e127995f60398f561c7c8f6"
+    },
+    {
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+      "sha256": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6"
+    },
+    {
+      "path": "game/story/intermissoes/saude/retornos_pessoas.rpy",
+      "sha256": "a075daeb592a3c6be1e0fd0d3246593a0b51d5d4101065391f96c58af2ff2a6e"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s01.rpy",
+      "sha256": "a8b2b6b7b10ef6634f2ab9dc90167aeffad29c31e492537fdbace89cc1072480"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s02.rpy",
+      "sha256": "68561a36460756f6dc93ed959b9b195d52c1466aee797ba320cf747e84aa2b71"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s03.rpy",
+      "sha256": "f8ae2a59398d30c99e1367ccecdf87812b0dc2e1adc02941166af4f1460ee5d3"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s04.rpy",
+      "sha256": "6abc3926990fe43851e353b2ff176d30fd73b4e85720da71b72d1f241424359c"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s05.rpy",
+      "sha256": "d9d2070be7e011dc3d3708d28094a6d3e9cce8617ee3db98b7380d67d75fb673"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s06.rpy",
+      "sha256": "027afc0eb424642599338d38fcbe318a93131bc7e9d876ad1e3ce79d29b366e0"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s07.rpy",
+      "sha256": "64def2c118b06f864eb12293bc61f45e316d505aab9ec73d19e4a4de71e4b8ce"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s08.rpy",
+      "sha256": "6586b66244612ddc2b61994433b33e3749b9e7b0b6ca627f2a756b41ec7e61d2"
+    },
+    {
+      "path": "game/story/intermissoes/startup/mentoria.rpy",
+      "sha256": "adc2873535596b0dcf897a046fc509b4f48c87f0fc72b9e83203d351d5282bc2"
+    },
+    {
+      "path": "game/story/intermissoes/startup/retornos_pessoas.rpy",
+      "sha256": "9c99ac7e45138d94afc9604681e36ce70d665156e0e1a4848382c095fb1d004f"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s01.rpy",
+      "sha256": "0ea38115150d7ae4c97c0a3109d0822cfbfae91a7ebad71a8ab6175f650af6a5"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s02.rpy",
+      "sha256": "46b5a731961a5e31e673e1b1bf1b5c7852794ddfc9897eb6df800a153179a0f9"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s03.rpy",
+      "sha256": "9283ac6e80be1a2e1b3c65b2be1d165de078d6a7ef25cec8ad33f683f7b5c6ef"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s04.rpy",
+      "sha256": "1d159d8555ba4227cc743c79a882ee3a6eb5534b90e02a66b0dbe1a117b9e84a"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s05.rpy",
+      "sha256": "44de1d27faba5fcea24ab766e8ada13dac895fe7da74b9a9d6efdc79ba3062d0"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s06.rpy",
+      "sha256": "35ae6489d002d39eeefab8cbb75107d2bc45ff060e331296c35a609da193eca5"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s07.rpy",
+      "sha256": "cc26956f495e51315261e113624a064bfea602bbf382cadbd4aabaf61917b62c"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s08.rpy",
+      "sha256": "fa598256aebcff44c398bc529c969df09584f204498caf3fea55bc5847825840"
+    },
+    {
+      "path": "game/story/joice.rpy",
+      "sha256": "c51d47a8ba3d1ac51591d6a67be90e03253b75696ce6020364f635dcec45bdc1"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "sha256": "95fa36964087530ffdbd1cad3ebc9ef4e241ca6f944177c956a5e43d9b08b051"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+      "sha256": "461b82855896eea244fbc9c2da6faa9bb22e690a2bc1ebbc7c238dda647f5ecf"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+      "sha256": "df8928daf763f5f30f9101be2020363371ca17a068d24cb49d1300e7ccabb9da"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+      "sha256": "22e8e12daf924abd1082b6e8dd25a5a0ad38d902c243b0127527277748dafea9"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_05_entrevista.rpy",
+      "sha256": "21397f64acad5c8de46c4749018aae01184018d56a7845a6bd64ff88fb026f8c"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+      "sha256": "296bc8c2308a5bfdaf2d8b5e29678f15ae7f030b8e5bfc9efe6e852301b178ad"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_07_cafe.rpy",
+      "sha256": "d91051ea33a68fcbef123d34d7aa0a5f8e11f451a4557f69102e80c7df60d362"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+      "sha256": "2dc0cbcdc1a61a54bdc33a3ff7f1d7abeaf342b6d688b349f41ea5068570daf7"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_09_historias.rpy",
+      "sha256": "9db46bf17982028e38781827811d8aa6806dd818f573ebc9acf1df659367b169"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+      "sha256": "837ba2e45e31640db9ec2c10e68b99a92e21c128c06140e0a64c54f6a887f5ca"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+      "sha256": "801ee6ed71c5c9db15dbdead1b0a9b47d98a5fb764698b4f37ad7e0e1b3f3db8"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+      "sha256": "29be6b88cfa02c2db331133073eabd294bdee7fd2ed1fbdf5fc37359cac5c702"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+      "sha256": "feec3bbcc343be695ca45709ff652d1ae83406218352ee2ca5adf18eb2db9ca3"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+      "sha256": "ca1a978831a54a20e06a75603c4ffa7b76c73f5698943984b4ebf7e0d5842ad2"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+      "sha256": "22ef426586a596482f80684094ea85341e7da3fa55cad94a401bbdece702a98d"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+      "sha256": "469f57ed7a9daafaeac3f1aa93e5a0c1ffb892938928a151100f9bae41d91f17"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "sha256": "fc5f2a3d21d0bcb2f1a38d063d4ab928b816152494fc1d8ba258cd04bdee3384"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "sha256": "946ee4f0bc88118f7a76eca158d35c31039021c65699ab2eca9dd23e07bc7179"
+    },
+    {
+      "path": "game/story/rota_corporativo/estado_corporativo.rpy",
+      "sha256": "9e78545977c9d122d210cf6eb96bf2ee9dcb2572b841685aa5793e460f13dbad"
+    },
+    {
+      "path": "game/story/rota_corporativo/rota_corporativo.rpy",
+      "sha256": "6b448a5816915148338787ea19fdefdb78c5bec411f1425ab4f58ff7a9da750c"
+    },
+    {
+      "path": "game/story/rota_startup/estado_startup.rpy",
+      "sha256": "449aaad5e5f9edbe0d8fe6ebea139812cb3ac7d1b9bf506c619ceedd1773b882"
+    },
+    {
+      "path": "game/story/rota_startup/rota_startup.rpy",
+      "sha256": "b95bb2ba6f642e18769bde202da5c16138beab5b0a95256d971a5d70415ae309"
+    },
+    {
+      "path": "game/story/rota_startup/st_01_chegada.rpy",
+      "sha256": "5bc42766ed62108d7faf47c891894490a4c4f3d0d4742b16916d552026aee6d7"
+    },
+    {
+      "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+      "sha256": "d4b25e684324d3d55c3b1cb06506ee6fbbbcf38facc7bbf41bf0ae5ca97a0fba"
+    },
+    {
+      "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+      "sha256": "de58fdb0a6f1f67ca6deaf5b723462ef8cfc1cc9948b88237658dfb69a10f254"
+    },
+    {
+      "path": "game/story/rota_startup/st_04_preparacao.rpy",
+      "sha256": "5857373c3ec1b13c1245ea4b0e653048a1d5bed4b548cbe7d04688cefcd08a7c"
+    },
+    {
+      "path": "game/story/rota_startup/st_05_entrevista.rpy",
+      "sha256": "061714dd07d69b31ecd7f06a0c93c4ab53a2555d6b344ba548e457e1550cb628"
+    },
+    {
+      "path": "game/story/rota_startup/st_06_classificacao.rpy",
+      "sha256": "1b39926b5888d90f39581e2107225bc2fb1f732d7a1b6c7c91150e88eff79e47"
+    },
+    {
+      "path": "game/story/rota_startup/st_07_social.rpy",
+      "sha256": "5a362b1322d6ab34e5fe3195e67d477ab7941db8ecb4970ad0c0afdf92724f32"
+    },
+    {
+      "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+      "sha256": "e50914515409e6e0430ad7c5afdfb826b736b0575123d895d690cbae1846b116"
+    },
+    {
+      "path": "game/story/rota_startup/st_09_historias.rpy",
+      "sha256": "d92a8c02b3d907aab9776e580daa31c142ddd8345d77d44e7265884797d46e73"
+    },
+    {
+      "path": "game/story/rota_startup/st_10_almoco.rpy",
+      "sha256": "446cbc2ab39fdfa1e8d4b062bbad82fdbf8cad987ef204998a68076cf3d84578"
+    },
+    {
+      "path": "game/story/rota_startup/st_11_inspecao.rpy",
+      "sha256": "bface40b150832a81dab43863a72c7fa83b974f6d6b326cd9223df04f25beef7"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+      "sha256": "a36ac4884015a17cf2f59196f9d561b2baa07c1e54d421b6edb044e6d43ba96a"
+    },
+    {
+      "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+      "sha256": "77c51adb869b109c998003c122e21fe96191a3fed41e101bd0a145371385906e"
+    },
+    {
+      "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+      "sha256": "09e5250a85bd45a606ba3e01a8b69b503714179ef73dc5bc1d6363c90108bb81"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy",
+      "sha256": "74df35c29d2bca57619fe14e778cb860be2b9104bf2df08cbd0f454f62180893"
+    },
+    {
+      "path": "game/story/rota_startup/st_16_codificacao.rpy",
+      "sha256": "a3fcb945ec414f04cf4d72d108c61b11ec221a089654eb2e4ab796fb12645a8d"
+    },
+    {
+      "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+      "sha256": "568b22ce4e291482994e10f3e0e1ddc341b9977c905549e3366af434e1a8461a"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy",
+      "sha256": "17e4600440944d060e42a1c5106bd8b051e75a74a867e0ff31a444afc51252f6"
+    },
+    {
+      "path": "game/tests/abertura_joice.rpy",
+      "sha256": "4aa959e1905fc04e56d580a28e42f844325debdd3a25ed9162a46bea85138f03"
+    },
+    {
+      "path": "game/tests/agenda_semanal.rpy",
+      "sha256": "aa36373c1c03f9a59554d3f6150643c5e8251d1a27d49de60b7cf9badf1d87b1"
+    },
+    {
+      "path": "game/tests/arte_objetos.rpy",
+      "sha256": "3bf1d8801968b9c3d09e7813cf7f723d4538980f62c17a56d715d3ee569e10e7"
+    },
+    {
+      "path": "game/tests/artefatos_vivos.rpy",
+      "sha256": "a236889154b740cb2c6c5dce7559e66b65cb9ea844701d3f7887ee20166fbf3b"
+    },
+    {
+      "path": "game/tests/atividades.rpy",
+      "sha256": "3039ca555f0894a5fac3da7dbe654f1132dbb586432941a628634ac71640467c"
+    },
+    {
+      "path": "game/tests/audio_direction.rpy",
+      "sha256": "3b3fed26526d8c2ce9872db8be67917a35c9750c84768c330713b92552d4977d"
+    },
+    {
+      "path": "game/tests/audio_local.rpy",
+      "sha256": "088a90a7d4a27675de8d0e00d61ef25a9d5324c5bfbf301a614c1a29b25f7915"
+    },
+    {
+      "path": "game/tests/autopiloto.rpy",
+      "sha256": "6545061dfeb7ab9b424bf6a6e0692f6be846551e6e728ed6a3cc521ce28e211e"
+    },
+    {
+      "path": "game/tests/avaliacao_projeto.rpy",
+      "sha256": "38ebf8c1052fe1eb77225fa55684a9a1faac2a1101420526450ad6ac3fc6530b"
+    },
+    {
+      "path": "game/tests/capturas_interiores_casa.rpy",
+      "sha256": "e088fb54f5503a1dd63d814348f0ae595fdfaaa94bed56365fd6dd0acf340698"
+    },
+    {
+      "path": "game/tests/cenarios_novos.rpy",
+      "sha256": "27689dc6a88cf61f8be7e88f50cd75d19f432b1086ddc7c673bf78254f9bd164"
+    },
+    {
+      "path": "game/tests/cenarios_vida.rpy",
+      "sha256": "573fb7f15a18d7e15918f54b07fac774e63c0c3cd44e30d46f85ba346aaeaff3"
+    },
+    {
+      "path": "game/tests/cgs.rpy",
+      "sha256": "564cff8c5ebcd8d8caad77747fe1ed4ef9214cf32662a8faa9b903500bcd534c"
+    },
+    {
+      "path": "game/tests/chat_contextual.rpy",
+      "sha256": "08500d7aa1ea92a23b7492a2fa54ffe8e642367dcd4f6ecdaabf41c9844ae22e"
+    },
+    {
+      "path": "game/tests/cidade_aberta.rpy",
+      "sha256": "6b0055bd35479447583d4b96c8e639e03d495748a1c4e05cab6c1dadef71f056"
+    },
+    {
+      "path": "game/tests/cinema_localidades.rpy",
+      "sha256": "c136c097d69545d9163e12b378a3654d67f4d23accb2db4c4c049761d38c2a9f"
+    },
+    {
+      "path": "game/tests/compatibilidade_continuidade.rpy",
+      "sha256": "467780969fa0295f744c67187232b6ecde21b8638750f2fc34c3a770f5806f32"
+    },
+    {
+      "path": "game/tests/conquistas_consulta.rpy",
+      "sha256": "4aa1a3d063d2d09f30374c2ba06414488c75f672f412bdb176ae01035c6a9d44"
+    },
+    {
+      "path": "game/tests/contatos_completos.rpy",
+      "sha256": "8649660c038d00b4eb01b8be0aaaa6e343c795fd0a841ba0fb092adccb0676ff"
+    },
+    {
+      "path": "game/tests/conteudos_localidades.rpy",
+      "sha256": "f66b1c8930203531ea164d88e1e8edae20f9d2df0305c9bdf6af2d9b46cc88db"
+    },
+    {
+      "path": "game/tests/correspondencia.rpy",
+      "sha256": "cb322214ef77805675ae3c7d11251adc5d052a33fa1884019afa404342563ff8"
+    },
+    {
+      "path": "game/tests/documentos.rpy",
+      "sha256": "ea75418c09864ec0b534cd3365de3bf5918702b2a0425dd95e9c79283bfe4cfa"
+    },
+    {
+      "path": "game/tests/favores.rpy",
+      "sha256": "cf71511cc6668619af591253ab062a215d29aa904f15a9e76a02b4bf01f26e5f"
+    },
+    {
+      "path": "game/tests/favores_avisos_sala.rpy",
+      "sha256": "d4cded745add8d313999793312661e0a50325f5dc3149c85bc8eecdef6c0c596"
+    },
+    {
+      "path": "game/tests/favores_campanha.rpy",
+      "sha256": "b882c3f1faf8c808b11107fcfd7456961e53cb5ad9a2238c136339b840633651"
+    },
+    {
+      "path": "game/tests/favores_historias.rpy",
+      "sha256": "63f7be46424bd8a1d8c98a11358d0f874333929083bede8395cfa8b0f1fcd617"
+    },
+    {
+      "path": "game/tests/favores_integracao.rpy",
+      "sha256": "812993a7e8d4e2aeff3912a0c5ed4e52b90aabf868708454a1ad2332195998df"
+    },
+    {
+      "path": "game/tests/favores_portas.rpy",
+      "sha256": "344e40a05fd1ac9df7a2f1606a0f645fbe445cb44d179531d901b9c1f94ebd77"
+    },
+    {
+      "path": "game/tests/figurinos.rpy",
+      "sha256": "b959556bfe9fb6fd4aaea58221b301335dfffbd1c7da59e458f8eb70434cf3c7"
+    },
+    {
+      "path": "game/tests/figurinos_expressoes.rpy",
+      "sha256": "b5fe116e3ee71195ad71d1564d449755b2c49ea83c492509a445b02ef70d64c2"
+    },
+    {
+      "path": "game/tests/gestos_figurinos.rpy",
+      "sha256": "c8e4d8eac0d65c10f2cab9e26d5ff363ad155479b6fbd54828589515de2373a3"
+    },
+    {
+      "path": "game/tests/global.rpy",
+      "sha256": "c5ce9da6b8d268c73b1188748523a5ccd93ffd95efc77f4235533bad0a44ac63"
+    },
+    {
+      "path": "game/tests/harmonizacao.rpy",
+      "sha256": "21e2df3d6f351ef339b3ff4568e25b821479d8a1477878cd2752a261f1f1bedb"
+    },
+    {
+      "path": "game/tests/hud_faixa.rpy",
+      "sha256": "a0f235a5a18e59a02f9de03390b52ec86fb709f5d854623012546e1e85c4ff0f"
+    },
+    {
+      "path": "game/tests/informacoes_cenarios.rpy",
+      "sha256": "0d12b1b52745778228d84c4be4f53a377eb60b7cc9bf111a307c9f07710647e8"
+    },
+    {
+      "path": "game/tests/inspecao.rpy",
+      "sha256": "e4003afc9df564f09f9530b24edc9f38af0e904c846ea2260cc15c8095a78de1"
+    },
+    {
+      "path": "game/tests/inspecao_continuidade.rpy",
+      "sha256": "10aca8487920dc303bc1f24e981504ccb31f3d7054517b180ac7417b4cc41926"
+    },
+    {
+      "path": "game/tests/inspecao_integracao.rpy",
+      "sha256": "8fb09bbbd8bbabb7a22e4f2614dfef910452603af587409a6b92f28fefecc89b"
+    },
+    {
+      "path": "game/tests/inspecao_joice.rpy",
+      "sha256": "e2eb98d7ce641adc396f404f3607c2ad22a18ce82ee38c11b8caf883c1aab01f"
+    },
+    {
+      "path": "game/tests/interface.rpy",
+      "sha256": "be0fd8ef3ee17054a0e9cdcfe41a518be573aad28e3c895d902b24c350da1d5f"
+    },
+    {
+      "path": "game/tests/interiores_exploracao.rpy",
+      "sha256": "1b61ad37b24b47af257e19d4fe9db3074951e229d9e5b8d17330ce23b0a6cd11"
+    },
+    {
+      "path": "game/tests/interiores_integracao.rpy",
+      "sha256": "97b35a7cfe0b013e58ce6b8162518d596013c9f9564481c8fee68789ff457b5c"
+    },
+    {
+      "path": "game/tests/interiores_piloto_capturas.rpy",
+      "sha256": "567b89d2e7310482037684c3b53fc2c78e94085efa6b3ca216c66cbd5a82fca9"
+    },
+    {
+      "path": "game/tests/intermissoes.rpy",
+      "sha256": "2acdf7c1ddcb4ef7b7772a09099c903feff50c544dadc21291dc9dd281a86a52"
+    },
+    {
+      "path": "game/tests/joice.rpy",
+      "sha256": "3e7e143733b954f9e1fb1d299cdb67c5d8af318ca593b2b4f41abcc1f57b25bb"
+    },
+    {
+      "path": "game/tests/joice_percurso.rpy",
+      "sha256": "abfc122acdceaac14fdb4dbcd6d2d7941cd77867f9c5333191ea1168c2a0de9e"
+    },
+    {
+      "path": "game/tests/joice_previa.rpy",
+      "sha256": "145e67fceb5ee2664f4cf65070a9ccc4991ae85a9a592506f471e801bf827688"
+    },
+    {
+      "path": "game/tests/localidades_cenarios.rpy",
+      "sha256": "e2a6c3dd30bac57fc31b1f5034a9b0a3626c8753a5d1a451e604b282efe9ef74"
+    },
+    {
+      "path": "game/tests/localizacao.rpy",
+      "sha256": "d5b86eafcf970887fa48e39b66e89a37f0c32b58afbac7a0b919f17b67983393"
+    },
+    {
+      "path": "game/tests/mecanicas.rpy",
+      "sha256": "4764e83d2cdab199c4c546254cb26cc9e7322a21f652b6374d46aad861071eb0"
+    },
+    {
+      "path": "game/tests/mundo_rotina.rpy",
+      "sha256": "ff0792f2e327c471f9342aecb1f26b9ce87e238b5db24a4a58f9ff361ac00c8f"
+    },
+    {
+      "path": "game/tests/notebook.rpy",
+      "sha256": "c9f2c723ad6d081069bdafb0bc00508c04025c600071a39723ff0f722fb9265b"
+    },
+    {
+      "path": "game/tests/objetos_uso.rpy",
+      "sha256": "2e3c19499ee2a1e84e1d47aacfa18b0be380e4ca723c0b064cd9a3ac1d6608fa"
+    },
+    {
+      "path": "game/tests/oficina_farol.rpy",
+      "sha256": "1621810788b3771db805a35909119fbb6b82c091e78ad7023d19cfdf16fbe815"
+    },
+    {
+      "path": "game/tests/oficina_saude.rpy",
+      "sha256": "e083d4528c52a288dad2e99d175e0b93195dc225642b94ba6734834b288e1b92"
+    },
+    {
+      "path": "game/tests/oficina_trocado.rpy",
+      "sha256": "631f492613955f43647464047934eae4b0e03e4d1b462a75e317bdee819ccd3e"
+    },
+    {
+      "path": "game/tests/ponta_a_ponta.rpy",
+      "sha256": "af2c3a6544c1a171267d3c5608c3c31de86548532eb0e73987c77ee2ab3adc22"
+    },
+    {
+      "path": "game/tests/preparacao_visual_cgs.rpy",
+      "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+    },
+    {
+      "path": "game/tests/preservacao_integracao.rpy",
+      "sha256": "a62748b7475d921a79f6f831fc3fd37ebdd28be08c7fa237c79e71f34fec7afc"
+    },
+    {
+      "path": "game/tests/quarto_interativo.rpy",
+      "sha256": "5f77e38d7d8452b79bceb194b7f739282290132a9a92387b3d9ab023bfdfc1d5"
+    },
+    {
+      "path": "game/tests/reacoes_visuais.rpy",
+      "sha256": "164ee7e03e952cc39c649332cd9f6fce22b5abc2bcf71797fbe23ce8bdfecdc7"
+    },
+    {
+      "path": "game/tests/retornos_pessoas.rpy",
+      "sha256": "44d3c843594ede239c20277df4bbdecf1d9f4a1b66d73d85969eb6d327f272ed"
+    },
+    {
+      "path": "game/tests/revisao_arte_nov10.rpy",
+      "sha256": "3a1ed7f18904feacce381502105a329a4625479a42e43fb027bb31fcc3261338"
+    },
+    {
+      "path": "game/tests/rotas.rpy",
+      "sha256": "03294dd414393ab3c33cd97a1bfbcddbbdde2248cf7e81406717aac2fe88ab26"
+    },
+    {
+      "path": "game/tests/universidade.rpy",
+      "sha256": "bfc0d429d9e58901a3e288c754c2bffa6ee7fb55ce22ea6910e7312ce235f635"
+    },
+    {
+      "path": "game/tl/english/common.rpy",
+      "sha256": "d1566600698fcbebb2b685e0b5fcbd5f08b9a769ac7d8f7eecc9507959c11aa8"
+    },
+    {
+      "path": "game/tl/english/continuidade_ui.rpy",
+      "sha256": "c5d639840147242d05d797e3539d660801703a0f15c59f34a379ebed06bcf3a4"
+    },
+    {
+      "path": "game/tl/english/data/character_names.rpy",
+      "sha256": "7d888fc73a81d7c7aaf3fce26ad96d174fd28b087d7ce0706b4e4cd0ee6ad15d"
+    },
+    {
+      "path": "game/tl/english/data/characters.rpy",
+      "sha256": "10f90c14e04353ec868f1feb4d8f6de5055ba2f5834da0625d29fb25a34a86b9"
+    },
+    {
+      "path": "game/tl/english/data/friends_data.rpy",
+      "sha256": "60c5a10c9178723199b2f30c46e4cf627e1791554d57674c90854d7d45007faa"
+    },
+    {
+      "path": "game/tl/english/logic/friendship.rpy",
+      "sha256": "c33ab0750987d4154516a54095043d3c7c5cc34a703a9bc505cc014f3e1b80f9"
+    },
+    {
+      "path": "game/tl/english/logic/inventory.rpy",
+      "sha256": "9b75ebf767e7acc9c41d0716a119a50b42d5f7c493b8f0fa5b7e7743fe318eeb"
+    },
+    {
+      "path": "game/tl/english/options.rpy",
+      "sha256": "4a0b8f4dbf99dc95309ba3bca785db144921b235d49eb3fee4c5cc3d0f7796dc"
+    },
+    {
+      "path": "game/tl/english/python/chat_backend.rpy",
+      "sha256": "bb9ed8c7d316ada86736cbf268de923e1e3a30398cb9140e1d87d9f9b4b6d248"
+    },
+    {
+      "path": "game/tl/english/screens.rpy",
+      "sha256": "b522d5fe4dd30379315e87075c0ac3a800c4558ff9f89cd135180795bef190e8"
+    },
+    {
+      "path": "game/tl/english/script.rpy",
+      "sha256": "288f95d0ba53e0e30806483189aaebd78d5757753d3d48a464533e3c9450fd97"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/chat_screen.rpy",
+      "sha256": "1dea20cdd3699221750f8a86d9aa8e7895731ce91ca1b58df07c275488ee1d1b"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/contacts_screen.rpy",
+      "sha256": "b7489781d22bb6f68ca99a3e5736147bcd6c189575d3bd55d9321b9c89a3c9ee"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/inventory_screen.rpy",
+      "sha256": "5445b47d5e3b95402a968724bddc95a724a95527bd79f221cb1a01e48a0b42f7"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_1_quarto.rpy",
+      "sha256": "5dcc72bb9260af550145c990c850b76b37dd98af35cb9805dffc471dc60cdada"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_2_escritorio.rpy",
+      "sha256": "a0968e772add8aef91c14a76fe0d953fa42275775971fe4802681129c737ebd5"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+      "sha256": "5a49f3736e1c8926dd7ebc129d45ca512b0671f8c1086992567ef92423970a3c"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+      "sha256": "a8eaf28d5cb189421f95e45a04d28a398c5bdb69b19d136fc1d1b090f8c408eb"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+      "sha256": "19398c841313a05ad4bb95d2313c6311dd79f0728db4715f987ddefdd0a30e30"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "sha256": "bee6d47de6753eb38fe0c5dd94b9e0a297731914c9856e85ab2f15f5f0bcba93"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "sha256": "e8501977b926aa0f7e5b7342cc1da0e7613f4ccb30b1fefeed7635f88f56105e"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_8_cafe_informal.rpy",
+      "sha256": "c77c00fc6c738e614f673cd485eaf45b345895425057d431eb2ec5421383ca9a"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "sha256": "3c937e5b9a302138429dea8b4fd3d1e24214a83519b56ef60197e3405d2dc053"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "sha256": "c566d58de384acf74e3e3e0944546b0a9e4139f5bd23d8485b26f405cba3aab8"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+      "sha256": "25911fb043ba490510fa1f11caa2f836757a0083207f3a68982c3534eafc76dd"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "sha256": "1d103751400a6aaba77c45dcc1d6442ccd6fd2ae80e76ba4d5f57ca33380df81"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "sha256": "dd59a6258d6bf6fc2c2f7ac4e344f59af34bfc43b76b8b555fc05943e9b4244f"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "sha256": "070a8bbf30a9c5481ceba773a36eeb573dacbde52cd9a9d051589c99021b3218"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+      "sha256": "376f6f7c89113c231bae0c4917d7510fb4346b451fe068441c119a15f3e43f5b"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+      "sha256": "c34a46cccb9a4fc1b7b52b4e0765986392f662d99439129767baa9b1642c3bfe"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "sha256": "a1ec010051f20baaa598684fae51b9d2878e90975a3d3ae40e2c05bf7010c05d"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+      "sha256": "ad7c30748319e6982a34d869bfac7ca5577fcb8d68ce2c77046ba6f419ba5c38"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "sha256": "19f550291e3cd00bef69948aeab5062a3c00d4ab08edb6854fc5678beb536e6d"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "sha256": "800de289271a543704ac2aec94a6e1db9acafd5d7d96fcf626c99b17f0e414b2"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_20_deploy_final.rpy",
+      "sha256": "7e951f465bd3a573677759316471220745f4591e1ae1090fb469a33a1076610c"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "sha256": "05b489f23bee31e7338a43e7d7b3a6b8005bfb73b82d73fc931c32cdb07e93ec"
+    },
+    {
+      "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+      "sha256": "adcb72d9c6b00cb1dc249ee0e0ef4b6faf0882e87cf561df98d5459adc959f20"
+    },
+    {
+      "path": "game/ui/acoes_integracao.rpy",
+      "sha256": "8f9ac8c968c33836e8bb1264f49c94f7a33d451a51943a2a2efb8fddd1be54de"
+    },
+    {
+      "path": "game/ui/styles/artefato_transforms.rpy",
+      "sha256": "21117065a254e1ab03e10f229dcaacc4679fd1da357ab0ebafd8245eaefcb4c9"
+    },
+    {
+      "path": "game/ui/styles/chat_styles.rpy",
+      "sha256": "c177b240b3ff8d2c4d9f07b0bd4da8068103aae2eeb0e30765a1762449dcf8ab"
+    },
+    {
+      "path": "game/ui/styles/fala_destaque.rpy",
+      "sha256": "10f8bba524d24d6d946fedf05b280e5788514d20c91b455d8bb44fe5e52a4b39"
+    },
+    {
+      "path": "game/ui/styles/produtos.rpy",
+      "sha256": "be24b8671c50b3153db0d78791d60c1170e04db830748f7bcb010048220f7c61"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "2e35ca0b1364c0ff4417c0491893da64873b48c0c1b604a9e09fadd51f7be6c8"
+    },
+    {
+      "path": "game/ui/styles/vida_transforms.rpy",
+      "sha256": "5ca50c4af4c0f3173029a25e910dda681fa6bdb49fbe528a24a40a51239a8d75"
+    }
+  ]
+}

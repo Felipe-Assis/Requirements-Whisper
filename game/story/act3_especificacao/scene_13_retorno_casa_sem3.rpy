@@ -46,7 +46,7 @@ label scene_13_retorno_casa_sem3:
 
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     play sound "audio/effects/cell_vibration.ogg"
-    show developer_requirements portrait at left_zoom
+    show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem no grupo) Pessoal, parabéns pelo empenho nesta semana! Documento ficou ótimo. Semana que vem, seguimos para a próxima etapa juntos!"
     hide developer_requirements
 

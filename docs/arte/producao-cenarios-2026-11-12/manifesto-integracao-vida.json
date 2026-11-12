@@ -1,0 +1,426 @@
+{
+  "date": "2026-11-12",
+  "task": "task_81e4170cbaec",
+  "status": "Integracao runtime encerrada; arte recebida e conferida; audio, web e campanha integral nao validados.",
+  "renderer": "angle2 Windows; web nao validado",
+  "assets_verified": [
+    {
+      "path": "game/images/bg/startup_coworking_tarde.png",
+      "sha256": "33f5dae65a210f49d54f5a4fe91dc7a6b41ab1308dabb525d125e24121a49db7",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_manha.png",
+      "sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_noite.png",
+      "sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/transito_manha.png",
+      "sha256": "209079a5847ca72deab92e0229904d1a1952e7c4933cd9f4ef0f59fa9641e691",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/transito_botafogo_manha.png",
+      "sha256": "7714edecd880f6698dcca5b0f12b3a49bae5e7af25eea6e58ce63f499592ff61",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_manha_ocupado.png",
+      "sha256": "cd87ad2c27e9850cfb694c61a20327f15858d584a29bc50641142ae8093c36ec",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde_ocupado.png",
+      "sha256": "4435e27285dd403cb9d13129d116969c6a79bf3ee611a9d594de5cf930ebfa8f",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_noite_ocupado.png",
+      "sha256": "0cdad800e5078820b2fa4df1c09e631f37b529174528f3667d24d67c8e573694",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_manha_ocupado.png",
+      "sha256": "e79000fcc3da2156c161ef1fc510f4b19181dd8026956da1643863c7088ffc14",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_tarde_ocupado.png",
+      "sha256": "5eba9d892fcda794668abc9877887becd77f621a84a869acd641036b41639772",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_noite_ocupado.png",
+      "sha256": "b14babe8e0b657783ccaca25724884b777a727c32465d71d31ffc2662477a3b5",
+      "producer_manifest": "correcao-telas-transito.json"
+    },
+    {
+      "path": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/favores/bg/republica_cozinha_noite.png",
+      "sha256": "69fb3f230f75db51ce1f7801f85dddc8d54a0ad4742d97a6aafe7b49a1e337a0",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/bg/cozinha_noite.png",
+      "sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_tarde.png",
+      "sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_manha.png",
+      "sha256": "6dd00d1e3db4c094f2da27a1ac75ee24e468e5ebe1aa19e07d30e3487afd6c5b",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_noite.png",
+      "sha256": "ac7da24927d81d5002631a266b0a87eab5c69a32131cac244dcd0643b8b20abb",
+      "producer_manifest": "correcao-vida-cozinhas.json"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_01.png",
+      "sha256": "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_02.png",
+      "sha256": "cddde0e0d1fd484007dafa84fe0d55ba2ed99b5c03fe2f283e28397a212a1797",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/ponte_nuvens_03.png",
+      "sha256": "8ef6421e89350ae09d2290cc9bba7b2c05696b2a1f061450b4db81a75b08307f",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_01.png",
+      "sha256": "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_02.png",
+      "sha256": "65780d1b8fa78a6a2dbe57cdc3a422dc56bb1c0b91cc3f67344cd37fb9707f59",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/cidade_orbital_03.png",
+      "sha256": "1b22db479b87236f29e887a81a4aeb51b3af14c29a5db8853eae8df765ee980a",
+      "producer_manifest": "filmes-alternativos.json"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_01_nave.png",
+      "sha256": "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7",
+      "producer_manifest": "cinema-abertura.json"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_02_observatorio.png",
+      "sha256": "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+      "producer_manifest": "cinema-abertura.json"
+    },
+    {
+      "path": "game/images/favores/cinema/mare_estrelas_03_aurora.png",
+      "sha256": "3d00dcabbb8010333741d4c90e8f987d28b6521ff15325634f24b623aa7c7dbe",
+      "producer_manifest": "cinema-abertura.json"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_acesa_publico.png",
+      "sha256": "510606496959d5ca11c2b3ca9515c2ed65e6a565cfd33589667f2db32d978c73",
+      "producer_manifest": "correcao-publico-festa-cinema.json"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_projecao_publico.png",
+      "sha256": "cee00104389a018a3b11a6971ad3cd34c88f1909c7cb5fcd05e0e73687a0597e",
+      "producer_manifest": "correcao-publico-festa-cinema.json"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_escura_publico.png",
+      "sha256": "274ad8dcc7f7d228fc57d677fbc932c9cbf39bd7b17d9f75c3de1d3616394cb4",
+      "producer_manifest": "correcao-publico-festa-cinema.json"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
+      "producer_manifest": "correcao-publico-festa-cinema.json"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "sha256": "a51573f314f1f27c5e4d4992d2c26ee93b2781512cd4ec9ab8ef15b298621e53",
+      "producer_manifest": "atelie-pontes-vida.json",
+      "qa": "fonte inspecionada; apoio runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_atelie_noite.png",
+      "sha256": "c447e8e288170d7f7bb80f81f432df9efbbec7c7a600e043384cd40095d3338b",
+      "producer_manifest": "atelie-pontes-vida.json",
+      "qa": "fonte inspecionada; apoio runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_fazer.png",
+      "sha256": "b1e904fb83a17649a6f78827537de50d53550a28220422b33e410ad03a6228c7",
+      "producer_manifest": "atelie-pontes-vida.json",
+      "qa": "fonte inspecionada; apoio runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_fazer_noite.png",
+      "sha256": "7622f162d9915fad662ac6239285206016bd42951794daf76cc69188847e6d06",
+      "producer_manifest": "atelie-pontes-vida.json",
+      "qa": "fonte inspecionada; apoio runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_tarde_ocupado.png",
+      "sha256": "4c973e1462d93993c6077926fde774f7d6b27b74f5bd89f2fa3a1f1b07848b37",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_noite_ocupado.png",
+      "sha256": "a13cac7ba3ebe6a66abca0d1bff095c458a4c1b5ae24334af4349f08c3345241",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/refeitorio_tarde_ocupado.png",
+      "sha256": "a7fa880962dad17984eac39ec0d2d06555471f30596510bfc72fe349d12af57d",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/refeitorio_noite_ocupado.png",
+      "sha256": "efb2d0f54cc374caf70b40af52fcda0a8fe68054a8b0a2656607516a592e662f",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_tarde_ocupado.png",
+      "sha256": "88df0573093465eea09e417cb9e7f18a291eb2dd6097b78b63c1b3210e50fac8",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_noite_ocupado.png",
+      "sha256": "2205683f8e5bae335a75077f94727a1bfa86989d303ba70ef9ccd3a8d70608b4",
+      "producer_manifest": "vida-refeitorios.json",
+      "qa": "fonte inspecionada; seletor integrado; runtime aguarda janela SDK"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_manha.png",
+      "sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_tarde.png",
+      "sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_manha_noite.png",
+      "sha256": "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_tarde_noite.png",
+      "sha256": "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira_ocupada.png",
+      "sha256": "4b27b7bf304aa36063d0e61f45d3c33da69b06c9bd062b0c03c8f56b638e0c64",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira_ocupada_noite.png",
+      "sha256": "045b62d3610916f46e5a227ab9ef5745d0c78180668d00852e9f2a12f2ae8e8b",
+      "producer_manifest": "vida-pontes-feira.json",
+      "qa": "fonte inspecionada; selecao integrada; QA motor pendente"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_chuva_noite.png",
+      "sha256": "7218183d56e7c3fab069710dfc35a60dbe09f1cc5af8c7547374f23f9bf3da88",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_tarde.png",
+      "sha256": "e48f2ed547d1ce8c897f9f7118604fb2ec78cb9a13b6a68b48dbdabb6fb9e9f2",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_noite.png",
+      "sha256": "4134bf5d25eac7bffe68928f589ad4d9239036a2d3b35a770e7a70707ef8deb1",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_tarde.png",
+      "sha256": "f787fe23c3a57f7fd88096dd55e87abb6ca8464e2b6184a2eaa7cc468a9cfdcc",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_manha.png",
+      "sha256": "a609f758e898083fbf2d4b857d66cc2c4990600404a08350901467769136025f",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_chuva.png",
+      "sha256": "b5bbb571ce36e16435d5523fbc908dc7eba163c3eb6aa588da847e1769b16fae",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_torre_terreo_dia.png",
+      "sha256": "021952452393b92ec85c00ef5ba20700d69bc83152dbd18f56da243d8492f99a",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_noite.png",
+      "sha256": "1b8952affa7037ef8366c9ade632bb89ba0c5ca6661a3740563e0446a2ca7071",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_casarao_dia.png",
+      "sha256": "d525806e3d9791053a3fb8ba6b329d4bf4a9087ecb5e86eb789edcea5d43b6e1",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/bg/cafe_torre_terreo_noite.png",
+      "sha256": "6588c2739540bca91886f763909231f0a3f7168bf1c82090bcd10ea031498a9d",
+      "producer_manifest": "correcao-vida-cafes.json"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_noite.png",
+      "sha256": "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_dia_ocupado.png",
+      "sha256": "a8f3b2d06a09984848af7d4fe36d35fa93f423bf7938959717b2b36f6d871954",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_noite_ativo.png",
+      "sha256": "a6a1fb6316b0a1c43e832bd20043b2e7573c7c844cfc28bfdc6afbb5b2381c0a",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_dia_ativo.png",
+      "sha256": "f6de1f75f2dc437610bfd59f869328f72b04b39dcaceffdc89d4cb466119f7dc",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_dia.png",
+      "sha256": "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_noite_ocupado.png",
+      "sha256": "cf7f0ad5e1c38b663e8e7561cf1d0eb4536b210c4fd0470b5c554ea50141822d",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/campus/laboratorio_noite.png",
+      "sha256": "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_dia.png",
+      "sha256": "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e",
+      "producer_manifest": "vida-laboratorio-farol.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_conferir.png",
+      "sha256": "6e740cfc062524b32b690554ad4b23f66b00a94747cba3c5dcf775c3e5ff2c23",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_explicar.png",
+      "sha256": "4c46fa3e14389224bb338d4ab011cb63a06343819d1d6db56955448aab108622",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/bg/transito_noite.png",
+      "sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/bg/transito_tarde.png",
+      "sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_explicar.png",
+      "sha256": "1a1178c8f5a51fc1a1bb4317a694e4884244836a4f0461c16fe2c6db0eb7040d",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_acolher.png",
+      "sha256": "936273b98ca7607df38bf0f60d62666824e8efc8bed53e53be93edf2f6c28224",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_portrait.png",
+      "sha256": "2eedad82fa86efff93b8a5d6a464cb6ec462d2e463cc46a064c936e67e2f683d",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_sessao_conferir.png",
+      "sha256": "00d87c92fcd77e8bf5dfcc14715a264f00f54576275b1d6e3d7913e3d1df983f",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/favores/personagens/celina_preparo_acolher.png",
+      "sha256": "1aff4dfffaf1e3355311f0cc8d5d972c539c123f339f9c328578198d956f7922",
+      "producer_manifest": "celina-transito-medidas.json"
+    },
+    {
+      "path": "game/images/cgs/s4.png",
+      "sha256": "dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe",
+      "producer_manifest": "cgs-s4-continuidade-vida.json",
+      "qa": "Fonte vista e tres capturas SDK vida11 inspecionadas; monitores coerentes."
+    },
+    {
+      "sha256": "290728e20a0c2c1bed0406b4f73075467319b3ec3cdc417fbcf7804c04b7f0ec",
+      "path": "game/images/cgs/j2_cafe.png",
+      "producer_manifest": "cgs-cafe-continuidade-vida.json",
+      "qa": "Fonte e capturas SDK vida12 normal/ampliada/retorno inspecionadas."
+    },
+    {
+      "sha256": "f17595742558286619adf234e8fbc048447f7732c4b5917b1caded8e33d994b0",
+      "path": "game/images/cgs/j2_cafe_noite.png",
+      "producer_manifest": "cgs-cafe-continuidade-vida.json",
+      "qa": "Fonte e capturas SDK vida12 normal/ampliada/retorno inspecionadas."
+    },
+    {
+      "path": "game/images/bg/mostra_auditorio.png",
+      "sha256": "6f90a326a163d7268297fd1f67e3cde88788cbd1bd147fdfddd9383eaf3fc784",
+      "producer_manifest": "mostra-auditorio.json",
+      "qa": "Fonte vista; SDK vida14: ordem, formatos, save/load/rollback e leitura normal/ampliada; capturas selecionadas inspecionadas."
+    }
+  ],
+  "qa_window": {
+    "start": "2026-11-12T15:44:00-03:00",
+    "end": "2026-11-12T15:59:12.553463",
+    "authorized_by": "msg_16af7158d783",
+    "status": "released_after_report"
+  },
+  "qa_window_final": {
+    "authorized_by": "msg_16929a767a42",
+    "end": "2026-11-12T16:30:00-03:00",
+    "status": "released",
+    "test": "informacoes_cenarios: 41 casos, 99 assertions, PASSED",
+    "lint": "6114 dialogos, 366 menus, 493 imagens, 129 screens; sem diagnosticos"
+  }
+}

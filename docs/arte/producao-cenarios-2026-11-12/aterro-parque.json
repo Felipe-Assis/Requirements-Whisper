@@ -1,0 +1,175 @@
+{
+  "date": "2026-11-12",
+  "task": "task_0eb8262e5b85",
+  "generator": "built-in image_gen",
+  "scope": "Nova família para POI corporativo existente aterro; nenhum arquivo anterior substituído",
+  "periods": {
+    "confirmation": "msg_211660d429ae / dispatch:ctx_025ed6959295",
+    "day": "até15h59; semana4 começa13h termina16h",
+    "afternoon": "16h–17h59; semana2 começa16h30",
+    "night": "18h+; semana2 termina19h30 e semana8 ocorre18h–21h",
+    "morning": "não produzido: sem consumidor atual confirmado"
+  },
+  "outputs": [
+    {
+      "id": "aterro_parque_dia",
+      "refs": [
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/mapa/lugares/aterro.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/orla_tarde.png",
+        "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/transicao_calcada.png"
+      ],
+      "prompt": "Create a NEW 1536x1024 detailed hand-painted anime visual novel environment for the EXISTING Parque do Aterro waterfront POI in Rio de Janeiro. Reference1 map establishes lush PARK with curving paths, grass, broad-canopy trees and palms beside Guanabara BAY. Ref2 only painterly coastal materials/water/bench detail, NOT its storefront/urban promenade layout or exact mountain. Ref3 only foliage/stone painting detail. Eye-level camera from inside the park looking diagonally out southeast toward bay, quiet dry clear day about13:30. Foreground broad open pale Portuguese-stone park path curves from lower center toward mid-right waterfront; no Copacabana iconic wave pattern. Left foreground/midground lawn under one large broad-canopy shade tree framing upper left, accessible empty wooden bench under shade left-center, grass clearing behind for resting. Mid-right a low sit-height stone seawall borders promenade, a clear small pale sand shore patch beyond at right for potential later altinha actors, calm small bay waves, no ocean surf. Background recognizable rounded steep granite Sugarloaf with adjoining lower Urca hill on right horizon at realistic distant scale (not giant mountain, no Christ statue); farther left across water faint Niteroi shoreline/hills. Park palms and broad tropical trees recede left, a few slender simple modern park lamps following path, OFF daytime, adequate landmarks for later relighting. Compose distinct near path/lawn, middle bench/seawall/sand, distant bay/hills; horizon around upper-middle, lower center clear for standing sprites. Entire scene EMPTY of people, balls, sport nets, bicycles, vendors, bags, food, signs, text or loose props; activities will be separate layers. No highway, vehicles, bus, storefront, shelter, exhibition boards, rain or puddles. Neutral daylight blue sky white clouds, green leaves with dappled motivated shade, natural pale stone/wood textures, reflected sky ripples, no universal warm filter/no sunset. Cinematic depth but stable practical game staging, consistent art with refs.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-6c3c065e-4ddd-482f-a67b-72063880744a.png",
+      "qa": "Âncora aprovada: planos de árvore/gramado/banco, caminho/mureta/areia e baía/Pão de Açúcar; sem pessoas/bola/trânsito/abrigo/chuva. Areia é faixa estreita parcialmente ocluída pela mureta, não quadra completa.",
+      "path": "game/images/bg/aterro_parque_dia.png"
+    },
+    {
+      "id": "aterro_parque_tarde",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-6c3c065e-4ddd-482f-a67b-72063880744a.png"
+      ],
+      "prompt": "Edit this approved Aterro park background into LATE AFTERNOON about16:30-17:00, same exact1536x1024 composition/camera/geography and all fixed structures. Keep large tree upper/left, green lawn, empty shaded wooden bench left, curved stone promenade, same four park lamp posts positions, low seawall, narrow sand strip right, calm Guanabara Bay, distant Sugarloaf/Urca and opposite coast. Physically motivated later light: sun behind-left off screen sends slightly longer tree shadows across promenade, gentle warm edges on leaves/wood/stone, balanced blue skylight in shadows, blue sky with only lightly warm cloud edges (NO orange sky or all-over gold wash). Bay highlights follow light direction, foliage remains green, far hills slight atmospheric haze. All lamps OFF, opaque non-glowing pale lens. Absolutely no people, ball, net, boats, bags, vendors, traffic, rain/puddles, exhibition or shelter. Preserve empty functional staging lawn/bench/path/sand; no changed mountain or street furniture. Detailed painterly VN art matching anchor, no lettering/watermark.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-34146646-493e-40eb-bda0-8a3175c4d9d9.png",
+      "qa": "Tarde aprovada: mesmos planos e câmera, sombras alongadas e reflexos baixos na baía, céu azul e vegetação verde, sem calor uniforme.",
+      "path": "game/images/bg/aterro_parque_tarde.png"
+    },
+    {
+      "id": "aterro_parque_noite",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-6c3c065e-4ddd-482f-a67b-72063880744a.png"
+      ],
+      "prompt": "Relight this approved Aterro park anchor to REAL NIGHT 19:00-21:00. Exact same1536x1024 camera, curved pale stone path, low seawall, narrow sand strip, bench under tree, grass and plants, fixed park lamp positions, Sugarloaf and Urca silhouettes on right and distant coastline left. All visible park lamps now ON, small neutral warm-white LED pools illuminate localized patches of dry path and stone wall, soft motivated shadows away from lamp bases. Tree canopy largely dark, leaf edges near lamps gently lit, nearest bench readable in spill light but shaded; no daylight leaf dapples or sunny shadows. Bay a dark blue-black mirror with delicate broken reflections from distant Niteroi/coastal building lights and a few park lights, tiny lights at cable-car stations on the same hills, dark navy sky with faint clouds, no large moon, no sunset horizon. Maintain natural green in nearby lit grass and gray stone, do not globally tint a daytime image blue or apply orange wash. No rain/wet pavement/puddles, no people/balls/nets/bikes/boats/vendors/bags/traffic, no shelter/exhibition. Preserve empty staging surfaces, same geometry and detailed painted VN art, no text/watermark.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-b6b5f9a0-a1c6-4b3d-b115-c0177d29d81d.png",
+      "qa": "Noite aprovada: caminho iluminado por postes, baía escura com luzes distantes, banco/árvore/mureta preservados, ausência de manchas solares. Pequenos pontos de luminárias distantes mais evidentes que no dia; sem igualdade pixel a pixel.",
+      "path": "game/images/bg/aterro_parque_noite.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-6c3c065e-4ddd-482f-a67b-72063880744a.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "69AEFFF1A34E1D03127E778F630C210D8BC9DFD1C0012EF2AEF9C7113C0623B8"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/mapa/lugares/aterro.png",
+      "width": 300,
+      "height": 133,
+      "sha256": "1816F304582B91FF814EA1DD1BE4B2616EA2C8BB4C5AB7A28CE550C18DF4617D"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/orla_tarde.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "C6EDBF003AB0D19A60E8453BA7506A73829533A39779B3F055AA0CDAE3C6CDFD"
+    },
+    {
+      "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/bg/transicao_calcada.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "E5205F5F9D9D23EEB457DB9DC37061E7890702381C4EBC4B5E58DC45D2EEDEAA"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_dia.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "69AEFFF1A34E1D03127E778F630C210D8BC9DFD1C0012EF2AEF9C7113C0623B8"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-34146646-493e-40eb-bda0-8a3175c4d9d9.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "E67D03D77A6ACD241C978536F57DE360C3BFF37A7702721315CE7A9EDF736507"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_tarde.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "E67D03D77A6ACD241C978536F57DE360C3BFF37A7702721315CE7A9EDF736507"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-b6b5f9a0-a1c6-4b3d-b115-c0177d29d81d.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "F1AD63FA849C5DB69E799E208A8355DAA3B1E3E1FD2A114F7215B983F9BCCD8F"
+    },
+    {
+      "path": "game/images/bg/aterro_parque_noite.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "F1AD63FA849C5DB69E799E208A8355DAA3B1E3E1FD2A114F7215B983F9BCCD8F"
+    },
+    {
+      "path": "game/images/bg/transito_tarde.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "A12AE958E183F8724432E5CC9ED683E58660B0ADA1F60F947F91399D3081BA1E"
+    },
+    {
+      "path": "game/images/favores/bg/aterro_abrigo.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9635B11C8D52EE9E323FE5D41502035D33F08F29DAA7FC4F300A96F93B491F92"
+    }
+  ],
+  "review": "Mapa, orla, calçada, trânsito e abrigo inspecionados via view_image; mapa aprovado como identidade, orla/calçada como materiais; âncora dia inspecionada antes de gerar variantes. Três saídas vistas, decodificadas1536x1024 e hashes de cópias conferidos; sem processamento raster.",
+  "slots": {
+    "units": "pixels nativos1536x1024, estimativas visuais para integração; sem runtime",
+    "standing_feet": [
+      [
+        760,
+        820
+      ],
+      [
+        1090,
+        850
+      ]
+    ],
+    "bench_seat": [
+      [
+        260,
+        640
+      ],
+      [
+        470,
+        626
+      ]
+    ],
+    "grass_rest": [
+      [
+        150,
+        735
+      ],
+      [
+        570,
+        570
+      ]
+    ],
+    "sand_altinha_polygon": [
+      [
+        1210,
+        611
+      ],
+      [
+        1450,
+        630
+      ],
+      [
+        1495,
+        678
+      ],
+      [
+        1260,
+        639
+      ]
+    ],
+    "notes": "Areia estreita vista atrás de mureta: personagens pequenos em plano médio exigem máscara, perspectiva e teste; não cabe grupo grande frontal. Banco precisa pose sentada/deitada própria. Nada disso implementa interação."
+  },
+  "limits": [
+    "Representação artística do Aterro com baía/Pão de Açúcar, não levantamento topográfico ou fotografia georreferenciada.",
+    "Torre fica fora do enquadramento atrás do observador; não há andar iluminado pintado, que depende do roteiro.",
+    "Corredores, criança, pescador, vendedor, idosos, cachorro e altinha citados pelo roteiro permanecem narração/camadas condicionais, não pintados no fundo.",
+    "Pontos de luz distantes variam ligeiramente entre períodos; câmera, marcos e escala foram preservados visualmente.",
+    "Sem SDK, runtime, HTML, áudio, CGs ou commits; bg_cobrir/crop/interface e composição de atores exigem QA do integrador."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "status": "QA localizado aprovado, não campanha completa",
+  "cases": 4,
+  "assertions": 12,
+  "lint": "16:21:13 limpo",
+  "scope": "J2 dia/noite × diálogo normal/ampliado, entrada e retorno ao fundo; Windows/ANGLE2, áudio dummy",
+  "snapshot": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-cafe-final.json",
+  "files": [
+    {
+      "sha256": "290728e20a0c2c1bed0406b4f73075467319b3ec3cdc417fbcf7804c04b7f0ec",
+      "path": "game/images/cgs/j2_cafe.png"
+    },
+    {
+      "sha256": "f17595742558286619adf234e8fbc048447f7732c4b5917b1caded8e33d994b0",
+      "path": "game/images/cgs/j2_cafe_noite.png"
+    },
+    {
+      "sha256": "b5bbb571ce36e16435d5523fbc908dc7eba163c3eb6aa588da847e1769b16fae",
+      "path": "game/images/bg/cafe_esquina_chuva.png"
+    },
+    {
+      "sha256": "7218183d56e7c3fab069710dfc35a60dbe09f1cc5af8c7547374f23f9bf3da88",
+      "path": "game/images/bg/cafe_esquina_chuva_noite.png"
+    }
+  ],
+  "captures": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida12-cafe_cg_False.png",
+      "sha256": "c188222053165aab984ed99d9cfbdba037cc0922b463860258bbf757f586b5ab",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida12-cafe_cg_False_maior.png",
+      "sha256": "0b38eaed8ed2f11adff5651d11e234ba07925f71d878a7160244f38b9bece1b7",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida12-cafe_cg_True.png",
+      "sha256": "537d8045652e8903ca4b4cc0bdf6676f1d03d5e5332d73ed35dc7659ab4aa7ee",
+      "visually_reviewed": true
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/vida12-cafe_cg_True_maior.png",
+      "sha256": "9911653515d6f41a475087d1beec0a8f7a1e083c85ef36c91c6a070d970b7099",
+      "visually_reviewed": true
+    }
+  ],
+  "limits": "Diálogo ampliado cobre mãos e parte da mesa; rosto/reflexo/atendente livres. Sem aprovação de áudio final/web/campanha inteira."
+}

@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-12",
+  "items": [
+    {
+      "id": "republica-cozinha",
+      "fichas": [
+        "cozinha-republica"
+      ],
+      "pattern": "cozinha",
+      "issue": "A cozinha da República ainda parece vazia.",
+      "owner": "ctx_5f233e1f0587",
+      "next": "Rever sinais de uso e composição; conservar identidade da mesma residência e estados de objetos.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "copa-polo",
+      "fichas": [
+        "cafe-compartilhado"
+      ],
+      "pattern": "empresa_cafe",
+      "issue": "A copa empresa_cafe tem dois micro-ondas, quadro vazio e falta de xícaras.",
+      "owner": "ctx_5f233e1f0587",
+      "next": "Rever equipamentos, quadro e xícaras; comparar com a versão entregue e validar apoios/estados.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "festa",
+      "fichas": [
+        "festa-ativa",
+        "escritorio-compartilhado"
+      ],
+      "pattern": "escritorio_.*festa",
+      "issue": "A festa está sem pessoas e sem conteúdo nas telas.",
+      "owner": "ctx_c50e343fe49c",
+      "next": "Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "coworking",
+      "fichas": [
+        "coworking-telas"
+      ],
+      "pattern": "startup_coworking",
+      "issue": "As telas do coworking estão vazias.",
+      "owner": "ctx_9a56a628d0ef",
+      "next": "Rever conteúdo visível nas telas por etapa; consulta em UI não encerra este feedback espacial.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "onibus-letreiro",
+      "fichas": [
+        "onibus-ancora",
+        "transito-ativo"
+      ],
+      "pattern": "transicao_onibus|/transito_",
+      "issue": "O letreiro do ônibus está ilegível.",
+      "owner": "ctx_9a56a628d0ef",
+      "next": "Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "cinema-publico",
+      "fichas": [
+        "cinema-aceso",
+        "cinema-escuro"
+      ],
+      "pattern": "cine_sala_",
+      "issue": "O cinema precisa de variante com público.",
+      "owner": "ctx_c50e343fe49c",
+      "next": "Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    }
+  ],
+  "produced_new": 0,
+  "counts_unchanged": true
+}

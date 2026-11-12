@@ -132,7 +132,7 @@ label st_14_comemoracao:
 
     "{i}Em casa, você tira o tênis com cheiro de guaraná e se joga na cama. O celular vibra.{/i}"
     play sound "audio/effects/cell_vibration.ogg"
-    show st_estudante portrait at left_zoom
+    show st_estudante portrait at retrato_remoto
     st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Tipo assim: não me façam passar vergonha, hein?"
     hide st_estudante
 

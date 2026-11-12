@@ -1,0 +1,348 @@
+{
+  "generators": [
+    {
+      "script": "tools/build_full_catalog.py",
+      "exit_code": 0
+    },
+    {
+      "script": "tools/build_favores_producao.py",
+      "exit_code": 0
+    },
+    {
+      "script": "tools/build_background_content_audit.py",
+      "exit_code": 0
+    }
+  ],
+  "deterministic": true,
+  "outputs": {
+    "docs/catalogo/integral-data.js": "07fa8ddc7ab42df79fcd24e424b15bc8be844e50b5dd12b674144f231f70daa5",
+    "docs/catalogo/fundos-conteudo-auditoria.html": "a2f6b0fe5ce6cdc06dffa937186b9b4b28ecba89455aae071093539fadb4a0cc",
+    "docs/arte/favores-producao.json": "143614f2ae00e2b11530bbcbcd369acfb2c50a6ca9ca506da9d54cf8bc8b93b1",
+    "docs/catalogo/sidequests.js": "db16fbcbf080a21b50a5435be209665ddd88c9fbe1d799c673f772c3d5f36939"
+  },
+  "local_html_links_checked": 2862,
+  "missing_links": [],
+  "all_inventory_files": 747,
+  "inventory_hash_mismatches": [],
+  "browser": {
+    "pages": [
+      "integral",
+      "sidequests",
+      "navegacao",
+      "cenarios-direcao-arte",
+      "fundos-conteudo-auditoria"
+    ],
+    "viewport_width": 1435,
+    "horizontal_overflow": false,
+    "loaded_broken_images": 0,
+    "console": "Somente favicon.ico ausente (404); nenhuma falha de recurso documental observada."
+  },
+  "preservation": {
+    "status": "REVIEW",
+    "scope": "static_only",
+    "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
+    "error_count": 0,
+    "drift_count": 49,
+    "checks": 515,
+    "limitations": [
+      "Confere declarações, referências e hashes; não demonstra execução ou acessibilidade.",
+      "Não testa save/load no motor, a resposta da API nem a experiência de jogo."
+    ],
+    "findings": [
+      {
+        "code": "source.review_drift",
+        "path": "game/data/backgrounds.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/data/intermissoes_saude.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/data/intermissoes_startup.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/data/intermissoes_corporativo.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/logic/intermissao.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/story/intermissoes/startup/mentoria.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "source.review_drift",
+        "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+        "severity": "review",
+        "message": "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/cozinha_noite.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/empresa_cafe_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/empresa_cafe_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/empresa_exterior_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/empresa_exterior_noite.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/escritorio_interior_festa.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/escritorio_interior_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/escritorio_interior_noite.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/escritorio_interior_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/escritorio_interior_vazio.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/fachada_instituto_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/refeitorio_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/sala_reunioes_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/sala_reunioes_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/startup_coworking_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/startup_coworking_noite.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/startup_coworking_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/transicao_onibus.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/transito_manha.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/transito_noite.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "asset.drift",
+        "path": "game/images/bg/transito_tarde.png",
+        "severity": "review",
+        "message": "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/cozinha_noite.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/empresa_cafe_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/empresa_cafe_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/empresa_exterior_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/empresa_exterior_noite.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/escritorio_interior_festa.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/escritorio_interior_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/escritorio_interior_noite.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/escritorio_interior_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/escritorio_interior_vazio.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/fachada_instituto_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/refeitorio_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/sala_reunioes_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/sala_reunioes_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/startup_coworking_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/startup_coworking_noite.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/startup_coworking_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/transito_manha.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/transito_noite.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/transito_tarde.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      },
+      {
+        "code": "manifest.reference_drift",
+        "path": "game/images/bg/transicao_onibus.png",
+        "severity": "review",
+        "message": "Hash citado pelo manifesto não corresponde ao arquivo. Revise o catálogo."
+      }
+    ]
+  }
+}

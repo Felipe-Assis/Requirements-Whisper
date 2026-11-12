@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-12",
+  "task": "task_558f3694589f",
+  "tool": "image_gen built-in",
+  "preflight": "Hashes anteriores coincidem com refeitorios.json e cafes.json; refinamento não estava entregue nessas imagens.",
+  "assets": [
+    {
+      "file": "copa_casarao_tarde.png",
+      "before": "D16BECE0DD4913FF6734CC9D8F1F7655264B6612221734140A41DB80E6E9788E",
+      "prompt": "Localized edit of this exact 1672x941 illustrated internal coworking pantry. Preserve exact camera, all geometry, long bare wooden communal table and every chair, door passage, green cabinets, fridge, single microwave, sink, arched windows, garden, colors, lighting and shadows. ONLY add a modest small metal dish rack with three clean plates and two ceramic mugs on the kitchen counter to the RIGHT of the sink, plus a tiny wooden utensil cup and folded tea towel alongside, all on that counter and scaled naturally. A few shared kitchen objects, not clutter. Keep the entire long dining table completely empty for separately layered collective lunch food and lunchboxes; keep sink basin and all floor/circulation clear. No new appliances, no people or attendant, no food, no lettering. Maintain original material fidelity, delicate detailed painted linework and midday illumination. Output same composition and 1672x941.",
+      "path": "game/images/bg/copa_casarao_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "reference": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_casarao_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-886df219-c8cd-4c8d-9e34-a48bec3434a3.png",
+      "after": "9802EE5D7864A0B6D81695CEAB71D158D432DC08A432489F8721FD6339F737C6",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "consumer": "st_10_almoco: 12h30–13h30",
+      "visual_qa": "Original e saída inspecionados; louça com apoio e escala coerentes, mesas e circulação livres, luz e arquitetura preservadas visualmente.",
+      "changed_surface_source_pixels": "Bancada: x330–470 y415–485"
+    },
+    {
+      "file": "copa_torre_tarde.png",
+      "before": "3C87F80DF83B13B041DF771D46FA750922035AEDC4060D1FFACD7AFB5D97F004",
+      "prompt": "Localized edit of this exact 1536x1024 illustrated INTERNAL office staff pantry. Keep camera and all architectural geometry, cabinets, original espresso machine, single sink and fridge, window, door corridor, furniture, precise neutral afternoon illumination and colors unchanged. Add only a small tray holding three plain ceramic espresso cups and stacked saucers just to the RIGHT of the espresso machine on existing countertop; add a compact stainless drying rack with two plain clean dishes and one mug at the far RIGHT of sink on counter above refrigerator, and a neatly folded tea towel beside it. Objects modest realistic scale, subtle ceramic glints/contact shadows. Preserve clear counter area between tray and sink for props; keep espresso controls unobstructed, sink empty and functional. Entire left table and chairs remain bare, all floor and doorway clear. NO additional appliances, food, people, attendant, commercial display, text or logos. Preserve detailed illustration and exact 1536x1024 framing.",
+      "path": "game/images/bg/copa_torre_tarde.png",
+      "original": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_torre_tarde.png",
+      "reference": "docs/arte/producao-cenarios-2026-11-12/vida-copas-internas-originais/copa_torre_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-259ad21d-930e-42ed-ab39-ff56c132ef00.png",
+      "after": "3B47B07C32863C8A710FA1CE9840E2E8E1C270FED92007EB1F184363AD09A059",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "consumer": "co_07_cafe: 15h30–16h15",
+      "visual_qa": "Original e saída inspecionados; louça com apoio e escala coerentes, mesas e circulação livres, luz e arquitetura preservadas visualmente.",
+      "changed_surface_source_pixels": "Bancada: x880–995 y445–480 e x1140–1330 y390–485"
+    }
+  ],
+  "limits": [
+    "Sem teste SDK; revisão visual das saídas nativas e conferência das dimensões.",
+    "Edição generativa não garante identidade pixel a pixel fora das adições.",
+    "Comida narrativa, marmitas e celulares permanecem dependentes de camadas; nenhum objeto mutável de quest pintado.",
+    "TodoWrite indisponível nesta sessão; etapas registradas no Markdown."
+  ]
+}

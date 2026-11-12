@@ -7,6 +7,7 @@ label favor_historia_concurso_joice(etapa="preparar"):
     call favor_historia_concurso_joice_cena(etapa) from _favor_historia_concurso_joice_cena
     $ fh_cena_ok = _return
     $ favor_cena_restaurar(fh_cena_antes)
+    $ localidades_conteudo_limpar()
     return fh_cena_ok
 
 label favor_historia_concurso_joice_cena(etapa="preparar"):
@@ -23,6 +24,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         if not _return:
             joice "Se não der, eu vou mesmo assim e depois te conto."
             hide joice
+            $ localidades_conteudo_limpar()
             return False
         "{i}No encontro combinado, a peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] prende o cabelo e olha para a prancheta.{/i}"
         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
@@ -32,6 +34,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))
         if _return is False:
             hide joice
+            $ localidades_conteudo_limpar()
             return False
         if _return == "esconder":
             joice "Posso escolher um ângulo bonito. A costura vai continuar puxando. Quero resolver a roupa antes da foto."
@@ -51,9 +54,11 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ favor_retornar("concurso_joice", "preparar")
     elif etapa == "confirmar":
         joice "A linha saiu. Testei, desmanchei e precisei dormir antes de aceitar. Agora quero escolher como mostrar a versão simplificada."
+        $ localidades_conteudo_mostrar("atelie", "confirmar")
         call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))
         if _return is False:
             hide joice
+            $ localidades_conteudo_limpar()
             return False
         $ favor_escolher("concurso_joice", "modalidade", _return)
         joice "Quero esse caminho. Sua opinião ajudou; quem assina sou eu."
@@ -105,7 +110,9 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "continuidade":
         joice "Olha como a dobra muda quando prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
+        $ localidades_conteudo_mostrar("atelie", "continuidade")
         joice "Foi bom terminar uma sequência dos estudos. Não virou uma coleção inteira de repente."
         $ favor_retornar("concurso_joice", "continuidade")
     hide joice
+    $ localidades_conteudo_limpar()
     return True

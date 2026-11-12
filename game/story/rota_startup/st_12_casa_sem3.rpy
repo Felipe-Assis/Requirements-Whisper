@@ -52,7 +52,7 @@ label st_12_casa_sem3:
     $ advance_minutes(30)
 
     play sound "audio/effects/cell_vibration.ogg"
-    show st_qualidade portrait at left_zoom
+    show st_qualidade portrait at retrato_remoto
     with dissolve
     st_qualidade "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?"
     st_qualidade "(mensagem no grupo) Segunda ninguém escapa. Bom fim de semana, gente!"

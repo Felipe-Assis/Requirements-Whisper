@@ -1,0 +1,200 @@
+﻿{
+    "date":  "2026-11-12",
+    "scope":  "fachadas",
+    "status":  "arte produzida e inspecionada; integração/teste no motor pendentes",
+    "tool":  "built-in image_gen",
+    "counts":  {
+                   "new_paths":  9,
+                   "replacements":  3,
+                   "active_images":  12
+               },
+    "todos":  [
+                  {
+                      "task":  "Ler referências e avaliar bases",
+                      "status":  "completed"
+                  },
+                  {
+                      "task":  "Gerar e inspecionar âncoras e variantes",
+                      "status":  "completed"
+                  },
+                  {
+                      "task":  "Conferir hashes e registrar entrega",
+                      "status":  "completed"
+                  }
+              ],
+    "references":  [
+                       {
+                           "path":  "game/images/bg/empresa_exterior_manha.png",
+                           "preserved_source":  "docs\\arte\\producao-cenarios-2026-11-12\\fachadas-originais\\empresa_exterior_manha.png",
+                           "sha256":  "7424BFA7C2910096680C45087EFF75B64D8238998045D05F34068968C95D6AD3"
+                       },
+                       {
+                           "path":  "game/images/bg/empresa_exterior_noite.png",
+                           "preserved_source":  "docs\\arte\\producao-cenarios-2026-11-12\\fachadas-originais\\empresa_exterior_noite.png",
+                           "sha256":  "9FA2D3F6C2A809EF701402570CBBFE915F84F6BF3DAE2829D44A9249537D2614"
+                       },
+                       {
+                           "path":  "game/images/bg/fachada_instituto_tarde.png",
+                           "preserved_source":  "docs\\arte\\producao-cenarios-2026-11-12\\fachadas-originais\\fachada_instituto_tarde.png",
+                           "sha256":  "90472F245374FA66F08C66191403ECA905584D6E8DCDE1086BC83C784AB2303B"
+                       },
+                       {
+                           "path":  "game/images/mapa/lugares/predio_projeto.png",
+                           "preserved_source":  "game/images/mapa/lugares/predio_projeto.png",
+                           "sha256":  "DD1EDBFBF370F674FDD95DE2B4FC838AE8B990D146E8528A0769AE6365ECB5F6"
+                       },
+                       {
+                           "path":  "game/images/mapa/lugares/instituto.png",
+                           "preserved_source":  "game/images/mapa/lugares/instituto.png",
+                           "sha256":  "DF7E1856772198DB08AC1F32E7F75435F6C0F947D158EA875CE47B1CE2695E1F"
+                       },
+                       {
+                           "path":  "game/images/mapa/lugares/torre_vertice.png",
+                           "preserved_source":  "game/images/mapa/lugares/torre_vertice.png",
+                           "sha256":  "CBB42426EAC90233D5AF4A79F346C25219A011D37CDD3ECF05D16EA86CE0E409"
+                       },
+                       {
+                           "path":  "game/images/mapa/lugares/casarao.png",
+                           "preserved_source":  "game/images/mapa/lugares/casarao.png",
+                           "sha256":  "5D64D091425E94E819D86AEB051634DCA9CA277383554754EFC7CB25F0627473"
+                       },
+                       {
+                           "path":  "game/images/bg/transicao_campus.png",
+                           "preserved_source":  "game/images/bg/transicao_campus.png",
+                           "sha256":  "9754346FC89D5C3DA94AF417552FCDD0A30B86D20541E225A2D014624900DE71"
+                       },
+                       {
+                           "path":  "game/images/bg/transicao_elevador.png",
+                           "preserved_source":  "game/images/bg/transicao_elevador.png",
+                           "sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7"
+                       },
+                       {
+                           "path":  "game/images/bg/transicao_escada.png",
+                           "preserved_source":  "game/images/bg/transicao_escada.png",
+                           "sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442"
+                       },
+                       {
+                           "path":  "game/images/bg/startup_coworking_tarde.png",
+                           "preserved_source":  "game/images/bg/startup_coworking_tarde.png",
+                           "sha256":  "5ACFD65BF3E7745E3EC2B8A101CFAA38EDA2B51F8BC1CDDC3E6D1CFC0AFCD7B5"
+                       }
+                   ],
+    "outputs":  [
+                    {
+                        "path":  "game/images/bg/torre_vertice_exterior_manha.png",
+                        "prompt":  "Create a landscape 1536x1024 2D painted visual-novel establishing background. Image 1 is architectural identity reference of Torre Vertice; image 2 is the APPROVED interior for matching glass metal stone and realistic stylized painted finish. Expand the map miniature to a believable street-level three-quarter exterior in central Rio, not an isometric icon. Tall narrow blue glass corporate tower with pale horizontal concrete floor bands, at least FIFTEEN office floors above ground lobby (12th floor and 15th floor exist), rooftop service core/antennas, full tower visible, controlled glass lobby entrance and small public cafe at ground. Match tower silhouette and material rhythm of map. Camera across the street, modest upward perspective, tower center-left, broad dry stone sidewalk foreground reserved for dialogue and sprites, neighboring urban buildings provide scale, sparse small anonymous pedestrians only distant. 8:50 morning sun from upper left, blue sky fill, distinct sky reflections on glass, matte stone and brushed metal. Natural detail and painterly fine contours, no photorealism/3D, no text/signage/numbers, no watermark. No readable content on screens. Single image, not contact sheet.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1195c49d-607e-4cae-8d8b-93c69bae252d.png",
+                        "qa":  "Âncora aprovada visualmente: torre com quinze faixas de pavimentos, entrada/café distintos; metal, vidro e pedra compatíveis com saguão. Paisagem urbana estilizada, não endereço geográfico documental.",
+                        "sha256":  "74ED253955CB2BE338114223E72F472E83940C734ADD5370ED81E49531711D5B",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/casarao_exterior_manha.png",
+                        "prompt":  "Create single 1536x1024 landscape 2D painted visual novel exterior establishing shot. Image 1 map sprite is exact architectural identity; images 2 and 3 interior references dictate matching material finish and windows. Casarao GranaGo in Botafogo: yellow ochre historic two-storey townhouse, white plaster cornices and curved pediment, green tall arched upper windows with shutters, red clay tile roof and modest rooftop terrace with iron railing. Three arched windows on front upper floor; ground floor central ornate green double door, cafe visible through side window; circulation leads to wooden stair as reference, upper workspace windows match coworking. Three-quarter human-height camera from opposite sidewalk, front and right side visible, entire house within frame; low neighboring townhouses, flowering tree at left, wave mosaic pavement and bicycle. Broad uncluttered dry sidewalk foreground for sprites/dialogue. 9am clear morning, sunlight upper left, cool sky fill, restrained highlights on green glass, textured yellow plaster not plastic, rich hand-painted realistic stylization as interiors. No text, logos, street numbers, UI or watermark. No named people, no sunset orange wash. Do not make an isometric icon; coherent human scale street perspective.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ab47f3e1-f1de-42a0-940d-9638eaf25519.png",
+                        "qa":  "Âncora aprovada visualmente: três arcos, amarelo/verde, terraço, escada visível e coworking superior correspondem às referências. Portão visual não decide acesso de roteiro.",
+                        "sha256":  "7BBE5BF60B019D0B91452F5EDAA8DF8C17A03C878D664F3457BEC0847ED446BA",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/empresa_exterior_manha.png",
+                        "prompt":  "Single landscape 1536x1024 painted 2D realistic-stylized visual novel background, Polo de Tecnologia university building. Reference 1 map sprite fixes identity: low broad three-storey academic building with pale concrete corner vertical stair tower on left, horizontal warm metal brise-soleil bands, broad blue-green windows, glass ground entry and rooftop utilities. Reference 2 fixes existing street camera and palms, maintain road foreground and near opposite sidewalk, entrance near center, building recedes to right. Reconstruct facade to match map\u0027s low academic silhouette, no tall corporate glass monolith. Reference 3 campus fixes painted finish, human scale and natural concrete detail. 9am soft clear morning sun from upper left, blue sky fill, glass reflects trees with visible room depth, matte concrete joints, dry pavement, planted edges, bicycle rack by entrance and low campus buildings in background. No signs/text/numbers/logos. No recognizable people, no giant foreground figures. Uncluttered foreground lower quarter reserved for dialogue, full building visible. Rich perspective, subtle hand-painted outlines, no photographic/3D look.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-4afc031a-81e2-45c2-b0b3-ffa2a372c484.png",
+                        "qa":  "Âncora aprovada quanto ao mapa: três pisos visíveis, brises, circulação vertical lateral, acesso principal e rampa. Numeração de andar depende do texto; não foi pintada.",
+                        "sha256":  "9B764897741E450067AD4891B05A077D9EEC44DD6937BDAAAA9C36085F9020AA",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/fachada_instituto_tarde.png",
+                        "prompt":  "Single landscape 1536x1024 painted 2D realistic-stylized visual novel exterior. Reconstruct Instituto healthcare academic building to match image 1 map sprite architectural identity: compact TWO STOREY cream institutional building, flat roof with utility housing, broad blue-green rectangular windows in solid cream piers, greenish translucent curved canopy above entrance on RIGHT SIDE, modest palm garden, benches, accessible ramp. Image 2 previous exterior guides dry street/sidewalk setting and warm afternoon mood, NOT its tall curtain-wall geometry or ambulance. Image 3 approved campus is painted finish and natural material detail reference. Camera at human height from across quiet campus road, front and right side of compact building visible, whole building in frame, entrance canopy readable. 15:30 afternoon sunlight from upper right, soft blue sky fill, real tree shadows, glass reflections different from cream matte masonry, light green entrance canopy, blank small plaque with no symbol or words. Separate clinical side wing suggested by private frosted lower windows, no patients/named characters/data painted. No ambulance, no emergency drama, no text/logos. Quiet public forecourt, two benches, small shrubs, restrained tropical planting. Broad clear sidewalk lower quarter for dialogue/sprites. Not photograph or glossy 3D, detailed painterly lines matching campus.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9dc2e244-f6b3-4826-bb56-6aa9ea411842.png",
+                        "qa":  "Âncora aprovada: dois pisos, marquise curva verde, bancos e rampa preservam identidade do mapa. Vidros clínicos laterais difusos; sem paciente identificável. Placa vazia depende de eventual camada UI.",
+                        "sha256":  "51CB2540676D25606ADFE6E6F90F90339AB3E7C046BEE34EE76F0D04771248CB",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/torre_vertice_exterior_tarde.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. TORRE afternoon at 15:30: sun now from upper RIGHT, left facade softer blue sky fill, shadows project toward left foreground, warm but neutral daylight, clear afternoon sky. Turn off conspicuous daytime office lights, preserve some incidental warm lobby/cafe lamps. Do not use a uniform orange overlay or sunset. Remove the morning sun flare in upper left canopy.",
+                        "reference":  "game/images/bg/torre_vertice_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-72aa599c-ef24-4875-bbbd-64c78c825cdc.png",
+                        "qa":  "Inspeção visual aprovada: enquadramento estável, fachada lateral iluminada e reflexos alterados; sem flare matinal.",
+                        "sha256":  "991C07017D7F6886317BE36F795B75246EC874973877D397CAB3FEB3A9C35C45",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/torre_vertice_exterior_noite.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. TORRE night around 19:30. Dark blue evening sky without sun or solar flare, no direct sunshine or daytime clouds reflected. Warm lobby and cafe pendant lights illuminate their immediate pavement, scattered occupied offices across tower emit restrained neutral/warm light, most windows dark with faint city reflections. Existing small street bollards light ground locally. Keep dry road matte, only modest glass/metal highlights. Foreground readable from sky fill and city light, no blue-filter daytime shadows.",
+                        "reference":  "game/images/bg/torre_vertice_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9cc79042-fcac-44fe-a7eb-51512e927e97.png",
+                        "qa":  "Aprovada visualmente: geometria estável, luz localizada em café/saguão/balizadores, escritórios alternados, ausência de sombras solares.",
+                        "sha256":  "7907B69169C0AD199860E8203DBA0FBA76550C1ACD7848AF831A7CE81D66D767",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/casarao_exterior_tarde.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. CASARAO late afternoon 16:30, warm directional sunlight from upper RIGHT, long soft-edged tree shadows cast toward left across facade and road. Afternoon sky pale blue with slightly warm clouds, NOT all-orange veil. Preserve ochre plaster and green shutters, wooden stair glimpsed through gate. Upper coworking pendant lamps modest warm points, preserve furniture. Rooftop string bulbs unlit in daylight. No morning upper-left sun patches.",
+                        "reference":  "game/images/bg/casarao_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-a02a5ede-0efa-4a18-997e-bd198d9e179f.png",
+                        "qa":  "Aprovada visualmente: arquitetura/arcos estáveis; luz lateral e sombras longas próprias da tarde, amarelo preservado.",
+                        "sha256":  "65616174990DCC5E467B2A9E680FF96DF4CE46D9A61F6E514EF2822BDEF81C21",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/casarao_exterior_noite.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. CASARAO night 19:30. Dark evening sky, no sun/no daytime cast shadows. Warm cafe pendant lamps and stair interior emit localized light through ground openings onto mosaic pavement; upper coworking pendant lights glow softly with no readable screens. Rooftop string lights lit, cast subtle warm pools on terrace. Street lanterns on neighboring facades switched on. Yellow plaster remains identifiable in cool sky fill, natural dark green shutters, dry asphalt matte. No blue filter over sunlight; no new architecture or lamps.",
+                        "reference":  "game/images/bg/casarao_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-01627993-3ed9-4aa1-bfd8-706885340f4e.png",
+                        "qa":  "Aprovada visualmente: arcos e portão estáveis; escada/café/terraço iluminam pontos distintos, sem sombras solares.",
+                        "sha256":  "69A874D33F71F52BD85568147F0E2B5FB459008C184A7A30936BFF3643236F64",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/empresa_exterior_tarde.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. POLO early afternoon 13:30, sun high from upper RIGHT, shorter crisp shadows on dry road, facade front mainly neutral daylight and blue sky fill, right wall receives sunlight. Clear pale blue sky, no sunset warm wash. Keep cream concrete, gold-toned brise-soleil, three visible floors and left stair tower EXACTLY. Interior lights subtle against daylight; glass combines transparent room depth and sky reflections. No upper-left morning sun.",
+                        "reference":  "game/images/bg/empresa_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-0f71506b-4d4c-4e8d-84d4-beff608778cb.png",
+                        "qa":  "Aprovada visualmente: mesmo prédio/câmera, sombras encurtadas adequadas a 13h30; tarde não virou pôr do sol.",
+                        "sha256":  "C595290645A43404672EE26AABC920A9563F7F68718F626E631C4EED16CE0EC6",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/empresa_exterior_noite.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. POLO university evening 19:00: dark blue sky, NO sun/no daytime cast shadows. Ground library/study rooms and stair tower lit with neutral-white practical ceiling lights. Upper floor windows mixed unlit rooms and a few warmly lit workrooms, no silhouettes of named people. Existing entrance canopy recessed lights and right wall sconce illuminate immediate landing/ramp, subdued light spilling through lower glazing. Clear dry pavement matte, soft sky fill to keep sidewalk readable. Keep concrete neutral gray-cream, gold brise-soleil modest, no blue color overlay.",
+                        "reference":  "game/images/bg/empresa_exterior_manha.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-4931f4cd-1221-4cb2-a815-ef186ee604e0.png",
+                        "qa":  "Aprovada visualmente: mesmas janelas/rampa/brises; salas acesas seletivamente, luminárias projetam luz no acesso, pavimento fosco.",
+                        "sha256":  "C09FF27DB82DEE7819A1CEA80ACE25C3F558001503B60DB2E5FA13ECC01F2F9D",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/fachada_instituto_manha.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. INSTITUTO morning 9am, sunlight from upper LEFT with fresh neutral warm highlights on front wall, right wing cooler in sky fill. Cast foliage shadows travel rightward, opposite to late-afternoon base. Light blue morning sky, different cloud reflections, no sunset. Preserve exact compact two-floor architecture, curved mint canopy, right ramp, benches and vegetation. Reception indoor neutral light modest against daylight. Keep plaque blank. No emergency vehicle or people.",
+                        "reference":  "game/images/bg/fachada_instituto_tarde.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-07db4f53-5f77-4e9b-ae38-203005c37a17.png",
+                        "qa":  "Aprovada visualmente: marquise/rampa/bancos estáveis; sombra lateral direita e reflexos diurnos próprios.",
+                        "sha256":  "FB76B7BB8BA9771205DC8D0BD96D1236D6324C3BBBD4220B15ECF7C4222A1749",
+                        "width":  1536,
+                        "height":  1024
+                    },
+                    {
+                        "path":  "game/images/bg/fachada_instituto_noite.png",
+                        "prompt":  "Lighting-weather edit. Preserve EXACT image dimensions 1536x1024, camera, framing, building outline, floor count, window and door locations, trees, furniture, sidewalk edges and neighboring geometry of reference. Same detailed painted 2D visual novel style. Change only time-dependent illumination, sky, cast shadows and glass reflections. Dry weather, no new people, no text, no watermark. INSTITUTO evening 19:00. Dark blue sky and subdued ambient sky fill, NO sun and no daytime foliage shadows. Neutral-white ceiling lights visible in ground reception illuminate glass and doorway; a few upper rooms warm-lit and other rooms dark. Discreet lighting from under existing curved canopy illuminates ramp/handrails, no additional tall street fixtures or architecture. Dry road and concrete diffuse light rather than mirror. Preserve blank plaque, private frosted windows, two benches. No patients/emergency vehicle, no invented night-shift narrative.",
+                        "reference":  "game/images/bg/fachada_instituto_tarde.png",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-db12a479-7695-40ee-bd49-1231d335c225.png",
+                        "qa":  "Aprovada visualmente: marquise e rampa estáveis, recepção iluminada e salas superiores alternadas; sem reflexos solares.",
+                        "sha256":  "8AA70067EE2AF7EE7750BC303D62E6898A1092DFA9D27972A4CF0FA8F369E391",
+                        "width":  1536,
+                        "height":  1024
+                    }
+                ]
+}

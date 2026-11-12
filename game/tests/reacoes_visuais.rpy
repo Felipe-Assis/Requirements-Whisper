@@ -11,20 +11,21 @@ init python:
         set_time(14, 0)
         renpy.hide_screen("quarto_ambiente")
         renpy.scene()
-        fundo = {"saude": "escritorio_interior_tarde", "startup": "startup_coworking_tarde",
-                 "corporativo": "escritorio_interior_tarde"}[rota]
+        fundo = {"saude": "escritorio_interior_tarde", "startup": "startup_coworking_manha",
+                 "corporativo": "compasso_escritorio_tarde"}[rota]
         renpy.show("bg " + fundo)
         pares = {"saude": ("developer_requirements thinking", "developer_quality thinking"),
                  "startup": ("st_mentora thinking", "st_qualidade thinking"),
                  "corporativo": ("co_mentora neutral", "co_qualidade serious")}
-        config.show(pares[rota][0], at_list=[left_zoom])
-        config.show(pares[rota][1], at_list=[right_zoom])
+        config.show(pares[rota][0], at_list=[compasso_posicao(left_zoom)])
+        config.show(pares[rota][1], at_list=[compasso_posicao(right_zoom)])
         return tuple(nome.split()[0] for nome in pares[rota])
 
     def rw_vn_tamanho_preservado(tags):
         for tag in tags:
             limites = renpy.get_image_bounds(tag)
-            if limites is None or not 800 <= limites[3] <= 1000:
+            minimo = 700 if tag.startswith("co_") else 800
+            if limites is None or not minimo <= limites[3] <= 1000:
                 return False
         return True
 

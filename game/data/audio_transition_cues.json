@@ -44,14 +44,14 @@
   {
     "character": null,
     "text": "Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.",
-    "source": "game/story/act1_descoberta/scene_2_escritorio.rpy:12",
+    "source": "game/story/act1_descoberta/scene_2_escritorio.rpy:11",
     "event": "scene_arrive",
     "reason": "Chegada declarada ao prédio da rota saúde, fora do motor de trajetos. Usar sinal breve de chegada, sem inferir porta, elevador ou piso; os quinze minutos já avançam na instrução seguinte."
   },
   {
     "character": null,
     "text": "Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha.",
-    "source": "game/scripts/mechanics/agenda_semanal.rpy:155",
+    "source": "game/scripts/mechanics/agenda_semanal.rpy:156",
     "event": "scene_arrive",
     "reason": "Chegada explícita à noite do campus; agenda_noite inicia diretamente na sala, sem chamar im_trajeto_telas. Apenas sinal de chegada, uma vez na entrada, sem sons durante reservas ou redraws."
   }

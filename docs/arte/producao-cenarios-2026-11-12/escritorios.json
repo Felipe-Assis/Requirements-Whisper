@@ -1,0 +1,253 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_8eb10e55f583",
+    "tool":  "built-in image_gen",
+    "status":  "produzido e inspecionado visualmente; integração e CGs pendentes",
+    "counts":  {
+                   "generated":  9,
+                   "replaced":  5,
+                   "new":  4
+               },
+    "todos":  [
+                  {
+                      "task":  "Inspecionar consumidores, referências, originais e CGs",
+                      "status":  "completed"
+                  },
+                  {
+                      "task":  "Gerar e revisar âncoras antes das variantes",
+                      "status":  "completed"
+                  },
+                  {
+                      "task":  "Documentar hashes, dependências e comunicar integrador",
+                      "status":  "completed"
+                  }
+              ],
+    "originals":  [
+                      {
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_manha.png",
+                          "sha256":  "F6E5E83CCD4DCAF6DA06D0636071DBE3F7CE856F418372DE96596FB60540DA7E"
+                      },
+                      {
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                          "sha256":  "FCBEC3927FF2A5E8F77AFA61910414A64D415A7E2C2BFD48A5DFE22049930E45"
+                      },
+                      {
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_noite.png",
+                          "sha256":  "3871134FCC9AD60B5E27F844BE82B03D9FF2AD0AE2870BF9E15085275581DF8D"
+                      },
+                      {
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_vazio.png",
+                          "sha256":  "F1A175085CB334ED0E4336B8AE6207E5D2B60E454064BDD67DFCF7B70C1C0EBF"
+                      },
+                      {
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+                          "sha256":  "8A59463D05BA5AAA64D7DC0C64626CD411EEE7483F445CB0F20E053E65259983"
+                      }
+                  ],
+    "affected_cgs":  [
+                         {
+                             "path":  "game/images/cgs/s1.png",
+                             "sha256":  "A09123D105B444B8B3355189371B91F42FD45E6492A5238BD081B057E7F86A65",
+                             "edited":  false
+                         },
+                         {
+                             "path":  "game/images/cgs/s4.png",
+                             "sha256":  "9019B07D046376F83B2B908E31850A76B04B233303B6E647F09593D8F0CD8A1E",
+                             "edited":  false
+                         },
+                         {
+                             "path":  "game/images/cgs/c1.png",
+                             "sha256":  "74629F5DED3E8FBBB1A93E6BBC42F8D8EBFF6BCA68B73F39D458FD2685974B30",
+                             "edited":  false
+                         },
+                         {
+                             "path":  "game/images/cgs/c2.png",
+                             "sha256":  "17485E3AC6A52DFE4E7BB1D21A397D2E6AC9C8C096311BD54C8E02A214A42D88",
+                             "edited":  false
+                         },
+                         {
+                             "path":  "game/images/cgs/c3.png",
+                             "sha256":  "42125D91FCF10DD656FD966988BA9E4EC5C3B07A4D086A00ED364D0C9D23AC62",
+                             "edited":  false
+                         }
+                     ],
+    "outputs":  [
+                    {
+                        "path":  "game/images/bg/escritorio_interior_tarde.png",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                                     "game/images/favores/bg/academia_recepcao_manha.png",
+                                     "game/images/bg/empresa_exterior_manha.png"
+                                 ],
+                        "prompt":  "Precise environment refinement, one landscape 1536x1024 2D painted visual-novel background. Image1 is EDIT TARGET: preserve exactly its camera, room dimensions, ceiling grid, right window mullions, back two-panel wall board, rear-left binder shelf, left coffee station, all desk edges/positions, chairs and CENTRAL walking aisle. This is software development team Saúde at low-rise university Polo, NOT clinic. Remove ALL baked-in workers so named character sprites can occupy the room. Remove all repeated pie/bar dashboards and board charts. Monitors remain in same positions, dark neutral blue-gray clean surfaces with restrained reflections, no UI/text/data/success badges. Keep workstation keyboards/cables and laptop, no new props in aisle. Refine pale wall plaster, matte timber/laminate desktops, gray metal drawer cabinets, woven navy chair upholstery, worn satin wood floor with fine seams and contact shadows; no mirror floor. Image2 is ONLY finish reference: subtle painted materials and motivated light, do not copy its architecture. Image3 is outside identity reference: view from upper floor over campus treetops/low academic blocks, not high city tower. Afternoon 14:30 natural daylight from right windows, clear blue sky, moderate directional patches and cool bounced fill, remove giant sunset sun and uniform orange wash. No people, no typography, no logos. Preserve geometry and furniture rather than redesigning the room. A refined hand-painted game background, not photograph or glossy 3D.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-4c97864a-c57b-4e2d-a5ef-98139d1cfde4.png",
+                        "qa":  "Âncora aceita visualmente: câmera, mesas laterais/fundo, estante, pilares e circulação preservados. Sem pessoas e sem gráficos; materiais refinados. Exterior passa a campus baixo.",
+                        "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+                                               "sha256":  "FCBEC3927FF2A5E8F77AFA61910414A64D415A7E2C2BFD48A5DFE22049930E45"
+                                           },
+                                           {
+                                               "path":  "game/images/favores/bg/academia_recepcao_manha.png",
+                                               "sha256":  "6A9FBEDA832BEB407892E6CD95B5F6CA46351F8EA13B047D6769806CD289BD22"
+                                           },
+                                           {
+                                               "path":  "game/images/bg/empresa_exterior_manha.png",
+                                               "sha256":  "9B764897741E450067AD4891B05A077D9EEC44DD6937BDAAAA9C36085F9020AA"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/compasso_escritorio_manha.png",
+                        "refs":  [
+                                     "game/images/bg/torre_vertice_exterior_manha.png",
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "prompt":  "New one landscape 1536x1024 2D painted realistic-stylized visual novel background. Corporate software operations office Compasso on TWELFTH FLOOR of Torre Vertice. Reference1 fixes exterior identity: tall blue glass tower with pale concrete floor bands and metal mullions; reference2 fixes material palette and fine painted finish of its lobby, DO NOT copy lobby or ground-level view. Interior: spacious rectangular corporate floor, charcoal carpet tiles, light gray laminate workstation islands with brushed aluminum legs and low charcoal fabric privacy partitions, dark ergonomic mesh chairs, discreet organized cable trays, full-height glass meeting partition with closed glass door at rear LEFT, slim tall locking file cabinets along left wall. Right exterior wall is curtain glass with thick pale concrete spandrel at desk height and dark metal mullions. Skyline viewed at genuinely high twelfth-floor elevation: nearby building rooftops FAR BELOW, distant taller towers/hills, no tree canopy at eye level. Camera human-height at floor entrance looking along broad EMPTY central carpet aisle, workstation islands to either side leave center foreground and middle clear for sprites. Two normal dual-monitor workstations in middle-right, front-right workstation has nearly frontal empty monitor for later UI overlay, left workstations recede in perspective. Screens blank neutral charcoal-gray, powered-off look, NO charts, data, words, status marks. Moderate institutional lived-in detail: unmarked folders on cabinet, cable sockets, roller blinds partially raised. Morning 9am bright soft light from right windows, cool sky fill, mild localized sunlight, overhead linear lights discreet. Restrained steel-blue/gray with small warm laminate accents, not all-gray fog. Distinguish metal reflections/glass transparency from matte carpet and laminate. No people, food, party, readable text, logo, white clinical tile, wood-plank floor, brick, arched windows or coworking decor. Not photorealism or glossy 3D. A distinct corporate office, not small perimeter university room.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-47d05575-1897-4e5b-84f8-718827b49e33.png",
+                        "qa":  "Âncora aceita: carpete fosco, baias/divisórias, laminado e vidro distintos da Saúde. Horizonte e telhados baixos sugerem andar elevado. Porta ao fundo esquerdo e corredor livres; monitores sem resultado.",
+                        "sha256":  "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/torre_vertice_exterior_manha.png",
+                                               "sha256":  "74ED253955CB2BE338114223E72F472E83940C734ADD5370ED81E49531711D5B"
+                                           },
+                                           {
+                                               "path":  "game/images/bg/transicao_elevador.png",
+                                               "sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/escritorio_interior_manha.png",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_tarde.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Saude university team office, morning 9am. Change only light and sky: fresh slightly cool sky daylight through right windows with gentler lower-angle morning sun and longer soft-edged light patches across wood floor, soft blue fill in shadows, neutral cream wall and warm laminate retain their own colors. Campus low rooftops/trees stay identical. No orange sunset wash. Ceiling lamps subtle against natural light. Do not add decoration or relocate furniture.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-663a3071-d926-4669-9c48-a9e06c653138.png",
+                        "qa":  "Aceita: geometria estável, luz matinal mais suave e sombras alongadas, sem mudança de mobiliário.",
+                        "sha256":  "6585145FFA36C7469E5E468614C1E42DE92264E3D3768E106CD63A1F6BECFD64",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                               "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/escritorio_interior_noite.png",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_tarde.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Saude university team office NIGHT 20h. Remove all sun shafts and daylight cast shadows. Outside windows dark campus with a few warm lit low building windows and distant walkway lamps; no giant moon. Existing ceiling downlights are main sources, warm-neutral localized pools across desks and floor with soft fill, retain visible wall texture. Right window glass now reflects room softly against darkness. Monitors remain dark neutral blank, no luminous dashboards. No people. Night is practical lighting, not day tinted blue.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9ad0b120-f242-47d0-bbd9-fdb9387d5f7b.png",
+                        "qa":  "Aceita: downlights e reflexos internos motivados; exterior noturno sem sombras solares. Sala preservada e telas neutras.",
+                        "sha256":  "D2C5A42626F960A19D1678B773AA2EE59A068CD5C86348982F8834BDA9DF9839",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                               "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/escritorio_interior_vazio.png",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_tarde.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Saude office EMPTY/off-hours daytime under overcast sky. Ceiling lights OFF; no sunlight patches, soft diffuse daylight from right windows with subdued natural fill. Same campus visible through windows under light cloud. All monitors off and no people or personal temporary belongings. No blue monochrome veil: natural wood, gray metal and navy upholstery retain distinctions. This is simply the same quiet unused room, not a new room or elevator.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-35f185d0-7681-4957-b082-79efe2021227.png",
+                        "qa":  "Aceita: sala vazia com iluminação difusa, luminárias apagadas, mesma circulação; não representa elevador.",
+                        "sha256":  "9202D1AF74F62B8B685EC5C403432D35CACB920346327E8F7BFB51A8BC27B7A1",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                               "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/escritorio_interior_festa.png",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_tarde.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Saude office birthday celebration prepared for named characters to enter as separate sprites. Add restrained colorful paper bunting high across ceiling and a few tethered balloons at side corners; no floating confetti. On a SMALL movable side table adjacent to left desk at mid-depth, place a simple two-layer chocolate cake with small unlit candles, stacked paper plates and folded napkins. Keep CENTRAL walking/sprite aisle clear and every permanent desk/window/cabinet in place. All screens OFF, no people working. Soft late afternoon natural light through right windows and warm room downlights; cheerful but no orange veil or glaring sunset. No words on cake/decorations, no invented gifts or choice-dependent slides. Party is visually clear through decor and refreshments, not through baked-in cast. Do not put party table in foreground center or block circulation.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-cc88cf67-5cf3-4007-b903-e46f3b204a75.png",
+                        "qa":  "Aceita como estado de festa: decoração e bolo lateral, monitores apagados, sem funcionários pintados. Cadeira esquerda intermediária sai para acomodar carrinho; corredor central preservado. Mudança temporária deve ser considerada no QA de sprites.",
+                        "sha256":  "EB7603BC1101FA54CDE581BCA73FA0393D2AA509217C1BCBBF08D97721EB9633",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                               "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/compasso_escritorio_tarde.png",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_manha.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Compasso office twelfth floor afternoon 15:00. Change only daylight direction/intensity and sky reflections: sun stronger from rear-right window direction produces shifted shorter slanting light patches across matte carpet and edge highlights on laminate, cool sky fill on shadow side. Preserve elevated skyline and all glass mullions, blinds, furniture and open central corridor. Some linear ceiling lights dim against daylight. Moderate warmth, clear pale-blue sky, NOT sunset orange everywhere. Keep monitors blank and unlit, no project results.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-29a7cf20-f555-41b5-89db-63ba6a96db51.png",
+                        "qa":  "Aceita: baias/câmera estáveis, sombras deslocadas no carpete, bordas de laminado/metal iluminadas, sem sol de pôr do sol.",
+                        "sha256":  "3F35BF0E9D0A93ECBD3F2BEFC1F94C4916F7DA2A1CAA382DE43B318117C16340",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/compasso_escritorio_manha.png",
+                                               "sha256":  "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/compasso_escritorio_noite.png",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_manha.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Compasso corporate office TWELFTH FLOOR at 23:30 during work window. Exterior fully dark city skyline with scattered windows lit far below; no sunset and no giant moon. Remove all solar shafts and their cast shadows. Existing linear ceiling practical lights are primary neutral-white illumination, leave alternate distant rows dim but middle-right dual-monitor station and central aisle readable. Glass shows faint room reflections, aluminum directional highlights, laminate subdued reflection, carpet matte with soft contact shadows. Screens remain dark blank surfaces for later controlled SGC/Compasso content, no results, progress bars, dashboards or glowing numbers. No pizza, paperwork or people painted: they vary by scene. Same camera/geometry.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-4fe13d93-9179-4e96-9b50-4cbe0d9db2bc.png",
+                        "qa":  "Aceita: skyline noturno, luminárias reais e reflexos internos, carpete fosco, geometria estável. Props da janela de mudança ficam em camada/CG.",
+                        "sha256":  "B6AA60E8DA58D2D19F1D23CDF7AE0F84295052C1D1C3DCF1D7D0E80D170E4CEE",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/compasso_escritorio_manha.png",
+                                               "sha256":  "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464"
+                                           }
+                                       ]
+                    },
+                    {
+                        "path":  "game/images/bg/compasso_escritorio_festa.png",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_manha.png"
+                                 ],
+                        "prompt":  "Edit the provided approved architectural anchor into one landscape 1536x1024 painted 2D visual-novel background. Lock camera, framing, perspective, every desk/chair/cabinet/window/partition/door location, floor seams and circulation. Preserve material detail and moderate painted outlines. No people, no readable text, no UI, charts or invented project results. All computer screens remain clean neutral dark surfaces ready for composited content. Corporate surprise birthday at 17:30, same twelfth-floor office. Ceiling linear lights OFF as people will hide behind partitions in story; no people painted, keep all computer screens OFF. Soft end-of-day sky through right windows with moderate warm light and cool room fill, interior clearly readable but dimmer than working morning, no pitch-black night. Hang a few colorful paper bunting strings HIGH between columns and a small balloon cluster tied near left cabinets. Add a compact refreshment trolley along LEFT edge at MID-DEPTH without blocking central aisle/door: a modest rectangular white-frosted sheet cake with perfectly PLAIN FLAT GRAY top surface reserved for later composited edible SGC image, stacked plates and napkins. No drawings/text/interface/number on cake, no candles burning yet, no blue-striped mug or card (choice-dependent props). Do not move permanent desks/partitions, no tables in central foreground. Visually prepared celebration, no working staff, no dashboards, preserve corporate architecture.",
+                        "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1ec8a91a-54d7-4afa-8b7d-477e2d6993b0.png",
+                        "qa":  "Aceita como base de festa: luz geral apagada, bandeirinhas/bolo lateral, corredor livre e nenhuma pessoa trabalhando. Topo do bolo reservado para imagem SGC conforme escolha; não compõe a arte nesta entrega.",
+                        "sha256":  "70C64AD8497E8778315E989027E53E6D642DB4905FC77A3B574303B5AC8C692F",
+                        "width":  1536,
+                        "height":  1024,
+                        "references":  [
+                                           {
+                                               "path":  "game/images/bg/compasso_escritorio_manha.png",
+                                               "sha256":  "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464"
+                                           }
+                                       ]
+                    }
+                ]
+}

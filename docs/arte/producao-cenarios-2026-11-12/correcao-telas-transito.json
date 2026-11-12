@@ -1,0 +1,327 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_76594c400f08",
+    "tool":  "image_gen built-in",
+    "status":  "11 artes inspecionadas; integracao e QA runtime com integrador",
+    "outputs":  [
+                    {
+                        "file":  "game/images/bg/startup_coworking_tarde.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-01d45b7a-4171-4c97-9ddc-56fa6a43ce53.png",
+                        "prompt":  "LOCALIZED EDIT ONLY to existing illustrated coworking. KEEP EXACT1536x1024 camera architecture lighting furniture plants anonymous people and ALL monitor positions/borders. Bring authentic software-team work in progress to currently black screens, different content on each. RIGHT FOREGROUND laptop inside existing quad shows recognizable dark CODE EDITOR: narrow file tree left, short indented cyan/lilac/cream code lines center and quiet bottom console, no graphs. Middle table laptop shows a cream MOBILE WIREFRAME DESIGN CANVAS with two outlined phone mockups and purple/teal component blocks. Back left laptop shows a modest TEAM CHAT layout with sidebar and alternating short message bars but NO readable private messages, names or avatars. Back right laptop shows 3-column unfinished TASK BOARD with sparse cream/lilac cards, no done/checkmarks. Three docked test phones show three distinct neutral mobile prototype stages: form fields, simple list rows, empty-state outline, no balances/names/payments/success ticks. UI lines can be small nonverbal shapes, visually crisp and recognizable when whole room shown. These are illustrative GranaGo WIP without invented facts, counts or release success; no logos or invented words, no pie charts or upward metrics. Moderate localized emitted screen light, preserve original time-of-day room colors and material details. LEFT glass postits remain neutral exactly unchanged, no1.0 or quarta. Screen contents only changes, no architecture or camera drift.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_tarde.png"
+                                 ],
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "33F5DAE65A210F49D54F5A4FE91DC7A6B41AB1308DABB525D125E24121A49DB7",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "25A0777509518A4814817A7E151CC3056266EB776D87ABFF94251B6DCD720817",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/startup_coworking_manha.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-c1c60fc0-25a6-4a40-a6d7-e78f743d45fe.png",
+                        "prompt":  "LOCALIZED EDIT ONLY to existing illustrated coworking. KEEP EXACT1536x1024 camera architecture lighting furniture plants anonymous people and ALL monitor positions/borders. Bring authentic software-team work in progress to currently black screens, different content on each. RIGHT FOREGROUND laptop inside existing quad shows recognizable dark CODE EDITOR: narrow file tree left, short indented cyan/lilac/cream code lines center and quiet bottom console, no graphs. Middle table laptop shows a cream MOBILE WIREFRAME DESIGN CANVAS with two outlined phone mockups and purple/teal component blocks. Back left laptop shows a modest TEAM CHAT layout with sidebar and alternating short message bars but NO readable private messages, names or avatars. Back right laptop shows 3-column unfinished TASK BOARD with sparse cream/lilac cards, no done/checkmarks. Three docked test phones show three distinct neutral mobile prototype stages: form fields, simple list rows, empty-state outline, no balances/names/payments/success ticks. UI lines can be small nonverbal shapes, visually crisp and recognizable when whole room shown. These are illustrative GranaGo WIP without invented facts, counts or release success; no logos or invented words, no pie charts or upward metrics. Moderate localized emitted screen light, preserve original time-of-day room colors and material details. LEFT glass postits remain neutral exactly unchanged, no1.0 or quarta. Screen contents only changes, no architecture or camera drift. Reference1 is MORNING edit target, preserve its morning light EXACTLY. Reference2 is approved screen-content anchor only; copy its varied WIP screens, NOT its sunset lighting.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_manha.png",
+                                     "game/images/bg/startup_coworking_tarde.png"
+                                 ],
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "A4FFD375EFCACE7BD2977D4ADD8DB7BFBC94121E5BE3AD12ED4B0ABAB762761C",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "0B18AC4EE99C935D8A7E8E161F2192699B09BAFF6009345F8EBD9AC0DDACFE0A",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_manha.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "33F5DAE65A210F49D54F5A4FE91DC7A6B41AB1308DABB525D125E24121A49DB7",
+                                                     "file":  "game/images/bg/startup_coworking_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/startup_coworking_noite.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-fbc61545-2802-4eb6-86f9-0f14cf2d46a5.png",
+                        "prompt":  "LOCALIZED EDIT ONLY to existing illustrated coworking. KEEP EXACT1536x1024 camera architecture lighting furniture plants anonymous people and ALL monitor positions/borders. Bring authentic software-team work in progress to currently black screens, different content on each. RIGHT FOREGROUND laptop inside existing quad shows recognizable dark CODE EDITOR: narrow file tree left, short indented cyan/lilac/cream code lines center and quiet bottom console, no graphs. Middle table laptop shows a cream MOBILE WIREFRAME DESIGN CANVAS with two outlined phone mockups and purple/teal component blocks. Back left laptop shows a modest TEAM CHAT layout with sidebar and alternating short message bars but NO readable private messages, names or avatars. Back right laptop shows 3-column unfinished TASK BOARD with sparse cream/lilac cards, no done/checkmarks. Three docked test phones show three distinct neutral mobile prototype stages: form fields, simple list rows, empty-state outline, no balances/names/payments/success ticks. UI lines can be small nonverbal shapes, visually crisp and recognizable when whole room shown. These are illustrative GranaGo WIP without invented facts, counts or release success; no logos or invented words, no pie charts or upward metrics. Moderate localized emitted screen light, preserve original time-of-day room colors and material details. LEFT glass postits remain neutral exactly unchanged, no1.0 or quarta. Screen contents only changes, no architecture or camera drift. Reference1 is NIGHT edit target, preserve its night light EXACTLY. Reference2 is approved screen-content anchor only; copy its varied WIP screens, NOT its sunset lighting. Screens should be moderately luminous at night without altering room.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_noite.png",
+                                     "game/images/bg/startup_coworking_tarde.png"
+                                 ],
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "0B9FFDC803DF950AA8BA6EB52F52EF52A38907A36722CD6A41B82772C920F678",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "5BB4C0AF0C68AB072DD3CEABE8AEBF4B84ABD1A6CDA73D08D37E2E4B0D0AC029",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/startup_coworking_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "33F5DAE65A210F49D54F5A4FE91DC7A6B41AB1308DABB525D125E24121A49DB7",
+                                                     "file":  "game/images/bg/startup_coworking_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/transito_manha.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-bce044db-2699-4b80-92be-13f357f0934c.png",
+                        "prompt":  "STRICT LOCALIZED EDIT of the bus destination LED panel only. Preserve exact1536x1024 image camera white/blue bus geometry windscreen reflections wheels traffic road palms mountain sky lighting and all other details. Replace the unintelligible symbols in the black destination panel ABOVE the windshield with exactly \u0027URBANO\u0027 in one line of large clearly readable uppercase warm amber LED letters, evenly spaced centered, high contrast black behind letters, no other numbers/symbols. This is a shared urban bus service image, do not invent neighborhood or line number. Panel must remain same location and shape, perspective consistent. Text height about34 pixels at native resolution and use most available panel width without covering frame. One image, localized lettering edit, same illustration finish.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/transito_manha.png"
+                                 ],
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "209079A5847CA72DEAB92E0229904D1A1952E7C4933CD9F4EF0F59FA9641E691",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "7BAA42C5E9D2B381B399C124AEEBAB9862FF94E25ABFEF9E6A6F7D48D6041C03",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-correcao-telas-transito/transito_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/transito_botafogo_manha.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-9a28f8be-9c02-453f-b281-11f87428556a.png",
+                        "prompt":  "STRICT LOCALIZED EDIT of the bus destination LED panel only. Preserve exact1536x1024 image camera white/blue bus geometry windscreen reflections wheels traffic road palms mountain sky lighting and all other details. Replace the unintelligible symbols in the black destination panel ABOVE the windshield with exactly \u0027BOTAFOGO\u0027 in one line of large clearly readable uppercase warm amber LED letters, evenly spaced centered, high contrast black behind letters, no other numbers/symbols. This specific variant is the established morning bus journey through Botafogo to the GranaGo coworking, no line number. Panel must remain same location and shape, perspective consistent. Text height about34 pixels at native resolution and use most available panel width without covering frame. One image, localized lettering edit, same illustration finish.",
+                        "refs":  [
+                                     "game/images/bg/transito_manha.png"
+                                 ],
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "7714EDECD880F6698DCCA5B0F12B3A49BAE5E7AF25EEA6E58CE63F499592FF61",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "209079A5847CA72DEAB92E0229904D1A1952E7C4933CD9F4EF0F59FA9641E691",
+                                                     "file":  "game/images/bg/transito_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/escritorio_interior_manha_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-fc62f9bf-fa42-445d-ae17-c9bc5a83016c.png",
+                        "prompt":  "Edit this exact illustrated office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor and furnishings. Add only TWO discreet anonymous adult coworkers seated at rear desks, seen from behind/three-quarter back, small in background, naturally working, one dark-skinned person with short cropped hair and muted plum shirt, one light-brown-skinned person with short straight dark hair and muted olive shirt. Not identifiable story characters, no face closeups, no headset hero pose. Keep entire central foreground floor/corridor empty for dialogue sprites; don\u0027t add people at front desks. Bring screens alive with DIFFERENT believable neutral software WIP for a smoking-cessation healthcare project: foreground RIGHT desktop shows a form wireframe with empty fields and tabs, nearby laptop a requirements document with headings/bullets, left screens show dark code editor and simple task list, rear screens quiet editor/chat layouts. Crisp visual patterns but no invented readable text, no patient names/private data, no charts/success/checkmarks/deploy/completed claims. Add one modest open notebook and plain water cup at rear occupied desks only; leave all existing objects and whiteboard blank. Subtle screen light, authentic grounded work scene, preserve professional restrained illustrated finish.",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_manha.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/escritorio_interior_manha.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "CD87AD2C27E9850CFB694C61A20327F15858D584A29BC50641142AE8093C36EC",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "6585145FFA36C7469E5E468614C1E42DE92264E3D3768E106CD63A1F6BECFD64",
+                                                     "file":  "game/images/bg/escritorio_interior_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/escritorio_interior_tarde_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-b8824736-6b38-4f52-af0e-d425759fe1d9.png",
+                        "prompt":  "Edit this exact illustrated office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor and furnishings. Add only TWO discreet anonymous adult coworkers seated at rear desks, seen from behind/three-quarter back, small in background, naturally working, one dark-skinned person with short cropped hair and muted plum shirt, one light-brown-skinned person with short straight dark hair and muted olive shirt. Not identifiable story characters, no face closeups, no headset hero pose. Keep entire central foreground floor/corridor empty for dialogue sprites; don\u0027t add people at front desks. Bring screens alive with DIFFERENT believable neutral software WIP for a smoking-cessation healthcare project: foreground RIGHT desktop shows a form wireframe with empty fields and tabs, nearby laptop a requirements document with headings/bullets, left screens show dark code editor and simple task list, rear screens quiet editor/chat layouts. Crisp visual patterns but no invented readable text, no patient names/private data, no charts/success/checkmarks/deploy/completed claims. Add one modest open notebook and plain water cup at rear occupied desks only; leave all existing objects and whiteboard blank. Subtle screen light, authentic grounded work scene, preserve professional restrained illustrated finish. Reference1 is AFTERNOON edit target. Preserve its afternoon light, geometry and colors; reference2 is approved occupied morning anchor for SAME two anonymous coworkers, clothing, positions and screen UI. Do not copy morning shadows. Do not change screen locations.",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_tarde.png",
+                                     "game/images/bg/escritorio_interior_manha_ocupado.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/escritorio_interior_tarde.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "4435E27285DD403CB9D13129D116969C6A79BF3EE611A9D594DE5CF930EBFA8F",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12",
+                                                     "file":  "game/images/bg/escritorio_interior_tarde.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "CD87AD2C27E9850CFB694C61A20327F15858D584A29BC50641142AE8093C36EC",
+                                                     "file":  "game/images/bg/escritorio_interior_manha_ocupado.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/escritorio_interior_noite_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-5066cf0d-aabf-4e0f-bc27-9a1581c0d96d.png",
+                        "prompt":  "Edit this exact illustrated office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor and furnishings. Add only ONE discreet anonymous adult coworker seated at rear desks, seen from behind/three-quarter back, small in background, naturally working, one dark-skinned person with short cropped hair and muted plum shirt at rear LEFT desk. Not identifiable story characters, no face closeups, no headset hero pose. Keep entire central foreground floor/corridor empty for dialogue sprites; don\u0027t add people at front desks. Bring screens alive with DIFFERENT believable neutral software WIP for a smoking-cessation healthcare project: foreground RIGHT desktop shows a form wireframe with empty fields and tabs, nearby laptop a requirements document with headings/bullets, left screens show dark code editor and simple task list, rear screens quiet editor/chat layouts. Crisp visual patterns but no invented readable text, no patient names/private data, no charts/success/checkmarks/deploy/completed claims. Add one modest open notebook and plain water cup at rear occupied desks only; leave all existing objects and whiteboard blank. Subtle screen light, authentic grounded work scene, preserve professional restrained illustrated finish. NIGHT sparse overtime occupancy: exactly one seated rear worker, no second person. Preserve night windows and lamps from reference1; reference2 provides worker identity and UI. Only three screens remain active: worker rear-left editor, foreground-right form, right laptop document; other screens sleep dark. No daytime light. Preserve geometry.",
+                        "refs":  [
+                                     "game/images/bg/escritorio_interior_noite.png",
+                                     "game/images/bg/escritorio_interior_manha_ocupado.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/escritorio_interior_noite.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "0CDAD800E5078820B2FA4DF1C09E631F37B529174528F3667D24D67C8E573694",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "D2C5A42626F960A19D1678B773AA2EE59A068CD5C86348982F8834BDA9DF9839",
+                                                     "file":  "game/images/bg/escritorio_interior_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "CD87AD2C27E9850CFB694C61A20327F15858D584A29BC50641142AE8093C36EC",
+                                                     "file":  "game/images/bg/escritorio_interior_manha_ocupado.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/compasso_escritorio_manha_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-5ec14edd-fc94-455c-a9d1-1a3c93a99cfc.png",
+                        "prompt":  "Edit this exact illustrated corporate office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows skyline ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor. Add only THREE discreet anonymous adult coworkers seated BEHIND desks in BACKGROUND: small at rear-left stations and one at middle-right workstation, diverse skin tones and short or tied-back hair, muted charcoal/plum/olive business casual clothing, seen from back or distant profile, no recognizable story characters. Keep entire central aisle empty and foreground right/left chairs empty for dialogue sprites. Show varied realistic software WIP on existing monitors: large FRONT RIGHT monitor dark code editor with narrow file tree and indented cyan/lilac lines; two middle screens distinct blank-field form prototype and requirements document; rear-left screens restrained team chat and task board unfinished. These represent Compasso engineering work, NOT final SGC dashboard. Crisp nonverbal UI patterns, no readable invented words/names/private data, no repeated charts, no green success/deploy/completed states. Add plain water cup and open notebook ONLY at occupied rear desks. Do not move any furniture or camera, no people in aisle, preserve material detail and lighting.",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_manha.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/compasso_escritorio_manha.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "E79000FCC3DA2156C161EF1FC510F4B19181DD8026956DA1643863C7088FFC14",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464",
+                                                     "file":  "game/images/bg/compasso_escritorio_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/compasso_escritorio_tarde_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-ed8a0cfd-9666-4640-af38-c76d68c0d522.png",
+                        "prompt":  "Edit this exact illustrated corporate office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows skyline ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor. Add only THREE discreet anonymous adult coworkers seated BEHIND desks in BACKGROUND: small at rear-left stations and one at middle-right workstation, diverse skin tones and short or tied-back hair, muted charcoal/plum/olive business casual clothing, seen from back or distant profile, no recognizable story characters. Keep entire central aisle empty and foreground right/left chairs empty for dialogue sprites. Show varied realistic software WIP on existing monitors: large FRONT RIGHT monitor dark code editor with narrow file tree and indented cyan/lilac lines; two middle screens distinct blank-field form prototype and requirements document; rear-left screens restrained team chat and task board unfinished. These represent Compasso engineering work, NOT final SGC dashboard. Crisp nonverbal UI patterns, no readable invented words/names/private data, no repeated charts, no green success/deploy/completed states. Add plain water cup and open notebook ONLY at occupied rear desks. Do not move any furniture or camera, no people in aisle, preserve material detail and lighting. Reference1 is AFTERNOON target, preserve its exact afternoon light/colors. Reference2 approved occupied morning anchor: preserve same anonymous workers/positions/clothes and screen content, do not copy morning lighting.",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_tarde.png",
+                                     "game/images/bg/compasso_escritorio_manha_ocupado.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/compasso_escritorio_tarde.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "5EBA9D892FCDA794668ABC9877887BECD77F621A84A869ACD641036B41639772",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "3F35BF0E9D0A93ECBD3F2BEFC1F94C4916F7DA2A1CAA382DE43B318117C16340",
+                                                     "file":  "game/images/bg/compasso_escritorio_tarde.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "E79000FCC3DA2156C161EF1FC510F4B19181DD8026956DA1643863C7088FFC14",
+                                                     "file":  "game/images/bg/compasso_escritorio_manha_ocupado.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/bg/compasso_escritorio_noite_ocupado.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-7d61eddf-e59b-4bef-9ab0-9307564ebf83.png",
+                        "prompt":  "Edit this exact illustrated corporate office into an OCCUPIED WORKING variant. Preserve EXACT1536x1024 camera, walls windows skyline ceiling lighting/time-of-day colors, desk/chair/monitor geometry, all existing decor. Add only ONE discreet anonymous adult coworker seated BEHIND desks in BACKGROUND: only one at the far rear-left station, diverse skin tones and short or tied-back hair, muted charcoal/plum/olive business casual clothing, seen from back or distant profile, no recognizable story characters. Keep entire central aisle empty and foreground right/left chairs empty for dialogue sprites. Show varied realistic software WIP on existing monitors: large FRONT RIGHT monitor dark code editor with narrow file tree and indented cyan/lilac lines; two middle screens distinct blank-field form prototype and requirements document; rear-left screens restrained team chat and task board unfinished. These represent Compasso engineering work, NOT final SGC dashboard. Crisp nonverbal UI patterns, no readable invented words/names/private data, no repeated charts, no green success/deploy/completed states. Add plain water cup and open notebook ONLY at occupied rear desks. Do not move any furniture or camera, no people in aisle, preserve material detail and lighting. NIGHT SPARSE occupancy, exactly one anonymous seated adult in muted charcoal shirt at FAR REAR LEFT desk, nobody at middle-right or closer left desk. Most monitors asleep; only far rear-left editor and foreground-right editor remain on, no daytime light. Reference1 night architecture/lighting target, reference2 identity of rear worker only. Preserve screen geometry and all furniture.",
+                        "refs":  [
+                                     "game/images/bg/compasso_escritorio_noite.png",
+                                     "game/images/bg/compasso_escritorio_manha_ocupado.png"
+                                 ],
+                        "preserved_original":  "game/images/bg/compasso_escritorio_noite.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "B14BABE8E0B657783CCACA25724884B777A727C32465D71D31FFC2662477A3B5",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "B6AA60E8DA58D2D19F1D23CDF7AE0F84295052C1D1C3DCF1D7D0E80D170E4CEE",
+                                                     "file":  "game/images/bg/compasso_escritorio_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "E79000FCC3DA2156C161EF1FC510F4B19181DD8026956DA1643863C7088FFC14",
+                                                     "file":  "game/images/bg/compasso_escritorio_manha_ocupado.png"
+                                                 }
+                                             ]
+                    }
+                ],
+    "geometry":  {
+                     "canvas":  [
+                                    1536,
+                                    1024
+                                ],
+                     "measurement":  "estimativa visual, tolerancia3px; validar mascara em registro final",
+                     "coworking_all_periods_quad_TL_TR_BR_BL":  [
+                                                                    [
+                                                                        1161,
+                                                                        582
+                                                                    ],
+                                                                    [
+                                                                        1253,
+                                                                        594
+                                                                    ],
+                                                                    [
+                                                                        1227,
+                                                                        690
+                                                                    ],
+                                                                    [
+                                                                        1142,
+                                                                        669
+                                                                    ]
+                                                                ],
+                     "saude_all_periods_front_monitor_quad":  [
+                                                                  [
+                                                                      1089,
+                                                                      456
+                                                                  ],
+                                                                  [
+                                                                      1195,
+                                                                      467
+                                                                  ],
+                                                                  [
+                                                                      1185,
+                                                                      540
+                                                                  ],
+                                                                  [
+                                                                      1081,
+                                                                      528
+                                                                  ]
+                                                              ],
+                     "compasso_all_periods_front_monitor_quad":  [
+                                                                     [
+                                                                         1206,
+                                                                         510
+                                                                     ],
+                                                                     [
+                                                                         1397,
+                                                                         509
+                                                                     ],
+                                                                     [
+                                                                         1398,
+                                                                         619
+                                                                     ],
+                                                                     [
+                                                                         1206,
+                                                                         620
+                                                                     ]
+                                                                 ],
+                     "bus_sign_quad":  [
+                                           [
+                                               301,
+                                               305
+                                           ],
+                                           [
+                                               690,
+                                               291
+                                           ],
+                                           [
+                                               691,
+                                               340
+                                           ],
+                                           [
+                                               291,
+                                               355
+                                           ]
+                                       ],
+                     "cover_1920x1080":  {
+                                             "scale":  1.25,
+                                             "offset_y":  -100
+                                         }
+                 },
+    "qa":  {
+               "viewed_originals":  true,
+               "viewed_all_outputs":  true,
+               "preview960x540":  "11 imagens inspecionadas, crop central y80..944",
+               "preview1920x1080":  "coworking tarde e letreiro Botafogo inspecionados em tamanho original",
+               "runtime":  false
+           },
+    "integration":  {
+                        "coworking":  "Base WIP visivel; integrador ctx_025ed6959295 confirmou projecao real de artefatos por etapa, alpha interior; popup apenas complementar",
+                        "transito":  "URBANO na base generica; BOTAFOGO apenas st01; nao universalizar destino",
+                        "offices":  "Novas variantes _ocupado; seis originais vazias permanecem; festas intocadas; selecao por consumidor com integrador"
+                    },
+    "todo":  "TodoWrite indisponivel; inspecao, alinhamento, producao, QA visual e hashes concluidos"
+}

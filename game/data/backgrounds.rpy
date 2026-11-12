@@ -27,7 +27,7 @@ image bg empresa_cafe_manha = bg_cobrir("images/bg/empresa_cafe_manha.png")
 image bg empresa_cafe_tarde = bg_cobrir("images/bg/empresa_cafe_tarde.png")
 
 
-image bg refeitorio_tarde = bg_cobrir("images/bg/refeitorio_tarde.png")
+image bg refeitorio_tarde = bg_cobrir("images/bg/refeitorio_tarde.png", largura=1672, altura=941)
 
 image bg cozinha_noite = bg_cobrir("images/bg/cozinha_noite.png")
 
@@ -58,9 +58,9 @@ image bg startup_coworking_tarde = bg_cobrir("images/bg/startup_coworking_tarde.
 image bg startup_coworking_noite = bg_cobrir("images/bg/startup_coworking_noite.png")
 image bg startup_terraco_noite = bg_cobrir("images/bg/startup_terraco_noite.png")
 image bg demo_day_auditorio = bg_cobrir("images/bg/demo_day_auditorio.png")
-image bg central_atendimento_manha = bg_cobrir("images/evolucao/interiores/farol_central_dia.png", largura=1672, altura=941)
-image bg central_atendimento_tarde = bg_cobrir("images/evolucao/interiores/farol_central_dia.png", largura=1672, altura=941)
-image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol_central_noite.png", largura=1672, altura=941)
+image bg central_atendimento_manha = bg_cobrir("images/evolucao/interiores/farol_central_dia_ocupado.png", largura=1672, altura=941)
+image bg central_atendimento_tarde = bg_cobrir("images/evolucao/interiores/farol_central_dia_ocupado.png", largura=1672, altura=941)
+image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol_central_noite_ocupado.png", largura=1672, altura=941)
 image bg startup_sala_vidro_dia = bg_cobrir("images/evolucao/interiores/trocado_entrevista_dia.png", largura=1672, altura=941)
 image bg startup_sala_vidro_noite = bg_cobrir("images/evolucao/interiores/trocado_entrevista_noite.png", largura=1672, altura=941)
 image bg sala_servidores = bg_cobrir("images/bg/sala_servidores.png")

@@ -1,0 +1,49 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.cenarios_novos
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + cenarios_novos
+[rpytest] [exc]     - cruzamento_noite
+[rpytest] [exc]     - cruzamento_noite (0.011 s)
+[rpytest] [exc]     - custo_unico_e_descanso
+[rpytest] [exc]     - custo_unico_e_descanso (0.082 s)
+[rpytest] [exc]     - janelas_e_privacidade
+[rpytest] [exc]     - janelas_e_privacidade (0.009 s)
+[rpytest] [exc]     - nota_convite_save_load
+[rpytest] [exc]     - nota_convite_save_load (0.800 s)
+[rpytest] [exc]     - revisita_e_convite
+[rpytest] [exc]     - revisita_e_convite (0.013 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='saude')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='saude') (1.840 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='startup')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='startup') (1.903 s)
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='corporativo')
+[rpytest] [exc]     - leitura_retorna_sem_custo_duplo(rota='corporativo') (1.800 s)
+[rpytest] [exc]     - companhia_combinada_sem_recompensa
+[rpytest] [exc]     - companhia_combinada_sem_recompensa (0.077 s)
+[rpytest] [exc]     - bancada_na_mesma_aula
+[rpytest] [exc]     - bancada_na_mesma_aula (0.523 s)
+[rpytest] [exc]     - retrato_e_notebook(maior=False)
+[rpytest] [exc]     - retrato_e_notebook(maior=False) (1.938 s)
+[rpytest] [exc]     - retrato_e_notebook(maior=True)
+[rpytest] [exc]     - retrato_e_notebook(maior=True) (1.739 s)
+[rpytest] [exc]     - campus(maior=False)
+[rpytest] [exc]     - campus(maior=False) (1.911 s)
+[rpytest] [exc]     - campus(maior=True)
+[rpytest] [exc]     - campus(maior=True) (1.779 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:    82 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |    80 skipped |     0 not run
+[rpytest] Test cases :  1376 |    14 passed |     0 xfailed |     0 failed |     0 xpassed |  1362 skipped |     0 not run
+[rpytest] Test hooks :    15 |    15 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    33 |    33 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 38.912 s
+[rpytest] Status: PASSED 
+

@@ -1,0 +1,254 @@
+{
+  "date": "2026-11-12",
+  "task": "task_26b8ae5c0cdc",
+  "tool": "image_gen built-in",
+  "status": "arte entregue; QA visual estatico; runtime pendente",
+  "contract": {
+    "integrator": "ctx_025ed6959295",
+    "confirmation": "msg_711a3956693e",
+    "night_access": "Blocos principal/legado podem cruzar 18h; bloco noturno separado permanece bloqueado. Pontes continuidade reservada s6-8; exemplo Saude s7 15h30+210min permite oficina18h-18h45."
+  },
+  "outputs": [
+    {
+      "file": "cine_foyer_tarde.png",
+      "prompt": "Use case: precise-object-edit. Refine this exact illustrated cineclub foyer background, preserve original 3:2 aspect ratio 1536x1024, camera, crop, every doorway and furniture silhouette in exactly same position. Local polish only: distinguish ribbed ticket-booth glass from brass trim, fine plaster wear and terrazzo contact shadows, restrained painted 2D stylized realism like the approved campus/elevator references, not photograph. Keep ticket booth CLOSED and empty, central double auditorium doors unchanged, exterior green door unchanged. In the existing right-hand gold poster frame place a completely blank matte cream paper insert precisely inside frame, ready for contextual poster overlay; no invented writing or artwork. Daytime is neutral afternoon, natural left window light with plausible soft shadows, no orange sunset wash. Preserve all supports, open foreground and metal handles. No people, signs, objects, new furniture, logos, dashboards. Do not redesign or widen room. Preserve geometry above all.",
+      "refs": [
+        "game/images/favores/bg/cine_foyer_tarde.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-fc274fb0-e49a-410e-9d86-749dfe5dc470.png",
+      "path": "game/images/favores/bg/cine_foyer_tarde.png",
+      "sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    },
+    {
+      "file": "cine_foyer_noite.png",
+      "prompt": "Use case: lighting-weather. Change ONLY lighting of this exact cineclub foyer anchor to night. Preserve 1536x1024 3:2 composition, camera, central double-door coordinates, ticket booth closed empty, frame with blank cream insert right, green entry left, all materials and silhouettes. Outside left now dark nighttime street, dark tree foliage and muted lit windows, no sunlight or bright leaf shadows anywhere. Existing central ceiling lamp is primary warm practical source, soft falloff over burgundy walls and terrazzo floor, restrained reflected light in ribbed booth glass and brass. Modest cooler sky fill from left glazing, no global blue filter. Poster stays blank, cream paper reflecting existing light. Same refined illustrated 2D finish, no people, new props, signage or invented lamps. Clear foreground readable under warm interior illumination.",
+      "refs": [
+        "game/images/favores/bg/cine_foyer_tarde.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-ebe1977f-43f0-465d-9a88-02a190e24ed7.png",
+      "path": "game/images/favores/bg/cine_foyer_noite.png",
+      "sha256": "420063b9fa46648b325543857ece517c4b93747cfe880c07198946277f93ea0e",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    },
+    {
+      "file": "mercado_atelie_tarde.png",
+      "prompt": "Use case: precise-object-edit. Local refinement of this exact market atelier illustration, preserve 1536x1024 3:2 aspect ratio, camera and every structural position: green iron roof trusses/glazing, left workbench and cabinet, central wooden chair, right leaning mirror and two fabric-stock racks. Keep rack hanging textiles as plain unsewn stock cloth, NOT garments or completed player clothing. Central chair and workbench completely empty for conditional garment and offcut overlays. On small left cabinet remove ambiguous covered object and cloth; leave its original tabletop bare for separate props. Preserve central chair seat/back shape and coordinates exactly. Refine material response, dark green painted metal with localized wear, glass with coherent slight reflections, matte cotton stock fabric, wood joins and contact shadows, illustrated hand-painted 2D stylized realism, not photo or shiny render. Right mirror reflects only the actual existing roof/trusses/empty floor visible at its angle; no people, garments or duplicate phantom chairs. Neutral clear afternoon daylight from left windows, no sunset orange wash, moderate motivated shadows. Maintain clear foreground, no mannequins, no dresses, no sewing work in progress, no text or new furniture. Geometry is critical for existing overlays.",
+      "refs": [
+        "game/images/favores/bg/mercado_atelie_tarde.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d415937f-92db-4bbc-92ba-89aff85c553e.png",
+      "path": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "sha256": "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    },
+    {
+      "file": "mercado_atelie_noite.png",
+      "prompt": "Use case: lighting-weather. Change this exact market atelier anchor to night, preserving 1536x1024 3:2 framing, camera and precise positions of roof trusses, glazing, empty left worktops, central empty chair, two racks of raw stock fabric, right leaning mirror. Remove every daylight stripe and sunlit tree: outside dark quiet market arcade with a few distant existing shop lights, dark foliage. Existing central pendant is the main warm worklight, realistic pool on wooden workbench and chair and falloff to corners, cooler dark ambient through glazing. Mirror must show same architecture as day but night-lit, no sunbeam in reflection, no people or phantom garments. Maintain readable cloth/metal/plaster differences and floor. Same refined 2D painted illustration. No new tools, lamps, text, finished clothing, mannequins or story props. Empty chair is reserved for conditional garment. No global blue tint over daytime.",
+      "refs": [
+        "game/images/favores/bg/mercado_atelie_tarde.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-7c890536-1b61-4fbd-b765-445a97cf12db.png",
+      "path": "game/images/favores/bg/mercado_atelie_noite.png",
+      "sha256": "ceb2536daad2a0da188337b70af79335a4f1d50e60472b404c3d668ac7d8453a",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    },
+    {
+      "file": "pontes_sala_fazer.png",
+      "prompt": "Use case: precise-object-edit. Refine this exact Centro Pontes community craft-room background, preserving 1536x1024 3:2 framing/camera and precise geometry: three green arched windows, turquoise plaster, terracotta exposed roof, two pendant lamps, five teal stools, rear long countertop and drawers, shelf with six supply baskets, green doorway open right, street beyond. Local edit only: remove the three finished flower-design papers from the back-wall clothesline, leaving the same empty line and clips for future conditional work. Do not paint any completed notebook or player result. Permanent paper cutter stays supported at rear-right of bench, handle safely lowered; all other bench work zones empty for conditional paper/glue. Keep ordinary baskets closed or contents unreadable, no invented tools or loose projects. Improve small-scale plaster, floor ceramic, painted metal and wood contact/material detail in restrained hand-painted 2D illustrated realism, matching approved academia/stair references, never photographic. Neutral afternoon daylight, green foliage, natural light enters left windows and right doorway, no blanket orange sunset. Preserve doorway and all supports and clear foreground for standing characters. No people, new furniture, text, signs, finished crafts, notebook, illustrations on wall.",
+      "refs": [
+        "game/images/favores/bg/pontes_sala_fazer.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-f04900a1-46a7-4adb-8618-6c1b8431f63c.png",
+      "path": "game/images/favores/bg/pontes_sala_fazer.png",
+      "sha256": "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    },
+    {
+      "file": "pontes_sala_fazer_noite.png",
+      "prompt": "Use case: lighting-weather. Convert exact Centro Pontes craft room anchor to NIGHT preserving 1536x1024 3:2 composition and all geometry: three arched green windows, right open doorway/shutters and street, empty line/clips, supply baskets, five stools, empty bench, lowered paper cutter, lamps and plants. Outside street and tree dark, windows beyond with a few warm lights; eliminate all sunlight and sun-cast leaf patterns on interior floor, exterior pavement and roof. Existing two pendant lamps and wall sconce give warm neutral localized work illumination on rear bench and readable tile floor, cooler soft darkness at window edges; real indoor light pools and contact shadows, not blue filter on daylight. Keep illustrated 2D painted finish, no photorealism. No new lamps, people, paper artworks, notebooks, loose tools, writing or finished player work. Preserve empty workspace for story layers.",
+      "refs": [
+        "game/images/favores/bg/pontes_sala_fazer.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-ef9ae39e-bdea-49f7-83f2-e556e8e580ae.png",
+      "path": "game/images/favores/bg/pontes_sala_fazer_noite.png",
+      "sha256": "a7e5b9333b7e4f9fc23e2730266449184b807c0586c7c97339702842b3a9ceec",
+      "width": 1536,
+      "height": 1024,
+      "inspected": true
+    }
+  ],
+  "preserved_originals": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "consumers": {
+    "foyer": [
+      "game/data/favores_mundo.rpy:10,55,116,157,183,245",
+      "game/story/favores/06_cineclube.rpy preparar/retorno",
+      "game/logic/favores_mundo.rpy:289 envelope condicional"
+    ],
+    "atelie": [
+      "game/data/favores_mundo.rpy:17,62,112,156,179,180,249",
+      "game/story/favores/03_concurso_joice.rpy preparar/continuidade",
+      "game/logic/favores_mundo.rpy:275 peca/manequim/carretel condicionais"
+    ],
+    "pontes": [
+      "game/data/favores_mundo.rpy:22,66,140,163,191,254",
+      "game/story/favores/13_voluntariado.rpy:65 continuidade",
+      "game/data/favores_historias.rpy:92 s6-8 45min"
+    ]
+  },
+  "surfaces_native": {
+    "canvas": [
+      1536,
+      1024
+    ],
+    "foyer_poster": [
+      [
+        1220,
+        230
+      ],
+      [
+        1410,
+        171
+      ],
+      [
+        1410,
+        511
+      ],
+      [
+        1220,
+        503
+      ]
+    ],
+    "atelie_chair_seat": [
+      [
+        700,
+        592
+      ],
+      [
+        829,
+        592
+      ],
+      [
+        848,
+        614
+      ],
+      [
+        678,
+        614
+      ]
+    ],
+    "atelie_back_table": [
+      [
+        282,
+        413
+      ],
+      [
+        710,
+        414
+      ],
+      [
+        731,
+        435
+      ],
+      [
+        242,
+        435
+      ]
+    ],
+    "atelie_left_table": [
+      [
+        102,
+        483
+      ],
+      [
+        292,
+        486
+      ],
+      [
+        160,
+        522
+      ],
+      [
+        0,
+        519
+      ]
+    ],
+    "pontes_work_area": [
+      591,
+      487,
+      359,
+      25
+    ],
+    "pontes_empty_line": [
+      610,
+      320,
+      230,
+      30
+    ]
+  },
+  "hotspots_runtime": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "foyer_door": [
+      770,
+      230,
+      420,
+      370
+    ],
+    "atelie_exit": "atalho para salao, nao porta nova",
+    "pontes_exit": "atalho para sala comunitaria; porta de entrada na outra sala nao editada",
+    "warning": "fit=cover 3:2->16:9 mantido. Coordenadas nativas nao sao diretamente coordenadas do motor; confirmar crop/ancora em captura."
+  },
+  "qa": {
+    "each_output_inspected": true,
+    "native_dimensions_preserved": true,
+    "anchors_inspected_before_night": true,
+    "day_night_geometry": "contornos principais preservados visualmente, sem garantia pixel a pixel",
+    "foyer": "bilheteria fechada vazia; insert vazio; noite sem sol",
+    "atelie": "mesas/cadeira vazias; volume coberto removido; espelho sem pessoas/pecas fantasmas; araras so tecido de estoque",
+    "pontes": "trabalhos florais removidos; varal vazio; ferramenta permanente apoiada, sem caderno pronto; noite iluminada por pendentes/arandela",
+    "limitations": [
+      "Pontes noturno nao conserva roupa no varal da casa externa; pequeno detalhe exterior removido pelo gerador, sem estado do jogador implicado.",
+      "Reflexos e materiais apresentam pequenas variacoes entre horarios; nao exigir dissolucao perfeitamente registrada.",
+      "Peça sobre cadeira, carretel e envelope precisam validar apoio/escala no motor.",
+      "Espelho reflete arquitetura fixa, nao sprites/props variaveis; nao prometer reflexo dinamico.",
+      "J3 ocorre no salao da mostra, outro fundo preservado; nenhuma CG editada.",
+      "QA de fonte maior, HUD, cliques, teclado e poses sentadas nao executado.",
+      "Cartaz e texto narrativo recomendados em UI legivel, nao letras geradas.",
+      "Nenhum runtime, HTML, prop, audio, SDK ou commit alterado nesta frente."
+    ]
+  },
+  "tracking": "TodoWrite indisponivel. Rastreio/contrato, 6 geracoes/inspecoes e manifesto concluidos.",
+  "temporary_files": "Nenhum temporario criado; originais de producao e anteriores preservados como proveniencia."
+}

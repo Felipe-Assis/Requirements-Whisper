@@ -1,0 +1,10 @@
+--- game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy (antes desta janela)
++++ game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy
+@@ -5,6 +5,7 @@
+ 
+     play music music_office_relaxed fadein 1.0
+     scene bg escritorio_medica
++    show saude_entrevista
+     with fade
+ 
+     $ advance_minutes(5)

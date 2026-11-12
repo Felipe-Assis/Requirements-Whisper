@@ -93,7 +93,13 @@ label im_executar(semana, valor):
     call im_deslocar(im_op) from _im_deslocar_acao
     $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)
+    $ renpy.dynamic("im_cenario_clinico")
+    $ im_cenario_clinico = cenario_clinico(im_op)
+    if im_cenario_clinico:
+        $ cenario_exibir(im_cenario_clinico)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
+    if im_cenario_clinico:
+        $ im_mostrar_local(im_op)
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ im_aplicar_recompensa(im_op)
@@ -121,6 +127,8 @@ label im_deslocar(op):
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
     $ im_pagar_deslocamento(op, im_desl)
+    if im_desl["de"] != im_desl["para"]:
+        call cenario_chegada(im_desl["para"]) from _cenario_chegada_mapa
     $ im_tocar_som(im_desl["som_chegada"])
     return
 

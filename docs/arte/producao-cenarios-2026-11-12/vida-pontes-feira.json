@@ -1,0 +1,147 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_c9b85334561a",
+    "tool":  "image_gen built-in",
+    "status":  "arte entregue; integração e QA no motor com integrador",
+    "contract":  "msg_d39b52582128",
+    "prompts":  [
+                    {
+                        "name":  "pontes_sala_manha",
+                        "prompt":  "Use case: precise-object-edit. Edit the provided Pontes community room morning illustration. Preserve EXACT framing, architecture, all door/window positions, table/chair geometry, teal walls, terracotta floor, plants, baskets, daylight and cast shadows. Add modest lived-in communal content ONLY: on left cork board attach three small colorful prior community drawings (houses, leaves, abstract collage) on its left half; on upper right quarter a clean cream notice reading exactly \u0027CUIDE DO ESPAÇO\u0027 and below \u0027GUARDE OS MATERIAIS\u0027. Keep lower-right quarter of board bare for contextual overlay. On existing shelf add a small stack of old books beside baskets, not replacing them. Place one small communal pencil cup and closed blue folder at far LEFT end of table, leaving center/right entire tabletop free. No people, no animals, no bowls, no yellow notebook, no calendars, no date, no named participants, no completed workshop or player achievement. Nothing in foreground circulation or doorways. Keep fine illustrated visual-novel finish, NOT photography. Maintain source aspect ratio and dimensions, localized edit only."
+                    },
+                    {
+                        "name":  "pontes_sala_manha_final",
+                        "prompt":  "Use case: precise-object-edit. Edit image 1, preserving every pixel-level composition, color and lighting as closely as possible. Restore the missing ochre woven basket on the TOP RIGHT shelf compartment of the freestanding dark metal shelving unit, matching the original basket seen in image 2. The books currently occupying that compartment should be moved to the bottom right compartment beside the smaller blue basket, without removing any of the six original baskets. Keep the new board drawings and legible Portuguese notices, pencil cup and blue folder exactly as in image 1. No other change. Same illustration, same camera, no people."
+                    },
+                    {
+                        "name":  "pontes_sala_manha_6cestas",
+                        "prompt":  "Precise localized edit: in the freestanding metal shelving unit left of the back door, replace ONLY the books in the BOTTOM RIGHT compartment with the original small pale blue woven storage basket. All SIX compartments must each contain one basket: top row two ochre, middle row blue left ochre right, bottom row two blue. No books anywhere in the scene. Preserve the rest exactly, including board drawings, Portuguese notice, table pencil cup and blue folder, daylight, camera and geometry. Do not alter other furniture."
+                    },
+                    {
+                        "name":  "pontes_sala_tarde",
+                        "prompt":  "Use case lighting-weather. Image 1 is the approved furnished Pontes community room to preserve EXACTLY. Image 2 is lighting reference only: original warm late afternoon same room. Change only image 1 illumination to image 2\u0027s warm late-afternoon sunlight, cast shadow pattern and exterior light. Keep all 6 baskets, all drawings, Portuguese notice \u0027CUIDE DO ESPAÇO / GUARDE OS MATERIAIS\u0027, blue folder and pencil cup at table left, table and chairs and open door geometry exactly unchanged. No new objects or people, no removal. Preserve fine illustrated finish and source 1536x1024."
+                    },
+                    {
+                        "name":  "pontes_sala_noite",
+                        "prompt":  "Use case lighting-weather. Convert this exact approved Pontes common room illustration to NIGHT. Preserve geometry, camera, colors of teal walls and terracotta floor, all six baskets, the three board drawings and legible notices, folder and pencil cup and every door open exactly. Remove ALL sunlight, golden tree-shadow patterns and daylight from outside/windows. Outdoor lane is dark with a small warm pool from an existing neighborhood lamp, dark vegetation, a few warm windows; laundry still there. Indoors the three ceiling pendants and right wall lantern provide warm motivated pools of light; rear room softly lit by its ceiling fixture. No overall blue tint, no new objects, no people, no animals. Make readable nighttime interior, not pitch black; same 1536x1024 illustrated finish. Board text unchanged \u0027CUIDE DO ESPAÇO\u0027 \u0027GUARDE OS MATERIAIS\u0027."
+                    },
+                    {
+                        "name":  "praca_feira_ocupada",
+                        "prompt":  "Use case precise-object-edit. Edit this exact illustrated Brazilian campus flea-market plaza into an OPEN occupied community second-hand fair. Preserve original camera, dimensions1536x1024, architecture, palm tree positions, banner, bench, drinking fountain, every table position/cloth, warm daylight and shadows. Add merchandise ONLY on four SMALL BACKGROUND SIDE TABLES: secondhand books and ceramic cups left, folded textiles/baskets right. Add three diverse anonymous adult stallholders naturally working behind those background tables: dark-skinned woman with short curly hair and teal shirt behind left table, older light-skinned man with grey hair and blue shirt far left, brown-skinned man with short dark hair and rust shirt behind right middle table. One distant shopper inspecting books. People small in scale, distinct poses, no clones, no foreground people. Crucial: LARGE FRONT RIGHT TABLE remains COMPLETELY EMPTY, identical original tabletop for runtime objects and named vendor Nair; DO NOT paint Nair or anyone behind that foreground table. No lamps/radios/sewing boxes/photo frames/recipe notebooks painted anywhere (interactive quest items). Central walkway and bench clear. Keep blank overhead banner for real runtime text, no gibberish price tags. Illustration polished same style, not photographic. Do not remove existing objects."
+                    },
+                    {
+                        "name":  "praca_feira_ocupada_correcao_bebedouro",
+                        "prompt":  "Precise object correction of image1 only. Restore the ORIGINAL DRINKING FOUNTAIN in front of the left vendor, from image2: stainless oval basin with curved drinking-water spout on tall concrete pedestal. Remove cups from the fountain; move cups onto the lilac cloth table BEHIND AND TO THE RIGHT of fountain, preserving that table geometry from image2. Fountain is public water equipment, not a stall counter. Keep all people, merchandise on other tables, empty front right table, palm trees, blank banner and daylight exactly as image1. Do not change any other objects."
+                    },
+                    {
+                        "name":  "praca_feira_ocupada_noite",
+                        "prompt":  "Lighting-weather edit of approved occupied campus fair. Convert same exact scene to evening NIGHT around19h30; sky dark, no sun or daytime tree-shadow pattern. Preserve all three vendors and one shopper identical identities poses positions, merchandise, fountain with spout, bench, every table, palm trees, buildings and empty front right table. Warm existing building porch lights/windows and modest portable warm lanterns ONLY on rear stall tables motivate illumination; subtle warm string lights along back portico allowed. No blue global tint, no daylight sky. Keep foreground table completely empty, no people in Nair\u0027s area, no interactive lamps/radios/frames/sewing box on it. Blank banner stays blank for runtime text. Rich illustrated visual novel finish, camera and aspect ratio1536x1024 unchanged."
+                    }
+                ],
+    "files":  [
+                  {
+                      "path":  "game/images/favores/bg/pontes_sala_manha.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-012ba7d8-3d19-45b6-863b-0c9c3df6084e.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  },
+                  {
+                      "path":  "game/images/favores/bg/pontes_sala_tarde.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-95a55ba0-ace9-47d8-808f-1bc24ae87ee1.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  },
+                  {
+                      "path":  "game/images/favores/bg/pontes_sala_manha_noite.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-3bb6231b-69d3-4025-83f7-3b458597a532.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  },
+                  {
+                      "path":  "game/images/favores/bg/pontes_sala_tarde_noite.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-3bb6231b-69d3-4025-83f7-3b458597a532.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "95ad913b9f3de1642e3ec654300d9e958bdfc03d1f6f5d34e45657f64e835da9",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  },
+                  {
+                      "path":  "game/images/favores/bg/praca_feira_ocupada.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d3f6ba46-a5c0-4e74-8268-f6cf2d055378.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "4b27b7bf304aa36063d0e61f45d3c33da69b06c9bd062b0c03c8f56b638e0c64",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  },
+                  {
+                      "path":  "game/images/favores/bg/praca_feira_ocupada_noite.png",
+                      "source":  "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-1b75931a-5121-4500-83b2-1b44995cb930.png",
+                      "qa":  "Inspecionado visualmente na saída nativa. Geometria visual preservada, sem garantia pixel a pixel.",
+                      "sha256":  "045b62d3610916f46e5a227ab9ef5745d0c78180668d00852e9f2a12f2ae8e8b",
+                      "dimensions":  [
+                                         1536,
+                                         1024
+                                     ]
+                  }
+              ],
+    "shared_night":  "Os dois arquivos Pontes noite têm bytes iguais intencionalmente: mesma câmera e conteúdo fixo; janela/plantão são estados de uso, não salas diferentes.",
+    "references":  [
+                       "game/images/favores/bg/pontes_sala_manha.png",
+                       "game/images/favores/bg/pontes_sala_tarde.png",
+                       "game/images/favores/bg/praca_feira.png"
+                   ],
+    "discarded":  [
+                      "exec-a4184998-d6ba-42a5-b0bf-406aa8ad4d89.png: cesta superior trocada por livros",
+                      "exec-35915c8e-5efb-4c60-a2e8-c9ea7cb3f944.png: cesta inferior trocada por livros",
+                      "exec-e8cf5110-60bd-4b3a-ad9b-e5fe98e61228.png: bebedouro usado como bancada"
+                  ],
+    "fixed":  [
+                  "mural com três desenhos anteriores e aviso de conservação",
+                  "copo de lápis e pasta azul de uso comum",
+                  "mercadorias laterais e figurantes durante feira aberta"
+              ],
+    "layers":  [
+                   "Nair, Aline, Bento e outros personagens nomeados",
+                   "agenda, faixa de oficinas, confirmação de Davi e resultados narrativos",
+                   "tigela, Pingo, caderno amarelo e objetos de Nair",
+                   "texto de identificação da faixa da feira"
+               ],
+    "limitations":  [
+                        "Sem SDK, runtime, HTML, áudio ou CG editados",
+                        "Noite feira acrescenta luminárias temporárias e cordão de luz; não repetir estas luzes em estado fechado",
+                        "Pontes noite contém poste de rua iluminado que não era distinguível na base diurna",
+                        "Pequenas mudanças de textura/sombras e alinhamento secundário não são igualdade pixel a pixel",
+                        "Legibilidade de avisos nativos não substitui texto acessível/localizável",
+                        "Confirmação em game com sprites/props/HUD e save/rollback pendente"
+                    ],
+    "originals":  [
+                      {
+                          "sha256":  "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
+                          "path":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\producao-cenarios-2026-11-12\\vida-pontes-feira-originais\\pontes_sala_manha.png"
+                      },
+                      {
+                          "sha256":  "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
+                          "path":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\producao-cenarios-2026-11-12\\vida-pontes-feira-originais\\pontes_sala_tarde.png"
+                      },
+                      {
+                          "sha256":  "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
+                          "path":  "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\producao-cenarios-2026-11-12\\vida-pontes-feira-originais\\praca_feira.png"
+                      }
+                  ]
+}

@@ -271,7 +271,7 @@ label im_startup_mentoria_5:
     "{i}Rayane manda no grupo. Cinco minutos depois, o celular da Lorena vibra.{/i}"
     hide st_estudante
     hide st_npc_rayane
-    show st_mobile portrait at center_zoom
+    show st_mobile portrait at retrato_remoto
     with dissolve
     st_mobile "(mensagem) Pô, reproduzi de primeira! Teclado sem vírgula, o ponto vira separador de milhar. 4.50 vira 450,00."
     st_mobile "(mensagem) Vai pra fila com prioridade. E se a Bia digitou 4.5, virou 45: acho que isso explica aquele R$ 45 dela na inspeção. Valeu, clube!"

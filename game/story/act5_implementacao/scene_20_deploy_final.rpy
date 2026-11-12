@@ -3,7 +3,7 @@ label scene_20_deploy_final:
     $ set_available()
 
     play music music_office_motivated fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with fade
 
     $ set_time(9, 0)
@@ -98,7 +98,7 @@ label scene_20_deploy_final:
     "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
 
     # Decisão de deploy
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ set_time(13, 30)
 
@@ -137,14 +137,14 @@ label scene_20_deploy_final:
     show item celular as celular_deploy at objeto_detalhe
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
     hide celular_deploy
-    show developer_requirements portrait at right_zoom
+    show developer_requirements portrait at retrato_remoto
     developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!"
     hide developer_requirements
 
     "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
 
     # Mini-game: Resolver último bug crítico antes do deploy (simulado)
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(8)
 

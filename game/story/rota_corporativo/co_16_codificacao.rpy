@@ -8,14 +8,14 @@ label co_16_codificacao:
     $ set_time(9, 0)
 
     play music music_office_concentrated_1 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg compasso_escritorio_manha_ocupado
     with fade
 
     "{i}Semana 6, segunda-feira, nove da manhã. O quadro da equipe ganhou uma coluna nova: Implementação.{/i}"
     "{i}No seu nome há um cartão só: \"Camada anticorrupção: resolver exige descrição. A rotina das 72 h grava a descrição padrão e registra 'sistema' na trilha.\"{/i}"
 
-    show co_legado neutral at left_zoom
-    show co_dev neutral at right_zoom
+    show co_legado neutral at compasso_posicao(left_zoom)
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
 
     co_legado "Bom dia, [player_name]. Hoje você mexe no coração do fechamento. Sem pressão."
@@ -27,7 +27,7 @@ label co_16_codificacao:
 
     "{i}Você abre o código. De um lado, o Compasso, novo e com testes. Do outro, a ponte para o SGC e dezesseis anos de regras espalhadas.{/i}"
 
-    show co_legado thinking at left_zoom
+    show co_legado thinking at compasso_posicao(left_zoom)
     with dissolve
     co_legado "Antes de digitar a primeira linha, me conta. Por onde você começa?"
 
@@ -36,41 +36,41 @@ label co_16_codificacao:
 
         "Aproveitar e refatorar a tela de fechamento do SGC, que é confusa.":
             $ co_erro("co_ok_abordagem")
-            show co_legado serious at left_zoom
+            show co_legado serious at compasso_posicao(left_zoom)
             with dissolve
             co_legado "São 4 mil linhas sem teste. Você mudaria o escopo da RFC e o risco de regressão sem ninguém pedir."
             co_legado "A RFC que vai ao CAB fala da camada, não do JSF. Mexer na tela antiga seria outra mudança, com outro risco."
 
         "Escrever primeiro testes de caracterização do que o SGC faz hoje, inclusive a rotina das 72 h, e depois fazer a mudança pequena na camada.":
             $ co_acerto("co_ok_abordagem")
-            show co_legado neutral at left_zoom
+            show co_legado neutral at compasso_posicao(left_zoom)
             with dissolve
             co_legado "Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe."
             co_legado "Se alguma coisa mudar sem querer, o teste avisa antes da central."
 
         "Copiar a consulta SQL do relatório antigo para ganhar tempo.":
             $ co_erro("co_ok_abordagem")
-            show co_dev serious at right_zoom
+            show co_dev serious at compasso_posicao(right_zoom)
             with dissolve
             co_dev "Essa consulta varre a tabela inteira e tem o bug de fuso de 2014. Copiar é herdar os dois."
             co_dev "No pico das nove, com 140 atendentes lendo o mesmo Oracle, isso trava a tela de todo mundo."
 
     if not co_ok_abordagem:
-        show co_legado thinking at left_zoom
+        show co_legado thinking at compasso_posicao(left_zoom)
         with dissolve
         co_legado "Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?"
         menu (tipo="trabalho"):
             "Como você reformula?"
 
             "Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada.":
-                show co_legado neutral at left_zoom
+                show co_legado neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_legado "Agora sim. Teste de caracterização registra o que o código faz hoje, mesmo que esteja errado."
                 co_legado "O errado a gente corrige depois, com RFC. Hoje a gente só não quer surpresa."
 
     $ advance_minutes(90)
     hide co_legado
-    show co_dev thinking at right_zoom
+    show co_dev thinking at compasso_posicao(right_zoom)
     with dissolve
 
     "{i}Você e [NOME_CO_DEV] fazem pair. Um escreve o teste, o outro lê em voz alta o que ele promete.{/i}"
@@ -89,7 +89,7 @@ label co_16_codificacao:
         menu (tipo="conversa"):
             "Contar o causo do [NOME_CO_LEGADO]: a supervisora de Manaus reclamou disso em 2015" (tipo="pista"):
                 $ pista_usar("co_p_norte")
-                show co_legado neutral at left_zoom
+                show co_legado neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_legado "A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada."
                 co_legado "Desta vez registra com o causo junto: desde quando, quem reclamou, qual relatório. Aí o problema tem história e tem dono."
@@ -109,7 +109,7 @@ label co_16_codificacao:
 
     # Quadro de rastreabilidade (docs/design/intermissoes-corporativo.md, seção 7.1).
     # A lacuna achada aqui decide como o bug aparece na co_17.
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     co_dev "Antes do almoço, a [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu. Vai anexo na RFC."
     co_dev "Cada critério liga num requisito e num teste. Se não liga, alguém pergunta no CAB."
     call rast_atividade("co_rast_farol") from _rast_co16
@@ -120,10 +120,10 @@ label co_16_codificacao:
         co_dev "Quadro fechado. Mando para a [NOME_CO_QUALIDADE]."
 
     $ set_time(14, 0)
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with dissolve
 
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Abri meu pull request da tela de consulta. Revisa para mim? Segundo olhar sempre acha alguma coisa."
 
@@ -140,7 +140,7 @@ label co_16_codificacao:
         "Aprovo: os testes passaram e o [NOME_CO_DEV] tem mais experiência.":
             $ co_erro("co_ok_review")
             play sound "audio/effects/cell_vibration.ogg"
-            show co_mentora portrait at left_zoom
+            show co_mentora portrait at retrato_remoto
             with dissolve
             co_mentora "(mensagem) Vi a aprovação no canal da equipe. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API."
             hide co_mentora
@@ -153,13 +153,13 @@ label co_16_codificacao:
 
         "A regra está só na tela. A API também precisa recusar descrição vazia, com um teste para isso.":
             $ co_acerto("co_ok_review")
-            show co_dev thinking at right_zoom
+            show co_dev thinking at compasso_posicao(right_zoom)
             with dissolve
             co_dev "Pegou. Os testes passavam porque nenhum chamava a API direto."
             co_dev "Botão desabilitado é só a porta da frente. A integração entra pela porta dos fundos."
 
     if not co_ok_review:
-        show co_dev thinking at right_zoom
+        show co_dev thinking at compasso_posicao(right_zoom)
         with dissolve
         co_dev "Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] faria. Por onde mais um chamado pode ser resolvido, além da tela?"
         menu (tipo="trabalho"):
@@ -172,12 +172,12 @@ label co_16_codificacao:
     co_dev "Anotado: validação só na tela não vale. A API tem que recusar também."
 
     $ advance_minutes(120)
-    show co_legado neutral at left_zoom
+    show co_legado neutral at compasso_posicao(left_zoom)
     with dissolve
     co_legado "Sua vez de ouvir, [player_name]. Li seu pull request. Dois comentários."
     co_legado "Primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos, alguém vê esse nome falhar e não sabe o que quebrou."
     co_legado "Põe o comportamento no nome. Algo como: resolver sem descrição mantém Em atendimento."
-    show co_legado thinking at left_zoom
+    show co_legado thinking at compasso_posicao(left_zoom)
     with dissolve
     co_legado "Segundo: descrição só com espaços. Esse caso eu conheço."
     co_legado "Em 2011 um atendente descobriu que três espaços passavam na validação do SGC. Virou moda na central."
@@ -189,7 +189,7 @@ label co_16_codificacao:
 
         "Agradecer e corrigir os dois pontos agora.":
             $ add_friendship_point("co_legado", 1)
-            show co_legado neutral at left_zoom
+            show co_legado neutral at compasso_posicao(left_zoom)
             with dissolve
             co_legado "É assim. Revisão não é nota, é conversa. Me chama quando subir de novo."
 
@@ -198,13 +198,13 @@ label co_16_codificacao:
             co_dev "Bora! Fico devendo uma depois da API. Você escreve o teste, eu tento quebrar."
 
         "\"Mas funciona.\"":
-            show co_legado serious at left_zoom
+            show co_legado serious at compasso_posicao(left_zoom)
             with dissolve
             co_legado "Funcionar hoje é o mínimo. O teste é para quem mexer aqui daqui a cinco anos."
             co_legado "Pode ser você. Pode ser alguém que nunca vai poder me ligar."
 
     play music music_office_relaxed fadein 1.5
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with fade
     $ set_time(16, 30)
 
@@ -216,8 +216,8 @@ label co_16_codificacao:
     hide tela_farol
     with dissolve
 
-    show co_legado neutral at left_zoom
-    show co_dev neutral at right_zoom
+    show co_legado neutral at compasso_posicao(left_zoom)
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Funciona na homologação! Semana que vem é com a [NOME_CO_QUALIDADE]."
     if co_negociacao_opcao == "investigar_agora":

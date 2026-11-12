@@ -1,7 +1,7 @@
 label scene_18_codificacao_implementacao:
     $ set_available("developer_management", "developer_requirements", "developer_project", "developer_security")
     play music music_office_concentrated_1 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with dissolve
 
     $ set_time(9, 0)

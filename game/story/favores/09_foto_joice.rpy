@@ -11,6 +11,8 @@ label favor_historia_foto_joice(etapa="preparar"):
 
 label favor_historia_foto_joice_cena(etapa="preparar"):
     $ set_available("all")
+    if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
+        show expression ("bg cafe_esquina_chuva_noite" if time_period() == "noite" else "bg cafe_esquina_chuva") as bg
     # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
     # retorno e continuidade seguem a roupa da rotina.
     if etapa == "preparar":
@@ -27,7 +29,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             return False
         if favor_historia_valor("foto_joice", "local") == "cafe":
             joice "Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário."
-            $ cg_mostrar("j2_cafe")
+            $ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
             show expression "joice passeio_thinking" as joice

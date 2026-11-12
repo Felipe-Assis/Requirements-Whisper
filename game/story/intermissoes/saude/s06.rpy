@@ -45,7 +45,7 @@ label im_saude_s6_estudar_sala_reunioes:
 # Observar no ambulatório: "Erro 0x80004005" (só cena, sem pista).
 label im_saude_s6_observar_ambulatorio:
     "{i}Você atravessa a praça até o Instituto. A [NOME_DOUTORA_2] tem uma consulta de retorno e deixa você assistir do canto, com a permissão da paciente.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     "{i}A consulta corre bem. Ela preenche o histórico, atualiza os cigarros por dia, marca o próximo retorno e clica em Salvar.{/i}"
     "{i}Na tela aparece uma caixa cinza: \"Erro 0x80004005\". Embaixo, um único botão: OK.{/i}"
@@ -54,7 +54,7 @@ label im_saude_s6_observar_ambulatorio:
     doutora_2 "Se eu clicar em Salvar de novo, pode duplicar a consulta. Se eu não clicar, pode não ter salvado nada."
     "{i}Ela liga para a TI. Música de espera. A paciente olha para o relógio na parede.{/i}"
     "{i}Dez minutos depois, alguém atende, pede o número do erro, consulta alguma coisa e diz que salvou, sim.{/i}"
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "Dez minutos. Ela veio de ônibus, de longe, e passou dez minutos me vendo ouvir musiquinha."
     "{i}Depois que a paciente sai, você pergunta o que a mensagem deveria ter dito.{/i}"
     doutora_2 "Qualquer coisa que uma pessoa entenda."

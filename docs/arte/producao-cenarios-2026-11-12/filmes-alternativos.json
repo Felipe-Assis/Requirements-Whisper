@@ -1,0 +1,140 @@
+﻿{
+    "date":  "2026-11-12",
+    "owner":  "task_2089d1c6ea8f",
+    "tool":  "image_gen built-in",
+    "usage":  "Duas sessões alternativas em revisitas, separadas da missão Quando a rua acorda e de Maré de Estrelas.",
+    "delivery":  "6 quadros estáticos ilustrados; não vídeo completo.",
+    "related_manifest":  "cinema-abertura.json",
+    "entries":  [
+                    {
+                        "film":  "ponte_nuvens",
+                        "path":  "game/images/favores/cinema/ponte_nuvens_01.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-57cca212-526e-4d92-91a1-fcad8541e358.png",
+                        "prompt":  "Use case illustration-story. ONE flat 16:9 full-frame illustrated movie still from original fantasy short A Ponte das Nuvens. Reference for detailed 2D painterly realism and material finish ONLY, no ocean/space content copied. Shot1: an ADULT woman messenger crossing a narrow woven-root and pale stone suspension footbridge between immense FLOATING MOUNTAINS over cold blue clouds. Original protagonist with deep brown skin, black hair in two short practical braids, emerald knee-length weather tunic, ivory asymmetrical shoulder wrap, slate trousers and sturdy boots, terracotta cylindrical mail case worn across back. No weapons, crown, armor, emblems or famous character silhouette. Three-quarter side view, she walks rightward at left-middle foreground with hand on rope rail; face readable as adult, solid foot contact. Bridge leads diagonally to emerald forests on suspended rock at right; distant suspended peaks and waterfalls disappear in mist. Epic scale from tiny distant architecture not recognizable franchise landmarks. Cool blue/emeral palette and focused WHITE shafts through cloud breaks; fabric, root fibers, rock and water distinguishable. Luminous sky controlled, silhouette clearly separated for projection. Original universe, no franchise characters/costumes/symbols, text, logos, UI, title, borders, black bars or watermark. Film image itself, NOT a room/screen/mockup/montage. 1920x1080 16:9 requested.",
+                        "refs":  [
+                                     "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                 ],
+                        "qa":  "Aprovado visualmente: mensageira adulta, passarela legível, materiais distintos e montanhas suspensas; sem texto ou símbolos de franquias.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904",
+                        "source_sha256":  "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+                                                     "path":  "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "film":  "ponte_nuvens",
+                        "path":  "game/images/favores/cinema/ponte_nuvens_02.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-00123eb2-d925-4b00-a14f-285a87cb0522.png",
+                        "prompt":  "Create ONE flat full-frame 16:9 illustrated movie still, shot2 of original A Ponte das Nuvens. Preserve reference protagonist EXACTLY: adult brown-skinned woman, two practical black braids, emerald tunic, ivory shoulder wrap, slate trousers, brown boots and cylindrical terracotta mail case across back. Same detailed painterly 2D material finish, emerald vegetation/cool blue mist/white shafts. New shot: she stands small at lower left on a pale stone terrace on a floating mountain, looking up at a MONUMENTAL VEGETAL GUARDIAN that opens a root arch passage. Guardian is an original NONHUMANOID living lattice of braided roots, fern fans and three pale seed-like sensory nodules, arching across gorge like a huge moving botanical canopy. No human tree face, arms or legs, no famous fantasy creature silhouette. One thick root lifts from the stone path visibly opening passage. Monumental scale, readable simple silhouettes, cloud abyss behind with suspended mountains and waterfalls. Adult woman remains recognizable, planted feet, one hand calmly raised. Distinct wood/leaf/stone/fabric. No combat, no weapons. Bright focused white light beyond arch, controlled highlights. Original universe, no franchises, logos, text, UI, title, borders, watermark. Image itself not cinema room or projection mockup. Requested1920x1080.",
+                        "refs":  [
+                                     "game/images/favores/cinema/ponte_nuvens_01.png"
+                                 ],
+                        "qa":  "Aprovado: mesma mensageira, guardião como arco vegetal não humanoide; escala monumental e passagem clara. Movimento da raiz é sugerido, não animado.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "cddde0e0d1fd484007dafa84fe0d55ba2ed99b5c03fe2f283e28397a212a1797",
+                        "source_sha256":  "cddde0e0d1fd484007dafa84fe0d55ba2ed99b5c03fe2f283e28397a212a1797",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904",
+                                                     "path":  "game/images/favores/cinema/ponte_nuvens_01.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "film":  "ponte_nuvens",
+                        "path":  "game/images/favores/cinema/ponte_nuvens_03.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-fc5648cb-aea9-4656-acad-fe974bb616ce.png",
+                        "prompt":  "ONE flat full-frame 16:9 movie illustration, final shot3 of original A Ponte das Nuvens. Exact same adult messenger of references: deep brown skin, black practical braids, emerald tunic, ivory wrap, slate pants brown boots, terracotta cylindrical mail case. Same painted detailed style, cool blue/emerald/white sunlight. New composition wide reveal: messenger seen three-quarter back in lower left foreground, safely standing on pale stone overlook with root rail, looking toward GARDEN CITY emerging from thinning clouds across several floating rock terraces. Original architecture: low ivory porous limestone arcades, stepped communal garden roofs, irrigation ribbons, greenhouses like open leaf ribs, hanging orchard bridges, little waterfalls dissolving into clouds. No palace/castle from known fiction, no recognizable landmarks, no spires copying franchises. Frame city at center-right, monumental misty mountains distant. Strong depth, controlled bright white shafts lifting mist, plants differentiated from stone. Same root guardian arch partially frames top-left, its seed lights small. Protagonist and mail case unmistakable; pose relaxed after journey. No text logo UI title border watermark. Actual film image, not a cinema room or screen mockup. Requested1920x1080.",
+                        "refs":  [
+                                     "game/images/favores/cinema/ponte_nuvens_01.png",
+                                     "game/images/favores/cinema/ponte_nuvens_02.png"
+                                 ],
+                        "qa":  "Aprovado: cidade-jardim revelada, personagem e estojo coerentes, continuidade do guardião no alto; contraste e profundidade legíveis.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "8ef6421e89350ae09d2290cc9bba7b2c05696b2a1f061450b4db81a75b08307f",
+                        "source_sha256":  "8ef6421e89350ae09d2290cc9bba7b2c05696b2a1f061450b4db81a75b08307f",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "66ecf6e7ea8f411a7bc0c343c134a6f113e3f66bcbe16a20cc4b8a37a8704904",
+                                                     "path":  "game/images/favores/cinema/ponte_nuvens_01.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "cddde0e0d1fd484007dafa84fe0d55ba2ed99b5c03fe2f283e28397a212a1797",
+                                                     "path":  "game/images/favores/cinema/ponte_nuvens_02.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "film":  "cidade_orbital",
+                        "path":  "game/images/favores/cinema/cidade_orbital_01.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-b8684186-f219-4819-99c5-0be5402ca18f.png",
+                        "prompt":  "Create ONE flat 16:9 full-frame original sci-fi film still Cidade Orbital shot1. Reference ONLY detailed painterly illustrated rendering, not its character, cape, ocean or telescope. New original protagonist: adult female maintenance technician age40, warm brown skin, very short silver tightly curled hair, indigo practical zip coverall with muted coral rectangular fabric patches on forearms, dark work boots, compact canvas tool pouch. No logos or armor or weapon. She stands foreground left three-quarter view, inspecting an open mechanical irrigation valve at rail height with one gloved hand, readable adult face. Around her a broad annular SPACE HABITAT curls away in perspective: ceramic-paneled curved pedestrian deck with garden modules, exposed copper water conduits and cyan guide lights, distant terraced neighborhood under clear segmented domes. Stars and blue-green planet visible through huge curved observation glazing. One garden sector to right is dim with drooping leaves, localized CORAL warning beacon without text above pipe, visible problem. Original station silhouette asymmetrical nested garden crescents, not franchise ship/station. Dramatic but peaceful civic engineering adventure. Indigo/cyan with localized coral; strong silhouette and distinguished cloth/metal/glass/plant. Detailed 2D painterly illustration, readable at small projection size. No text, UI screens, logos, title, watermark, borders. Not a cinema room or screen mockup. Requested1920x1080.",
+                        "refs":  [
+                                     "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                 ],
+                        "qa":  "Aprovado: técnica adulta e falha concretas (vazamento, folhas murchas, alerta coral); estação curva e planeta legíveis. Acabamento cerâmico/artesanal adotado como identidade da cidade.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60",
+                        "source_sha256":  "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+                                                     "path":  "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "film":  "cidade_orbital",
+                        "path":  "game/images/favores/cinema/cidade_orbital_02.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-175878f1-3cda-4fd6-9a08-c4a5447add9e.png",
+                        "prompt":  "ONE flat full-frame16:9 illustrated movie still, shot2 Cidade Orbital. EXACT same adult brown-skinned female technician with short silver tight curls, indigo work coverall, coral forearm patches, gloves, boots, canvas tool pouch from reference; same handcrafted ceramic/copper annular garden station and segmented glass dome, distant planet. New medium-wide shot of REPAIR under dome garden: technician crouches at lower left holding disconnected copper coupling steady while a small ORIGINAL maintenance drone at center attaches new seal to irrigation line beside planter. Drone no humanoid face, no cylinder/ball body: low flat asymmetrical hexagonal ivory ceramic shell, three thin jointed copper manipulators, two small cyan sensor strips, sits on three little rubber feet on stone lip. One manipulator visibly grips coupling, other holds gasket, third supports body; coherent tool contact. No franchise robot silhouette. A few water drops and gentle resumed trickle in transparent irrigation tube, wilted plants starting to lift but not magically flower. Repair center brightly lit cyan work light, coral patches localized, indigo shadows. Technician face calm attentive profile, adult, no extra limbs. Background original arched city and dome softened to prioritize action. Same detailed 2D painterly look, distinguish metal/glass/fabric/leaves. No text/logos/UI/title/border/watermark. Actual film image, no cinema or screen mockup. Requested1920x1080.",
+                        "refs":  [
+                                     "game/images/favores/cinema/cidade_orbital_01.png"
+                                 ],
+                        "qa":  "Aprovado: técnica consistente, drone baixo cerâmico original, operação sobre junta visível e água no tubo; folhas ainda murchas e alerta coerentes com reparo em andamento.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "65780d1b8fa78a6a2dbe57cdc3a422dc56bb1c0b91cc3f67344cd37fb9707f59",
+                        "source_sha256":  "65780d1b8fa78a6a2dbe57cdc3a422dc56bb1c0b91cc3f67344cd37fb9707f59",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60",
+                                                     "path":  "game/images/favores/cinema/cidade_orbital_01.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "film":  "cidade_orbital",
+                        "path":  "game/images/favores/cinema/cidade_orbital_03.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-4dad3ed4-d050-4fbc-9c26-dfa3680cbe56.png",
+                        "prompt":  "ONE flat full-frame16:9 illustrated movie still final shot3 original Cidade Orbital. Same technician and drone as references EXACTLY: adult brown-skinned woman short silver curls, indigo work coverall coral forearm patches, canvas tool pouch boots; drone low hexagonal ivory ceramic shell copper articulated legs/manipulators cyan sensor strips, no human face. New wide establishing resolution shot AFTER some hours: technician standing lower left three-quarter back with relieved calm face in profile, one gloved hand resting on rail; small drone perched beside her on ledge. Both look across restored orbital garden CITY skyline under immense clear segmented glass dome. Broad annular avenues and terraced ceramic copper garden neighborhoods curve into distance, cyan guide lights restored in connected bands, warm coral house lamps localized. Foreground once-drooping plants now upright green with irrigation water flowing evenly in transparent tube; repaired copper valve housing CLOSED and warning beacon OFF. Rich planted terraces and fountains, no instantaneous magical flowers. Blue-green planet beyond dome at upper right, starfield indigo, asymmetrical nested garden crescents in background. Preserve handcrafted material vocabulary from references, detailed painterly 2D rendering, strong readable silhouettes, hopeful epic civic scale. No weapons, franchise ship/robot silhouettes, text, logos, UI, title, borders, watermark. Film image itself NOT cinema room/screen mockup. Requested1920x1080.",
+                        "refs":  [
+                                     "game/images/favores/cinema/cidade_orbital_01.png",
+                                     "game/images/favores/cinema/cidade_orbital_02.png"
+                                 ],
+                        "qa":  "Aprovado: válvula fechada, alerta apagado, plantas erguidas, água regular e cidade iluminada; técnica e casco do drone reconhecíveis. Articulação e número de apoios do drone variam entre planos, limitação da geração, aceitável para estes quadros estáticos.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "1b22db479b87236f29e887a81a4aeb51b3af14c29a5db8853eae8df765ee980a",
+                        "source_sha256":  "1b22db479b87236f29e887a81a4aeb51b3af14c29a5db8853eae8df765ee980a",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "5400f78f22776d79094383b725ee05412b4b92e945b1c9a3fcf0dc39a8c86f60",
+                                                     "path":  "game/images/favores/cinema/cidade_orbital_01.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "65780d1b8fa78a6a2dbe57cdc3a422dc56bb1c0b91cc3f67344cd37fb9707f59",
+                                                     "path":  "game/images/favores/cinema/cidade_orbital_02.png"
+                                                 }
+                                             ]
+                    }
+                ]
+}

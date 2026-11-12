@@ -114,6 +114,7 @@ init python:
         documentos.extend(interior_documentos(rota))
         documentos.extend(agenda_documentos(rota))
         documentos.extend(universidade_documentos(rota))
+        documentos.extend(cenarios_documentos(rota))
         documentos.extend(joice_previa_documentos(rota))
         documentos.extend(favores_documentos(rota))
         if _notebook_recebimento(rota):

@@ -6,7 +6,7 @@ label st_07_social:
     $ set_time(17, 30)
 
     play music music_coffee_break_energized fadein 1.0
-    scene bg empresa_cafe_tarde
+    scene bg cafe_casarao_tarde
     with fade
 
     "{i}Quinta-feira, fim de expediente. [NOME_ST_MOBILE] fecha o notebook com um estalo e aponta para a escada.{/i}"

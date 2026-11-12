@@ -1,5 +1,6 @@
 label favor_historia_feira(etapa="preparar"):
     $ set_available("all")
+    $ cenario_servico_mostrar()
     if etapa == "preparar":
         "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
         favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."

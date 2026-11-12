@@ -16,6 +16,7 @@ label favor_executar(op):
     $ favor_op_abrir(fx_alvo, op)
     call expression fx_alvo["label"] pass (etapa=fx_alvo["arg"]) from _favor_conteudo
     $ fx_resultado = _return
+    $ localidades_conteudo_limpar()
     $ favor_op_fechar(fx_alvo, op, fx_resultado)
     return
 

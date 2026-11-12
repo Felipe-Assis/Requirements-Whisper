@@ -9,13 +9,13 @@ label co_17_testes_seguranca:
     $ set_time(9, 15)
 
     play music music_office_focused_2 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg compasso_escritorio_manha_ocupado
     with fade
 
     "{i}Semana 7, segunda-feira. Na quinta, a RFC do Compasso vai ao CAB. Até lá, tudo precisa estar testado e registrado.{/i}"
 
-    show co_qualidade neutral at left_zoom
-    show co_dev neutral at right_zoom
+    show co_qualidade neutral at compasso_posicao(left_zoom)
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
 
     co_qualidade "Bom dia. Plano de testes, versão final. Seis blocos."
@@ -31,7 +31,7 @@ label co_17_testes_seguranca:
     hide tela_auditoria
     with dissolve
 
-    show co_qualidade thinking at left_zoom
+    show co_qualidade thinking at compasso_posicao(left_zoom)
     with dissolve
     co_qualidade "Quatro perfis. Como você prova que essa matriz vale de verdade?"
 
@@ -45,34 +45,34 @@ label co_17_testes_seguranca:
 
         "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada.":
             $ co_acerto("co_ok_rbac")
-            show co_qualidade neutral at left_zoom
+            show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Isso. Perfil se testa pelo lado do não."
             co_qualidade "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil, quando."
 
         "Testar com o usuário administrador, que acessa tudo.":
             $ co_erro("co_ok_rbac")
-            show co_qualidade serious at left_zoom
+            show co_qualidade serious at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Prova que funciona para quem pode tudo. Não prova que alguém é impedido."
             co_qualidade "Se um atendente conseguir abrir a trilha, a auditoria da [NOME_CO_SUPERVISORA] perde o valor."
 
         "Esconder os botões de quem não tem permissão.":
             $ co_erro("co_ok_rbac")
-            show co_qualidade serious at left_zoom
+            show co_qualidade serious at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Botão escondido não é controle de acesso. Quem souber o endereço da API chama direto."
             co_dev "É o meu erro da semana passada, só que com permissão no lugar de descrição."
 
     if not co_ok_rbac:
-        show co_qualidade thinking at left_zoom
+        show co_qualidade thinking at compasso_posicao(left_zoom)
         with dissolve
         co_qualidade "Vamos pelo outro lado. Como provar que alguém não consegue fazer uma coisa?"
         menu (tipo="trabalho"):
             "Como você reformula?"
 
             "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha.":
-                show co_qualidade neutral at left_zoom
+                show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Isso. Teste de permissão pergunta: e se tentar? Anotado no plano."
 
@@ -102,37 +102,37 @@ label co_17_testes_seguranca:
 
         "Só os testes do Compasso; o SGC não foi alterado.":
             $ co_erro("co_ok_regressao")
-            show co_dev serious at right_zoom
+            show co_dev serious at compasso_posicao(right_zoom)
             with dissolve
             co_dev "O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
 
         "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos.":
             $ co_acerto("co_ok_regressao")
-            show co_qualidade neutral at left_zoom
+            show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Isso. Regressão olha para o que já funcionava, inclusive o que o Compasso só toca de leve."
             co_qualidade "E os testes de caracterização da semana passada entram direto. Já estão prontos."
 
         "Testar manualmente em produção depois da janela.":
             $ co_erro("co_ok_regressao")
-            show co_qualidade serious at left_zoom
+            show co_qualidade serious at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Depois da janela, defeito vira incidente com a central aberta. Regressão serve para descobrir antes."
 
     if not co_ok_regressao:
-        show co_qualidade thinking at left_zoom
+        show co_qualidade thinking at compasso_posicao(left_zoom)
         with dissolve
         co_qualidade "Pensa no que já funcionava e pode ser afetado."
         menu (tipo="trabalho"):
             "Como você reformula?"
 
             "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos.":
-                show co_qualidade neutral at left_zoom
+                show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Fechado. Lista registrada na RFC."
 
     $ advance_minutes(45)
-    show co_dev serious at right_zoom
+    show co_dev serious at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Gente. Olha isso aqui."
     "{i}Procurando a configuração da integração, [NOME_CO_DEV] abre um arquivo antigo do repositório. Numa linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
@@ -140,7 +140,7 @@ label co_17_testes_seguranca:
     if pista_tem("co_p_senha"):
         "{i}É o arquivo do registro que você e o [NOME_CO_DEV] fizeram na sexta. Agora ele foi aberto com a [NOME_CO_QUALIDADE] do lado.{/i}"
     co_dev "Provisório desde 2012. É mais velho que meu primeiro celular."
-    show co_qualidade serious at left_zoom
+    show co_qualidade serious at compasso_posicao(left_zoom)
     with dissolve
     co_qualidade "Respira. Ninguém copia, ninguém posta print. A gente decide como relatar."
 
@@ -150,7 +150,7 @@ label co_17_testes_seguranca:
         "Registro como vulnerabilidade e levo para [NOME_CO_QUALIDADE] e [NOME_CO_LEGADO], sem procurar culpados.":
             $ co_senha_relato = "registro"
             $ add_friendship_point("co_qualidade", 1)
-            show co_qualidade neutral at left_zoom
+            show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Era exatamente o que eu ia pedir. Registro primeiro, conversa depois."
 
@@ -158,7 +158,7 @@ label co_17_testes_seguranca:
             $ co_senha_relato = "historia"
             $ add_friendship_point("co_legado", 1)
             play sound "audio/effects/cell_vibration.ogg"
-            show co_legado portrait at center_zoom
+            show co_legado portrait at retrato_remoto
             with dissolve
             co_legado "(mensagem) Essa é minha. 2012, integração com o RH para entregar numa sexta. Pus a senha ali \"só até segunda\"."
             co_legado "(mensagem) Ninguém voltou para corrigir. Nem eu. Me põe no registro como quem ajuda a resolver."
@@ -175,7 +175,7 @@ label co_17_testes_seguranca:
             $ pista_usar("co_p_senha")
             $ co_senha_relato = "registro"
             $ add_friendship_point("co_qualidade", 1)
-            show co_qualidade neutral at left_zoom
+            show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
             co_qualidade "Dois lugares, não um. Sem isso, a gente trocava a senha e o build da madrugada quebrava no sábado."
             co_dev "E o registro já existia desde sexta. Só faltava abrir o arquivo com testemunha."
@@ -199,13 +199,14 @@ label co_17_testes_seguranca:
     $ set_available("co_mentora", "co_legado", "co_dev", "co_solicitante")
     $ set_time(14, 30)
     scene bg central_atendimento_tarde
+    $ cenario_servico_mostrar()
     with fade
 
     "{i}Quarta-feira à tarde, na central. Luz laranja nas persianas e menos fila do que de manhã.{/i}"
     "{i}[NOME_CO_SUPERVISORA] separou dois atendentes para o teste de aceitação: Neusa e Paulo.{/i}"
 
-    show co_supervisora neutral at left_zoom
-    show co_qualidade neutral at right_zoom
+    show co_supervisora neutral at compasso_posicao(left_zoom)
+    show co_qualidade neutral at compasso_posicao(right_zoom)
     with dissolve
 
     co_supervisora "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso."
@@ -214,7 +215,7 @@ label co_17_testes_seguranca:
     "{i}Paulo tenta resolver um chamado de VPN sem escrever nada. O Compasso mantém Em atendimento e mostra: \"Descreva o que foi feito. Se quiser, use um modelo.\"{/i}"
     "{i}Neusa escolhe o modelo de Reset de senha, ajusta duas palavras e resolve em menos de vinte segundos.{/i}"
 
-    show co_supervisora thinking at left_zoom
+    show co_supervisora thinking at compasso_posicao(left_zoom)
     with dissolve
     co_supervisora "Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN."
 
@@ -226,7 +227,7 @@ label co_17_testes_seguranca:
 
     co_supervisora "Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê."
     co_supervisora "Com essa tela, eu teria economizado a semana inteira."
-    show co_supervisora neutral at left_zoom
+    show co_supervisora neutral at compasso_posicao(left_zoom)
     with dissolve
     co_supervisora "Aprovado pela central. Mas o treinamento da minha equipe é antes da janela, não depois."
     co_qualidade "Registrado. Treinamento na sexta, quinze minutos por turno."
@@ -237,13 +238,13 @@ label co_17_testes_seguranca:
 
     $ set_available("co_mentora", "co_legado", "co_supervisora", "co_solicitante")
     $ set_time(11, 40)
-    scene bg escritorio_interior_manha
+    scene bg compasso_escritorio_manha_ocupado
     with fade
 
     "{i}Quinta-feira, fim da manhã. [NOME_CO_QUALIDADE] volta da reunião do CAB com o tablet debaixo do braço.{/i}"
 
-    show co_qualidade neutral at left_zoom
-    show co_dev neutral at right_zoom
+    show co_qualidade neutral at compasso_posicao(left_zoom)
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
 
     if co_ok_cab:

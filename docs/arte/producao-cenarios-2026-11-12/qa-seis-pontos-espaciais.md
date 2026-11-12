@@ -1,0 +1,39 @@
+﻿# Seis pontos espaciais — verificação localizada em 12/11/2026
+
+Rodada encerrada: 18 casos únicos, 42 asserções, com repetição final dos dois casos do almoço (6 asserções) após ajuste de enquadramento; todos passaram. Lint final 17h30:07 limpo, 6.118 blocos, 366 menus, 498 imagens, 129 screens. SDK exclusivo liberado ao entregar este relatório. Não houve commit.
+
+Rastreio: consumidores e referências conferidos; integração concluída; capturas, lint e manifesto concluídos. TodoWrite indisponível nesta sessão; nenhuma etapa permanece em andamento neste escopo.
+
+## Critérios dos seis pontos
+
+| Ponto | Decisão e consumidor real | Evidência e limite |
+|---|---|---|
+| Reunião Polo | Pauta física sobre a mesa na `scene_3_reuniao_inicial`, com as seis etapas já explicadas pela fala. Retirada ao encerrar; nenhuma decisão antecipada. | [Normal](evidencias-seis-pontos/polo_False.png), [ampliada](evidencias-seis-pontos/polo_True.png); save/load conserva a camada e troca de cena a remove. Folha simples projetada no tampo, atrás dos atores. |
+| Sala campus | Quadro da aula e três folhas com Hierarquia, Critérios e Capacidade somente durante `universidade_aula_aberta`. Mantidos livros, garrafa, estojo e mochila existentes; nada duplicado. | [Normal](evidencias-seis-pontos/campus_False.png), [ampliada](evidencias-seis-pontos/campus_True.png), [apoio sem HUD](evidencias-seis-pontos/campus_apoio_False.png). Folhas ficam sob a faixa de fala; H revela o apoio, enquanto a atividade já existente fornece a leitura/interação. Saída da aula remove material, inclusive adiamento. |
+| Validação Saúde | Na entrevista, o roteiro descreve mesas com papéis: duas folhas de roteiro neutro agora apoiadas nos tampos, sem dados de pacientes. Na avaliação final, manter a apresentação digital existente, que é a atividade principal e não uma consulta opcional; não imprimir resultado fictício no cenário. | Entrevista [normal](evidencias-seis-pontos/saude_False.png)/[ampliada](evidencias-seis-pontos/saude_True.png). `scene_21_avaliacao_final` alcançada desde o início com opção existente de pular tempo livre: [painel normal](evidencias-seis-pontos/validacao_False.png)/[ampliado](evidencias-seis-pontos/validacao_True.png), corretamente ainda sem avaliação na fixture. A folha de entrevista não aparece na entrega. |
+| Abrigo Aterro | Impressões existentes presas à corda já pintada, com recorte de prendedor existente. Estado acompanha composição: tarde na história; três somente depois de Dora confirmar a troca; nenhuma imagem de Iara quando a segunda etapa segue pendente. Sem nova corda, arte gerada ou ocupação da passagem. | [Rodízio](evidencias-seis-pontos/varal_rodizio_False.png), [história](evidencias-seis-pontos/varal_historia_False.png), [pendente](evidencias-seis-pontos/varal_segunda_etapa_False.png); também capturados ampliados. Não inventamos obras do primeiro grupo ou de outras autoras: esse subconjunto não tem arte identificada. |
+| Pontes sala de fazer | **Manter justificadamente**: captura da continuidade real mostra papel/cartolina, duas colas, régua e tesoura apoiados na bancada; Aline segura caderno. Outra colagem do arranjo ilustrativo repetiria materiais já pintados. Consulta permanece um detalhe complementar, sem ser usada como prova de prop. | [Normal](evidencias-seis-pontos/pontes_False.png), [ampliada](evidencias-seis-pontos/pontes_True.png); retirada de chave confirmada antes da sessão e devolução após escolha verificadas; consulta encerrada. Não pintar o caderno do jogador antes de concluir nem afirmar que o fundo representa todos os gestos da dobra. |
+| Almoço Casarão | Variante exclusiva `copa_casarao_almoco`, 1672×941, consumida somente em `st_10_almoco`; copa vazia preservada. Binding sonoro reutiliza o da copa interna. Após a farofa ser descrita vazia, corte para o lado do bolo deixa a travessa fora do quadro, sem alterar a fala ou inventar animação. | [Normal](evidencias-seis-pontos/almoco_False.png), [ampliada](evidencias-seis-pontos/almoco_True.png), [farofa fora do quadro](evidencias-seis-pontos/almoco_farofa_fora_False.png), [conversa ampliada](evidencias-seis-pontos/almoco_conversa_True.png), [retorno à base vazia](evidencias-seis-pontos/almoco_retorno_False.png). Teste atravessa os menus reais da roda Otávio/Davi; trecho final comum às duas rodas. Arte estática não mostra esvaziamento. |
+
+As 26 capturas finais foram inspecionadas, por imagens individuais e folhas de contato. Alertas temporários de conquistas/chave nas fixtures rápidas não são objetos do fundo. A captura posterior da conversa no almoço esperou os avisos desaparecerem. Cobertura diurna localizada, não aceite de todos os períodos ou de toda campanha. A consulta ampliada da entrega tem rolagem existente.
+
+## Implementação, provas e preservação
+
+`materiais_cenas.rpy` utiliza a homografia existente de `coworking_tela.rpy`, imagens existentes e texto do contexto; não cria uma nova arquitetura de camadas. Tags no master ficam atrás dos atores; `scene` e saídas explícitas removem as camadas. O tabuleiro/mesa de Pontes não recebeu nenhuma alteração de runtime ou imagem.
+
+- [Log SDK da rodada](evidencias-seis-pontos/final.txt): 18/42, antes do corte final do almoço.
+- [Repetição final do almoço](evidencias-seis-pontos/almoco-final.txt): 2/6; substitui apenas a evidência anterior desses mesmos dois casos, sem contá-los como casos únicos extras.
+- [Lint final](evidencias-seis-pontos/lint.txt) e [55 testes CPU de áudio](evidencias-seis-pontos/audio-cpu.txt) passaram.
+- A lógica sonora da rodada anterior mantém exatamente o hash. Apenas um binding foi acrescentado para a variante do almoço e a expectativa do teste correspondente foi atualizada. Onze referências de linha de voz e duas de SFX acompanham inserções no roteiro; textos/reactions/arquivos permanecem iguais.
+- Arte do produtor: [manifesto almoço](copa-casarao-almoco.json), SHA256 `dde8f3d85129e317faa45946052360b8955c10b8507797e9fefac14a00241f29`. Base vazia segue `9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6`.
+- [Manifesto desta janela](manifesto-seis-pontos-espaciais.json): hashes dos 12 arquivos runtime/testes/metadados próprios, deltas contra a baseline e hashes das 26 capturas. [Lista seletiva](lista-seletiva-seis-pontos.txt): arquivos desta entrega documental/runtime; arte e manifesto do produtor são ownership separado. Não substitui lista global do coordenador nem autoriza incluir arquivos alheios.
+
+## Impacto nas CGs
+
+**Nenhuma correção de CG exigida por estas seis alterações.** `scene_3`, `scene_6`, `st_10`, aula, varal e continuidade Pontes não chamam CG durante essas camadas. O material da aula é retirado antes de retornar a encontros do campus. A CG S6 é chamada na `scene_21`, que manteve fundo e apresentação anteriores e não recebe as folhas de entrevista; U2 pertence a `st_05_entrevista`, não ao almoço. Assim, não reabrimos CGs aprovadas por associação de nome/localidade. Evidência: consumidores e chamadas nos arquivos listados no manifesto; nenhuma imagem de CG foi modificada.
+
+## Fechamento
+
+Seis pontos examinados, quatro receberam material/cenário novo no runtime (Polo, campus, Saúde entrevista e Aterro), um foi mantido por evidência concreta (Pontes) e o almoço exclusivo foi integrado com corte de continuidade. Não há bloqueador conhecido destes seis critérios nas capturas indicadas. Permanecem limites declarados de enquadramento/arte estática/horários, sem abrir opcionais novos. Audição e revisão sonora independente continuam fora desta tarefa; não alegamos audição nesta rodada. Runtime desta ownership está estável para consolidação, sem congelar arquivos de outros trabalhadores.
+
+Limpeza: a política automática rejeitou a remoção da pasta própria X:/dev-tmp/requirements-whisper/espaciais-seis (baseline, saves e saídas de teste); não repetida. Evidências finais já preservadas na pasta deste relatório. Coordenador informado para limpeza autorizada.

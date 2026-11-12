@@ -1,0 +1,597 @@
+{
+  "task": "task_81e4170cbaec",
+  "scope": "Runtime/data/story/tests affected by this integrator; no image/audio/HTML paths. Shared tracked files require hunk review; hashes describe current content, not exclusive ownership of preexisting content.",
+  "files": [
+    {
+      "path": "game/data/backgrounds.rpy",
+      "kind": "modified",
+      "sha256": "4989381d6b0e54ca2e8d9fb11e3179079488d16fe6340cdc229cf88e68f9250d"
+    },
+    {
+      "path": "game/data/cenarios_novos.rpy",
+      "kind": "new",
+      "sha256": "1011fd4c28f77cb95c188650384d15d0180fb727a538336734f794f27d767759"
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "kind": "modified",
+      "sha256": "54c100f1ad7a0f2749c3c1fd9f7e7abf5edf691e425a4116f40b79b338cd766d"
+    },
+    {
+      "path": "game/data/cidade_aberta.rpy",
+      "kind": "modified",
+      "sha256": "4ee9614a209f10009eb410b62f3f792f30bdb8cbd3d06417918a7686ecf396d6"
+    },
+    {
+      "path": "game/data/favores_historias.rpy",
+      "kind": "modified",
+      "sha256": "8eba31d46e5335d6ae78dca971afe245ef8357ac691d09ebfa5dfd8ce07ee8d4"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "kind": "modified",
+      "sha256": "b9e06b53860126c23dd67a392f31bbf2d950356680dec2c5dbaa41a95f25fb69"
+    },
+    {
+      "path": "game/data/intermissoes_corporativo.rpy",
+      "kind": "modified",
+      "sha256": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d"
+    },
+    {
+      "path": "game/data/intermissoes_saude.rpy",
+      "kind": "modified",
+      "sha256": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2"
+    },
+    {
+      "path": "game/data/intermissoes_startup.rpy",
+      "kind": "modified",
+      "sha256": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50"
+    },
+    {
+      "path": "game/data/joice.rpy",
+      "kind": "modified",
+      "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+    },
+    {
+      "path": "game/logic/celina_cena.rpy",
+      "kind": "new",
+      "sha256": "7b2bbcc043520f1b45b9ebffeb423289a6d13d67909bdae56134af488215cddb"
+    },
+    {
+      "path": "game/logic/cenarios_novos.rpy",
+      "kind": "new",
+      "sha256": "98a1e06ae537458cd58ac0f15ccf7dd1d35bc5f7796af6aea6418c28eb1caca3"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy",
+      "kind": "modified",
+      "sha256": "50c77dafacab510d0c001a7228695ad12a102b8b06924e132f98ec2770a8ae2f"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "kind": "modified",
+      "sha256": "03127bedef41ddd42b12bbcae0017369cee99c48b1be627a5b4871b36138ac27"
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "kind": "modified",
+      "sha256": "f587cb8a1bfee95e5cdb3b699bd504a762ce21b42e6df76dc35efe68da5b150c"
+    },
+    {
+      "path": "game/logic/mundo_rotina.rpy",
+      "kind": "modified",
+      "sha256": "1e1abd9d03684673d88300a9d17e9672eb61dd48cf4edb23b6b66c6088e690be"
+    },
+    {
+      "path": "game/screens.rpy",
+      "kind": "modified",
+      "sha256": "a3a04fc7378d58b226f9f437467140965178904cab4497a56e3e5ae8bdf4dc38"
+    },
+    {
+      "path": "game/scripts/mechanics/agenda_semanal.rpy",
+      "kind": "modified",
+      "sha256": "39cf6ff3a9cff1ccbac056693cfd866e46d6e3934d31c6f0822477a37605b369"
+    },
+    {
+      "path": "game/scripts/mechanics/arte_objetos.rpy",
+      "kind": "modified",
+      "sha256": "a80b53a262d5f178549fe7ca4941942b2cb3a22c86e35123944a5e83281340b2"
+    },
+    {
+      "path": "game/scripts/mechanics/cinema_projecao.rpy",
+      "kind": "new",
+      "sha256": "e6b272fe2d6454b4e544a41732f46b20fb5ab2644b8797da118028d481132e50"
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+      "kind": "new",
+      "sha256": "393803d5e0bd3122acc8b28a9d72fd976d8feaab2b4d86ff4b3a4e24a21c4bf2"
+    },
+    {
+      "path": "game/scripts/mechanics/coworking_tela.rpy",
+      "kind": "new",
+      "sha256": "ecf51fd47e3afb4a0495f842a3ab23bdfc1baa887da1c3f99461f9c0225338f1"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy",
+      "kind": "modified",
+      "sha256": "fb7c2dffc55dc9d0e60293252a6d396ac78af1a75e73afbea4178e3aeaf382e3"
+    },
+    {
+      "path": "game/scripts/mechanics/informacoes_cenarios.rpy",
+      "kind": "new",
+      "sha256": "741b2c713cd100111d36dea2f4b0a8350054a32c81dca12623e4aa8fe267e2d0"
+    },
+    {
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+      "kind": "modified",
+      "sha256": "faf7d000cba21f7d048d2cf70816c9048c7ece9940a47922d225cdd82877177f"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "kind": "modified",
+      "sha256": "2b1672ba0dad7e426272b3e92b378628c551536a893b14910bf50743d2d9e6a0"
+    },
+    {
+      "path": "game/scripts/mechanics/mundo_rotina.rpy",
+      "kind": "modified",
+      "sha256": "69dff34f166360ed3599ea1f6ab10ab047fd2ac22d86f81b14b1128e80b75519"
+    },
+    {
+      "path": "game/scripts/mechanics/universidade.rpy",
+      "kind": "modified",
+      "sha256": "1d902990495e6c41a9fa246cfb9709a69113b9bd0be1673e0b6158c1948fb460"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+      "kind": "modified",
+      "sha256": "020401af8d492dc6ca1437abbd7701ce79a731690e38d8dcc001a46c6f4a6b62"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+      "kind": "modified",
+      "sha256": "2cd62256b8cd964e5040352587327e71e958fdd5d7166cd955f8a4d5c9bddda1"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+      "kind": "modified",
+      "sha256": "3a8ae14d19678bfe234d113387535261a2c28da7980f59f23386239add1950f6"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "kind": "modified",
+      "sha256": "6e08c3e3be0516b18e5dd495ef5ddaefd13e846b60daf1afe13807083276182b"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "kind": "modified",
+      "sha256": "c3b93a160600cfb071196aae0a14d072ee46fb8d15da1a744bf3515966da3c61"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+      "kind": "modified",
+      "sha256": "e22d887940abd8e5185f20516823a6915bf114e1f91b81cc6d6a0a9a2ccd687d"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "kind": "modified",
+      "sha256": "077f53be93d948029c47654249bbde7647b3ac91ddee34c27fa40905b2280378"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+      "kind": "modified",
+      "sha256": "b6378e8bbc108eacbd9bda47101c4d5b7651d2dc94489b68874c6a23c4ce8e2c"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "kind": "modified",
+      "sha256": "ba10e6b50d31812784660af657da2891fba8df370f58ca4a905c7bc22ec6d34c"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "kind": "modified",
+      "sha256": "8bb419f63dddac49d33f26345037392f505def2bd9542d490e26fd43b23ad526"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "kind": "modified",
+      "sha256": "5850a94261f6d309e0606d3fd357acf0e52283fdf7bb4f781c2fadcea1cd7ac0"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+      "kind": "modified",
+      "sha256": "d4adec3e457c9a6c31661a29fd3871f7830fcf27ab12e28f0d3ecb2345e35f19"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+      "kind": "modified",
+      "sha256": "81d0fde859c540f10be771413693b41cc7e0182e203a7aefc722c5e33fe287ef"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "kind": "modified",
+      "sha256": "8d0877f2bea04a1271b314e2f462b72eadc3857725e4a378057a4c019d548f9f"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+      "kind": "modified",
+      "sha256": "e186f808e06f6e69ef5251e8f963babbc7d2d2a06f9899ac5b9c4079726c1d25"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "kind": "modified",
+      "sha256": "ec5c5de05d69586caedb6c57a4bcddc6b2ff1295ee40c358da1db6ed717f908b"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "kind": "modified",
+      "sha256": "0a9d75d440ed85f3c2b2b65427b9bbbc2e029af072d938b6757cae9b05f6f888"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+      "kind": "modified",
+      "sha256": "58b56d9bd4d44b886c97225f33158d1d0f6cc0aae6006083ac948836d15bca58"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "kind": "modified",
+      "sha256": "6f44b10ab4b9e231d1a7b4b19f6ca8ec3fc1dd01409fcfb3307e5d5d8263125c"
+    },
+    {
+      "path": "game/story/favores/01_mostra.rpy",
+      "kind": "modified",
+      "sha256": "99b53e51df780a7a5cb394e99814bce68b719a93f5b0c3e801e0834fb25ae6b5"
+    },
+    {
+      "path": "game/story/favores/02_prova.rpy",
+      "kind": "modified",
+      "sha256": "b437f3543ff06359d6e2ea8b1a4bc04178e16fea616409bce21d8eaeaf8975ea"
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "kind": "modified",
+      "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "kind": "modified",
+      "sha256": "70eb782c4cc636775457b5bba2024661e51fe443deaec1720676c61aa372bdc1"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "kind": "modified",
+      "sha256": "1b493b7393d50c2f54f983e0fc94cbdecb954645dbec487837846bb3f7996e70"
+    },
+    {
+      "path": "game/story/favores/08_campus_avesso.rpy",
+      "kind": "modified",
+      "sha256": "3ab9b15c66640dd984c3c772314ffd292639f5b94182a13916d33d17e281584b"
+    },
+    {
+      "path": "game/story/favores/09_foto_joice.rpy",
+      "kind": "modified",
+      "sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+    },
+    {
+      "path": "game/story/favores/11_catalogo.rpy",
+      "kind": "modified",
+      "sha256": "208f604a60af166b8d0e04662bb07d21ce8833209859c10c5a9cdcb9b0742cb7"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy",
+      "kind": "modified",
+      "sha256": "7a9caa3f52d7b1a4ab1d66b60a32cc0db47fd1b88dd66a820227feaaf856e6f7"
+    },
+    {
+      "path": "game/story/favores/13_voluntariado.rpy",
+      "kind": "modified",
+      "sha256": "3248a695b27a715c835b1b2c001caf002c613799122abafa5b9c4c0d049b52c7"
+    },
+    {
+      "path": "game/story/interiores/cenarios_novos.rpy",
+      "kind": "new",
+      "sha256": "88217f4fec42181c11889207025efe994ed225066e81dbcfbb0781d5a90025ea"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/mentoria.rpy",
+      "kind": "modified",
+      "sha256": "508c8924fb33dd5ef173e51d35b8be7c106dc1b40ca16a9afd0a5a49648a73d1"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s01.rpy",
+      "kind": "modified",
+      "sha256": "cf9f1dee8d32137b85403e91b1aec4ae9b39e4e874f55d62744c771966b3f96e"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s02.rpy",
+      "kind": "modified",
+      "sha256": "221c517868ae1ff8bd7909da1658df85636f3774451b3635e5d1f47057c754b6"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s03.rpy",
+      "kind": "modified",
+      "sha256": "a84f039cb28a6dd025092dd5300441a9e3928de55ae909b2e09534fa37ec75e0"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s04.rpy",
+      "kind": "modified",
+      "sha256": "35fb1fb85b872eead0c29ace3608786333f0ae24c5dcd77ff551ced2bb862b87"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s05.rpy",
+      "kind": "modified",
+      "sha256": "c7a73321c463598c3d65d681ba50c2514e8cc9948b0e0d15ed7094ff3b05c2f2"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s06.rpy",
+      "kind": "modified",
+      "sha256": "3643a9e0d1a45f9612cbdfe294f1362d3bb0e98ca89c3a5211941afff7d6c66d"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s07.rpy",
+      "kind": "modified",
+      "sha256": "d8bd7160d80be3ba83a7b8cf12f466a1c4ac771a09a4dcc500c85cc8f083fa19"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s08.rpy",
+      "kind": "modified",
+      "sha256": "efab3df4c291e29a96a103dbffedcbdc6b8ad78d7d4c1dc32649196cb15a9a7d"
+    },
+    {
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+      "kind": "modified",
+      "sha256": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s02.rpy",
+      "kind": "modified",
+      "sha256": "68561a36460756f6dc93ed959b9b195d52c1466aee797ba320cf747e84aa2b71"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s03.rpy",
+      "kind": "modified",
+      "sha256": "f8ae2a59398d30c99e1367ccecdf87812b0dc2e1adc02941166af4f1460ee5d3"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s04.rpy",
+      "kind": "modified",
+      "sha256": "6abc3926990fe43851e353b2ff176d30fd73b4e85720da71b72d1f241424359c"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s05.rpy",
+      "kind": "modified",
+      "sha256": "d9d2070be7e011dc3d3708d28094a6d3e9cce8617ee3db98b7380d67d75fb673"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s06.rpy",
+      "kind": "modified",
+      "sha256": "027afc0eb424642599338d38fcbe318a93131bc7e9d876ad1e3ce79d29b366e0"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s08.rpy",
+      "kind": "modified",
+      "sha256": "6586b66244612ddc2b61994433b33e3749b9e7b0b6ca627f2a756b41ec7e61d2"
+    },
+    {
+      "path": "game/story/intermissoes/startup/mentoria.rpy",
+      "kind": "modified",
+      "sha256": "adc2873535596b0dcf897a046fc509b4f48c87f0fc72b9e83203d351d5282bc2"
+    },
+    {
+      "path": "game/story/joice.rpy",
+      "kind": "modified",
+      "sha256": "c51d47a8ba3d1ac51591d6a67be90e03253b75696ce6020364f635dcec45bdc1"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "kind": "modified",
+      "sha256": "95fa36964087530ffdbd1cad3ebc9ef4e241ca6f944177c956a5e43d9b08b051"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+      "kind": "modified",
+      "sha256": "461b82855896eea244fbc9c2da6faa9bb22e690a2bc1ebbc7c238dda647f5ecf"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+      "kind": "modified",
+      "sha256": "df8928daf763f5f30f9101be2020363371ca17a068d24cb49d1300e7ccabb9da"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+      "kind": "modified",
+      "sha256": "22e8e12daf924abd1082b6e8dd25a5a0ad38d902c243b0127527277748dafea9"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_05_entrevista.rpy",
+      "kind": "modified",
+      "sha256": "21397f64acad5c8de46c4749018aae01184018d56a7845a6bd64ff88fb026f8c"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+      "kind": "modified",
+      "sha256": "296bc8c2308a5bfdaf2d8b5e29678f15ae7f030b8e5bfc9efe6e852301b178ad"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_07_cafe.rpy",
+      "kind": "modified",
+      "sha256": "d91051ea33a68fcbef123d34d7aa0a5f8e11f451a4557f69102e80c7df60d362"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+      "kind": "modified",
+      "sha256": "2dc0cbcdc1a61a54bdc33a3ff7f1d7abeaf342b6d688b349f41ea5068570daf7"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_09_historias.rpy",
+      "kind": "modified",
+      "sha256": "9db46bf17982028e38781827811d8aa6806dd818f573ebc9acf1df659367b169"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+      "kind": "modified",
+      "sha256": "837ba2e45e31640db9ec2c10e68b99a92e21c128c06140e0a64c54f6a887f5ca"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+      "kind": "modified",
+      "sha256": "801ee6ed71c5c9db15dbdead1b0a9b47d98a5fb764698b4f37ad7e0e1b3f3db8"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+      "kind": "modified",
+      "sha256": "29be6b88cfa02c2db331133073eabd294bdee7fd2ed1fbdf5fc37359cac5c702"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+      "kind": "modified",
+      "sha256": "feec3bbcc343be695ca45709ff652d1ae83406218352ee2ca5adf18eb2db9ca3"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+      "kind": "modified",
+      "sha256": "ca1a978831a54a20e06a75603c4ffa7b76c73f5698943984b4ebf7e0d5842ad2"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+      "kind": "modified",
+      "sha256": "22ef426586a596482f80684094ea85341e7da3fa55cad94a401bbdece702a98d"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+      "kind": "modified",
+      "sha256": "469f57ed7a9daafaeac3f1aa93e5a0c1ffb892938928a151100f9bae41d91f17"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "kind": "modified",
+      "sha256": "fc5f2a3d21d0bcb2f1a38d063d4ab928b816152494fc1d8ba258cd04bdee3384"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "kind": "modified",
+      "sha256": "946ee4f0bc88118f7a76eca158d35c31039021c65699ab2eca9dd23e07bc7179"
+    },
+    {
+      "path": "game/story/rota_startup/st_01_chegada.rpy",
+      "kind": "modified",
+      "sha256": "5bc42766ed62108d7faf47c891894490a4c4f3d0d4742b16916d552026aee6d7"
+    },
+    {
+      "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+      "kind": "modified",
+      "sha256": "d4b25e684324d3d55c3b1cb06506ee6fbbbcf38facc7bbf41bf0ae5ca97a0fba"
+    },
+    {
+      "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+      "kind": "modified",
+      "sha256": "de58fdb0a6f1f67ca6deaf5b723462ef8cfc1cc9948b88237658dfb69a10f254"
+    },
+    {
+      "path": "game/story/rota_startup/st_05_entrevista.rpy",
+      "kind": "modified",
+      "sha256": "061714dd07d69b31ecd7f06a0c93c4ab53a2555d6b344ba548e457e1550cb628"
+    },
+    {
+      "path": "game/story/rota_startup/st_06_classificacao.rpy",
+      "kind": "modified",
+      "sha256": "1b39926b5888d90f39581e2107225bc2fb1f732d7a1b6c7c91150e88eff79e47"
+    },
+    {
+      "path": "game/story/rota_startup/st_07_social.rpy",
+      "kind": "modified",
+      "sha256": "5a362b1322d6ab34e5fe3195e67d477ab7941db8ecb4970ad0c0afdf92724f32"
+    },
+    {
+      "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+      "kind": "modified",
+      "sha256": "e50914515409e6e0430ad7c5afdfb826b736b0575123d895d690cbae1846b116"
+    },
+    {
+      "path": "game/story/rota_startup/st_09_historias.rpy",
+      "kind": "modified",
+      "sha256": "d92a8c02b3d907aab9776e580daa31c142ddd8345d77d44e7265884797d46e73"
+    },
+    {
+      "path": "game/story/rota_startup/st_10_almoco.rpy",
+      "kind": "modified",
+      "sha256": "446cbc2ab39fdfa1e8d4b062bbad82fdbf8cad987ef204998a68076cf3d84578"
+    },
+    {
+      "path": "game/story/rota_startup/st_11_inspecao.rpy",
+      "kind": "modified",
+      "sha256": "bface40b150832a81dab43863a72c7fa83b974f6d6b326cd9223df04f25beef7"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+      "kind": "modified",
+      "sha256": "a36ac4884015a17cf2f59196f9d561b2baa07c1e54d421b6edb044e6d43ba96a"
+    },
+    {
+      "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+      "kind": "modified",
+      "sha256": "09e5250a85bd45a606ba3e01a8b69b503714179ef73dc5bc1d6363c90108bb81"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy",
+      "kind": "modified",
+      "sha256": "74df35c29d2bca57619fe14e778cb860be2b9104bf2df08cbd0f454f62180893"
+    },
+    {
+      "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+      "kind": "modified",
+      "sha256": "568b22ce4e291482994e10f3e0e1ddc341b9977c905549e3366af434e1a8461a"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy",
+      "kind": "modified",
+      "sha256": "17e4600440944d060e42a1c5106bd8b051e75a74a867e0ff31a444afc51252f6"
+    },
+    {
+      "path": "game/tests/cenarios_novos.rpy",
+      "kind": "new",
+      "sha256": "27689dc6a88cf61f8be7e88f50cd75d19f432b1086ddc7c673bf78254f9bd164"
+    },
+    {
+      "path": "game/tests/cenarios_vida.rpy",
+      "kind": "new",
+      "sha256": "373e51faea1388be8fb5628d27d3149e3dccc09e4f79abea45240b8ad053f7d9"
+    },
+    {
+      "path": "game/tests/cinema_localidades.rpy",
+      "kind": "new",
+      "sha256": "e915d36e11131c2d2335888beb4d3d6587e33d13d7bdc6c30c49d1d738626515"
+    },
+    {
+      "path": "game/tests/conteudos_localidades.rpy",
+      "kind": "new",
+      "sha256": "4e391c77602af7aa446ab70b14353eced5a40639aeb9d3ae0658ab051d0a05c8"
+    },
+    {
+      "path": "game/tests/favores_historias.rpy",
+      "kind": "modified",
+      "sha256": "63f7be46424bd8a1d8c98a11358d0f874333929083bede8395cfa8b0f1fcd617"
+    },
+    {
+      "path": "game/tests/informacoes_cenarios.rpy",
+      "kind": "new",
+      "sha256": "d77acb92801f95919a0ba34bd78dacac4a1d6028e5de891b5dd6208a5923b3bb"
+    },
+    {
+      "path": "game/tests/localidades_cenarios.rpy",
+      "kind": "new",
+      "sha256": "e2a6c3dd30bac57fc31b1f5034a9b0a3626c8753a5d1a451e604b282efe9ef74"
+    },
+    {
+      "path": "game/tests/reacoes_visuais.rpy",
+      "kind": "modified",
+      "sha256": "164ee7e03e952cc39c649332cd9f6fce22b5abc2bcf71797fbe23ce8bdfecdc7"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "kind": "modified",
+      "sha256": "2e35ca0b1364c0ff4417c0491893da64873b48c0c1b604a9e09fadd51f7be6c8"
+    }
+  ],
+  "updated": "2026-11-12T16:30:00-03:00"
+}

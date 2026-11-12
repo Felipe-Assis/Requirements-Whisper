@@ -14,13 +14,13 @@ label im_corporativo_abertura_8:
     "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
     "{i}Até as nove, o tempo é seu. Às onze e meia, a janela.{/i}"
     if energia_exaustao():
-        show co_mentora serious at center_zoom
+        show co_mentora serious at compasso_posicao(center_zoom)
         with dissolve
         co_mentora "Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
-        show co_mentora neutral at center_zoom
+        show co_mentora neutral at compasso_posicao(center_zoom)
         with dissolve
         co_mentora "Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo."
         hide co_mentora
@@ -30,17 +30,17 @@ label im_corporativo_abertura_8:
 # ---------------- Baia do Compasso ----------------
 
 label im_corporativo_s8_conversar_co_dev:
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}[NOME_CO_DEV] tem o celular numa mão e o script da carga aberto na outra tela.{/i}"
     co_dev "Duas grandes. Meia calabresa, meia marguerita. E uma de frango com catupiry para o [NOME_CO_LEGADO], que finge que não gosta."
     co_dev "Chega às onze. Fria à meia-noite. Tradição de sala de guerra, segundo a [NOME_CO_QUALIDADE]."
     "{i}Ele desliga e volta para o script. Você reconhece a tela: é a mesma de ontem, e a de anteontem.{/i}"
-    show co_dev thinking at center_zoom
+    show co_dev thinking at compasso_posicao(center_zoom)
     co_dev "Quinta vez. Eu sei. Cada vez eu acho uma vírgula que podia estar em outro lugar, e não mudo nada."
     co_dev "O ensaio passou. A reversão está testada. O roteiro está impresso."
     co_dev "Bora... Bora. Falei duas vezes para ver se acredito."
-    show co_dev neutral at center_zoom
+    show co_dev neutral at compasso_posicao(center_zoom)
     if energia_cansaco():
         co_dev "Você tá com cara de quem precisa de um cochilo antes. Tem um sofá na sala ao lado. Eu acordo você quando a pizza chegar."
     else:
@@ -50,7 +50,7 @@ label im_corporativo_s8_conversar_co_dev:
     return
 
 label im_corporativo_s8_conversar_co_qualidade:
-    show co_qualidade neutral at center_zoom
+    show co_qualidade neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}A impressora do andar trabalha sem parar. [NOME_CO_QUALIDADE] tira as folhas ainda quentes e grampeia cada cópia com um estalo.{/i}"
     co_qualidade "Seis passos. Uma cópia para cada pessoa. A sua está aqui, com seu nome em cima."
@@ -60,11 +60,11 @@ label im_corporativo_s8_conversar_co_qualidade:
     "{i}Você começa a perguntar o que acontece se não der zero. Ela levanta a mão, sem pressa.{/i}"
     co_qualidade "Hoje à noite ninguém inventa nada. A gente lê, executa e registra."
     co_qualidade "Guarda a pergunta para a hora em que ela for necessária. Se ninguém precisar dela, melhor ainda."
-    show co_qualidade thinking at center_zoom
+    show co_qualidade thinking at compasso_posicao(center_zoom)
     co_qualidade "Agora me ajuda a grampear o resto. Cinco cópias. Seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
     "{i}Vocês grampeiam em silêncio. Cada estalo parece um visto.{/i}"
     if energia_cansaco():
-        show co_qualidade neutral at center_zoom
+        show co_qualidade neutral at compasso_posicao(center_zoom)
         co_qualidade "E hoje você lê o roteiro, não digita. Quem está com sono confere. Quem dormiu executa."
     hide co_qualidade
     with dissolve
@@ -94,18 +94,18 @@ label im_corporativo_s8_observar_central:
 # ---------------- Café do térreo ----------------
 
 label im_corporativo_s8_conversar_co_mentora:
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}O café do térreo está quase fechando. [NOME_CO_MENTORA] pede dois sanduíches e empurra um para você antes de qualquer pergunta.{/i}"
     co_mentora "Come agora. Às duas da manhã, ninguém pensa direito com fome."
     co_mentora "E se der, cochila. Sofá da sala de reunião, uma hora. Alarme no celular, não na boa vontade."
     co_mentora "Vamos por partes, inclusive o jantar."
-    show co_mentora thinking at center_zoom
+    show co_mentora thinking at compasso_posicao(center_zoom)
     co_mentora "Uma coisa que eu levei anos para entender."
     co_mentora "Em janela, a pessoa mais útil não é a que digita mais rápido. É a que lê o roteiro com calma."
     co_mentora "Quem digita olha para o terminal. Quem lê olha para o plano. As duas precisam estar na sala."
     co_mentora "Se alguém pular uma linha hoje, quero que você seja quem diz: espera, o passo é este."
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     if energia_cansaco():
         co_mentora "Principalmente hoje. Com a semana que você teve, ler com calma é o melhor que dá para fazer. E é muito."
     else:
@@ -126,7 +126,7 @@ label im_corporativo_s8_descansar_cafe:
 # ---------------- Sala do arquivo ----------------
 
 label im_corporativo_s8_conversar_co_legado:
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     "{i}[NOME_CO_LEGADO] está no arquivo com um casaco no encosto da cadeira. Trouxe de casa: diz que a sala de servidores à noite é o lugar mais frio do Rio.{/i}"
     co_legado "A última janela antes de março. Já fiz mais de cem. Essa eu quero lembrar direito."
@@ -140,7 +140,7 @@ label im_corporativo_s8_conversar_co_legado:
     else:
         co_legado "Tenho uma pilha de causo que ninguém pediu ainda. Até março dá tempo, se você quiser ouvir."
         co_legado "Isso aí tem história. Muita. E quase nada está em papel."
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Hoje a Tia Neide fica de plantão comigo. Ela não sabe que é a última vez."
     co_legado "Última janela com crachá. A próxima eu acompanho de casa, de pijama."
     hide co_legado

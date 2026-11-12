@@ -159,7 +159,7 @@ label st_06_classificacao:
             st_mentora "(da mesa ao lado) Pode e deve. Voltar ao stakeholder é parte do trabalho."
             play sound "audio/effects/cell_vibration.ogg"
             "{i}A resposta chega em poucos minutos.{/i}"
-            show st_estudante portrait at center_zoom
+            show st_estudante portrait at retrato_remoto
             with dissolve
             st_estudante "(mensagem) Foi na lista. Eu arrastei o gasto pro lado, segurei o dedo em cima, e nada. Não achei onde apagar."
             hide st_estudante

@@ -1,0 +1,254 @@
+﻿{
+    "date":  "2026-11-12",
+    "owner":  "task_174bc9445e31",
+    "tool":  "image_gen built-in",
+    "status":  "11 PNG produzidos e revisados visualmente; integração e QA no motor pertencem à coordenação",
+    "native_policy":  "Bytes gerados copiados sem redimensionar, recortar ou filtrar; originais no diretório do gerador preservados.",
+    "entries":  [
+                    {
+                        "path":  "game/images/evolucao/campus/biblioteca_dia.png",
+                        "prompt":  "Use case: illustration-story. Generate ONE new 1920x1080 wide 16:9 opaque visual novel background. Reference images are STYLE ONLY: Brazilian campus and gym reception, detailed 2D painted stylized realism, restrained outlines and convincing materials, not photography/3D. NEW LOCATION: university consultation library inside a modest Brazilian modernist campus. Daylight from rectangular windows at right, neutral sky bounce and localized sunlight. Moderate diagonal perspective: return door clearly visible at far left, short loan desk left rear, deep book stacks center rear, consultation table at right middle distance, unobstructed central foreground floor for standing NPC. Human eye level, no huge foreground desk. Books permanent on shelves only, bare consultation tabletop for separately composited documents. Off-white concrete, matte laminate, steel shelf edges, worn book cloth, subtle contact shadows. Reserve lower 40 percent calm floor for dialogue and standing characters; key objects and table top above 58 percent height. No people, text, logos, inventory, loose notebooks, generic dashboards or painted outcomes. Closed unlit catalog monitor allowed on loan desk. No labels on doors. Preserve circulation. Produce one cohesive scene, not panels.",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-00f9e0e6-ec45-4e19-afdc-0b2c1a98eafb.png",
+                        "refs":  [
+                                     "game/images/bg/transicao_campus.png",
+                                     "game/images/favores/bg/academia_recepcao_manha.png"
+                                 ],
+                        "qa":  "Âncora revisada: estantes em profundidade, retorno esquerdo claro, piso central livre e mesa direita acima da caixa ampliada. Assentos exigem poses/oclusão na integração.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4",
+                        "source_sha256":  "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+                                                     "path":  "game/images/bg/transicao_campus.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+                                                     "path":  "game/images/favores/bg/academia_recepcao_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/campus/biblioteca_noite.png",
+                        "prompt":  "Use case lighting-weather. Edit this accepted university library background to NIGHT 19:30. Keep exact camera, all shelves/books, door, desk, table, chairs, floor joints, window frames and plants pixel-position consistent. Remove all direct sun patches and bright daytime exterior. Outside windows: dark campus with a few distant lit windows, faint cool sky. Ceiling fixtures now supply neutral warm reading light with localized pools and physically plausible gentle shadows; windows have subtle interior reflections. Maintain readable central floor and table, no global blue tint. No people, words, UI, papers, outcomes or inventory added. Same dimensions and framing, one opaque image.",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-e1484794-b68f-4515-b257-b42cfcbfedc2.png",
+                        "refs":  [
+                                     "game/images/evolucao/campus/biblioteca_dia.png"
+                                 ],
+                        "qa":  "Revisada: estrutura conservada; sol removido, luminárias e reflexos internos motivados, exterior noturno.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "2963bf44c8da9025cb742eb5ffcde3c5a2142e6e0025a74fdd911c438a7d410b",
+                        "source_sha256":  "2963bf44c8da9025cb742eb5ffcde3c5a2142e6e0025a74fdd911c438a7d410b",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4",
+                                                     "path":  "game/images/evolucao/campus/biblioteca_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/campus/laboratorio_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-ef9e4884-708d-4d60-abcf-dfb6487b12b9.png",
+                        "prompt":  "Use case illustration-story. ONE new opaque wide 16:9 visual novel background, 1920x1080 requested. Style reference 1 campus: detailed 2D stylized painted realism, understated outlines, material specificity. Reference 2 library: same modernist university architectural language only, NOT same room. NEW university computer teaching laboratory at NIGHT 19:30. Moderate diagonal eye-level view, left return door visible, rectangular windows at right reveal dark campus. Functional grey matte laminate computer benches along side walls, central unobstructed aisle for standing instructor, one demonstration station in midground left-center with nearly frontal blank dark monitor. Other screens turned off, hardware and cable channels physically credible. Neutral ceiling fluorescent fixtures visibly on, subtle local pools and soft shadows. Steel furniture, black plastic bezels, modest blue fabric chairs, concrete ceiling and matte ceramic floor distinct. No sun patches. NO people, no text or symbols, no UI, no dashboards, no papers, no inventory, no clinical equipment, no servers, no huge table across foreground. Tops of demonstration benches above y580 in logical 1080 canvas. Lower foreground calm floor; clear left exit and central staging. Ordinary working Brazilian university, no futuristic glass office.",
+                        "refs":  [
+                                     "game/images/bg/transicao_campus.png",
+                                     "game/images/evolucao/campus/biblioteca_dia.png"
+                                 ],
+                        "qa":  "Âncora revisada: laboratório reconhecível, estação frontal utilizável, corredor central e porta esquerda livres. Telas vazias; quadro vazio. Bancadas laterais requerem oclusão para sentado.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                        "source_sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+                                                     "path":  "game/images/bg/transicao_campus.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4",
+                                                     "path":  "game/images/evolucao/campus/biblioteca_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/campus/laboratorio_dia.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-9c03b531-c69d-4785-9885-34354a6bf53a.png",
+                        "prompt":  "Use case lighting-weather. Edit this accepted university teaching computer laboratory into DAY 14:00. Preserve exact camera and positions of every monitor, cable, chair, bench, board, cupboard, plant, door and floor joint. Outside rectangular windows bright neutral afternoon campus, no sunset. Broad daylight from right windows, soft skylight fill, restrained directional patches across floor and lateral benches, grounded contact shadows. Ceiling fixtures off or low, no nighttime reflections. Maintain distinct grey matte laminate and metal, no uniform orange or blue wash. Screens and whiteboard remain blank, no text, people, papers, UI, outcomes or inventory. Same opaque dimensions and framing.",
+                        "refs":  [
+                                     "game/images/evolucao/campus/laboratorio_noite.png"
+                                 ],
+                        "qa":  "Revisada: posições conservadas, luminárias desligadas e sol pela direita. Monitor focal sem conteúdo mutável.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+                        "source_sha256":  "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                                                     "path":  "game/images/evolucao/campus/laboratorio_noite.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/saude_recepcao_dia.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-eb4a52c1-5e09-415a-9381-fecb847495e0.png",
+                        "prompt":  "Use case illustration-story. Create ONE new wide 16:9 opaque VN background 1920x1080 requested. References: gym reception for painted 2D stylized realism/material finish ONLY; existing health validation room for restrained pale aqua/offwhite local palette ONLY, do not copy its study-room function. NEW Brazilian outpatient institute reception, DAY neutral 14h. View from waiting area eye level with modest diagonal depth. Public exit glass door far left, clearly separate CLOSED clinical passage door left of center in rear wall. Modest reception counter in middle distance center-right angled gently with blank dark computer viewed mostly from rear and desk telephone; counter top above 55 percent canvas height, counter leaves ample central/left standing visitor floor. Blue washable waiting chairs against right wall, stainless water fountain right rear, small silent blank dark TV mounted above chairs. Neutral ceramic floor, offwhite walls subtle pale aqua lower band, brushed metal details, functional ceiling fixtures and right rectangular daylight windows, no luxurious lobby. Localized soft sun/skylight, realistic contact shadows, matte surfaces not mirror floor. No people, no lettering/signs, no charts, patient data, papers, inventory, queue numbers or success screens. No medical beds. Keep top HUD and bottom dialogue quiet; no furniture wall across foreground. Public exit visible and clear, no plants blocking doors.",
+                        "refs":  [
+                                     "game/images/favores/bg/academia_recepcao_manha.png",
+                                     "game/images/evolucao/interiores/saude_consultorio_dia.png"
+                                 ],
+                        "qa":  "Âncora revisada: cadeiras azuis, TV vazia, bebedouro e balcão distinguem recepção. Duas portas à esquerda, piso livre. Recepcionista exige recorte local de balcão; visitante pode ficar à frente/lado.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1",
+                        "source_sha256":  "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+                                                     "path":  "game/images/favores/bg/academia_recepcao_manha.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+                                                     "path":  "game/images/evolucao/interiores/saude_consultorio_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/saude_recepcao_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-9b81ef19-b616-40d7-a1ee-8f520d6b11e1.png",
+                        "prompt":  "Use case lighting-weather. Edit accepted reception to NIGHT 19h. Exact same camera, exit doors, clinical door, counter outline, ceiling, chairs, phone, screen, water fountain and all floor joints. Remove every sun patch; exterior through glass is dark evening with restrained outdoor practical lamps and faint sky, not daytime under blue filter. Ceiling panels neutral white and counter pendants mildly warm supply believable localized light; dark glass reflects interior subtly. Preserve readable floor and pale aqua/offwhite paint, distinguish matte ceramic, blue washable chairs and brushed steel. No added people, text, patient information, papers, inventory, signs, outcomes; TV and computer remain blank/off. Same opaque dimensions.",
+                        "refs":  [
+                                     "game/images/evolucao/interiores/saude_recepcao_dia.png"
+                                 ],
+                        "qa":  "Revisada: mesmas portas/cadeiras/balcão, exterior escuro, sem manchas solares, fontes internas e reflexos plausíveis.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "d4cac54491a67953768f6a7f111fe581d345d062b29393abe45e73cc05cbfd64",
+                        "source_sha256":  "d4cac54491a67953768f6a7f111fe581d345d062b29393abe45e73cc05cbfd64",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1",
+                                                     "path":  "game/images/evolucao/interiores/saude_recepcao_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/saude_atendimento_dia.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-342e7742-4f2c-4fc5-9a6e-3cb72eaf3272.png",
+                        "prompt":  "Use case illustration-story. Generate ONE new wide 16:9 opaque visual novel background, request 1920x1080. Reference 1 reception establishes same Brazilian outpatient institute pale aqua/offwhite walls, washable floor, metal frames; reference 2 gym establishes detailed 2D painted stylized realism only. NEW private clinical CONSULTATION room, NOT reception or two-desk validation/study room. DAY neutral soft daylight through high right rectangular privacy window, gentle skylight fill. Camera at standing observer height slightly behind/lateral to patient\u0027s empty chair, moderate diagonal toward small clinical workstation in middle distance right-of-center. One patient chair on near side, professional blue swivel chair on far side, modest pale laminate desk with monitor angled sufficiently frontal to allow later UI overlay; screen blank dark. Bare desk area for separate clinical papers, keyboard permanent. Closed return door fully visible at left rear. Small closed storage cabinet and modest wall sink at rear, no exam bed or unrequested instruments, no posters/books/decorative plants. Wide clear central-left floor for standing observer, no furniture barrier across foreground. Desk surface and monitor above y600 logical 1080; patient chair not huge foreground. Distinguish matte laminate, brushed metal, washable vinyl chair, ceramic without glossy marble. No people, text, labels, patient data, charts, generic dashboards, movable inventory, paperwork or painted success state. No giant foreground table.",
+                        "refs":  [
+                                     "game/images/evolucao/interiores/saude_recepcao_dia.png",
+                                     "game/images/favores/bg/academia_recepcao_manha.png"
+                                 ],
+                        "qa":  "Âncora revisada: consulta privativa, janela alta fosca, saída esquerda, área de observador à esquerda. Tampo próximo do limite y600; documentos essenciais devem abrir em UI. Paciente/profissional sentados requerem pose e oclusão.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "7908eb61e63dda2de712e7522a633f7e82eed137692c5cb5ca2527c76637acd2",
+                        "source_sha256":  "7908eb61e63dda2de712e7522a633f7e82eed137692c5cb5ca2527c76637acd2",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1",
+                                                     "path":  "game/images/evolucao/interiores/saude_recepcao_dia.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+                                                     "path":  "game/images/favores/bg/academia_recepcao_manha.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/saude_atendimento_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-3bf7c1bf-7bab-4049-a832-31b1b57a22ef.png",
+                        "prompt":  "Use case lighting-weather. Edit accepted clinical consultation room to NIGHT 19h. Keep exact camera, architecture, privacy windows, door, sink, cabinets, desk, computer, keyboard and both chairs in identical positions. Remove sun shafts and all solar floor patches completely. High frosted glass dark outside with faint cool ambient; ceiling white panels illuminate room neutrally, gentle local contact shadows, no uniform blue tint, no orange sunset. Preserve pale aqua/offwhite paint, matte floor and laminate, mild metal reflections. Screen stays blank dark. No new objects, people, text, labels, charts, clinical records, papers, inventory, medical equipment or outcome. Same framing and opaque dimensions.",
+                        "refs":  [
+                                     "game/images/evolucao/interiores/saude_atendimento_dia.png"
+                                 ],
+                        "qa":  "Revisada: luz neutra interna mantém leitura, sombras solares removidas; móveis/porta/monitor conservados.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "40abd71c12ffe6fca73f5e5d49bd063b2635a1b3d9ec07e2945bc65df8720b73",
+                        "source_sha256":  "40abd71c12ffe6fca73f5e5d49bd063b2635a1b3d9ec07e2945bc65df8720b73",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "7908eb61e63dda2de712e7522a633f7e82eed137692c5cb5ca2527c76637acd2",
+                                                     "path":  "game/images/evolucao/interiores/saude_atendimento_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/cidade/praia_areia_tarde.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-85830860-2f2f-48a5-ba44-8ae39974151f.png",
+                        "prompt":  "Use case illustration-story. ONE NEW 16:9 wide opaque VN background 1920x1080 requested. Reference 1 existing orla: same fictional calm Botafogo bay, distant forested hill and waterfront urban strip, not literal camera; reference 2 sidewalk: detailed 2D stylized painted realism with motivated light, subtle outlines/materials. New camera ON THE BEACH SAND at human standing eye height, slightly diagonal along waterline. Afternoon 15h bright neutral-to-warm sunlight, blue sky bounce, not sunset. Wide clear dry pale textured sand foreground and center for standing character and separate seated pose; darker damp sand curves toward gentle bay water right, horizon at upper third. Left rear has short accessible concrete ramp with slim rail leading back up to existing low waterfront promenade, retaining wall and modest practical lamps, trees and distant urban frontage. Access visible in left half, leave middle unblocked. Calm bay not ocean surf or famous postcard monument. Foreground sand matte, damp sand fragmentary reflections, no mirror sheen. No people, boats near foreground, umbrellas, towels, bags, bottles, shells-as-inventory, signs, words, UI or belongings. No bench foreground, no extra tourist landmark. Bottom dialogue region quiet sand, top HUD quiet sky. Establish stable coast, ramp, rail and lamps for subsequent day/night variants.",
+                        "refs":  [
+                                     "game/images/favores/bg/orla_tarde.png",
+                                     "game/images/bg/transicao_calcada.png"
+                                 ],
+                        "qa":  "Âncora revisada: areia seca/molhada distintas, baía calma compatível com orla, acesso por rampa à esquerda, centro amplo para NPC. Sem pertences pintados.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468",
+                        "source_sha256":  "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd",
+                                                     "path":  "game/images/favores/bg/orla_tarde.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "e5205f5f9d9d23eeb457db9dc37061e7890702381c4ebc4b5e58dc45d2eedeaa",
+                                                     "path":  "game/images/bg/transicao_calcada.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/cidade/praia_areia_manha.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-d0a1f5e1-0291-4be4-96bf-70aeebf2940e.png",
+                        "prompt":  "Use case lighting-weather. Edit accepted sand-level beach to MORNING 09h. Exactly preserve coast, hill silhouette, buildings, promenade wall, ramp and rail, lamp positions, trees, camera, sand extent. New low morning sun from right over bay (off frame) produces long directional ramp rail/tree shadows toward left foreground; cool fresh sky fill, clear blue sky, pale sand, clean cyan water with restrained broken glints. No orange sunset, no global hue filter: relight surfaces and shadows physically. Same calm bay with small wavelets. Lamps off. No people, bags, towels, bottles, new objects, signs/text, inventory or UI. Keep central sand free for characters. One opaque image, identical framing/dimensions.",
+                        "refs":  [
+                                     "game/images/evolucao/cidade/praia_areia_tarde.png"
+                                 ],
+                        "qa":  "Revisada: sombras alongadas, céu e água distintos; rampa, costa e marcos preservados. Direção solar é composição ficcional, não simulação geográfica.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "7a5e387a1eadc252f67363d2eeb51c006f2b14de24061b19619e39a078ba12e1",
+                        "source_sha256":  "7a5e387a1eadc252f67363d2eeb51c006f2b14de24061b19619e39a078ba12e1",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468",
+                                                     "path":  "game/images/evolucao/cidade/praia_areia_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/cidade/praia_areia_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-e0a8ba23-a16d-41e7-968e-63d598318e77.png",
+                        "prompt":  "Use case lighting-weather. Edit accepted sand-level beach to NIGHT 19:30. Preserve exact camera, coastline, sand extent, hill, buildings, promenade, ramp rail, trees and lamp positions. NO sun or sunset disc, remove ALL sun-cast leaf shadows. Dark clear sky faint cool ambient, silhouette hill with a few distant city windows, calm dark bay has broken city-light reflections. Existing promenade lamps ON cast localized warm pools on ramp and nearby sand; distance falls off naturally to cooler dim but readable central sand. Dry sand diffuse, wet sand darker with fragmentary reflections, gentle wavelets. Maintain clear safe visible return ramp left and usable character floor center, no featureless black areas. Not global blue tint: practical light directions and shadows genuinely change. No people, bags, towels, bottles, boats, new objects, UI or words. Same opaque dimensions/framing.",
+                        "refs":  [
+                                     "game/images/evolucao/cidade/praia_areia_tarde.png"
+                                 ],
+                        "qa":  "Revisada: postes iluminam rampa/areia, mar reflete cidade, sem sol nem sombra diurna; centro legível, geometria conservada.",
+                        "width":  1672,
+                        "height":  941,
+                        "format":  "[ImageFormat: b96b3caf-0728-11d3-9d7b-0000f81ef32e]",
+                        "sha256":  "46449d8d7fed3e8317f836eb74d86485fa6101834b494eef57f3f1901bfe7713",
+                        "source_sha256":  "46449d8d7fed3e8317f836eb74d86485fa6101834b494eef57f3f1901bfe7713",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468",
+                                                     "path":  "game/images/evolucao/cidade/praia_areia_tarde.png"
+                                                 }
+                                             ]
+                    }
+                ]
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-12",
+  "task": "task_540bcff2d901",
+  "consumer": "game/story/rota_startup/st_10_almoco.rpy: 12h30–13h30",
+  "path": "game/images/bg/copa_casarao_almoco.png",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "sha256": "DDE8F3D85129E317FAA45946052360B8955C10B8507797E9FEFAC14A00241F29",
+  "base": "game/images/bg/copa_casarao_tarde.png",
+  "base_sha256": "9802EE5D7864A0B6D81695CEAB71D158D432DC08A432489F8721FD6339F737C6",
+  "backup": "docs/arte/producao-cenarios-2026-11-12/copa-casarao-almoco-originais/copa_casarao_tarde.png",
+  "inspected": [
+    "Base final via view_image",
+    "evidencias-audio-contextos/copa_startup_False.png via view_image",
+    "Cada uma das tres saidas exibidas pelo image_gen"
+  ],
+  "attempts": [
+    {
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1f9124de-cc5a-400f-915f-69dfd6e12615.png",
+      "prompt": "Edit this exact approved 1672x941 visual-novel background into the collective homemade lunch scene, keeping the identical camera, perspective, architecture, green cabinets, sink dishes, single fridge/microwave, every chair, long table, arched windows, garden, lighting, colors and all decoration. ONLY add food and serving dishes on top of the existing long wooden table. A modest shared Brazilian bring-your-own lunch buffet for coworkers: one rectangular ceramic casserole of arroz de forno (baked rice with browned cheese top and visible rice), one low bowl of golden banana farofa with small banana slices, one low bowl of black-eyed-pea salad with beans, diced tomato and green herbs, and a simple round Brazilian carrot cake with chocolate glaze and one cut wedge revealing orange crumb. Add a small stack of plain plates, serving spoons and two modest reusable lunchbox containers with lids alongside them. All grounded realistically on the tabletop, appropriate small scale for this room, correct elliptical perspective and contact shadows under existing midday daylight. Distribute four low serving dishes across central tabletop, approx source x560-1150 y485-545, no tall objects, leaving ends and foreground edge available. Nothing on floor or chair seats. No people, no NPC, no text, no extra appliances, no changes to geometry or light; do not zoom or crop. Keep refined 2D painted illustration. Output 1672x941.",
+      "status": "rejeitada: tampo aprofundado e cadeiras deslocadas"
+    },
+    {
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-c1b8272c-82db-4be6-b116-42af9f61859b.png",
+      "prompt": "Edit this exact approved 1672x941 visual-novel background into the collective homemade lunch scene, keeping the identical camera, perspective, architecture, green cabinets, sink dishes, single fridge/microwave, every chair, long table, arched windows, garden, lighting, colors and all decoration. ONLY add food and serving dishes on top of the existing long wooden table. A modest shared Brazilian bring-your-own lunch buffet for coworkers: one rectangular ceramic casserole of arroz de forno (baked rice with browned cheese top and visible rice), one low bowl of golden banana farofa with small banana slices, one low bowl of black-eyed-pea salad with beans, diced tomato and green herbs, and a simple round Brazilian carrot cake with chocolate glaze and one cut wedge revealing orange crumb. Add a small stack of plain plates, serving spoons and two modest reusable lunchbox containers with lids alongside them. All grounded realistically on the tabletop, appropriate small scale for this room, correct elliptical perspective and contact shadows under existing midday daylight. Distribute four low serving dishes across central tabletop, approx source x560-1150 y485-545, no tall objects, leaving ends and foreground edge available. Nothing on floor or chair seats. No people, no NPC, no text, no extra appliances, no changes to geometry or light; do not zoom or crop. Keep refined 2D painted illustration. Output 1672x941. CRITICAL: Table must be absolutely identical to source: original FRONT TABLE EDGE at source y558, rear edge y516, front chair backs start y537. Do NOT deepen table, move table edge downward or move ANY chairs. The shallow tabletop is intentional; use SMALL shallow serving dishes that fit its 42-pixel projected depth, placed in a single row. Food can rise above the tabletop but NEVER alter table or chair geometry to fit it. Serving spoons lie lengthwise left-to-right. Use original image as sole geometry authority. The source table is not a close-up; keep small scale buffet in the distance.",
+      "status": "rejeitada: encostos dianteiros ainda deslocados"
+    },
+    {
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f16c4ab0-8a96-4c76-bcbe-9cf62a1f9d5f.png",
+      "prompt": "Make a strictly localized food addition to the original image. DO NOT REDRAW OR MOVE ANY CHAIR OR TABLE. All front chair backs must remain at their exact original y=535 to 545 positions and obscure the front tabletop as they do now. Work ONLY in the horizontal strip x570 to1100 y=490 to535. Add four SMALL low serving dishes along the REAR HALF of the existing tabletop: baked rice with browned cheese in a shallow casserole, golden crumbly farofa with small banana pieces, black-eyed-pea salad with herbs/tomato, a modest carrot cake with chocolate icing and orange crumb. Tiny serving spoons alongside dishes. No plates or lunchboxes elsewhere, no objects in front of chair backs. Food must be partially occluded by existing chair backs when appropriate; never move chairs to make it visible. Preserve original table front edge y558, exact original camera, architecture, lighting and all kitchen decorations. This is a sparse homemade shared lunch, not restaurant banquet. No people, no text, no added appliances, no other changes. Same detailed painted art and exact1672x941.",
+      "status": "aprovada visualmente: geometria preservada, quatro travessas baixas"
+    }
+  ],
+  "qa": {
+    "food_region": [
+      560,
+      500,
+      1065,
+      555
+    ],
+    "foods": [
+      "arroz de forno",
+      "farofa de banana",
+      "salada de feijao-fradinho",
+      "bolo de cenoura com chocolate"
+    ],
+    "base_unchanged": true,
+    "people_added": false,
+    "runtime_test": false
+  },
+  "limits": [
+    "Pratos genericos ilustrados; ingredientes pequenos nao sao distinguiveis individualmente no tamanho de jogo.",
+    "Variante estatica de almoco: nao anima consumo/farofa esvaziada mencionada depois; eventual troca/camada e responsabilidade runtime.",
+    "Comparacao visual, sem garantia pixel a pixel e sem SDK.",
+    "TodoWrite indisponivel nesta sessao."
+  ]
+}

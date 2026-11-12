@@ -9,27 +9,27 @@ label co_15_gestao:
     $ set_time(9, 0)
 
     play music music_office_focused fadein 1.0
-    scene bg sala_reunioes_manha
+    scene bg torre_reuniao_dia
     with fade
 
     "{i}Semana 5, segunda-feira. [NOME_CO_MENTORA] abre a reunião com o calendário de mudanças projetado na parede.{/i}"
 
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h."
     co_mentora "O CAB se reúne às quintas. Nossa RFC precisa entrar até a quinta da semana 7. Se perder, só na janela seguinte."
-    show co_qualidade serious at right_zoom
+    show co_qualidade serious at compasso_posicao(right_zoom)
     with dissolve
     co_qualidade "Uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
 
     if co_negociacao_opcao == "investigar_agora":
-        show co_dev thinking at left_zoom
+        show co_dev thinking at compasso_posicao(left_zoom)
         with dissolve
         co_mentora "Antes, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
         co_dev "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias."
         co_mentora "Então seguimos o combinado. Na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte."
     else:
-        show co_dev neutral at left_zoom
+        show co_dev neutral at compasso_posicao(left_zoom)
         with dissolve
         co_mentora "Antes, o acordo da semana passada: consulta e bloqueio primeiro, para todos. O WhatsApp fica para a próxima rodada, sem data."
         co_dev "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Respondi: depois da janela. Ele mandou um joinha."
@@ -57,7 +57,7 @@ label co_15_gestao:
         co_mentora "O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
     $ advance_minutes(25)
 
-    show co_qualidade thinking at right_zoom
+    show co_qualidade thinking at compasso_posicao(right_zoom)
     co_qualidade "Próximo ponto: o CAB. [player_name], como você levaria a implantação até lá?"
 
     menu (tipo="trabalho"):
@@ -68,12 +68,12 @@ label co_15_gestao:
             co_qualidade "Plano de rollback é a primeira coisa que eu leio. Se não tem, devolvo antes do CAB. Nada pessoal."
         "Pedir como mudança emergencial, para não esperar a reunião de quinta.":
             $ co_erro("co_ok_cab")
-            show co_qualidade serious at right_zoom
+            show co_qualidade serious at compasso_posicao(right_zoom)
             co_qualidade "Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso."
             co_qualidade "Depois de 2019, toda RFC da equipe passou seis meses sendo revisada duas vezes. Não quero repetir."
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
-            show co_qualidade serious at right_zoom
+            show co_qualidade serious at compasso_posicao(right_zoom)
             co_qualidade "O Compasso lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado."
             co_qualidade "Se travar, 140 atendentes param. E um e-mail não pergunta a ninguém se pode."
 
@@ -82,7 +82,7 @@ label co_15_gestao:
         menu (tipo="trabalho"):
             "Como você reformula?"
             "O que muda, o impacto, quando, como testamos e como voltamos.":
-                show co_qualidade neutral at right_zoom
+                show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo."
                 co_qualidade "Te mando o modelo. É menos chato do que parece."
 
@@ -90,7 +90,7 @@ label co_15_gestao:
     $ advance_minutes(20)
 
     hide co_dev
-    show co_legado serious at left_zoom
+    show co_legado serious at compasso_posicao(left_zoom)
     with dissolve
     co_legado "Agora o que me tira o sono: a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."
     co_legado "Tem texto de 2008, tem gente que colou do Word, tem campo com 4 mil caracteres. Isso aí tem história, e nem toda é bonita."
@@ -106,7 +106,7 @@ label co_15_gestao:
             co_legado "Risco comigo de sobreaviso é sorte. E sorte não entra em RFC."
         "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão.":
             $ co_acerto("co_ok_risco")
-            show co_legado neutral at left_zoom
+            show co_legado neutral at compasso_posicao(left_zoom)
             co_legado "Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem."
             co_qualidade "E o critério de parada combinado antes. Ninguém decide nada às 2h da manhã."
         "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.":
@@ -119,7 +119,7 @@ label co_15_gestao:
         menu (tipo="trabalho"):
             "Como você reformula?"
             "Ensaiar com dados reais e combinar quando parar e como voltar.":
-                show co_legado neutral at left_zoom
+                show co_legado neutral at compasso_posicao(left_zoom)
                 co_legado "Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado."
                 co_qualidade "Fica como risco na RFC, com o ensaio como resposta."
 
@@ -149,7 +149,7 @@ label co_15_gestao:
     with dissolve
 
     $ set_time(14, 0)
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with fade
 
     "{i}À tarde, a equipe escreve a RFC. Você cuida da seção de impacto: quem usa, quais tabelas o Compasso lê, o que acontece com a central se algo falhar.{/i}"
@@ -158,7 +158,7 @@ label co_15_gestao:
     "{i}O diagrama da semana passada vai como anexo. Cada caixa ganha um responsável e um teste.{/i}"
     hide co_diagrama
     with dissolve
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Primeira RFC da sua vida? A minha voltou três vezes. Na terceira eu aprendi o que era plano de rollback."
     hide co_dev
@@ -166,7 +166,7 @@ label co_15_gestao:
 
     # Resumo: ensaio de quarta à noite e sexta.
     $ set_time(22, 30)
-    scene bg escritorio_interior_noite
+    scene bg compasso_escritorio_noite
     with fade
 
     if co_ok_risco:

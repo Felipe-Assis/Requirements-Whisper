@@ -1,0 +1,3109 @@
+{
+  "date": "2026-11-12T15:25:17.065211+00:00",
+  "scope": "24 fichas originais; snapshot estático, sem freeze",
+  "counts": {
+    "fichas": 24,
+    "parciais": 21,
+    "intervencao_sem_entrega": 0,
+    "legados_triados": 3,
+    "ativos_encerrados": 0
+  },
+  "source_sha256": {
+    "game/scripts/mechanics/universidade.rpy": "1d902990495e6c41a9fa246cfb9709a69113b9bd0be1673e0b6158c1948fb460",
+    "game/data/joice.rpy": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be",
+    "game/data/mapa_cidade.rpy": "97acf1bf767fa5b7857b97408d621961953805c5d2f5e167b44a4b8f966feafa",
+    "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy": "a3130d9daa16f7fdeeff42e9e0da1b4767e2e58ab41179436f7b17936aea2ba4",
+    "game/data/intermissoes_saude.rpy": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2",
+    "game/story/interiores/cenarios_novos.rpy": "88217f4fec42181c11889207025efe994ed225066e81dbcfbb0781d5a90025ea",
+    "game/data/cgs.rpy": "54c100f1ad7a0f2749c3c1fd9f7e7abf5edf691e425a4116f40b79b338cd766d",
+    "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy": "97532b987b21c66e16e5bb5d461a682387f4353d5184d71cbc0510d807b1a048",
+    "game/scripts/mechanics/mapa_screen.rpy": "2b1672ba0dad7e426272b3e92b378628c551536a893b14910bf50743d2d9e6a0",
+    "game/story/rota_corporativo/co_02_ciclo_legado.rpy": "461b82855896eea244fbc9c2da6faa9bb22e690a2bc1ebbc7c238dda647f5ecf",
+    "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy": "0678cd4e336242b8af4975de1fd172e42c4d93934772bc7c80568dfb6326b11a",
+    "game/data/campus_rotina.rpy": "1a4c6326e960d5f26199991fafc1e94b7c16e2b4c4fe42fbcb8adc55996c04bc",
+    "game/story/act1_descoberta/scene_4_retorno_casa.rpy": "2cd62256b8cd964e5040352587327e71e958fdd5d7166cd955f8a4d5c9bddda1",
+    "game/data/intermissoes_corporativo.rpy": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d",
+    "game/story/intermissoes/saude/s03.rpy": "f8ae2a59398d30c99e1367ccecdf87812b0dc2e1adc02941166af4f1460ee5d3",
+    "game/story/rota_startup/st_06_classificacao.rpy": "1b39926b5888d90f39581e2107225bc2fb1f732d7a1b6c7c91150e88eff79e47",
+    "game/story/rota_corporativo/rota_corporativo.rpy": "6b448a5816915148338787ea19fdefdb78c5bec411f1425ab4f58ff7a9da750c",
+    "game/data/favores_mundo.rpy": "7553cdc2921b933fe393417649d3ea1bc8194c4d943f4cd8a70b2e385890828e",
+    "game/story/rota_startup/st_11_inspecao.rpy": "bface40b150832a81dab43863a72c7fa83b974f6d6b326cd9223df04f25beef7",
+    "game/story/intermissoes/startup/s02.rpy": "46b5a731961a5e31e673e1b1bf1b5c7852794ddfc9897eb6df800a153179a0f9",
+    "game/story/act2_levantamento/scene_8_cafe_informal.rpy": "1efa89d9025af48cbf4493859aba8757c61823d525049f4d13d0d9680aff2c18",
+    "game/story/rota_corporativo/co_03_casa_sem1.rpy": "df8928daf763f5f30f9101be2020363371ca17a068d24cb49d1300e7ccabb9da",
+    "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy": "65aea4f6a15ddf0e60d0375ee29229409bbc74819a0d5de90d86bc882a53153c",
+    "game/story/rota_startup/st_12_casa_sem3.rpy": "a36ac4884015a17cf2f59196f9d561b2baa07c1e54d421b6edb044e6d43ba96a",
+    "game/data/interiores_exploracao.rpy": "33c4f5153c76db8556439120d4569e9d955eda09d7f72278e6979c060312dfd6",
+    "game/story/rota_startup/st_16_codificacao.rpy": "a3fcb945ec414f04cf4d72d108c61b11ec221a089654eb2e4ab796fb12645a8d",
+    "game/story/rota_startup/st_15_gestao.rpy": "74df35c29d2bca57619fe14e778cb860be2b9104bf2df08cbd0f454f62180893",
+    "game/scripts/mechanics/hud_faixa.rpy": "e0c2fe61f1903cda58b9542cd1ee701d5edd49d927169b7b56a5051784dc2da9",
+    "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy": "692133d9c1d7f3f34cc2d32304a300a8818b1036c9d9bc0409c329f5076012d1",
+    "game/story/rota_corporativo/co_01_chegada.rpy": "d775302a37adf568e261322dce82db8401aea63d6081b96b817b3b1d98553588",
+    "game/story/rota_corporativo/co_10_almoco.rpy": "7a3d593e99cf07b0504f8fd05444024ff03b7b7d9f3ef9ceaa849bccd6966c21",
+    "game/story/intermissoes/startup/s01.rpy": "0ea38115150d7ae4c97c0a3109d0822cfbfae91a7ebad71a8ab6175f650af6a5",
+    "game/story/rota_corporativo/co_15_gestao.rpy": "040606514b22f83ab838b0c7905b7545f8e5b1c9c9dd81ae75ec06815a3fb3b0",
+    "game/story/intermissoes/startup/s03.rpy": "9283ac6e80be1a2e1b3c65b2be1d165de078d6a7ef25cec8ad33f683f7b5c6ef",
+    "game/scripts/mechanics/agenda_semanal.rpy": "39cf6ff3a9cff1ccbac056693cfd866e46d6e3934d31c6f0822477a37605b369",
+    "game/story/favores/02_prova.rpy": "b437f3543ff06359d6e2ea8b1a4bc04178e16fea616409bce21d8eaeaf8975ea",
+    "game/data/cidade_aberta.rpy": "4ee9614a209f10009eb410b62f3f792f30bdb8cbd3d06417918a7686ecf396d6",
+    "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy": "3ed9a0d6cf6aa1c6801f1c43165a3b0a4909f50ab92e14e5513c2f0a863dcf8d",
+    "game/story/intermissoes/saude/s04.rpy": "f0f8429955e0e2378b1b9f90f6d9fa3ac21b241949bc0f009f9e902f8e22e0ab",
+    "game/story/rota_startup/st_17_testes_seguranca.rpy": "568b22ce4e291482994e10f3e0e1ddc341b9977c905549e3366af434e1a8461a",
+    "game/ui/styles/sprite_transforms.rpy": "2e35ca0b1364c0ff4417c0491893da64873b48c0c1b604a9e09fadd51f7be6c8",
+    "game/story/intermissoes/saude/s01.rpy": "a8b2b6b7b10ef6634f2ab9dc90167aeffad29c31e492537fdbace89cc1072480",
+    "game/story/rota_corporativo/co_12_casa_sem3.rpy": "29be6b88cfa02c2db331133073eabd294bdee7fd2ed1fbdf5fc37359cac5c702",
+    "game/story/intermissoes/saude/mentoria_encontros.rpy": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6",
+    "game/data/backgrounds.rpy": "498250500f9912d64037f70f0d56cf892f0883fbbdb6fea10da3c5224a25344a",
+    "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy": "566e82a092631e316f0a98e766f639f284e4b6aa9beccde26a51aae3fd83b7f9",
+    "game/story/rota_corporativo/co_08_casa_sem2.rpy": "2dc0cbcdc1a61a54bdc33a3ff7f1d7abeaf342b6d688b349f41ea5068570daf7",
+    "game/story/rota_startup/st_08_casa_sem2.rpy": "e50914515409e6e0430ad7c5afdfb826b736b0575123d895d690cbae1846b116",
+    "game/story/rota_startup/st_05_entrevista.rpy": "061714dd07d69b31ecd7f06a0c93c4ab53a2555d6b344ba548e457e1550cb628",
+    "game/story/favores/09_foto_joice.rpy": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2",
+    "game/scripts/mechanics/conteudos_localidades.rpy": "419888673a8f9e21b64dffe00e8f128240eef95b08b0ea255d7c5abd5bc3089b",
+    "game/story/rota_corporativo/co_09_historias.rpy": "eebfb6e3e237b1e39dd77ff8f4ecaa663e92e11bcda856802f467aae3f406dbd",
+    "game/story/intermissoes/saude/s05.rpy": "d9d2070be7e011dc3d3708d28094a6d3e9cce8617ee3db98b7380d67d75fb673",
+    "game/story/intermissoes/saude/s07.rpy": "64def2c118b06f864eb12293bc61f45e316d505aab9ec73d19e4a4de71e4b8ce",
+    "game/data/intermissoes_startup.rpy": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50",
+    "game/story/interiores/cidade_aberta.rpy": "606d670995b0d75619e93c89199aa249e86ea10577bee4d8ef293c1ad93ecb08",
+    "game/story/act5_implementacao/scene_19_testes_seguranca.rpy": "85e4cfab1f2e82ff4046e5e4f78163cf27e9160cfb7d1badc864ba3bddc5b5e6",
+    "game/story/rota_corporativo/co_11_inspecao.rpy": "79572a40703ef3d6bccaf3a892ec740035acf16f75980584428f3f492bf3d1e4",
+    "game/scripts/mechanics/cinema_projecao.rpy": "8113ba5c3760a2be71f32f27f511f67ee50746cffcf47d87a581a563aa2ffb98",
+    "game/story/act1_descoberta/scene_2_escritorio.rpy": "020401af8d492dc6ca1437abbd7701ce79a731690e38d8dcc001a46c6f4a6b62",
+    "game/story/rota_corporativo/co_14_comemoracao.rpy": "d885b4da09f3cc48437dcae9339ac6896c41af295ab2c0d48dddb96b76af8685",
+    "game/scripts/mechanics/conquistas_consulta.rpy": "5f1d1b0c8019c7ae2d883d4438a80cef379947c0be8d565f07a03971961ea16c",
+    "game/story/rota_startup/st_09_historias.rpy": "d92a8c02b3d907aab9776e580daa31c142ddd8345d77d44e7265884797d46e73",
+    "game/story/intermissoes/saude/s02.rpy": "68561a36460756f6dc93ed959b9b195d52c1466aee797ba320cf747e84aa2b71",
+    "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy": "0e1df9d5bdc202ee0079cc9f2021270305ad2bfa1079f99a7b548a02721faa57",
+    "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy": "8bb419f63dddac49d33f26345037392f505def2bd9542d490e26fd43b23ad526",
+    "game/story/rota_startup/st_04_preparacao.rpy": "5857373c3ec1b13c1245ea4b0e653048a1d5bed4b548cbe7d04688cefcd08a7c",
+    "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy": "6e08c3e3be0516b18e5dd495ef5ddaefd13e846b60daf1afe13807083276182b",
+    "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy": "06942f032bd9122d30061d02f4205ec31204ab7ecc4911a92305f105af6f8a30",
+    "game/story/rota_corporativo/co_17_testes_seguranca.rpy": "c3546183dba8b8c1a4389ca0284940b4dff684c6519535b128620332a469bc86",
+    "game/story/act5_implementacao/scene_21_avaliacao_final.rpy": "2b2b130b18a97d03cfd72b662c0bd912d35164256c9692b0edd6354ce00e86ec",
+    "game/story/act3_especificacao/scene_11_almoco_equipe.rpy": "e92f31f32aaa8f3f6191c0cea4c2e6657dc25bf9df65f1bdbe5c9a857c569c7d",
+    "game/story/rota_corporativo/co_13_arquitetura.rpy": "efe0c677df551b827f50bedebd4068989c51b3b0d285909dd6c917c0692a1e4e",
+    "game/story/rota_startup/st_03_casa_sem1.rpy": "de58fdb0a6f1f67ca6deaf5b723462ef8cfc1cc9948b88237658dfb69a10f254",
+    "game/story/rota_startup/st_02_reuniao_ciclo.rpy": "d4b25e684324d3d55c3b1cb06506ee6fbbbcf38facc7bbf41bf0ae5ca97a0fba",
+    "game/logic/interiores_exploracao.rpy": "5e47c37e9db9dcf015ff517fd660cf15e1c0866720a2c495904ac7190cb601c3",
+    "game/story/rota_corporativo/co_07_cafe.rpy": "d91051ea33a68fcbef123d34d7aa0a5f8e11f451a4557f69102e80c7df60d362",
+    "game/story/rota_startup/st_13_arquitetura.rpy": "77c51adb869b109c998003c122e21fe96191a3fed41e101bd0a145371385906e",
+    "game/logic/cenarios_novos.rpy": "46fd6caa54648160a6d6ed2d8a830706e0aa0869fc02e8922eaf3a0af7a42bca",
+    "game/story/rota_corporativo/co_04_preparacao.rpy": "b87071d551409604def6807d2ba56dff9a5567bdd09ac312bb8161a5d023dd23",
+    "game/story/act5_implementacao/scene_20_deploy_final.rpy": "5a6b0fe86c1fc92dd1e05e66a8b9210d8848fced9b4cab9c182a6508cdc12a6a",
+    "game/story/rota_startup/st_01_chegada.rpy": "8500b0c7f3334edd7ff54cc8af3921676e8f73423228b4ad1ce59850d26408bd",
+    "game/story/rota_corporativo/co_06_avaliacao.rpy": "30aa037f471fcc368eb3fed0746eb5ae8cb49cd047dc112b0a0e94a4f469512c",
+    "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy": "1231abc2083314934aee009278010313eb069cdd9394c4add91d3fdf94b36ba8",
+    "game/scripts/mechanics/mundo_rotina.rpy": "69dff34f166360ed3599ea1f6ab10ab047fd2ac22d86f81b14b1128e80b75519",
+    "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy": "4462c8c5f38ad3b42572bb6e91852745d36ae92c0a29ee9a85f3752699588d59",
+    "game/data/cenarios_novos.rpy": "cfd5d14fc86967a1da6eeee27f954fa76b06abcb8db30473888b789506e962be",
+    "game/logic/intermissao.rpy": "f353e0e6402e69413a4e6ed645228a60c65d40b4a0e77a28e02cf25261097c5d",
+    "game/story/rota_startup/st_18_lancamento.rpy": "f00b72b0b1a98e672d7a3f433b2d6dad7a64efe6fcfaeb73786abe27f03348e4",
+    "game/story/rota_corporativo/co_16_codificacao.rpy": "f5d0ca7eab2875f68d5d598fac417bf461eacd8d0aec038fa4052eb49877f730",
+    "game/story/intermissoes/startup/s04.rpy": "1d159d8555ba4227cc743c79a882ee3a6eb5534b90e02a66b0dbe1a117b9e84a",
+    "game/logic/favores_mundo.rpy": "6bacb9e51c73b32b53da2347bd7337e34e7c101c8ff787f7360655ffef8c030c",
+    "game/story/intermissoes/saude/s06.rpy": "027afc0eb424642599338d38fcbe318a93131bc7e9d876ad1e3ce79d29b366e0",
+    "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy": "9b9343a5584ab927bb8073715d3cbd85f4f0b5fb7390490aa6bd186bc065a35c",
+    "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy": "4dc08081ea0cc69cefca0c74249540459ba889eb4e8a66d4730dafb89ffde305",
+    "game/story/rota_corporativo/co_05_entrevista.rpy": "21397f64acad5c8de46c4749018aae01184018d56a7845a6bd64ff88fb026f8c",
+    "game/story/rota_startup/st_07_social.rpy": "5a362b1322d6ab34e5fe3195e67d477ab7941db8ecb4970ad0c0afdf92724f32",
+    "game/logic/mundo_rotina.rpy": "1e1abd9d03684673d88300a9d17e9672eb61dd48cf4edb23b6b66c6088e690be",
+    "game/story/favores/06_cineclube.rpy": "0f44d106009a5bb0e90eee47d1ddd75f64f8fe582e42827b4eee56c195bc0606"
+  },
+  "items": [
+    {
+      "id": "escritorio-compartilhado",
+      "file": "game/images/bg/escritorio_interior_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_tarde.png",
+      "locality": "Polo Saúde / Torre Compasso",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/escritorio_interior_tarde.png",
+        "game/images/bg/compasso_escritorio_manha.png",
+        "game/images/bg/escritorio_interior_manha.png",
+        "game/images/bg/escritorio_interior_noite.png",
+        "game/images/bg/escritorio_interior_vazio.png",
+        "game/images/bg/escritorio_interior_festa.png",
+        "game/images/bg/compasso_escritorio_tarde.png",
+        "game/images/bg/compasso_escritorio_noite.png",
+        "game/images/bg/compasso_escritorio_festa.png",
+        "game/images/cgs/s1.png",
+        "game/images/cgs/c1.png",
+        "game/images/cgs/c3.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+          "line": 14,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+          "line": 26,
+          "text": "$ cg_mostrar(\"s1\")"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+          "line": 35,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+          "line": 12,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+          "line": 93,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+          "line": 8,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+          "line": 107,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+          "line": 225,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+          "line": 6,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+          "line": 236,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 9,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 115,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 214,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 6,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 73,
+          "text": "scene bg escritorio_interior_festa"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 131,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 5,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 157,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 178,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+          "line": 8,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+          "line": 81,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+          "line": 3,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+          "line": 151,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 4,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 121,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 170,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 9,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 195,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 248,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 6,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 101,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 147,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 213,
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 8,
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s04.rpy",
+          "line": 14,
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 5,
+          "text": "label co_01_chegada:"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 32,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 67,
+          "text": "if not cg_mostrar(\"c1\"):"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+          "line": 11,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+          "line": 12,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+          "line": 141,
+          "text": "scene bg compasso_escritorio_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_09_historias.rpy",
+          "line": 11,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_09_historias.rpy",
+          "line": 128,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+          "line": 87,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+          "line": 12,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+          "line": 161,
+          "text": "scene bg compasso_escritorio_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+          "line": 148,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 11,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 51,
+          "text": "scene bg compasso_escritorio_festa"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 152,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 169,
+          "text": "scene bg compasso_escritorio_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 11,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 123,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 207,
+          "text": "scene bg compasso_escritorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+          "line": 12,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+          "line": 240,
+          "text": "scene bg compasso_escritorio_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 14,
+          "text": "scene bg compasso_escritorio_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 16,
+          "text": "$ cg_mostrar(\"c3\")"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 46,
+          "text": "scene bg compasso_escritorio_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/rota_corporativo.rpy",
+          "line": 10,
+          "text": "call co_01_chegada from _co_01_chegada"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 26,
+          "text": "if not any(a.startswith(\"compasso_escritorio_\") for a in atributos):"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 50,
+          "text": "image bg escritorio_interior_festa = bg_cobrir(\"images/bg/escritorio_interior_festa.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 51,
+          "text": "image bg escritorio_interior_manha = bg_cobrir(\"images/bg/escritorio_interior_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 52,
+          "text": "image bg escritorio_interior_tarde = bg_cobrir(\"images/bg/escritorio_interior_tarde.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 53,
+          "text": "image bg escritorio_interior_noite = bg_cobrir(\"images/bg/escritorio_interior_noite.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 54,
+          "text": "image bg escritorio_interior_vazio = bg_cobrir(\"images/bg/escritorio_interior_vazio.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 1,
+          "text": "image bg compasso_escritorio_manha = bg_cobrir(\"images/bg/compasso_escritorio_manha.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 2,
+          "text": "image bg compasso_escritorio_tarde = bg_cobrir(\"images/bg/compasso_escritorio_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 3,
+          "text": "image bg compasso_escritorio_noite = bg_cobrir(\"images/bg/compasso_escritorio_noite.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 4,
+          "text": "image bg compasso_escritorio_festa = bg_cobrir(\"images/bg/compasso_escritorio_festa.png\")"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 18,
+          "text": "\"s1\": {\"momento\": \"scene_2_escritorio\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 24,
+          "text": "\"c1\": {\"momento\": \"co_01_chegada\", \"monitor\": (960, 176, 540, 360, 1672, 941),"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 27,
+          "text": "\"c3\": {\"momento\": \"co_18_implantacao_avaliacao\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 68,
+          "text": "image cg_s1 = cg_cobrir(CGS[\"s1\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 75,
+          "text": "image cg_c3 = cg_cobrir(CGS[\"c3\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 84,
+          "text": "image cg_c1 = cg_composta(\"c1\")"
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 25,
+          "text": "\"bg\": \"compasso_escritorio_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 26,
+          "text": "\"bg_semana\": {8: \"compasso_escritorio_noite\"}, \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 20,
+          "text": "\"bg\": \"escritorio_interior_tarde\", \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 137,
+          "text": "\"elevador\": {\"nome\": _(\"Elevador\"), \"fundo\": \"escritorio_interior_vazio\","
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios.json",
+        "docs/arte/producao-cenarios-2026-11-12/escritorios.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-localidades.md",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "S1/C1/C3 integradas e capturadas; C1 já tem overlay SGC no novo monitor. Restam aceite final, todas as falas e conteúdo contextual por etapa; QA parcial em integracao-localidades.md. Feedback posterior: A festa está sem pessoas e sem conteúdo nas telas. Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs.",
+      "owner": "ctx_c50e343fe49c; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "fachada-compartilhada",
+      "file": "game/images/bg/empresa_exterior_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/empresa_exterior_manha.png",
+      "locality": "Polo / Torre Vértice",
+      "decision": "substituir",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/torre_vertice_exterior_manha.png",
+        "game/images/bg/empresa_exterior_manha.png",
+        "game/images/bg/torre_vertice_exterior_tarde.png",
+        "game/images/bg/torre_vertice_exterior_noite.png",
+        "game/images/bg/empresa_exterior_tarde.png",
+        "game/images/bg/empresa_exterior_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 2,
+          "text": "$ renpy.dynamic(\"cn_fachada\", \"cn_chave\", \"cn_nome\")"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 3,
+          "text": "$ cn_fachada = cenario_fachada(lugar)"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 5,
+          "text": "if cn_fachada and (forcar or cn_chave not in cenarios_fachadas_vistas):"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 6,
+          "text": "if not renpy.loadable(cn_fachada):"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 7,
+          "text": "$ renpy.error(\"Fachada ainda não entregue: \" + cn_fachada)"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 8,
+          "text": "scene expression cenario_cobrir(cn_fachada)"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 146,
+          "text": "base = {\"predio_projeto\": \"empresa_exterior\", \"instituto\": \"fachada_instituto\","
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 147,
+          "text": "\"torre_vertice\": \"torre_vertice_exterior\", \"casarao\": \"casarao_exterior\"}.get(lugar)"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 46,
+          "text": "image bg empresa_exterior_manha = bg_cobrir(\"images/bg/empresa_exterior_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 47,
+          "text": "image bg empresa_exterior_noite = bg_cobrir(\"images/bg/empresa_exterior_noite.png\")"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 28,
+          "text": "\"bg\": \"empresa_exterior_manha\", \"abre\": 1, \"acoes\": [\"descansar\"], \"icone\": \"descansando\"},"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/fachadas.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Primeira onda tem amostras; repetir continuidade mapa→fachada→andar no checkout final, sem generalizar QA anterior.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "saude-validacao",
+      "file": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+      "before": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+      "locality": "Instituto: validação, recepção e atendimento",
+      "decision": "manter",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/evolucao/interiores/saude_recepcao_dia.png",
+        "game/images/evolucao/interiores/saude_recepcao_noite.png",
+        "game/images/evolucao/interiores/saude_atendimento_dia.png",
+        "game/images/evolucao/interiores/saude_atendimento_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+          "line": 7,
+          "text": "scene bg escritorio_medica"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 50,
+          "text": "scene bg escritorio_medica"
+        },
+        {
+          "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+          "line": 91,
+          "text": "$ cenario_exibir(\"saude_recepcao\")"
+        },
+        {
+          "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+          "line": 105,
+          "text": "$ cenario_exibir(\"saude_recepcao\")"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 44,
+          "text": "return clinica_profissional if store.cenario_local_ativo in (\"saude_recepcao\", \"saude_atendimento\") else padrao"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 47,
+          "text": "return recepcao_balcao if store.cenario_local_ativo == \"saude_recepcao\" else left_zoom"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 155,
+          "text": "return \"saude_recepcao\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 157,
+          "text": "return \"saude_atendimento\""
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 23,
+          "text": "image bg escritorio_medica = bg_cobrir(\"images/evolucao/interiores/saude_consultorio_dia.png\", largura=1672, altura=941)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 38,
+          "text": "for _cn_local in (\"biblioteca\", \"laboratorio\", \"saude_recepcao\", \"saude_atendimento\"):"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 30,
+          "text": "\"bg\": \"escritorio_medica\", \"bg_noite\": \"saude_consultorio_noite\", \"abre\": 2, \"acoes\": [\"observar\"], \"icone\": \"atendendo\"},"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-ambientes.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Preservar validação/S6; revalidar restauração, privacidade e oclusão dos sprites após integração final, sem acesso clínico às outras rotas.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "cozinha-republica",
+      "file": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+      "locality": "República: duas câmeras da mesma cozinha",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/republica_cozinha_tarde.png",
+        "game/images/favores/bg/republica_cozinha_noite.png",
+        "game/images/bg/cozinha_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 57,
+          "text": "scene bg cozinha_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "line": 21,
+          "text": "scene bg cozinha_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+          "line": 59,
+          "text": "scene bg cozinha_noite"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 317,
+          "text": "\"favor_republica_cozinha\": ["
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 32,
+          "text": "image bg cozinha_noite = bg_cobrir(\"images/bg/cozinha_noite.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 28,
+          "text": "image bg favor_republica_cozinha = bg_cobrir(\"images/favores/bg/republica_cozinha_tarde.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 71,
+          "text": "image bg favor_republica_cozinha_noite = bg_cobrir(\"images/favores/bg/republica_cozinha_noite.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 104,
+          "text": "\"favor_republica_cozinha\": {\"nome\": _(\"República · cozinha coletiva\"), \"lugar\": \"republica\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 154,
+          "text": "\"favor_praca\": \"favor_praca_tarde\", \"favor_republica_cozinha\": \"favor_republica_cozinha\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 182,
+          "text": "\"jantar\": {\"preparar\": \"favor_republica_cozinha\", \"retorno\": \"favor_republica_cozinha\", \"continuidade\": \"favor_republica_cozinha\"},"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Alias noturno amplo ainda usa tarde com matriz no snapshot; ligar noite real, conferir panela/bilhete/tigela e mesa extensível, sem comida fixa nem corredor bloqueado. Feedback posterior: A cozinha da República ainda parece vazia. Rever sinais de uso e composição; conservar identidade da mesma residência e estados de objetos.",
+      "owner": "ctx_5f233e1f0587; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "cinema-aceso",
+      "file": "game/images/favores/bg/cine_sala_acesa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+      "locality": "Cineclube: auditório aceso",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/cine_sala_acesa.png",
+        "game/images/favores/bg/cine_sala_escura.png",
+        "game/images/favores/bg/cine_sala_projecao.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/favores/06_cineclube.rpy",
+          "line": 1,
+          "text": "label favor_historia_cineclube(etapa=\"preparar\"):"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 193,
+          "text": "if poi_id == \"favor_cine_sala\":"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 194,
+          "text": "return (\"favor_cine_sala_acesa\" if _favor_etapa_aberta(\"cineclube\", (\"evento\",), semana)"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 195,
+          "text": "else \"favor_cine_sala_escura\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 11,
+          "text": "image bg favor_cine_sala_acesa = bg_cobrir(\"images/favores/bg/cine_sala_acesa.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 12,
+          "text": "image bg favor_cine_sala_escura = bg_cobrir(\"images/favores/bg/cine_sala_escura.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 56,
+          "text": "image bg favor_cine_sala_acesa_noite = bg_cobrir(\"images/favores/bg/cine_sala_acesa.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 57,
+          "text": "image bg favor_cine_sala_escura_noite = bg_cobrir(\"images/favores/bg/cine_sala_escura.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 118,
+          "text": "\"favor_cine_sala\": {\"nome\": _(\"Cineclube · sala de projeção\"), \"lugar\": \"cineclube\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 158,
+          "text": "\"favor_cine_sala\": \"favor_cine_sala_escura\", \"favor_cine_cabine\": \"favor_cine_sala_escura\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 183,
+          "text": "\"cineclube\": {\"preparar\": \"favor_cine_foyer\", \"evento\": \"favor_cine_sala\", \"retorno\": \"favor_cine_foyer\", \"continuidade\": \"favor_cine_cabine\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 245,
+          "text": "\"favor_cine_foyer\": [(\"favor_cine_sala\", (770, 230, 420, 370), _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 246,
+          "text": "\"favor_cine_sala\": [(\"favor_cine_foyer\", _FAV_ATALHO_A, _(\"Foyer\")),"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 248,
+          "text": "\"favor_cine_cabine\": [(\"favor_cine_sala\", _FAV_ATALHO_A, _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/scripts/mechanics/cinema_projecao.rpy",
+          "line": 3,
+          "text": "image bg favor_cine_sala_projecao = bg_cobrir(\"images/favores/bg/cine_sala_projecao.png\")"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Selecionar acesa antes/depois; retirar tint noturno externo de sala sem janela, rever presença/poses; roda não é fileira de cinema. Amostra cinema2/cine_quadro_portao_maior.png: coordenador aprovou encaixe dentro da moldura, sem aceite global; texto de abertura no fluxo alternativo encaminhado para correção. Maré de Estrelas será sessão opcional em revisita/outro dia, não abertura antes da missão; preservar Portão/Quando a rua acorda e aguardar entrega final dos três quadros. Feedback posterior: O cinema precisa de variante com público. Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos.",
+      "owner": "ctx_c50e343fe49c; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "cinema-escuro",
+      "file": "game/images/favores/bg/cine_sala_escura.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png",
+      "locality": "Cineclube: blackout e projeção",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/cine_sala_acesa.png",
+        "game/images/favores/bg/cine_sala_escura.png",
+        "game/images/favores/bg/cine_sala_projecao.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/favores/06_cineclube.rpy",
+          "line": 9,
+          "text": "call screen favor_folha(_(\"Quando a rua acorda\"), [(_(\"Quatro quadros da cópia recebida\"), _(\"Portão levantando. Mãos estendendo uma toalha. Banca de frutas. Ônibus vazio virando a esquina.\")), (_(\"Fim da cópia\"), _(\"A projeção escurece depois do ônibus. Duração: 12 minutos.\"))], origem=_(\"Filme ficcional do cineclube · leitura sem espera real\"), imagem=favor_historia_asset(\"cine_quadros_filme\", \"artefatos\"))"
+        },
+        {
+          "path": "game/story/favores/06_cineclube.rpy",
+          "line": 41,
+          "text": "call screen favor_folha(_(\"Sessão de 12 minutos\"), [(_(\"Último quadro\"), _(\"O ônibus vazio vira a esquina. A imagem escurece, entram os créditos.\"))], origem=_(\"Quando a rua acorda · montagem de Rita\"), imagem=favor_historia_asset(\"cine_quadros_filme\", \"artefatos\"))"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 193,
+          "text": "if poi_id == \"favor_cine_sala\":"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 194,
+          "text": "return (\"favor_cine_sala_acesa\" if _favor_etapa_aberta(\"cineclube\", (\"evento\",), semana)"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 195,
+          "text": "else \"favor_cine_sala_escura\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 11,
+          "text": "image bg favor_cine_sala_acesa = bg_cobrir(\"images/favores/bg/cine_sala_acesa.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 12,
+          "text": "image bg favor_cine_sala_escura = bg_cobrir(\"images/favores/bg/cine_sala_escura.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 56,
+          "text": "image bg favor_cine_sala_acesa_noite = bg_cobrir(\"images/favores/bg/cine_sala_acesa.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 57,
+          "text": "image bg favor_cine_sala_escura_noite = bg_cobrir(\"images/favores/bg/cine_sala_escura.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 118,
+          "text": "\"favor_cine_sala\": {\"nome\": _(\"Cineclube · sala de projeção\"), \"lugar\": \"cineclube\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 120,
+          "text": "\"favor_cine_cabine\": {\"nome\": _(\"Cineclube · cabine de projeção\"), \"lugar\": \"cineclube\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 158,
+          "text": "\"favor_cine_sala\": \"favor_cine_sala_escura\", \"favor_cine_cabine\": \"favor_cine_sala_escura\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 183,
+          "text": "\"cineclube\": {\"preparar\": \"favor_cine_foyer\", \"evento\": \"favor_cine_sala\", \"retorno\": \"favor_cine_foyer\", \"continuidade\": \"favor_cine_cabine\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 245,
+          "text": "\"favor_cine_foyer\": [(\"favor_cine_sala\", (770, 230, 420, 370), _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 246,
+          "text": "\"favor_cine_sala\": [(\"favor_cine_foyer\", _FAV_ATALHO_A, _(\"Foyer\")),"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 247,
+          "text": "(\"favor_cine_cabine\", _FAV_ATALHO_B, _(\"Cabine de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 248,
+          "text": "\"favor_cine_cabine\": [(\"favor_cine_sala\", _FAV_ATALHO_A, _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 304,
+          "text": "\"cine_quadros_filme\": (\"artefatos\", [\"cine_quadro_portao\", \"cine_quadro_toalha\", \"cine_quadro_frutas\", \"cine_quadro_onibus\"]),"
+        },
+        {
+          "path": "game/scripts/mechanics/cinema_projecao.rpy",
+          "line": 3,
+          "text": "image bg favor_cine_sala_projecao = bg_cobrir(\"images/favores/bg/cine_sala_projecao.png\")"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Ligar base projeção ao filme autorizado portão→toalha→frutas→ônibus, encaixar quadrilátero/letterbox e trocar luz no fim; cabine ainda usa auditório, não existe câmera própria entregue. Amostra cinema2/cine_quadro_portao_maior.png: coordenador aprovou encaixe dentro da moldura, sem aceite global; texto de abertura no fluxo alternativo encaminhado para correção. Maré de Estrelas será sessão opcional em revisita/outro dia, não abertura antes da missão; preservar Portão/Quando a rua acorda e aguardar entrega final dos três quadros. Feedback posterior: O cinema precisa de variante com público. Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos.",
+      "owner": "ctx_c50e343fe49c; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "festa-legado",
+      "file": "game/images/bg/escritorio_festa.png",
+      "before": "game/images/bg/escritorio_festa.png",
+      "locality": "Acervo: escritório de festa antigo",
+      "decision": "legado",
+      "status": "legado triado",
+      "deliveries": [],
+      "consumers": [],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Sem consumidor exato encontrado; conservar acervo, reabrir somente se uso aparecer. Festa ativa tratada em ficha separada.",
+      "owner": "Coordenação: manter acervo"
+    },
+    {
+      "id": "transito-legado",
+      "file": "game/images/bg/transito_dia.png",
+      "before": "game/images/bg/transito_dia.png",
+      "locality": "Acervo: trânsito dia antigo",
+      "decision": "legado",
+      "status": "legado triado",
+      "deliveries": [],
+      "consumers": [],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Sem consumidor exato encontrado; não apagar nem confundir com manhã/tarde/noite ativos.",
+      "owner": "Coordenação: manter acervo"
+    },
+    {
+      "id": "festa-ativa",
+      "file": "game/images/bg/escritorio_interior_festa.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/escritorios-originais/escritorio_interior_festa.png",
+      "locality": "Festa Polo / celebração Compasso",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/escritorio_interior_festa.png",
+        "game/images/bg/compasso_escritorio_festa.png",
+        "game/images/cgs/s4.png",
+        "game/images/cgs/c2.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 73,
+          "text": "scene bg escritorio_interior_festa"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 83,
+          "text": "$ cg_mostrar(\"s4\")"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 51,
+          "text": "scene bg compasso_escritorio_festa"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 53,
+          "text": "$ cg_mostrar(\"c2\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 50,
+          "text": "image bg escritorio_interior_festa = bg_cobrir(\"images/bg/escritorio_interior_festa.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 4,
+          "text": "image bg compasso_escritorio_festa = bg_cobrir(\"images/bg/compasso_escritorio_festa.png\")"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 19,
+          "text": "\"s4\": {\"momento\": \"scene_15_aniversario_surpresa\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 26,
+          "text": "\"c2\": {\"momento\": \"co_14_comemoracao\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 69,
+          "text": "image cg_s4 = cg_cobrir(CGS[\"s4\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 74,
+          "text": "image cg_c2 = cg_cobrir(CGS[\"c2\"][\"arquivo\"])"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios.json",
+        "docs/arte/producao-cenarios-2026-11-12/escritorios.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-localidades.md",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "S4/C2 integradas e capturadas. Aniversário Saúde e 25 anos Compasso preservados; captura não certifica toda a campanha nem solução do chamado. Feedback posterior: A festa está sem pessoas e sem conteúdo nas telas. Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs.",
+      "owner": "ctx_c50e343fe49c; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "transito-ativo",
+      "file": "game/images/bg/transito_manha.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transito/transito_manha.png",
+      "locality": "Via urbana: trânsito ativo",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/transito_manha.png",
+        "game/images/bg/transito_tarde.png",
+        "game/images/bg/transito_noite.png",
+        "game/images/bg/aterro_parque_dia.png",
+        "game/images/bg/aterro_parque_tarde.png",
+        "game/images/bg/aterro_parque_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 8,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+          "line": 25,
+          "text": "scene bg transito_manha"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+          "line": 10,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+          "line": 8,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 128,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 37,
+          "text": "scene bg transito_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "line": 10,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+          "line": 11,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+          "line": 11,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 7,
+          "text": "scene bg transito_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+          "line": 7,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+          "line": 9,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+          "line": 10,
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 140,
+          "text": "scene bg transito_manha"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 34,
+          "text": "image bg transito_manha = bg_cobrir(\"images/bg/transito_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 35,
+          "text": "image bg transito_tarde = bg_cobrir(\"images/bg/transito_tarde.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 36,
+          "text": "image bg transito_noite = bg_cobrir(\"images/bg/transito_noite.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 66,
+          "text": "image bg aterro_parque_dia = bg_cobrir(\"images/bg/aterro_parque_dia.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 67,
+          "text": "image bg aterro_parque_tarde = bg_cobrir(\"images/bg/aterro_parque_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 68,
+          "text": "image bg aterro_parque_noite = bg_cobrir(\"images/bg/aterro_parque_noite.png\")"
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 48,
+          "text": "\"bg\": \"aterro_parque_dia\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 129,
+          "text": "\"onibus\": {\"nome\": _(\"Ônibus\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 131,
+          "text": "\"metro\": {\"nome\": _(\"Metrô\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 133,
+          "text": "\"calcada\": {\"nome\": _(\"A pé\"), \"fundo\": \"transito_tarde\","
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/aterro-parque.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md",
+        "docs/arte/producao-cenarios-2026-11-12/transito.json"
+      ],
+      "pending": "Trânsito ativo refinado e família própria Aterro dia/tarde/noite entregue para POI existente. Remapeamento, exceção semanal antiga, corte e horários precisam de QA; Aterro é parque, não abrigo nem nova missão, manhã não produzida sem consumidor confirmado. Feedback posterior: O letreiro do ônibus está ilegível. Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue.",
+      "owner": "ctx_9a56a628d0ef; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "coworking-telas",
+      "file": "game/images/bg/startup_coworking_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-coworking-telas/startup_coworking_tarde.png",
+      "locality": "Casarão: coworking GranaGo",
+      "decision": "manter",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/startup_coworking_manha.png",
+        "game/images/bg/startup_coworking_tarde.png",
+        "game/images/bg/startup_coworking_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/intermissoes/startup/s01.rpy",
+          "line": 11,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s02.rpy",
+          "line": 8,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s03.rpy",
+          "line": 8,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s04.rpy",
+          "line": 8,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 18,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 108,
+          "text": "show expression \"images/artifacts/st_painel_metricas.png\" as st_painel at artefato_tela"
+        },
+        {
+          "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+          "line": 42,
+          "text": "show expression \"images/artifacts/st_quadro_kanban.png\" as st_kanban at artefato_tela"
+        },
+        {
+          "path": "game/story/rota_startup/st_04_preparacao.rpy",
+          "line": 9,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_06_classificacao.rpy",
+          "line": 10,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_06_classificacao.rpy",
+          "line": 132,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_09_historias.rpy",
+          "line": 10,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_11_inspecao.rpy",
+          "line": 12,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_11_inspecao.rpy",
+          "line": 168,
+          "text": "scene bg startup_coworking_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+          "line": 11,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+          "line": 149,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 28,
+          "text": "show expression \"images/artifacts/st_quadro_kanban.png\" as st_kanban at artefato_tela"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 148,
+          "text": "show expression \"images/artifacts/st_painel_metricas.png\" as st_painel at artefato_tela"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 214,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 11,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 109,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 238,
+          "text": "scene bg startup_coworking_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 11,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 188,
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 227,
+          "text": "scene bg startup_coworking_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 11,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 94,
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 100,
+          "text": "show expression \"images/artifacts/st_painel_metricas.png\" as tela_painel at artefato_tela"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 56,
+          "text": "image bg startup_coworking_manha = bg_cobrir(\"images/bg/startup_coworking_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 57,
+          "text": "image bg startup_coworking_tarde = bg_cobrir(\"images/bg/startup_coworking_tarde.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 58,
+          "text": "image bg startup_coworking_noite = bg_cobrir(\"images/bg/startup_coworking_noite.png\")"
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 18,
+          "text": "{\"id\": \"mesa\", \"nome\": _(\"Mesa da equipe\"), \"lugar\": \"casarao\", \"sub\": _(\"2º andar · mesa da equipe\"), \"bg\": \"startup_coworking_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 19,
+          "text": "\"bg_semana\": {6: \"startup_coworking_noite\"}, \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 139,
+          "text": "\"escada\": {\"nome\": _(\"Escada do casarão\"), \"fundo\": \"startup_coworking_tarde\","
+        },
+        {
+          "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+          "line": 118,
+          "text": "\"coworking\": (\"startup_coworking_manha\", \"startup_coworking_tarde\", \"startup_coworking_noite\"),"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/coworking-telas.json"
+      ],
+      "pending": "Três bases sem dashboards entregues; quad inclinado preservado e artefato legível na UI conforme decisão do integrador. Camadas por etapa, seleção diurna até15h e estado 1.0/quarta seguem com ctx_23a0fb0ed56e; QA pendente. U1/U5 inspecionadas pelo produtor, mantidas sem edição. Feedback posterior: As telas do coworking estão vazias. Rever conteúdo visível nas telas por etapa; consulta em UI não encerra este feedback espacial.",
+      "owner": "ctx_9a56a628d0ef; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "reuniao-compartilhada",
+      "file": "game/images/bg/sala_reunioes_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/sala_reunioes_tarde.png",
+      "locality": "Polo / Casarão / Torre equipe / CAB",
+      "decision": "manter",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/casarao_reuniao_dia.png",
+        "game/images/bg/torre_reuniao_dia.png",
+        "game/images/bg/torre_cab_dia.png",
+        "game/images/bg/torre_cab_noite.png",
+        "game/images/cgs/u2.png",
+        "game/images/bg/sala_reunioes_tarde.png",
+        "game/images/bg/sala_reunioes_manha.png",
+        "game/images/bg/sala_reunioes_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+          "line": 4,
+          "text": "scene bg sala_reunioes_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s01.rpy",
+          "line": 24,
+          "text": "label im_saude_s1_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s02.rpy",
+          "line": 55,
+          "text": "label im_saude_s2_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s03.rpy",
+          "line": 52,
+          "text": "label im_saude_s3_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s04.rpy",
+          "line": 80,
+          "text": "label im_saude_s4_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s05.rpy",
+          "line": 77,
+          "text": "label im_saude_s5_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s06.rpy",
+          "line": 24,
+          "text": "label im_saude_s6_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s07.rpy",
+          "line": 87,
+          "text": "label im_saude_s7_estudar_sala_reunioes:"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+          "line": 11,
+          "text": "scene bg torre_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_05_entrevista.rpy",
+          "line": 11,
+          "text": "scene bg torre_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+          "line": 12,
+          "text": "scene bg torre_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 12,
+          "text": "scene bg torre_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+          "line": 7,
+          "text": "scene bg casarao_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_startup/st_05_entrevista.rpy",
+          "line": 9,
+          "text": "scene bg casarao_reuniao_dia"
+        },
+        {
+          "path": "game/story/rota_startup/st_05_entrevista.rpy",
+          "line": 67,
+          "text": "$ cg_mostrar(\"u2\")"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 11,
+          "text": "scene bg casarao_reuniao_dia"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 38,
+          "text": "image bg sala_reunioes_manha = bg_cobrir(\"images/bg/sala_reunioes_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 39,
+          "text": "image bg sala_reunioes_tarde = bg_cobrir(\"images/bg/sala_reunioes_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 5,
+          "text": "image bg casarao_reuniao_dia = bg_cobrir(\"images/bg/casarao_reuniao_dia.png\", largura=1672, altura=941)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 6,
+          "text": "image bg torre_reuniao_dia = bg_cobrir(\"images/bg/torre_reuniao_dia.png\", largura=1672, altura=941)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 7,
+          "text": "image bg torre_cab_dia = bg_cobrir(\"images/bg/torre_cab_dia.png\", largura=1672, altura=941)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 8,
+          "text": "image bg torre_cab_noite = bg_cobrir(\"images/bg/torre_cab_noite.png\", largura=1672, altura=941)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 65,
+          "text": "image bg sala_reunioes_noite = bg_cobrir(\"images/bg/sala_reunioes_noite.png\")"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 22,
+          "text": "\"u2\": {\"momento\": \"st_05_entrevista\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 72,
+          "text": "image cg_u2 = cg_cobrir(CGS[\"u2\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 40,
+          "text": "\"bg\": \"torre_cab_dia\", \"bg_noite\": \"torre_cab_noite\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 21,
+          "text": "{\"id\": \"sala_reunioes\", \"nome\": _(\"Sala de reuniões\"), \"lugar\": \"predio_projeto\", \"sub\": _(\"3º piso · sala de reuniões (térreo = piso 1)\"),"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 22,
+          "text": "\"bg\": \"sala_reunioes_tarde\", \"abre\": 1, \"acoes\": [\"estudar\"], \"icone\": \"reuniao\"},"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 41,
+          "text": "\"sala_reunioes\": [\"developer_management\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 49,
+          "text": "\"sala_reunioes\": [\"developer_management\", \"developer_project\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 59,
+          "text": "\"sala_reunioes\": [\"developer_requirements\", \"developer_management\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 68,
+          "text": "\"sala_reunioes\": [\"developer_management\", \"developer_project\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 78,
+          "text": "\"sala_reunioes\": [\"developer_management\", \"developer_requirements\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 89,
+          "text": "\"sala_reunioes\": [\"developer_project\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 101,
+          "text": "\"sala_reunioes\": [\"developer_management\", \"developer_project\"],"
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 113,
+          "text": "\"sala_reunioes\": [\"developer_project\", \"developer_quality\"],"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-localidades.md",
+        "docs/arte/producao-cenarios-2026-11-12/polo-refinos.json",
+        "docs/arte/producao-cenarios-2026-11-12/reunioes.json"
+      ],
+      "pending": "U2 integrada e capturada; celular de costas preservado. Caixa ampliada cobre parte das mãos/objetos inferiores. Pauta contextual, poses sentadas, reflexos e máscaras não ficam certificados por esse teste.",
+      "owner": "Camadas ctx_23a0fb0ed56e; integração/QA ctx_025ed6959295; coordenação no aceite"
+    },
+    {
+      "id": "cafe-compartilhado",
+      "file": "game/images/bg/empresa_cafe_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/polo-refinos-originais/empresa_cafe_tarde.png",
+      "locality": "Copa Polo / esquina / Casarão térreo / Torre térreo e copa",
+      "decision": "manter",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/cafe_esquina_manha.png",
+        "game/images/bg/cafe_esquina_tarde.png",
+        "game/images/bg/cafe_esquina_noite.png",
+        "game/images/bg/cafe_esquina_chuva.png",
+        "game/images/bg/cafe_casarao_tarde.png",
+        "game/images/bg/cafe_casarao_dia.png",
+        "game/images/bg/cafe_casarao_noite.png",
+        "game/images/bg/cafe_torre_terreo_dia.png",
+        "game/images/bg/cafe_torre_terreo_noite.png",
+        "game/images/bg/copa_torre_tarde.png",
+        "game/images/cgs/j2_cafe.png",
+        "game/images/cgs/j2_cafe_noite.png",
+        "game/images/bg/cafe_esquina_chuva_noite.png",
+        "game/images/bg/empresa_cafe_tarde.png",
+        "game/images/bg/empresa_cafe_manha.png",
+        "game/images/bg/empresa_cafe_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+          "line": 5,
+          "text": "scene bg empresa_cafe_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 85,
+          "text": "scene bg empresa_cafe_tarde"
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 15,
+          "text": "show expression (\"bg cafe_esquina_chuva_noite\" if time_period() == \"noite\" else \"bg cafe_esquina_chuva\") as bg"
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 32,
+          "text": "$ cg_mostrar(\"j2_cafe_noite\" if time_period() == \"noite\" else \"j2_cafe\")"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_07_cafe.rpy",
+          "line": 11,
+          "text": "scene bg copa_torre_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_07_social.rpy",
+          "line": 9,
+          "text": "scene bg cafe_casarao_tarde"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 16,
+          "text": "if bg.startswith(\"cafe_esquina_\") and bg != \"cafe_esquina_chuva\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 17,
+          "text": "return \"cafe_esquina_\" + (\"noite\" if hora >= 18 or hora < 6 else \"tarde\" if hora >= 16 else \"manha\")"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 18,
+          "text": "if bg.startswith(\"cafe_casarao_\"):"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 19,
+          "text": "return \"cafe_casarao_\" + (\"noite\" if hora >= 18 or hora < 6 else \"tarde\" if hora >= 16 else \"dia\")"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 20,
+          "text": "if bg.startswith(\"cafe_torre_terreo_\"):"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 21,
+          "text": "return \"cafe_torre_terreo_\" + (\"noite\" if hora >= 18 or hora < 6 else \"dia\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 26,
+          "text": "image bg empresa_cafe_manha = bg_cobrir(\"images/bg/empresa_cafe_manha.png\")"
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 27,
+          "text": "image bg empresa_cafe_tarde = bg_cobrir(\"images/bg/empresa_cafe_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 47,
+          "text": "image bg cafe_esquina_manha = bg_cobrir(\"images/bg/cafe_esquina_manha.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 48,
+          "text": "image bg cafe_esquina_tarde = bg_cobrir(\"images/bg/cafe_esquina_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 49,
+          "text": "image bg cafe_esquina_noite = bg_cobrir(\"images/bg/cafe_esquina_noite.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 50,
+          "text": "image bg cafe_esquina_chuva = bg_cobrir(\"images/bg/cafe_esquina_chuva.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 51,
+          "text": "image bg cafe_casarao_tarde = bg_cobrir(\"images/bg/cafe_casarao_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 52,
+          "text": "image bg cafe_casarao_dia = bg_cobrir(\"images/bg/cafe_casarao_dia.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 53,
+          "text": "image bg cafe_casarao_noite = bg_cobrir(\"images/bg/cafe_casarao_noite.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 54,
+          "text": "image bg cafe_torre_terreo_dia = bg_cobrir(\"images/bg/cafe_torre_terreo_dia.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 55,
+          "text": "image bg cafe_torre_terreo_noite = bg_cobrir(\"images/bg/cafe_torre_terreo_noite.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 56,
+          "text": "image bg copa_torre_tarde = bg_cobrir(\"images/bg/copa_torre_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 64,
+          "text": "image bg empresa_cafe_noite = bg_cobrir(\"images/bg/empresa_cafe_noite.png\")"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 31,
+          "text": "\"j2_cafe\": {\"momento\": \"favor_historia_foto_joice\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 32,
+          "text": "\"j2_cafe_noite\": {\"momento\": \"favor_historia_foto_joice\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 79,
+          "text": "image cg_j2_cafe = cg_cobrir(CGS[\"j2_cafe\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 80,
+          "text": "image cg_j2_cafe_noite = cg_cobrir(CGS[\"j2_cafe_noite\"][\"arquivo\"])"
+        },
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 15,
+          "text": "\"bg\": \"cafe_casarao_dia\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 18,
+          "text": "\"bg\": \"cafe_torre_terreo_dia\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 110,
+          "text": "\"favor_cafe_esquina\": {\"nome\": _(\"Café da esquina · mesa da janela\"), \"lugar\": \"cafe_esquina\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 156,
+          "text": "\"favor_cafe_esquina\": \"cafe_esquina_tarde\", \"favor_mercado_atelie\": \"favor_mercado_atelie\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 210,
+          "text": "\"cafe\": {\"minutos\": 45, \"poi\": \"favor_cafe_esquina\", \"duracao\": 45, \"local\": \"cafe\", \"sufixo\": _(\" (no café, se chover)\")},"
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 31,
+          "text": "\"bg\": \"cafe_torre_terreo_dia\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 24,
+          "text": "\"bg\": \"empresa_cafe_tarde\", \"abre\": 1, \"acoes\": [\"descansar\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 22,
+          "text": "{\"id\": \"cafe\", \"nome\": _(\"Café da esquina\"), \"lugar\": \"cafe_esquina\", \"sub\": _(\"térreo, na esquina\"), \"bg\": \"cafe_esquina_tarde\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 23,
+          "text": "{\"id\": \"joice_cafe\", \"nome\": _(\"Mesa de Joice no café\"), \"lugar\": \"cafe_esquina\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 24,
+          "text": "\"sub\": _(\"mesa da janela · encontro combinado\"), \"bg\": \"cafe_esquina_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 68,
+          "text": "\"cafe_esquina\": {\"nome\": _(\"Café da esquina\"), \"bairro\": \"botafogo\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 122,
+          "text": "(\"cafe_esquina\", \"casarao\"): (0, \"escada\"),"
+        },
+        {
+          "path": "game/scripts/mechanics/cinema_projecao.rpy",
+          "line": 4,
+          "text": "image bg cafe_esquina_chuva_noite = bg_cobrir(\"images/bg/cafe_esquina_chuva_noite.png\")"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/cafes.json",
+        "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-localidades.md",
+        "docs/arte/producao-cenarios-2026-11-12/polo-refinos.json"
+      ],
+      "pending": "J2 dia/noite integrada, seletor sem matriz e restauração de fundo documentados. Caixa ampliada cobre parte das mãos/objetos inferiores; fotografias e composição de todos os cafés continuam sem aceite global. Feedback posterior: A copa empresa_cafe tem dois micro-ondas, quadro vazio e falta de xícaras. Rever equipamentos, quadro e xícaras; comparar com a versão entregue e validar apoios/estados.",
+      "owner": "ctx_5f233e1f0587; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    },
+    {
+      "id": "instituto-fachada",
+      "file": "game/images/bg/fachada_instituto_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/fachadas-originais/fachada_instituto_tarde.png",
+      "locality": "Instituto: entrada pública",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/fachada_instituto_tarde.png",
+        "game/images/bg/fachada_instituto_manha.png",
+        "game/images/bg/fachada_instituto_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/interiores/cidade_aberta.rpy",
+          "line": 1,
+          "text": "label cidade_visita_cidade_instituto:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 146,
+          "text": "base = {\"predio_projeto\": \"empresa_exterior\", \"instituto\": \"fachada_instituto\","
+        },
+        {
+          "path": "game/data/backgrounds.rpy",
+          "line": 21,
+          "text": "image bg fachada_instituto_tarde = bg_cobrir(\"images/bg/fachada_instituto_tarde.png\")"
+        },
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 10,
+          "text": "{\"id\": \"cidade_instituto\", \"nome\": _(\"Instituto · entrada pública\"), \"lugar\": \"instituto\","
+        },
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 12,
+          "text": "\"bg\": \"fachada_instituto_tarde\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"observando\"},"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 135,
+          "text": "\"campus\": {\"nome\": _(\"A pé pelo campus\"), \"fundo\": \"fachada_instituto_tarde\","
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/fachadas.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Confirmar continuidade dos três períodos e acessos no checkout final; fachada não concede acesso clínico. QA disponível é amostral da primeira onda.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "campus-estudo",
+      "file": "game/images/evolucao/campus/campus_mesa.png",
+      "before": "game/images/evolucao/campus/campus_mesa.png",
+      "locality": "Polo: sala de estudo térrea",
+      "decision": "manter",
+      "status": "parcial",
+      "deliveries": [],
+      "consumers": [
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 60,
+          "text": "if renpy.showing(\"bg campus_sala_dia\") or renpy.showing(\"bg campus_sala_noite\"):"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 61,
+          "text": "return campus_pessoa"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 104,
+          "text": "store.im_local = \"campus_sala\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 105,
+          "text": "im_mostrar_local({\"poi\": \"campus_sala\"})"
+        },
+        {
+          "path": "game/logic/interiores_exploracao.rpy",
+          "line": 18,
+          "text": "if getattr(store, \"im_bloco_atual\", \"principal\") in (\"terca\", \"quinta\") and sala != \"campus_sala\":"
+        },
+        {
+          "path": "game/logic/interiores_exploracao.rpy",
+          "line": 183,
+          "text": "if sala == \"campus_sala\":"
+        },
+        {
+          "path": "game/logic/interiores_exploracao.rpy",
+          "line": 189,
+          "text": "presente = (store.im_local == \"campus_sala\" and store.im_semana_atual"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 335,
+          "text": "store.im_local = \"campus_sala\""
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 678,
+          "text": "if poi[\"id\"] not in (\"campus_sala\", \"biblioteca\"):"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 714,
+          "text": "if pid == \"campus_sala\" and getattr(store, \"im_bloco_atual\", \"principal\") in (\"terca\", \"quinta\"):"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 848,
+          "text": "if acao == \"descansar\" and op[\"poi\"] == \"campus_sala\":"
+        },
+        {
+          "path": "game/logic/mundo_rotina.rpy",
+          "line": 32,
+          "text": "if op[\"poi\"] == \"campus_sala\"}"
+        },
+        {
+          "path": "game/logic/mundo_rotina.rpy",
+          "line": 35,
+          "text": "\"feita\": im_ja_feita(semana, acao, \"campus_sala\", \"campus_sala\", rota)}"
+        },
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 11,
+          "text": "\"id\": \"campus_sala\", \"nome\": _(\"Sala de estudo da faculdade\"),"
+        },
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 13,
+          "text": "\"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        },
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 19,
+          "text": "image bg campus_sala_dia = Transform(\"images/evolucao/campus/campus_mesa.png\", xysize=(1920, 1080), fit=\"cover\")"
+        },
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 20,
+          "text": "image bg campus_sala_noite = Transform(\"images/evolucao/campus/campus_noite_mesa.png\", xysize=(1920, 1080), fit=\"cover\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 177,
+          "text": "\"mostra\": {\"preparar\": \"campus_sala\", \"evento\": \"cidade_oficina\", \"retorno\": \"campus_sala\", \"continuidade\": \"cidade_oficina\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 178,
+          "text": "\"prova\": {\"preparar\": \"campus_sala\", \"evento\": \"campus_sala\", \"retorno\": \"campus_sala\", \"continuidade\": \"campus_sala\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 179,
+          "text": "\"concurso_joice\": {\"preparar\": \"favor_mercado_atelie\", \"confirmar\": \"campus_sala\", \"evento\": \"favor_mercado_salao\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 180,
+          "text": "\"relato\": \"campus_sala\", \"retorno\": \"campus_sala\", \"continuidade\": \"favor_mercado_atelie\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 185,
+          "text": "\"campus_avesso\": {\"preparar\": \"campus_sala\", \"evento\": \"campus_sala\", \"selecionar\": \"campus_sala\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 186,
+          "text": "\"retorno\": \"campus_sala\", \"continuidade\": \"campus_sala\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 187,
+          "text": "\"foto_joice\": {\"preparar\": \"favor_orla\", \"retorno\": \"campus_sala\", \"continuidade\": \"campus_sala\"},"
+        },
+        {
+          "path": "game/data/interiores_exploracao.rpy",
+          "line": 35,
+          "text": "\"campus_sala\": {"
+        },
+        {
+          "path": "game/data/interiores_exploracao.rpy",
+          "line": 70,
+          "text": "\"campus_sala\": {\"mural\": (770, 300), \"bloco\": (700, 820), \"garrafa\": (1040, 700)},"
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 21,
+          "text": "\"sub\": _(\"térreo · mesa de criação e estudo\"), \"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        },
+        {
+          "path": "game/scripts/mechanics/agenda_semanal.rpy",
+          "line": 154,
+          "text": "scene bg campus_sala_noite"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 9,
+          "text": "$ im_mostrar_local({\"poi\": \"campus_sala\"})"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 27,
+          "text": "$ config.show(campus_cid + \" \" + campus_attr, at_list=[campus_pessoa], tag=campus_cid)"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 39,
+          "text": "$ im_mostrar_local({\"poi\": \"campus_sala\"})"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 100,
+          "text": "if im_local == \"campus_sala\":"
+        },
+        {
+          "path": "game/scripts/mechanics/universidade.rpy",
+          "line": 3,
+          "text": "show developer_quality positive at campus_pessoa"
+        },
+        {
+          "path": "game/ui/styles/sprite_transforms.rpy",
+          "line": 47,
+          "text": "transform campus_pessoa:"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Notebook e sprites no piso têm ajuste/amostra anterior; não há pose sentada/máscara completa entregue. Revalidar objetos pessoais vs pintados, contatos com mesa, todas as composições e J5_campus em fonte maior.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "central-legado",
+      "file": "game/images/bg/central_atendimento_tarde.png",
+      "before": "game/images/bg/central_atendimento_tarde.png",
+      "locality": "Acervo: central de atendimento antiga",
+      "decision": "legado",
+      "status": "legado triado",
+      "deliveries": [],
+      "consumers": [],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Sem consumidor exato encontrado; não renomear para Compasso nem apagar por inferência.",
+      "owner": "Coordenação: manter acervo"
+    },
+    {
+      "id": "cinema-foyer",
+      "file": "game/images/favores/bg/cine_foyer_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/cine_foyer_tarde.png",
+      "locality": "Cineclube: foyer/bilheteria",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/cine_foyer_tarde.png",
+        "game/images/favores/bg/cine_foyer_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 290,
+          "text": "\"favor_cine_foyer\": ["
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 10,
+          "text": "image bg favor_cine_foyer = bg_cobrir(\"images/favores/bg/cine_foyer_tarde.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 55,
+          "text": "image bg favor_cine_foyer_noite = bg_cobrir(\"images/favores/bg/cine_foyer_noite.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 116,
+          "text": "\"favor_cine_foyer\": {\"nome\": _(\"Cineclube · foyer\"), \"lugar\": \"cineclube\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 157,
+          "text": "\"favor_mercado_salao\": \"favor_mercado_salao\", \"favor_cine_foyer\": \"favor_cine_foyer\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 183,
+          "text": "\"cineclube\": {\"preparar\": \"favor_cine_foyer\", \"evento\": \"favor_cine_sala\", \"retorno\": \"favor_cine_foyer\", \"continuidade\": \"favor_cine_cabine\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 245,
+          "text": "\"favor_cine_foyer\": [(\"favor_cine_sala\", (770, 230, 420, 370), _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 246,
+          "text": "\"favor_cine_sala\": [(\"favor_cine_foyer\", _FAV_ATALHO_A, _(\"Foyer\")),"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes.json"
+      ],
+      "pending": "Foyer diurno refinado e noite real entregues; cartaz contextual e envelope no balcão ainda exigem camada/apoio. Celina por presença, porta e teclado, crop e fonte maior pendentes com ctx_23a0fb0ed56e/integrador.",
+      "owner": "Camadas ctx_23a0fb0ed56e; integração/QA ctx_025ed6959295; coordenação no aceite"
+    },
+    {
+      "id": "mercado-atelie",
+      "file": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/mercado_atelie_tarde.png",
+      "locality": "Mercado das Oficinas: ateliê",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/mercado_atelie_tarde.png",
+        "game/images/favores/bg/mercado_atelie_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 275,
+          "text": "\"favor_mercado_atelie\": ["
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 17,
+          "text": "image bg favor_mercado_atelie = bg_cobrir(\"images/favores/bg/mercado_atelie_tarde.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 62,
+          "text": "image bg favor_mercado_atelie_noite = bg_cobrir(\"images/favores/bg/mercado_atelie_noite.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 112,
+          "text": "\"favor_mercado_atelie\": {\"nome\": _(\"Mercado das Oficinas · ateliê\"), \"lugar\": \"mercado\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 156,
+          "text": "\"favor_cafe_esquina\": \"cafe_esquina_tarde\", \"favor_mercado_atelie\": \"favor_mercado_atelie\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 179,
+          "text": "\"concurso_joice\": {\"preparar\": \"favor_mercado_atelie\", \"confirmar\": \"campus_sala\", \"evento\": \"favor_mercado_salao\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 180,
+          "text": "\"relato\": \"campus_sala\", \"retorno\": \"campus_sala\", \"continuidade\": \"favor_mercado_atelie\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 249,
+          "text": "\"favor_mercado_atelie\": [(\"favor_mercado_salao\", _FAV_ATALHO_A, _(\"Salão da mostra\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 250,
+          "text": "\"favor_mercado_salao\": [(\"favor_mercado_atelie\", _FAV_ATALHO_A, _(\"Ateliê\"))],"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes.json"
+      ],
+      "pending": "Ateliê diurno refinado e noite real entregues; peça/cadeira/retalho/carretel dependem do estado e de apoio/oclusão. Espelho não cria reflexos dinâmicos; J3 permanece no salão, outra sala. Camadas em implementação e QA pendente.",
+      "owner": "Camadas ctx_23a0fb0ed56e; integração/QA ctx_025ed6959295; coordenação no aceite"
+    },
+    {
+      "id": "pontes-fazer",
+      "file": "game/images/favores/bg/pontes_sala_fazer.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes-originais/pontes_sala_fazer.png",
+      "locality": "Centro Pontes: sala de fazer",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/favores/bg/pontes_sala_fazer.png",
+        "game/images/favores/bg/pontes_sala_fazer_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 22,
+          "text": "image bg favor_pontes_sala_fazer = bg_cobrir(\"images/favores/bg/pontes_sala_fazer.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 66,
+          "text": "image bg favor_pontes_sala_fazer_noite = bg_cobrir(\"images/favores/bg/pontes_sala_fazer_noite.png\")"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 163,
+          "text": "\"favor_pontes_fazer\": \"favor_pontes_sala_fazer\","
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/auditoria-restantes.md",
+        "docs/arte/producao-cenarios-2026-11-12/foyer-atelie-pontes.json"
+      ],
+      "pending": "Pontes dia refinado e noite real entregues; bancada/varal livres não representam caderno concluído. Materiais condicionais, ferramenta, reserva/chave e presença de Aline continuam com camadas em implementação; montagem sentada exige pose/oclusão e QA.",
+      "owner": "Camadas ctx_23a0fb0ed56e; integração/QA ctx_025ed6959295; coordenação no aceite"
+    },
+    {
+      "id": "praia-proposta",
+      "file": "game/images/favores/bg/orla_tarde.png",
+      "before": "game/images/favores/bg/orla_tarde.png",
+      "locality": "Orla: areia como sublocal",
+      "decision": "substituir",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/evolucao/cidade/praia_areia_tarde.png",
+        "game/images/evolucao/cidade/praia_areia_manha.png",
+        "game/images/evolucao/cidade/praia_areia_noite.png",
+        "game/images/bg/aterro_parque_dia.png",
+        "game/images/bg/aterro_parque_tarde.png",
+        "game/images/bg/aterro_parque_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 65,
+          "text": "if poi[\"id\"] not in (\"praia_areia\", \"biblioteca\", \"laboratorio\") or poi[\"estado\"] != \"aberto\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 68,
+          "text": "if poi[\"id\"] == \"praia_areia\" and not 6 <= h < 20:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 113,
+          "text": "if local == \"praia_areia\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 114,
+          "text": "return \"images/evolucao/cidade/praia_areia_%s.png\" % periodo"
+        },
+        {
+          "path": "game/logic/mundo_rotina.rpy",
+          "line": 10,
+          "text": "limite = {\"biblioteca\": 1200, \"praia_areia\": 1200, \"laboratorio\": 1080}.get(pid)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 30,
+          "text": "{\"id\": \"praia_areia\", \"nome\": _(\"Orla · acesso à areia\"), \"lugar\": \"orla\","
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 32,
+          "text": "\"bg\": \"praia_areia_tarde\", \"icone\": \"observando\", \"acoes\": [\"praia_curta\", \"praia_descanso\"]},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 44,
+          "text": "renpy.image(\"bg praia_areia_\" + _cn_luz,"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 45,
+          "text": "Transform(\"images/evolucao/cidade/praia_areia_%s.png\" % _cn_luz, xysize=(1920, 1080), fit=\"cover\"))"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 66,
+          "text": "image bg aterro_parque_dia = bg_cobrir(\"images/bg/aterro_parque_dia.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 67,
+          "text": "image bg aterro_parque_tarde = bg_cobrir(\"images/bg/aterro_parque_tarde.png\")"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 68,
+          "text": "image bg aterro_parque_noite = bg_cobrir(\"images/bg/aterro_parque_noite.png\")"
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 48,
+          "text": "\"bg\": \"aterro_parque_dia\","
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/aterro-parque.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md",
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-ambientes.json"
+      ],
+      "pending": "Areia da orla mantém visita opcional da primeira onda. Novo Aterro é outra localidade: faixa de areia estreita com mureta, sem bola/atores ou partida detalhada. Altinha exige máscara/escala/poses ou relato; não cria passeio Joice nem interação automaticamente.",
+      "owner": "Camadas ctx_23a0fb0ed56e; integração/QA ctx_025ed6959295; coordenação no aceite"
+    },
+    {
+      "id": "laboratorio-proposto",
+      "file": "game/images/evolucao/campus/campus_mesa.png",
+      "before": "game/images/evolucao/campus/campus_mesa.png",
+      "locality": "Polo: laboratório didático",
+      "decision": "substituir",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/evolucao/campus/laboratorio_noite.png",
+        "game/images/evolucao/campus/laboratorio_dia.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 90,
+          "text": "label cenario_laboratorio_rever:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 91,
+          "text": "$ cenario_exibir(\"laboratorio\")"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 92,
+          "text": "call cenario_laboratorio_amostra from _cenario_lab_rever"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 96,
+          "text": "label cenario_laboratorio_amostra:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 105,
+          "text": "$ laboratorio_observado = True"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 4,
+          "text": "default laboratorio_observado = False"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 65,
+          "text": "if poi[\"id\"] not in (\"praia_areia\", \"biblioteca\", \"laboratorio\") or poi[\"estado\"] != \"aberto\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 70,
+          "text": "elif poi[\"id\"] == \"laboratorio\" and not 6 <= h < 18:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 95,
+          "text": "if acao == \"laboratorio_rever\" and termino > 1080:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 116,
+          "text": "pasta = \"campus\" if local in (\"biblioteca\", \"laboratorio\") else \"interiores\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 182,
+          "text": "if store.laboratorio_observado:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 183,
+          "text": "docs.append({\"id\": \"laboratorio_comparacao\", \"titulo\": _(\"Comparação na bancada didática\"),"
+        },
+        {
+          "path": "game/logic/mundo_rotina.rpy",
+          "line": 10,
+          "text": "limite = {\"biblioteca\": 1200, \"praia_areia\": 1200, \"laboratorio\": 1080}.get(pid)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 18,
+          "text": "\"laboratorio_rever\": {\"min\": 15, \"energia\": 0, \"nome\": _(\"Rever a amostra da bancada\"), \"recompensa\": _(\"Sem presença ou nota de aula\")},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 23,
+          "text": "MAPA_ICONE_ACAO[_cn_acao] = \"estudando\" if _cn_acao.startswith((\"biblioteca\", \"laboratorio\")) else \"observando\""
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 33,
+          "text": "{\"id\": \"laboratorio\", \"nome\": _(\"Laboratório didático\"), \"lugar\": \"predio_projeto\","
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 35,
+          "text": "\"bg\": \"laboratorio_dia\", \"bg_noite\": \"laboratorio_noite\", \"icone\": \"estudando\","
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 36,
+          "text": "\"acoes\": [\"laboratorio_rever\"]},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 38,
+          "text": "for _cn_local in (\"biblioteca\", \"laboratorio\", \"saude_recepcao\", \"saude_atendimento\"):"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 40,
+          "text": "_cn_pasta = \"campus\" if _cn_local in (\"biblioteca\", \"laboratorio\") else \"interiores\""
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 7,
+          "text": "$ cenario_exibir(\"laboratorio\")"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 8,
+          "text": "call cenario_laboratorio_amostra from _cenario_lab_aula"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-ambientes.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Aula alternativa/revisão integradas; telas de exercício/aplicação devem seguir estado real, sem certificar produto; QA final e combinações de atores não cobertos integralmente.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "biblioteca-proposta",
+      "file": "game/images/evolucao/campus/campus_mesa.png",
+      "before": "game/images/evolucao/campus/campus_mesa.png",
+      "locality": "Polo: biblioteca de consulta",
+      "decision": "substituir",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/evolucao/campus/biblioteca_dia.png",
+        "game/images/evolucao/campus/biblioteca_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/favores/02_prova.rpy",
+          "line": 56,
+          "text": "if biblioteca_nota:"
+        },
+        {
+          "path": "game/story/favores/02_prova.rpy",
+          "line": 57,
+          "text": "favor_helena \"Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou.\""
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 28,
+          "text": "text _(\"Térreo: estudo e biblioteca. Equipe Saúde: 3º piso; o térreo conta como piso 1.\") style \"nb_texto\" size 26"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 39,
+          "text": "label cenario_biblioteca_ler:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 45,
+          "text": "label cenario_biblioteca_consultar:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 49,
+          "text": "\"Guardar a nota no notebook\" if not biblioteca_nota:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 50,
+          "text": "$ biblioteca_nota = _(\"Fonte: três pessoas pediram ajuda para encontrar a sala.\\nInterpretação: talvez a sinalização esteja confusa.\\nPergunta: em qual ponto elas pararam?\\nA hipótese ainda precisa ser conferida.\")"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 51,
+          "text": "\"Comparar e conservar minha primeira nota\" if biblioteca_nota:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 59,
+          "text": "label cenario_biblioteca_revisitar:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 63,
+          "text": "$ biblioteca_nota = _(\"Fonte: três pessoas pediram ajuda para encontrar a sala.\\nInterpretação: talvez a sinalização esteja confusa.\\nPergunta: em qual ponto elas pararam?\\nReleitura: perguntar também o que elas esperavam encontrar naquele ponto.\\nA hipótese ainda precisa ser conferida.\")"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 70,
+          "text": "label cenario_biblioteca_companhia:"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 74,
+          "text": "$ biblioteca_convite = None"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 75,
+          "text": "$ biblioteca_companhia_vista = True"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 57,
+          "text": "\"Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações.\":"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 60,
+          "text": "st_mobile \"Mano, eu amo biblioteca nova. Mas olha o tamanho disso.\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 3,
+          "text": "default biblioteca_nota = \"\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 5,
+          "text": "default biblioteca_convite = None"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 6,
+          "text": "default biblioteca_companhia_vista = False"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 65,
+          "text": "if poi[\"id\"] not in (\"praia_areia\", \"biblioteca\", \"laboratorio\") or poi[\"estado\"] != \"aberto\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 72,
+          "text": "elif poi[\"id\"] == \"biblioteca\" and not 6 <= h < 20:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 77,
+          "text": "if acao == \"biblioteca_consultar\" and store.biblioteca_nota:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 79,
+          "text": "if acao == \"biblioteca_revisitar\" and not store.biblioteca_nota:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 81,
+          "text": "if acao == \"biblioteca_companhia\":"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 82,
+          "text": "convite = store.biblioteca_convite"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 93,
+          "text": "if acao.startswith(\"biblioteca_\") and termino > 1200:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 94,
+          "text": "return _(\"A biblioteca fecha às 20 h\")"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 116,
+          "text": "pasta = \"campus\" if local in (\"biblioteca\", \"laboratorio\") else \"interiores\""
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 166,
+          "text": "\"biblioteca_ler\": _(\"Biblioteca · 15 min de leitura livre · retorno ao campus\"),"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 167,
+          "text": "\"biblioteca_companhia\": _(\"Biblioteca · 30 min de leitura em companhia · retorno ao campus\"),"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 178,
+          "text": "if store.biblioteca_nota:"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 179,
+          "text": "docs.append({\"id\": \"biblioteca_fonte\", \"titulo\": _(\"Fonte / interpretação / pergunta\"),"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 181,
+          "text": "\"corpo\": store.biblioteca_nota})"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 678,
+          "text": "if poi[\"id\"] not in (\"campus_sala\", \"biblioteca\"):"
+        },
+        {
+          "path": "game/logic/mundo_rotina.rpy",
+          "line": 10,
+          "text": "limite = {\"biblioteca\": 1200, \"praia_areia\": 1200, \"laboratorio\": 1080}.get(pid)"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 12,
+          "text": "\"biblioteca_ler\": {\"min\": 15, \"energia\": 0, \"nome\": _(\"Leitura livre · 15 min\"), \"recompensa\": _(\"Tempo para ler\")},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 13,
+          "text": "\"biblioteca_consultar\": {\"min\": 30, \"energia\": -1, \"nome\": _(\"Consultar fonte e hipótese\"), \"recompensa\": _(\"Nota opcional no notebook\")},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 14,
+          "text": "\"biblioteca_revisitar\": {\"min\": 15, \"energia\": 0, \"nome\": _(\"Reler minha nota · 15 min\"), \"recompensa\": _(\"Comparar ou conservar a primeira versão\")},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 15,
+          "text": "\"biblioteca_companhia\": {\"min\": 30, \"energia\": 0, \"nome\": _(\"Companhia silenciosa · 30 min combinados\"), \"recompensa\": _(\"Encontro sem exercício ou prêmio\")},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 23,
+          "text": "MAPA_ICONE_ACAO[_cn_acao] = \"estudando\" if _cn_acao.startswith((\"biblioteca\", \"laboratorio\")) else \"observando\""
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 26,
+          "text": "{\"id\": \"biblioteca\", \"nome\": _(\"Biblioteca · consulta\"), \"lugar\": \"predio_projeto\","
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 28,
+          "text": "\"bg\": \"biblioteca_dia\", \"bg_noite\": \"biblioteca_noite\", \"icone\": \"estudando\","
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 29,
+          "text": "\"acoes\": [\"biblioteca_ler\", \"biblioteca_consultar\", \"biblioteca_revisitar\", \"biblioteca_companhia\"]},"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 38,
+          "text": "for _cn_local in (\"biblioteca\", \"laboratorio\", \"saude_recepcao\", \"saude_atendimento\"):"
+        },
+        {
+          "path": "game/data/cenarios_novos.rpy",
+          "line": 40,
+          "text": "_cn_pasta = \"campus\" if _cn_local in (\"biblioteca\", \"laboratorio\") else \"interiores\""
+        },
+        {
+          "path": "game/scripts/mechanics/conquistas_consulta.rpy",
+          "line": 47,
+          "text": "$ secoes = conquistas_biblioteca()"
+        },
+        {
+          "path": "game/scripts/mechanics/hud_faixa.rpy",
+          "line": 322,
+          "text": "def conquistas_biblioteca():"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 17,
+          "text": "\"Usar a biblioteca · os mesmos 45 min\" if im_semana_atual >= 2:"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 18,
+          "text": "$ cenario_exibir(\"biblioteca\")"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 23,
+          "text": "if biblioteca_companhia_vista:"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 42,
+          "text": "\"Combinar leitura silenciosa na biblioteca na próxima semana · 30 min no tempo livre\":"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 43,
+          "text": "$ biblioteca_convite = (current_route(), im_semana_atual + 1, \"principal\")"
+        },
+        {
+          "path": "game/scripts/mechanics/mundo_rotina.rpy",
+          "line": 44,
+          "text": "\"{i}Vocês combinam se encontrar na biblioteca no bloco de tempo livre da próxima semana. A visita continua opcional e aparece com duração de trinta minutos.{/i}\""
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/manifesto-ambientes.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Consulta/revisita/convite integrados em recorte; companhia é narrada sem pose sentada nova. Pendentes QA final de objetos, fonte maior e slots avançados fora do recorte.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "casarao-fachada-proposta",
+      "file": "game/images/mapa/lugares/casarao.png",
+      "before": "game/images/mapa/lugares/casarao.png",
+      "locality": "Casarão: fachada e acesso",
+      "decision": "substituir",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/casarao_exterior_manha.png",
+        "game/images/bg/casarao_exterior_tarde.png",
+        "game/images/bg/casarao_exterior_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 2,
+          "text": "$ renpy.dynamic(\"cn_fachada\", \"cn_chave\", \"cn_nome\")"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 3,
+          "text": "$ cn_fachada = cenario_fachada(lugar)"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 5,
+          "text": "if cn_fachada and (forcar or cn_chave not in cenarios_fachadas_vistas):"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 6,
+          "text": "if not renpy.loadable(cn_fachada):"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 7,
+          "text": "$ renpy.error(\"Fachada ainda não entregue: \" + cn_fachada)"
+        },
+        {
+          "path": "game/story/interiores/cenarios_novos.rpy",
+          "line": 8,
+          "text": "scene expression cenario_cobrir(cn_fachada)"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 147,
+          "text": "\"torre_vertice\": \"torre_vertice_exterior\", \"casarao\": \"casarao_exterior\"}.get(lugar)"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/fachadas.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Fachada 3períodos entregue e chamada; manter custo único/acesso correto, revalidar continuidade com escada/interior após novos cafés e reuniões.",
+      "owner": "Integração ctx_025ed6959295; coordenação no aceite e nas lacunas de arte"
+    },
+    {
+      "id": "onibus-ancora",
+      "file": "game/images/bg/transicao_onibus.png",
+      "before": "docs/arte/producao-cenarios-2026-11-12/originais-transicoes/transicao_onibus.png",
+      "locality": "Ônibus: viagem urbana",
+      "decision": "refinar",
+      "status": "parcial",
+      "deliveries": [
+        "game/images/bg/transicao_onibus.png",
+        "game/images/bg/transicao_onibus_dia.png",
+        "game/images/bg/transicao_onibus_noite.png"
+      ],
+      "consumers": [
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 16,
+          "text": "scene expression cenario_cobrir(cenario_transicao(\"elevador\", 530, 540))"
+        },
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 14,
+          "text": "scene expression cenario_cobrir(cenario_transicao(\"escada\", 540, 545))"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 127,
+          "text": "def cenario_transicao(meio, inicio, fim, origem=None, destino=None):"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 139,
+          "text": "if meio in (\"onibus\", \"escada\"):"
+        },
+        {
+          "path": "game/logic/cenarios_novos.rpy",
+          "line": 143,
+          "text": "return \"images/bg/transicao_%s%s.png\" % (meio, sufixo)"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 452,
+          "text": "r[\"minutos\"], r[\"meio\"] = im_trajeto_lugares(lo, ld) or (40, \"onibus\")"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 495,
+          "text": "info[\"imagem\"] = cenario_transicao(\"elevador\", info[\"hora_ini\"], info[\"hora_fim\"])"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 507,
+          "text": "minutos, meio = im_trajeto_lugares(lo, MAPA_CASA) or (40, \"onibus\")"
+        },
+        {
+          "path": "game/logic/intermissao.rpy",
+          "line": 526,
+          "text": "imagem = cenario_transicao(t[\"meio\"], ini, fim, t[\"de\"], t[\"para\"])"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 28,
+          "text": "\"pasta_transicoes\": \"images/bg/transicao_\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 96,
+          "text": "(\"laranjeiras\", \"botafogo\"): (15, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 97,
+          "text": "(\"laranjeiras\", \"aterro\"): (15, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 100,
+          "text": "(\"laranjeiras\", \"cidade_universitaria\"): (40, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 101,
+          "text": "(\"laranjeiras\", \"caju\"): (35, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 105,
+          "text": "(\"botafogo\", \"cidade_universitaria\"): (30, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 106,
+          "text": "(\"botafogo\", \"caju\"): (40, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 108,
+          "text": "(\"aterro\", \"cais_mare\"): (20, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 109,
+          "text": "(\"aterro\", \"cidade_universitaria\"): (35, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 110,
+          "text": "(\"aterro\", \"caju\"): (30, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 112,
+          "text": "(\"centro\", \"cidade_universitaria\"): (30, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 113,
+          "text": "(\"centro\", \"caju\"): (20, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 114,
+          "text": "(\"cais_mare\", \"cidade_universitaria\"): (25, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 115,
+          "text": "(\"cais_mare\", \"caju\"): (15, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 116,
+          "text": "(\"cidade_universitaria\", \"caju\"): (20, \"onibus\"),"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 129,
+          "text": "\"onibus\": {\"nome\": _(\"Ônibus\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/scripts/mechanics/mapa_screen.rpy",
+          "line": 263,
+          "text": "m, meio = im_trajeto_lugares(lugar_voce, lid) or (40, \"onibus\")"
+        },
+        {
+          "path": "game/scripts/mechanics/mapa_screen.rpy",
+          "line": 340,
+          "text": "def im_transicao_fundo(desl):"
+        },
+        {
+          "path": "game/scripts/mechanics/mapa_screen.rpy",
+          "line": 825,
+          "text": "add im_transicao_fundo(desl) at im_zoom_lento(desl[\"duracao\"])"
+        }
+      ],
+      "evidence": [
+        "docs/arte/producao-cenarios-2026-11-12/transicoes.json",
+        "docs/arte/producao-cenarios-2026-11-12/integracao-runtime.md"
+      ],
+      "pending": "Âncora e variantes entregues, duas amostras root aprovadas no lote transições; rever crop/chegada e teste relógio real: captura19h antiga não prova avanço20min. Luminárias entre variantes não são igualdade pixel a pixel. Feedback posterior: O letreiro do ônibus está ilegível. Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue.",
+      "owner": "ctx_9a56a628d0ef; integrador valida a próxima entrega antes de novo aceite",
+      "feedbackStatus": "Em revisão por feedback do usuário · não aprovado"
+    }
+  ],
+  "cg_status_update": "8 integradas e capturadas; QA parcial em integracao-localidades.md",
+  "user_feedback": [
+    {
+      "id": "republica-cozinha",
+      "fichas": [
+        "cozinha-republica"
+      ],
+      "pattern": "cozinha",
+      "issue": "A cozinha da República ainda parece vazia.",
+      "owner": "ctx_5f233e1f0587",
+      "next": "Rever sinais de uso e composição; conservar identidade da mesma residência e estados de objetos.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "copa-polo",
+      "fichas": [
+        "cafe-compartilhado"
+      ],
+      "pattern": "empresa_cafe",
+      "issue": "A copa empresa_cafe tem dois micro-ondas, quadro vazio e falta de xícaras.",
+      "owner": "ctx_5f233e1f0587",
+      "next": "Rever equipamentos, quadro e xícaras; comparar com a versão entregue e validar apoios/estados.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "festa",
+      "fichas": [
+        "festa-ativa",
+        "escritorio-compartilhado"
+      ],
+      "pattern": "escritorio_.*festa",
+      "issue": "A festa está sem pessoas e sem conteúdo nas telas.",
+      "owner": "ctx_c50e343fe49c",
+      "next": "Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "coworking",
+      "fichas": [
+        "coworking-telas"
+      ],
+      "pattern": "startup_coworking",
+      "issue": "As telas do coworking estão vazias.",
+      "owner": "ctx_9a56a628d0ef",
+      "next": "Rever conteúdo visível nas telas por etapa; consulta em UI não encerra este feedback espacial.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "onibus-letreiro",
+      "fichas": [
+        "onibus-ancora",
+        "transito-ativo"
+      ],
+      "pattern": "transicao_onibus|/transito_",
+      "issue": "O letreiro do ônibus está ilegível.",
+      "owner": "ctx_9a56a628d0ef",
+      "next": "Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    },
+    {
+      "id": "cinema-publico",
+      "fichas": [
+        "cinema-aceso",
+        "cinema-escuro"
+      ],
+      "pattern": "cine_sala_",
+      "issue": "O cinema precisa de variante com público.",
+      "owner": "ctx_c50e343fe49c",
+      "next": "Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos.",
+      "status": "Em revisão por feedback do usuário · não aprovado",
+      "delivery": "Próxima revisão ainda sem entrega confirmada",
+      "qa": "Revalidar após qualquer substituição; QA anterior não aprova versão futura"
+    }
+  ],
+  "subsequent_reviews": [
+    {
+      "manifest": "docs/arte/producao-cenarios-2026-11-12/matriz-estados-cozinhas-cafes.json",
+      "status": "16 bases existentes entregues/reinspecionadas; sem aceite integral de ficha; QA motor e J2/J2noite pendentes"
+    }
+  ]
+}

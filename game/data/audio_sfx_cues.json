@@ -6,7 +6,7 @@
     "sfx": "walk_wood",
     "volume": 0.36,
     "reason": "Subida presente pela escada de madeira; o efeito de passos anterior terminou no exterior.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:20"
+    "source": "game/story/rota_startup/st_01_chegada.rpy:25"
   },
   {
     "character": null,
@@ -78,7 +78,7 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:27"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:28"
   },
   {
     "character": null,
@@ -132,7 +132,7 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:64"
+    "source": "game/story/favores/01_mostra.rpy:76"
   },
   {
     "character": null,
@@ -141,7 +141,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
-    "source": "game/story/favores/04_feira.rpy:4"
+    "source": "game/story/favores/04_feira.rpy:5"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:69"
+    "source": "game/story/favores/04_feira.rpy:70"
   },
   {
     "character": null,
@@ -177,7 +177,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
-    "source": "game/story/favores/07_varal.rpy:4"
+    "source": "game/story/favores/07_varal.rpy:5"
   },
   {
     "character": null,
@@ -195,7 +195,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
-    "source": "game/story/favores/09_foto_joice.rpy:55"
+    "source": "game/story/favores/09_foto_joice.rpy:57"
   },
   {
     "character": null,
@@ -213,7 +213,7 @@
     "sfx": "phone_ring_soft",
     "volume": 0.34,
     "reason": "Telefone toca agora; o apoio da luminária não ganha um segundo efeito na mesma âncora.",
-    "source": "game/story/favores/11_catalogo.rpy:5"
+    "source": "game/story/favores/11_catalogo.rpy:6"
   },
   {
     "character": null,
@@ -222,7 +222,7 @@
     "sfx": "tape_peel",
     "volume": 0.28,
     "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
-    "source": "game/story/favores/13_voluntariado.rpy:19"
+    "source": "game/story/favores/13_voluntariado.rpy:22"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:80"
+    "source": "game/story/favores/13_voluntariado.rpy:88"
   },
   {
     "character": null,

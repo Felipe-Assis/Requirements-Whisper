@@ -14,6 +14,34 @@
     return e;
   };
   const assetUrl = path => '../../' + path.split('/').map(encodeURIComponent).join('/');
+  if ($('coverage-body') && data.coverage) {
+    const link = (path, label) => {
+      const a = node('a', label || path);
+      a.href = assetUrl(path);
+      return a;
+    };
+    data.coverage.forEach(item => {
+      const row = node('tr');
+      const identity = node('th');
+      identity.scope = 'row';
+      identity.append(node('strong', item.id), node('p', item.locality), link(item.file), node('br'), link(item.before, 'Antes / referência'));
+      const state = node('td', item.decision + ' · ' + item.status);
+      if (item.feedbackStatus) state.append(node('p', item.feedbackStatus));
+      const evidence = node('td');
+      const details = node('details');
+      details.append(node('summary', item.deliveries.length + ' entregas vinculadas'));
+      item.deliveries.forEach(path => details.append(link(path), node('br')));
+      evidence.append(details);
+      item.evidence.forEach(path => evidence.append(link(path, path.split('/').pop()), node('br')));
+      const consumers = node('td');
+      item.consumers.slice(0, 4).forEach(use => consumers.append(link(use.path, use.path + ':' + use.line), node('br')));
+      consumers.append(node('p', item.consumers.length ? 'Ocorrências completas na matriz JSON; declaração não prova alcance.' : 'Nenhum consumidor exato no rastreio estático.'));
+      const pending = node('td');
+      pending.append(node('p', item.pending), node('p', 'Owner: ' + item.owner));
+      row.append(identity, state, evidence, consumers, pending);
+      $('coverage-body').append(row);
+    });
+  }
   const describeAsset = path => {
     const info = data.assets && data.assets[path];
     return info ? info.width + ' × ' + info.height + ' · SHA-256 ' + info.sha256.slice(0, 12) : '';
@@ -123,6 +151,42 @@
     $('production-count-limit').textContent = plan.countLimit;
   }
 
+  if (data.deliveries && $('delivery-grid')) {
+    data.deliveries.forEach(item => {
+      const article = node('article', null, 'audit-card');
+      article.id = 'entrega-' + item.path.split('/').pop().replace(/\.png$/, '');
+      article.append(node('h3', item.group + ' · ' + item.title), node('p', 'Gerado · Revisado pelo produtor · ' + item.runtimeStatus, 'status-note'));
+      const comparison = node('div', null, 'comparison');
+      const images = item.before ? [[item.before, 'Antes · original preservado'], [item.path, 'Depois · resultado revisado']] : [[item.path, 'Nova vista ou variante · sem substituição neste caminho']];
+      if (!item.before) comparison.style.gridTemplateColumns = '1fr';
+      images.forEach(([path, label]) => {
+        const fig = node('figure');
+        const caption = node('figcaption');
+        caption.append(node('strong', label), node('div', path, 'path'), node('div', describeAsset(path), 'path'));
+        fig.append(picture(path, item.title + ' · ' + label), caption);
+        comparison.append(fig);
+      });
+      const evidence = node('div', null, 'audit-body');
+      if (item.userFeedback) evidence.append(node('p', item.feedbackStatus, 'status-note'), node('p', item.userFeedback));
+      evidence.append(node('p', 'Parecer do produtor: ' + item.review), node('p', item.rootReview ? 'Coordenador: amostra inspecionada; materiais, profundidade e iluminação adequados. Composição no motor ainda pendente.' : 'Coordenador: sem inspeção individual confirmada nesta rodada.'));
+      const link = node('a', 'Proveniência: prompt, referências, saída nativa e SHA-256 completo');
+      link.href = assetUrl(item.manifest);
+      evidence.append(link);
+      if (item.runtimeReport) {
+        const report = node('a', item.runtimeReportLabel || 'QA da primeira onda: escopo, capturas e limitações');
+        report.href = assetUrl(item.runtimeReport);
+        evidence.append(report);
+      }
+      if (item.runtimeCapture) {
+        const capture = node('a', 'Captura atual no motor · diálogo ampliado (mare1)');
+        capture.href = assetUrl(item.runtimeCapture);
+        evidence.append(node('p', item.runtimeLimit), capture);
+      }
+      article.append(comparison, evidence);
+      $('delivery-grid').append(article);
+    });
+  }
+
   const cards = data.scenes.map(scene => {
     const article = node('article', null, 'audit-card');
     article.id = 'cena-' + scene.id;
@@ -134,7 +198,7 @@
     top.append(badges, node('h3', scene.title), node('p', scene.summary));
 
     const comparison = node('div', null, 'comparison');
-    [[scene.path, scene.fileLabel || 'Arquivo existente a avaliar'], [scene.reference, 'Referência de acabamento · não é uma versão nova']].forEach(([path, label]) => {
+    [[scene.path, scene.fileLabel || 'Arquivo existente a avaliar'], [scene.after || scene.reference, scene.after ? 'Depois · refinamento entregue; QA integrado pendente' : 'Referência de acabamento · não é uma versão nova']].forEach(([path, label]) => {
       const figure = node('figure');
       const caption = node('figcaption');
       caption.append(node('strong', label), node('div', path, 'path'), node('div', describeAsset(path), 'path'));

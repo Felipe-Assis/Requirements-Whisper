@@ -1,0 +1,252 @@
+{
+  "date": "2026-11-12",
+  "task": "task_4db5cf47b5e7",
+  "generator": "built-in image_gen",
+  "status": "Cinco imagens aprovadas visualmente; composição C1 pendente de validação no motor pelo integrador",
+  "registry": "game/data/cgs.rpy",
+  "method": "Originais e referências inspecionados via view_image; sete chamadas image_gen, cinco produções e duas correções pontuais; bytes nativos copiados sem filtro ou transformação raster.",
+  "outputs": [
+    {
+      "id": "s1",
+      "path": "game/images/cgs/s1.png",
+      "refs": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png",
+        "game/images/bg/escritorio_interior_tarde.png"
+      ],
+      "prompt": "Edit image1 cinematic visual novel CG, wide 16:9 composition, ideally 1672x941. Image1 is strict character/event reference: preserve EXACT same young tan woman, long black high ponytail with ochre hair tie, cream short-sleeve blouse, light blue jeans, black belt, dark digital tablet held to chest, warm welcoming expression and open-handed invitation gesture. Preserve the THREE seated distant coworkers (two men in blue and woman in peach, backs to viewer): total FOUR people. No added or removed people. Camera from doorway over viewer's entrance, woman foreground left looking back toward viewer, gesture guides eye into deep room; preserve close cinematic framing and expressive body language, not sprites pasted onto BG. Image2 is final ROOM material/spatial reference: perimeter wooden laminate desks, blue woven chairs, gray drawers, left binder shelf and coffee, right windows, central walkway. Match refined surfaces and low campus trees/buildings outside, REMOVE old high city skyline. Natural 13:45 early afternoon daylight through right windows, neutral highlights, cool reflected fill, modest shadow edges. No orange color wash. Remove pie/bar dashboards from every screen: distant coworkers may have understated neutral document/editor panes without legible text, clinical data, charts, checkmarks or success. Foreground screens dark neutral as approved base. Preserve original post-its, books, mug, plant, tablet, pencils as scene props. Paint depth, cloth folds, hand anatomy and glass reflections coherently with characters, 2D realistic-stylized hand-painted illustration matching original faces; no photorealism, no labels/watermark.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9951336e-b0a5-41b5-95dd-3323e63438f2.png",
+      "qa": "Aceita visualmente: quatro pessoas preservadas, identidade/roupa/tablet/gesto mantidos; campus baixo e materiais do Polo, telas sem dashboards. Mantém enquadramento de acolhimento pela porta.",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png"
+    },
+    {
+      "id": "s4",
+      "path": "game/images/cgs/s4.png",
+      "refs": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png",
+        "game/images/bg/escritorio_interior_festa.png"
+      ],
+      "prompt": "Edit image1 into polished cinematic 2D visual novel CG, wide 16:9 ideally 1672x941. EXACT same FIVE people, preserve every identity/age/skin/hair/face/outfit/accessory: left blond glasses man floral cream shirt and backpack clapping; next bearded glasses man navy cap/navy polo badge clapping; center surprised black-haired man black open jacket/black tee gray trousers brown shoes badge hand to chest; right curly dark-haired glasses woman pale green shirt cuffed light jeans white shoes clapping; far right bald gray-bearded man brown jacket black shirt blue trousers brown shoes clapping. No sixth person and no removed person. Same surprise birthday for center security colleague. Preserve lively emotional responses and natural interaction, NOT pasted standing sprites. Cinematic slightly lower three-quarter group shot with near desk edge as framing, hand/face visibility and central doorway reveal; keep original contracampo orientation (windows LEFT because camera looks back toward entrance), don't copy image2 camera. Image2 final room materials/party reference: satin wood floor, woven navy chairs, gray metal drawers, cream walls and campus trees/low blocks outside. Replace old urban skyline and ALL dashboard charts: every monitor OFF dark. Two-layer chocolate cake with small lit candles, cards/plates, tasteful paper bunting/balloons remain; cake on modest movable side trolley near left desk matching reference2 rather than blocking center aisle. Maintain foreground tablet, pen cup, small plant. 15h afternoon neutral daylight from left windows, gentle warm candle accents locally, cool shadow fill; cloth weave/glass reflections/metal and wood distinct. Avoid uniform golden wash, no readable text, no watermark. Keep expressive faces exactly recognizable.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-14cf7f84-559b-47eb-9e98-fd0a589b4983.png",
+      "qa": "Aceita: cinco pessoas/roupas preservadas, aniversário e contracampo mantidos; carrinho lateral, campus e monitores desligados. Velas acesas pertencem ao instante da CG, anterior BG tinha preparação.",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png"
+    },
+    {
+      "id": "c1",
+      "path": "game/images/cgs/c1.png",
+      "refs": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png",
+        "game/images/bg/compasso_escritorio_manha.png"
+      ],
+      "prompt": "Edit image1 cinematic 2D visual novel close-up CG, wide 16:9 ideally 1672x941. Preserve EXACTLY its SINGLE character identity and clothes: middle-aged Black woman, short tight salt-and-pepper curls, reddish rectangular glasses, gold hoop earrings, mustard yellow blazer with black cuff buttons, white blouse, charcoal trousers, blue lanyard badge. Same thoughtful welcoming face, seated on LEFT, pointing at large monitor on RIGHT, same hand anatomy and body proportions. Preserve camera and major monitor rectangle, straight frontal not tilted screen, close conversational composition, no extra people. Keep mug, books, keyboard, mouse, paper and pen from original with believable contact/reflections. Replace ONLY obsolete office background/materials using image2 Compasso TWELFTH-FLOOR environment: low gray fabric partitions, metal/laminate desks, mesh chairs, charcoal carpet, glass partition to meeting area, metal window mullions and urban rooftops far below. No navy binder shelf or wooden floor from Saúde. Foreground desktop now light gray laminate. Main monitor blank plain pale neutral gray INSIDE complete black bezel, no reflections obscuring usable panel, no text/UI/drawing: real SGC artifact will be composited by engine. Preserve entire monitor visible; inner rectangle must remain front-facing and unobstructed. Incidental background screens dark. Morning 9:45 natural light from right windows, neutral ceiling fill and subtle glass reflections, yellow blazer saturated locally NOT yellow lighting on whole room. Rich painted cloth, metal, skin and perspective consistent with original character art, no photo/3D, no watermark.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-e2d550cf-be06-4012-8608-3f05734451b0.png",
+      "qa": "Aceita visualmente: mentora única, roupa/rosto/gesto e objetos preservados, ambiente Compasso legível, monitor frontal neutro para composição. Área será medida antes de transferir ao integrador.",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png"
+    },
+    {
+      "id": "c2",
+      "path": "game/images/cgs/c2.png",
+      "refs": [
+        "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ac257acb-f782-455a-bcde-b664c55a53ce.png",
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png"
+      ],
+      "prompt": "Precise small correction to image1, preserve EVERYTHING else exactly: all five people, faces, hair, clothes, camera, hands, office, lighting, cake SGC text/empty Solução and props. Image2 is original identity reference only. Restore the small black outline TRIANGULAR tattoo on exposed forearm of the platinum-haired red/navy plaid person at right, same tattoo placement and size as original image2, below clasped hands. Restore open TWO-PAGE standing greeting card behind the blue-band mug: left page has loose illegible handwritten signature strokes (no invented readable names), right page has existing beige server with party hat. Keep cake fully readable and unchanged. No extra people, no other edits, preserve wide 1672x941 image and painterly style.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3669f2b5-5f8a-4631-bc8a-f14f72c61ab7.png",
+      "qa": "Aceita após ajuste: cinco pessoas, tatuagem triangular e cartão aberto preservados; bolo SGC com 48213/Resolvido e Solução vazia, caneca azul/branca, carpete/baias, luz geral apagada. Evento é 25 anos de empresa.",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png"
+    },
+    {
+      "id": "c3",
+      "path": "game/images/cgs/c3.png",
+      "refs": [
+        "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-78ea80db-009f-45dc-9ee2-658c968a3104.png"
+      ],
+      "prompt": "Edit this exact image with one extremely small correction only: the black V-shaped tattoo on the seated platinum-haired person's exposed horizontal forearm must be a CLOSED small black outlined triangle, matching the established character tattoo. Add the missing straight edge to close the triangle. Preserve every other pixel/composition as closely as possible: exact two characters faces, clothes, hands, office geometry, skyline, lighting, two neutral monitors, blank unchecked checklist, pizza box with two slices, white mug, paper and pen. No new people, no text, no other changes. Return same 1672x941 wide image.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-0a2723a8-b84d-4faa-807a-c1809d0c8fb3.png",
+      "qa": "Aprovada visualmente após correção: duas pessoas, tatuagem triangular fechada, roupas e objetos preservados; escritório alto Compasso, noite e materiais neutros; telas sem progresso e checklist desmarcado antes da janela.",
+      "original": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png"
+    }
+  ],
+  "corrected_attempts": [
+    {
+      "id": "c2",
+      "path": "game/images/cgs/c2.png",
+      "refs": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png",
+        "game/images/bg/compasso_escritorio_festa.png",
+        "game/images/artifacts/co_sgc_legado.png"
+      ],
+      "prompt": "Cinematic visual novel CG edit of image1, wide 16:9 ideally 1672x941. Event is surprise celebration of older man's TWENTY-FIVE YEARS WITH COMPANY, NOT birthday/age/retirement farewell. Preserve four principal identities exactly: LEFT middle-aged Black woman short salt-pepper curls red glasses gold hoops mustard blazer white shirt blue badge; left-center tan young man dark hair tied low ponytail, stubble, olive hoodie black tee and headphones around neck; CENTER surprised older East Asian man gray swept hair/mustache pale blue short-sleeve button shirt gray vest beige trousers belt, holding reading glasses; RIGHT young light-skinned person short platinum undercut, eyebrow piercing, ear studs, red/navy plaid shirt, blue badge and black triangular forearm tattoo. Three colleagues clap/laugh toward older man opening doorway, preserve expressions and outfits. Preserve ONE small distant anonymous dark-haired colleague at far left behind partition, now turned toward celebration not working: FIVE people total. Image2 fixes final Compasso architecture: gray carpet, fabric cubicle partitions, light laminate metal desks, glass wall/door, tall skyline view from 12th floor. Keep opposite/cinematic group viewpoint above foreground cubicle partition; doorway may be in reverse angle from BG. Replace old wooden floor and blue binder shelf with corporate materials. Ceiling strip lights OFF, no lit ceiling downlights. 17:30 end-day sky from windows provides soft side highlights, cool fill keeps faces readable, no global orange tint. Preserve paper bunting/balloons, modest rectangular cake, plates/napkins, white mug with blue band and open hand-signed card with small beige server wearing party hat (no legible signatures). Cake edible top resembles REAL legacy SGC artifact image3: gray form, blue gradient tabs, selected 48213 row, a visibly EMPTY white solution field. Only small cake text if legible: '48213', 'Solução:', 'Resolvido'; no invented statuses or success charts. The cake jokes about existing unresolved documentation, not successful deployment. Cake is supported on modest metal trolley to side, not floating; no age candles or new text/banner. Rich painted detail, unified light on skin/cloth/glass, expressive natural gestures, no pasted sprite collage, no photo/3D/watermark.",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ac257acb-f782-455a-bcde-b664c55a53ce.png",
+      "qa": "Revisão solicitada: tatuagem triangular ausente no antebraço e cartão sem página esquerda de assinaturas visível."
+    },
+    {
+      "id": "c3",
+      "path": "game/images/cgs/c3.png",
+      "refs": [
+        "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png",
+        "game/images/bg/compasso_escritorio_noite.png"
+      ],
+      "prompt": "Edit image1 into cinematic wide 16:9 1672x941 2D painted visual-novel CG. EXACT TWO people, same identities/clothes: standing left middle-aged Black woman short salt-pepper curls, red rectangular glasses, gold hoop earrings, mustard blazer white blouse charcoal trousers blue badge, reading printed change checklist; seated right young light-skinned short platinum undercut person eyebrow piercing red/navy plaid shirt blue badge triangular black forearm tattoo, hand at chin and other near mouse, focused thoughtful not panicking. Preserve their faces, ages, skin, outfits and roles, no extra people. Scene is FRIDAY 23:30 preparation BEFORE midnight deployment starts, no failure/success yet. Preserve cold open pizza box with remaining slices, white mug, printed CAB runbook on desk with pale row structure, pen, small yellow sticky pad, TWO large monitors on right and cable grommets. Remove existing progress bars, graphs, success indicators: monitor1 shows subdued neutral gray application shell with EMPTY central panel; monitor2 shows simple neutral checklist/document layout with no marked completion, no readable generated text or data. Subtle cool screen emission affects nearest hand/desk only. Image2 is final Compasso spatial/material reference: high-rise 12th-floor nighttime skyline far below, charcoal carpet, light gray laminate desktop (not wood), aluminum framing, fabric cubicle partitions, glass meeting partition and slim neutral ceiling lights. Replace all old Saúde binder shelf/wood floor/low treetops. Cinematic closer oblique medium two-shot from low tabletop height: pizza/checklist foreground create leading diagonal to faces/monitors, reduce empty tabletop to lower quarter rather than half frame; keep all key objects and both faces visible above dialogue region. Natural reflective metal and glass, matte carpet, cloth detail. Neutral overhead task lighting and faint cool window fill, localized warm skin colors, NOT blue-filter daytime nor uniform orange wash. No giant moon, no dramatic alarm light, no lettering/watermark, painterly matching original character style, no photo or pasted sprites.",
+      "native": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-78ea80db-009f-45dc-9ee2-658c968a3104.png",
+      "qa": "Não aprovada: tatuagem triangular saiu aberta em V; corrigir antes de integrar."
+    }
+  ],
+  "files": [
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9951336e-b0a5-41b5-95dd-3323e63438f2.png",
+      "sha256": "174DE547274E21EC8FA2C422C471A6CBB6A0253494F69AD255B0510C59B6229B",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s1.png",
+      "sha256": "A09123D105B444B8B3355189371B91F42FD45E6492A5238BD081B057E7F86A65",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde.png",
+      "sha256": "455E6FF626D51E1EA989DA3B3015463D0AFDBCA1B6E0E4BE43E549979E3E5A12",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-14cf7f84-559b-47eb-9e98-fd0a589b4983.png",
+      "sha256": "15FE03F66ECD8F60CBD3650DAA9BCE00C5018EEB290A7D0BE40492776746EE39",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4.png",
+      "sha256": "9019B07D046376F83B2B908E31850A76B04B233303B6E647F09593D8F0CD8A1E",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "sha256": "EB7603BC1101FA54CDE581BCA73FA0393D2AA509217C1BCBBF08D97721EB9633",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-e2d550cf-be06-4012-8608-3f05734451b0.png",
+      "sha256": "7ACF697F6811D01483A9A1FFD40C42CD5002DC1A829665817B85AA4FAF920234",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c1.png",
+      "sha256": "74629F5DED3E8FBBB1A93E6BBC42F8D8EBFF6BCA68B73F39D458FD2685974B30",
+      "width": 1671,
+      "height": 941
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_manha.png",
+      "sha256": "727F3EAA1A250646798032E33DAC99B0508DFECE6BF1FFD2ED5D41B68389E464",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3669f2b5-5f8a-4631-bc8a-f14f72c61ab7.png",
+      "sha256": "177D7A5BAF39A79A4DAC6987C2143EDCEA3508B6161722A5561AE78B5AB100DC",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ac257acb-f782-455a-bcde-b664c55a53ce.png",
+      "sha256": "9005035F846474C9B2E14327CB6A030A747C912A0E2AA1309373C7ED8C73CECC",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c2.png",
+      "sha256": "17485E3AC6A52DFE4E7BB1D21A397D2E6AC9C8C096311BD54C8E02A214A42D88",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-0a2723a8-b84d-4faa-807a-c1809d0c8fb3.png",
+      "sha256": "2070D36AC7FA7D7DA0A354637B89ABA482557B7E8D48A6DF6B9AD817881D32C0",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-78ea80db-009f-45dc-9ee2-658c968a3104.png",
+      "sha256": "416819D7033CF89D8506260AA2C4A901F5FAAF3C3F6FC5E7147B6A473E471445",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_festa.png",
+      "sha256": "70C64AD8497E8778315E989027E53E6D642DB4905FC77A3B574303B5AC8C692F",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "game/images/artifacts/co_sgc_legado.png",
+      "sha256": "382CB5F278FABD90F4ED2346AFD62712DE1BC8D8B1D4DB822BFA3F7C72F2CEBF",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/c3.png",
+      "sha256": "42125D91FCF10DD656FD966988BA9E4EC5C3B07A4D086A00ED364D0C9D23AC62",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/bg/compasso_escritorio_noite.png",
+      "sha256": "B6AA60E8DA58D2D19F1D23CDF7AE0F84295052C1D1C3DCF1D7D0E80D170E4CEE",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "game/images/cgs/s1.png",
+      "sha256": "174DE547274E21EC8FA2C422C471A6CBB6A0253494F69AD255B0510C59B6229B",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/cgs/s4.png",
+      "sha256": "15FE03F66ECD8F60CBD3650DAA9BCE00C5018EEB290A7D0BE40492776746EE39",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/cgs/c1.png",
+      "sha256": "7ACF697F6811D01483A9A1FFD40C42CD5002DC1A829665817B85AA4FAF920234",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/cgs/c2.png",
+      "sha256": "177D7A5BAF39A79A4DAC6987C2143EDCEA3508B6161722A5561AE78B5AB100DC",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "path": "game/images/cgs/c3.png",
+      "sha256": "2070D36AC7FA7D7DA0A354637B89ABA482557B7E8D48A6DF6B9AD817881D32C0",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "c1_overlay": {
+    "artifact": "game/images/artifacts/co_sgc_legado.png",
+    "recommended_monitor": [
+      960,
+      176,
+      540,
+      360,
+      1672,
+      941
+    ],
+    "measurement": "Painel claro observado aproximadamente x893..1565 e y174..536; região interna 3:2 evita moldura. Coordenadas em pixels da saída nativa, ainda sem teste no motor."
+  },
+  "limits": [
+    "Não foi executado SDK nesta frente compartilhada.",
+    "C1 precisa preservar composição do artefato real; não usar imagem base isolada para apresentar os dados.",
+    "Telas de trabalho de S1/C3 são superfícies neutras sem indicadores de sucesso; dados precisos exigem camada de artefato ligada à etapa.",
+    "Regeneração preserva continuidade narrativa e identidades visuais inspecionadas, sem afirmar igualdade pixel a pixel."
+  ]
+}

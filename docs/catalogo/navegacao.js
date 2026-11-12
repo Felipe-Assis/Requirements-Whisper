@@ -19,9 +19,13 @@
   function escurece(b) { b.noite.kind = 'escurecida'; return b; }
   var BG = {
     escritorio: bgs(IMG + 'bg/escritorio_interior_manha.png', IMG + 'bg/escritorio_interior_tarde.png', IMG + 'bg/escritorio_interior_noite.png'),
+    compasso: bgs(IMG + 'bg/compasso_escritorio_manha.png', IMG + 'bg/compasso_escritorio_tarde.png', IMG + 'bg/compasso_escritorio_noite.png'),
+    cab: bgs(IMG + 'bg/torre_cab_dia.png', IMG + 'bg/torre_cab_dia.png', IMG + 'bg/torre_cab_noite.png'),
+    cafe_torre: bgs(IMG + 'bg/cafe_torre_terreo_dia.png', IMG + 'bg/cafe_torre_terreo_dia.png', IMG + 'bg/cafe_torre_terreo_noite.png'),
+    refeitorio_torre: bgs(IMG + 'bg/refeitorio_torre_tarde.png', IMG + 'bg/refeitorio_torre_tarde.png', IMG + 'bg/refeitorio_torre_noite.png'),
     central: bgs(IMG + 'evolucao/interiores/farol_central_dia.png', IMG + 'evolucao/interiores/farol_central_dia.png', IMG + 'evolucao/interiores/farol_central_noite.png'),
     cafe: bgs(IMG + 'bg/empresa_cafe_manha.png', IMG + 'bg/empresa_cafe_tarde.png', IMG + 'bg/empresa_cafe_tarde.png', false, true),
-    refeitorio: bgs(IMG + 'bg/refeitorio_tarde.png', IMG + 'bg/refeitorio_tarde.png', IMG + 'bg/refeitorio_tarde.png', true, true),
+    refeitorio: bgs(IMG + 'bg/refeitorio_tarde.png', IMG + 'bg/refeitorio_tarde.png', IMG + 'bg/refeitorio_noite.png'),
     arquivo: bgs(IMG + 'bg/sala_arquivo_tarde.png', IMG + 'bg/sala_arquivo_tarde.png', IMG + 'bg/sala_arquivo_tarde.png', true, true),
     reunioes: bgs(IMG + 'bg/sala_reunioes_manha.png', IMG + 'bg/sala_reunioes_tarde.png', IMG + 'bg/sala_reunioes_tarde.png', false, true),
     servidores: bgs(IMG + 'bg/sala_servidores.png', IMG + 'bg/sala_servidores.png', IMG + 'bg/sala_servidores.png', false, false, true),
@@ -54,22 +58,22 @@
   var PREDIOS = {
     torre: {
       nome: 'Torre Vértice', rota: 'Corporativo', estado: 'motor', layout: 'andares', inicio: 'baia',
-      interno: 'Troca de sala com a tela do elevador (≈1 s, som, 0 min).',
+      interno: 'Troca interna sem custo; entre andares altos, cartão contextual sem fingir passagem pelo hall térreo.',
       semanas: [1, 2, 5, 7],
       pisos: ['15º', '12º', '3º', '2º', 'Térreo', 'Subsolo'],
       flag: 'Observação da central já feita (mostra o terminal)',
       salas: [
-        { id: 'sala_cab', nome: 'Sala do CAB', piso: '15º', sub: '15º andar · sala do CAB', bg: BG.reunioes, abre: 5, acoes: [] },
-        { id: 'baia', nome: 'Baia do Compasso', piso: '12º', sub: '12º andar · baia do Compasso', bg: BG.escritorio, abre: 1, acoes: [] },
+        { id: 'sala_cab', nome: 'Sala do CAB', piso: '15º', sub: '15º andar · sala do CAB', bg: BG.cab, abre: 5, acoes: [] },
+        { id: 'baia', nome: 'Baia do Compasso', piso: '12º', sub: '12º andar · baia do Compasso', bg: BG.compasso, abre: 1, acoes: [] },
         { id: 'central', nome: 'Central de atendimento', piso: '3º', sub: '3º andar · central de atendimento', bg: BG.central, abre: 1, acoes: ['Observar o atendimento'],
           objetos: [
             obj('fonte', 'Terminal de demonstração', 'evolucao/interiores/farol_terminal.png', 80, 695, 160, 100, 'Caminho do atendente: chamado → histórico → fila técnica → e-mail de suporte. Quatro abas para uma resposta. Três observações não são uma taxa de toda a central.', 'Guardar observação no notebook', 'flag'),
             BLOCO(315, 740, 'Pergunta de campo · resolvido para quem? O estado Resolvido não respondeu, sozinho, à pessoa que ligou. Esta nota não altera chamado, permissão ou trilha do sistema.'),
             GARRAFA(540, 650)] },
-        { id: 'refeitorio', nome: 'Refeitório', piso: '2º', sub: '2º andar · refeitório', bg: BG.refeitorio, abre: 1, acoes: ['Descansar'] },
-        { id: 'cafe', nome: 'Café do térreo', piso: 'Térreo', sub: 'térreo · café', bg: BG.cafe, abre: 1, acoes: ['Descansar'],
+        { id: 'refeitorio', nome: 'Refeitório', piso: '2º', sub: '2º andar · refeitório', bg: BG.refeitorio_torre, abre: 1, acoes: ['Descansar'] },
+        { id: 'cafe', nome: 'Café do térreo', piso: 'Térreo', sub: 'térreo · café', bg: BG.cafe_torre, abre: 1, acoes: ['Descansar'],
           objetos: [BLOCO(690, 640, NOTA_CAFE), GARRAFA(1020, 540), CANETA(550, 660)] },
-        { id: 'cidade_torre', nome: 'Torre Vértice · café público', piso: 'Térreo', sub: 'térreo · café e informações para visitantes', bg: BG.cafe, abre: 1, acoes: ['Conhecer o espaço público'], nota: 'Mesmo fundo do Café do térreo: duas entradas para o mesmo lugar visual.' },
+        { id: 'cidade_torre', nome: 'Torre Vértice · café público', piso: 'Térreo', sub: 'térreo · café e informações para visitantes', bg: BG.cafe_torre, abre: 1, acoes: ['Conhecer o espaço público'], nota: 'Mesmo fundo do Café do térreo: duas entradas para o mesmo lugar visual.' },
         { id: 'arquivo', nome: 'Sala do arquivo', piso: 'Subsolo', sub: 'subsolo · arquivo', bg: BG.arquivo, abre: 1, acoes: ['Estudar'] },
         { id: 'servidores', nome: 'Sala de servidores', piso: 'Subsolo', sub: 'subsolo · servidores', bg: BG.servidores, abre: 7, acoes: [] }
       ],

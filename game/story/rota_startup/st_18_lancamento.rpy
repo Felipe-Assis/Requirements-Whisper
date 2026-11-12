@@ -8,6 +8,7 @@ label st_18_lancamento:
     $ set_time(9, 0)
 
     play music music_office_motivated fadein 1.0
+    $ localidades_conteudo_limpar()
     scene bg startup_coworking_manha
     with fade
 
@@ -91,7 +92,8 @@ label st_18_lancamento:
     with dissolve
 
     play music music_office_concentrated_2 fadein 1.0
-    scene bg startup_coworking_tarde
+    $ localidades_conteudo_limpar()
+    scene bg startup_coworking_manha
     with fade
     $ set_time(12, 0)
 
@@ -102,6 +104,7 @@ label st_18_lancamento:
     "{i}No painel, a linha de cadastros faz uma curva para cima perto do almoço. Em uma hora, chegam oito vezes mais cadastros do que num dia comum.{/i}"
     hide tela_painel
     with dissolve
+    $ localidades_conteudo_mostrar("coworking", "metricas")
 
     show st_qualidade thinking at left_zoom
     show st_techlead thinking at right_zoom
@@ -137,13 +140,15 @@ label st_18_lancamento:
 
     # Quinta: todos estão juntos no demo day.
     $ set_available()
-    scene bg transito_tarde
+    $ localidades_conteudo_limpar()
+    scene bg transito_manha
     with fade
     $ set_time(14, 20)
 
     "{i}Quinta-feira. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
     "{i}Na altura do túnel, todo mundo fica quieto. O sinal some e volta. Lorena lança um café de R$ 5 de propósito. Aparece uma vez só.{/i}"
 
+    $ localidades_conteudo_limpar()
     scene bg demo_day_auditorio
     with fade
     $ set_time(15, 0)
@@ -219,6 +224,8 @@ label st_18_lancamento:
 
     st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido."
     st_ceo "Poderia mostrar cadastros. Hoje são mais de três mil, depois de ontem. Mas número de cadastro sobe com festa e com anúncio."
+    show screen informacoes_demoday
+    $ demoday_slide_mostrar()
     st_ceo "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41%% para 57%%. E 312 estudantes fecharam o último mês com o total conferido."
 
     "{i}É a métrica que vocês combinaram na semana 5, no aquário. Na plateia, alguém anota.{/i}"
@@ -333,6 +340,7 @@ label st_18_lancamento:
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     $ set_time(22, 0)
+    $ localidades_conteudo_limpar()
     scene bg quarto_noite
     with fade
     $ set_available("all")
@@ -345,6 +353,7 @@ label st_18_lancamento:
     call screen contacts_screen
 
     stop music fadeout 1.5
+    $ localidades_conteudo_limpar()
     scene black
     with fade
 
@@ -353,4 +362,6 @@ label st_18_lancamento:
     window hide
     pause 1.0
 
+    $ localidades_conteudo_limpar()
+    hide screen informacoes_demoday
     return

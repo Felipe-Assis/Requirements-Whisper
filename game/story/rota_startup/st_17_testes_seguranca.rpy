@@ -125,7 +125,7 @@ label st_17_testes_seguranca:
     play sound "audio/effects/cell_vibration.ogg"
     "{i}Seu celular vibra. É a Bia.{/i}"
 
-    show st_estudante portrait at center_zoom
+    show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Tipo assim: uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?"
     hide st_estudante
@@ -167,7 +167,7 @@ label st_17_testes_seguranca:
 
     "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
 
-    show st_estudante portrait at center_zoom
+    show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo."
     hide st_estudante
@@ -230,7 +230,7 @@ label st_17_testes_seguranca:
             $ energia_gastar(2, _("ficou até tarde sozinho"))
             $ im_hora_extra_somar(60)
             "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
-            show st_qualidade portrait at center_zoom
+            show st_qualidade portrait at retrato_remoto
             with dissolve
             st_qualidade "(mensagem) Ainda aí? Pedir ajuda cedo é técnica, não fraqueza. Amanhã às 9h a gente reproduz junto."
             hide st_qualidade

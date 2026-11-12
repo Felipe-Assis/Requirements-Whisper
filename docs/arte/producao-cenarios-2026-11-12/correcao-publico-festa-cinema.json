@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-12",
+  "task": "task_a276e1d32625",
+  "tool": "image_gen built-in",
+  "contract": {
+    "integrator": "ctx_025ed6959295",
+    "confirmation": "msg_680ad0f75dd0",
+    "use": "Publico somente evento do favor: acesa/projecao/blackout. Cabine, filmes alternativos e lembranca cadeiras vazias usam bases vazias."
+  },
+  "outputs": [
+    {
+      "file": "game/images/favores/bg/cine_sala_acesa_publico.png",
+      "prompt": "Use case: precise-object-edit. Add audience ONLY to this exact illuminated small cineclub auditorium background, preserving 1536x1024 3:2 canvas and pixel-position geometry of ALL architecture, seats, camera, SCREEN and frame. CRITICAL screen interior rectangle remains x447..1257 y178..525 exactly, unobstructed, blank same matte grey. Do not move, resize, straighten or repaint architecture. Populate 12 existing seats dispersed across middle and rear seating rows with distinct ordinary adult audience members seen naturally FROM BEHIND or subtle three-quarter back views, all seated facing screen. Varied ages, skin tones, shoulder widths, hair styles and subdued casual clothing: elderly grey hair, short curls, long ponytail, balding adult, close-cropped hair, wavy dark hair. No clones, no identifiable named protagonists, no front-facing portraits, no people standing. Human heads remain BELOW screen frame y560, mostly y585-770; heads sit on anatomically believable neck/shoulders with torsos hidden by chair backs. Match each row's perspective scaling. Keep nearest large foreground chairs unoccupied and entire RIGHT aisle clear for runtime actors. A few empty seats between small pairs, no crowd packed solid. Maintain existing warm ceiling/sconce lighting, painted 2D illustrated texture, natural contact occlusion into seats. No phones, food, signs, text or content on screen. Change ONLY addition of people, everything else invariant.",
+      "refs": [
+        "game/images/favores/bg/cine_sala_acesa.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-f63e4075-0535-4818-8290-88a08edc70da.png",
+      "path": "game/images/favores/bg/cine_sala_acesa_publico.png",
+      "sha256": "510606496959d5ca11c2b3ca9515c2ed65e6a565cfd33589667f2db32d978c73",
+      "width": 1536,
+      "height": 1024,
+      "visually_inspected": true
+    },
+    {
+      "file": "game/images/favores/bg/cine_sala_projecao_publico.png",
+      "prompt": "Use case: lighting-weather. Image 1 is the exact auditorium WITH 12 AUDIENCE MEMBERS to preserve; image 2 is lighting reference of same auditorium during projection, not audience layout. Convert image1 to projection light matching image2. Keep EXACT 1536x1024 3:2 canvas, camera, all screen corners x447..1257/y178..525, blank screen, frame, seats and EACH person's position, identity, clothing and pose unchanged. All 12 remain seated; nearest foreground chairs and right aisle empty. Turn ceiling/sconces OFF, warm low aisle safety lights remain. Soft neutral light from blank projection screen rims backs of heads, shoulders and chair tops, faces turned away. Do not shift or enlarge screen or place people across it. No beam/fog, no displayed film or lettering. Painted 2D style and original room geometry strictly unchanged, only illumination changes. Screen remains empty to receive approved runtime overlay.",
+      "refs": [
+        "game/images/favores/bg/cine_sala_acesa_publico.png",
+        "game/images/favores/bg/cine_sala_projecao.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-fe4bbbbb-3938-4896-a096-4af065aea696.png",
+      "path": "game/images/favores/bg/cine_sala_projecao_publico.png",
+      "sha256": "cee00104389a018a3b11a6971ad3cd34c88f1909c7cb5fcd05e0e73687a0597e",
+      "width": 1536,
+      "height": 1024,
+      "visually_inspected": true
+    },
+    {
+      "file": "game/images/favores/bg/cine_sala_escura_publico.png",
+      "prompt": "Use case: lighting-weather. Image1 is exact auditorium audience layout to preserve. Image2 is BLACKOUT lighting reference. Create blackout/end-of-film version of image1 with the SAME TWELVE people in identical seats, poses, hair and clothing, exact camera and 1536x1024 canvas. Screen interior remains x447..1257 y178..525, now dark non-emissive charcoal like image2. Ceiling and sconces OFF, only existing small warm aisle lights and very faint ambient fill. Remove bright projection rims from audience heads/shoulders; keep subtle readable silhouettes in dim room. Do not remove audience or move seats. Keep empty nearest foreground chairs and clear right aisle. No film, lettering, extra lamps, added people, fog or scene redesign. Same painted 2D style. Architecture and screen geometry absolutely invariant.",
+      "refs": [
+        "game/images/favores/bg/cine_sala_acesa_publico.png",
+        "game/images/favores/bg/cine_sala_escura.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-6769305e-1eb6-455f-8825-c74b3447d262.png",
+      "path": "game/images/favores/bg/cine_sala_escura_publico.png",
+      "sha256": "274ad8dcc7f7d228fc57d677fbc932c9cbf39bd7b17d9f75c3de1d3616394cb4",
+      "width": 1536,
+      "height": 1024,
+      "visually_inspected": true
+    },
+    {
+      "file": "game/images/bg/escritorio_interior_festa.png",
+      "prompt": "Use case: precise-object-edit. Image1 is exact birthday-decorated software team office background to edit. Image2 S4 is continuity reference for celebration materials/style ONLY; do NOT copy any of its named characters, faces or camera. Preserve image1 exact 1536x1024 composition, camera, windows, desks, blue chairs, cake trolley, balloons and bunting. Add THREE anonymous supporting coworkers discreetly in BACK depth only, not foreground: two seated at back desks seen from behind/three-quarter back and one seated further right rear desk; natural modest celebratory posture, subtle turned head or cup, no standing crowd, no loud cheering yet (surprise begins). Distinct ordinary clothes/hair: woman with long straight auburn ponytail wearing muted burgundy cardigan, dark-skinned man shaved head in muted teal plain shirt, woman short silver straight bob wearing muted navy. Do NOT resemble S4 cast: no floral shirt, cap/beard/glasses combination, black-jacket birthday man, curly-haired glasses woman, bald grey-bearded blazer man. Keep central foreground aisle and cake unobstructed for runtime named sprites. Turn the computer monitors ON with varied small plausible software work interfaces: left near monitor code editor with syntax-colored short lines on dark background; neighboring screen modest team chat conversation columns; back screens requirements document/checklist and simple wireframe; right near monitor a pale healthcare smoking-cessation app prototype with discreet header 'ByeByeFumo', plain form fields and small navigation, no real patient data; right laptop another source editor. Small screens incidental, readable narrative data will remain runtime UI. No dashboards/pie charts, no green success badge, no deployed/completed claims, no stock finance metrics. Preserve exact monitor shapes/angles and perspective, subtle light not neon. Keep afternoon light and painted 2D stylized finish, rich material detail, not photography. No new decorations, no foreground people, no extra desks. Screen content and 3 background coworkers are the only edits.",
+      "refs": [
+        "game/images/bg/escritorio_interior_festa.png",
+        "game/images/cgs/s4.png"
+      ],
+      "original_generated": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-b501d5a3-c2f7-43b8-a093-53820b42ab02.png",
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
+      "width": 1536,
+      "height": 1024,
+      "visually_inspected": true
+    }
+  ],
+  "originals": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_acesa.png",
+      "sha256": "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_escura.png",
+      "sha256": "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/cine_sala_projecao.png",
+      "sha256": "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/correcao-publico-festa-cinema-originais/escritorio_interior_festa.png",
+      "sha256": "eb7603bc1101fa54cde581bca73fa0393d2aa509217c1bcbbf08d97721eb9633",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "cg_reference": {
+    "path": "game/images/cgs/s4.png",
+    "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39",
+    "width": 1672,
+    "height": 941
+  },
+  "consumers": [
+    "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:73 fundo festa; :83 S4; apos retirada CG conversas",
+    "game/story/favores/06_cineclube.rpy:30 evento sala acesa, roda entre fileiras",
+    "game/scripts/mechanics/cinema_projecao.rpy:95-100 curta e blackout"
+  ],
+  "geometry": {
+    "native": [
+      1536,
+      1024
+    ],
+    "screen_visual_bounds": [
+      447,
+      178,
+      810,
+      347
+    ],
+    "runtime_overlay": [
+      560,
+      122,
+      1010,
+      435
+    ],
+    "edge_check": "Leitura de maior gradiente local nas bordas em y350 e x850; nao equivale registro completo.",
+    "edges_left_right_top_bottom": {
+      "acesa_base": [
+        448,
+        1257,
+        180,
+        521
+      ],
+      "acesa_publico": [
+        448,
+        1257,
+        179,
+        521
+      ],
+      "projecao_base": [
+        447,
+        1257,
+        179,
+        522
+      ],
+      "projecao_publico": [
+        447,
+        1257,
+        179,
+        523
+      ]
+    },
+    "result": "Escala/framing preservados, bordas laterais medidas iguais, variacao vertical de 1px na transicao de luminancia. Nao afirmar identidade pixel a pixel."
+  },
+  "qa": {
+    "cinema": "12 pessoas diversas de costas/3-4 sentadas nos mesmos lugares nos tres estados; tela livre, corredor direito e cadeiras mais proximas vazios; luz corresponde a acesa/projecao/blackout.",
+    "party": "3 colegas anonimos sentados, sem duplicar personagens S4; bolo e corredor livres, monitores variados de trabalho, sem resultado antecipado.",
+    "empty_bases_hash_verified": true,
+    "limits": [
+      "S4 tem camera complementar e monitores escuros; nao foi regenerada. Revisar corte no motor, sem exigir nova CG automaticamente.",
+      "Textos pequenos dos monitores gerados sao incidentais, parcialmente em ingles e imprecisos; nao sao copia fiel da UI ByeByeFumo nem fonte de informacao essencial.",
+      "Figurante de cabelo prateado ocupa meio-direita; deve ficar atras de sprites, pode ser coberto por personagem direito, requer QA.",
+      "Nao executado SDK/runtime/HUD/fonte ampliada; integrador deve validar overlay (560,122,1010,435) e retorno de estados.",
+      "No cinema as bordas tem variacao de luminancia de 1px; geometria visual preservada, sem garantia matematica de cada pixel.",
+      "Nao foram alteradas bases vazias cinema, runtime, HTML, audio ou CGs."
+    ]
+  },
+  "tracking": "TodoWrite indisponivel. Rastreio, contrato, producao, inspecao e manifesto concluidos."
+}

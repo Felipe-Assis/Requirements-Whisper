@@ -162,9 +162,9 @@ add("companheiros_rota", "sprite_existente", "César, Bia e Kauã acompanhando (
     existente=[ELENCO["César"], ELENCO["Bia"], ELENCO["Kauã"]])
 add("colega_republica", "sprite_existente", "Colega de República", ["jantar"], "existente", "P1", "reutilizar",
     existente=["game/images/characters/amigo/base.png", "game/images/evolucao/figurinos/npc_roommate_retorno.png"])
-add("so_fala", "sem_sprite", "Nina, Dona Nair, Lia, Guto, Mari, Celina, Seu Ademar, Rita, Dora, Iara, Rosa, colega da optativa, visitantes",
+add("so_fala", "sem_sprite", "Nina, Dona Nair, Lia, Guto, Mari, Seu Ademar, Rita, Dora, Iara, Rosa, colega da optativa, visitantes",
     ["concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "voluntariado", "prova", "mostra"], "sem arte", "P3", "manter só por fala",
-    obs="Decisão de Astra/coordenador. Se algum ganhar sprite, usar o estilo 'sprite' com uma pose neutral; Nair, Lia e Celina são os candidatos com mais falas.")
+    obs="Decisão de Astra/coordenador. Se algum ganhar sprite, usar o estilo 'sprite' com uma pose neutral; Nair e Lia são candidatos com mais falas. Celina saiu desta lista em 12/11: seis gestos e retrato entregues conforme celina-transito-entrega.md, integração/QA final pendentes; ver seção atual do catálogo.")
 
 # ---------------- Mapa ----------------
 LUGARES = [

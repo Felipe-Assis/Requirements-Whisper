@@ -1,0 +1,15 @@
+--- game/data/audio_local.json (antes desta janela)
++++ game/data/audio_local.json
+@@ -2056,6 +2056,12 @@
+     "bg praia_areia_noite": {
+       "music": "audio/local/music/orla_parque.ogg",
+       "ambience": "audio/local/ambience/orla_noite.ogg",
++      "route_music": {},
++      "layers": []
++    },
++    "bg copa_casarao_almoco": {
++      "music": "audio/local/music/cafe.ogg",
++      "ambience": "audio/local/ambience/startup_vidro.ogg",
+       "route_music": {},
+       "layers": []
+     }

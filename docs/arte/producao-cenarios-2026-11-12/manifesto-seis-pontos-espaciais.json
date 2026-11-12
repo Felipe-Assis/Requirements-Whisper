@@ -1,0 +1,259 @@
+{
+  "date": "2026-11-12",
+  "task": "task_784a409f0185",
+  "sdk_window": "aproximadamente 17:19–17:30; exclusivo, encerrado",
+  "status": "verificação localizada concluída; não é freeze global",
+  "runtime_files": [
+    {
+      "path": "game/scripts/mechanics/universidade.rpy",
+      "before_sha256": "1d902990495e6c41a9fa246cfb9709a69113b9bd0be1673e0b6158c1948fb460",
+      "after_sha256": "0e29a622399e4766993a88c3a125a7ed6e5a92564e2dd15051fcbb71aa865ebf"
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "before_sha256": "1fab823bfd5d34762e10fbeb0fdf120f7447362113440fd9a4052539cf1fe2e8",
+      "after_sha256": "4deae9c0c3f3977a4a7f842f65e4a62e9e845acf5f7dfbb67b686b824ae7f069"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+      "before_sha256": "566e82a092631e316f0a98e766f639f284e4b6aa9beccde26a51aae3fd83b7f9",
+      "after_sha256": "021a3519c129cab3b22573d5f806211113b55964d8b8b312e5f56f09b1f78f9f"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "before_sha256": "6e08c3e3be0516b18e5dd495ef5ddaefd13e846b60daf1afe13807083276182b",
+      "after_sha256": "52aa7f45f9b1c1a1aea46bd6f9bb7a65c1e12be17770e092e11d19325e0ee694"
+    },
+    {
+      "path": "game/story/rota_startup/st_10_almoco.rpy",
+      "before_sha256": "446cbc2ab39fdfa1e8d4b062bbad82fdbf8cad987ef204998a68076cf3d84578",
+      "after_sha256": "b22df659c90f62d2b46bef083a9a7a23c2ff1ddd03e73b8c23a99b979d81bd66"
+    },
+    {
+      "path": "game/data/cenarios_novos.rpy",
+      "before_sha256": "1011fd4c28f77cb95c188650384d15d0180fb727a538336734f794f27d767759",
+      "after_sha256": "4fd4c8049a721f6c8c8bfedcd359dcf65f0f95375f3c8f4bcc230883e9bff02f"
+    },
+    {
+      "path": "game/data/audio_local.json",
+      "before_sha256": "1ce3e640455b2ae0364ee710ade705c5b3a679e634dcd2a6d7103f645c8c2eb9",
+      "after_sha256": "509bdf2f8aa56e5da292e08668cd640b0dbdbf73a9051e8b0f0cbc267b2b9566"
+    },
+    {
+      "path": "game/data/audio_voice_cues.json",
+      "before_sha256": "2a135cdc5e0aef1c628ac441ca5d3fcd9890378c035e84649e52c3edc1811000",
+      "after_sha256": "92ababb188c73a215ef90f5a37902293f65b3805b97c7ad5f1380374b2e97b59"
+    },
+    {
+      "path": "game/data/audio_sfx_cues.json",
+      "before_sha256": "996953c5a3864c3d037fd6a499b3953ff55998be3e951c278e616de9be60d47c",
+      "after_sha256": "6989db0f9e8fca5f62534b9adcf76c729d6c60f0c33fadb75d0806ead531bdd3"
+    },
+    {
+      "path": "game/tests/audio_cenarios.rpy",
+      "before_sha256": "8b07d33b526b81c4abf3a495eb1dc5756fd5d1208807dc4e4c6d013c82f8805b",
+      "after_sha256": "cc9255d65d6037c702856ea506ee932c16acc9db8eca0e6aa716bc4f25a9f038"
+    },
+    {
+      "path": "game/scripts/mechanics/materiais_cenas.rpy",
+      "before_sha256": null,
+      "after_sha256": "ff4e254be3b9173111fbe742360fd05561157e85428437e2e7edcefd8b408b9e"
+    },
+    {
+      "path": "game/tests/seis_pontos_espaciais.rpy",
+      "before_sha256": null,
+      "after_sha256": "a45533a0ac7e252392d1df9b8d8816c1afb6aa023c11a41481825bf2193eaa9d"
+    }
+  ],
+  "producer_asset": {
+    "path": "game/images/bg/copa_casarao_almoco.png",
+    "sha256": "dde8f3d85129e317faa45946052360b8955c10b8507797e9fefac14a00241f29",
+    "manifest": "copa-casarao-almoco.json",
+    "consumer": "st_10_almoco somente"
+  },
+  "preserved": {
+    "audio_local_logic_matches_previous": true,
+    "copa_vazia_sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6"
+  },
+  "verification": {
+    "sdk_full_cases": 18,
+    "sdk_full_assertions": 42,
+    "lunch_final_cases": 2,
+    "lunch_final_assertions": 6,
+    "unique_cases": 18,
+    "cpu_audio_tests": 55,
+    "lint": "limpo 17:30:07",
+    "screenshots": 26,
+    "art_generated_by_this_worker": false,
+    "subjective_audio_listening": false
+  },
+  "limits": [
+    "Capturas diurnas; não revalidam toda campanha ou todos períodos",
+    "Materiais campus ficam sob HUD de fala; H e atividade existente permitem leitura",
+    "Varal não inventa obra do primeiro grupo ou da segunda etapa pendente",
+    "Nenhuma animação de consumo de comida: farofa fora de quadro após trecho correspondente",
+    "Pontes mantém papel/cola pintados e gesto de Aline; sem novo arranjo duplicado"
+  ],
+  "evidence": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/07_varal.rpy.diff",
+      "sha256": "4bb52bcf7c230f6ec29ce1bb639c159f8d25bc863465629b1db1a50ce042c7dd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco-final.txt",
+      "sha256": "9b77213394ca0f07580644dbf84c97e7bcd7c3c301bec98fd56400bf638ef8b5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_conversa_False.png",
+      "sha256": "043d6bc80c7ea92d877a239d3d24cac9fc40d7f89a4e6b61dcaa5289727c5881"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_conversa_True.png",
+      "sha256": "fbda12bcda38020d84e742aff37fd601cae4f3d6b94f91655f558dccc1f4e0a5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_False.png",
+      "sha256": "7cc5576349367f4cb8b31ec5c5d3e34713fc9e7eb8e82debafac20f3d09fff11"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_farofa_fora_False.png",
+      "sha256": "2574ee9cbf25b35ded38fd90e2a90538ef2f9905cafb2ecad87ac090d74630a6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_farofa_fora_True.png",
+      "sha256": "8ba3aaa8ffcf70f2aad09a85ebe187ccf9e437e2f264f5b03646f3cc9047e03b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_retorno_False.png",
+      "sha256": "34e49ad5574f605956d76e617efa51eb3a1956bd8f10bbe17c6ce447ddbba93e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_retorno_True.png",
+      "sha256": "edac86074e8a0eea3a6836e42c8e65ea19da4b954f0db775acb00619922f6530"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/almoco_True.png",
+      "sha256": "c7ee3bd8b6b1d4987979e494102549cb63488e6398d2aff9e37feb6026885eb3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio-cpu.txt",
+      "sha256": "12273c50babc8286c50a1dea9ecdae23019487b1a090a41ff7ceedecef89e3a3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_cenarios.rpy.diff",
+      "sha256": "d48a945640a36718cd7072c5a7b24adbde06397dfe5880d070772fa9416303cd"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_local.json.diff",
+      "sha256": "b5939ca0141c99b03a48696eb1320ebc156ab6780f73fddeecec9cb779425af4"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_sfx_cues.json.diff",
+      "sha256": "28cda3aecaab071732b5c4f8ae7ebbbe5ed6c093949cba7f128242bc5cad6cf9"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/audio_voice_cues.json.diff",
+      "sha256": "230f2e5df6a8425ec91f76195ca3f52a4b0ab12a79cb972d738c9c6ef1983e14"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_apoio_False.png",
+      "sha256": "b5ff71ad42921e62389df8bfa63c2c1bb0ae92a0984b77e60f4f786a36a90192"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_apoio_True.png",
+      "sha256": "b5ff71ad42921e62389df8bfa63c2c1bb0ae92a0984b77e60f4f786a36a90192"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_False.png",
+      "sha256": "db484d26f9fe4360097da9d395e198a807d06fc9ef2cf361c3070aacb1eda5f6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/campus_True.png",
+      "sha256": "9380dafc5154934e404844cdde46996d4de1dd207f63656daed5ad1008a4ca37"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/cenarios_novos.rpy.diff",
+      "sha256": "9c5ec5fce4a93c6d31d857ca8b7be5598fdeaca2ca7d058673c9902865121c06"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/final.txt",
+      "sha256": "48c19b4a0c07443f8e4820155c15baed87fbe4cf330a1fb38bc7e53778d88e9c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/lint.txt",
+      "sha256": "dfd31a677158781fefe075c4db8381252635f0792b7e1756486458b9a984e2c3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/polo_False.png",
+      "sha256": "c41c99130a7420e1a179a7d72410bab91b6181ead0a21fd439a42f9f8cfca8f7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/polo_True.png",
+      "sha256": "c72e24fd9c9353fff82de6e14e657e24a16768c6c81d511f5dc3373bf65c8a1f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/pontes_False.png",
+      "sha256": "80d3785c4d4e3e488ac2c3a58b3994bed2dbbf3d6e5079655a07226f54906195"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/pontes_True.png",
+      "sha256": "b415614c3ad2e45aafbc346948e48b82b15b811b4a4c227e3dabe563584b2f91"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/saude_False.png",
+      "sha256": "14aec40bd82553689c94d52d964de0dd2a043e18b224e46b59b18bb1187cefa1"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/saude_True.png",
+      "sha256": "b79595498a71d33cca26cf714c36c59b79d17022ab79cc5800ab50eb6f52e839"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/scene_3_reuniao_inicial.rpy.diff",
+      "sha256": "539ece11f11032121aa924b8d240e816a4878a0b7d4c3b3b9d29f29ac21edbd5"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/scene_6_entrevista_stakeholders.rpy.diff",
+      "sha256": "08abc4f28566b2719ed3fbd29cb02a5fff2fa73e22bf8b0bca8adc9bd7e00a5f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/st_10_almoco.rpy.diff",
+      "sha256": "693956bd2432af3129e67a4fa779bd251b83dfa781c1d78c2e5e6b63cc97ab4a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/universidade.rpy.diff",
+      "sha256": "09465242d95d72ed5d8727c426403270436129ef9cb9ecf772ddfc518d51a58d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/validacao_False.png",
+      "sha256": "52133d462a103bc62ba932de63d45e9e284c9123dd508e5f75906ad48737fe73"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/validacao_True.png",
+      "sha256": "68a82672e3ba3b434b547221cd8422df16f9a232d00a5a5ec648f46a6963f05c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_historia_False.png",
+      "sha256": "9c9186f4f7d86ec7bd5e1418aa02b944b1622fe043f2835aa35c2546f3eb192f"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_historia_True.png",
+      "sha256": "53f48b44f632229205da9b84a3860aed1bd2b084eadfc8536629da0f5d83681c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_rodizio_False.png",
+      "sha256": "89c63721fe2280a3abe3f7cd7247d5e24bb8b993ae59a7970589cb9cea32d218"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_rodizio_True.png",
+      "sha256": "f3ba1c6b9fe7229279158f8a5b477e649cf36d5834b3b077346438b72825f900"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_segunda_etapa_False.png",
+      "sha256": "f92d7aef1c48efb7160c395e128f325fdaeabe2959040a1e30f7f889e0b6e1d4"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-seis-pontos/varal_segunda_etapa_True.png",
+      "sha256": "6c200404c8e3a61e09265d731f07d1b33878e7835e8f969cfb921dfbe621cdb2"
+    }
+  ]
+}

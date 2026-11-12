@@ -36,7 +36,7 @@ label co_12_casa_sem3:
 
     $ advance_minutes(40)
     play sound "audio/effects/cell_vibration.ogg"
-    show co_legado portrait at left_zoom
+    show co_legado portrait at retrato_remoto
     with dissolve
     co_legado "(mensagem no grupo da equipe) Achei no armário uma foto do lançamento do SGC, 2008. Repararam no cabelo? Eu também tinha."
     co_legado "(mensagem no grupo da equipe) A gente comemorou com pão de queijo e uma queda do servidor às onze da noite."
@@ -50,7 +50,7 @@ label co_12_casa_sem3:
         "Dá para colocar essa foto no wiki do SGC?":
             $ add_friendship_point("co_qualidade", 1)
             hide co_legado
-            show co_qualidade portrait at left_zoom
+            show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem no grupo da equipe) Mais um ponto para a documentação. Coloca com data e nomes, [NOME_CO_LEGADO]. Foto sem legenda daqui a dez anos é mistério."
         "Curtir a foto.":

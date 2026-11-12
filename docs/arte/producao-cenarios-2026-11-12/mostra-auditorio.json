@@ -1,0 +1,127 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_60e520b825ea",
+    "tool":  "image_gen built-in",
+    "path":  "game/images/bg/mostra_auditorio.png",
+    "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-945c0e0d-ef02-4285-a9df-877369c0eabe.png",
+    "base":  "game/images/bg/demo_day_auditorio.png",
+    "attempts":  [
+                     {
+                         "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-085f7df5-9101-499e-9fe2-9a48dbf76d1b.png",
+                         "prompt":  "Use case precise-object-edit. Edit this EXACT approved auditorium image into exclusive small student exhibition variant. Preserve SAME1536x1024 framing camera perspective architecture materials color palette evening daylight and ALL existing light sources, stage stairs central aisle seats and existing audience. Only add a SMALL NARROW exhibition table ON THE RIGHT SIDE OF THE STAGE (not in aisle), tabletop approximately native x990..1335 y575..595, thin legs resting existing stage. On it THREE separate upright blank cream card panels in simple physical cardboard/wood tabletop stands facing camera, each about95px wide by125px tall, roughly x1000..1100,1110..1210,1220..1320 and y425..555. All three blank rectangular writing surfaces clearly visible, nonoverlapping, no text or images, no player result. Modest plausible scale, not huge poster walls. Keep central screen unobstructed above stands, central steps/aisle free and stage LEFT for character Helena. Add a partially lowered horizontal slat blind inside existing LEFT lateral window frame, slightly uneven bottom rail suggesting it has jammed partway, enough uncovered window to preserve existing sun angle and brightness; do not rebuild window or change room light. CENTRAL PROJECTION SCREEN keep exact frame/size but remove the existing rising chart, replace with plain softly lit pale blue-white projection surface for runtime contextual content, no graphics. Do not add people, logos, words, watermark, inventory items, additional furniture. Same detailed hand-painted VN aesthetic, exact original scene aside from these requested additions. Render full1536x1024, not crop.",
+                         "decision":  "Rejeitada por suportes pequenos; preservada na origem"
+                     },
+                     {
+                         "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-945c0e0d-ef02-4285-a9df-877369c0eabe.png",
+                         "prompt":  "Precise-object-edit to this image. Keep everything exactly unchanged except the small exhibition table and its THREE blank cards at right stage: these are TOO SMALL to read in game. Enlarge table horizontally LEFTWARD so tabletop spans native x970 to1320, top around y568; keep legs on stage and stair aisle clear. Enlarge EACH of three blank cream writing faces to approximately100px width and120px height: first spans x985..1085 y435..555, second1095..1195 y435..555, third1205..1305 y435..555. They are sturdy physical tabletop cardboard displays, three separate side-by-side faces, not overlapping, blank/no text, slightly perspective-correct but nearly front facing. All content face bottom above y560 native. Keep original projection frame and blank screen behind, blind, daylight colors geometry seating audience podium and all rest EXACTLY unchanged. Same1536x1024 frame. This targeted enlargement is required for runtime text readability; no new props.",
+                         "decision":  "Aceita após inspeção visual; texto longo depende consulta ampliada"
+                     }
+                 ],
+    "quads_native":  {
+                         "order":  "TL TR BR BL",
+                         "card1":  [
+                                       [
+                                           1036,
+                                           484
+                                       ],
+                                       [
+                                           1093,
+                                           484
+                                       ],
+                                       [
+                                           1087,
+                                           552
+                                       ],
+                                       [
+                                           1027,
+                                           552
+                                       ]
+                                   ],
+                         "card2":  [
+                                       [
+                                           1126,
+                                           484
+                                       ],
+                                       [
+                                           1185,
+                                           484
+                                       ],
+                                       [
+                                           1180,
+                                           552
+                                       ],
+                                       [
+                                           1119,
+                                           552
+                                       ]
+                                   ],
+                         "card3":  [
+                                       [
+                                           1217,
+                                           484
+                                       ],
+                                       [
+                                           1275,
+                                           484
+                                       ],
+                                       [
+                                           1269,
+                                           552
+                                       ],
+                                       [
+                                           1210,
+                                           552
+                                       ]
+                                   ],
+                         "tabletop":  [
+                                          [
+                                              1004,
+                                              553
+                                          ],
+                                          [
+                                              1302,
+                                              553
+                                          ],
+                                          [
+                                              1320,
+                                              568
+                                          ],
+                                          [
+                                              989,
+                                              568
+                                          ]
+                                      ],
+                         "projection_safe":  [
+                                                 [
+                                                     620,
+                                                     198
+                                                 ],
+                                                 [
+                                                     1285,
+                                                     198
+                                                 ],
+                                                 [
+                                                     1285,
+                                                     465
+                                                 ],
+                                                 [
+                                                     620,
+                                                     465
+                                                 ]
+                                             ]
+                     },
+    "contract":  "msg_c9bb3c9917e4 e msg_be01fa5606e3; evento/continuidade somente; mesma luz diurna; Helena esquerda",
+    "width":  1536,
+    "height":  1024,
+    "sha256":  "6f90a326a163d7268297fd1f67e3cde88788cbd1bd147fdfddd9383eaf3fc784",
+    "source_sha256":  "6f90a326a163d7268297fd1f67e3cde88788cbd1bd147fdfddd9383eaf3fc784",
+    "base_sha256":  "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea",
+    "base_backup":  "docs/arte/producao-cenarios-2026-11-12/mostra-auditorio/demo_day_auditorio-original.png",
+    "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/mostra-auditorio/recorte.png",
+    "crop_native":  [
+                        0,
+                        80,
+                        1536,
+                        864
+                    ]
+}

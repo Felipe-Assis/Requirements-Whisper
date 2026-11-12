@@ -1,0 +1,341 @@
+{
+    "date":  "2026-11-12",
+    "task":  "task_81e4170cbaec",
+    "status":  "Snapshot historico de localidades; correcoes posteriores e hashes atuais em manifesto-integracao-vida.json; entrega global parcial",
+    "assets_verified":  [
+                            {
+                                "path":  "game/images/bg/escritorio_interior_tarde.png",
+                                "sha256":  "455e6ff626d51e1ea989da3b3015463d0afdbca1b6e0e4be43e549979e3e5a12",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/compasso_escritorio_manha.png",
+                                "sha256":  "727f3eaa1a250646798032e33dac99b0508dfece6bf1ffd2ed5d41b68389e464",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/escritorio_interior_manha.png",
+                                "sha256":  "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/escritorio_interior_noite.png",
+                                "sha256":  "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/escritorio_interior_vazio.png",
+                                "sha256":  "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/escritorio_interior_festa.png",
+                                "sha256":  "eb7603bc1101fa54cde581bca73fa0393d2aa509217c1bcbbf08d97721eb9633",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/compasso_escritorio_tarde.png",
+                                "sha256":  "3f35bf0e9d0a93ecbd3f2befc1f94c4916f7da2a1caa382de43b318117c16340",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/compasso_escritorio_noite.png",
+                                "sha256":  "b6aa60e8da58d2d19f1d23cdf7ae0f84295052c1d1c3dcf1d7d0e80d170e4cee",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/compasso_escritorio_festa.png",
+                                "sha256":  "70c64ad8497e8778315e989027e53e6d642db4905fc77a3b574303b5ac8c692f",
+                                "producer_manifest":  "escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/casarao_reuniao_dia.png",
+                                "sha256":  "93c01932d764568c46061bd5851fc4ef2c932a0bc8c68529acac29442c3d4fa5",
+                                "producer_manifest":  "reunioes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/torre_reuniao_dia.png",
+                                "sha256":  "b55c5e2f2d0dfb30de9341b433cc554dde3ea2286c39e23ee794eff398984188",
+                                "producer_manifest":  "reunioes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/torre_cab_dia.png",
+                                "sha256":  "a794d5771b1ce3fea6bcd23a63010982882f4b0833e3f20050b87b2fae90cf5c",
+                                "producer_manifest":  "reunioes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/torre_cab_noite.png",
+                                "sha256":  "40b75c57e7acfd3db08a3910b0ed0dd4ada3dd5368514d126b657d8d9f65b893",
+                                "producer_manifest":  "reunioes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_esquina_manha.png",
+                                "sha256":  "37f8b29460dec0f1b478611338946362d8aa5a9dde1880c47bf0e6fbc2ad7f59",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_esquina_tarde.png",
+                                "sha256":  "4121a77087708b8c57d59d8164167bbf2dab64ef5fb29c2d13a1149601aa5466",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_esquina_noite.png",
+                                "sha256":  "468ceefb62496d1b9ee8c98e0a58a7de1932d84ad2df65efc72dcbc8de9bc8c3",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_esquina_chuva.png",
+                                "sha256":  "0ff66f912454c7ff3fe4dc63467456efa45a3e52b93c2d9d6eb8e6fbc97c4b39",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_casarao_tarde.png",
+                                "sha256":  "653a5904d78a13dae91d81215e694fdbdb540d205d208209745571d311f4cab1",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_casarao_dia.png",
+                                "sha256":  "c1902fe0e7511dfe015b34b25a8267a7f13c2a348aadc269c084b2e9b65d5a44",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_casarao_noite.png",
+                                "sha256":  "03706ba6d5d00c8451b762bd2760902a15ecb1935f0b548ba064a90810bb95ab",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_torre_terreo_dia.png",
+                                "sha256":  "195ae99ab1e47c216ec68538d826de8fb3e789b3cf51b79581bf96efa22562c1",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_torre_terreo_noite.png",
+                                "sha256":  "49c00c029dee57cb875a318facb9170d53c763dc5328a2580174a72ddff8bb3b",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/copa_torre_tarde.png",
+                                "sha256":  "3c87f80df83b13b041df771d46fa750922035aedc4060d1ffacd7afb5d97f004",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cafe_esquina_chuva_noite.png",
+                                "sha256":  "b59787302af97f5a6e124ac32e1cc18d68156f22eb6939692ec4cebfa930340a",
+                                "producer_manifest":  "cafes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/refeitorio_tarde.png",
+                                "sha256":  "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/refeitorio_noite.png",
+                                "sha256":  "77285b20480f4744fbe8d0ae2a5cc26fb448ca67b5fafaf5e868a5de48d28be0",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/refeitorio_torre_tarde.png",
+                                "sha256":  "84c015371e84cb024fa1125edba0b5943ba31d4dbe1eba2f1a8c4e1b8a0a302e",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/refeitorio_torre_noite.png",
+                                "sha256":  "c670b5039d575e53a39a1ab677f91440d5ec10114dcebd31fe4f2551b33a6ea0",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/bandejao_universitario_tarde.png",
+                                "sha256":  "ff604b199c8181358f9ead4e29915b42b02371caedb26e61a1938424cb08dfdf",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/bandejao_universitario_noite.png",
+                                "sha256":  "c7f517661defc7e09bdbbeef4ee7a7fc8a65cd3e74f0d6f5d30808c6b695f6cb",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/copa_casarao_tarde.png",
+                                "sha256":  "d16bece0dd4913ff6734cc9d8f1f7655264b6612221734140a41db80e6e9788e",
+                                "producer_manifest":  "refeitorios.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/j2_cafe.png",
+                                "sha256":  "d92a0b857f6dc502b9368b914107c7bb8ede75afbc782ebe366b5d7da2bed916",
+                                "producer_manifest":  "cgs-cafe-entrevista.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/u2.png",
+                                "sha256":  "349d8f49048d9135c933432556287b98afed5a60b4e75069239e595f91a4619b",
+                                "producer_manifest":  "cgs-cafe-entrevista.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/j2_cafe_noite.png",
+                                "sha256":  "930e39c4a683feec2e37572997bfc87e5bf137f8ca84b13e063f3ef8bdc5bbaa",
+                                "producer_manifest":  "cgs-cafe-entrevista.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/s1.png",
+                                "sha256":  "174de547274e21ec8fa2c422c471a6cbb6a0253494f69ad255b0510c59b6229b",
+                                "producer_manifest":  "cgs-escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/s4.png",
+                                "sha256":  "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39",
+                                "producer_manifest":  "cgs-escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/c1.png",
+                                "sha256":  "7acf697f6811d01483a9a1ffd40c42cd5002dc1a829665817b85aa4faf920234",
+                                "producer_manifest":  "cgs-escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/c2.png",
+                                "sha256":  "177d7a5baf39a79a4dac6987c2143edcea3508b6161722a5561ae78b5ab100dc",
+                                "producer_manifest":  "cgs-escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/cgs/c3.png",
+                                "sha256":  "2070d36ac7fa7d7da0a354637b89aba482557b7e8d48a6df6b9ad817881d32c0",
+                                "producer_manifest":  "cgs-escritorios.json"
+                            },
+                            {
+                                "path":  "game/images/bg/transito_manha.png",
+                                "sha256":  "7baa42c5e9d2b381b399c124aeebab9862ff94e25abfef9e6a6f7d48d6041c03",
+                                "producer_manifest":  "transito.json"
+                            },
+                            {
+                                "path":  "game/images/bg/transito_tarde.png",
+                                "sha256":  "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
+                                "producer_manifest":  "transito.json"
+                            },
+                            {
+                                "path":  "game/images/bg/transito_noite.png",
+                                "sha256":  "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
+                                "producer_manifest":  "transito.json"
+                            },
+                            {
+                                "path":  "game/images/bg/startup_coworking_manha.png",
+                                "sha256":  "0b18ac4ee99c935d8a7e8e161f2192699b09baff6009345f8ebd9ac0ddacfe0a",
+                                "producer_manifest":  "coworking-telas.json"
+                            },
+                            {
+                                "path":  "game/images/bg/startup_coworking_tarde.png",
+                                "sha256":  "25a0777509518a4814817a7e151cc3056266eb776d87abff94251b6dcd720817",
+                                "producer_manifest":  "coworking-telas.json"
+                            },
+                            {
+                                "path":  "game/images/bg/startup_coworking_noite.png",
+                                "sha256":  "5bb4c0af0c68ab072dd3ceabe8aebf4b84abd1a6cda73d08d37e2e4b0d0ac029",
+                                "producer_manifest":  "coworking-telas.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/republica_cozinha_tarde.png",
+                                "sha256":  "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/republica_cozinha_noite.png",
+                                "sha256":  "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/bg/cozinha_noite.png",
+                                "sha256":  "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/cine_sala_acesa.png",
+                                "sha256":  "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/cine_sala_escura.png",
+                                "sha256":  "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/cine_sala_projecao.png",
+                                "sha256":  "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
+                                "producer_manifest":  "manifesto-cozinha-cinema.json"
+                            },
+                            {
+                                "path":  "game/images/bg/empresa_cafe_tarde.png",
+                                "sha256":  "c1d82352d253aef7e4755c3eaed0f99b5f8228cb6aacea01a116c2dfa3ea7fea",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/bg/sala_reunioes_tarde.png",
+                                "sha256":  "44f1ee2307c314ea648c7f6dea5f445facdbd45fc19e90585cb60026d407fc86",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/bg/empresa_cafe_manha.png",
+                                "sha256":  "92fd376c9f6cc8ea3491d35ba0c6c28ff06c6005a54955d44e0188a50caeb528",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/bg/empresa_cafe_noite.png",
+                                "sha256":  "68cb71411c4408f2e95ff3636daacf5ad0f14d24c22842f4aedee1ff533e8a15",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/bg/sala_reunioes_manha.png",
+                                "sha256":  "9ddbea164f3d21071f7f1dbbd66e9b310613b2e09559ece7b25a9717899b249e",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/bg/sala_reunioes_noite.png",
+                                "sha256":  "e775e5a38aa6a60f741d21943ede0ecd18dc3ee507f104adc0a6256def495eda",
+                                "producer_manifest":  "polo-refinos.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/cine_foyer_tarde.png",
+                                "sha256":  "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/cine_foyer_noite.png",
+                                "sha256":  "420063b9fa46648b325543857ece517c4b93747cfe880c07198946277f93ea0e",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/mercado_atelie_tarde.png",
+                                "sha256":  "20b635af1c67f90018b3029ad271302ced3381a9e5a1466c3e2fc0092af5ae7c",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/mercado_atelie_noite.png",
+                                "sha256":  "ceb2536daad2a0da188337b70af79335a4f1d50e60472b404c3d668ac7d8453a",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/pontes_sala_fazer.png",
+                                "sha256":  "aeaf5ca350df5274aa133fa405ea9aad358bfc93dc037990cfe88827b19146e2",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/favores/bg/pontes_sala_fazer_noite.png",
+                                "sha256":  "a7e5b9333b7e4f9fc23e2730266449184b807c0586c7c97339702842b3a9ceec",
+                                "producer_manifest":  "foyer-atelie-pontes.json"
+                            },
+                            {
+                                "path":  "game/images/bg/aterro_parque_dia.png",
+                                "sha256":  "69aefff1a34e1d03127e778f630c210d8bc9dfd1c0012ef2aef9c7113c0623b8",
+                                "producer_manifest":  "aterro-parque.json"
+                            },
+                            {
+                                "path":  "game/images/bg/aterro_parque_tarde.png",
+                                "sha256":  "e67d03d77a6acd241c978536f57de360c3bff37a7702721315ce7a9edf736507",
+                                "producer_manifest":  "aterro-parque.json"
+                            },
+                            {
+                                "path":  "game/images/bg/aterro_parque_noite.png",
+                                "sha256":  "f1ad63fa849c5db69e799e208a8355daa3b1e3e1fd2a114f7215b983f9bccd8f",
+                                "producer_manifest":  "aterro-parque.json"
+                            }
+                        ],
+    "limitations":  [
+                        "SDK com audio dummy; nao houve QA auditivo",
+                        "Filme espacial e Aterro em producao; camadas contextuais e lint final pendentes"
+                    ]
+}

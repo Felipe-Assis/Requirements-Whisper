@@ -22,22 +22,22 @@ init 3 python:
         "longe": {"co_solicitante": ("subestacao", "celular", _("em campo, sem sinal"))},
         "pois": [
             {"id": "baia", "nome": _("Baia do Compasso"), "lugar": "torre_vertice", "sub": _("12º andar · baia do Compasso"),
-             "bg": "escritorio_interior_tarde",
-             "bg_semana": {8: "escritorio_interior_noite"}, "abre": 1, "acoes": [], "icone": "programando"},
+             "bg": "compasso_escritorio_tarde",
+             "bg_semana": {8: "compasso_escritorio_noite"}, "abre": 1, "acoes": [], "icone": "programando"},
             {"id": "central", "nome": _("Central de atendimento"), "lugar": "torre_vertice", "sub": _("3º andar · central de atendimento"),
              "bg": "central_atendimento_tarde", "bg_noite": "central_atendimento_noite",
              "abre": 1, "acoes": ["observar"], "icone": "atendendo"},
             {"id": "cafe", "nome": _("Café do térreo"), "lugar": "torre_vertice", "sub": _("térreo · café"),
-             "bg": "empresa_cafe_tarde",
+             "bg": "cafe_torre_terreo_dia",
              "abre": 1, "acoes": ["descansar"], "icone": "cafe"},
             {"id": "refeitorio", "nome": _("Refeitório"), "lugar": "torre_vertice", "sub": _("2º andar · refeitório"),
-             "bg": "refeitorio_tarde",
+             "bg": "refeitorio_torre_tarde",
              "abre": 1, "acoes": ["descansar"], "icone": "conversando"},
             {"id": "arquivo", "nome": _("Sala do arquivo"), "lugar": "torre_vertice", "sub": _("subsolo · arquivo"),
              "bg": "sala_arquivo_tarde",
              "abre": 1, "acoes": ["estudar"], "icone": "estudando"},
             {"id": "sala_cab", "nome": _("Sala do CAB"), "lugar": "torre_vertice", "sub": _("15º andar · sala do CAB"),
-             "bg": "sala_reunioes_tarde",
+             "bg": "torre_cab_dia", "bg_noite": "torre_cab_noite",
              "abre": 5, "acoes": [], "icone": "reuniao"},
             {"id": "servidores", "nome": _("Sala de servidores"), "lugar": "torre_vertice", "sub": _("subsolo · servidores"),
              "bg": "sala_servidores",
@@ -45,8 +45,8 @@ init 3 python:
             # Fora da torre, a 15 min a pé (mapa-cidade.md §2.3): descansar
             # custa 75 min aqui. Conteúdo: im_corporativo_descansar_aterro.
             {"id": "aterro", "nome": _("Parque do Aterro"), "lugar": "aterro", "sub": _("beira da baía"),
-             "bg": "transito_tarde",
-             "bg_semana": {8: "transito_noite"}, "abre": 2, "acoes": ["descansar"], "icone": "descansando"},
+             "bg": "aterro_parque_dia",
+             "abre": 2, "acoes": ["descansar"], "icone": "descansando"},
         ],
     }
 

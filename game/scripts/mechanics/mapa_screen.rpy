@@ -338,10 +338,10 @@ init python:
         return Text(texto, size=40, bold=True, color="#ffffff"), (None if t >= 1.0 else 0.05)
 
     def im_transicao_fundo(desl):
-        img = _im_img(desl.get("imagem"))
-        if img:
-            return Transform(img, xysize=(config.screen_width, config.screen_height), fit="cover")
-        return im_bg_disp(desl.get("fundo"))
+        img = desl.get("imagem")
+        if not img or not renpy.loadable(img):
+            raise Exception("Arte de transição ainda não entregue: %s" % img)
+        return Transform(img, xysize=(config.screen_width, config.screen_height), fit="cover")
 
     def im_resumo_caminho(r):
         """Linha do fechamento: "No caminho: 40 min (2 trajetos)" (§5)."""
@@ -813,7 +813,7 @@ screen im_transicao(desl, cartao=False):
     # arte chegar, o bg "fundo" de MAPA_MEIOS.
     modal True
     zorder 60
-    if cartao:
+    if cartao or desl.get("imagem") is None:
         add Solid("#101820")
         frame:
             style "nb_painel"

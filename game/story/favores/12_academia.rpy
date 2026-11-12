@@ -1,5 +1,6 @@
 label favor_historia_academia(etapa="preparar"):
     $ set_available("all")
+    $ cenario_servico_mostrar()
     $ favor_historia_pessoa("malu", "retorno_neutral" if etapa == "retorno" else "neutral")
     if etapa == "preparar":
         "{i}Malu muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}"

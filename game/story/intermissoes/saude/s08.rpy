@@ -51,7 +51,7 @@ label im_saude_s8_conversar_developer_requirements:
 # Observar no ambulatório: "O sistema novo no ambulatório" (só cena, Dra. Nathalia).
 label im_saude_s8_observar_ambulatorio:
     "{i}Você atravessa a praça das palmeiras até o Instituto. Hoje não é dia de entrevista nem de teste: é dia de consulta comum.{/i}"
-    show doutora_2 positive at right_zoom
+    show doutora_2 positive at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Chegou na hora certa! Primeiro paciente da manhã no sistema novo. Paciente de verdade, não o [NOME_DEVELOPER_TEST] fingindo que tem sessenta anos."
     "{i}O paciente deixa você ficar num canto, sem anotar nome. Você senta perto da estante e só olha.{/i}"

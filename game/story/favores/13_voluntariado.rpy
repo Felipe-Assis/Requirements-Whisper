@@ -1,5 +1,6 @@
 label favor_historia_voluntariado(etapa="preparar"):
     $ set_available("all")
+    $ cenario_servico_mostrar()
     $ favor_historia_pessoa("aline", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}Pela janela, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue. Aline prende uma faixa com o cotovelo.{/i}"
@@ -11,7 +12,9 @@ label favor_historia_voluntariado(etapa="preparar"):
         call favor_historia_convite("voluntariado")
         if not _return:
             favor_aline "Pode vir conhecer uma oficina sem escala de serviço. Vou acertar o urgente com o pessoal daqui."
+            $ localidades_conteudo_limpar()
             return False
+        $ localidades_conteudo_mostrar("pontes", "preparar")
         call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))
         $ favor_historia_pessoa("aline", "thinking")
         favor_aline "Li ‘ajudar’ e completei o resto sozinha. Já distribuí carimbo para uma versão imaginária de uma pessoa."
@@ -19,6 +22,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Ela retira a fita do cartão vazio e o vira para usar como rascunho.{/i}"
         call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))
         if _return is False:
+            $ localidades_conteudo_limpar()
             return False
         $ favor_escolher("voluntariado", "plano", _return)
         favor_aline "Vou confirmar a função de Rosa com as palavras que ela usou."
@@ -36,6 +40,7 @@ label favor_historia_voluntariado(etapa="preparar"):
                 $ favor_retornar("voluntariado", "preparar")
                 favor_aline "Consigo olhar para sábado sem fazer conta com o ombro. Depois te conto o que aconteceu."
             "Deixar como rascunho, sem substituir o aviso":
+                $ localidades_conteudo_limpar()
                 return False
     elif etapa == "retorno":
         "{i}Depois do sábado, há aparas numa caixa e um caderno amarelo sobre a mesa. Você veio ouvir o relato; não esteve automaticamente na oficina.{/i}"
@@ -45,6 +50,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         else:
             favor_aline "Terminamos os cadernos e guardamos a mesa com Rosa. Os carimbos ficaram na caixa. A próxima data ainda precisa ser combinada."
             $ favor_escolher("voluntariado", "tarde", "nao_programada")
+        $ localidades_conteudo_mostrar("pontes", "retorno")
         $ favor_historia_pessoa("aline", "retorno_thinking")
         if favor_historia_valor("voluntariado", "mesa") == "comprida":
             favor_aline "Três pessoas procuraram a mesma tesoura. A solução foi pedir. Revolucionário."
@@ -68,7 +74,9 @@ label favor_historia_voluntariado(etapa="preparar"):
         $ fh_chave = favor_emprestar("voluntariado", "pontes_chave", NOME_FAVOR_ALINE, im_semana_atual)
         if not fh_chave:
             favor_aline "A retirada não foi confirmada. Vamos manter a reserva pendente, sem entrar."
+            $ localidades_conteudo_limpar()
             return False
+        $ localidades_conteudo_mostrar("pontes", "continuidade")
         "{i}Aline separa papel e cola para este caderno. Você compara a dobra antes de colar; uma borda fica ligeiramente torta.{/i}"
         favor_aline "O meu ficou assim também. Quer reforçar essa dobra ou manter a marca?"
         menu (tipo="conversa"):
@@ -78,9 +86,11 @@ label favor_historia_voluntariado(etapa="preparar"):
                 $ favor_escolher("voluntariado", "caderno", "marca")
         $ favor_entregar("voluntariado", "pontes_caderno")
         "{i}Você recolhe as aparas e devolve a chave. Ela volta ao gancho, e o caderno feito fica com você.{/i}"
+        $ localidades_conteudo_limpar()
         $ favor_devolver("voluntariado", "pontes_chave")
         favor_aline "Hoje preparei a sala sabendo o que vinha. Foi bom ter você aqui no horário combinado."
         $ favor_retornar("voluntariado", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
+    $ localidades_conteudo_limpar()
     return True

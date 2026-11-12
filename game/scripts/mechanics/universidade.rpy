@@ -1,6 +1,7 @@
 label universidade_aula_aberta:
+    show campus_aula_material
     "{i}[NOME_DEVELOPER_QUALITY] conduz a atividade como convidada da aula aberta. A experiência dela com qualidade ajuda a propor os exemplos de hoje.{/i}"
-    show developer_quality positive at right_zoom
+    show developer_quality positive at campus_pessoa
     developer_quality "Escolha uma folha para experimentar. Os exemplos são fictícios: você pode testar uma ideia sem expor o projeto do estágio."
     hide developer_quality
     "{i}Na mesa da aula aberta, três folhas convidam você a comparar, experimentar e escolher. Uma delas cabe na hora de hoje.{/i}"
@@ -10,6 +11,7 @@ label universidade_aula_aberta:
         "{i}Você guarda uma ideia da aula. Ela ainda precisa encontrar uma situação real: a folha não alterou o projeto do estágio.{/i}"
     else:
         "{i}Você fecha a folha por enquanto. A aula e o restante da noite continuam sendo escolhas suas.{/i}"
+    hide campus_aula_material
     return
 
 screen universidade_folha_hierarquia(a, tam):

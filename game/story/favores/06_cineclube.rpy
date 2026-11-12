@@ -1,12 +1,23 @@
 label favor_historia_cineclube(etapa="preparar"):
     $ set_available("all")
+    $ localidades_conteudo_limpar()
+    if etapa.startswith("filme_"):
+        call cinema_sessao(etapa[6:])
+        $ renpy.hide("celina")
+        return _return
+    if etapa in ("preparar", "retorno"):
+        $ localidades_conteudo_mostrar("foyer", etapa)
     if etapa == "preparar":
+        $ celina_mostrar("preparo", "acolher")
         favor_celina "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora em outro bloco."
         call favor_historia_convite("cineclube")
         if not _return:
             favor_celina "Sem reservar cadeira até você confirmar. O cartaz continua por aqui."
+            $ localidades_conteudo_limpar()
+            $ renpy.hide("celina")
             return False
         call screen favor_folha(_("Quando a rua acorda"), [(_("Quatro quadros da cópia recebida"), _("Portão levantando. Mãos estendendo uma toalha. Banca de frutas. Ônibus vazio virando a esquina.")), (_("Fim da cópia"), _("A projeção escurece depois do ônibus. Duração: 12 minutos."))], origem=_("Filme ficcional do cineclube · leitura sem espera real"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))
+        $ celina_mostrar("preparo", "conferir")
         favor_celina "Ué. Acabou. Eu lembrava de outra última cena."
         "{i}O envelope da montadora distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}"
         favor_ademar "Minha filha perguntou se eu tinha tempo de fala."
@@ -14,30 +25,40 @@ label favor_historia_cineclube(etapa="preparar"):
         favor_ademar "Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado."
         call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
         if _return is False:
+            $ localidades_conteudo_limpar()
+            $ renpy.hide("celina")
             return False
         $ favor_escolher("cineclube", "formato", _return)
+        $ celina_mostrar("preparo", "explicar")
         favor_celina "Agora o cartaz consegue dizer o que a gente de fato tem."
         $ favor_retornar("cineclube", "preparar")
     elif etapa == "evento":
+        show bg favor_cine_sala_acesa_publico
+        $ celina_mostrar("sessao", "acolher")
         if favor_historia_valor("cineclube", "formato") == "comentada":
             "{i}Antes da sessão, Celina mostra a resposta de Rita: os doze minutos podem ser exibidos, com o trecho separado depois e aviso de sessão comentada. Ademar confirma o uso de sua fala.{/i}"
+            $ celina_mostrar("sessao", "conferir")
             favor_celina "Sem colar como se fosse uma montagem da Rita. O intervalo fica visível."
             $ favor_escolher("cineclube", "trecho_autorizado", True)
             $ rw_audio_direct("projecao")
+            call cinema_curta(publico=True)
             call screen favor_folha(_("Sessão comentada"), [(_("Filme · 12 minutos"), _("Portão, toalha, banca, ônibus. Créditos de Rita.")), (_("Depois dos créditos"), _("Trecho separado, autorizado: Ademar e outra pessoa esperam na antiga parada."))], origem=_("Exibição ficcional · duas partes identificadas"), imagem=favor_historia_asset("cine_foto_ademar", "artefatos"))
             $ rw_audio_direct("conversa")
             favor_ademar "Ela chegou atrasada nesse dia. No filme, espera comigo para sempre."
         elif favor_historia_valor("cineclube", "formato") == "roda":
-            "{i}As cadeiras formam uma roda. A foto da rua fica ao centro, identificada como fotografia.{/i}"
+            "{i}A roda de relatos acontece entre as fileiras. A foto da rua circula, identificada como fotografia; o projetor fica desligado.{/i}"
             favor_ademar "Tiraram a placa para pintar o muro. Fiquei segurando. Um moço perguntou se eu era o endereço."
             favor_celina "A roda aconteceu. A longa ainda depende da cópia e de uma data; não vou anunciar como assistida."
             $ favor_escolher("cineclube", "longa", "pendente")
         else:
+            $ celina_mostrar("sessao", "conferir")
             favor_celina "Antes de apagar a luz: esta é a versão de doze minutos. Termina no ônibus; a conversa da parada não está nesta cópia."
             $ rw_audio_direct("projecao")
+            call cinema_curta(publico=True)
             call screen favor_folha(_("Sessão de 12 minutos"), [(_("Último quadro"), _("O ônibus vazio vira a esquina. A imagem escurece, entram os créditos."))], origem=_("Quando a rua acorda · montagem de Rita"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))
             $ rw_audio_direct("conversa")
             favor_ademar "A rua ficou bonita. Mais apressada do que eu lembro."
+        $ celina_mostrar("sessao", "acolher")
         favor_celina "Sua tarefa terminou. Obrigada por ajudar a conferir e ficar até encerrarmos."
         $ favor_retornar("cineclube", "evento")
         $ favor_concluir("cineclube", "formato_realizado")
@@ -55,6 +76,7 @@ label favor_historia_cineclube(etapa="preparar"):
         $ rw_audio_direct("presente")
         call favor_historia_presente("cineclube", "cine_cartao_programa", _("Celina oferece o cartão de participante e o programa do formato realizado. Não são vaga garantida nem acesso livre à cabine."))
     elif etapa == "retorno":
+        $ celina_mostrar("sessao", "explicar")
         if favor_historia_valor("cineclube", "formato") == "roda":
             favor_celina "O cartaz da roda ficou aqui. A longa continua esperando confirmação."
         else:
@@ -62,8 +84,15 @@ label favor_historia_cineclube(etapa="preparar"):
         call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))
         $ favor_retornar("cineclube", "retorno")
     elif etapa == "continuidade":
+        $ celina_mostrar("preparo", "conferir")
         favor_celina "Confirmamos esta janela. Pode entrar comigo. Os arquivos pessoais da montadora ficam fechados."
+        favor_celina "Hoje temos outra programação: Maré de Estrelas, um filme original apresentado em três quadros. Se preferir, ficamos só na visita combinada."
+        call cinema_abertura
+        $ favor_escolher("cineclube", "mare_estrelas_assistido", bool(_return) or favor_historia_valor("cineclube", "mare_estrelas_assistido", False))
         "{i}Ela abre a cópia liberada e aponta a duração antes da primeira imagem. Você compara com o programa que foi usado na sessão.{/i}"
+        $ celina_mostrar("preparo", "explicar")
         favor_celina "Uma linha tão pequena, e mudou aquela tarde inteira."
         $ favor_retornar("cineclube", "continuidade")
+    $ localidades_conteudo_limpar()
+    $ renpy.hide("celina")
     return True

@@ -159,6 +159,8 @@ init python:
             q = joice_poi_estado(q, semana, rota)
             q = favor_poi_estado(q, semana, rota)
             if q is not None:
+                q = cenarios_poi_estado(q)
+            if q is not None:
                 saida.append(q)
         return saida
 
@@ -172,6 +174,22 @@ init python:
             return None
         p = joice_poi_estado(p, semana, rota)
         p = favor_poi_estado(p, semana, rota) or p
+        if pid == "laboratorio":
+            luz = "noite" if store.game_hour >= 18 or store.game_hour < 6 else "dia"
+            fechado = pid in (im_dados(semana, rota) or {}).get("fechados", {})
+            return "laboratorio_" + luz + ("" if fechado else "_ativo")
+        if pid in ("refeitorio", "bandejao"):
+            familia = {"saude": "refeitorio", "corporativo": "refeitorio_torre",
+                       "startup": "bandejao_universitario"}[im_rota(rota)]
+            luz = "noite" if store.game_hour >= 18 or store.game_hour < 6 else "tarde"
+            fechado = pid in (im_dados(semana, rota) or {}).get("fechados", {})
+            return familia + "_" + luz + ("" if fechado else "_ocupado")
+        if pid in ("mesa", "baia") and im_rota(rota) in ("saude", "corporativo"):
+            familia = "escritorio_interior_" if im_rota(rota) == "saude" else "compasso_escritorio_"
+            return familia + time_period() + "_ocupado"
+        cafe = cenario_cafe_luz(p.get("bg", ""))
+        if cafe:
+            return cafe
         # Variantes próprias conservam a geometria; o relógio existente é
         # a referência, sem calendário ou custo de tempo paralelo.
         if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
@@ -280,7 +298,7 @@ init python:
         return (acao,)
 
     def im_ja_feita(semana, acao, poi, alvo, rota=None):
-        if getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar"):
+        if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
             reg = im_registro_bloco(semana, rota, criar=False)
         else:
             reg = im_registro_semana(semana, rota, criar=False)
@@ -484,7 +502,11 @@ init python:
             chegada = MAPA_SOM_PORTA
         else:
             chegada = None
-        return _im_desl_info(t, de, para, chegada, cobra=True)
+        info = _im_desl_info(t, de, para, chegada, cobra=True)
+        if t["meio"] == "elevador" and t["de"] == t["para"]:
+            if any("térreo" in p.get("sub", "") for p in (origem_poi, destino_poi) if p):
+                info["imagem"] = cenario_transicao("elevador", info["hora_ini"], info["hora_fim"])
+        return info
 
     def im_deslocamento_casa_info(rota=None):
         """
@@ -514,7 +536,7 @@ init python:
         som = meio.get("som")
         imagem = None
         if t["meio"]:
-            imagem = MAPA_CIDADE.get("pasta_transicoes", "") + t["meio"] + ".png"
+            imagem = cenario_transicao(t["meio"], ini, fim, t["de"], t["para"])
         return {
             "minutos": t["minutos"] if cobra else 0, "meio": t["meio"],
             "meio_nome": __(meio["nome"]) if meio else "",
@@ -609,7 +631,7 @@ init python:
         minutos = base["min"] + desl["minutos"]
         e = base["energia"]
         feita = im_ja_feita(semana, acao, poi, alvo, rota)
-        motivo = None
+        motivo = cenarios_motivo(acao, _im_minutos_do_dia() + desl["minutos"], _im_minutos_do_dia() + minutos)
         if feita:
             motivo = __("Já feito hoje")
         elif minutos > store.im_minutos:
@@ -666,7 +688,7 @@ init python:
         ops = []
         for poi in im_pois(semana, rota):
             if store.im_semana_atual == semana and getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta"):
-                if poi["id"] != "campus_sala":
+                if poi["id"] not in ("campus_sala", "biblioteca"):
                     continue
             if poi["estado"] != "aberto":
                 continue
@@ -689,6 +711,9 @@ init python:
                 if publica in poi.get("acoes", []):
                     pares.append((publica, pid))
             pares.extend(favor_pares(pid, semana, rota))
+            for nova_acao in CENARIOS_ACOES:
+                if nova_acao in poi.get("acoes", []):
+                    pares.append((nova_acao, pid))
             for compromisso in ("aula", "grupo"):
                 if compromisso in poi.get("acoes", []):
                     noite = getattr(store, "im_bloco_atual", "principal")
@@ -760,6 +785,8 @@ init python:
                 reg["extra"] = d["estudar"]
         elif acao == "descansar":
             energia_ganhar(IM_ACOES["descansar"]["energia"], IM_ACOES["descansar"]["nome"])
+        elif acao == "praia_descanso":
+            energia_ganhar(1, IM_ACOES[acao]["nome"])
         elif acao == "ajudar":
             im_amizade(alvo, IM_AMIZADE["ajudar"])
             pista = d.get("ajudar", {}).get(alvo)
@@ -821,6 +848,8 @@ init python:
         rota = im_rota(rota)
         semana = semana or store.im_semana_atual
         acao, alvo = op["acao"], op["alvo"]
+        if acao in CENARIOS_ACOES:
+            return "cenario_" + acao
         if acao == "visita_publica":
             return "cidade_visita_" + op["poi"]
         if acao == "oficina":
@@ -886,10 +915,19 @@ init python:
 
     def im_mostrar_local(op, rota=None):
         """Fundo do local da ação (a cena de conteúdo pode trocar)."""
+        localidades_conteudo_limpar()
+        store.cenario_local_ativo = None
         bg = im_poi_bg(op["poi"], store.im_semana_atual, rota)
         if bg:
             renpy.scene()
             renpy.show(("bg", bg))
+            cenario_servico_mostrar()
+            if bg.startswith("startup_coworking_"):
+                etapa = "lancamento" if store.im_semana_atual == 8 else "kanban" if store.im_semana_atual >= 6 else "metricas"
+                localidades_conteudo_mostrar("coworking", etapa)
+            elif op["poi"] == "favor_cine_foyer":
+                etapa = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
+                localidades_conteudo_mostrar("foyer", etapa)
 
     def im_tocar_musica(rota=None):
         nome = im_mapa_dados(rota).get("musica")

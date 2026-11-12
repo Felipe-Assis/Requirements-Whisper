@@ -136,3 +136,43 @@ Noite não significa pintar o dia de azul. Mostrar janelas e iluminação públi
 Na contagem de produção, separar vistas-base, arquivos de variantes e ocorrências de uso no roteiro. A mesma imagem pode acompanhar várias viagens. Uma mudança de placa ou aviso não exige outro fundo inteiro: planejar uma camada separada quando o estado precisa variar.
 
 O comportamento atual liga a preferência de transições à exibição dos PNGs de deslocamento. A proposta futura deve explicitar se o jogador poderá reduzir animação mantendo a ilustração estática. Isso é uma decisão ainda não aplicada; não descrever a preferência atual como se já tivesse sido corrigida.
+
+## Cobertura das fichas originais — atualização documental de 12/11
+
+A matriz exaustiva está em [24 fichas, decisões, consumidores, evidências e owners](../arte/producao-cenarios-2026-11-12/matriz-24-fichas.md), com [snapshot estruturado e hashes](../arte/producao-cenarios-2026-11-12/matriz-24-fichas.json). **24 rastreadas: 17 parcialmente atendidas, quatro intervenções sem entrega e três legados triados; zero fichas ativas encerradas integralmente nesta revisão.** Isto não invalida o QA amostral da primeira onda; impede estendê-lo a todas as demandas.
+
+Cozinha/cinema entregou seis bases revisadas pelo produtor: quatro substituições com originais preservados e duas variantes novas. A produção acumulada soma **79 saídas, 71 fundos e oito CGs; 55 caminhos novos e 24 substituições**. Ver [manifesto](../arte/producao-cenarios-2026-11-12/manifesto-cozinha-cinema.json) e [contrato de composição](../arte/producao-cenarios-2026-11-12/qa-cozinha-cinema.md). Bases de projeção e jantar não encerram filme composto, plateia, props ou apoios. O título do curta é Quando a rua acorda; portão é seu primeiro quadro, não outro filme.
+
+Pendências prioritárias: telas/camadas do coworking; foyer/cartaz/noite; ateliê/peça/retalho; Pontes/materiais de caderno; copa e reunião Polo (materiais, luz por horário e camadas); objetos/oclusão/poses campus; estados de cinema, overlay C1 e QA das CGs. As novas localidades não resolvem automaticamente esses slots. Preservar o reuso legítimo da República; não inventar cabine, portas ou exploração adicional.
+
+Integração e QA: ctx_025ed6959295. Lacunas sem frente de produção explicitamente aceita ficam com coordenação para atribuição, não presumidas em andamento. Áudio continua na etapa final e contato antigo não confirmado. Determinismo final do inventário aguarda freeze do checkout; não executado nem encerrado por esta rodada documental.
+
+## Quatro novos lotes — acompanhamento posterior à matriz inicial
+
+Polo-refinos6, coworking-telas3, foyer-atelie-pontes6 e aterro-parque3 entregues com revisão das bases pelos produtores. Conferidos 18 hashes/dimensões/bytes nativos e dez originais preservados. A galeria soma **97 saídas: 89 fundos e oito CGs; 63 novos e 34 substituições**. A [matriz24 atual](../arte/producao-cenarios-2026-11-12/matriz-24-fichas.md) passa a **21 parciais, zero intervenções sem entrega e três legados triados**; zero fichas ativas encerradas integralmente. Contagens anteriores neste documento são históricas.
+
+Camadas ctx_23a0fb0ed56e continuam em implementação e integrador ctx_025ed6959295 mantém SDK exclusivo. Polo tem noites justificadas pelo acesso, mas apoios/poses/vidro/oclusão precisam de QA; coworking tem telas neutras, não conteúdo funcional pintado; foyer/ateliê/Pontes aguardam cartaz/peças/materiais condicionais. Aterro é parque do POI existente, sem manhã produzida ou missão nova; areia estreita atrás da mureta não equivale a partida detalhada.
+
+Coordenador inspecionou cinema2/cine_quadro_portao_maior.png: encaixe na moldura aprovado amostralmente; texto de abertura no fluxo alternativo encaminhado para correção. Maré de Estrelas muda para sessão opcional de revisita/outro dia, não abertura anterior à missão; preservar Portão/Quando a rua acorda. A entrega final dos três quadros de Maré ainda é aguardada, fora do inventário97. Freeze/determinismo e QA final continuam pendentes; nenhum SDK foi iniciado pela documentação.
+
+## Feedback posterior do usuário — em revisão, não aprovado
+
+As comparações e capturas anteriores são histórico das versões entregues, não aprovação desta revisão. As frentes foram enviadas; nenhuma próxima versão foi declarada produzida. A contagem permanece 97 saídas documentadas e 21 fichas parcialmente atendidas/3 legados; não há fechamento de QA.
+
+| Ponto | Feedback | Frente responsável | Próximo passo |
+| --- | --- | --- | --- |
+| republica-cozinha | A cozinha da República ainda parece vazia. | `ctx_5f233e1f0587` | Rever sinais de uso e composição; conservar identidade da mesma residência e estados de objetos. |
+| copa-polo | A copa empresa_cafe tem dois micro-ondas, quadro vazio e falta de xícaras. | `ctx_5f233e1f0587` | Rever equipamentos, quadro e xícaras; comparar com a versão entregue e validar apoios/estados. |
+| festa | A festa está sem pessoas e sem conteúdo nas telas. | `ctx_c50e343fe49c` | Rever presença e conteúdo de telas por evento, preservando personagens e continuidade com CGs. |
+| coworking | As telas do coworking estão vazias. | `ctx_9a56a628d0ef` | Rever conteúdo visível nas telas por etapa; consulta em UI não encerra este feedback espacial. |
+| onibus-letreiro | O letreiro do ônibus está ilegível. | `ctx_9a56a628d0ef` | Identificar o enquadramento/consumidor exato e revisar legibilidade do letreiro; não presumir revisão de todas as variantes já entregue. |
+| cinema-publico | O cinema precisa de variante com público. | `ctx_c50e343fe49c` | Produzir/revisar variante de público coerente com o estado da sessão; não fixar presença em todos os usos. |
+
+Após cada entrega, registrar versão e antes/depois, conferir consumidores e repetir o QA afetado. Uma substituição de arquivo não herda aprovação visual ou testes da versão anterior. Runtime, arte e áudio não foram alterados pela documentação.
+
+
+## Estado vigente após seis pontos e revisão sonora
+
+As filas e estados acima registram as respectivas etapas históricas. Copas internas e almoço exclusivo entregues; pauta Polo, material campus, apoio Saúde e exposição Aterro integrados e capturados; Pontes mantido por prova concreta. [Relatório seis pontos](../arte/producao-cenarios-2026-11-12/qa-seis-pontos-espaciais.md): 18/42, repetição almoço2/6, 26 capturas, lint17h30; [áudio independente](../arte/producao-cenarios-2026-11-12/revisao-final-audio-cenarios.md): P1 técnicos fechados, sem audição artística. Nenhum impacto novo em CG.
+
+Etapas de produção, integração e verificação documental concluídas nos recortes descritos. **Única etapa coordenadora em andamento: consolidar arquivos compartilhados e realizar commit na main.** Não marcar concluída antes de o coordenador reportar o commit real. Limites: diurno, estático, sem campanha inteira/web e sem aceite artístico auditivo.

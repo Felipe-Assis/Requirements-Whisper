@@ -5,6 +5,7 @@ label scene_6_entrevista_stakeholders:
 
     play music music_office_relaxed fadein 1.0
     scene bg escritorio_medica
+    show saude_entrevista
     with fade
 
     $ advance_minutes(5)
@@ -158,7 +159,7 @@ label scene_6_entrevista_stakeholders:
     with dissolve
 
     play music music_streets_focused fadein 0.8
-    scene bg fachada_instituto_tarde
+    scene expression cenario_cobrir(cenario_fachada("instituto"))
     with fade
     $ advance_minutes(20)
     "{i}Na volta pelo campus, você para num banco da praça e relê as anotações. A entrevista rendeu mais do que o roteiro previa, e quase tudo de importante veio das histórias que elas contaram.{/i}"

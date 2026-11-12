@@ -5,7 +5,7 @@ label scene_17_tarde_estudos_tecnicos:
     $ set_available("developer_coding", "developer_management", "developer_requirements", "developer_project", "developer_security", "developer_test")
 
     play music music_office_relaxed fadein 1.0
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
 
     $ advance_minutes(11)

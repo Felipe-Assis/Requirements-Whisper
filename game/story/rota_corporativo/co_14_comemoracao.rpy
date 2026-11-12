@@ -8,19 +8,19 @@ label co_14_comemoracao:
     $ set_time(16, 0)
 
     play music music_office_relaxed fadein 1.0
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with fade
 
     "{i}Sexta-feira, fim da semana 4. O andar está no ritmo de sexta: menos telefone, mais conversa no corredor.{/i}"
 
-    show co_mentora thinking at left_zoom
+    show co_mentora thinking at compasso_posicao(left_zoom)
     with dissolve
     co_mentora "[player_name], olha isso. A intranet diz que o [NOME_CO_LEGADO] completa 25 anos de Grupo Vértice hoje."
     co_mentora "Ele não falou nada para ninguém, claro. Vamos fazer uma surpresa? Ele está numa reunião na diretoria e volta às 17h30."
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Bora! Tenho uma ideia de bolo que vai entrar para a história."
-    show co_qualidade neutral at center_zoom
+    show co_qualidade neutral at compasso_posicao(center_zoom)
     with dissolve
     co_qualidade "Uma hora e meia. Dá tempo, se cada um pegar uma tarefa. Já estou montando a lista."
 
@@ -48,28 +48,28 @@ label co_14_comemoracao:
     with dissolve
 
     $ set_time(17, 30)
-    scene bg escritorio_interior_festa
+    scene bg compasso_escritorio_festa
     with fade
     $ cg_mostrar("c2")
 
     "{i}Bandeirinhas no teto, luz apagada, todo mundo escondido atrás das divisórias. Quando [NOME_CO_LEGADO] abre a porta, o andar inteiro grita parabéns.{/i}"
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Mas o que é isso? Alguém quebrou o fechamento de novo?"
     $ cg_retirar()
     play sound "audio/effects/cell_vibration.ogg"
     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
     "{i}[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.{/i}"
 
-    show co_legado serious at center_zoom
+    show co_legado serious at compasso_posicao(center_zoom)
     co_legado "Entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar. Achei que ia ficar dois anos."
     co_legado "Já que estão todos aqui, vou aproveitar. Eu me aposento em março."
 
     $ rw_audio_direct("silencio")
     "{i}A sala fica em silêncio. Dá para ouvir o ar-condicionado.{/i}"
-    show co_qualidade thinking at right_zoom
+    show co_qualidade thinking at compasso_posicao(right_zoom)
     with dissolve
     co_qualidade "E as rotinas noturnas do SGC? Metade delas não está em documento nenhum."
-    show co_mentora serious at left_zoom
+    show co_mentora serious at compasso_posicao(left_zoom)
     with dissolve
     co_mentora "Na TI tem um nome feio para isso: fator ônibus. É uma pergunta simples. Se uma pessoa sair, o que vai embora junto com ela?"
     co_legado "Eu sei. Está tudo aqui na cabeça, e isso é um risco. Eu mesmo devia ter resolvido antes."
@@ -83,7 +83,7 @@ label co_14_comemoracao:
             $ add_friendship_point("co_legado", 1)
             $ co_homenagem_jorge = "wiki"
             if get_friendship_point("co_legado") >= 5:
-                show co_legado neutral at center_zoom
+                show co_legado neutral at compasso_posicao(center_zoom)
                 co_legado "Causos do SGC. Gostei do nome. Tem a greve de 2013, a Tia Neide, o comentário de 2010..."
                 co_legado "Fechado. Primeira sessão na quarta, depois do almoço. Quem quiser ouvir leva café."
                 co_qualidade "Eu levo o gravador e crio a página. Se não está registrado, não aconteceu."
@@ -103,7 +103,7 @@ label co_14_comemoracao:
             co_legado "A Tia Neide vai durar mais do que eu. Ela nem toma café."
             co_mentora "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem."
 
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     $ rw_audio_direct("celebracao")
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio."
     $ advance_minutes(30)

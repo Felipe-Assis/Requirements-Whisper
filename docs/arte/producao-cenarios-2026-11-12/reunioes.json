@@ -1,0 +1,266 @@
+{
+  "date": "2026-11-12",
+  "producer": "task_1a487cfc09c2",
+  "tool": "image_gen built-in",
+  "status": "artes produzidas e inspecionadas; integracao runtime e QA pendentes",
+  "contract": {
+    "integrator": "ctx_025ed6959295",
+    "confirmation": "msg_1f34e760f2eb"
+  },
+  "todo_write": "Ferramenta indisponivel neste ambiente; rastreio/contrato, producao e inspecao, manifesto concluidos.",
+  "outputs": [
+    {
+      "file": "casarao_reuniao_dia.png",
+      "prompt": "Use case: illustration-story. Create one finished empty visual novel background, wide 16:9 landscape. A small meeting room within the GranaGo adapted Brazilian historic mansion, distinct from the open coworking and from its existing modern glass room. References: image 1 U2 is continuity reference ONLY for rectangular clear glass conference tabletop with metal legs, blue fabric office chairs, cream wall with three small framed sea/cloud/flower pictures and plant; do NOT include people, bags, phones or notebook from U2. Image 2 coworking and image 3 staircase define mansion architecture and illustrated finish. Keep U2's right-hand daylight window and left cream wall relationship, but put tall green-painted arched window with cream curtains on right, white plaster cornice, discreet partly glazed green-framed entry at far left linking corridor. Furnish six blue chairs around glass table in middle depth, table entirely in rear 55 percent of room; lower 35 percent clear parquet floor for standing character sprites, no foreground furniture cutting across standing zone. Small blank whiteboard on left rear wall, wholly above mid-height; three continuity pictures beside it, modest scale. Empty clean table, no computers, no stationery or food. Neutral natural daylight compatible 9:30,10:00,14:00, blue sky white clouds and green trees, no sunset no long orange shadows. Refined painted 2D stylized realism matching references, restrained linework, believable glass reflections of actual empty room, wood only floor and frames, plaster textured subtly. Eye level wide room view, no fisheye, sensible supports/contact shadows. Lower dialogue zone remains quiet; no text, logos, charts, people, silhouettes. This is a new room camera, not an edit of the CG.",
+      "refs": [
+        "game/images/cgs/u2.png",
+        "game/images/bg/startup_coworking_tarde.png",
+        "game/images/bg/transicao_escada.png"
+      ],
+      "path": "game/images/bg/casarao_reuniao_dia.png",
+      "sha256": "93c01932d764568c46061bd5851fc4ef2c932a0bc8c68529acac29442c3d4fa5",
+      "width": 1672,
+      "height": 941,
+      "original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-c4e13415-fac9-454d-86b2-b02efd8c4d2c.png",
+      "consumers": [
+        "game/story/rota_startup/st_02_reuniao_ciclo.rpy:7 (10h)",
+        "game/story/rota_startup/st_05_entrevista.rpy:9 (14h)",
+        "game/story/rota_startup/st_15_gestao.rpy:11 (9h30; troca coworking 15h40)"
+      ],
+      "visual_inspection": true
+    },
+    {
+      "file": "torre_reuniao_dia.png",
+      "prompt": "Use case: illustration-story. Produce one finished 16:9 landscape empty visual novel background: ordinary team meeting room in contemporary Brazilian Torre Vertice office tower, distinctly NOT the executive CAB room. Reference 1 elevator provides steel, glazing and stone material language; reference 2 campus provides detailed painted 2D stylized realism, NOT photographic rendering. Rectangular human-scale room seen eye-level from doorway. On back left wall a generous completely BLANK matte white whiteboard/projection wall rectangle, front-facing and clearly visible above midframe; slim tray and ceiling-mounted projector physically aligned to it. Short pale cool-grey laminate meeting table with charcoal metal legs occupies right middle distance, six modest charcoal fabric task chairs, no wood table, no ornate rug. Windows on right in aluminum frames looking across urban office buildings from upper office floors, no visible floor number. Acoustic fabric wall panel and subtle cable trunking, side doorway on left into corporate corridor. Clear empty foreground carpet floor, especially left-center, for standing dialogue sprites; all furniture kept in middle and far depth, no foreground furniture overlapping feet. Screen in upper-left 20%-55% width and 22%-48% height, tabletop around 55%-68% height. Calm neutral daylight appropriate 9am/10am/2pm, overcast bright sky and soft right-to-left window fill, supplementary ceiling linear lights; no golden sunset. Glass reflections subdued, carpet matte, metal directional, wall painted, restrained contour lines and fine painterly texture. No people, no writing, no logos, no dashboards, no papers, no laptops; narrative content will be overlaid later. Distinct materials and believable support, not a glossy 3D showroom.",
+      "refs": [
+        "game/images/bg/transicao_elevador.png",
+        "game/images/bg/transicao_campus.png"
+      ],
+      "path": "game/images/bg/torre_reuniao_dia.png",
+      "sha256": "b55c5e2f2d0dfb30de9341b433cc554dde3ea2286c39e23ee794eff398984188",
+      "width": 1672,
+      "height": 941,
+      "original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d875dd1a-f73f-4a68-98f1-e5a549015bef.png",
+      "consumers": [
+        "game/story/rota_corporativo/co_02_ciclo_legado.rpy:11 (14h)",
+        "game/story/rota_corporativo/co_05_entrevista.rpy:11 (10h)",
+        "game/story/rota_corporativo/co_13_arquitetura.rpy:12 (9h)",
+        "game/story/rota_corporativo/co_15_gestao.rpy:12 (9h; noite ocorre baia, nao nesta sala)"
+      ],
+      "visual_inspection": true
+    },
+    {
+      "file": "torre_cab_dia.png",
+      "prompt": "Use case: illustration-story. Generate one finished empty visual novel background in wide 16:9: Torre Vertice CAB change approval board meeting room on the 15th floor of a contemporary Brazilian office tower. Not an ordinary six-seat team room; separate architecture and furniture. Ref 1 elevator sets tower glazing brushed steel and stone family; ref 2 campus establishes painted 2D stylized realism, subtle contour drawing and illustrative material detail. Spacious asymmetrical corner boardroom: broad floor-to-ceiling windows across LEFT wall and back-left, credible elevated view DOWN across lower roofs and distant city, tree crowns well below eye level, blue sky, neutral bright daytime appropriate 14-18h before night without sunset cast. Rear RIGHT wall has acoustic petrol-blue fabric panels and a large completely BLANK matte off-white presentation surface at upper right-middle, slightly perspective aligned. Long boat-shaped conference table in satin light-grey solid laminate on two dark metal pedestal bases, located right-middle depth with eight orderly dark blue upholstered chairs, no decorative wood walls or wooden tabletop. Discreet recessed power ports on table, no laptops, no papers, no screens with content. A closed glazed entry door far right with slim steel frame and frosted band, no text. Ceiling warm-white recessed linear fixtures and small wall-wash illumination; porcelain wall strip and matte blue-grey carpet differ visibly from metal and glass. Wide clear foreground floor for standing characters, especially left-center, no furniture crossing bottom quarter, uncluttered lower dialogue region. Perspective believable, supports contact shadows, restrained interior reflections do not obscure skyline. Polished hand-painted anime environment, not photograph or shiny 3D render. No people, no logos, no letters, no charts or dashboards. Keep tabletop and wall content area above lower dialogue band; no movable story objects painted in.",
+      "refs": [
+        "game/images/bg/transicao_elevador.png",
+        "game/images/bg/transicao_campus.png"
+      ],
+      "path": "game/images/bg/torre_cab_dia.png",
+      "sha256": "a794d5771b1ce3fea6bcd23a63010982882f4b0833e3f20050b87b2fae90cf5c",
+      "width": 1672,
+      "height": 941,
+      "original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-fa0f8487-78a6-4203-aec0-dbdb84d8e012.png",
+      "consumers": [
+        "game/data/intermissoes_corporativo.rpy:39 (sala_cab, 15o andar, abre semana 5; s5/s6 15-18h, s7 14-17h)"
+      ],
+      "visual_inspection": true
+    },
+    {
+      "file": "torre_cab_noite.png",
+      "prompt": "Use case: lighting-weather. Edit this exact Torre Vertice CAB room anchor into NIGHT for actual visit access 18h-21h. Preserve exact 16:9 camera, room geometry, framing, every chair position and count, table shape and legs, empty presentation board, door, windows/mullions, city buildings and all material identities. Change lighting only: outside fully dark indigo sky without sun, city lit with irregular occupied windows and distant modest street lights far below; no orange sunset clouds, no bright sunlit tree crowns. Interior lit by EXISTING warm-neutral ceiling linear fixtures/downlights and existing blue-wall washers, localized warm highlights on metal and table, subtle soft shadows beneath chairs; blue-grey carpet remains readable, not globally blue. Darker glazing may reflect existing interior lightly but retain visible skyline. Blank matte board has soft existing room-light gradient, not luminous screen. Maintain restrained painted 2D illustrated finish, no photographic effect, no new furniture, people, props, lettering or content. Keep open foreground and left-center sprite standing area readable.",
+      "refs": [
+        "game/images/bg/torre_cab_dia.png"
+      ],
+      "path": "game/images/bg/torre_cab_noite.png",
+      "sha256": "40b75c57e7acfd3db08a3910b0ed0dd4ada3dd5368514d126b657d8d9f65b893",
+      "width": 1672,
+      "height": 941,
+      "original": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-29a7cf1b-3a38-40db-91ae-abc57c26f91e.png",
+      "consumers": [
+        "game/data/intermissoes_corporativo.rpy:99 (s8 18-21h, sala_cab nao consta em fechados)"
+      ],
+      "visual_inspection": true
+    }
+  ],
+  "references": [
+    {
+      "sha256": "cf615d5144c0be6bcef30369ab24a75e8a48a74aa1f8e2e3007dddc495e47232",
+      "path": "game/images/cgs/u2.png"
+    },
+    {
+      "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
+      "path": "game/images/bg/sala_reunioes_manha.png"
+    },
+    {
+      "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
+      "path": "game/images/bg/sala_reunioes_tarde.png"
+    },
+    {
+      "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+      "path": "game/images/bg/startup_coworking_tarde.png"
+    },
+    {
+      "sha256": "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
+      "path": "game/images/bg/transicao_elevador.png"
+    },
+    {
+      "sha256": "b833e103e4866ef26b610a86b0699d70e765a8736efe2c1ecd7a860d876ea442",
+      "path": "game/images/bg/transicao_escada.png"
+    },
+    {
+      "sha256": "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+      "path": "game/images/bg/transicao_campus.png"
+    },
+    {
+      "sha256": "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2",
+      "path": "game/images/favores/bg/academia_recepcao_tarde.png"
+    }
+  ],
+  "composition": {
+    "coordinate_space": "1672x941 nativo; aproximacoes visuais, nao hotspots implementados",
+    "casarao": {
+      "standing_feet_zone": [
+        240,
+        780,
+        1430,
+        930
+      ],
+      "whiteboard_quad": [
+        [
+          387,
+          197
+        ],
+        [
+          668,
+          197
+        ],
+        [
+          668,
+          376
+        ],
+        [
+          387,
+          376
+        ]
+      ],
+      "table_quad": [
+        [
+          425,
+          455
+        ],
+        [
+          1178,
+          455
+        ],
+        [
+          1313,
+          523
+        ],
+        [
+          323,
+          523
+        ]
+      ]
+    },
+    "torre_reuniao": {
+      "standing_feet_zone": [
+        290,
+        760,
+        780,
+        930
+      ],
+      "whiteboard_quad": [
+        [
+          346,
+          192
+        ],
+        [
+          899,
+          193
+        ],
+        [
+          899,
+          454
+        ],
+        [
+          346,
+          455
+        ]
+      ],
+      "table_quad": [
+        [
+          800,
+          512
+        ],
+        [
+          1477,
+          502
+        ],
+        [
+          1480,
+          546
+        ],
+        [
+          855,
+          555
+        ]
+      ]
+    },
+    "cab": {
+      "standing_feet_zone": [
+        210,
+        745,
+        760,
+        930
+      ],
+      "blank_surface_quad": [
+        [
+          1090,
+          256
+        ],
+        [
+          1418,
+          198
+        ],
+        [
+          1418,
+          431
+        ],
+        [
+          1090,
+          409
+        ]
+      ],
+      "table_quad": [
+        [
+          701,
+          459
+        ],
+        [
+          1190,
+          476
+        ],
+        [
+          1332,
+          534
+        ],
+        [
+          1070,
+          557
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "Sem SDK, runtime, HTML, audio ou commits nesta frente.",
+    "U2 preserva mesa vidro, cadeiras azuis, quadros e janela a direita, mas janela retangular da CG diverge do arco verde e camera da nova sala: atualizar CG futuramente; nao declarar continuidade geometrica completa.",
+    "Sprites devem ficar na frente da mesa; sentados exigem pose e mascara de oclusao ainda nao produzidas.",
+    "Quadros vazios sao superficies para artefatos reais, nao implementacao de calendario/kanban/arquitetura.",
+    "CAB tem continuidade visual dia/noite inspecionada, mas nao registro pixel a pixel para dissolucao.",
+    "HUD direita pode cobrir porta e quadro CAB; usar entrada textual e artefato ampliado, validar no motor.",
+    "Fonte ampliada inicia y648 em 1920x1080; apoios podem ser ocultos. Coordenadas precisam conversao e captura antes de implementar.",
+    "Nenhum temporario criado em X; originais do built-in preservados no destino automatico exigido pela ferramenta.",
+    "Polo sala_reunioes e U2 nao alterados."
+  ]
+}

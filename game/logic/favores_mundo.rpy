@@ -87,6 +87,12 @@ init 6 python:
         registro = _favor_ref(favor_id)
         if etapa in registro["etapas"]:
             return "feita"
+        if favor_id == "cineclube" and etapa.startswith("filme_"):
+            if "continuidade" not in registro["etapas"]:
+                return "visita"
+            if registro["escolhas"].get(etapa[6:] + "_assistido"):
+                return "assistido"
+            return None
         if a["jardim"]:
             return _favor_jardim_bloqueio(a, semana, registro)
         if registro["escolhas"].get("convite") == "recusado":
@@ -186,7 +192,9 @@ init 6 python:
         if poi_id == "favor_quarto":
             return "quarto_manha"
         if poi_id == "favor_praca":
-            return "favor_praca_feira" if semana in (7, 8) else "favor_praca_tarde"
+            if semana in (7, 8):
+                return "favor_praca_feira_ocupada" if store.im_bloco_atual in FAVORES_BLOCOS else "favor_praca_feira"
+            return "favor_praca_tarde"
         if poi_id == "favor_pontes_sala":
             return ("favor_pontes_sala_janela" if _favor_etapa_aberta("voluntariado", ("preparar", "retorno"), semana)
                     else "favor_pontes_sala_plantao")
@@ -273,21 +281,22 @@ init 6 python:
                       _("Banco de apoio, fora da porta. Um pedido recebido continua sendo diferente de uma vaga."))),
         ],
         "favor_mercado_atelie": [
-            ("peca", "peca_cadeira_original", "objetos", (930, 700), (190, 240), _("Peça de Joice sobre a cadeira"),
+            # A imagem inclui outra cadeira; mostrar na leitura evita duplicar o móvel do fundo.
+            ("peca", "peca_cadeira_original", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and not _fetapa("concurso_joice", "confirmar"),
              lambda: _("A peça de Joice como estava: o recorte que puxava ao sentar continua aí. A peça é dela.")),
-            ("peca", "peca_cadeira_simplificada", "objetos", (930, 700), (190, 240), _("Peça de Joice sobre a cadeira"),
+            ("peca", "peca_cadeira_simplificada", "objetos", None, (190, 240), _("Peça de Joice sobre a cadeira"),
              lambda: favor_aceito("concurso_joice") and _fetapa("concurso_joice", "confirmar"),
              lambda: _("A versão simplificada de Joice, sem o recorte removido. A decisão final foi dela.")),
-            ("manequim", "manequim_peca", "objetos", (1090, 800), (260, 400), _("Manequim com a peça"),
+            ("manequim", "manequim_peca", "objetos", None, (260, 400), _("Manequim com a peça"),
              lambda: _fetapa("concurso_joice", "confirmar"),
              lambda: _("O manequim mostra a peça simplificada para a apresentação combinada. Autorização de retrato não foi necessária.")),
-            ("carretel", "carretel_coral", "objetos", (260, 560), (140, 110), _("Carretel coral"),
+            ("carretel", "carretel_coral", "objetos", (875, 449), (60, 52), _("Carretel coral"),
              lambda: favor_aceito("concurso_joice"),
              lambda: _("Carretel coral com uma ponta de linha solta, deixado na mesa de corte.")),
         ],
         "favor_cine_foyer": [
-            ("envelope", "cine_envelope", "objetos", (430, 760), (240, 160), _("Envelope da montadora"),
+            ("envelope", "cine_envelope", "objetos", (450, 585), (170, 110), _("Envelope da montadora"),
              lambda: favor_aceito("cineclube") and not _fetapa("cineclube", "evento"),
              lambda: _("Envelope com a descrição das duas cópias: a curta, de doze minutos, e a longa, que não chegou.")),
         ],
@@ -314,10 +323,10 @@ init 6 python:
              lambda: _("Caderno de receitas de Nair. Não sai da mesa; dá para copiar uma receita, com a lacuna anotada.")),
         ],
         "favor_republica_cozinha": [
-            ("panela", "jantar_panela_funda", "objetos", (900, 600), (210, 150), _("Panela funda"),
+            ("panela", "jantar_panela_funda", "objetos", (610, 502), (160, 115), _("Panela funda"),
              lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
              lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),
-            ("bilhete", "jantar_bilhete_tigela", "objetos", (1130, 610), (190, 130), _("Bilhete da cozinha"),
+            ("bilhete", "jantar_bilhete_tigela", "objetos", (800, 501), (155, 105), _("Bilhete da cozinha"),
              lambda: _favor_ref("jantar")["concluido"],
              lambda: _("Bilhete preso na cozinha com as contribuições confirmadas do jantar.")),
         ],
@@ -599,14 +608,14 @@ init 6 python:
         """Retrato do balão: recorte do sprite aprovado, sem arte nova."""
         caminho = FAVORES_PESSOAS[cid]["arquivo"]
         if not renpy.loadable(caminho):
-            return Solid("#46525e", xysize=(lado, lado))
-        return Transform(caminho, crop=(200, 0, 580, 580), xysize=(lado, lado))
+            raise Exception("Retrato de favor ausente: " + caminho)
+        return Transform(caminho, crop=FAVORES_PESSOAS[cid].get("crop", (200, 0, 580, 580)), xysize=(lado, lado))
 
     # ---------------- apresentação das cenas: sprites, fundos e limpeza ----------------
 
     # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
     # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
-    FAVORES_TAGS_CENA = ("favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate")
+    FAVORES_TAGS_CENA = ("favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
 
     # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
     # decisão (`show expression` não guarda atributos). Fica fora do save.

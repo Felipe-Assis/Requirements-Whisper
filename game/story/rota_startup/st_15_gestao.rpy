@@ -8,7 +8,8 @@ label st_15_gestao:
     $ set_time(9, 30)
 
     play music music_office_focused fadein 1.0
-    scene bg sala_reunioes_manha
+    $ localidades_conteudo_limpar()
+    scene bg casarao_reuniao_dia
     with fade
 
     "{i}Segunda-feira, semana 5. O aquário do coworking cheira a café recém-passado. É o planejamento do último ciclo antes do lançamento: faltam três semanas.{/i}"
@@ -63,7 +64,7 @@ label .feedback_plano:
         st_mentora "Vou mandar o plano pra ela."
         $ advance_minutes(10)
         play sound "audio/effects/cell_vibration.ogg"
-        show st_estudante portrait at right_zoom2
+        show st_estudante portrait at retrato_remoto
         st_estudante "(mensagem) Isso! Se eu desistir de excluir, o gasto fica. Se eu excluir, o total muda na hora. É só isso que eu quero, tipo assim, de verdade."
         hide st_estudante
         st_mentora "Medalhas e compartilhar nas redes podem ter valor um dia. Hoje, não resolvem o problema de ninguém."
@@ -71,7 +72,7 @@ label .feedback_plano:
         st_mentora "Antes de fechar, deixa eu mostrar pra quem vai usar."
         $ advance_minutes(10)
         play sound "audio/effects/cell_vibration.ogg"
-        show st_estudante portrait at right_zoom2
+        show st_estudante portrait at retrato_remoto
         if st_plano_cobertura == 0:
             st_estudante "(mensagem) Medalha e post nas redes? Égua. Com esse plano eu ainda veria o almoço duas vezes no total, sem conseguir apagar. Medalha não paga almoço."
         elif 0 not in st_plano_selecionados:
@@ -211,11 +212,13 @@ label .feedback_plano:
 
     # Tarde: quadro atualizado e conversa com a Tainá.
     $ set_time(15, 40)
+    $ localidades_conteudo_limpar()
     scene bg startup_coworking_tarde
     with fade
 
     "{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}"
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
+    $ localidades_conteudo_mostrar("coworking", "kanban")
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
 
     show st_mentora thinking at center_zoom
@@ -248,6 +251,7 @@ label .feedback_plano:
     $ set_available("all")
     $ set_time(19, 30)
     play music music_home_reflecting fadein 1.5
+    $ localidades_conteudo_limpar()
     scene bg quarto_noite
     with fade
 
@@ -258,6 +262,7 @@ label .feedback_plano:
     call screen contacts_screen
 
     play music music_home_dreamy fadein 1.0
+    $ localidades_conteudo_limpar()
     scene black
     with fade
     window hide
@@ -266,4 +271,5 @@ label .feedback_plano:
 
     "{i}Fim da Semana 5\n\nCapacidade é finita: escolher é dizer não com motivo. E métrica boa mostra se a vida de alguém melhorou.{/i}"
 
+    $ localidades_conteudo_limpar()
     return

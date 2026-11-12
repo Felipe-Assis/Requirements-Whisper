@@ -1,16 +1,33 @@
 label campus_aula:
+    if im_semana_atual in (3, 4) and game_hour >= 18:
+        menu:
+            "Ficar na mesa da sala de estudo":
+                pass
+            "Ir à bancada do laboratório · dentro dos mesmos 60 min":
+                $ cenario_exibir("laboratorio")
+                call cenario_laboratorio_amostra from _cenario_lab_aula
+                $ im_mostrar_local({"poi": "campus_sala"})
     call universidade_aula_aberta from _campus_universidade_aula
     return
 
 label campus_grupo:
+    menu:
+        "Estudar na sala de sempre · 45 min":
+            pass
+        "Usar a biblioteca · os mesmos 45 min" if im_semana_atual >= 2:
+            $ cenario_exibir("biblioteca")
     $ renpy.dynamic("campus_nome", "campus_quem", "campus_cid", "campus_attr", "campus_final")
     $ campus_cid = campus_colega()
     $ campus_nome = im_nome(campus_colega())
     $ campus_quem = getattr(store, campus_colega())
+    if biblioteca_companhia_vista:
+        $ renpy.say(campus_quem, _("Gostei daquele tempo de leitura em silêncio. Não precisamos preencher toda pausa com uma tarefa."))
     "{i}[campus_nome] passa pelo campus para um encontro com estudantes. Vocês abrem o caderno na mesa e combinam quarenta e cinco minutos de conversa.{/i}"
     $ campus_attr = "retorno_thinking" if im_semana_atual >= 3 else "thinking"
-    $ config.show(campus_cid + " " + campus_attr, at_list=[right_zoom], tag=campus_cid)
+    $ config.show(campus_cid + " " + campus_attr, at_list=[campus_pessoa], tag=campus_cid)
     $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
+    if cenario_retomo_aula():
+        $ renpy.say(campus_quem, cenario_retomo_aula())
     call interior_retomo_campus from _campus_retomo_anotacao
     "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
     $ campus_final = "retorno_positive" if im_semana_atual >= 3 else "positive"
@@ -19,6 +36,14 @@ label campus_grupo:
     $ renpy.say(campus_quem, _("Fechado. Quando nosso tempo acabar, a gente continua outro dia."))
     "{i}O grupo compara exemplos e encerra no horário combinado. Você volta à rotina com uma conversa a mais, sem empilhar outro compromisso.{/i}"
     $ renpy.hide(campus_cid)
+    $ im_mostrar_local({"poi": "campus_sala"})
+    if im_semana_atual < 8:
+        menu:
+            "Combinar leitura silenciosa na biblioteca na próxima semana · 30 min no tempo livre":
+                $ biblioteca_convite = (current_route(), im_semana_atual + 1, "principal")
+                "{i}Vocês combinam se encontrar na biblioteca no bloco de tempo livre da próxima semana. A visita continua opcional e aparece com duração de trinta minutos.{/i}"
+            "Encerrar por hoje, sem marcar outro encontro":
+                pass
     return
 
 screen im_agenda_rotina(semana):

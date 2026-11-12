@@ -32,7 +32,7 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(10)
 
     play music music_office_relaxed fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with dissolve
     $ advance_minutes(5)
 

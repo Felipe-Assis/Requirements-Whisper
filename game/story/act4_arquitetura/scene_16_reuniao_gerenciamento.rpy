@@ -2,7 +2,7 @@ label scene_16_reuniao_gerenciamento:
     $ set_available("developer_project", "developer_security")
 
     play music music_office_focused fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with dissolve
 
     play sound "audio/effects/ambiente_reuniao.ogg"
@@ -154,7 +154,7 @@ label scene_16_reuniao_gerenciamento:
     hide developer_management
     hide developer_requirements
 
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     play sound "audio/effects/xicara_cafe.ogg"
     $ set_time(14, 30)

@@ -150,6 +150,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     if not mesmo_dia:
         $ set_time(18, 30)
     $ im_iniciar(semana, bloco=noite)
+    call cenario_chegada("predio_projeto") from _cenario_chegada_noite
     scene bg campus_sala_noite
     with fade
     "{i}Você chega à sala de estudo. Há noventa minutos livres. A reserva organiza a noite; participar continua sendo uma escolha.{/i}"

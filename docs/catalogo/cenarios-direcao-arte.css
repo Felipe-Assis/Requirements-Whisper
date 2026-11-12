@@ -24,3 +24,8 @@ a:hover{color:#173f54}.masthead a:hover{color:#fff;text-decoration:underline}sum
 
 /* Títulos e notas também respeitam a largura com a raiz tipográfica ampliada. */
 .section-head{min-width:0;max-width:100%}h1,h2,h3,h4,.section-head p,#novos p,#transicoes-fachadas p,#fontes p,details p,details li{overflow-wrap:anywhere;hyphens:auto}
+
+#cobertura-24 table{table-layout:fixed;min-width:1000px;width:100%}#cobertura-24 th,#cobertura-24 td{overflow-wrap:anywhere;vertical-align:top}#cobertura-24 th:nth-child(1){width:20%}#cobertura-24 th:nth-child(2){width:11%}#cobertura-24 th:nth-child(3){width:17%}#cobertura-24 th:nth-child(4){width:22%}#cobertura-24 th:nth-child(5){width:30%}
+
+/* Registros documentais fora da grade mantêm tabelas roláveis em telas estreitas. */
+body>section{max-width:100%;overflow-wrap:anywhere}body>section table{display:block;max-width:100%;min-width:0;overflow-x:auto}body>section p,body>section h2{overflow-wrap:anywhere}

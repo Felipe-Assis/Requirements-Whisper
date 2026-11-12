@@ -1,0 +1,228 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_979adc08a8d5",
+    "tool":  "image_gen built-in",
+    "status":  "arte revisada; camadas factuais e QA runtime com integrador",
+    "overlay_quads":  {
+                          "order":  "TL TR BR BL",
+                          "coordinates":  "pixels nativos; estimativa visual com margem interna; conferir compositor",
+                          "laboratorio_quadro":  [
+                                                     [
+                                                         590,
+                                                         278
+                                                     ],
+                                                     [
+                                                         906,
+                                                         278
+                                                     ],
+                                                     [
+                                                         906,
+                                                         403
+                                                     ],
+                                                     [
+                                                         590,
+                                                         403
+                                                     ]
+                                                 ],
+                          "laboratorio_quadro_sem_oclusao_monitor":  [
+                                                                         [
+                                                                             696,
+                                                                             280
+                                                                         ],
+                                                                         [
+                                                                             904,
+                                                                             280
+                                                                         ],
+                                                                         [
+                                                                             904,
+                                                                             401
+                                                                         ],
+                                                                         [
+                                                                             696,
+                                                                             401
+                                                                         ]
+                                                                     ],
+                          "laboratorio_monitor":  [
+                                                      [
+                                                          575,
+                                                          378
+                                                      ],
+                                                      [
+                                                          679,
+                                                          378
+                                                      ],
+                                                      [
+                                                          679,
+                                                          445
+                                                      ],
+                                                      [
+                                                          575,
+                                                          445
+                                                      ]
+                                                  ],
+                          "farol_tv":  [
+                                           [
+                                               610,
+                                               254
+                                           ],
+                                           [
+                                               891,
+                                               254
+                                           ],
+                                           [
+                                               891,
+                                               381
+                                           ],
+                                           [
+                                               610,
+                                               381
+                                           ]
+                                       ],
+                          "farol_mural":  [
+                                              [
+                                                  337,
+                                                  294
+                                              ],
+                                              [
+                                                  536,
+                                                  294
+                                              ],
+                                              [
+                                                  536,
+                                                  401
+                                              ],
+                                              [
+                                                  337,
+                                                  401
+                                              ]
+                                          ]
+                      },
+    "entries":  [
+                    {
+                        "path":  "game/images/evolucao/campus/laboratorio_dia_ativo.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-40ccf4bd-dbf1-4aca-912e-e9c2013fd4d6.png",
+                        "base":  "game/images/evolucao/campus/laboratorio_dia.png",
+                        "prompt":  "Use case precise-object-edit. Edit exact approved computer teaching laboratory. Preserve image dimensions framing geometry furniture materials colors ALL lights/windows/shadows exactly. Add only modest visible computer teaching activity: turn on SECONDARY wall workstation screens with varied restrained code editor panes and small abstract flow diagrams, no legible words, numbers, grades, pass/fail or project results. Keep MAIN FRONT MONITOR uniformly dark and the entire WHITEBOARD COMPLETELY BLANK including its frame/location for runtime factual overlays. Two small anonymous ADULT students diverse skin tones seated at far rear side workstations only, one each side, no teacher or named character. Add wired headphones hanging from two rear monitor edges, tidy cable sleeves beneath rear benches, small labeled-by-color component storage boxes on back cabinet top and one modest technical circuit poster without text on far-left rear wall beside shelf, NOT on whiteboard. Keep foreground player desk clear except existing monitor keyboard mouse, nearest right workstation unoccupied, doors floor and central aisle empty. Existing plants enough, no new ones. Same detailed 2D VN painted finish. No chemistry equipment, new furniture, phones notebooks inventory items, readable UI or watermark. Same1672x941.",
+                        "refs":  [
+                                     "game/images/evolucao/campus/laboratorio_dia.png"
+                                 ],
+                        "qa":  "Âncora aprovada: equipamentos existentes suficientes; telas secundárias ativas, dois estudantes adultos distantes, fones/caixas e cartaz técnico; quadro e monitor principal vazios, sem professor.",
+                        "width":  1671,
+                        "height":  941,
+                        "sha256":  "f6de1f75f2dc437610bfd59f869328f72b04b39dcaceffdc89d4cb466119f7dc",
+                        "source_sha256":  "f6de1f75f2dc437610bfd59f869328f72b04b39dcaceffdc89d4cb466119f7dc",
+                        "base_sha256":  "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/originais/laboratorio_dia.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/recortes/laboratorio_dia_ativo.png",
+                        "crop_native":  [
+                                            0,
+                                            1,
+                                            1671,
+                                            939
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+                                                     "path":  "game/images/evolucao/campus/laboratorio_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/campus/laboratorio_noite_ativo.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-af19dacf-7961-4796-bc52-be0f9dd18405.png",
+                        "base":  "game/images/evolucao/campus/laboratorio_noite.png",
+                        "prompt":  "Use case precise-object-edit. Image1 TARGET approved NIGHT teaching computer laboratory. Preserve exact night lighting colors architecture all furniture geometry windows and reflections. Image2 approved active day variant ONLY guides additions: same technical circuit poster beside board, small colored component boxes atop cabinet, wired headphones, restrained code editor/flowchart activity on SECONDARY wall screens, two anonymous adult students at rear left/right workstations. Add these at same positions under original warm night light, no sunlight. Keep WHITEBOARD entirely blank and MAIN FRONT MONITOR uniformly dark for runtime factual teaching overlay; no teacher, named character, grade/result text, numbers or project data. Keep nearest right workstation unoccupied, front desk existing keyboard mouse only, door/central floor free. No new furniture/materials or new plants. Detailed 2D VN style exactly as source, same1672x941.",
+                        "refs":  [
+                                     "game/images/evolucao/campus/laboratorio_noite.png",
+                                     "game/images/evolucao/campus/laboratorio_dia_ativo.png"
+                                 ],
+                        "qa":  "Aprovado: aula noturna com mesma geometria, dois alunos e quadro/monitor livres. Fones aparecem em mais postos que de dia; variação de acessórios móveis documentada.",
+                        "width":  1671,
+                        "height":  941,
+                        "sha256":  "a6a1fb6316b0a1c43e832bd20043b2e7573c7c844cfc28bfdc6afbb5b2381c0a",
+                        "source_sha256":  "a6a1fb6316b0a1c43e832bd20043b2e7573c7c844cfc28bfdc6afbb5b2381c0a",
+                        "base_sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/originais/laboratorio_noite.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/recortes/laboratorio_noite_ativo.png",
+                        "crop_native":  [
+                                            0,
+                                            1,
+                                            1671,
+                                            939
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                                                     "path":  "game/images/evolucao/campus/laboratorio_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "f6de1f75f2dc437610bfd59f869328f72b04b39dcaceffdc89d4cb466119f7dc",
+                                                     "path":  "game/images/evolucao/campus/laboratorio_dia_ativo.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/farol_central_dia_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-b93690de-3b47-450a-ba39-f5f82f08c50d.png",
+                        "base":  "game/images/evolucao/interiores/farol_central_dia.png",
+                        "prompt":  "Use case precise-object-edit. Exact approved Farol CALL CENTER background, not Compasso development office. Preserve all architecture geometry camera cubicle partitions furniture colors sunlight blind shadows materials and original screen shapes/positions. Add THREE anonymous ADULT support operators diverse skin tones wearing wired microphone headsets seated ONLY in rear cubicles, heads/shoulders above partitions, naturally operating existing terminals. No supervisor/named characters. Populate visible existing secondary monitor faces with restrained varied ticket-list and call-control pane layouts, no legible data numbers SLA success metrics names or project results. Keep large WALL TV uniformly dark and cork NOTICEBOARD completely empty for factual runtime overlays. Keep BOTH FRONT DESKS entirely EMPTY for player exploration objects; no monitor/headset/phone on front desks. Add a couple headset charging stands and small neatly routed cables ONLY at rear occupied stations, modest paper organizers rear cabinet, one narrow technical abstract line print on existing column left of corkboard, without text. Existing plants sufficient. Preserve central aisle clear and room lighting exactly. Same detailed2D VN illustration, no logos watermark or new furniture. Output1672x941.",
+                        "refs":  [
+                                     "game/images/evolucao/interiores/farol_central_dia.png"
+                                 ],
+                        "qa":  "Âncora aprovada: três operadores headset, baias e mesas frontais preservadas, TV/mural livres; monitores traseiros elevados/expostos para leitura da atividade, limite de continuidade do equipamento.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "a8f3b2d06a09984848af7d4fe36d35fa93f423bf7938959717b2b36f6d871954",
+                        "source_sha256":  "a8f3b2d06a09984848af7d4fe36d35fa93f423bf7938959717b2b36f6d871954",
+                        "base_sha256":  "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/originais/farol_central_dia.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/recortes/farol_central_dia_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e",
+                                                     "path":  "game/images/evolucao/interiores/farol_central_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/evolucao/interiores/farol_central_noite_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-963e6881-c654-4bfc-ae8e-a459c4164722.png",
+                        "base":  "game/images/evolucao/interiores/farol_central_noite.png",
+                        "prompt":  "Use case precise-object-edit. Image1 TARGET approved NIGHT Farol call-center. Keep exact cubicles geometry furniture camera materials colors warm ceiling lights dark blue exterior and reflections. Image2 approved occupied daytime reference guides only added rear equipment and decor. Add TWO anonymous adult support operators wearing microphone headsets at rear left and rear right occupied cubicles, different skin tones, no supervisor or named cast. Rear middle station unoccupied, its monitor dark. Secondary monitors at occupied stations show subdued ticket-list/call controls abstract panes, no readable names data numbers SLA metrics success results. Keep large WALL TV uniformly dark and cork MURAL entirely empty in their exact shapes for runtime factual layers. Both FRONT DESKS must stay entirely EMPTY as in source; player objects belong runtime. Keep small rear paper organizers/headset docks and same narrow abstract print upper left column. Maintain ALL NIGHT LIGHT not daytime, no sunlight added. Central aisle free. Three/two visible people never depict full staffing count. Same detailed VN painted style, no logos/text/watermark, output1672x941.",
+                        "refs":  [
+                                     "game/images/evolucao/interiores/farol_central_noite.png",
+                                     "game/images/evolucao/interiores/farol_central_dia_ocupado.png"
+                                 ],
+                        "qa":  "Aprovado: dois operadores, mesas frontais e eixo central livres; TV/mural vazios. Reflexos de luminárias nas janelas mais explícitos; geometria principal e paleta noturna mantidas.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "cf7f0ad5e1c38b663e8e7561cf1d0eb4536b210c4fd0470b5c554ea50141822d",
+                        "source_sha256":  "cf7f0ad5e1c38b663e8e7561cf1d0eb4536b210c4fd0470b5c554ea50141822d",
+                        "base_sha256":  "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/originais/farol_central_noite.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-laboratorio-farol/recortes/farol_central_noite_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b",
+                                                     "path":  "game/images/evolucao/interiores/farol_central_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "a8f3b2d06a09984848af7d4fe36d35fa93f423bf7938959717b2b36f6d871954",
+                                                     "path":  "game/images/evolucao/interiores/farol_central_dia_ocupado.png"
+                                                 }
+                                             ]
+                    }
+                ]
+}

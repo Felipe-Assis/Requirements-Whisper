@@ -1,0 +1,501 @@
+{
+    "date":  "2026-11-12",
+    "owner":  "task_81e4170cbaec",
+    "status":  "Primeira onda implementada e validada; segunda onda por localidade em andamento",
+    "report":  "integracao-runtime.md",
+    "tests":  {
+                  "passed_cases":  68,
+                  "passed_assertions":  80,
+                  "lint":  "clean 2026-11-12 10:28:24",
+                  "full_campaign":  false
+              },
+    "assets":  [
+                   {
+                       "path":  "game/images/bg/torre_vertice_exterior_manha.png",
+                       "sha256":  "74ED253955CB2BE338114223E72F472E83940C734ADD5370ED81E49531711D5B",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/casarao_exterior_manha.png",
+                       "sha256":  "7BBE5BF60B019D0B91452F5EDAA8DF8C17A03C878D664F3457BEC0847ED446BA",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/empresa_exterior_manha.png",
+                       "sha256":  "9B764897741E450067AD4891B05A077D9EEC44DD6937BDAAAA9C36085F9020AA",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/fachada_instituto_tarde.png",
+                       "sha256":  "51CB2540676D25606ADFE6E6F90F90339AB3E7C046BEE34EE76F0D04771248CB",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/torre_vertice_exterior_tarde.png",
+                       "sha256":  "991C07017D7F6886317BE36F795B75246EC874973877D397CAB3FEB3A9C35C45",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/torre_vertice_exterior_noite.png",
+                       "sha256":  "7907B69169C0AD199860E8203DBA0FBA76550C1ACD7848AF831A7CE81D66D767",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/casarao_exterior_tarde.png",
+                       "sha256":  "65616174990DCC5E467B2A9E680FF96DF4CE46D9A61F6E514EF2822BDEF81C21",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/casarao_exterior_noite.png",
+                       "sha256":  "69A874D33F71F52BD85568147F0E2B5FB459008C184A7A30936BFF3643236F64",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/empresa_exterior_tarde.png",
+                       "sha256":  "C595290645A43404672EE26AABC920A9563F7F68718F626E631C4EED16CE0EC6",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/empresa_exterior_noite.png",
+                       "sha256":  "C09FF27DB82DEE7819A1CEA80ACE25C3F558001503B60DB2E5FA13ECC01F2F9D",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/fachada_instituto_manha.png",
+                       "sha256":  "FB76B7BB8BA9771205DC8D0BD96D1236D6324C3BBBD4220B15ECF7C4222A1749",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/fachada_instituto_noite.png",
+                       "sha256":  "8AA70067EE2AF7EE7750BC303D62E6898A1092DFA9D27972A4CF0FA8F369E391",
+                       "source_manifest":  "fachadas.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/campus/biblioteca_dia.png",
+                       "sha256":  "bdedbb587780a0ceb3ce0a2b76e69c5d421befb288b25e2a69652647c882e1c4",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/campus/biblioteca_noite.png",
+                       "sha256":  "2963bf44c8da9025cb742eb5ffcde3c5a2142e6e0025a74fdd911c438a7d410b",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/campus/laboratorio_noite.png",
+                       "sha256":  "1016bcaf391bb942400ef2f67b65efe16e5a24c3808390f897c3540d1ae5303c",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/campus/laboratorio_dia.png",
+                       "sha256":  "151bc6e622db2789c8cb02235d6251b19a59bca2692002ece384e5d7e2e63ed1",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/interiores/saude_recepcao_dia.png",
+                       "sha256":  "b1c82823d0ba215cbf3d04873dfac9907ac3e51e97bda117844e2d153f8cb2c1",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/interiores/saude_recepcao_noite.png",
+                       "sha256":  "d4cac54491a67953768f6a7f111fe581d345d062b29393abe45e73cc05cbfd64",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/interiores/saude_atendimento_dia.png",
+                       "sha256":  "7908eb61e63dda2de712e7522a633f7e82eed137692c5cb5ca2527c76637acd2",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/interiores/saude_atendimento_noite.png",
+                       "sha256":  "40abd71c12ffe6fca73f5e5d49bd063b2635a1b3d9ec07e2945bc65df8720b73",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/cidade/praia_areia_tarde.png",
+                       "sha256":  "bc832ca42c626d955f22298988575beda524331c6776477b9a0e80cd419a9468",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/cidade/praia_areia_manha.png",
+                       "sha256":  "7a5e387a1eadc252f67363d2eeb51c006f2b14de24061b19619e39a078ba12e1",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/evolucao/cidade/praia_areia_noite.png",
+                       "sha256":  "46449d8d7fed3e8317f836eb74d86485fa6101834b494eef57f3f1901bfe7713",
+                       "source_manifest":  "manifesto-ambientes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_onibus.png",
+                       "sha256":  "AB56AA85240E967F4B062C1FD7C4F1FEDC9779ADE6E19AF29ADA07F394B104B9",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_onibus_dia.png",
+                       "sha256":  "D38B8D72F7F3B81CCEE72EC234A2554145EBEA6A7EEC07AAF33106F03A7FBC7E",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_onibus_noite.png",
+                       "sha256":  "633FF85BBE4853906908E5D17502A2BC564B444B3802AF0A9434D52A83705985",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_calcada_noite.png",
+                       "sha256":  "C95D2077E7F027CBC7E9BF52056F8A49791689581D6981945D7C9AD42B27E938",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_campus_noite.png",
+                       "sha256":  "71FE0DA10D91526FD43471C5F1D7BCFC8CEA15AE2A3D539A78DD4D0526452B32",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_elevador_noite.png",
+                       "sha256":  "81FE2C3784D4B05C35816A42787A0D5CFA8B9A0770628106F6661F39AE02506A",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_escada_dia.png",
+                       "sha256":  "1D99A3E46540EF6687634ACAF9700E0C462031D53C8EA51DBE6BDA465DA6F961",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_escada_noite.png",
+                       "sha256":  "98338EA48465B0C87DA73F535D0AB45EEAE158588E9602AB711D7380AF56155D",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_metro.png",
+                       "sha256":  "FDCF2026A9D50D3EF3F6F0836F61EBBCE0138C4CBBACA080C0FDDAF24B961193",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_calcada.png",
+                       "sha256":  "E5205F5F9D9D23EEB457DB9DC37061E7890702381C4EBC4B5E58DC45D2EEDEAA",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_campus.png",
+                       "sha256":  "9754346FC89D5C3DA94AF417552FCDD0A30B86D20541E225A2D014624900DE71",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_elevador.png",
+                       "sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   },
+                   {
+                       "path":  "game/images/bg/transicao_escada.png",
+                       "sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442",
+                       "source_manifest":  "transicoes.json",
+                       "verified":  true
+                   }
+               ],
+    "runtime_snapshot":  [
+                             {
+                                 "path":  "game/data/cenarios_novos.rpy",
+                                 "sha256":  "BE948BD0393A7F1A9059B1C842C296F3AAC3DA0F495EC395F32012B63714CC76"
+                             },
+                             {
+                                 "path":  "game/data/intermissoes_saude.rpy",
+                                 "sha256":  "6FC36BE13C21A69525E243B43F59C834DF378E6F5F177E63F2DFCA82B130C9D2"
+                             },
+                             {
+                                 "path":  "game/logic/cenarios_novos.rpy",
+                                 "sha256":  "161B0EB2081B881AEA1E7C845108324F331D2B733461504788E4774F1528125C"
+                             },
+                             {
+                                 "path":  "game/logic/correspondencia.rpy",
+                                 "sha256":  "50C77DAFACAB510D0C001A7228695AD12A102B8B06924E132F98EC2770A8AE2F"
+                             },
+                             {
+                                 "path":  "game/logic/intermissao.rpy",
+                                 "sha256":  "7DBF36565FFA0E8964AD4517C63A96F9985EFBC75F979A9A0A7886E4721E262B"
+                             },
+                             {
+                                 "path":  "game/logic/mundo_rotina.rpy",
+                                 "sha256":  "1E1ABD9D03684673D88300A9D17E9672EB61DD48CF4EDB23B6B66C6088E690BE"
+                             },
+                             {
+                                 "path":  "game/screens.rpy",
+                                 "sha256":  "A3A04FC7378D58B226F9F437467140965178904CAB4497A56E3E5AE8BDF4DC38"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/agenda_semanal.rpy",
+                                 "sha256":  "39CF6FF3A9CFF1CCBAC056693CFD866E46D6E3934D31C6F0822477A37605B369"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/arte_objetos.rpy",
+                                 "sha256":  "A80B53A262D5F178549FE7CA4941942B2CB3A22C86E35123944A5E83281340B2"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/intermissao_fluxo.rpy",
+                                 "sha256":  "FAF7D000CBA21F7D048D2CF70816C9048C7ECE9940A47922D225CDD82877177F"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/mapa_screen.rpy",
+                                 "sha256":  "2B1672BA0DAD7E426272B3E92B378628C551536A893B14910BF50743D2D9E6A0"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/mundo_rotina.rpy",
+                                 "sha256":  "69DFF34F166360ED3599EA1F6AB10AB047FD2AC22D86F81B14B1128E80B75519"
+                             },
+                             {
+                                 "path":  "game/scripts/mechanics/universidade.rpy",
+                                 "sha256":  "1D902990495E6C41A9FA246CFB9709A69113B9BD0BE1673E0B6158C1948FB460"
+                             },
+                             {
+                                 "path":  "game/story/act1_descoberta/scene_2_escritorio.rpy",
+                                 "sha256":  "020401AF8D492DC6CA1437ABBD7701CE79A731690E38D8DCC001A46C6F4A6B62"
+                             },
+                             {
+                                 "path":  "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+                                 "sha256":  "2CD62256B8CD964E5040352587327E71E958FDD5D7166CD955F8A4D5C9BDDDA1"
+                             },
+                             {
+                                 "path":  "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+                                 "sha256":  "6E08C3E3BE0516B18E5DD495EF5DDAEFD13E846B60DAF1AFE13807083276182B"
+                             },
+                             {
+                                 "path":  "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+                                 "sha256":  "65AEA4F6A15DDF0E60D0375EE29229409BBC74819A0D5DE90D86BC882A53153C"
+                             },
+                             {
+                                 "path":  "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+                                 "sha256":  "1231ABC2083314934AEE009278010313EB069CDD9394C4ADD91D3FDF94B36BA8"
+                             },
+                             {
+                                 "path":  "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+                                 "sha256":  "8BB419F63DDDAC49D33F26345037392F505DEF2BD9542D490E26FD43B23AD526"
+                             },
+                             {
+                                 "path":  "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+                                 "sha256":  "5A6B0FE86C1FC92DD1E05E66A8B9210D8848FCED9B4CAB9C182A6508CDC12A6A"
+                             },
+                             {
+                                 "path":  "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+                                 "sha256":  "2B2B130B18A97D03CFD72B662C0BD912D35164256C9692B0EDD6354CE00E86EC"
+                             },
+                             {
+                                 "path":  "game/story/favores/02_prova.rpy",
+                                 "sha256":  "B437F3543FF06359D6E2EA8B1A4BC04178E16FEA616409BCE21D8EAEAF8975EA"
+                             },
+                             {
+                                 "path":  "game/story/favores/08_campus_avesso.rpy",
+                                 "sha256":  "3AB9B15C66640DD984C3C772314FFD292639F5B94182A13916D33D17E281584B"
+                             },
+                             {
+                                 "path":  "game/story/interiores/cenarios_novos.rpy",
+                                 "sha256":  "88217F4FEC42181C11889207025EFE994ED225066E81DBCFBB0781D5A90025EA"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/mentoria_encontros.rpy",
+                                 "sha256":  "E55E21389CBC17851CFE7032220C02EBCBAB167269AC2F9451CDB98340B03BD6"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s02.rpy",
+                                 "sha256":  "68561A36460756F6DC93ED959B9B195D52C1466AEE797BA320CF747E84AA2B71"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s03.rpy",
+                                 "sha256":  "F8AE2A59398D30C99E1367CCECDF87812B0DC2E1ADC02941166AF4F1460EE5D3"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s04.rpy",
+                                 "sha256":  "F0F8429955E0E2378B1B9F90F6D9FA3AC21B241949BC0F009F9E902F8E22E0AB"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s05.rpy",
+                                 "sha256":  "D9D2070BE7E011DC3D3708D28094A6D3E9CCE8617EE3DB98B7380D67D75FB673"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s06.rpy",
+                                 "sha256":  "027AFC0EB424642599338D38FCBE318A93131BC7E9D876AD1E3CE79D29B366E0"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/saude/s08.rpy",
+                                 "sha256":  "6586B66244612DDC2B61994433B33E3749B9E7B0B6CA627F2A756B41EC7E61D2"
+                             },
+                             {
+                                 "path":  "game/story/intermissoes/startup/mentoria.rpy",
+                                 "sha256":  "ADC2873535596B0DCF897A046FC509B4F48C87F0FC72B9E83203D351D5282BC2"
+                             },
+                             {
+                                 "path":  "game/story/joice.rpy",
+                                 "sha256":  "C51D47A8BA3D1AC51591D6A67BE90E03253B75696CE6020364F635DCEC45BDC1"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_01_chegada.rpy",
+                                 "sha256":  "EC2BE50E792D99B43E3BAF138D7EB758E474FCA0D07E7272A604CC2B9791AD6B"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+                                 "sha256":  "DBE48ABB3F9D0DFB73DFC65E250FDA76E0110D9CC3F55ABBCB7241FBA114FE16"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+                                 "sha256":  "2DC0CBCDC1A61A54BDC33A3FF7F1D7ABEAF342B6D688B349F41EA5068570DAF7"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_11_inspecao.rpy",
+                                 "sha256":  "18A8F5F74822D86A6F054756BA443C2D1F03DAD1486326792C8A9782D4F932B2"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+                                 "sha256":  "29BE6B88CFA02C2DB331133073EABD294BDEE7FD2ED1FBDF5FC37359CAC5C702"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_16_codificacao.rpy",
+                                 "sha256":  "130EA1D465CBCD0D852A6AC72CCC545A842A2E7E0E012019EF5E31360D6A94E8"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+                                 "sha256":  "404CCC914C1435995069DCC535CB841B7F669CDB261EF523D91A213A1453301D"
+                             },
+                             {
+                                 "path":  "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+                                 "sha256":  "2F6A02A092448840EA0D203B64F273691BD2E0929F23601A2E15E4FCC785DF2B"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_01_chegada.rpy",
+                                 "sha256":  "35E612CF50E09779B7E942BD8329994117216752AA1AC98E411986034B063A08"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_03_casa_sem1.rpy",
+                                 "sha256":  "DE58FDB0A6F1F67CA6DEAF5B723462EF8CFC1CC9948B88237658DFB69A10F254"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_06_classificacao.rpy",
+                                 "sha256":  "1B39926B5888D90F39581E2107225BC2FB1F732D7A1B6C7C91150E88EFF79E47"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_08_casa_sem2.rpy",
+                                 "sha256":  "E50914515409E6E0430AD7C5AFDFB826B736B0575123D895D690CBAE1846B116"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_09_historias.rpy",
+                                 "sha256":  "D92A8C02B3D907AAB9776E580DAA31C142DDD8345D77D44E7265884797D46E73"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_11_inspecao.rpy",
+                                 "sha256":  "BFACE40B150832A81DAB43863A72C7FA83B974F6D6B326CD9223DF04F25BEEF7"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_12_casa_sem3.rpy",
+                                 "sha256":  "A36AC4884015A17CF2F59196F9D561B2BAA07C1E54D421B6EDB044E6D43BA96A"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_14_comemoracao.rpy",
+                                 "sha256":  "09E5250A85BD45A606BA3E01A8B69B503714179EF73DC5BC1D6363C90108BB81"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_15_gestao.rpy",
+                                 "sha256":  "229629FA5ED087113E1C735FCCEB5A139C9A135F8199D09D6316F23008C425BA"
+                             },
+                             {
+                                 "path":  "game/story/rota_startup/st_17_testes_seguranca.rpy",
+                                 "sha256":  "568B22CE4E291482994E10F3E0E1DDC341B9977C905549E3366AF434E1A8461A"
+                             },
+                             {
+                                 "path":  "game/tests/cenarios_novos.rpy",
+                                 "sha256":  "7989CDDB17D989540BD22B23518402C2C472174D88BE7280429E578B39C35BF8"
+                             },
+                             {
+                                 "path":  "game/ui/styles/sprite_transforms.rpy",
+                                 "sha256":  "87E92201CBF1838C539AAE9C93386C100FA0DCABBA4A056CB581D42DB26113B0"
+                             }
+                         ],
+    "evidence":  [
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/ambiente_saude_atendimento_19.png",
+                         "sha256":  "7278EFAE72909AF40BA7F550F53D0FA276EF93F449457638118B0B490B907EEA"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/ambiente_saude_recepcao_9.png",
+                         "sha256":  "E968A75E0CEABC5D7560BF87F8E944733E1A853CF0201C1B873D04616624D444"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/cenarios_campus_maior.png",
+                         "sha256":  "16BA7DACC5DB397D34C35ACB7122FE16B592FCA17BFA59FEA0076151F996C433"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/cenarios_retrato_maior.png",
+                         "sha256":  "EBAAA21D9EE655E99D8D86203FC60ECB602801DF2CB897042A62FEEBADBF017A"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/fachada_instituto_19.png",
+                         "sha256":  "B9016C4F56D25A29C71CC72EC48A91DEA641DB49B7F69A3A17FFF8058B27A60E"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/fechamento.stdout.txt",
+                         "sha256":  "6655D9B25CB2B60F254685796C14566C5365A892C69FF89916C05F73FABF9108"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/final-agenda_semanal.stdout.txt",
+                         "sha256":  "B37F47FC2AF34A06C72007D1602795383C610FD78AFC4337A84A596A94152898"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/final-cenarios_ambientes.stdout.txt",
+                         "sha256":  "13D4F51A9E9A1124E312807351C8F57C707287105AC3D3B803551AF4E1E81C4B"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/final-cenarios_transicoes.stdout.txt",
+                         "sha256":  "25C55A1F859D1F5CA59981FB8E6B13B93C11786A335207BAE378E5E4B39193CE"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/final-universidade.stdout.txt",
+                         "sha256":  "D09EA8FD02A791A005658D0EA454AFA8EE8CA63F2AC94EC8046D9485DE46649C"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/lint-final.txt",
+                         "sha256":  "858466AA17312414A869511145AB7F8F0E3064BA2AB97FAB3AA0807EFB45E8D6"
+                     },
+                     {
+                         "path":  "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime/viagem_onibus_19.png",
+                         "sha256":  "A24EA2E634764FE319DD1BED53AECF2D77EA15AD67C35FE5498EA9DDE99F80F3"
+                     }
+                 ],
+    "limitations":  [
+                        "Inspecao visual amostral; sem playthrough integral",
+                        "Escritorios e demais localidades aguardam matriz e arte da segunda onda",
+                        "Audio dummy; sem QA auditivo"
+                    ],
+    "temporary_owner":  "task_81e4170cbaec",
+    "temporary_path":  "X:/dev-tmp/requirements-whisper/cenarios-integracao"
+}

@@ -3,7 +3,7 @@ label scene_12_especificacao_requisitos:
     $ set_available("developer_ai", "developer_coding", "developer_management", "developer_project", "developer_security", "developer_test")
 
     play music music_office_focused_2 fadein 1.0
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
 
     $ advance_minutes(8)
@@ -206,14 +206,14 @@ label scene_12_especificacao_requisitos:
     hide developer_quality
 
     play sound "audio/effects/cell_vibration.ogg"
-    show developer_ai portrait at left_zoom
+    show developer_ai portrait at retrato_remoto
     developer_ai "(mensagem no grupo) Fiquei animado com a revisão! Um dia quero automatizar parte desse checklist com IA, viu? (risos)"
     hide developer_ai
     $ advance_minutes(10)
 
     # Pedido novo: escrita livre de requisito e critério, com autoavaliação.
     play sound "audio/effects/cell_vibration.ogg"
-    show doutora_2 portrait at right_zoom
+    show doutora_2 portrait at retrato_remoto
     doutora_2 "(mensagem pelo app) Oi, [player_name]! Lembrei de uma coisa. Quando um paciente falta ao retorno, a gente só percebe semanas depois. Queria ser avisada no mesmo dia, para tentar remarcar antes que ele desista do tratamento."
     hide doutora_2
     show developer_requirements thinking at left_zoom

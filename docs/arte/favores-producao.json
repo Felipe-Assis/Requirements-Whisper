@@ -153,13 +153,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/helena/thinking.png",
       "game/images/characters/helena/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -237,13 +238,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/helena/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/helena/retorno_neutral.png",
       "game/images/characters/helena/retorno_thinking.png",
       "game/images/characters/helena/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -351,13 +351,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/nara/thinking.png",
       "game/images/characters/nara/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -433,13 +434,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/nara/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/nara/retorno_neutral.png",
       "game/images/characters/nara/retorno_thinking.png",
       "game/images/characters/nara/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -547,13 +547,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/sergio/thinking.png",
       "game/images/characters/sergio/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -629,13 +630,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/sergio/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/sergio/retorno_neutral.png",
       "game/images/characters/sergio/retorno_thinking.png",
       "game/images/characters/sergio/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -743,13 +743,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/malu/thinking.png",
       "game/images/characters/malu/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -825,13 +826,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/malu/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/malu/retorno_neutral.png",
       "game/images/characters/malu/retorno_thinking.png",
       "game/images/characters/malu/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -939,13 +939,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/aline/thinking.png",
       "game/images/characters/aline/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1021,13 +1022,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/aline/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/aline/retorno_neutral.png",
       "game/images/characters/aline/retorno_thinking.png",
       "game/images/characters/aline/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -1135,13 +1135,14 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/characters/bento/thinking.png",
       "game/images/characters/bento/positive.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1217,13 +1218,12 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/characters/bento/retorno_neutral.png"
-     ],
-     "nao_consumidos": [
+      "game/images/characters/bento/retorno_neutral.png",
       "game/images/characters/bento/retorno_thinking.png",
       "game/images/characters/bento/retorno_positive.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -1265,12 +1265,13 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/favores/animais/pingo_deitado.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1306,12 +1307,13 @@
     "fora_do_destino": [],
     "copia_identica": true,
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/favores/animais/pingo_sentado.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1350,12 +1352,13 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/favores/animais/pingo_guia.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1394,12 +1397,13 @@
     "status": "aprovado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/favores/animais/gato_deitado.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "aguardando_integracao"
   },
@@ -1523,7 +1527,7 @@
   {
    "id": "so_fala",
    "tipo": "sem_sprite",
-   "nome": "Nina, Dona Nair, Lia, Guto, Mari, Celina, Seu Ademar, Rita, Dora, Iara, Rosa, colega da optativa, visitantes",
+   "nome": "Nina, Dona Nair, Lia, Guto, Mari, Seu Ademar, Rita, Dora, Iara, Rosa, colega da optativa, visitantes",
    "roteiros": [
     "concurso_joice",
     "feira",
@@ -1537,7 +1541,7 @@
    "estado": "sem arte",
    "prioridade": "P3",
    "acao": "manter só por fala",
-   "observacao": "Decisão de Astra/coordenador. Se algum ganhar sprite, usar o estilo 'sprite' com uma pose neutral; Nair, Lia e Celina são os candidatos com mais falas.",
+   "observacao": "Decisão de Astra/coordenador. Se algum ganhar sprite, usar o estilo 'sprite' com uma pose neutral; Nair e Lia são candidatos com mais falas. Celina saiu desta lista em 12/11: seis gestos e retrato entregues conforme celina-transito-entrega.md, integração/QA final pendentes; ver seção atual do catálogo.",
    "fase": "sem_arte"
   },
   {
@@ -4782,12 +4786,13 @@
     "status": "gerado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
-     "nao_consumidos": [
+     "consumidos": [
       "game/images/favores/objetos/varal_linha.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "nao_consumidos": [],
+     "estado": "consumido"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "em_revisao"
   },
@@ -6229,13 +6234,15 @@
     "status": "gerado",
     "fora_do_destino": [],
     "uso_runtime": {
-     "consumidos": [],
+     "consumidos": [
+      "game/images/favores/objetos/pontes_arranjo_oficina_menor.png"
+     ],
      "nao_consumidos": [
-      "game/images/favores/objetos/pontes_arranjo_oficina_menor.png",
       "game/images/favores/objetos/pontes_arranjo_dois_turnos.png"
      ],
-     "estado": "nao_consumido"
-    }
+     "estado": "parcial"
+    },
+    "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
    "fase": "em_revisao"
   },
@@ -7523,12 +7530,12 @@
   "rejeitados_historico": 3,
   "destino_por_variantes": 22,
   "uso_runtime": {
-   "consumido": 80,
-   "parcial": 11,
-   "nao_consumido": 17
+   "consumido": 97,
+   "parcial": 6,
+   "nao_consumido": 5
   },
   "arquivos_entregues": 169,
-  "arquivos_carregados_pelo_runtime": 123
+  "arquivos_carregados_pelo_runtime": 153
  },
  "rejeitados_historico": [
   {

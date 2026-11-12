@@ -13,6 +13,7 @@ default rw_audio_moment = None
 default rw_audio_music_gain = .55
 default rw_audio_activity = False
 default rw_audio_activity_before = False
+default rw_audio_projection = False
 
 init 20 python:
     import json as _rw_audio_json
@@ -187,8 +188,8 @@ init 20 python:
 
     def rw_audio_direction(bg, route, label, moment=None, activity=False):
         label = label.split(".", 1)[0]
-        office = (bg or "").startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes"))
-        if label == "co_14_comemoracao" and bg == "bg escritorio_interior_festa" and moment == "silencio":
+        office = (bg or "").startswith(("bg escritorio_interior", "bg startup_coworking", "bg startup_sala", "bg sala_reunioes", "bg compasso_escritorio", "bg casarao_reuniao", "bg torre_reuniao"))
+        if label == "co_14_comemoracao" and bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa") and moment == "silencio":
             return None, 0., .8
         if label in ("st_18_lancamento", "co_18_implantacao_avaliacao") and office and moment == "problema":
             return route + "_tensao", .38, 1.2
@@ -202,7 +203,7 @@ init 20 python:
             return "epilogo_reflexivo", .38, 1.8
         if label == "scene_21_avaliacao_final" and bg == "bg escritorio_medica":
             return "epilogo_reflexivo", .38, 1.8
-        if bg == "bg escritorio_interior_festa" and route in ("saude", "corporativo"):
+        if bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa") and route in ("saude", "corporativo"):
             return route + "_celebracao", .44, 1.5
         if label == "st_14_comemoracao" and bg == "bg startup_terraco_noite":
             return "startup_celebracao", .30 if moment == "conversa" else .44, 1.5
@@ -225,7 +226,7 @@ init 20 python:
             return "saude_escuta", .35, 1.5
         return "", .55, 1.
 
-    def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False):
+    def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
         binding = RW_AUDIO["bindings"].get(bg)
         if not binding:
             return None
@@ -244,7 +245,7 @@ init 20 python:
             music = RW_AUDIO_ASSETS["music"]["epilogo_reflexivo"]
         if bg == "bg demo_day_auditorio":
             music = RW_AUDIO_ASSETS["music"]["startup_apresentacao"]
-        if bg == "bg escritorio_interior_festa":
+        if bg in ("bg escritorio_interior_festa", "bg compasso_escritorio_festa"):
             ambience = RW_AUDIO_ASSETS["ambience"]["escritorio_noite" if label == "co_14_comemoracao" and moment == "silencio" else "office_gathering"]
         if route == "corporativo" and bg in ("bg central_atendimento_noite", "bg escritorio_interior_noite"):
             music = RW_AUDIO_ASSETS["music"]["corporativo_plantao"]
@@ -261,13 +262,27 @@ init 20 python:
             music = None
         # O mapa pode manter a sala acesa durante a sessão; quem liga o
         # projetor é o trecho exibido, não a luminosidade da imagem.
-        if bg.startswith("bg favor_cine_sala_") and cinema != "roda" and label.startswith("favor_historia_cineclube") and stage == "evento" and moment == "projecao":
+        if bg.startswith("bg favor_cine_sala_") and (projection is True or (projection is None and cinema != "roda" and label.startswith("favor_historia_cineclube") and stage == "evento" and moment == "projecao")):
             detail = RW_AUDIO_ASSETS["ambience"]["projector_loop"]
             music = None
-        if bg == "bg joice_casa_chuva":
+        if bg in ("bg joice_casa_chuva", "bg cafe_esquina_chuva", "bg cafe_esquina_chuva_noite"):
             detail = RW_AUDIO_ASSETS["ambience"]["chuva_janela"]
         # Jardim nublado e abrigo depois da chuva não recebem temporal por cor.
         return music, ambience, detail
+
+    def rw_audio_background():
+        attrs = renpy.get_attributes("bg", layer="master")
+        if attrs:
+            return "bg " + " ".join(attrs)
+        # cenario_exibir conserva a identidade do local mesmo com displayable sem atributos.
+        local = getattr(store, "cenario_local_ativo", None)
+        if local and renpy.showing("bg", layer="master"):
+            hora = store.game_hour
+            periodo = "noite" if hora >= 18 or hora < 6 else "dia"
+            if local == "praia_areia":
+                periodo = "noite" if periodo == "noite" else "tarde" if hora >= 12 else "manha"
+            return "bg " + local + "_" + periodo
+        return None
 
     def rw_audio_tick():
         if not hasattr(store, "rw_audio_context"):
@@ -281,8 +296,7 @@ init 20 python:
             return
         if store.rw_audio_in_transit:
             return
-        attrs = renpy.get_attributes("bg", layer="master")
-        bg = "bg " + " ".join(attrs) if attrs else None
+        bg = rw_audio_background()
         route = current_route()
         label = store.rw_audio_label
         # Retornar de uma subrotina não dispara label_callback no chamador.
@@ -294,8 +308,9 @@ init 20 python:
         stage = getattr(store, "etapa", None)
         cinema = favor_historia_valor("cineclube", "formato")
         activity = getattr(store, "rw_audio_activity", False)
-        context = (bg, route, label, stage, cinema, moment, activity)
-        resolved = rw_audio_resolve(bg, route, label, stage, cinema, moment, activity)
+        projection = getattr(store, "rw_audio_projection", False)
+        context = (bg, route, label, stage, cinema, moment, activity, projection)
+        resolved = rw_audio_resolve(bg, route, label, stage, cinema, moment, activity, projection)
         if resolved:
             music, ambience, detail = resolved
             changed = context != store.rw_audio_context

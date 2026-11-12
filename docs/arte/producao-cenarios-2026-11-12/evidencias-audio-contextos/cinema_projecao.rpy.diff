@@ -1,0 +1,81 @@
+--- game/scripts/mechanics/cinema_projecao.rpy (baseline desta janela)
++++ game/scripts/mechanics/cinema_projecao.rpy
+@@ -23,6 +23,7 @@
+     }
+ 
+ label cinema_sessao(filme):
++    $ renpy.dynamic("rw_audio_projection")
+     $ renpy.dynamic("cinema_titulo", "cinema_quadros", "cinema_arquivo", "cinema_legenda")
+     $ cinema_titulo, cinema_quadros = CINEMA_FILMES[filme]
+     menu (tipo="conversa"):
+@@ -30,8 +31,8 @@
+             pass
+         "Deixar esta sessão para outro momento":
+             return False
+-    # O diretor de áudio pode distinguir a sessão por `filme` neste label.
+     # Nenhum tempo ou prêmio é concedido aqui: o dispatcher cobra a etapa uma vez.
++    $ rw_audio_projection = True
+     show bg favor_cine_sala_projecao_publico
+     $ localidades_conteudo_limpar()
+     python:
+@@ -42,10 +43,14 @@
+         $ cinema_arquivo, cinema_legenda = cinema_quadros[0]
+         call screen cinema_quadro("images/favores/cinema/" + cinema_arquivo + ".png", cinema_legenda, abertura=True)
+         if not _return:
++            $ rw_audio_projection = False
+             show bg favor_cine_sala_acesa_publico
++            $ rw_audio_tick()
+             return False
+         $ cinema_quadros = cinema_quadros[1:]
++    $ rw_audio_projection = False
+     show bg favor_cine_sala_acesa_publico
++    $ rw_audio_tick()
+     $ favor_escolher("cineclube", filme + "_assistido", True)
+     return True
+ 
+@@ -76,33 +81,45 @@
+     key "K_ESCAPE" action Return(False if abertura else True)
+ 
+ label cinema_abertura:
++    $ renpy.dynamic("rw_audio_projection")
+     $ renpy.hide("celina")
+     menu (tipo="conversa"):
+         "Assistir a Maré de Estrelas":
+             pass
+         "Continuar só com a visita à cabine":
+             return False
++    $ rw_audio_projection = True
+     show bg favor_cine_sala_projecao
+     call screen cinema_quadro("images/favores/cinema/mare_estrelas_01_nave.png", _("Maré de Estrelas · uma nave atravessa o silêncio"), abertura=True)
+     if not _return:
++        $ rw_audio_projection = False
+         show bg favor_cine_sala_acesa
++        $ rw_audio_tick()
+         return False
+     call screen cinema_quadro("images/favores/cinema/mare_estrelas_02_observatorio.png", _("Maré de Estrelas · sinais no observatório"), abertura=True)
+     if not _return:
++        $ rw_audio_projection = False
+         show bg favor_cine_sala_acesa
++        $ rw_audio_tick()
+         return False
+     call screen cinema_quadro("images/favores/cinema/mare_estrelas_03_aurora.png", _("Maré de Estrelas · a aurora responde · fim da apresentação"), abertura=True)
++    $ rw_audio_projection = False
+     show bg favor_cine_sala_acesa
++    $ rw_audio_tick()
+     return _return
+ 
+ label cinema_curta(publico=False):
++    $ renpy.dynamic("rw_audio_projection")
+     $ renpy.hide("celina")
++    $ rw_audio_projection = True
+     $ renpy.show("bg favor_cine_sala_projecao" + ("_publico" if publico else ""))
+     call screen cinema_quadro("images/favores/artefatos/cine_quadro_portao.png", _("Quando a rua acorda · o portão se levanta"))
+     call screen cinema_quadro("images/favores/artefatos/cine_quadro_toalha.png", _("Mãos estendem uma toalha"))
+     call screen cinema_quadro("images/favores/artefatos/cine_quadro_frutas.png", _("A banca de frutas começa o dia"))
+     call screen cinema_quadro("images/favores/artefatos/cine_quadro_onibus.png", _("O ônibus vira a esquina · fim da cópia de 12 minutos · montagem de Rita"))
++    $ rw_audio_projection = False
+     $ renpy.show("bg favor_cine_sala_escura" + ("_publico" if publico else ""))
++    $ rw_audio_tick()
+     "{i}A tela escurece. A cópia recebida termina aqui.{/i}"
+     $ renpy.show("bg favor_cine_sala_acesa" + ("_publico" if publico else ""))
+     return

@@ -14,7 +14,7 @@ label im_corporativo_mentoria_1:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] ocupa a cadeira de visita, com a caneca de 2008 numa mão e um fichário no colo.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] tira a poeira de uma caixa com a manga da camisa. A caneca de 2008 está na mesa, longe dos papéis.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "[player_name]. Pergunta importante: o crachá definitivo chegou?"
     "{i}Você mostra o crachá novo, com foto e tudo.{/i}"
@@ -24,7 +24,7 @@ label im_corporativo_mentoria_1:
     co_legado "Um deles chamava todo mundo da limpeza de tia. A dona Neide era a tia favorita dele."
     co_legado "Quando a gente descobriu que era ela que desligava o ar às três, ele não ficou bravo. Fez um cartaz e deu o nome dela para o servidor."
     co_legado "A justificativa oficial: as duas esquentavam, faziam barulho e nunca iam dormir antes da gente. A dona Neide adorou. Pediu foto."
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Agora a caneca."
     "{i}Ele gira a caneca devagar. Branca, faixa azul, lascada na borda.{/i}"
     co_legado "Ela viu o lançamento, com pão de queijo e o servidor caindo às onze da noite."
@@ -33,7 +33,7 @@ label im_corporativo_mentoria_1:
     "{i}Ele bate de leve com o dedo na própria testa.{/i}"
     co_legado "Metade do SGC é código. A outra metade é causo."
     "{i}Você pergunta como alguém de fora tira essa outra metade de dentro de uma pessoa.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Do mesmo jeito que você fez com o [NOME_CO_SOLICITANTE] na entrevista. Pergunta pelo episódio."
     co_legado "'Quando foi a última vez que isso aconteceu?' Com essa pergunta eu lembro a data, o nome, até o cheiro da sala."
     co_legado "Se você perguntar 'como funciona a rotina', eu te dou o manual. E o manual mente, você já viu."
@@ -55,7 +55,7 @@ label im_corporativo_mentoria_2:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] chega com uma pasta de plástico amarelada debaixo do braço e a abre em cima do teclado de ninguém.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] está numa escadinha, puxando uma caixa da prateleira mais alta.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Achei. Sabia que estava aqui. Isso aí tem história."
     "{i}Você anota a data no caderno antes que ele continue. Ele percebe e sorri.{/i}"
@@ -67,13 +67,13 @@ label im_corporativo_mentoria_2:
     co_legado "Tudo o que foi escrito depois ficou certo. O que veio de antes, em alguns campos, passou pela conversão duas vezes."
     co_legado "Aí o 'ç' vira 'Ã§', o 'ã' vira 'Ã£', e o relatório parece escrito por um robô nervoso."
     "{i}Você pergunta por que ninguém consertou.{/i}"
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Porque ninguém lê chamado velho. Era a frase da época."
     co_legado "Ninguém lê chamado velho. Até a auditoria ler."
     co_legado "Em 2017 a auditoria pediu os chamados de uma filial de 2010. Metade dos textos veio assim. Passei um fim de semana explicando acento para auditor."
     co_legado "Todo dado tem sotaque. O de 2008 fala outra língua."
     "{i}No caderno, você escreve a pergunta que fica: antes de mover um dado, por quais mudanças ele já passou?{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Isso. E não é só codificação. Tem formato de data, que aqui dentro já foi dia-mês e mês-dia."
     co_legado "Tem campo reaproveitado: o 'observação' que virou 'número de patrimônio' em 2012, porque ninguém quis pedir campo novo."
     co_legado "E tem valor mágico. Chamado com abertura em primeiro de janeiro de 1900 não é viagem no tempo. É 'não sei'."
@@ -94,7 +94,7 @@ label im_corporativo_mentoria_3:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] puxa uma cadeira para perto do monitor e abre um fichário de capa verde, escrito à mão: \"Relatórios Norte\".{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] abre na mesa um fichário de capa verde, escrito à mão: \"Relatórios Norte\".{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Hoje é causo com número. A [NOME_CO_QUALIDADE] disse que você gosta de número."
     co_legado "Lembra da rotina das 72 h? A que fecha sozinha chamado de senha sem resposta."
@@ -102,20 +102,20 @@ label im_corporativo_mentoria_3:
     co_legado "Em Manaus, o relógio está uma hora atrás. O chamado abre às dez, no horário de lá. A rotina fecha 72 horas depois e grava onze, no horário daqui."
     co_legado "No relatório das filiais do Norte, chamado de senha leva 73 horas. Uma a mais que a regra. Sempre."
     "{i}Ele mostra uma folha com a coluna de tempo médio. Manaus: 73. Porto Velho: 73. Belém, que usa o horário de Brasília: 72.{/i}"
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Em 2015 a supervisora de Manaus ligou reclamando. Disse que a equipe dela parecia mais lenta, e não era."
     co_legado "A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor."
     co_legado "E ninguém registrou. Nem um e-mail. Nem eu."
     co_legado "Bug que vira apelido nunca mais é consertado."
     "{i}Você pergunta o que teria mudado se alguém tivesse registrado naquele dia.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Não precisava consertar naquele dia. Ninguém morre de uma hora a mais num relatório."
     co_legado "Precisava escrever: o que acontece, desde quando, quem sofre com isso. E quem decide."
     co_legado "Aí alguém, um dia, com tempo e teste, decide. Sem registro, a decisão some junto com quem lembra."
     "{i}No caderno, você abre três colunas: causa, impacto, dono. Na primeira linha: hora do Norte. Fuso gravado errado desde 2014. Relatório das filiais do Norte. Dono: a definir.{/i}"
     co_legado "'A definir' já é melhor do que piada. Pelo menos alguém vai perguntar quem."
     if im_semana_atual == 4:
-        show co_legado thinking at center_zoom
+        show co_legado thinking at compasso_posicao(center_zoom)
         "{i}Ele olha o relógio da parede. Depois o celular. Depois o relógio de novo.{/i}"
         co_legado "Ainda tenho uma papelada do RH para assinar hoje. Coisa chata, nada de mais."
         co_legado "Tem coisa que eu preciso contar para alguém antes de... bom. Antes de esquecer."
@@ -136,7 +136,7 @@ label im_corporativo_mentoria_4:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] já arrumou a mesa: dois cafés, o notebook aberto numa página em branco do wiki e um bloco de papel.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] já arrumou a mesa: dois cafés, o notebook aberto numa página em branco do wiki e um bloco de papel.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Março está aí. Quero começar pelo causo que mais me preocupa: a rotina das 72 h."
     if co_conq_memoria:
@@ -146,7 +146,7 @@ label im_corporativo_mentoria_4:
     else:
         co_legado "Desde a festa eu fico pensando. Vinte e cinco anos de casa, e quase nada escrito."
         co_legado "Não quero mais adiar. Quero começar hoje, e pelo que dá mais medo."
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Causo bom diverte. Página boa tem que responder outra pergunta: o que eu faço com isso?"
     "{i}Você propõe um modelo de seis campos. Ele lê a lista devagar, como quem confere um roteiro.{/i}"
     "{i}Um: o que faz.{/i}"
@@ -161,7 +161,7 @@ label im_corporativo_mentoria_4:
     co_legado "A fila de senha, que volta a crescer. O relatório mensal da diretoria, que conta esses fechamentos."
     co_legado "E a hora do Norte. Mexeu no horário da rotina, mexeu no relatório de Manaus."
     "{i}Seis: quem sabe mais.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "No campo 'quem sabe mais' eu escrevi meu nome. Agora risca e põe mais um."
     "{i}Você escreve o seu nome embaixo do dele, com a data de hoje.{/i}"
     co_legado "História boa diverte. Registro bom avisa."
@@ -179,7 +179,7 @@ label im_corporativo_mentoria_5:
         "{i}Na baia do Compasso, [NOME_CO_LEGADO] abre uma folha de papel grande sobre duas mesas juntas.{/i}"
     else:
         "{i}Na sala do arquivo, [NOME_CO_LEGADO] abriu uma folha de papel grande na mesa, presa nas pontas por quatro fichários.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Hoje é o último da série. Quero fazer uma lista que me assusta: tudo o que, hoje, só eu sei."
     co_legado "Eu vou falando, você escreve. Depois a gente organiza."
@@ -190,13 +190,13 @@ label im_corporativo_mentoria_5:
     co_legado "A réplica na Tia Neide. Pelo menos três relatórios leem dela, e eu não juro que são só três."
     co_legado "E os 14 relatórios. Um deles vai para a diretoria todo dia primeiro."
     "{i}Você desenha uma tabela com três colunas: o que quebra, quem percebe, com que frequência acontece.{/i}"
-    show co_legado thinking at center_zoom
+    show co_legado thinking at compasso_posicao(center_zoom)
     co_legado "Integração com o RH: quebra o bloqueio de acesso. Quem percebe é a auditoria, tarde demais. Acontece a cada desligamento."
     co_legado "Feriados: quebra o prazo do SLA. Quem percebe é a [NOME_CO_SUPERVISORA], no relatório. Uma vez por ano, na virada."
     co_legado "Relatórios: quebra a reunião da diretoria. Quem percebe é todo mundo, no dia primeiro. Todo mês."
     co_legado "Tia Neide: quebra um relatório ou outro. Quem percebe? Ninguém sabe. Esse é o problema."
     "{i}Vocês marcam os cinco assuntos mais arriscados. Para cada um, falta a mesma coisa: uma segunda pessoa.{/i}"
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     co_legado "Integração com o RH: o [NOME_CO_DEV]. Ele já leu o código e não fugiu."
     co_legado "Relatórios e a réplica, que andam juntos: a [NOME_CO_QUALIDADE]. Ela vai documentar até a cor da fonte."
     co_legado "Regras da central, com os feriados do SLA: a [NOME_CO_MENTORA]. Ela começou na central. Sabe onde dói."

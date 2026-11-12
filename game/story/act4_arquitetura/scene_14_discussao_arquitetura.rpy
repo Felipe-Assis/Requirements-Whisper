@@ -6,7 +6,7 @@ label scene_14_discussao_arquitetura:
     $ set_available("developer_management", "developer_requirements", "developer_quality", "developer_security")
 
     play music music_office_concentrated_2 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with fade
 
     $ set_time(9, 0)
@@ -112,7 +112,7 @@ label scene_14_discussao_arquitetura:
     hide developer_test
     hide developer_ai
 
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ set_time(14, 0)
     "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"

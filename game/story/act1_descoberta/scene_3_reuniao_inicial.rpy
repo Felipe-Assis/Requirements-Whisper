@@ -2,6 +2,7 @@ label scene_3_reuniao_inicial:
     # A equipe toda está na sala de reuniões.
     $ set_available()
     scene bg sala_reunioes_tarde
+    show polo_pauta
     with dissolve
 
     play music music_office_concentrated_1 fadein 2.0
@@ -141,4 +142,5 @@ label scene_3_reuniao_inicial:
 
     "Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo."
 
+    hide polo_pauta
     return

@@ -1,0 +1,69 @@
+﻿{
+    "date":  "2026-11-12",
+    "owner":  "task_2089d1c6ea8f",
+    "title":  "Maré de Estrelas",
+    "usage":  "Sessão alternativa de revisita, conforme esclarecimento da coordenação; não abertura da missão.",
+    "delivery":  "3 cenas ilustradas estáticas; não vídeo completo",
+    "tool":  "image_gen built-in",
+    "entries":  [
+                    {
+                        "path":  "game/images/favores/cinema/mare_estrelas_01_nave.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-7b7b9178-ef38-438d-9f8b-dddc57b5b8dd.png",
+                        "prompt":  "Use case illustration-story. Create ONE flat full-frame 16:9 movie still for an ORIGINAL short illustrated cosmic exploration vignette titled Mare de Estrelas (DO NOT print title). This is the film image itself, NOT a cinema room, screen mockup, poster, storyboard, collage or screenshot. Detailed 2D painted stylized realism, subtle outlines and tactile materials. Shot 1: a handmade scientific survey craft hovering low above an immense bioluminescent ocean at night. Entirely original silhouette: compact uneven hexagonal ceramic central cabin, three offset slender outrigger floats arranged like a seed pod, exposed copper sensor hoops and small woven translucent weather vanes, amber cockpit lamp, no weapons. Craft in left-middle of wide composition, enough scale to read its construction, water trails and bright green luminous plankton eddies below. Far right basalt island with a tiny irregular low observatory silhouette, anchors next shot. Ocean petrol-blue, distant violet cloud banks, emerald bioluminescence, restrained stars. Epic sense of discovery and enormous scale but intimate handmade science, no battle. Light localized from cabin and water; dark masses clearly separated, readable on projection, brightest accents controlled not blown white. Original universe and vehicle design: no existing franchise characters, iconic ships, emblems, logos, text, UI, credits, border, watermark or black bars. Wide landscape exactly 16:9 requested, 1920x1080.",
+                        "refs":  [
+
+                                 ],
+                        "qa":  "Aceito: nave artesanal com cabine cerâmica e três flutuadores, cobre/vela próprios, oceano bioluminescente e observatório ao fundo. Silhueta legível, sem logotipo/texto ou referência visual explícita a franquia.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7",
+                        "source_sha256":  "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7",
+                        "reference_hashes":  [
+
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/cinema/mare_estrelas_02_observatorio.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-97185429-a971-466d-a278-c43aee7db166.png",
+                        "prompt":  "Use case illustration-story. Generate ONE flat full-frame 16:9 illustrated movie still, shot 2 of original science-fantasy short Mare de Estrelas. Reference image establishes SAME ocean world, handcrafted copper/ceramic science aesthetic and painted style, NOT its composition. New shot at basalt island observatory glimpsed in reference: medium-wide over-shoulder view of an ORIGINAL adult ocean researcher in an asymmetrically fastened petrol-blue weather cape with violet inner lining, practical light grey waterproof trousers and boots, short curly hair visible, no helmet, armor, sword, weapon or franchise silhouette. Person stands at left third on wet basalt terrace operating a low copper-and-ceramic star surveying instrument; posture thoughtful, one hand on physical instrument. Their face mostly profile/back, human anatomy natural. Rough hexagonal basalt columns frame observatory arch and open ocean horizon right; low domed scientific station behind left consistent with distant building reference, no gothic castle. Small amber instrument lamp warms hand and stone; emerald plankton glows far below, violet cloud opening reveals stars. Distinct material response wet basalt, fabric and copper. Detailed 2D painted stylized realism with subtle lines, epic exploration mood, legible silhouette and controlled luminous accents for projection. No text, title, logos, UI, star-map labels, black bars, screen/room mockup, montage or watermark. No recognizable existing fictional character or franchise elements. Wide 16:9 1920x1080 requested.",
+                        "refs":  [
+                                     "game/images/favores/cinema/mare_estrelas_01_nave.png"
+                                 ],
+                        "qa":  "Aceito: tripulante em capa meteorológica, observatório cerâmico/cobre coerente com primeiro quadro, basalto molhado e luz localizada. Silhueta sem armadura/arma/logotipo; personagem e instrumento legíveis.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+                        "source_sha256":  "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7",
+                                                     "path":  "game/images/favores/cinema/mare_estrelas_01_nave.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/cinema/mare_estrelas_03_aurora.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-55e7729e-084c-4331-b574-9a40c0a5df1b.png",
+                        "prompt":  "Use case illustration-story. ONE flat full-frame 16:9 movie still, shot 3 finale of ORIGINAL illustrated short Mare de Estrelas. Reference 1 establishes handmade ceramic/copper science and bioluminescent ocean; reference 2 establishes basalt observatory and researcher continuity. New wide cinematic view OUT from observatory toward horizon opening under a vast EMERALD and VIOLET AURORA. Foreground lower left: a circular copper-rimmed translucent mineral star chart lying on low basalt plinth, etched ORIGINAL abstract constellation points/arcs with no letters, no numbers, no zodiac or famous fictional symbols; delicate localized emerald light maps lines onto hand/stone. Only a small portion of the same petrol-blue weather cape/researcher\u0027s gloved hand at lower-left edge, horizon and sky dominate. Beyond chart, luminous ocean currents echo constellation curves; broken violet clouds part revealing far stars and broad green aurora curtains across horizon, no portal, ringworld, battle, weapons, recognizable franchise shape or spaceship. Include small off-center basalt islands for scale. Detailed 2D painterly stylized realism, tactile basalt/copper/ceramic, restrained outlines, rich petrol-blue shadows and controlled emerald highlights; aurora has local illumination reflected on water rather than uniformly bright green fog. Calm wonder and sense of a new route discovered. Flat image only, not cinema room, screen mockup, poster, montage, infographic, UI or text. No title, logo, watermark, borders/black bars. Wide 16:9 1920x1080 requested.",
+                        "refs":  [
+                                     "game/images/favores/cinema/mare_estrelas_01_nave.png",
+                                     "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                 ],
+                        "qa":  "Aceito: mapa celeste abstrato sem texto, aurora verde/violeta abrindo horizonte, continuidade de observatório/basalto/capa e luz refletida localizada. Sem emblema ou composição reconhecível de franquia.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "3d00dcabbb8010333741d4c90e8f987d28b6521ff15325634f24b623aa7c7dbe",
+                        "source_sha256":  "3d00dcabbb8010333741d4c90e8f987d28b6521ff15325634f24b623aa7c7dbe",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "6b5faffa65143504481141e9b89ef1c04b543f28461674d3f85293e85d795fb7",
+                                                     "path":  "game/images/favores/cinema/mare_estrelas_01_nave.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "375988679672cc69643f8d0bca498cea8bac5ac8eb19337629763775f9d3c965",
+                                                     "path":  "game/images/favores/cinema/mare_estrelas_02_observatorio.png"
+                                                 }
+                                             ]
+                    }
+                ]
+}

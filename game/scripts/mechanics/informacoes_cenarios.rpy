@@ -1,0 +1,194 @@
+# Informações de serviço acompanham o local; não registram visita ou resultado.
+init python:
+    def cenario_informacao_servico():
+        if any(renpy.showing("bg central_atendimento_" + luz) for luz in ("manha", "tarde", "noite")):
+            texto = _("Consulte o chamado e seu histórico antes de responder. RN-07: encerramento automático após 72 h sem retorno, no caso previsto pela regra.")
+            if current_route() == "corporativo" and store.co_farol_iniciado:
+                linhas = [_("Amostra local da bancada · revisão %s") % store.co_farol_revisao]
+                for chamado, registro in sorted(store.co_farol_amostra.items()):
+                    linhas.append("%s · %s" % (chamado, registro.get("estado_publico", "")))
+                texto = "\n".join(linhas) + "\n" + _("Esta amostra não mede a fila real nem um SLA.")
+            return (_("Central Farol"), texto)
+        if ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
+                or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
+            return (_("Bancada didática · amostra fictícia"),
+                    _("Antes: três lembretes.\nApós cancelar: dois lembretes.\nMensagem: Cancelado.\n\nCompare o estado, além da mensagem."))
+        if any(renpy.showing("bg " + nome) for nome in ("favor_praca_feira_ocupada", "favor_praca_feira_ocupada_noite")):
+            return (_("Feira das coisas que ainda servem"), _("Peças usadas e histórias · combine consultas e trocas com cada responsável. Olhar não leva um objeto embora."))
+        if any(renpy.showing("bg " + nome) for nome in ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite")):
+            etapa = "retorno" if "retorno" in favor_estado("voluntariado")["etapas"] else "preparar"
+            conteudo = localidades_conteudo("pontes", etapa)
+            if conteudo:
+                return (conteudo["titulo"], conteudo["cartoes"][0][1])
+        if any(renpy.showing("bg " + nome + "_ocupado") for nome in (
+                "refeitorio_tarde", "refeitorio_noite", "refeitorio_torre_tarde",
+                "refeitorio_torre_noite", "bandejao_universitario_tarde", "bandejao_universitario_noite")):
+            return (_("Refeitório · serviço aberto"),
+                    _("Arroz, feijão e legumes · consulte a equipe sobre a oferta. Devolva louça e bandejas no ponto de recolhimento."))
+        if any(renpy.showing("bg " + nome) for nome in ("favor_academia_recepcao_manha", "favor_academia_recepcao_tarde", "favor_academia_recepcao_noite")):
+            return (_("Passo Livre · primeira visita"),
+                    _("Terça 10h · quarta 16h · sexta 15h. Horários demonstrativos; combine com Malu antes de vir. Pedido recebido não confirma vaga."))
+        if any(renpy.showing("bg " + nome) for nome in ("favor_galeria_balcao", "favor_galeria_balcao_noite")):
+            return (_("Galeria Estação · peças únicas"),
+                    _("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras."))
+        if store.cenario_local_ativo == "saude_recepcao" and not renpy.get_attributes("bg"):
+            return (_("Recepção · atendimento"),
+                    _("Apresente-se à recepção para conferir seu cadastro e a agenda com a equipe. Informações de pacientes não ficam expostas neste quadro."))
+        return None
+
+    def cenario_informacao_visivel():
+        return not (store.main_menu or store._menu or store.cg_ativa or any(renpy.get_screen(s)
+            for s in ("choice", "input", "favor_folha", "favor_explorar", "inventory_screen", "notebook_registros")))
+
+    config.overlay_screens.append("informacoes_cenarios")
+
+    def cenario_servico_material(st, at):
+        informacao = cenario_informacao_servico()
+        if not informacao:
+            return Solid("#00000000"), None
+        titulo, texto = informacao
+        tamanho = (1536, 1024)
+        if any(renpy.showing("bg central_atendimento_" + luz) for luz in ("manha", "tarde", "noite")):
+            tamanho = (1672, 941)
+            televisao = Composite((900, 420), (0, 0), Solid("#e0edf3", xysize=(900, 420)),
+                (30, 25), Text(texto, size=42, color="#254052", xmaximum=840))
+            mural = Composite((700, 370), (0, 0), Solid("#eee4cc", xysize=(700, 370)),
+                (30, 25), Text(_("RN-07 · retorno do solicitante\n\nEncerramento automático após 72 h sem retorno no caso previsto.\nConfira o histórico antes de responder."), size=40, color="#28322f", xmaximum=640))
+            return Composite((1920, 1080), (0, 0), localidade_material_projetado(televisao,
+                ((610, 254), (891, 254), (891, 381), (610, 381)), tamanho),
+                (0, 0), localidade_material_projetado(mural,
+                ((345, 302), (528, 302), (528, 393), (345, 393)), tamanho)), None
+        elif ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
+                or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
+            tamanho = (1671, 941)
+            quadro = Composite((650, 390), (0, 0), Solid("#e5e7df", xysize=(650, 390)),
+                (25, 25), Text(texto, size=42, color="#263c40", xmaximum=600))
+            monitor = Composite((500, 320), (0, 0), Solid("#d9e7ed", xysize=(500, 320)),
+                (30, 30), Text(_("Cancelado\n\n1 · Lembrete A\n2 · Lembrete B"), size=42, color="#254052", xmaximum=440))
+            return Composite((1920, 1080), (0, 0), localidade_material_projetado(quadro,
+                ((696, 280), (904, 280), (904, 401), (696, 401)), tamanho),
+                (0, 0), localidade_material_projetado(monitor,
+                ((575, 378), (679, 378), (679, 445), (575, 445)), tamanho)), None
+        elif renpy.showing("bg favor_praca_feira_ocupada") or renpy.showing("bg favor_praca_feira_ocupada_noite"):
+            quad = ((1048, 274), (1261, 247), (1260, 331), (1047, 347))
+            material = Composite((800, 260), (0, 0), Solid("#00000000", xysize=(800, 260)),
+                (35, 30), Text(_("Feira das coisas\nque ainda servem"), size=68, color="#514131", xmaximum=730, text_align=0.5))
+            return localidade_material_projetado(material, quad), None
+        elif any(renpy.showing("bg " + nome) for nome in ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite")):
+            quad = ((215, 330), (310, 340), (310, 415), (215, 430))
+        elif renpy.showing("bg favor_academia_recepcao_manha") or renpy.showing("bg favor_academia_recepcao_tarde") or renpy.showing("bg favor_academia_recepcao_noite"):
+            quad = ((398, 245), (574, 245), (574, 350), (398, 350))
+            texto = _("Terça · 10h\nQuarta · 16h\nSexta · 15h\n\nCombine com Malu.\nPedido não confirma vaga.")
+        elif renpy.showing("bg favor_galeria_balcao") or renpy.showing("bg favor_galeria_balcao_noite"):
+            quad = ((310, 630), (550, 630), (590, 665), (320, 665))
+            texto = _("Peças únicas\nConsulte Sérgio sobre a disponibilidade.\nReservas e reparos têm estados próprios.")
+        elif store.cenario_local_ativo == "saude_recepcao":
+            tamanho = (1672, 941)
+            quad = ((1334, 205), (1415, 178), (1422, 290), (1343, 303))
+            texto = _("Recepção\n\nConfira cadastro e agenda com a equipe.\n\nSem dados de pacientes neste painel.")
+        else:
+            tamanho = (1671, 941) if renpy.showing("bg refeitorio_noite_ocupado") else (1672, 941)
+            if renpy.showing("bg bandejao_universitario_tarde_ocupado") or renpy.showing("bg bandejao_universitario_noite_ocupado"):
+                oferta = ((1010, 485), (1170, 510), (1170, 560), (1010, 535))
+                devolucao = ((1545, 540), (1640, 545), (1640, 600), (1545, 592))
+            elif renpy.showing("bg refeitorio_torre_tarde_ocupado") or renpy.showing("bg refeitorio_torre_noite_ocupado"):
+                oferta = ((170, 525), (295, 525), (295, 580), (170, 580))
+                devolucao = ((485, 445), (540, 445), (540, 475), (485, 475))
+            else:
+                oferta = ((580, 245), (695, 245), (695, 292), (580, 292))
+                devolucao = ((1460, 470), (1550, 493), (1550, 540), (1460, 515))
+            placas = []
+            for texto_placa, pontos in ((_("OFERTA\nArroz · feijão · legumes"), oferta),
+                                       (_("DEVOLUÇÃO\nLouça e bandejas"), devolucao)):
+                placa = Composite((600, 250), (0, 0), Solid("#f2eddf", xysize=(600, 250)),
+                    (25, 30), Text(texto_placa, size=52, color="#253d36", xmaximum=550, text_align=0.5))
+                placas += [(0, 0), localidade_material_projetado(placa, pontos, tamanho)]
+            return Composite((1920, 1080), *placas), None
+        material = Composite((600, 440), (0, 0), Solid("#eee4cc", xysize=(600, 440)),
+            (30, 24), Text(texto, size=42, color="#28322f", xmaximum=540))
+        return localidade_material_projetado(material, quad, tamanho), None
+
+    def cenario_servico_mostrar():
+        atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "servico_local")]
+        renpy.show("servico_local", what=DynamicDisplayable(cenario_servico_material), behind=atores)
+
+    def demoday_slide_mostrar():
+        material = Composite((1200, 620), (0, 0), Solid("#e0edf3", xysize=(1200, 620)),
+            (65, 50), Text(_("GranaGo · beta\n\nRetenção semanal: 41% → 57%\n312 estudantes conferiram o total do mês\n\nNovos calouros: coorte ainda sem resultado"),
+                size=46, color="#214b63", xmaximum=1060))
+        atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "demoday_slide")]
+        renpy.show("demoday_slide", what=localidade_material_projetado(material,
+            ((618, 198), (1296, 198), (1296, 549), (618, 549))), behind=atores)
+
+    def mostra_ordem_cartoes():
+        primeira = favor_historia_valor("mostra", "ordem")
+        return {"tentativa": ["tentativa", "problema", "resultado"],
+                "resultado": ["resultado", "problema", "tentativa"]}.get(
+                    primeira, ["problema", "tentativa", "resultado"])
+
+    def mostra_cartoes_mostrar(corrigido=True):
+        if not renpy.showing("bg mostra_auditorio"):
+            return
+        cartoes = {"problema": (_("Problema"), _("Quais estão livres?")),
+            "tentativa": (_("Tentativa"), _("Etiquetas no suporte")),
+            "resultado": (_("Observado"), _("2 retiradas\nDevolução em aberto"))}
+        quads = (((1036, 484), (1093, 484), (1087, 552), (1027, 552)),
+                 ((1126, 484), (1185, 484), (1180, 552), (1119, 552)),
+                 ((1217, 484), (1275, 484), (1269, 552), (1210, 552)))
+        partes = []
+        for chave, quad in zip(mostra_ordem_cartoes(), quads):
+            titulo, corpo = cartoes[chave]
+            papel = Composite((300, 360), (0, 0), Solid("#00000000"),
+                (8, 12), Text(titulo, size=49, color="#28322f", xmaximum=284),
+                (10, 100), Text(corpo, size=40, color="#28322f", xmaximum=280))
+            partes += [(0, 0), localidade_material_projetado(papel, quad)]
+        frase = _("Duas retiradas observadas\nDevolução: pergunta em aberto") if corrigido else _("Resolve o empréstimo")
+        seta = favor_historia_valor("mostra", "formato") == "seta" and corrigido
+        slide = Composite((1200, 480), (0, 0), Solid("#e0edf3"),
+            (40, 25), Text(_("Mostra · grupo da optativa"), size=44, color="#28322f"),
+            (40, 130), Text(frase, size=50, color="#28322f", xmaximum=1120),
+            (40, 340), Text(_("Etiqueta → retirada"),
+                size=65 if seta else 20, color="#28322f"))
+        partes += [(0, 0), localidade_material_projetado(slide,
+            ((620, 198), (1285, 198), (1285, 465), (620, 465)))]
+        atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "mostra_cartoes")]
+        renpy.show("mostra_cartoes", what=Composite((1920, 1080), *partes), behind=atores)
+
+screen informacoes_cenarios():
+    zorder 3
+    $ informacao = cenario_informacao_servico()
+    if informacao and cenario_informacao_visivel():
+        use cenario_aviso(informacao[0], informacao[1])
+
+screen cenario_aviso(titulo, texto):
+    default aberto = False
+    textbutton (_("Fechar leitura") if aberto else _("Ler painel")):
+        xpos 220
+        ypos 72
+        padding (18, 8)
+        background Solid("#16252de8")
+        hover_background Solid("#31596bee")
+        text_color "#ffffff"
+        text_hover_color "#ffe3a1"
+        action ToggleLocalVariable("aberto")
+    if aberto:
+        frame:
+            xpos 220
+            ypos 130
+            xsize 1300
+            padding (20, 12)
+            background Solid("#16252de8")
+            vbox:
+                spacing 4
+                text titulo size (28 if texto_maior_ativo() else 24) color "#a9d6ff"
+                text texto size (26 if texto_maior_ativo() else 22) color "#ffffff"
+
+screen informacoes_mostra(etapa):
+    zorder 3
+    if cenario_informacao_visivel():
+        use cenario_aviso(_("Mostra · três cartões"), _("Problema: guarda-chuvas livres. Tentativa: etiquetas no suporte. Observado: duas retiradas; devolução ainda não observada. Crédito: grupo da optativa."))
+
+screen informacoes_demoday():
+    zorder 3
+    if cenario_informacao_visivel() and renpy.showing("bg demo_day_auditorio"):
+        use cenario_aviso(_("GranaGo · dados apresentados pela equipe"), _("Beta: retenção semanal de 41% para 57% · 312 estudantes conferiram o total do mês. Coorte dos novos calouros: ainda sem resultado."))

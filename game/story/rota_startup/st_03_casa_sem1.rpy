@@ -42,7 +42,7 @@ label st_03_casa_sem1:
     $ advance_minutes(15)
 
     play sound "audio/effects/cell_vibration.ogg"
-    show st_mentora portrait at left_zoom
+    show st_mentora portrait at retrato_remoto
     with dissolve
     st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
     "{i}Você responde contando o lanche duplicado no túnel, com o horário anotado.{/i}"

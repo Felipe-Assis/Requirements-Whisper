@@ -1,0 +1,85 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "image_gen built-in",
+    "status":  "Inspecao visual concluida; QA motor pelo integrador pendente",
+    "originals":  [
+                      "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png",
+                      "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png"
+                  ],
+    "outputs":  [
+                    {
+                        "file":  "game/images/cgs/j2_cafe.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-a65bb33f-6a68-4bb5-a8aa-1e788b353a0f.png",
+                        "prompt":  "Edit reference 1, preserving Joice\u0027s exact identity, face, approved adult body proportions, medium-brown skin, voluminous long BLACK curls, silver hoops, heart pendant, mustard halter maxi dress, cream belt round buckle, red nails and relaxed hands folded on lap. Preserve gentle conversational smile and seated pose, white coffee cup/saucer and lidded sugar pot on round wood table. Replace old office kitchenette environment with the SAME commercial corner cafe in reference 2: dark green window frame on RIGHT, cream plaster, green paneling, striped green/cream awning, espresso service counter LEFT, warm brass pendants. Cinematic intimate three-quarter medium-wide landscape 16:9 illustration, Joice right of center, table just left of her, subtle foreground depth. Seat her on cafe bentwood chair near right window. Strongly preserve identity and natural non-exaggerated proportions. More nuanced cloth weave/folds, wood grain, ceramic glaze, skin light and subtle rainy window reflection of Joice. Motivated warm pendant key light and cool diffuse rain-window rim; NOT a color filter. Rain visible on glass but obscure distant exterior with condensation and shallow focus to avoid explicit time-of-day claim; no visible sun or bright sky, no recognizable customers. Keep important face/hands/cup in central 70% height for cover crop and dialogue. This is the beginning of choosing a photo location, not a finished photo or publication. No camera UI, text, logo, extra people, new props or architecture. Detailed polished illustrated visual novel CG, not photo. Output one wide 16:9 image.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png",
+                                     "game/images/bg/cafe_esquina_chuva.png"
+                                 ],
+                        "consumer":  "favor_historia_foto_joice_cena preparar local=cafe antes18h",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "D92A0B857F6DC502B9368B914107C7BB8EDE75AFBC782EBE366B5D7DA2BED916",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "642331C63B9FF2D6EB20EB78E6E21BB5434A56588847151EA49FA05CE9BE412E",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "0FF66F912454C7FF3FE4DC63467456EFA45A3E52B93C2D9D6EB8E6FBC97C4B39",
+                                                     "file":  "game/images/bg/cafe_esquina_chuva.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/cgs/u2.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-b3861516-72b6-4285-9d3a-51eb151763b2.png",
+                        "prompt":  "Edit reference 1 faithfully into the final meeting room in reference 2. Preserve exactly the three adult characters, faces, proportions, skin, hairstyles, clothing and gestures: left curly brown high-bun mentor with denim shirt white undershirt coral lanyard gold hoops chin resting on hand listening; center black straight hair/bangs student with purple earrings yellow sunset-wave T-shirt bead bracelet, right hand holding smartphone with BACK facing camera and left palm explaining; right wavy brown-haired lightly stubbled CEO white shirt teal padded vest watch arms folded. Preserve orange notebook with colored tabs, olive backpack, blue side water bottle and PINK DOLPHIN keychain. This is the student recounting a duplicate lunch expense after lost connectivity, during interview at about14:20, not a bus flashback or successful app demo. Match room2: glass rectangular table, blue office chairs, cream historic plaster/molding, GREEN ARCHED window on RIGHT with cream curtains, trio paintings behind, plant near right. Cinematic expressive medium-wide 16:9 ensemble framing from opposite table, student emotional focus, mentor attentive and CEO skeptical, preserve gestures. Refine material detail denim/stitching, phone case, glass thickness and realistic restrained fragmented reflections, warm afternoon window sunlight balanced with cool ambient fill, spatial depth and soft background. Keep all faces and hands within central 70% vertical safe area; table objects immediately below gestures. Do not exaggerate anatomy. Add only script-required water glasses and printed interview sheet on table, no legible invented text; keep notebook clearly orange. No other people, no dashboards or screen facing viewer. Detailed polished visual novel illustration matching originals. Output one landscape 16:9 image.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png",
+                                     "game/images/bg/casarao_reuniao_dia.png"
+                                 ],
+                        "consumer":  "st_05_entrevista aproximadamente14h20",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "349D8F49048D9135C933432556287B98AFED5A60B4E75069239E595F91A4619B",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "CF615D5144C0BE6BCEF30369AB24A75E8A48A74AA1F8E2E3007DDDC495E47232",
+                                                     "file":  "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "93C01932D764568C46061BD5851FC4EF2C932A0BC8C68529ACAC29442C3D4FA5",
+                                                     "file":  "game/images/bg/casarao_reuniao_dia.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "file":  "game/images/cgs/j2_cafe_noite.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-9cba3e6c-6434-4031-97c9-56666d5ac548.png",
+                        "prompt":  "Edit this exact illustrated CG into rainy NIGHT, preserve pixel composition and SAME Joice face/identity/body proportions, BLACK curly hair, mustard halter dress cream belt silver hoops heart pendant red nails, hands folded on lap, chair, cup/saucer sugar pot table and reflection. Only physically motivated lighting changes: outside window and door dark nighttime street, faint trees, amber streetlamp bokeh and wet pavement reflection; no bright daytime fog or sky. Existing interior pendants provide warm local key and bounce, subtle cool night rim, black hair remains black, material and skin colors natural, no blanket dark overlay/blue filter. Preserve rainy glass and plausible dimmer reflection of her face. No extra people or items. Same wide 16:9 framing and visual novel illustration. This is same beginning of photo-location selection, not new story moment.",
+                        "refs":  [
+                                     "game/images/cgs/j2_cafe.png"
+                                 ],
+                        "consumer":  "favor_historia_foto_joice_cena preparar local=cafe a partir18h",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "930E39C4A683FEEC2E37572997BFC87E5BF137F8CA84B13E063F3EF8BDC5BBAA",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "D92A0B857F6DC502B9368B914107C7BB8EDE75AFBC782EBE366B5D7DA2BED916",
+                                                     "file":  "game/images/cgs/j2_cafe.png"
+                                                 }
+                                             ]
+                    }
+                ],
+    "original_hashes":  [
+                            {
+                                "sha256":  "642331C63B9FF2D6EB20EB78E6E21BB5434A56588847151EA49FA05CE9BE412E",
+                                "file":  "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/j2_cafe.png"
+                            },
+                            {
+                                "sha256":  "CF615D5144C0BE6BCEF30369AB24A75E8A48A74AA1F8E2E3007DDDC495E47232",
+                                "file":  "docs/arte/producao-cenarios-2026-11-12/originais-cgs-cafe-entrevista/u2.png"
+                            }
+                        ]
+}

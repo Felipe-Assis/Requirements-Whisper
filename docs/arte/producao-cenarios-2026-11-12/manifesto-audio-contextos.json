@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-12",
+  "task": "task_8e58b37b6459",
+  "scope": "Deltas desta janela; cinema_projecao preexistente preservado; sem assets de audio alterados",
+  "files": [
+    {
+      "path": "game/logic/audio_local.rpy",
+      "before_sha256": "0c23d438f73edf08254090a157b352972934c4c59c38121aef1f0fe124a82c11",
+      "after_sha256": "b925e79ecc9df6784ba7c82d7513d16c781b8dd6cd6eca0b61704bce08cf44f9"
+    },
+    {
+      "path": "game/data/audio_local.json",
+      "before_sha256": "34af3d4387042463d6326801ec60b2a6fb73feb200359ab3fb7a201f605108cd",
+      "after_sha256": "1ce3e640455b2ae0364ee710ade705c5b3a679e634dcd2a6d7103f645c8c2eb9"
+    },
+    {
+      "path": "game/scripts/mechanics/cinema_projecao.rpy",
+      "before_sha256": "e6b272fe2d6454b4e544a41732f46b20fb5ab2644b8797da118028d481132e50",
+      "after_sha256": "1366667102303812d5cf2288b4eb85e45e02efa2613e3d43620a8d5ccc55e796"
+    },
+    {
+      "path": "game/data/audio_voice_cues.json",
+      "before_sha256": "3aaf194e5e282ea7742ead86aa5db289cb4ff57793e83d2b48264dc9d3cab982",
+      "after_sha256": "2a135cdc5e0aef1c628ac441ca5d3fcd9890378c035e84649e52c3edc1811000"
+    },
+    {
+      "path": "game/data/audio_sfx_cues.json",
+      "before_sha256": "314a92d29d6490168daa7ab713d4e02d7e73a3baa3545abe70048510c187b257",
+      "after_sha256": "996953c5a3864c3d037fd6a499b3953ff55998be3e951c278e616de9be60d47c"
+    },
+    {
+      "path": "game/data/audio_transition_cues.json",
+      "before_sha256": "ff8cebcbe2b4186269039a45615079239a1d35ed910a4d7b686a8915d12d989c",
+      "after_sha256": "ab1cb85135e100dfdcb9ddbe9ad431c1e866600c2da2b9d98620eaa8b2ef3461"
+    },
+    {
+      "path": "game/tests/audio_cenarios.rpy",
+      "before_sha256": null,
+      "after_sha256": "8b07d33b526b81c4abf3a495eb1dc5756fd5d1208807dc4e4c6d013c82f8805b"
+    },
+    {
+      "path": "tools/test_audio_cenarios.py",
+      "before_sha256": null,
+      "after_sha256": "c4de96bd2ef1b3ffd44ead8cc7cccfca91b59d0268a348e5161791d14a2e83a7"
+    }
+  ],
+  "audio_assets": {
+    "checked": 1028,
+    "changed": [],
+    "added": []
+  },
+  "copas": [
+    {
+      "path": "game/images/bg/copa_casarao_tarde.png",
+      "sha256": "9802ee5d7864a0b6d81695ceab71d158d432dc08a432489f8721fd6339f737c6",
+      "manifest_matches": true,
+      "original_preserved": true
+    },
+    {
+      "path": "game/images/bg/copa_torre_tarde.png",
+      "sha256": "3b47b07c32863c8a710fa1ce9840e2e8e1c270fed92007eb1f184363ad09a059",
+      "manifest_matches": true,
+      "original_preserved": true
+    }
+  ],
+  "sdk": {
+    "audio_cenarios": [
+      19,
+      55
+    ],
+    "audio_direction": [
+      10,
+      26
+    ],
+    "audio_local": [
+      10,
+      25
+    ],
+    "lint": "limpo 17:11:38"
+  },
+  "cpu_tests": 55,
+  "subjective_listening": false,
+  "evidence": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_local.json.diff",
+      "sha256": "cf3fa1b385706d1cc66c39f4cdb235e2a22dccb9d860e68e3ad29a3d8869eec7"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_local.rpy.diff",
+      "sha256": "6793a6d8931ad1d488dd8740c9f846009c516052deec19034f88537e2563717b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_sfx_cues.json.diff",
+      "sha256": "2dbaf77e2bf708bd2e756f604574ac9691edc77868d03a7c7f1d0515ae21f5e3"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_transition_cues.json.diff",
+      "sha256": "e3680ef7ce244db91412fdd711b2f579842b3da5822614d57c5cbba1d0c80d41"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/audio_voice_cues.json.diff",
+      "sha256": "200e3ce80d8cb5c8b96af172468f1e7098933241fd6e6b222f385258dd3c8ef6"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/cinema_projecao.rpy.diff",
+      "sha256": "c9270cb6b58e6e7806e9f14fafc254b2723c86e7535e10afc641e15331b0adf8"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/contextos-verificado.txt",
+      "sha256": "da7ae0789c9bd18bf2498ee5ae371dd3479698669ca659ab2f31493f043b3e6a"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_corporativo_False.png",
+      "sha256": "0ebd77b89a82cfc9a934ec95a6da4851122fe452c16f22aa5edb599a0f21e31c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_corporativo_True.png",
+      "sha256": "8f2eeca075ab7f04fdd30876cde86ea405fd75d9177ea32a9ba3c0233f1f3376"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_startup_False.png",
+      "sha256": "5fc5cda1f4f4372f09d70f872d8fa98415bc3023e5f8bfd94e96343a3b412453"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/copa_startup_True.png",
+      "sha256": "039e758c8b560668c502e6d2d3b2e0c6aa4eb5739332d2126f385c2e26046650"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/cpu.txt",
+      "sha256": "d1e6cc9cffb1a576a9b6af195d4e84a8e69ed5000873369b0ba4db847fe93001"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/direction.txt",
+      "sha256": "532d9b4b26271e35a078e219502f365a60269ed2ea858137e45fdd6d56e2a196"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/lint-final.txt",
+      "sha256": "0d4885bf926f48686695e45284ecccaa054653cf7413d9e4e917003e41e98c6e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/local.txt",
+      "sha256": "22583b2a29c820b247781aee1c9dd07ad0174fb3f5c0760a81100d741fab1c70"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-audio-contextos/mixer.json",
+      "sha256": "715a24f3d171e5eba198b8b558311accaafe3a285c37efa0d28744689cb30274"
+    }
+  ]
+}

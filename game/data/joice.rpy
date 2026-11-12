@@ -1,4 +1,4 @@
-﻿# Amizade comum às três rotas; não faz parte da equipe avaliada no estágio.
+# Amizade comum às três rotas; não faz parte da equipe avaliada no estágio.
 define NOME_JOICE = _("Joice")
 define joice = Character(NOME_JOICE, color="#D7B46A", image="joice")
 default contato_joice = False
@@ -21,7 +21,7 @@ init 4 python:
          "sub": _("térreo · mesa de criação e estudo"), "bg": "campus_sala_dia", "bg_noite": "campus_sala_noite",
          "abre": 1, "acoes": [], "icone": "estudando"},
         {"id": "joice_cafe", "nome": _("Mesa de Joice no café"), "lugar": "cafe_esquina",
-         "sub": _("mesa da janela · encontro combinado"), "bg": "empresa_cafe_tarde",
+         "sub": _("mesa da janela · encontro combinado"), "bg": "cafe_esquina_tarde",
          "abre": 1, "acoes": [], "icone": "cafe"},
         {"id": "joice_casa", "nome": _("Casa de Joice"), "lugar": "casa_joice",
          "sub": _("sala de estudo e criação · visita com convite"), "bg": "joice_casa_tarde",

@@ -1,0 +1,96 @@
+--- game/data/audio_voice_cues.json (antes desta janela)
++++ game/data/audio_voice_cues.json
+@@ -4,14 +4,14 @@
+     "text": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.",
+     "reaction": "risadinha",
+     "reason": "Rubrica `(risos)` na própria fala.",
+-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:24"
++    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:25"
+   },
+   {
+     "character": "doutora_2",
+     "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+     "reaction": "risada_curta",
+     "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
+-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:152"
++    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:153"
+   },
+   {
+     "character": "developer_test",
+@@ -214,7 +214,7 @@
+     "text": "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito.",
+     "reaction": "concordancia",
+     "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
+-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:33"
++    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:34"
+   },
+   {
+     "character": "developer_coding",
+@@ -389,35 +389,35 @@
+     "text": "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo.",
+     "reaction": "concordancia_aham",
+     "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
+-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:51"
++    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:52"
+   },
+   {
+     "character": "developer_security",
+     "text": "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'",
+     "reaction": "concordancia",
+     "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
+-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:129"
++    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:130"
+   },
+   {
+     "character": "developer_coding",
+     "text": "Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
+-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:90"
++    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:91"
+   },
+   {
+     "character": "developer_requirements",
+     "text": "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário.",
+     "reaction": "concordancia",
+     "reason": "Aprova o equilíbrio proposto entre notificações e relatórios, sem escolher apenas uma médica.",
+-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:85"
++    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:86"
+   },
+   {
+     "character": "doutora_1",
+     "text": "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.",
+     "reaction": "concordancia_aham",
+     "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
+-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:88"
++    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:89"
+   },
+   {
+     "character": "developer_requirements",
+@@ -515,7 +515,7 @@
+     "text": "Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido.",
+     "reaction": "concordancia",
+     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
+-    "source": "game/story/rota_startup/st_10_almoco.rpy:123"
++    "source": "game/story/rota_startup/st_10_almoco.rpy:126"
+   },
+   {
+     "character": "st_mobile",
+@@ -529,7 +529,7 @@
+     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
+     "reaction": "risadinha",
+     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
+-    "source": "game/story/rota_startup/st_10_almoco.rpy:124"
++    "source": "game/story/rota_startup/st_10_almoco.rpy:127"
+   },
+   {
+     "character": "st_mentora",
+@@ -711,7 +711,7 @@
+     "text": "Ela ri primeiro e alisa o envelope.",
+     "reaction": "risadinha",
+     "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
+-    "source": "game/story/favores/07_varal.rpy:13"
++    "source": "game/story/favores/07_varal.rpy:15"
+   },
+   {
+     "character": "joice",

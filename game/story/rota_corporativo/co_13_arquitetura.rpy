@@ -9,25 +9,25 @@ label co_13_arquitetura:
     $ set_time(9, 0)
 
     play music music_office_concentrated_2 fadein 1.0
-    scene bg sala_reunioes_manha
+    scene bg torre_reuniao_dia
     with fade
 
     "{i}Semana 4, terça-feira. No quadro da sala de reuniões, alguém escreveu em letras grandes: ARQUITETURA DO COMPASSO.{/i}"
     "{i}[NOME_CO_DEV] já está de pé ao lado da tela, com o notebook cheio de adesivos aberto e a cara de quem dormiu pouco.{/i}"
 
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Bora! Fiz uma proposta no fim de semana. Um microsserviço para cada parte: chamados, perfis, histórico, notificações."
     co_dev "A gente reescreve o SGC inteiro, liga tudo num sábado e aposenta o Java 6 de vez. Código limpo e teste desde o primeiro dia."
 
-    show co_legado thinking at left_zoom
+    show co_legado thinking at compasso_posicao(left_zoom)
     with dissolve
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Deixa eu contar o que está pendurado no SGC hoje."
     co_legado "São 14 relatórios. Um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana."
     co_legado "E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Essa ninguém lembra até o dia em que ela para."
     $ advance_minutes(20)
 
-    show co_mentora neutral at center_zoom
+    show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "Vamos por partes. Ninguém aqui discorda de que o SGC precisa mudar. A pergunta é como mudar sem parar a central."
     co_mentora "[player_name], você ouviu os dois. Qual estratégia faz sentido para o Compasso?"
@@ -37,21 +37,21 @@ label co_13_arquitetura:
         "Construir o Compasso dentro do SGC, acrescentando telas no JSF antigo.":
             $ co_erro("co_ok_arquitetura")
             hide co_mentora
-            show co_qualidade serious at center_zoom
+            show co_qualidade serious at compasso_posicao(center_zoom)
             with dissolve
             co_qualidade "Sem testes automatizados, cada tela nova mexe em código que ninguém entende inteiro."
             co_qualidade "E cada ajuste vira RFC no coração do sistema. A gente passaria as oito semanas na fila do CAB."
             hide co_qualidade
-            show co_mentora neutral at center_zoom
+            show co_mentora neutral at compasso_posicao(center_zoom)
             with dissolve
         "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez.":
             $ co_acerto("co_ok_arquitetura")
-            show co_legado neutral at left_zoom
+            show co_legado neutral at compasso_posicao(left_zoom)
             co_legado "A figueira mata-pau. Agora tem nome técnico: estrangulamento."
             co_mentora "O sistema novo cresce em volta do velho e assume uma função de cada vez. Se uma parte der errado, o resto continua de pé."
         "Reescrever tudo em microsserviços e desligar o SGC num grande dia de virada.":
             $ co_erro("co_ok_arquitetura")
-            show co_legado serious at left_zoom
+            show co_legado serious at compasso_posicao(left_zoom)
             co_legado "São 16 anos de regra, 14 relatórios e a rotina das 72 h. Num único dia de virada, qualquer esquecimento para a central inteira."
             co_legado "E oito semanas não dão nem para listar tudo. A reescrita de 2016 morreu assim, depois de 14 meses."
 
@@ -60,11 +60,11 @@ label co_13_arquitetura:
         menu (tipo="trabalho"):
             "Como você reformula?"
             "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio.":
-                show co_legado neutral at left_zoom
+                show co_legado neutral at compasso_posicao(left_zoom)
                 co_legado "Isso. Lembra da figueira mata-pau? Agora tem nome técnico: estrangulamento."
                 co_mentora "O Compasso cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre."
 
-    show co_dev thinking at right_zoom
+    show co_dev thinking at compasso_posicao(right_zoom)
     co_dev "Tá, e esse tradutor no meio?"
     co_mentora "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega para o Compasso os dados já arrumados."
     co_dev "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
@@ -81,7 +81,7 @@ label co_13_arquitetura:
     hide co_diagrama
     with dissolve
 
-    show co_qualidade thinking at left_zoom
+    show co_qualidade thinking at compasso_posicao(left_zoom)
     with dissolve
     co_qualidade "Agora os dados. O chamado vem do SGC e, no Compasso, é só leitura. Ninguém escreve nele por fora."
     co_qualidade "Depois vêm solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova de histórico."
@@ -91,7 +91,7 @@ label co_13_arquitetura:
         "Como guardar quem mudou o quê no chamado?"
         "Gravar num arquivo de log no servidor.":
             $ co_erro("co_ok_auditoria")
-            show co_legado serious at right_zoom
+            show co_legado serious at compasso_posicao(right_zoom)
             with dissolve
             co_legado "Arquivo de log gira e some. Não dá para consultar por chamado, e qualquer administrador edita."
             co_legado "Em 2017 a gente perdeu três meses de log numa troca de disco. Ninguém percebeu até a auditoria pedir."
@@ -119,8 +119,8 @@ label co_13_arquitetura:
     hide co_legado
     with dissolve
     "{i}A reunião termina. Todo mundo recolhe as canecas, menos [NOME_CO_DEV], que fica olhando o slide dos microsserviços.{/i}"
-    show co_dev serious at right_zoom
-    show co_legado neutral at left_zoom
+    show co_dev serious at compasso_posicao(right_zoom)
+    show co_legado neutral at compasso_posicao(left_zoom)
     with dissolve
     co_dev "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade. Mas dá uma pena."
 
@@ -128,7 +128,7 @@ label co_13_arquitetura:
         "O que você diz?"
         "\"Sua ideia de serviços pode ser o destino. O estrangulamento é o caminho até lá.\"":
             $ add_friendship_point("co_dev", 1)
-            show co_dev neutral at right_zoom
+            show co_dev neutral at compasso_posicao(right_zoom)
             co_dev "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos."
             co_dev "E faço a primeira parte direito, para o resto ter onde se apoiar."
         "\"[NOME_CO_LEGADO], valeu por mostrar as dependências antes de a gente começar.\"":
@@ -145,21 +145,21 @@ label co_13_arquitetura:
     # Tarde: Edson e Kauã com o jogador; o resto da equipe fora.
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora")
     $ set_time(14, 30)
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with fade
 
     "{i}À tarde, você ajuda [NOME_CO_DEV] a passar o diagrama a limpo quando um colete refletivo aparece no corredor.{/i}"
-    show co_solicitante neutral at left_zoom
+    show co_solicitante neutral at compasso_posicao(left_zoom)
     with dissolve
     co_solicitante "Fala! Vim entregar um relatório na diretoria e aproveitei para passar aqui."
     co_solicitante "Vou direto: dá para colocar o aviso por WhatsApp na primeira entrega? Meu técnico não abre a intranet. Abre o celular."
 
-    show co_dev thinking at right_zoom
+    show co_dev thinking at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Dá para fazer, [NOME_CO_SOLICITANTE], mas não é só um botão."
     co_dev "Precisa de contrato com um provedor oficial da API. Precisa de parecer do jurídico, porque é telefone pessoal do funcionário, dado pessoal na LGPD. E precisa de teste de segurança."
     co_dev "Se entrar agora, a consulta e o bloqueio da descrição vazia atrasam. Não cabe tudo em oito semanas."
-    show co_solicitante thinking at left_zoom
+    show co_solicitante thinking at compasso_posicao(left_zoom)
     co_solicitante "Entendi o tamanho. Mas meu problema continua lá na Baixada."
     "{i}Os dois olham para você. De manhã, [NOME_CO_MENTORA] pediu que você conduzisse essa conversa se ela aparecesse: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ co_negociacao_sem_atalho = True
@@ -199,9 +199,9 @@ label .negociar:
             jump .negociar
         "Confirmar com os dois":
             $ co_negociacao_completa = True
-            show co_solicitante neutral at left_zoom
+            show co_solicitante neutral at compasso_posicao(left_zoom)
             co_solicitante "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não."
-            show co_dev neutral at right_zoom
+            show co_dev neutral at compasso_posicao(right_zoom)
             co_dev "Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai gostar: está registrado."
             $ co_conceder("co_conq_acordo")
 

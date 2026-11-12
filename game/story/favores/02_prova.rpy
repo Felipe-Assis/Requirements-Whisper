@@ -53,6 +53,8 @@ label favor_historia_prova(etapa="preparar"):
         $ favor_retornar("prova", "evento")
         favor_helena "Recebi. Vou devolver com os comentários ao lado das suas respostas."
     elif etapa == "retorno":
+        if biblioteca_nota:
+            favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
         $ favor_historia_pessoa("helena", "retorno_thinking")
         favor_helena "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você."
         $ favor_historia_pessoa("helena", "retorno_neutral")

@@ -5,7 +5,8 @@ label scene_11_almoco_equipe:
     $ game_hour = 13
     $ game_minute = 12
 
-    scene bg refeitorio_tarde
+    scene bg refeitorio_tarde_ocupado
+    $ cenario_servico_mostrar()
     with fade
 
     $ advance_minutes(12)
@@ -222,7 +223,7 @@ label scene_11_almoco_equipe:
     "{i}Você sente que as conexões vão além do profissional — a amizade e a troca de experiências fazem toda diferença no ambiente.{/i}"
 
     play music music_office_focused fadein 1.5
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(12)
     "{i}Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.{/i}"

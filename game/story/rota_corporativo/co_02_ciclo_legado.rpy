@@ -8,12 +8,12 @@ label co_02_ciclo_legado:
     $ set_time(14, 0)
 
     play music music_office_concentrated_1 fadein 1.5
-    scene bg sala_reunioes_tarde
+    scene bg torre_reuniao_dia
     with fade
 
     "{i}Depois do almoço, a equipe ocupa a sala de reuniões. [NOME_CO_MENTORA] destampa uma caneta e vai até o quadro branco.{/i}"
 
-    show co_mentora neutral at left_zoom
+    show co_mentora neutral at compasso_posicao(left_zoom)
     with dissolve
     co_mentora "Na faculdade, o ciclo de vida costuma começar do zero: levantar, especificar, projetar, codificar, testar, implantar."
     co_mentora "Aqui o sistema já existe e atende a empresa inteira todo dia. Então o ciclo muda um pouco. Vamos por partes."
@@ -31,7 +31,7 @@ label co_02_ciclo_legado:
     co_mentora "Isso. O SGC continua fazendo o que faz. A gente acrescenta uma função ao lado dele."
     $ advance_minutes(15)
 
-    show co_qualidade neutral at right_zoom
+    show co_qualidade neutral at compasso_posicao(right_zoom)
     with dissolve
     co_qualidade "Minha parte. A gente usa um pedaço do ITIL, um conjunto de boas práticas para operar serviços de TI. Só o pedaço útil."
     co_qualidade "Incidente: algo parou e precisa voltar a funcionar. Problema: a causa de um ou mais incidentes."
@@ -41,12 +41,12 @@ label co_02_ciclo_legado:
     $ advance_minutes(20)
 
     hide co_qualidade
-    show co_dev neutral at right_zoom
+    show co_dev neutral at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Posso ser sincero? Tanto processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços. Começa limpo, sem herança."
 
     hide co_dev
-    show co_legado serious at right_zoom
+    show co_legado serious at compasso_posicao(right_zoom)
     with dissolve
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Em 2016 a diretoria aprovou uma reescrita. Equipe nova, tecnologia nova, apresentação bonita."
     co_legado "Catorze meses depois, cancelaram. Toda semana alguém descobria uma regra do SGC que não estava em documento nenhum."
@@ -54,7 +54,7 @@ label co_02_ciclo_legado:
     co_dev "Tá, mas aquela equipe não tinha a gente."
     co_legado "Eles também diziam isso."
 
-    show co_qualidade thinking at center_zoom
+    show co_qualidade thinking at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "[player_name], o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
     $ advance_minutes(10)
@@ -96,13 +96,13 @@ label co_02_ciclo_legado:
 
         "Ao [NOME_CO_LEGADO]: \"Como vocês descobrem o que o SGC faz sem documentação?\"":
             $ add_friendship_point("co_legado", 1)
-            show co_legado thinking at right_zoom
+            show co_legado thinking at compasso_posicao(right_zoom)
             co_legado "Três jeitos. Olho os dados, leio o código e pergunto para quem usa. Quando os três discordam, tem coisa escondida."
             co_legado "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name]."
 
         "À [NOME_CO_QUALIDADE]: \"Qual mudança já deu mais errado aqui?\"":
             $ add_friendship_point("co_qualidade", 1)
-            show co_qualidade serious at center_zoom
+            show co_qualidade serious at compasso_posicao(center_zoom)
             co_qualidade "Uma sexta-feira de 2019. Três linhas no fechamento subiram sem passar pelo CAB. Na segunda, o relatório mensal da diretoria saiu zerado."
             co_qualidade "Ninguém foi demitido. A gente perguntou o que no processo deixou aquilo passar, não quem errou. Dali veio a regra: nada sobe sem RFC."
             co_qualidade "Foi ali que ganhei a fama de chata do CAB. Fama registrada e aceita."
@@ -113,7 +113,7 @@ label co_02_ciclo_legado:
             co_mentora "Logo a gente senta uma manhã ao lado de uma atendente. Leva o caderno."
 
     $ advance_minutes(10)
-    show co_legado neutral at right_zoom
+    show co_legado neutral at compasso_posicao(right_zoom)
     co_legado "Antes de vocês irem embora: alguém quer conhecer a Tia Neide?"
     co_dev "Ah, não. Lá vem."
     hide co_mentora
@@ -128,23 +128,23 @@ label co_02_ciclo_legado:
     "{i}A sala de servidores é gelada e barulhenta. Racks pretos piscam em azul e verde até o fim do corredor.{/i}"
     "{i}No canto, destoando de tudo, um rack bege com uma etiqueta de papel amarelada.{/i}"
 
-    show co_legado neutral at center_zoom
+    show co_legado neutral at compasso_posicao(center_zoom)
     with dissolve
     co_legado "Pessoal, a Tia Neide. Rodou o SGC sozinha por anos. Hoje guarda uma réplica do banco, só para consulta."
     co_legado "Tentaram desligar uma vez, em 2015. Choveu dentro do prédio naquela noite. Coincidência, claro."
 
-    show co_dev serious at right_zoom
+    show co_dev serious at compasso_posicao(right_zoom)
     with dissolve
     co_dev "Ele conta isso pra todo estagiário. Faz parte do onboarding."
 
-    show co_mentora neutral at left_zoom
+    show co_mentora neutral at compasso_posicao(left_zoom)
     with dissolve
     co_mentora "[player_name], antes que a gente esqueça: anota o ciclo de hoje no notebook. Os tipos de manutenção e o caminho de uma mudança."
     "{i}Você apoia o notebook na mesa dobrável do canto e escreve enquanto os ventiladores zumbem.{/i}"
     $ co_registrar("co_reg_manutencao")
 
     hide co_dev
-    show co_qualidade neutral at right_zoom
+    show co_qualidade neutral at compasso_posicao(right_zoom)
     with dissolve
     co_qualidade "Se não está registrado, não aconteceu. Agora aconteceu."
 

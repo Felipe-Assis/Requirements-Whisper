@@ -1,0 +1,20 @@
+--- game/data/audio_sfx_cues.json (antes desta janela)
++++ game/data/audio_sfx_cues.json
+@@ -78,7 +78,7 @@
+     "sfx": "laptop_open",
+     "volume": 0.35,
+     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
+-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:27"
++    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:28"
+   },
+   {
+     "character": null,
+@@ -177,7 +177,7 @@
+     "sfx": "label_handle",
+     "volume": 0.28,
+     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
+-    "source": "game/story/favores/07_varal.rpy:4"
++    "source": "game/story/favores/07_varal.rpy:5"
+   },
+   {
+     "character": null,

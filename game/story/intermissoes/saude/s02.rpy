@@ -75,7 +75,7 @@ label im_saude_s2_observar_ambulatorio:
     "{i}A sala de espera do ambulatório tem cadeiras azuis, um bebedouro e uma televisão sem som. Você se senta perto do balcão da recepção, com o caderno no colo.{/i}"
     "{i}Atrás do balcão, a recepcionista, Sônia, atende o telefone com o ombro e digita com as duas mãos.{/i}"
     $ npc_encontro_registrar("saude_npc_recepcao")
-    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at left_zoom
+    show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "Instituto, boa tarde. Retorno? Só um minutinho, que o sistema está pensando."
     "{i}O sistema pensa por quase um minuto. Ela aproveita para entregar uma senha a quem acabou de chegar.{/i}"
     "{i}Um senhor se aproxima do balcão, meio sem jeito, com uma sacola de farmácia na mão.{/i}"
@@ -94,10 +94,10 @@ label im_saude_s2_observar_ambulatorio:
             saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa."
         "Só observar e anotar":
             "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}"
-    show doutora_2 neutral at center_zoom
+    show doutora_2 neutral at clinica_enquadramento(center_zoom)
     "{i}A [NOME_DOUTORA_2] passa pelo balcão com uma pasta debaixo do braço e vê você ali.{/i}"
     doutora_2 "Veio mesmo! Viu os papéis?"
-    show doutora_2 serious at center_zoom
+    show doutora_2 serious at clinica_enquadramento(center_zoom)
     doutora_2 "Esses papéis somem. Aí o paciente volta e é como se fosse a primeira vez. Sem histórico, sem nada."
     doutora_2 "E às vezes ele ganha uma ficha nova, com outro número. Pronto: dois pacientes no sistema que são a mesma pessoa."
     "{i}Você lembra da [NOME_DOUTORA_1] na entrevista, falando de paciente duplicado. Agora você sabe de onde ele vem.{/i}"
@@ -112,10 +112,10 @@ label im_saude_s2_observar_ambulatorio:
 
 label im_saude_s2_conversar_doutora_1:
     # Dra. Michelle: o dado alterado sem registro
-    show doutora_1 neutral at center_zoom
+    show doutora_1 neutral at clinica_enquadramento(center_zoom)
     doutora_1 "[player_name]. Que bom. Queria falar com alguém da equipe sem a sala cheia."
     doutora_1 "Na entrevista eu contei dos dois dias conferindo fichas de papel. Não contei a pior parte."
-    show doutora_1 serious at center_zoom
+    show doutora_1 serious at clinica_enquadramento(center_zoom)
     doutora_1 "O número errado já tinha ido para o relatório da diretoria. E para um resumo de pesquisa, enviado a um congresso."
     doutora_1 "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha."
     menu (tipo="conversa"):

@@ -5,7 +5,7 @@ label scene_21_avaliacao_final:
 
     play music music_home_reflecting fadein 1.0
     # Transição: Manhã no escritório
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with fade
 
     $ set_time(8, 30)
@@ -41,7 +41,7 @@ label scene_21_avaliacao_final:
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 
     # Chegada ao Instituto
-    scene bg fachada_instituto_tarde
+    call cenario_chegada("instituto", forcar=True) from _cn_avaliacao_instituto
     with fade
     play sound "audio/effects/passos.ogg"
     "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"

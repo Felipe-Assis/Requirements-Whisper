@@ -3,7 +3,7 @@ label scene_15_aniversario_surpresa:
     call im_intermissao(4) from _im_saude_s4
     $ set_available()
     play music music_office_relaxed fadein 1.0
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
 
     $ set_time(15, 0)

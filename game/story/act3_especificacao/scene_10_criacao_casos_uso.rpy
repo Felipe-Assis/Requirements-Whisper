@@ -5,7 +5,7 @@ label scene_10_criacao_casos_uso:
     $ game_hour = 9
     $ game_minute = 10
     play music music_office_concentrated_1 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with fade
 
     $ advance_minutes(8)
@@ -48,7 +48,7 @@ label scene_10_criacao_casos_uso:
     "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
     "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
 
-    show developer_project portrait at right_zoom
+    show developer_project portrait at retrato_remoto
     developer_project "(mensagem pelo chat) Vi seu fluxograma. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
     show developer_requirements neutral at left_zoom
     developer_requirements "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros."
@@ -104,7 +104,7 @@ label scene_10_criacao_casos_uso:
     hide developer_quality
 
     play music music_office_relaxed fadein 1.5
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(15)
     "{i}Com os principais fluxos definidos, revisados e anotados (Cadastro de Paciente, Registro de Histórico, Comorbidades, Escalas, Acompanhamento e Integração), você sente que está ganhando ritmo no projeto.{/i}"

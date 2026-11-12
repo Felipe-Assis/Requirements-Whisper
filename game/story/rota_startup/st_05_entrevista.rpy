@@ -6,7 +6,7 @@ label st_05_entrevista:
     $ set_time(14, 0)
 
     play music music_office_relaxed fadein 1.0
-    scene bg sala_reunioes_tarde
+    scene bg casarao_reuniao_dia
     with fade
 
     "{i}O aquário do coworking pega o sol da tarde. Na mesa, um copo de água para cada um, o roteiro impresso e o caderno laranja de [NOME_ST_MENTORA].{/i}"

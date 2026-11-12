@@ -1,5 +1,6 @@
 label favor_historia_catalogo(etapa="preparar"):
     $ set_available("all")
+    $ cenario_servico_mostrar()
     $ favor_historia_pessoa("sergio", "retorno_neutral" if etapa in ("retorno", "continuidade") else "neutral")
     if etapa == "preparar":
         "{i}O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"

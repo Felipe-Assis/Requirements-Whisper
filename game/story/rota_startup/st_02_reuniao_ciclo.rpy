@@ -4,7 +4,7 @@ label st_02_reuniao_ciclo:
     $ set_time(10, 0)
 
     play music music_office_concentrated_1 fadein 1.0
-    scene bg sala_reunioes_manha
+    scene bg casarao_reuniao_dia
     with fade
 
     "{i}Quarta-feira, dez da manhã. O aquário, como a equipe chama a salinha de vidro do coworking, mal comporta cinco pessoas e um quadro branco.{/i}"

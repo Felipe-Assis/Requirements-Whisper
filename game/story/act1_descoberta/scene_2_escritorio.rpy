@@ -5,8 +5,7 @@ label scene_2_escritorio:
         $ game_hour = 13
         $ game_minute = 30
 
-        scene bg empresa_exterior_manha
-        with fade
+        call cenario_chegada("predio_projeto", forcar=True) from _cn_sa_chegada
         play music music_office_motivated fadein 1.5
 
         "{i}Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.{/i}"

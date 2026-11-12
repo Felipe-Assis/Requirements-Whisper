@@ -1,0 +1,95 @@
+--- game/data/audio_voice_cues.json (baseline desta janela)
++++ game/data/audio_voice_cues.json
+@@ -130,35 +130,35 @@
+     "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
+     "reaction": "risadinha",
+     "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:49"
++    "source": "game/story/favores/03_concurso_joice.rpy:52"
+   },
+   {
+     "character": "joice",
+     "text": "Passei a semana tirando excesso e vim vestida de sobra.",
+     "reaction": "risada_curta",
+     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:65"
++    "source": "game/story/favores/03_concurso_joice.rpy:70"
+   },
+   {
+     "character": "joice",
+     "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
+     "reaction": "suspiro",
+     "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:71"
++    "source": "game/story/favores/03_concurso_joice.rpy:76"
+   },
+   {
+     "character": "favor_malu",
+     "text": "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas.",
+     "reaction": "risadinha",
+     "reason": "Direção: humor com o banco que recebe mais mochilas.",
+-    "source": "game/story/favores/12_academia.rpy:7"
++    "source": "game/story/favores/12_academia.rpy:8"
+   },
+   {
+     "character": "favor_malu",
+     "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
+     "reaction": "risada_curta",
+     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
+-    "source": "game/story/favores/12_academia.rpy:43"
++    "source": "game/story/favores/12_academia.rpy:44"
+   },
+   {
+     "character": "favor_nara",
+@@ -179,7 +179,7 @@
+     "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+     "reaction": "risadinha",
+     "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
+-    "source": "game/story/favores/01_mostra.rpy:7"
++    "source": "game/story/favores/01_mostra.rpy:10"
+   },
+   {
+     "character": "favor_bento",
+@@ -368,7 +368,7 @@
+     "text": "Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.",
+     "reaction": "percepcao",
+     "reason": "Ao ouvir o ensaio, passa a entender a utilidade do objeto, mas ainda espera ver a etiqueta.",
+-    "source": "game/story/favores/01_mostra.rpy:27"
++    "source": "game/story/favores/01_mostra.rpy:34"
+   },
+   {
+     "character": "joice",
+@@ -487,7 +487,7 @@
+     "text": "Começou pelo lugar certo.",
+     "reaction": "concordancia",
+     "reason": "Aprova o interesse inicial do jogador pelas avaliações dos estudantes.",
+-    "source": "game/story/rota_startup/st_01_chegada.rpy:133"
++    "source": "game/story/rota_startup/st_01_chegada.rpy:139"
+   },
+   {
+     "character": "st_qualidade",
+@@ -697,7 +697,7 @@
+     "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:47"
++    "source": "game/story/favores/03_concurso_joice.rpy:50"
+   },
+   {
+     "character": "favor_lia",
+@@ -732,13 +732,13 @@
+     "text": "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
+-    "source": "game/story/favores/11_catalogo.rpy:33"
++    "source": "game/story/favores/11_catalogo.rpy:34"
+   },
+   {
+     "character": "favor_aline",
+     "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
+     "reaction": "concordancia",
+     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
+-    "source": "game/story/favores/13_voluntariado.rpy:32"
++    "source": "game/story/favores/13_voluntariado.rpy:36"
+   }
+ ]

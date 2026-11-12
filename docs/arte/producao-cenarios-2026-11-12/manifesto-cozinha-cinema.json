@@ -1,0 +1,155 @@
+﻿{
+    "date":  "2026-11-12",
+    "owner":  "task_d94c38498f10",
+    "tool":  "image_gen built-in",
+    "status":  "6 PNGs produzidos e inspecionados; 4 substituições com originais preservados e 2 novos estados para integração",
+    "entries":  [
+                    {
+                        "path":  "game/images/favores/bg/republica_cozinha_tarde.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-afe19e93-48d6-4e35-8c53-232e580d098d.png",
+                        "prompt":  "Use case precise-object-edit / material refinement. Edit image 1, the wide shared student kitchen; image 2 gallery is STYLE quality only. Keep EXACT 3:2 camera, framing, every cabinet outline, shelf, fridge, cooker, sink, microwave, little left table, window, ceiling fixture and floor grout position. Preserve clear central passage and completely bare worktops for gameplay props. Improve 2D painted stylized realism with subtle texture and contact shadows. Distinguish brushed stainless cooker/hood/sink, lightly worn OFFWHITE enamel two-door fridge, muted sage-grey painted cabinet doors, warm beige matte laminate counter, offwhite plaster backsplash and low-sheen ceramic floor. Same furniture designs as original. Permanent signs of economical shared use: restrained handle wear, small repaired cabinet edge, a few stacked plain spare plates and plain empty mugs on TOP shelf only; remaining shelves empty for state-dependent food. No pots, food, jars, letters, notes, towels on counters, bowl, inventory, text or people. No extra furniture. Neutral early afternoon DAY around 14h, clear daylight through existing left window, realistic window shadows not sunset, ceiling lighting secondary. Keep material colors readable, no blue/grey veil or glossy marble. One opaque background, preserve original 1536x1024 ratio.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png",
+                                     "game/images/favores/bg/galeria_corredor_tarde.png"
+                                 ],
+                        "qa":  "Âncora aceita após inspeção: eletrodomésticos/apoios e corredor conservados; materiais distintos, desgaste localizado, louça permanente na prateleira alta. Sem comida/panela/bilhete fixo.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
+                        "source_sha256":  "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9",
+                                                     "path":  "game/images/favores/bg/galeria_corredor_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/bg/republica_cozinha_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-7b7b367b-d415-4465-9209-ff8b40b3da82.png",
+                        "prompt":  "Use case lighting-weather. Edit this accepted kitchen to NIGHT 20h. Keep exact 3:2 framing and all architecture/furniture outlines, floor grout, appliances, permanent shelf crockery, repaired edge, enamel wear and bare worktops. Outside left window dark sky, city with scattered lit windows and faint interior reflection. Remove all sunlight and window solar shadows. Existing two ceiling fixtures plus cooker hood lamp give localized warm-neutral household light, soft contact shadows and readable floor, subtle cool sky fill only near window. Preserve offwhite enamel fridge, sage-grey cabinets, brushed stainless and beige laminate as distinct materials, no uniform blue veil. Do not add food, pot, bowl, notes, towels, people or inventory. No text. One opaque same-size image.",
+                        "refs":  [
+                                     "game/images/favores/bg/republica_cozinha_tarde.png"
+                                 ],
+                        "qa":  "Noite aceita: sol retirado, luminárias locais e reflexos na janela, geometria/apoios conservados.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
+                        "source_sha256":  "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "75574b8ef4b4e893cecbd38138777f964caa1bdb8a1cca102847d4f8650a5131",
+                                                     "path":  "game/images/favores/bg/republica_cozinha_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/cozinha_noite.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-18f113e0-b9b7-4ac5-93c0-4e3e52954f62.png",
+                        "prompt":  "Use case precise-object-edit. Image 1 is TARGET close kitchen camera; image 2 is approved MATERIAL/IDENTITY reference of SAME kitchen wider view at night. Preserve EXACT camera/framing and outlines of target image 1: hood left, cooker, L countertop, sink, microwave, 2-door fridge right, cabinet doors and ceiling pendant, floor grout. Do not copy image2 wider camera or add its window/shelf/table. Match same home\u0027s materials from image2: muted sage-grey cabinet paint, offwhite enamel fridge with restrained lower edge wear, brushed stainless hood/cooker/sink, matte beige laminate counter, offwhite plaster and low sheen ceramic. Refine texture, soft contact shadows and slight cabinet wear. NIGHT light from original pendant and hood, neutral-warm localized pools, no sun/no global blue. Remove the two mugs from countertop because props must be separate, leave all worktops clear. No pots, food, jars, notes, papers, bowl, phone, screen, people or text. Keep existing appliance model/handles and all supports aligned. Painterly 2D stylized realism matching approved wider version, not photoreal/3D. Same 3:2 opaque image.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png",
+                                     "game/images/favores/bg/republica_cozinha_noite.png"
+                                 ],
+                        "qa":  "Câmera fechada aceita: mesma organização fogão/pia/microondas/geladeira, materiais e reparo alinhados à vista ampla; canecas removidas do tampo. Continua uma residência compartilhada pelas rotas.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b",
+                        "source_sha256":  "b9832d63e6cb719952a709c1a634983eb48b1905783c688f40d19a6b64f35b8b",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "95672602a8a24f2e1fe1fd3cbf767a454684d06dc18b1fffeb6dcd82982fd0c7",
+                                                     "path":  "game/images/favores/bg/republica_cozinha_noite.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/bg/cine_sala_acesa.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-25fa52e0-f009-45fa-b72f-ab4a14d79417.png",
+                        "prompt":  "Use case precise-object-edit / lighting. Image 1 TARGET established small Brazilian cineclub auditorium. Image2 STYLE-only material and light quality reference, do not copy architecture. Preserve EXACT 3:2 camera, every seat row/chair, right aisle/steps, screen rectangle/frame corners, walls, ceiling grid, vents and all fixture positions. Improve painted 2D stylized realism: burgundy fabric with subtle pile and seat-edge wear, wood wainscot grain and restrained sheen, matte acoustic/plaster walls, carpet absorbs light, metal trim distinct. STATE: house lights ON for welcoming and conversation AFTER film, no projection. Ceiling lights neutral warm and sconces create localized pools, aisle safety lights remain. Screen is unlit matte light-grey fabric, softly lit by room, NOT luminous white rectangle. Remove all five anonymous seated figures: audience/presence must be separate scene layers; seats behind them stay in place. No new objects, people, posters, writing, movie frames, logos, equipment or doors. Do not rearrange into a circle; same fixed seat geometry. Keep same exact screen corners and crop for contextual layer later. Room lit clearly, not orange veil. One opaque image.",
+                        "refs":  [
+                                     "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png",
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "qa":  "Âncora cinema aceita: fileiras e corredor conservados, tecido/madeira/acústica distintos; tela fosca sem projeção, sala iluminada para acolhimento/conversa. Figurantes removidos para presença contextual.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+                        "source_sha256":  "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+                                                     "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
+                                                     "path":  "game/images/bg/transicao_elevador.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/bg/cine_sala_escura.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-97ca5110-e576-4ed6-913b-a9d070ac90e1.png",
+                        "prompt":  "Use case lighting-weather. Edit accepted cineclub auditorium, preserve EXACT camera 3:2, all rows/chairs, wood frames, screen rectangle corners, aisle, ceiling grid, vents and fixtures. STATE: BLACKOUT at end of short film / interval before room lights come up. Projector black, screen dark charcoal with very subtle low ambient reflection, NO luminous white. Ceiling spotlights and wall sconces OFF (show unlit housings). Only dim warm aisle/step safety lights remain, their local glow close to floor, not entire walls. Seats/fabric remain faintly readable through low soft bounced light, substantially darker than welcoming room, not global blue filter. No projection beam, no movie image, no text, credits, people or new objects. Same material finish/perspective. Opaque same dimensions.",
+                        "refs":  [
+                                     "game/images/favores/bg/cine_sala_acesa.png"
+                                 ],
+                        "qa":  "Blackout aceito: plafons/arandelas apagados, balizamento e fileiras legíveis com pouca luz, tela sem emissão; distinto da acesa por fontes reais.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+                        "source_sha256":  "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "4986cd708d3e877b3f383e958d203069de1b7f1d9506e76ab70ed01ed490ee74",
+                                                     "path":  "game/images/favores/bg/cine_sala_acesa.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/favores/bg/cine_sala_projecao.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-8f82d178-012d-45ba-8927-268688c11daf.png",
+                        "prompt":  "Use case lighting-weather / layered game background. Edit accepted dark auditorium into ACTIVE PROJECTION LIGHTING PLATE. Preserve exact 3:2 camera, all chairs/rows, aisle and screen corners, architecture and fixtures. Ceiling lights and wall sconces stay OFF, safety aisle light dim warm. Screen now emits modest soft NEUTRAL pale grey illumination for a film frame supplied later by game layer; keep screen featureless with no image/text. Its light must visibly illuminate FRONT-facing seat rims and upper fabric edges closest to screen, adjacent wooden frame and small amount of wall/ceiling near screen, falling off gradually toward rear camera. No white flood of entire room, no foggy projector beam, no global blue filter; retain dark burgundy seats with restrained cool-neutral edge light, warm aisle contrast. Do not add any people, object, scene, credits or symbols. This is ONLY lighting base for exact existing authorized movie frames composited separately, not a claim blank screen is the film. Same opaque dimensions.",
+                        "refs":  [
+                                     "game/images/favores/bg/cine_sala_escura.png"
+                                 ],
+                        "qa":  "Base de iluminação aprovada: teto/arandelas apagados, emissão da tela nas bordas de poltronas e moldura, balizamento quente. NÃO exibir sozinha como filme: depende do quadro autorizado em camada.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
+                        "source_sha256":  "7b105cc201c8cb7b068c4f3688ffe50e299e7dc05d691329e27c6f8d9cdd4f8f",
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "16036c627d3b763159eca5bbbe83d5f2b568e51a15dc5e2d95b32da0c1a90f0a",
+                                                     "path":  "game/images/favores/bg/cine_sala_escura.png"
+                                                 }
+                                             ]
+                    }
+                ],
+    "originals":  [
+                      {
+                          "sha256":  "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_acesa.png"
+                      },
+                      {
+                          "sha256":  "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cine_sala_escura.png"
+                      },
+                      {
+                          "sha256":  "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/cozinha_noite.png"
+                      },
+                      {
+                          "sha256":  "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+                          "path":  "docs/arte/producao-cenarios-2026-11-12/originais-cozinha-cinema/republica_cozinha_tarde.png"
+                      }
+                  ]
+}

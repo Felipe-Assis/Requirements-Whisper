@@ -370,7 +370,7 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu:
+    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento"):
 
         add Solid("#142b30ed") yalign 1.0 xsize config.screen_width ysize 42
 
@@ -1716,7 +1716,7 @@ screen quick_menu():
 
     zorder 100
 
-    if quick_menu:
+    if quick_menu and not renpy.get_screen("im_transicao") and not renpy.get_screen("im_deslocamento"):
 
         hbox:
             style_prefix "quick"

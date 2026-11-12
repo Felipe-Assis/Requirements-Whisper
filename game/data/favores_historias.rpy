@@ -170,7 +170,8 @@ init python:
                 return
             caminho = "images/characters/malu/neutral.png"
         if renpy.loadable(caminho):
-            renpy.show("favor_pessoa", what=Image(caminho), at_list=[right_zoom])
+            posicao = left_zoom if nome == "helena" and renpy.showing("bg mostra_auditorio") else right_zoom
+            renpy.show("favor_pessoa", what=Image(caminho), at_list=[posicao])
 
     def favor_nome_gato_validar(texto):
         return " ".join(str(texto).split())[:24].strip()
@@ -203,6 +204,9 @@ init python:
                 return _("A refeição aconteceu e Lia sentou com o grupo. A panela do colega ainda tem devolução pendente.")
             return _("O bilhete da cozinha registra as contribuições confirmadas. Lia também sentou para comer; o combinado não ficou todo nas mãos dela.")
         if favor_id == "cineclube":
+            filmes_vistos = [titulo for fid, titulo in (("mare_estrelas", _("Maré de Estrelas")), ("ponte_nuvens", _("A Ponte das Nuvens")), ("cidade_orbital", _("Cidade Orbital"))) if escolhas.get(fid + "_assistido")]
+            if filmes_vistos:
+                return _("Sessões alternativas assistidas até o fim: ") + ", ".join(filmes_vistos) + _(". O programa original continua registrado; a cópia longa de Quando a rua acorda permanece indisponível.")
             if escolhas.get("formato") == "roda":
                 return _("O cartaz do cineclube registra a roda realizada. A exibição longa continua sem confirmação; ninguém a marcou como assistida.")
             return _("O programa do cineclube conserva a duração e os créditos da sessão que vocês realmente fizeram.")

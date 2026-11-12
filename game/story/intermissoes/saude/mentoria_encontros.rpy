@@ -12,7 +12,7 @@
 # 1 · Triagem e escala no papel (pista saude_p_had, só até a semana 2).
 label im_saude_mentoria_1:
     "{i}Você atravessa a praça das palmeiras até o Instituto. A [NOME_DOUTORA_2] espera na porta do ambulatório, já de jaleco, com uma prancheta embaixo do braço.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Veio mesmo! Achei que o pessoal da computação tinha alergia a ambulatório. (risos)"
     doutora_2 "O combinado é este: você fica no canto, não anota nome de ninguém e, se o paciente não quiser você na sala, sai sem drama."
@@ -28,7 +28,7 @@ label im_saude_mentoria_1:
     doutora_2 "Viu as duas que ele pulou?"
     "{i}Você diz que viu, e que achou que ela fosse insistir.{/i}"
     doutora_2 "Se eu insisto, ele mente. Ou não volta. Prefiro escala pela metade e paciente no retorno."
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "O problema é depois. Com duas em branco, o escore não fecha. Eu não sei se ele está no limite ou longe dele."
     doutora_2 "E o papel não me avisa de nada. Daqui a três meses, alguém pega essa folha e acha que o escore é baixo, quando na verdade está faltando resposta."
     "{i}Você anota no notebook, sem nome: 'paciente novo pulou 2 perguntas da HAD por vergonha; escore incompleto não é escore baixo'.{/i}"
@@ -42,7 +42,7 @@ label im_saude_mentoria_1:
 
 # 2 · O retorno de um paciente.
 label im_saude_mentoria_2:
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Hoje é dia de retorno. Vou te apresentar o paciente mais teimoso e mais querido do programa."
     "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
@@ -71,7 +71,7 @@ label im_saude_mentoria_2:
     doutora_2 "Gráfico fica bonito em relatório. Aqui eu preciso de outra coisa: abrir a ficha e ver, numa linha, o que mudou desde a última consulta."
     doutora_2 "Cigarro, estágio, remédio, o que aconteceu na vida. O resto eu converso."
     "{i}Você anota a diferença entre o que se pede e o que se precisa: não 'um gráfico', mas 'ver o que mudou desde o último retorno'.{/i}"
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "E sabe qual é o meu maior medo? Não é o Seu Ivo recair. É o paciente que recai e não volta mais."
     doutora_2 "Esse eu só descubro semanas depois, quando alguém estranha a pasta parada."
     "{i}Você lembra do aviso de falta ao retorno que ela pediu pelo app. Agora o pedido tem um rosto, e um boné de time.{/i}"
@@ -83,16 +83,18 @@ label im_saude_mentoria_2:
 
 # 3 · Quem vê o quê (pista saude_p_papeis, até a semana 6).
 label im_saude_mentoria_3:
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Hoje eu quero te mostrar o caminho de um prontuário, da porta até a pesquisa. Vem comigo."
     hide doutora_2
     with dissolve
+    $ cenario_exibir("saude_recepcao")
     "{i}Vocês começam pela recepção. Atrás do balcão, Sônia atende o telefone, confere uma carteirinha e cadastra um paciente novo, tudo ao mesmo tempo.{/i}"
     "{i}A [NOME_DOUTORA_2] fala baixo, para não atrapalhar: a recepção precisa da agenda e do cadastro. Nome, contato, horário. Do histórico, nada.{/i}"
+    $ im_mostrar_local({"poi": im_local})
     "{i}Depois, a sala da enfermagem: balança, aparelho de pressão e uma folha onde a técnica anota peso, pressão e o monóxido de carbono medido no sopro.{/i}"
     "{i}A enfermagem precisa dos sinais vitais e de saber quem é o paciente. O que ele conta na consulta não passa por ali.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     "{i}Na sala das médicas, as pastas com o histórico completo: tabagismo, outras substâncias, escalas, remédios, o que o paciente contou de porta fechada.{/i}"
     doutora_2 "Isso aqui, só a médica que acompanha. E a pesquisa da [NOME_DOUTORA_1] recebe os números, sem saber de quem são."
@@ -100,17 +102,21 @@ label im_saude_mentoria_3:
     doutora_2 "Mínimo necessário. A LGPD fala bonito, mas na prática é isso: cada um vê o que precisa para fazer o próprio trabalho."
     hide doutora_2
     with dissolve
+    $ cenario_exibir("saude_recepcao")
     "{i}Na volta, vocês passam de novo pela recepção. Sônia está no computador do balcão, com a agenda da semana aberta.{/i}"
     "{i}No canto de cima da tela, o nome de quem está logado: [NOME_DOUTORA_2].{/i}"
     "{i}Você pergunta, com cuidado, por que o sistema está aberto com o login da doutora.{/i}"
     $ npc_encontro_registrar("saude_npc_recepcao")
-    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at left_zoom
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "Ah, é que o meu perfil não abre a agenda."
     show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
     saude_npc_recepcao "Sem agenda eu não marco retorno. Aí a doutora me passou a senha dela. Faz tempo já."
-    show doutora_2 serious at right_zoom
+    show doutora_2 serious at clinica_enquadramento(right_zoom)
     doutora_2 "Eu sei, eu sei."
     hide saude_npc_recepcao
+    hide doutora_2
+    $ im_mostrar_local({"poi": im_local})
+    show doutora_2 serious at right_zoom
     "{i}Ela fica vermelha e puxa você de volta para o corredor.{/i}"
     doutora_2 "Ninguém aqui quer burlar nada. A senha emprestada é o jeito que a gente achou de trabalhar."
     doutora_2 "Pedi três vezes para o perfil da recepção abrir a agenda. Nunca veio."
@@ -127,7 +133,7 @@ label im_saude_mentoria_3:
 
 # 4 · A consulta de 15 minutos.
 label im_saude_mentoria_4:
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     if energia_cansaco():
         doutora_2 "Você está com cara de fim de plantão. Senta aí; hoje você só cronometra."
@@ -142,7 +148,7 @@ label im_saude_mentoria_4:
     "{i}Minuto quinze: porta fechada. Você soma as colunas.{/i}"
     doutora_2 "E aí? Dá o veredito."
     "{i}Você mostra: dos quinze minutos, seis foram olhando a tela e digitando. Quase metade da consulta, de costas para o paciente.{/i}"
-    show doutora_2 thinking at right_zoom
+    show doutora_2 thinking at clinica_enquadramento(right_zoom)
     doutora_2 "Seis..."
     doutora_2 "Eu chutaria dois. Juro que chutaria dois."
     "{i}Você mostra também o minuto nove: o campo obrigatório que não tinha nada a ver com a conversa. Ela ri, sem humor.{/i}"
@@ -153,7 +159,7 @@ label im_saude_mentoria_4:
     "{i}E lembra de uma das reescritas da semana dos casos de uso: registrar um retorno sem mudanças em até três minutos. Agora dá para conferir se o número faz sentido.{/i}"
     doutora_2 "Faz isso de novo quando o sistema novo estiver no ar? Quero ver esse seis virar três."
     "{i}Você anota: tempo de tarefa medido antes. Medir depois do mesmo jeito, com a mesma médica e o mesmo tipo de consulta.{/i}"
-    show doutora_2 positive at right_zoom
+    show doutora_2 positive at clinica_enquadramento(right_zoom)
     doutora_2 "Olha só, engenharia de software com cronômetro. Vou contar para a [NOME_DOUTORA_1]. Ela adora um número."
     hide doutora_2
     with dissolve
@@ -162,7 +168,7 @@ label im_saude_mentoria_4:
 
 # 5 · A paciente testa o protótipo (na semana 8, a versão já está no ar).
 label im_saude_mentoria_5:
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     if im_semana_atual >= 8:
         doutora_2 "Último encontro, e com o sistema no ar. Hoje quem trabalha não sou eu: é uma paciente."
@@ -197,12 +203,12 @@ label im_saude_mentoria_5:
     saude_npc_celia "Se até eu consegui, qualquer um consegue."
     hide saude_npc_celia
     "{i}Quando ela entra para a consulta, você mostra as anotações para a [NOME_DOUTORA_2]: onde travou, quanto tempo levou, o que disse em voz alta.{/i}"
-    show doutora_2 neutral at right_zoom
+    show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Duas coisas, então. Letra maior. E o botão Próximo sempre embaixo, parado, sem precisar rolar."
     doutora_2 "Eu nunca ia descobrir isso. Eu sei usar o tablet. Ela não sabe, e é para ela que a gente fez."
     "{i}Você anota as duas sugestões para o [NOME_DEVELOPER_TEST], com o tempo que ela levou para achar o botão. Tarefa clara, pensar em voz alta, não ajudar, anotar onde trava. Simples de dizer; difícil de não ajudar.{/i}"
-    show doutora_2 positive at right_zoom
+    show doutora_2 positive at clinica_enquadramento(right_zoom)
     doutora_2 "Cinco encontros, hein? Triagem, retorno, recepção, cronômetro e agora a Dona Célia."
     doutora_2 "Agora você sabe olhar um ambulatório."
     hide doutora_2

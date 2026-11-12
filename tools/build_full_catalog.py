@@ -88,6 +88,15 @@ def declared_checkout_media(repo, tracked, names, sources):
                 path = "game/" + literal
                 if path not in tracked and (repo / path).is_file():
                     found[path] = {"source": source, "declaration": name}
+    # Novos fundos do checkout já declarados por image também pertencem ao inventário.
+    # Só caminhos literais existentes: não inferir nomes por prefixo ou por semelhança.
+    for source, text in sources.items():
+        for line in text.splitlines():
+            match = re.match(r"^\s*image\s+.+?=\s*.*?[\"'](images/[^\"']+)[\"']", line)
+            if match:
+                path = "game/" + match[1]
+                if path not in tracked and (repo / path).is_file():
+                    found[path] = {"source": source, "declaration": "image (caminho literal)"}
     return found
 
 
@@ -108,7 +117,9 @@ def source_file_digest(path):
     # O checkout do Git pode trocar LF por CRLF sem alterar o conteúdo lido.
     # O hash de fontes acompanha essa leitura; hashes das mídias usam os bytes.
     if path.suffix.lower() in {".rpy", ".json", ".md", ".txt"}:
-        text = path.read_text(encoding="utf-8-sig")
+        raw = path.read_bytes()
+        encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        text = raw.decode(encoding).replace("\r\n", "\n").replace("\r", "\n")
         return hashlib.sha256(text.encode("utf-8")).hexdigest()
     return digest_file(path)
 
@@ -151,7 +162,7 @@ def category(path):
         return "audio"
     if ext in {".mp4", ".webm", ".ogv", ".avi"}:
         return "video"
-    if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path:
+    if "/characters/" in path or "/figurinos/" in path or "/harmonizacao/" in path or "/favores/personagens/" in path:
         return "sprite"
     if "/mapa/" in path:
         return "map"

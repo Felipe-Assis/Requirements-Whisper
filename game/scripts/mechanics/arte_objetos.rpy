@@ -19,8 +19,8 @@ transform notebook_na_mesa:
     xanchor 0.5
     yanchor 1.0
     xpos 1695
-    ypos 612
-    zoom 0.60
+    ypos 595
+    zoom 0.48
 
 screen memoria_do_dia():
     zorder 8

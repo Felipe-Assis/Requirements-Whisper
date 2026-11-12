@@ -21,7 +21,7 @@ init -2 python:
         "u1": {"momento": "st_01_chegada"},
         "u2": {"momento": "st_05_entrevista"},
         "u5": {"momento": "st_18_lancamento"},
-        "c1": {"momento": "co_01_chegada", "monitor": (960, 175, 540, 360, 1671, 941),
+        "c1": {"momento": "co_01_chegada", "monitor": (960, 176, 540, 360, 1672, 941),
                "artefato": "images/artifacts/co_sgc_legado.png"},
         "c2": {"momento": "co_14_comemoracao"},
         "c3": {"momento": "co_18_implantacao_avaliacao"},
@@ -29,6 +29,7 @@ init -2 python:
         "j1_chuva": {"noite": True, "momento": "favor_jardim_joice"},
         "j2_orla": {"noite": True, "momento": "favor_historia_foto_joice"},
         "j2_cafe": {"momento": "favor_historia_foto_joice"},
+        "j2_cafe_noite": {"momento": "favor_historia_foto_joice"},
         "j3": {"momento": "favor_historia_concurso_joice"},
         "j5_casa": {"noite": True, "momento": "joice_semana_8"},
         "j5_campus": {"noite": True, "momento": "joice_semana_8"},
@@ -76,6 +77,7 @@ image cg_j1_seco = cg_cobrir(CGS["j1_seco"]["arquivo"])
 image cg_j1_chuva = cg_cobrir(CGS["j1_chuva"]["arquivo"])
 image cg_j2_orla = cg_cobrir(CGS["j2_orla"]["arquivo"])
 image cg_j2_cafe = cg_cobrir(CGS["j2_cafe"]["arquivo"])
+image cg_j2_cafe_noite = cg_cobrir(CGS["j2_cafe_noite"]["arquivo"])
 image cg_j3 = cg_cobrir(CGS["j3"]["arquivo"])
 image cg_j5_casa = cg_cobrir(CGS["j5_casa"]["arquivo"])
 image cg_j5_campus = cg_cobrir(CGS["j5_campus"]["arquivo"])

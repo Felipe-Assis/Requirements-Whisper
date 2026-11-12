@@ -11,7 +11,7 @@
 label im_saude_abertura_4:
     # A semana 4 começa no dia seguinte à scene_14, que termina à noite: sem
     # este fundo, a abertura do almoço apareceria sobre o escritório escuro.
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     "{i}Sexta. O [NOME_DEVELOPER_MANAGEMENT] liberou um almoço estendido até as três: a reunião de arquitetura de ontem rendeu.{/i}"
     if energia_cansaco():
@@ -48,7 +48,7 @@ label im_saude_s4_conversar_developer_security:
 # Conversar com a Dra. Michelle: o pedido do Adeus Cigarro, um dia depois.
 label im_saude_s4_conversar_doutora_1:
     "{i}Na sala das médicas, a [NOME_DOUTORA_1] separa uma pilha de planilhas impressas, com uma caneta marca-texto sem tampa na mão.{/i}"
-    show doutora_1 retorno at right_zoom
+    show doutora_1 retorno at clinica_enquadramento(right_zoom)
     "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     with dissolve
     doutora_1 "[player_name]. Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
@@ -59,7 +59,7 @@ label im_saude_s4_conversar_doutora_1:
         doutora_1 "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera."
     else:
         doutora_1 "Mas vocês me ouviram sem prometer nada no impulso. Isso já é mais do que eu costumo ter."
-    show doutora_1 retorno_thinking at right_zoom
+    show doutora_1 retorno_thinking at clinica_enquadramento(right_zoom)
     doutora_1 "Já ouvi muito 'sim' de fornecedor. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."
     doutora_1 "Prefiro ouvir 'ainda não sei' a ouvir 'sim' e esperar um ano."
     menu (tipo="conversa"):
@@ -135,7 +135,7 @@ label im_saude_s4_ajudar_developer_test:
 # ainda não tem; quem é observada é a Dra. Michelle).
 label im_saude_s4_observar_ambulatorio:
     "{i}Você atravessa a praça até o Instituto. A [NOME_DOUTORA_1] tem um último paciente antes do almoço e, com a permissão dele, você fica num canto da sala.{/i}"
-    show doutora_1 neutral at right_zoom
+    show doutora_1 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     "{i}Ela aplica a escala HAD no sistema antigo. Ao mesmo tempo, marca as mesmas respostas num formulário de papel, ao lado do teclado.{/i}"
     "{i}Pergunta, resposta, clique, risco de caneta. Pergunta, resposta, clique, risco de caneta.{/i}"
@@ -149,7 +149,7 @@ label im_saude_s4_observar_ambulatorio:
     "{i}Ela não se altera. Puxa o papel, confere que está tudo ali e termina as últimas perguntas na caneta.{/i}"
     doutora_1 "Pelo menos não precisei perguntar tudo de novo para ele."
     "{i}Depois da consulta, ela guarda o formulário numa pasta já gorda.{/i}"
-    show doutora_1 serious at right_zoom
+    show doutora_1 serious at clinica_enquadramento(right_zoom)
     doutora_1 "À noite eu digito isso em casa. Cansada, eu erro número. Aí o relatório da pesquisa sai torto e eu volto para as fichas."
     doutora_1 "O problema não é só perder. É o que vem depois de perder."
     "{i}Você anota no caderno, sem nome: paciente C, escala HAD, a rede caiu na pergunta 10, o sistema perdeu, o papel salvou. Custo: digitar tudo de novo à noite.{/i}"

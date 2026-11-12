@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-12",
+  "task": "task_e4d199564759",
+  "dispatch": "ctx_e6f77847b67c",
+  "generator": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Image 1 is the EDIT TARGET: preserve this exact 1672x941 party CG. Image 2 is ONLY a monitor-content continuity reference from another camera angle, NOT a replacement composition. Change ONLY the luminous display surfaces of the existing computer monitors visible behind the people on left and right in image 1, and at most very subtle immediate screen reflections. Turn those black/off screens on: show subdued dark code-editor panes on the leftmost screen and neutral light document/chat or wireframe panes on other visible screens, consistent with the ordinary software work visible in image 2. Simple small lines/panels, no readable text required. No success indicators, no green checkmarks, no completion, no dashboards, no celebration messages on computers. Preserve occlusion: content only inside existing screen bezels, never paint over people. DO NOT change anything else: EXACT FIVE people, exact faces, identities, hair, glasses, clothing, hand gestures/clapping, expressions, positions and anatomy. Preserve center man's hand on chest, cake/candles/cart/cards, balloons/bunting/confetti, camera, framing, all furniture, windows, lighting and colors. Do not import seated people or furniture from image 2. Do not add or remove anyone. Do not alter the closed laptop in the foreground. Original daylight stays identical, no global screen glow or color cast. Maintain original 1672x941 wide aspect and whole image.",
+  "transparent_background": false,
+  "native": "C:/Users/Felipe/.codex/generated_images/01a1d0f8-200a-78e0-be6a-477101fb4fb8/exec-44d2ad4b-8c5a-40a4-ab5f-85a06c803555.png",
+  "output": {
+    "path": "game/images/cgs/s4.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "dccebd1e050ffbdbbae7b96419cbbf140b5b3c84c5afe3d0045f02c78dc54fbe"
+  },
+  "original": {
+    "path": "docs/arte/producao-cenarios-2026-11-12/cgs-escritorios-originais/s4-antes-continuidade-vida.png",
+    "sha256": "15fe03f66ecd8f60cbd3650daa9bce00c5018eeb290a7d0be40492776746ee39"
+  },
+  "references": [
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae"
+    }
+  ],
+  "inspected_captures": [
+    "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/vida3/festa_antes_s4.png",
+    "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/vida3/festa_s4.png",
+    "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/vida3/festa_depois_s4.png"
+  ],
+  "qa": "Inspeção integral original/resultado: cinco personagens e gestos, roupa, expressão, bolo, câmera e luz geral preservados visualmente. Telas legíveis agora têm código/chat/wireframe neutros; sem sucesso inventado. Sem garantia de igualdade pixel a pixel fora dos monitores por edição generativa.",
+  "pending": "Captura da versão final no motor pelo integrador; SDK/runtime não alterados."
+}

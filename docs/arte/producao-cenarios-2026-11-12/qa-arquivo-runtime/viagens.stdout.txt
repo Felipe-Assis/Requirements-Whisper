@@ -1,0 +1,63 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.cenarios_transicoes
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + cenarios_transicoes
+[rpytest] [exc]     - familias(meio='onibus', hora=9)
+[rpytest] [exc]     - familias(meio='onibus', hora=9) (2.178 s)
+[rpytest] [exc]     - familias(meio='onibus', hora=19)
+[rpytest] [exc]     - familias(meio='onibus', hora=19) (2.198 s)
+[rpytest] [exc]     - familias(meio='metro', hora=9)
+[rpytest] [exc]     - familias(meio='metro', hora=9) (2.370 s)
+[rpytest] [exc]     - familias(meio='metro', hora=19)
+[rpytest] [exc]     - familias(meio='metro', hora=19) (2.221 s)
+[rpytest] [exc]     - familias(meio='calcada', hora=9)
+[rpytest] [exc]     - familias(meio='calcada', hora=9) (2.605 s)
+[rpytest] [exc]     - familias(meio='calcada', hora=19)
+[rpytest] [exc]     - familias(meio='calcada', hora=19) (2.567 s)
+[rpytest] [exc]     - familias(meio='campus', hora=9)
+[rpytest] [exc]     - familias(meio='campus', hora=9) (2.312 s)
+[rpytest] [exc]     - familias(meio='campus', hora=19)
+[rpytest] [exc]     - familias(meio='campus', hora=19) (2.258 s)
+[rpytest] [exc]     - familias(meio='elevador', hora=9)
+[rpytest] [exc]     - familias(meio='elevador', hora=9) (2.407 s)
+[rpytest] [exc]     - familias(meio='elevador', hora=19)
+[rpytest] [exc]     - familias(meio='elevador', hora=19) (2.165 s)
+[rpytest] [exc]     - familias(meio='escada', hora=9)
+[rpytest] [exc]     - familias(meio='escada', hora=9) (2.338 s)
+[rpytest] [exc]     - familias(meio='escada', hora=19)
+[rpytest] [exc]     - familias(meio='escada', hora=19) (2.132 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (48.354 s)
+[rpytest]   PASSED  cenarios_transicoes  - (46.743 s)
+[rpytest]     PASSED  familias(meio='onibus', hora=9) - (2.178 s)
+[rpytest]     PASSED  familias(meio='onibus', hora=19) - (2.198 s)
+[rpytest]     PASSED  familias(meio='metro', hora=9) - (2.370 s)
+[rpytest]     PASSED  familias(meio='metro', hora=19) - (2.221 s)
+[rpytest]     PASSED  familias(meio='calcada', hora=9) - (2.605 s)
+[rpytest]     PASSED  familias(meio='calcada', hora=19) - (2.567 s)
+[rpytest]     PASSED  familias(meio='campus', hora=9) - (2.312 s)
+[rpytest]     PASSED  familias(meio='campus', hora=19) - (2.258 s)
+[rpytest]     PASSED  familias(meio='elevador', hora=9) - (2.407 s)
+[rpytest]     PASSED  familias(meio='elevador', hora=19) - (2.165 s)
+[rpytest]     PASSED  familias(meio='escada', hora=9) - (2.338 s)
+[rpytest]     PASSED  familias(meio='escada', hora=19) - (2.132 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:    81 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |    79 skipped |     0 not run
+[rpytest] Test cases :  1344 |    12 passed |     0 xfailed |     0 failed |     0 xpassed |  1332 skipped |     0 not run
+[rpytest] Test hooks :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 48.360 s
+[rpytest] Status: PASSED 
+

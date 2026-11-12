@@ -1,0 +1,197 @@
+﻿{
+    "date":  "2026-11-12",
+    "task":  "task_fe9adeb08097",
+    "tool":  "image_gen built-in",
+    "status":  "Arte revisada; integração/runtime pendentes",
+    "entries":  [
+                    {
+                        "path":  "game/images/bg/bandejao_universitario_tarde_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-f3f3bf04-ef36-4441-87fd-182452cfb636.png",
+                        "base":  "game/images/bg/bandejao_universitario_tarde.png",
+                        "prompt":  "Use case precise-object-edit. Edit this exact approved Brazilian university cafeteria background ONLY by adding plausible open daytime service and discreet life. Preserve image size, camera, perspective, ALL existing architecture/materials/colors/light/shadows, benches/tables/window louvers/green tile/concrete/steel counter positions exactly. Keep foreground tables and nearest central bench completely EMPTY for protagonist sprites and mutable player meal; keep broad foreground floor and central aisle free. Add only: rice beans vegetables in existing stainless food wells behind glass right, serving ladles, small stack of clean trays and cutlery basket on service counter; two small diverse adult staff in plain aprons/hairnets working BEHIND existing counter, no named characters. Four anonymous adult university students of varied skin tones at FAR rear benches, eating small meals; no standing queue. Add two understated botanical/food educational prints without text on upper wall right, one small potted plant near rear opening clear of paths. Detailed 2D painted VN style exactly matching source; understated natural figures, no photoreal style change. No player plate, phones, readable menu text, logos, brands, watermarks, new furniture or altered construction. This is background occupied variant, not different location. Output same wide1672x941 frame.",
+                        "refs":  [
+                                     "game/images/bg/bandejao_universitario_tarde.png"
+                                 ],
+                        "qa":  "Âncora aprovada: arquitetura e luz preservadas visualmente, quatro estudantes ao fundo, dois atendentes e comida no balcão, cartazes botânicos e planta; mesas frontais livres.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "4c973e1462d93993c6077926fde774f7d6b27b74f5bd89f2fa3a1f1b07848b37",
+                        "source_sha256":  "4c973e1462d93993c6077926fde774f7d6b27b74f5bd89f2fa3a1f1b07848b37",
+                        "base_sha256":  "ff604b199c8181358f9ead4e29915b42b02371caedb26e61a1938424cb08dfdf",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/bandejao_universitario_tarde.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/bandejao_universitario_tarde_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "ff604b199c8181358f9ead4e29915b42b02371caedb26e61a1938424cb08dfdf",
+                                                     "path":  "game/images/bg/bandejao_universitario_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/bandejao_universitario_noite_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-d2adb0c9-b2c9-4a56-af0a-de3f0d8e8541.png",
+                        "base":  "game/images/bg/bandejao_universitario_noite.png",
+                        "prompt":  "Use case precise-object-edit. Image1 is TARGET approved NIGHT university cafeteria: keep its exact geometry architecture materials camera perspective, nighttime outside, fluorescent lighting brightness colors and shadows. Image2 is approved daytime occupied reference ONLY for added botanical prints (same positions upper right), small rear plant and service props. Add REDUCED evening service to image1: ONE adult dark-skinned woman staff in hairnet/apron working behind right counter serving from only three food wells rice/beans/vegetables, other wells covered stainless lids, trays/cutlery clean. TWO anonymous adult students of different skin tones seated only at far rear left bench with small trays, no named characters. Keep all foreground/central tables empty and floor/paths clear. Do not copy daytime illumination or four daytime students. Preserve all original fixtures and furniture precisely. Maintain detailed illustrated VN finish, no new architecture, text, logos, player meal, phones or watermarks. Output same1672x941.",
+                        "refs":  [
+                                     "game/images/bg/bandejao_universitario_noite.png",
+                                     "game/images/bg/bandejao_universitario_tarde_ocupado.png"
+                                 ],
+                        "qa":  "Aprovado: luz noturna preservada, uma atendente, dois usuários, cubas parcialmente fechadas; decoração coerente com âncora.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "a13cac7ba3ebe6a66abca0d1bff095c458a4c1b5ae24334af4349f08c3345241",
+                        "source_sha256":  "a13cac7ba3ebe6a66abca0d1bff095c458a4c1b5ae24334af4349f08c3345241",
+                        "base_sha256":  "c7f517661defc7e09bdbbeef4ee7a7fc8a65cd3e74f0d6f5d30808c6b695f6cb",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/bandejao_universitario_noite.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/bandejao_universitario_noite_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "c7f517661defc7e09bdbbeef4ee7a7fc8a65cd3e74f0d6f5d30808c6b695f6cb",
+                                                     "path":  "game/images/bg/bandejao_universitario_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "4c973e1462d93993c6077926fde774f7d6b27b74f5bd89f2fa3a1f1b07848b37",
+                                                     "path":  "game/images/bg/bandejao_universitario_tarde_ocupado.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/refeitorio_tarde_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-b1ba04a7-d3e6-4968-80fc-965aa656f8d4.png",
+                        "base":  "game/images/bg/refeitorio_tarde.png",
+                        "prompt":  "Use case precise-object-edit. Edit exact approved Polo workplace cafeteria source, add daytime meal service and subtle decor ONLY. Lock camera, architecture, table/chair positions, concrete material, teal chairs, window garden, steel buffet, luminaires, approved daylight and color palette. Keep nearest central table and nearest left window table COMPLETELY EMPTY, floor/aisles empty for actors. Add food rice beans vegetables in existing buffet wells behind glass right, ladles, a small clean tray stack beside existing plate shelf, cutlery caddy. Two small anonymous adult service workers diverse skin tones in white hairnets/plain muted aprons BEHIND buffet, actively serving. Four discreet adult office users diverse skin tones in ordinary shirts at far rear tables ONLY with small trays; no named protagonists or phones. Add two modest framed abstract botanical prints on bare rear wall, one narrow potted leafy plant in rear corner off aisles, cloth napkin/utensil dispenser at far service end. Preserve exact geometry surfaces textures and lighting; do not redesign room or add furniture. Detailed painted VN illustration same finish as source, no text menu logos watermark, no player meal or inventory objects. Output same1672x941.",
+                        "refs":  [
+                                     "game/images/bg/refeitorio_tarde.png"
+                                 ],
+                        "qa":  "Âncora aprovada: concreto, cadeiras verdes e iluminação mantidos; quatro clientes distantes, dois funcionários, utensílios e alimentos; duas gravuras e planta sem ocupar apoios.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "a7fa880962dad17984eac39ec0d2d06555471f30596510bfc72fe349d12af57d",
+                        "source_sha256":  "a7fa880962dad17984eac39ec0d2d06555471f30596510bfc72fe349d12af57d",
+                        "base_sha256":  "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/refeitorio_tarde.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/refeitorio_tarde_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
+                                                     "path":  "game/images/bg/refeitorio_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/refeitorio_noite_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-2a7067fb-0005-4e03-a4a1-1276ee212c1d.png",
+                        "base":  "game/images/bg/refeitorio_noite.png",
+                        "prompt":  "Use case precise-object-edit. Image1 TARGET approved NIGHT Polo cafeteria. Preserve its exact framing geometry materials chair/table locations garden darkness warm luminaires colors reflections and shadows. Image2 daytime occupied approved reference only for same two botanical framed prints on rear wall and potted plant rear right, service trays/cutlery. Add REDUCED evening service: one adult brown-skinned staff member in plain apron white hairnet working BEHIND existing right buffet, serving three modest food wells rice beans vegetables; other wells closed with lids. Two anonymous adult office diners seated at far rear LEFT table with small trays, no named cast. Keep central rear/right tables unoccupied, all foreground tables empty, every aisle clear. Match original night lighting exactly, no day light or new lamps, preserve window reflections. No player meal, phones, text logos watermark, new furniture or architectural replacement. Same detailed painted VN style, source size1671x941 requested.",
+                        "refs":  [
+                                     "game/images/bg/refeitorio_noite.png",
+                                     "game/images/bg/refeitorio_tarde_ocupado.png"
+                                 ],
+                        "qa":  "Aprovado: noite quente preservada, dois clientes ao fundo e uma atendente; mesas principais vazias; decoração consistente.",
+                        "width":  1671,
+                        "height":  941,
+                        "sha256":  "efb2d0f54cc374caf70b40af52fcda0a8fe68054a8b0a2656607516a592e662f",
+                        "source_sha256":  "efb2d0f54cc374caf70b40af52fcda0a8fe68054a8b0a2656607516a592e662f",
+                        "base_sha256":  "77285b20480f4744fbe8d0ae2a5cc26fb448ca67b5fafaf5e868a5de48d28be0",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/refeitorio_noite.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/refeitorio_noite_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            1,
+                                            1671,
+                                            939
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "77285b20480f4744fbe8d0ae2a5cc26fb448ca67b5fafaf5e868a5de48d28be0",
+                                                     "path":  "game/images/bg/refeitorio_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "a7fa880962dad17984eac39ec0d2d06555471f30596510bfc72fe349d12af57d",
+                                                     "path":  "game/images/bg/refeitorio_tarde_ocupado.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/refeitorio_torre_tarde_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-16580018-715f-4666-98a6-949a6bb1248c.png",
+                        "base":  "game/images/bg/refeitorio_torre_tarde.png",
+                        "prompt":  "Use case precise-object-edit. Edit exact approved Torre corporate cafeteria image ONLY adding open lunch service and modest contextual decor. Preserve camera perspective geometry every table/chair/window/column/buffet/ceiling light and approved daylight colors materials exactly. Especially keep nearest CENTER table and nearest RIGHT WINDOW table completely EMPTY for named actors/player interaction, foreground floor/aisles free. Add rice beans vegetables salad in existing food wells behind glass LEFT, serving utensils, clean tray/cutlery dispensers at service end. Two anonymous adult staff diverse skin tones wearing plain navy aprons white hairnets actively serving BEHIND existing left counter; no named characters. Six small adult anonymous office diners varied skin tones seated at FAR middle/rear tables only with modest trays, no queue or protagonist figures. Add restrained paired abstract blue-gray/ochre framed prints to far rear wall and two slim potted plants beside distant columns off circulation, distinct professional decor not botanical posters. Preserve entire architecture/material texture and lighting, no bar/coffee machine/alcohol, no player meal, phones, logos text menu or watermarks. Same detailed illustrated VN finish, same1672x941.",
+                        "refs":  [
+                                     "game/images/bg/refeitorio_torre_tarde.png"
+                                 ],
+                        "qa":  "Âncora aprovada: duas mesas interativas frontais livres, seis clientes e dois funcionários; quadros geométricos e vasos. Carrinho próximo ao bufê reorganizado para talheres/bandejas, sem mudar circulação.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "88df0573093465eea09e417cb9e7f18a291eb2dd6097b78b63c1b3210e50fac8",
+                        "source_sha256":  "88df0573093465eea09e417cb9e7f18a291eb2dd6097b78b63c1b3210e50fac8",
+                        "base_sha256":  "84c015371e84cb024fa1125edba0b5943ba31d4dbe1eba2f1a8c4e1b8a0a302e",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/refeitorio_torre_tarde.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/refeitorio_torre_tarde_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "84c015371e84cb024fa1125edba0b5943ba31d4dbe1eba2f1a8c4e1b8a0a302e",
+                                                     "path":  "game/images/bg/refeitorio_torre_tarde.png"
+                                                 }
+                                             ]
+                    },
+                    {
+                        "path":  "game/images/bg/refeitorio_torre_noite_ocupado.png",
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-074c-7840-9b28-b4b83ca600ea/exec-5fdfaa3f-8048-45a2-8346-8ce0df738ca9.png",
+                        "base":  "game/images/bg/refeitorio_torre_noite.png",
+                        "prompt":  "Use case precise-object-edit. Image1 TARGET approved night Torre corporate cafeteria: preserve exact camera geometry architecture steel counter columns blue chairs table layout ceiling lights warm night colors and dark window reflections. Image2 approved daytime occupied only guides SAME two framed blue-gray ochre geometric prints far rear wall, same two distant slim potted plants and utensils/trays. Add REDUCED night service to target: ONE adult dark-skinned man staff plain navy apron white hairnet working BEHIND left buffet, three small rice/beans/vegetables wells open, others covered steel lids. TWO anonymous adult office diners seated at FAR REAR left table only, small trays; all other tables empty. Keep nearest CENTER and RIGHT WINDOW tables absolutely empty, all foreground floor/aisles free for actors/player. Restore original plate trolley geometry if necessary; decorate existing shelves with clean trays and cutlery without rebuilding. No new architecture/materials/furniture, no daylight, no player plate, phones, logos text menu or watermark. Same detailed painted VN illustration, same1672x941.",
+                        "refs":  [
+                                     "game/images/bg/refeitorio_torre_noite.png",
+                                     "game/images/bg/refeitorio_torre_tarde_ocupado.png"
+                                 ],
+                        "qa":  "Aprovado: um funcionário e dois usuários, serviço reduzido, noite e mesas interativas preservadas; decoração coerente.",
+                        "width":  1672,
+                        "height":  941,
+                        "sha256":  "2205683f8e5bae335a75077f94727a1bfa86989d303ba70ef9ccd3a8d70608b4",
+                        "source_sha256":  "2205683f8e5bae335a75077f94727a1bfa86989d303ba70ef9ccd3a8d70608b4",
+                        "base_sha256":  "c670b5039d575e53a39a1ab677f91440d5ec10114dcebd31fe4f2551b33a6ea0",
+                        "base_backup":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/originais/refeitorio_torre_noite.png",
+                        "crop_proof":  "docs/arte/producao-cenarios-2026-11-12/vida-refeitorios/recortes/refeitorio_torre_noite_ocupado.png",
+                        "crop_native":  [
+                                            0,
+                                            0,
+                                            1672,
+                                            940
+                                        ],
+                        "reference_hashes":  [
+                                                 {
+                                                     "sha256":  "c670b5039d575e53a39a1ab677f91440d5ec10114dcebd31fe4f2551b33a6ea0",
+                                                     "path":  "game/images/bg/refeitorio_torre_noite.png"
+                                                 },
+                                                 {
+                                                     "sha256":  "88df0573093465eea09e417cb9e7f18a291eb2dd6097b78b63c1b3210e50fac8",
+                                                     "path":  "game/images/bg/refeitorio_torre_tarde_ocupado.png"
+                                                 }
+                                             ]
+                    }
+                ]
+}

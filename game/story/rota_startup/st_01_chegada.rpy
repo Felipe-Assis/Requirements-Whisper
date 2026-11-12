@@ -4,15 +4,20 @@ label st_01_chegada:
     $ set_time(9, 0)
 
     play music music_office_motivated fadein 1.5
-    scene bg transito_manha
+    $ localidades_conteudo_limpar()
+    scene bg transito_botafogo_manha
     with fade
 
     "{i}Segunda-feira, nove da manhã. O ônibus avança devagar pelas ruas de Botafogo, parando em cada ponto.{/i}"
     "{i}No celular, o e-mail da GranaGo: “Segundo andar do casarão amarelo. Pode subir direto, a gente te espera.”{/i}"
+    call cenario_chegada("casarao", forcar=True) from _cn_st_chegada
     "{i}Você desce perto do metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
+    $ localidades_conteudo_limpar()
+    scene expression cenario_cobrir(cenario_transicao("escada", 540, 545))
     play sound "audio/effects/steps.ogg"
     $ advance_minutes(5)
 
+    $ localidades_conteudo_limpar()
     scene bg startup_coworking_manha
     with fade
     $ cg_mostrar("u1")
@@ -111,6 +116,7 @@ label st_01_chegada:
     "{i}A linha do gráfico desce sem pressa, mês após mês.{/i}"
     st_mentora "Download a gente consegue com anúncio. Gente voltando a usar, só se o app ajudar de verdade."
     hide st_painel
+    $ localidades_conteudo_mostrar("coworking", "metricas")
     with dissolve
     $ advance_minutes(25)
 
@@ -163,4 +169,5 @@ label st_01_chegada:
     with dissolve
     "{i}Onze e meia. A mesa comprida volta ao barulho de teclado e conversa baixa. Você ocupa um lugar perto da janela, com o beta aberto no celular e uma lista de perguntas crescendo no caderno.{/i}"
 
+    $ localidades_conteudo_limpar()
     return

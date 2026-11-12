@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-12",
+  "tool": "image_gen built-in",
+  "status": "Arte inspecionada; integracao e QA no motor pendentes",
+  "alignment": "ctx_025ed6959295 / msg_d6aad24bd8d2 confirmou sete caminhos e janelas noturnas antes da geracao",
+  "original": "originais/refeitorios/refeitorio_tarde.png",
+  "assets": [
+    {
+      "path": "game/images/bg/refeitorio_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-0dba17a9-6ba6-4fb8-bec7-01be56caab1a.png",
+      "prompt": "Edit image 1, the new Polo cafeteria. Preserve EXACT camera, serving line, all furniture and window geometry, and empty foreground. Change ONLY rendering medium: this currently looks like an architectural 3D render. Make it unmistakably hand-painted 2D anime visual-novel background matching image 2 approved gym reception: fine ink contours on furniture and architecture, visible delicate painterly brush texture, simplified painted reflections, matte floor with much less mirrored sheen, delicately illustrated foliage and material detail. Preserve neutral midday light, no orange wash. No people, food, text, or extra objects. 16:9.",
+      "visually_inspected": true,
+      "sha256": "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/refeitorio_noite.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-0055a98e-284d-4b18-aec5-eb25d6dabf91.png",
+      "prompt": "Use case lighting-weather. Edit this approved hand-painted Polo cafeteria anchor into 19:30 NIGHT, exact same 16:9 camera, architecture, chairs, table positions, tray counter, no additions. Remove ALL sunlight and sun-shaped patches. Exterior garden genuinely dark with small pools from campus path lights and a few lit distant windows; dark sky. Ceiling linear luminaires now primary neutral warm-white sources, localized soft pools and coherent contact shadows, lit serving counter, faint cool sky fill at left glass. Interior reflections visible in dark glazing, restrained metal highlights, matte terrazzo remains non-mirror. Keep illustrated fine contour and brushwork style, no global blue filter, no people, food, text or mutable props.",
+      "visually_inspected": true,
+      "sha256": "77285b20480f4744fbe8d0ae2a5cc26fb448ca67b5fafaf5e868a5de48d28be0",
+      "dimensions": [
+        1671,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-2400d75e-a852-45c4-aec9-00d4fa5d677e.png",
+      "prompt": "Use case illustration-story. Generate NEW single 16:9 hand-painted 2D anime visual novel background, unmistakable fine ink contours and painterly material texture matching approved elevator/campus/gym images in conversation; avoid photorealistic architecture render. Corporate staff cafeteria occupying a large second floor of Torre Vertice in Rio, distinct from Polo low campus cafeteria. Broad spacious deep hall: full-height rectangular dark aluminum windows on RIGHT showing treetops and nearby urban offices at second-floor height, pale stone structural columns, acoustic white ceiling with orderly recessed linear lights. Rear LEFT has long stainless buffet distribution islands and tray rails, tray racks and dish return infrastructure. Rows of light oak laminate tables with slate blue ergonomic dining chairs extend deeply, including a clear table by right window and central midground table, no tablecloths. Empty left/right foreground standing lanes and broad central approach for dialogue sprites, keep nearest tables above lower 35 percent; table surfaces clear for later layered food. Midday 12:30 neutral daylight from right, cool sky fill, short shadows; natural stone matte, brushed steel directional highlights, glass coherent reflections, floor low-sheen large porcelain tiles, no mirror floor. No people, no fixed food, drinks, phones, laptops, lettering or branding. Architecture suggests large corporate dining operation, not restaurant, cafe or bar. Calm realistic colored painted surfaces, no universal orange tint. Camera human eye-level wide angle with straight verticals.",
+      "visually_inspected": true,
+      "sha256": "84c015371e84cb024fa1125edba0b5943ba31d4dbe1eba2f1a8c4e1b8a0a302e",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/refeitorio_torre_noite.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-ba9755a7-b655-486b-8611-cda9303993ae.png",
+      "prompt": "Use case lighting-weather. Edit this Torre corporate cafeteria anchor to 19:30 night. LOCK exact framing and all architecture, tables, chairs, serving stations and windows. No geometry changes. Remove sunlight and all directional sun shadows. Outside right windows: dark blue night sky, dark tree canopy, adjacent office windows sparsely illuminated, city street lamps below second-floor viewpoint. Indoor ceiling fixtures supply neutral-white local lighting, subtle warm reflected pools on tabletops and brushed stainless, dark glass reflects interior fixtures correctly, floor remains low sheen. Maintain 2D hand-painted illustrated linework and matte textures, never photorealistic or glossy 3D. No people, food, text or extra objects. 16:9 same room.",
+      "visually_inspected": true,
+      "sha256": "c670b5039d575e53a39a1ab677f91440d5ec10114dcebd31fe4f2551b33a6ea0",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-515e3801-cec9-4f9e-aed2-90f8559e6814.png",
+      "prompt": "Edit image 1 university dining hall with ONLY these precise corrections. Move the nearest center communal table and benches BACK into midground, its front feet ending at 70 percent image height, so bottom 30 percent is clear floor and center-left/right foreground acting lanes are open. Add simple unlit long fluorescent fixtures attached under three existing ceiling beams, permanent practical university lighting needed for night variant. Preserve room, mint tiles, serving line, windows, courtyard, camera and all other furniture. Match image 2 approved gym illustration's fine ink contours and gentle hand-painted brushwork more clearly; reduce mirrorlike floor sheen. Keep neutral midday. No people food or text. 16:9.",
+      "visually_inspected": true,
+      "sha256": "ff604b199c8181358f9ead4e29915b42b02371caedb26e61a1938424cb08dfdf",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/bandejao_universitario_noite.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-b141c3c4-de7c-4047-900f-612b14ce6289.png",
+      "prompt": "Use case lighting-weather. Change ONLY time and motivated illumination in this university bandejao cafeteria anchor to 19:30 night. EXACT SAME camera, table and bench geometry, tray serving line, ceiling beams and three fluorescent fixtures, mint tile walls, courtyard and window openings. The three visible fluorescent fixtures turn on and become main neutral-white illumination, with realistic falloff, bright enough for students dining, contact shadows and faint green tile bounce. Remove every sun patch on left wall and floor. Courtyard genuinely dark, distant lit windows and localized campus walkway lamps, no daylight horizon. Metal reflects the actual overhead lights, not yellow sunlight. Preserve detailed illustrated 2D line-and-paint aesthetic, matte floor and concrete texture; no overall blue filter. No people food text or new movable objects, 16:9.",
+      "visually_inspected": true,
+      "sha256": "c7f517661defc7e09bdbbeef4ee7a7fc8a65cd3e74f0d6f5d30808c6b695f6cb",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "game/images/bg/copa_casarao_tarde.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d005-4a56-7bb3-960a-aa86734d6657/exec-22f53be1-85c6-425f-ad60-b4cbbfac6c22.png",
+      "prompt": "Edit image 1 copa staff pantry. Preserve exact room composition, long table, kitchenette, windows, doorway, camera, noon light and empty surfaces. Change rendering medium ONLY to match image 2 approved coworking: unmistakable 2D hand-drawn anime background with clear delicate contour lines, painted soft shading, gently stylized wood grain and foliage, simplified painted material texture. Image 1 is too photo/3D-like. Also make whitewashed brick finish cleaner and less peeling, like reference coworking; retain subtle age not crumbling plaster. No new objects, food, people or text. Keep noon neutral, do NOT copy sunset lighting from reference. 16:9.",
+      "visually_inspected": true,
+      "sha256": "d16bece0dd4913ff6734cc9d8f1f7655264b6612221734140a41db80e6e9788e",
+      "dimensions": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "initial_prompts": {
+    "polo": "Use case: illustration-story. Create a single 16:9 landscape visual novel background, ground-floor institutional staff cafeteria of the Polo technology campus in Rio. Detailed 2D painted stylized realism, discreet fine linework like the approved campus/elevator/gym backgrounds viewed in this conversation, NOT photography or glossy 3D. New architecture coherent with low modern concrete campus building, horizontal bronze sunshades outside broad rectangular glazing on LEFT, garden at ground level. Clearly a cafeteria: stainless steel meal distribution counter with tray rails and stacked clean trays in rear RIGHT, practical pale laminate tables and modest teal washable chairs in middle distance, no bar, no bottles, no tablecloths, no restaurant decor. Large central open circulation floor extends into left and right foreground acting zones for full-height character sprites; tables remain beyond that acting zone, one unobstructed central midground tabletop for later food props. Midday/early afternoon 13:15 neutral daylight from left windows, short plausible shadows, cool sky fill, brushed stainless anisotropic reflections, matte terrazzo flooring with restrained sheen, concrete texture, glass with coherent reflections. Scene architecture unoccupied: no people, no meals, no cups, no laptops or text or mutable narrative objects. The sense of activity comes from permanent serving infrastructure and furniture. Leave lower 30 percent quiet for dialogue. Wide human-eye-level camera, straight verticals, clearly different from university mass dining hall and luxury corporate tower. Save generated image to local file and provide path.",
+    "bandejao": "Use case illustration-story. NEW single 16:9 hand-painted anime visual novel background of a Brazilian public university BANDEJAO dining hall in Rio, matching painted campus reference previously viewed. Very clearly institutional mass dining, unlike the separate small Polo staff cafeteria or corporate Torre: tall exposed concrete rib beams, high clerestory louver glazing on LEFT, pale mint ceramic lower wall tiles, scuffed but cared-for terrazzo floor, rows of long communal off-white laminate tables with FIXED BENCH seats on dark tubular frames, distant open covered campus walkway and tropical courtyard through broad rear opening. Long functional stainless tray-serving line across rear/right wall with pass-through kitchen hatches, stacked compartment trays, dish-return aperture. Strong human-scale circulation lanes, foreground lower third and left/right acting positions unobstructed, nearest communal table centered in midground with clear top for props. Neutral bright daytime 12:45 high sun filtered by clerestory, cool bounce and painted contact shadows, subtle restrained metal reflections, matte concrete texture with fine brush marks and ink outlines. Detailed 2D painted illustration, not photoreal or glossy render. No people, no readable text, no food or cups or narrative objects fixed into background, no corporate stone veneers, no designer pendant lamps, no cafe decor, no tablecloths. Functional warm-neutral architecture with mint tile identity, no overall orange wash. View at human eye level, straight verticals.",
+    "copa": "Use case illustration-story. NEW single wide 16:9 hand-painted 2D anime visual novel background of PRIVATE STAFF PANTRY inside historic Casarao coworking in Rio, lunchtime 12:30. Architectural identity from approved startup coworking and yellow historic facade previously viewed: tall green-painted arched wooden windows with shutters on RIGHT, weathered whitewashed brick, original decorative ceiling moldings, herringbone wood flooring, restrained dark green metal pendants. This is a separate internal staff lunch room, NOT public cafe, no shop entrance, no cash register, no espresso counter, no industrial buffet. Left rear compact practical kitchenette with pale green cabinetry, plain stone worktop, sink, microwave shelf and domestic refrigerator. Rear internal doorway connects hallway. One LONG rectangular communal wooden dining table across middle distance, enough space for two conversation groups at its ends, simple wooden chairs, clear tabletop intended for separate marmita/shared dishes props; no permanent food. Wide open foreground and side circulation for character sprites, nearest table edge around 60 percent image height, furniture stays behind foreground acting plane. Bright neutral midday daylight from right arched windows, leafy garden visible, short patches of sun and cool sky fill; no sunset or orange wash. Fine illustrated linework, delicate brush texture and material-specific response: worn satin wood grain, matte plaster, glazed ceramic backsplash, soft glass reflections. No people, food, plates, cups, notebooks, phones, text or dashboards fixed in background. Match refined gym/coworking illustration quality, not photo or glossy 3D. Keep room domestic-scale adapted heritage architecture, unambiguously internal copa for colleagues bringing lunch."
+  },
+  "limits": [
+    "Sem execucao SDK, runtime ou CG alterada.",
+    "Sem garantia de dissolucao alinhada pixel a pixel.",
+    "Comida, personagens e props variaveis dependem de camadas da integracao.",
+    "Sem CG associada aos tres almocos segundo rastreio do integrador; novas cameras nao equivalem a geometria legado.",
+    "TodoWrite indisponivel: leitura/alinhamento, geracao/inspecao e manifesto concluidos nesta entrega."
+  ],
+  "preserved": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/bandejao-estudo.png",
+      "sha256": "0a29ea6196f877bf9c136bc3ecedb6de30d5992a38d57704a35b33b76dce399b"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/copa-estudo.png",
+      "sha256": "294d4ad1cb5d285b2d774ee73de72e0c5cd67173dad9aa56b6b80e0f760f9a65"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/polo-estudo.png",
+      "sha256": "c5cfb7492fb842c59979be1db7d3864fafed9bb658ed654852c62d07752e8850"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/originais/refeitorios/refeitorio_tarde.png",
+      "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b"
+    }
+  ],
+  "references": [
+    {
+      "path": "game/images/bg/startup_coworking_tarde.png",
+      "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/bg/transicao_campus.png",
+      "sha256": "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/bg/transicao_elevador.png",
+      "sha256": "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/favores/bg/academia_recepcao_manha.png",
+      "sha256": "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_manha.png",
+      "sha256": "9b764897741e450067ad4891b05a077d9eec44dd6937bdaaaa9c36085f9020aa",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/bg/casarao_exterior_manha.png",
+      "sha256": "7bbe5bf60b019d0b91452f5edaa8df8c17a03c878d664f3457bec0847ed446ba",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/bg/torre_vertice_exterior_manha.png",
+      "sha256": "74ed253955cb2be338114223e72f472e83940c734add5370ed81e49531711d5b",
+      "view_image_inspected": true
+    }
+  ]
+}

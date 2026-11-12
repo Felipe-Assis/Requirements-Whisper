@@ -9,7 +9,7 @@ label scene_7_avaliacao_requisitos:
 #     $ disponivel_developer_security = True
 #     $ disponivel_developer_test = True
     play music music_office_focused fadein 1.0
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with fade
 
     $ advance_minutes(15)

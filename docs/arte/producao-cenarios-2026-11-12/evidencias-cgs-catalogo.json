@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-12",
+  "scope": "Oito CGs; cópias exatas da rodada mare1 com diálogo ampliado",
+  "captures": [
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_j2_cafe_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_j2_cafe_maior.png",
+      "sha256": "a05b5b976dd1ef33a22958b50c62fd71bdb889c886aeaa541543e9844e00559c"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_u2_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_u2_maior.png",
+      "sha256": "4398079ac4fddf15801050feb2fbeeb72d2978d36e13a8181f88c69284ebb47d"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_j2_cafe_noite_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_j2_cafe_noite_maior.png",
+      "sha256": "409411825d9b338aed8aff889b0d5bcf3b367694456155c940ebe91f19d7e223"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_s1_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_s1_maior.png",
+      "sha256": "6b3e94800fa515e6173acc10a3793820370fcd588ca6a307af78435fec275daf"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_s4_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_s4_maior.png",
+      "sha256": "9939c89ab19f9c4d01d4e9a29da8040a1e275868f884126423eb46ead3b0462e"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_c1_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_c1_maior.png",
+      "sha256": "9734301651260154367f64ca7e7292e07efb1d1a55136155a2c603b23cb9f470"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_c2_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_c2_maior.png",
+      "sha256": "1504144be36755c4fb026153f78e75f53a8a5d9bd9aec52c8f81c3e94c0b30bf"
+    },
+    {
+      "path": "docs/arte/producao-cenarios-2026-11-12/evidencias-runtime-localidades/cgs-mare1/cg_c3_maior.png",
+      "source": "X:/dev-tmp/requirements-whisper/cenarios-integracao/capturas/mare1/cg_c3_maior.png",
+      "sha256": "68c3709d7321b7a8b75ce59fa9a0b72d4069ac5173219c7b009fa0eed342d296"
+    }
+  ],
+  "report": "integracao-localidades.md",
+  "limitation": "QA parcial do integrador; não aprovação global da campanha ou áudio"
+}

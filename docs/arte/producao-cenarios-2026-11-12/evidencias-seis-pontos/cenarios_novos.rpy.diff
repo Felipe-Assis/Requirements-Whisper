@@ -1,0 +1,9 @@
+--- game/data/cenarios_novos.rpy (antes desta janela)
++++ game/data/cenarios_novos.rpy
+@@ -83,3 +83,6 @@
+ image bg compasso_escritorio_manha_ocupado = bg_cobrir("images/bg/compasso_escritorio_manha_ocupado.png")
+ image bg compasso_escritorio_tarde_ocupado = bg_cobrir("images/bg/compasso_escritorio_tarde_ocupado.png")
+ image bg compasso_escritorio_noite_ocupado = bg_cobrir("images/bg/compasso_escritorio_noite_ocupado.png")
++
++# Variante do almoço coletivo; a copa vazia permanece nas outras visitas.
++image bg copa_casarao_almoco = bg_cobrir("images/bg/copa_casarao_almoco.png", largura=1672, altura=941)

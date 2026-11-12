@@ -7,25 +7,25 @@ image bg favor_academia_estudio = Transform("images/favores/bg/academia_estudio.
 image bg favor_academia_recepcao_manha = Transform("images/favores/bg/academia_recepcao_manha.png", xysize=(1920, 1080), fit="cover")
 image bg favor_academia_recepcao_tarde = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_aterro_abrigo = Transform("images/favores/bg/aterro_abrigo.png", xysize=(1920, 1080), fit="cover")
-image bg favor_cine_foyer = Transform("images/favores/bg/cine_foyer_tarde.png", xysize=(1920, 1080), fit="cover")
-image bg favor_cine_sala_acesa = Transform("images/favores/bg/cine_sala_acesa.png", xysize=(1920, 1080), fit="cover")
-image bg favor_cine_sala_escura = Transform("images/favores/bg/cine_sala_escura.png", xysize=(1920, 1080), fit="cover")
+image bg favor_cine_foyer = bg_cobrir("images/favores/bg/cine_foyer_tarde.png")
+image bg favor_cine_sala_acesa = bg_cobrir("images/favores/bg/cine_sala_acesa.png")
+image bg favor_cine_sala_escura = bg_cobrir("images/favores/bg/cine_sala_escura.png")
 image bg favor_galeria_balcao = Transform("images/favores/bg/galeria_balcao_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_galeria_bancada = Transform("images/favores/bg/galeria_bancada.png", xysize=(1920, 1080), fit="cover")
 image bg favor_galeria_corredor = Transform("images/favores/bg/galeria_corredor_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_jardim_joice = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover")
-image bg favor_mercado_atelie = Transform("images/favores/bg/mercado_atelie_tarde.png", xysize=(1920, 1080), fit="cover")
+image bg favor_mercado_atelie = bg_cobrir("images/favores/bg/mercado_atelie_tarde.png")
 image bg favor_mercado_salao = Transform("images/favores/bg/mercado_salao.png", xysize=(1920, 1080), fit="cover")
 image bg favor_orla_manha = Transform("images/favores/bg/orla_manha.png", xysize=(1920, 1080), fit="cover")
 image bg favor_orla_tarde = Transform("images/favores/bg/orla_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_pontes_entrada = Transform("images/favores/bg/pontes_exterior.png", xysize=(1920, 1080), fit="cover")
-image bg favor_pontes_sala_fazer = Transform("images/favores/bg/pontes_sala_fazer.png", xysize=(1920, 1080), fit="cover")
+image bg favor_pontes_sala_fazer = bg_cobrir("images/favores/bg/pontes_sala_fazer.png")
 image bg favor_pontes_sala_janela = Transform("images/favores/bg/pontes_sala_manha.png", xysize=(1920, 1080), fit="cover")
 image bg favor_pontes_sala_plantao = Transform("images/favores/bg/pontes_sala_tarde.png", xysize=(1920, 1080), fit="cover")
 image bg favor_praca_feira = Transform("images/favores/bg/praca_feira.png", xysize=(1920, 1080), fit="cover")
 image bg favor_praca_manha = Transform("images/favores/bg/praca_manha.png", xysize=(1920, 1080), fit="cover")
 image bg favor_praca_tarde = Transform("images/favores/bg/praca_tarde.png", xysize=(1920, 1080), fit="cover")
-image bg favor_republica_cozinha = Transform("images/favores/bg/republica_cozinha_tarde.png", xysize=(1920, 1080), fit="cover")
+image bg favor_republica_cozinha = bg_cobrir("images/favores/bg/republica_cozinha_tarde.png")
 image bg favor_republica_porta = Transform("images/favores/bg/republica_porta.png", xysize=(1920, 1080), fit="cover")
 
 # Animais das cenas: uma tag só (favor_animal), trocando a pose. Ficam no chão, acima da caixa de diálogo.
@@ -52,23 +52,25 @@ transform favor_chao(x=640, y=735, z=0.13):
 image bg favor_academia_estudio_noite = Transform("images/favores/bg/academia_estudio.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_academia_recepcao_noite = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_aterro_abrigo_noite = Transform("images/favores/bg/aterro_abrigo.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_cine_foyer_noite = Transform("images/favores/bg/cine_foyer_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_cine_sala_acesa_noite = Transform("images/favores/bg/cine_sala_acesa.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_cine_sala_escura_noite = Transform("images/favores/bg/cine_sala_escura.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_cine_foyer_noite = bg_cobrir("images/favores/bg/cine_foyer_noite.png")
+image bg favor_cine_sala_acesa_noite = bg_cobrir("images/favores/bg/cine_sala_acesa.png")
+image bg favor_cine_sala_escura_noite = bg_cobrir("images/favores/bg/cine_sala_escura.png")
 image bg favor_galeria_balcao_noite = Transform("images/favores/bg/galeria_balcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_galeria_bancada_noite = Transform("images/favores/bg/galeria_bancada.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_galeria_corredor_noite = Transform("images/favores/bg/galeria_corredor_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_jardim_joice_noite = Transform("images/favores/bg/jardim_joice.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_mercado_atelie_noite = Transform("images/favores/bg/mercado_atelie_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_mercado_atelie_noite = bg_cobrir("images/favores/bg/mercado_atelie_noite.png")
 image bg favor_mercado_salao_noite = Transform("images/favores/bg/mercado_salao.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_orla_noite = Transform("images/favores/bg/orla_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_pontes_entrada_noite = Transform("images/favores/bg/pontes_exterior.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_pontes_sala_fazer_noite = Transform("images/favores/bg/pontes_sala_fazer.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_pontes_sala_janela_noite = Transform("images/favores/bg/pontes_sala_manha.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_pontes_sala_plantao_noite = Transform("images/favores/bg/pontes_sala_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_pontes_sala_fazer_noite = bg_cobrir("images/favores/bg/pontes_sala_fazer_noite.png")
+image bg favor_pontes_sala_janela_noite = bg_cobrir("images/favores/bg/pontes_sala_manha_noite.png")
+image bg favor_pontes_sala_plantao_noite = bg_cobrir("images/favores/bg/pontes_sala_tarde_noite.png")
+image bg favor_praca_feira_ocupada = bg_cobrir("images/favores/bg/praca_feira_ocupada.png")
+image bg favor_praca_feira_ocupada_noite = bg_cobrir("images/favores/bg/praca_feira_ocupada_noite.png")
 image bg favor_praca_feira_noite = Transform("images/favores/bg/praca_feira.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_praca_noite = Transform("images/favores/bg/praca_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_republica_cozinha_noite = Transform("images/favores/bg/republica_cozinha_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_republica_cozinha_noite = bg_cobrir("images/favores/bg/republica_cozinha_noite.png")
 image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 
 init 5 python:
@@ -153,7 +155,7 @@ init 5 python:
     FAVORES_BG = {
         "favor_praca": "favor_praca_tarde", "favor_republica_cozinha": "favor_republica_cozinha",
         "favor_aterro": "favor_aterro_abrigo", "favor_orla": "favor_orla_tarde",
-        "favor_cafe_esquina": "empresa_cafe_tarde", "favor_mercado_atelie": "favor_mercado_atelie",
+        "favor_cafe_esquina": "cafe_esquina_tarde", "favor_mercado_atelie": "favor_mercado_atelie",
         "favor_mercado_salao": "favor_mercado_salao", "favor_cine_foyer": "favor_cine_foyer",
         "favor_cine_sala": "favor_cine_sala_escura", "favor_cine_cabine": "favor_cine_sala_escura",
         "favor_galeria_mesa": "favor_galeria_corredor", "favor_quarto": "quarto_manha", "favor_galeria_corredor": "favor_galeria_corredor",
@@ -196,6 +198,15 @@ init 5 python:
         ("concurso_joice", "relato"): {"titulo": _("Receber o relato de Joice"), "semana_min": 8, "semana_max": 8,
                                       "lugar": "predio_projeto", "minutos": 15, "energia": 0},
     }
+    # Sessões independentes: a missão e a visita da cabine continuam únicas.
+    for filme, titulo in (("mare_estrelas", _("Maré de Estrelas")),
+                          ("ponte_nuvens", _("A Ponte das Nuvens")),
+                          ("cidade_orbital", _("Cidade Orbital"))):
+        etapa = "filme_" + filme
+        FAVORES_ETAPAS_EXTRA[("cineclube", etapa)] = {
+            "titulo": _("Sessão alternativa · ") + titulo,
+            "semana_min": 7, "semana_max": 8, "lugar": "cineclube", "minutos": 20, "energia": 0}
+        FAVORES_ETAPA_POI["cineclube"][etapa] = "favor_cine_sala"
     # Sem esperar uma semana depois da anterior (15 min separados na mesma ocasião).
     FAVORES_SEM_ESPERA = (("campus_avesso", "selecionar"), ("concurso_joice", "retorno"))
     FAVORES_JARDIM = {
@@ -284,8 +295,9 @@ init 5 python:
     }
 
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
-    # Só os seis com sprite produzido; os demais (Nair, Lia, Guto...) falam sem aparecer.
+    # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {
+        "favor_celina": {"nome": NOME_FAVOR_CELINA, "arquivo": "images/favores/personagens/celina_portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",)},
         "favor_helena": {"nome": NOME_FAVOR_HELENA, "arquivo": "images/characters/helena/neutral.png", "favores": ("mostra", "prova")},
         "favor_nara": {"nome": NOME_FAVOR_NARA, "arquivo": "images/characters/nara/neutral.png", "favores": ("portfolio",)},
         "favor_sergio": {"nome": NOME_FAVOR_SERGIO, "arquivo": "images/characters/sergio/neutral.png", "favores": ("catalogo",)},

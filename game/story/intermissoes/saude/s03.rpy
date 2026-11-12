@@ -71,7 +71,7 @@ label im_saude_s3_estudar_sala_reunioes:
 
 label im_saude_s3_observar_ambulatorio:
     # O formulário que sumiu (pista saude_p_autosave, dada pelo motor)
-    show doutora_2 neutral at center_zoom
+    show doutora_2 neutral at clinica_enquadramento(center_zoom)
     "{i}A [NOME_DOUTORA_2] te recebe na porta do consultório, na ala antiga do Instituto.{/i}"
     doutora_2 "O próximo paciente deixou você assistir. Perguntei antes. Fica naquele canto e, por favor, não fala nada durante a consulta."
     hide doutora_2
@@ -80,7 +80,7 @@ label im_saude_s3_observar_ambulatorio:
     "{i}Ela preenche o formulário inteiro sem salvar. Você conta: quinze minutos, mais de vinte campos.{/i}"
     "{i}No teto do corredor, o roteador da ala antiga pisca. Pisca de novo. Apaga.{/i}"
     "{i}A tela recarrega sozinha. O formulário volta em branco.{/i}"
-    show doutora_2 serious at center_zoom
+    show doutora_2 serious at clinica_enquadramento(center_zoom)
     "{i}A [NOME_DOUTORA_2] fica parada por um segundo, com as mãos ainda sobre o teclado. Respira fundo.{/i}"
     doutora_2 "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo."
     "Paciente" "De novo, doutora? Desde o começo?"

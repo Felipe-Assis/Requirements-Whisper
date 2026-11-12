@@ -16,9 +16,9 @@ init 3 python:
         "musica": "music_office_relaxed",
         "inicio": "mesa",
         "pois": [
-            {"id": "mesa", "nome": _("Mesa da equipe"), "lugar": "predio_projeto", "sub": _("3º andar · mesa da equipe"),
+            {"id": "mesa", "nome": _("Mesa da equipe"), "lugar": "predio_projeto", "sub": _("3º piso · mesa da equipe (térreo = piso 1)"),
              "bg": "escritorio_interior_tarde", "abre": 1, "acoes": [], "icone": "programando"},
-            {"id": "sala_reunioes", "nome": _("Sala de reuniões"), "lugar": "predio_projeto", "sub": _("3º andar · sala de reuniões"),
+            {"id": "sala_reunioes", "nome": _("Sala de reuniões"), "lugar": "predio_projeto", "sub": _("3º piso · sala de reuniões (térreo = piso 1)"),
              "bg": "sala_reunioes_tarde", "abre": 1, "acoes": ["estudar"], "icone": "reuniao"},
             {"id": "cafe", "nome": _("Café"), "lugar": "predio_projeto", "sub": _("2º andar · copa"),
              "bg": "empresa_cafe_tarde", "abre": 1, "acoes": ["descansar"], "icone": "cafe"},

@@ -5,7 +5,10 @@ init python:
 
     def im_visita_disponivel(pid, semana, rota=None):
         aberto = any(p["id"] == pid and p["estado"] == "aberto" for p in im_pois(semana, rota))
-        return aberto and im_trajeto(store.im_local, pid, rota)["minutos"] <= store.im_minutos
+        minutos = im_trajeto(store.im_local, pid, rota)["minutos"]
+        chegada = store.game_hour * 60 + store.game_minute + minutos
+        limite = {"biblioteca": 1200, "praia_areia": 1200, "laboratorio": 1080}.get(pid)
+        return aberto and minutos <= store.im_minutos and (limite is None or chegada < limite)
 
     def im_salas_predio(semana, rota=None):
         lugar = im_lugar_do_poi(store.im_local, rota)

@@ -20,6 +20,30 @@ catalog = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(catalog)
 
 
+class LiteralCheckoutDeclarationTests(unittest.TestCase):
+    def test_source_digest_accepts_utf16_log_without_changing_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sdk.txt"
+            original = "Verifica??o aprovada\r\n".encode("utf-16")
+            path.write_bytes(original)
+            utf16_hash = catalog.source_file_digest(path)
+            self.assertEqual(original, path.read_bytes())
+            path.write_text("Verifica??o aprovada\n", encoding="utf-8")
+            self.assertEqual(utf16_hash, catalog.source_file_digest(path))
+
+    def test_literal_image_includes_only_existing_declared_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            target = repo / "game/images/bg/new.png"
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"fixture")
+            (target.parent / "unreferenced.png").write_bytes(b"fixture")
+            sources = {"game/data/new.rpy": 'image bg new = bg_cobrir("images/bg/new.png")\nimage bg absent = "images/bg/absent.png"'}
+            found = catalog.declared_checkout_media(repo, [], {}, sources)
+            self.assertEqual({"game/images/bg/new.png"}, set(found))
+            self.assertEqual("game/data/new.rpy", found["game/images/bg/new.png"]["source"])
+
+
 class CurrentCheckoutTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,7 +69,7 @@ class CurrentCheckoutTests(unittest.TestCase):
         self.assertEqual(ids, {c["id"] for c in self.data["characters"]})
         sprites = {a["id"] for a in self.data["assets"] if a["category"] == "sprite"}
         scope = set(catalog.media_paths(catalog.tracked_files(ROOT))) | set(self.data["meta"]["checkout"]["uncommittedMedia"])
-        expected = {p for p in scope if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p}
+        expected = {p for p in scope if "/characters/" in p or "/figurinos/" in p or "/harmonizacao/" in p or "/favores/personagens/" in p}
         self.assertEqual(expected, sprites)
         outfits = {a["id"] for a in self.data["assets"] if a["variantType"] == "figurino"}
         expected_outfits = {p for p in scope if catalog.is_additional_outfit(p)}
@@ -113,6 +137,9 @@ class CurrentCheckoutTests(unittest.TestCase):
             if manifest.is_file():
                 manifest_paths.update("game/" + a["path"].split("game/", 1)[-1]
                                       for a in json.loads(manifest.read_text(encoding="utf-8-sig"))["assets"])
+        newer = ROOT / "docs/arte/producao-cenarios-2026-11-12/cgs-cafe-entrevista.json"
+        if newer.is_file():
+            manifest_paths.update(a["file"] for a in json.loads(newer.read_text(encoding="utf-8-sig"))["outputs"])
         in_data = {a for a in assets if a.startswith("game/images/cgs/")}
         if manifest_paths:
             self.assertEqual(manifest_paths, in_data)

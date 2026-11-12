@@ -1,0 +1,167 @@
+﻿[
+    {
+        "path":  "game/images/favores/personagens/celina_portrait.png",
+        "sha256":  "2eedad82fa86efff93b8a5d6a464cb6ec462d2e463cc46a064c936e67e2f683d",
+        "width":  1254,
+        "height":  1254,
+        "alpha_zero":  729056,
+        "alpha_partial":  842477,
+        "alpha_opaque":  983,
+        "bounds_alpha128":  [
+                                99,
+                                79,
+                                1212,
+                                1253
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_preparo_acolher.png",
+        "sha256":  "1aff4dfffaf1e3355311f0cc8d5d972c539c123f339f9c328578198d956f7922",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1166786,
+        "alpha_partial":  406078,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                159,
+                                47,
+                                719,
+                                1514
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_preparo_conferir.png",
+        "sha256":  "6e740cfc062524b32b690554ad4b23f66b00a94747cba3c5dcf775c3e5ff2c23",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1190476,
+        "alpha_partial":  382388,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                312,
+                                46,
+                                719,
+                                1514
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_preparo_explicar.png",
+        "sha256":  "4c46fa3e14389224bb338d4ab011cb63a06343819d1d6db56955448aab108622",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1174128,
+        "alpha_partial":  398736,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                312,
+                                47,
+                                719,
+                                1514
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_sessao_acolher.png",
+        "sha256":  "936273b98ca7607df38bf0f60d62666824e8efc8bed53e53be93edf2f6c28224",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1182202,
+        "alpha_partial":  390662,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                159,
+                                46,
+                                720,
+                                1511
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_sessao_conferir.png",
+        "sha256":  "00d87c92fcd77e8bf5dfcc14715a264f00f54576275b1d6e3d7913e3d1df983f",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1194251,
+        "alpha_partial":  378613,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                310,
+                                45,
+                                720,
+                                1511
+                            ]
+    },
+    {
+        "path":  "game/images/favores/personagens/celina_sessao_explicar.png",
+        "sha256":  "1a1178c8f5a51fc1a1bb4317a694e4884244836a4f0461c16fe2c6db0eb7040d",
+        "width":  1024,
+        "height":  1536,
+        "alpha_zero":  1183462,
+        "alpha_partial":  389402,
+        "alpha_opaque":  0,
+        "bounds_alpha128":  [
+                                311,
+                                44,
+                                722,
+                                1511
+                            ]
+    },
+    {
+        "path":  "game/images/bg/transito_tarde.png",
+        "sha256":  "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc",
+        "width":  1536,
+        "height":  1024,
+        "alpha_zero":  0,
+        "alpha_partial":  0,
+        "alpha_opaque":  1572864,
+        "bounds_alpha128":  [
+                                0,
+                                0,
+                                1535,
+                                1023
+                            ]
+    },
+    {
+        "path":  "game/images/bg/transito_noite.png",
+        "sha256":  "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79",
+        "width":  1536,
+        "height":  1024,
+        "alpha_zero":  0,
+        "alpha_partial":  0,
+        "alpha_opaque":  1572864,
+        "bounds_alpha128":  [
+                                0,
+                                0,
+                                1535,
+                                1023
+                            ]
+    },
+    {
+        "path":  "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_noite.png",
+        "sha256":  "0bf5b9709e79bf3c5ab749438fa11d01ba30a48cd51df982823ec97679b74483",
+        "width":  1536,
+        "height":  1024,
+        "alpha_zero":  0,
+        "alpha_partial":  0,
+        "alpha_opaque":  1572864,
+        "bounds_alpha128":  [
+                                0,
+                                0,
+                                1535,
+                                1023
+                            ]
+    },
+    {
+        "path":  "docs/arte/producao-cenarios-2026-11-12/celina-transito-originais/transito_tarde.png",
+        "sha256":  "a12ae958e183f8724432e5cc9ed683e58660b0ada1f60f947f91399d3081ba1e",
+        "width":  1536,
+        "height":  1024,
+        "alpha_zero":  0,
+        "alpha_partial":  0,
+        "alpha_opaque":  1572864,
+        "bounds_alpha128":  [
+                                0,
+                                0,
+                                1535,
+                                1023
+                            ]
+    }
+]

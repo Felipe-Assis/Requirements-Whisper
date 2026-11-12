@@ -1,0 +1,11 @@
+--- game/tests/audio_cenarios.rpy (antes desta janela)
++++ game/tests/audio_cenarios.rpy
+@@ -107,7 +107,7 @@
+             run Jump("co_07_cafe")
+             advance until "Achei hoje lendo"
+         pause .3
+-        assert eval rw_audio_background() == ("bg copa_casarao_tarde" if rota == "startup" else "bg copa_torre_tarde")
++        assert eval rw_audio_background() == ("bg copa_casarao_almoco" if rota == "startup" else "bg copa_torre_tarde")
+         screenshot "X:/dev-tmp/requirements-whisper/audio-contextos/copa_%s_%s.png" % (rota, maior)
+ 
+     testcase mixer_ativo_e_posicoes:

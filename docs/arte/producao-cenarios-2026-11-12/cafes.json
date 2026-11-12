@@ -1,0 +1,204 @@
+﻿{
+    "date":  "2026-11-12",
+    "tool":  "image_gen built-in",
+    "status":  "11 novas artes inspecionadas; QA no motor pendente",
+    "outputs":  [
+                    {
+                        "file":  "cafe_esquina_manha.png",
+                        "prompt":  "Create ONE new 1536x1024 detailed 2D painted visual novel background, morning inside a modest Brazilian neighborhood CORNER CAFE. Reference 1 map building identity: green joinery, cream walls, green/cream striped awning. Reference 2 rainy portrait only cafe materials/window style, DO NOT include person. Reference 3 CG only compositional continuity of round table near right window; do NOT copy office kitchenette. Commercial counter in back left with espresso machine and built-in empty display cabinet, no food. Rear center clear glazed street door under striped awning, right wall large green framed window with street trees outside. Round bare wood table at center-right midground, top around y570, two empty chairs, right seat available for character; ample open floor center/left for standing sprites. No foreground counter hiding actors. Distinct matte plaster, worn wood grain, metal machine, transparent glass reflections. Morning light from right, cool fill, subtle lamps. Human scale, deep connected planes, polished restrained illustration not photo/3D. No people, cups, meals, phones, papers, menus, logos, words, screens, mutable items. All doors, table top and key composition within central y100-850 for 16:9 crop.",
+                        "refs":  [
+                                     "game/images/mapa/lugares/cafe_esquina.png",
+                                     "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png",
+                                     "game/images/cgs/j2_cafe.png"
+                                 ],
+                        "source":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0991-77f0-a92c-74fad9458ecc/exec-430c7b75-6c3d-4e3e-a21d-067a738337cc.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "37F8B29460DEC0F1B478611338946362D8AA5A9DDE1880C47BF0E6FBC2AD7F59"
+                    },
+                    {
+                        "file":  "cafe_esquina_tarde.png",
+                        "prompt":  "Lighting-weather edit: same exact corner cafe reference, 1536x1024. Late afternoon light from right window, warm sunlight localized on table and floor, cool neutral shadow fill. Preserve EXACT geometry camera furniture two chairs round table, green windows door awning espresso machine and empty display case. No new objects, people, cups, food, text or signs. Keep materials separate and dimensional. No uniform orange wash. High finish 2D painted VN background.",
+                        "refs":  [
+                                     "game/images/bg/cafe_esquina_manha.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-fca85bad-c9ef-4b97-bcb3-86f8dcdc28d4.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "4121A77087708B8C57D59D8164167BBF2DAB64EF5FB29C2D13A1149601AA5466"
+                    },
+                    {
+                        "file":  "cafe_esquina_noite.png",
+                        "prompt":  "Lighting-weather edit same exact corner cafe reference into NIGHT, 1536x1024 2D painted VN. Preserve all architecture framing chairs table counter door green window awning. Outside dark sky and houses with a few lit windows, subtle streetlamp pools on dry pavement. Existing pendant lamps illuminate counter, soft bounced warm light reaches table, glass reflects interior lamps with dark street visible. Remove sunlight and leaf sun shadows entirely. Keep green paint, cream walls and brown wood readable and distinct, no global blue wash. No new furniture, people, cups, meals, words or signs; table bare.",
+                        "refs":  [
+                                     "game/images/bg/cafe_esquina_manha.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-3a4487d5-cab6-4626-806e-7a625eb19148.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "468CEEFB62496D1B9EE8C98E0A58A7DE1932D84AD2DF65EFC72DCBC8DE9BC8C3"
+                    },
+                    {
+                        "file":  "cafe_esquina_chuva.png",
+                        "prompt":  "Lighting-weather edit same exact corner cafe to OVERCAST RAINY DAY for rainy-window portrait scene. 1536x1024 detailed 2D VN illustration. Keep exact framing geometry round table two chairs green door/window awning counter empty display machine. Outside rain, gray bright overcast sky, wet sidewalk with restrained fragmented reflections, droplets/streaks on OUTSIDE of window; retain street and trees. Soft diffuse daylight from window, existing pendants warm localized counter light, no sunbeams or sharp leaf shadows, interior floor dry. Window provides layered glass reflections but NO reflected person. No people, cups, food, letters, new objects or furniture. Table bare, right seat available.",
+                        "refs":  [
+                                     "game/images/bg/cafe_esquina_manha.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-a65f7885-d655-4c4c-828f-fcbbf202ec21.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "0FF66F912454C7FF3FE4DC63467456EFA45A3E52B93C2D9D6EB8E6FBC97C4B39"
+                    },
+                    {
+                        "file":  "cafe_casarao_tarde.png",
+                        "prompt":  "New 1536x1024 2D painted VN background: PUBLIC GROUND FLOOR CAFE inside the yellow historic Brazilian mansion in reference 1, not its upstairs coworking. Reference 2 stair hall for material/architecture continuity. Human eye-level wide interior, one large green arched street window on LEFT with yellow wall reveal and shutters, bare small wood cafe table with THREE empty chairs near that window in midground (top around y550), generous center standing floor. Rear/right commercial service counter with espresso machine and empty fixed glass display, no food or cups. At rear center a green arched open doorway leads to the mansion\u0027s wood stair circulation, no office desks. Original plaster, modest brick exposure, patterned low tile band, worn wood floor, dark green pendants. Clear route to doorway, ground-level leafy street through left window no high skyline/ocean. Neutral DAYLIGHT from left with warm minor lamp accents. Rich material-specific reflections/contact shadows, depth through doorway, discreet linework, no photo/3D. No people, laptops, texts, menus, meals or mutable items. Distinct from small corner cafe and corporate tower. Key composition within y100-850.",
+                        "refs":  [
+                                     "game/images/bg/casarao_exterior_manha.png",
+                                     "game/images/bg/transicao_escada.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-4a935d78-a317-4bc8-886b-2893d7315b95.png",
+                        "qa":  "Geometria aprovada; luz gerada quente, classificada como tarde em vez de dia solicitado.",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "653A5904D78A13DAE91D81215E694FDBDB540D205D208209745571D311F4CAB1"
+                    },
+                    {
+                        "file":  "cafe_casarao_dia.png",
+                        "prompt":  "Edit exact mansion cafe reference into NEUTRAL DAY not sunset,1536x1024. Keep exact architecture, arch doorway stair, table three chairs, counter empty display and all geometry. Remove orange illumination: daylight from left window at 10am, soft neutral whites, pale ochre plaster (naturally yellow but not glowing orange), green foliage and blue sky through BOTH left window and distant stair window. Wood brown matte with restrained sheen, no golden floor wash. Shorter subtle shadows, cool ambient fill, lamps faint accents. Same rich painted 2D style. No people or mutable items cups food papers. Keep table bare.",
+                        "refs":  [
+                                     "game/images/bg/cafe_casarao_tarde.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-9199406c-b5de-4e0e-9d3c-7e8efd74db1b.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "C1902FE0E7511DFE015B34B25A8267A7F13C2A348AADC269C084B2E9B65D5A44"
+                    },
+                    {
+                        "file":  "cafe_casarao_noite.png",
+                        "prompt":  "Edit exact mansion cafe reference into NIGHT, 1536x1024. Keep exact architecture framing all furniture arch doorway stair geometry table three chairs counter empty display. Outside BOTH left street window and rear stair window dark night with dim foliage and a few distant lights. Existing pendant lamps illuminate table/counter with localized warm pools, faint ambient fill, dry wood with restrained reflections, tiled walls and metal distinct. Remove every sunlight patch and golden sunbeam, retain readable steps lit by spill and stair hall lamps. No people, new food cups papers text or signs, table bare. 2D painted VN no global blue/orange wash.",
+                        "refs":  [
+                                     "game/images/bg/cafe_casarao_tarde.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-169704ce-81b8-4d66-9453-c449961eec3e.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "03706BA6D5D00C8451B762BD2760902A15ECB1935F0B548BA064A90810BB95AB"
+                    },
+                    {
+                        "file":  "cafe_torre_terreo_dia.png",
+                        "prompt":  "Create new 1536x1024 detailed 2D painted VN background: public cafe in ground floor LEFT storefront of modern tower reference 1, with rust-coral awning outside. Reference 2 hall for stone/metal/glass material continuity ONLY, do not copy turnstiles/security. Eye-level interior looking diagonally toward street frontage on LEFT, glass door center-left, rust awning edge visible, pedestrian-level tree lined office avenue, no high floor view. Rear right brushed steel espresso machine on light stone commercial counter, empty fixed display, dark walnut panels. Small bare square cafe table with two empty upholstered chairs in right midground, another distant table at left. Clear generous center foreground for standing sprites and route to door. Pale stone tile floor restrained broad reflections, transparent glass, matte fabric seats, stainless highlights; discreet neutral lighting plus natural DAYLIGHT (morning/early afternoon not sunset). Architectural identity modern corporate but welcoming public, no office workstation. No people, food cups phones papers signs letters logos or screens. No photo or glossy 3D. Key objects within y100-850, table top around y530.",
+                        "refs":  [
+                                     "game/images/bg/torre_vertice_exterior_manha.png",
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-ff34ac78-8339-47e7-ac6b-992f0f6f5b6b.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "195AE99AB1E47C216EC68538D826DE8FB3E789B3CF51B79581BF96EFA22562C1"
+                    },
+                    {
+                        "file":  "cafe_torre_terreo_noite.png",
+                        "prompt":  "Edit exact tower ground floor public cafe into NIGHT 1536x1024, same precise framing architecture chairs tables door awning counter machine empty display. Dark street outside glass, a few lit office windows and streetlights. Ceiling downlights and undercabinet lights primary sources with localized pools and coherent restrained reflections on stone floor/steel/glass. Remove daylight leaf shadows and sun patches. Neutral cream stone and matte gray chairs remain distinct, glass reflects interior but exterior visible. Dry night no rain. No people, cups food props text screens signs or new objects. Same detailed 2D painted VN style, no global blue wash.",
+                        "refs":  [
+                                     "game/images/bg/cafe_torre_terreo_dia.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-b5147024-b26a-4195-864e-704192b0d969.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "49C00C029DEE57CB875A318FACB9170D53C763DC5328A2580174A72DDFF8BB3B"
+                    },
+                    {
+                        "file":  "copa_torre_tarde.png",
+                        "prompt":  "Create new 1536x1024 detailed 2D painted visual novel background: INTERNAL STAFF PANTRY on an unspecified office floor of modern Brazilian tower, stylistically related to stone/metal reference hall but NOT public cafe and NOT lobby. Compact practical commercial-office break room: right/rear wall gray laminate cabinets and matte pale stone countertop, slightly used steel espresso machine with worn button (no text), small sink, undercabinet lighting, built-in compact fridge. Left rear open simple rectangular doorway shows short carpeted office corridor with frosted glass, no visible people or logos. Right small window shows nearby office building upper facade without countable floor number, neutral daylight at 15:30, NOT sunset. One narrow bare rectangular break table with three empty simple chairs at left midground, tabletop around y520, ample center foreground standing space and unobstructed door path. Materials: fabric chairs matte, brushed steel directional, laminate modest, dry ceramic floor subdued reflections. No arched heritage windows, street storefront, awning, display case or retail furniture. No food cups phones papers mutable items, people, text, clocks, numbered floors or screens. Perspective and contact shadows convincing, restrained illustrated linework no photo or 3D. Room warm in use but neutral light, distinct from Polo kitchenette.",
+                        "refs":  [
+                                     "game/images/bg/transicao_elevador.png"
+                                 ],
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-0868a479-a155-460f-b156-0721a06646cb.png",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "3C87F80DF83B13B041DF771D46FA750922035AEDC4060D1FFACD7AFB5D97F004"
+                    },
+                    {
+                        "file":  "cafe_esquina_chuva_noite.png",
+                        "source":  "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0991-77f0-a92c-74fad9458ecc\\exec-d4da6879-9545-4391-81e1-5487ec4fa416.png",
+                        "prompt":  "Edit this exact NIGHT corner cafe background into rainy NIGHT. Preserve exact 1536x1024 framing geometry architecture furniture chair positions round bare table door green joinery striped awning espresso machine empty display and plants. Night remains unmistakable dark exterior with existing warm streetlamp and few house windows. Add realistic rain droplets and narrow streaks on outside of window and door glass, wet sidewalk with broken warm streetlamp reflections, subtle rain beyond awning. Interior dry. Preserve warm pendant illumination and glass reflections plus restrained cool night fill, distinct green paint and wood material; no uniform blue filter. No people, no reflected person, no new items, cups, letters, signs, screens or food. Detailed visual novel painted background consistent with reference.",
+                        "refs":  [
+                                     "game/images/bg/cafe_esquina_noite.png"
+                                 ],
+                        "consumer":  "foto_joice preparar local=cafe a partir18h; restaurar fundo ao sair",
+                        "width":  1536,
+                        "height":  1024,
+                        "sha256":  "B59787302AF97F5A6E124AC32E1CC18D68156F22EB6939692EC4CEBFA930340A",
+                        "reference_sha256":  "468CEEFB62496D1B9EE8C98E0A58A7DE1932D84AD2DF65EFC72DCBC8DE9BC8C3"
+                    }
+                ],
+    "unchanged":  [
+                      "game/images/bg/empresa_cafe_manha.png",
+                      "game/images/bg/empresa_cafe_tarde.png",
+                      "game/images/cgs/j2_cafe.png"
+                  ],
+    "cg_dependency":  "J2_cafe conserva copa antiga e janela madeira; precisa revisão de fundo mantendo Joice/pose/roupa. Nova família segue mapa e artefato foto com caixilho verde.",
+    "notes":  [
+                  "Nenhuma substituição de arquivo preexistente nesta frente",
+                  "Saídas nativas preservadas no diretório gerenciado indicado em source",
+                  "Âncoras revisadas antes das variantes",
+                  "Casarão primeira saída reclassificada como tarde pela luz; dia derivado neutro",
+                  "Sem SDK/runtime/HTML/audio/CG/commits"
+              ],
+    "reference_hashes":  [
+                             {
+                                 "path":  "game/images/mapa/lugares/cafe_esquina.png",
+                                 "sha256":  "594CE0969627DA85C21BD8C56BA2A9AFAA735428D4CECFE0896AFBF34647CDB9"
+                             },
+                             {
+                                 "path":  "game/images/favores/artefatos/foto_joice_cafe_reflexo_tranquila.png",
+                                 "sha256":  "4EFE385823AF9FFB850F2826EB1612A5B7578F69A3D99E9873CA49BBE778E687"
+                             },
+                             {
+                                 "path":  "game/images/cgs/j2_cafe.png",
+                                 "sha256":  "642331C63B9FF2D6EB20EB78E6E21BB5434A56588847151EA49FA05CE9BE412E"
+                             },
+                             {
+                                 "path":  "game/images/bg/cafe_esquina_manha.png",
+                                 "sha256":  "37F8B29460DEC0F1B478611338946362D8AA5A9DDE1880C47BF0E6FBC2AD7F59"
+                             },
+                             {
+                                 "path":  "game/images/bg/casarao_exterior_manha.png",
+                                 "sha256":  "7BBE5BF60B019D0B91452F5EDAA8DF8C17A03C878D664F3457BEC0847ED446BA"
+                             },
+                             {
+                                 "path":  "game/images/bg/transicao_escada.png",
+                                 "sha256":  "B833E103E4866EF26B610A86B0699D70E765A8736EFE2C1ECD7A860D876EA442"
+                             },
+                             {
+                                 "path":  "game/images/bg/cafe_casarao_tarde.png",
+                                 "sha256":  "653A5904D78A13DAE91D81215E694FDBDB540D205D208209745571D311F4CAB1"
+                             },
+                             {
+                                 "path":  "game/images/bg/torre_vertice_exterior_manha.png",
+                                 "sha256":  "74ED253955CB2BE338114223E72F472E83940C734ADD5370ED81E49531711D5B"
+                             },
+                             {
+                                 "path":  "game/images/bg/transicao_elevador.png",
+                                 "sha256":  "9DB96A467CC5ADEB5A4178B339815797A81B463FA9FB37E1A30BF58D617A79D7"
+                             },
+                             {
+                                 "path":  "game/images/bg/cafe_torre_terreo_dia.png",
+                                 "sha256":  "195AE99AB1E47C216EC68538D826DE8FB3E789B3CF51B79581BF96EFA22562C1"
+                             }
+                         ],
+    "unchanged_hashes":  [
+                             {
+                                 "path":  "game/images/bg/empresa_cafe_manha.png",
+                                 "sha256":  "DFAFC31621AAF34AE23B9AFBD77BE5B3B7C40EA9CD1C7658B61B1FA725AAA5F3"
+                             },
+                             {
+                                 "path":  "game/images/bg/empresa_cafe_tarde.png",
+                                 "sha256":  "57E6A14C4FBA47435BDE23DEB1137A0695EAA4EB3D6B1A532CE468BC54761556"
+                             },
+                             {
+                                 "path":  "game/images/cgs/j2_cafe.png",
+                                 "sha256":  "642331C63B9FF2D6EB20EB78E6E21BB5434A56588847151EA49FA05CE9BE412E"
+                             }
+                         ]
+}

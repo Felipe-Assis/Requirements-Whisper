@@ -8,7 +8,8 @@ label co_10_almoco:
     $ set_time(12, 30)
 
     play music music_coffee_break_friendly fadein 1.0
-    scene bg refeitorio_tarde
+    scene bg refeitorio_torre_tarde_ocupado
+    $ cenario_servico_mostrar()
     with fade
 
     "{i}Terça-feira, meio-dia e meia. O refeitório do Grupo Vértice ocupa um andar inteiro: filas de bandejas, cheiro de feijão e centenas de conversas ao mesmo tempo.{/i}"
@@ -27,8 +28,8 @@ label co_10_almoco:
             $ co_almoco_mesa = "valeria_kaua"
 
     if co_almoco_mesa == "jorge_ingrid":
-        show co_legado neutral at left_zoom
-        show co_qualidade neutral at right_zoom
+        show co_legado neutral at compasso_posicao(left_zoom)
+        show co_qualidade neutral at compasso_posicao(right_zoom)
         with dissolve
         co_legado "Senta aí, [player_name]. Esta é a mesa dos veteranos e dos desconfiados."
         co_qualidade "Eu sou a desconfiada. Ele é o veterano. Divisão justa."
@@ -39,13 +40,13 @@ label co_10_almoco:
             "Que assunto você puxa?"
             "[NOME_CO_QUALIDADE], qual foi o pior incidente que você já viu?":
                 $ add_friendship_point("co_qualidade", 1)
-                show co_qualidade serious at right_zoom
+                show co_qualidade serious at compasso_posicao(right_zoom)
                 co_qualidade "Uma sexta de 2019. Uma mudança pequena no fechamento subiu às cinco da tarde, sem plano de volta."
                 co_qualidade "Quebrou o relatório mensal da diretoria, e a central ficou duas horas sem conseguir fechar chamado."
                 co_qualidade "No post-mortem, ninguém perguntou quem errou. A gente perguntou o que deixou o erro passar. Foi dali que veio a regra de nada subir sem RFC."
             "[NOME_CO_LEGADO], você vai sentir falta daqui?":
                 $ add_friendship_point("co_legado", 1)
-                show co_legado thinking at left_zoom
+                show co_legado thinking at compasso_posicao(left_zoom)
                 co_legado "Falta? Eu nem saí ainda."
                 "{i}Ele olha pela janela por um tempo um pouco longo demais. [NOME_CO_QUALIDADE] para o garfo no meio do caminho.{/i}"
                 co_legado "Tem lugar que vira casa sem a gente perceber. Pergunta difícil para uma terça. Come, que esfria."
@@ -54,8 +55,8 @@ label co_10_almoco:
                 co_qualidade "Quando a pessoa tem medo de ser punida, ela esconde o erro. Aí a gente nunca aprende."
 
     else:
-        show co_mentora neutral at left_zoom
-        show co_dev neutral at right_zoom
+        show co_mentora neutral at compasso_posicao(left_zoom)
+        show co_dev neutral at compasso_posicao(right_zoom)
         with dissolve
         co_mentora "Chega mais, [player_name]. O [NOME_CO_DEV] está me mostrando o pico das nove como se fosse novidade."
         co_dev "É novidade em gráfico! Olha a curva. Segunda depois de feriado parece uma montanha."
@@ -69,7 +70,7 @@ label co_10_almoco:
                 co_mentora "Eu era a chata que sempre perguntava \"e o atendente, como faz?\". Em 2009 isso virou profissão."
             "[NOME_CO_DEV], o que você estuda fora do trabalho?":
                 $ add_friendship_point("co_dev", 1)
-                show co_dev thinking at right_zoom
+                show co_dev thinking at compasso_posicao(right_zoom)
                 co_dev "IA para prever pico de chamados. Se eu souber que a segunda depois do feriado tem muito mais pedido de senha, a central escala mais gente."
                 co_mentora "E a [NOME_CO_SUPERVISORA] vai perguntar de onde saiu o número."
                 co_dev "Por isso eu já tô montando a planilha. Aprendi com ela que número sem fonte não entra na reunião."
@@ -84,11 +85,11 @@ label co_10_almoco:
     hide co_dev
     with dissolve
 
-    scene bg escritorio_interior_tarde
+    scene bg compasso_escritorio_tarde_ocupado
     with fade
     "{i}Na volta, a equipe se encontra de novo no elevador, cada um com um café de copinho na mão.{/i}"
 
-    show co_legado neutral at left_zoom
+    show co_legado neutral at compasso_posicao(left_zoom)
     with dissolve
     if get_friendship_point("co_legado") >= 4:
         co_legado "[player_name], quer ver o PL/SQL da rotina das 72 h? Isso aí tem história, e o código conta metade dela. A outra metade eu conto."
@@ -96,7 +97,7 @@ label co_10_almoco:
     else:
         co_legado "Bom almoço. Agora é digestão e PL/SQL, nessa ordem."
 
-    show co_qualidade neutral at right_zoom
+    show co_qualidade neutral at compasso_posicao(right_zoom)
     with dissolve
     if get_friendship_point("co_qualidade") >= 4:
         co_qualidade "Quinta de manhã tem CAB. Se quiser assistir como ouvinte, ponho seu nome na lista. Leva caneta: sempre aparece pergunta difícil."

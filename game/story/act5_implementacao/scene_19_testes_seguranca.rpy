@@ -6,7 +6,7 @@ label scene_19_testes_seguranca:
     $ set_available("developer_management", "developer_requirements", "developer_project")
 
     play music music_office_concentrated_1 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with dissolve
 
     $ set_time(9, 0)
@@ -192,7 +192,7 @@ label scene_19_testes_seguranca:
     hide developer_security
 
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with dissolve
     play sound "audio/effects/ambiente_reuniao.ogg"
     "{i}À tarde, o time se reúne para debater as vulnerabilidades e bugs encontrados, documentando as correções e discutindo oportunidades de melhoria contínua.{/i}"
@@ -245,7 +245,7 @@ label scene_19_testes_seguranca:
     play music music_office_relaxed fadein 1.0
 
     # Fechamento: Reflexão e estatísticas
-    scene bg escritorio_interior_noite
+    scene bg escritorio_interior_noite_ocupado
     with fade
     "{i}Fim do expediente: todos comemoram os bugs corrigidos, e a confiança na segurança do sistema cresce. A equipe aprende que maturidade não é só pontuação: é cultura de melhoria contínua e colaboração.{/i}"
 

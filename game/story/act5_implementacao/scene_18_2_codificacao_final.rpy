@@ -1,6 +1,6 @@
 label scene_18_2_codificacao_final:
     play music music_office_concentrated_2 fadein 1.0
-    scene bg escritorio_interior_manha
+    scene bg escritorio_interior_manha_ocupado
     with dissolve
 
     $ set_time(8, 0)
@@ -148,7 +148,7 @@ label scene_18_2_codificacao_final:
     play sound "audio/effects/feedback_positive.ogg"
     $ time_at_least(15, 0)
     $ advance_minutes(17)
-    scene bg escritorio_interior_tarde
+    scene bg escritorio_interior_tarde_ocupado
     with fade
 
     "Módulo entregue, bugs corrigidos e feedbacks recebidos: sensação de evolução profissional e de equipe."

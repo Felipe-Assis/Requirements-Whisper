@@ -62,6 +62,8 @@ init 998 python in rw_fh_piloto:
             opcoes = folha.scope.get("opcoes", ())
             valor = opcoes[min(estado.variante, len(opcoes) - 1)][0] if opcoes else False
             renpy.end_interaction(valor)
+        elif renpy.get_screen("cinema_quadro"):
+            renpy.end_interaction(True)
         elif menu:
             itens = [i for i in menu.scope.get("items", ()) if i.action is not None]
             if not itens:
