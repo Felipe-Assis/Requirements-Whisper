@@ -2,12 +2,13 @@
 
 Autorizada pelo usuário em 12/11/2026, a partir do caderno de direção de arte. Base canônica: Renpy Projects/Requirements-Whisper. Escopo completo: fundos novos, revisão de bases, fachadas, transições e uso nas cenas; preservar abertura, mapa e três rotas.
 
-1. **Em andamento — coordenação:** auditoria de TODOS os fundos por conteúdo e ocupação, acompanhamento das revisões já atribuídas, integração e coordenação de áudio; geometria, cores e iluminação aprovadas devem ser preservadas.
-2. Pendente: revisar visualmente âncoras/variantes, resolver lacunas dos fundos ativos e conferir dependências de CGs.
-3. Pendente: integrar cenas, navegação, estados persistentes e composição; validar no SDK com janela exclusiva e capturas.
-4. Pendente: revisão independente visual/funcional e atualização dos HTMLs; estabilizar a matriz de localidades, horários e cenas.
-5. Pendente — etapa final de conteúdo: revisar direção de áudio com a sessão db38d49b-70e3-46c8-9412-cdf2bc2dba63 (Pesquisar geração de áudio), reaproveitar o acervo adequado e gerar/integrar somente lacunas necessárias; testar transições, fades, volume, silêncio e sobreposições.
-6. Pendente: consolidar documentação e verificações finais, empacotar se necessário, commitar na main local e abrir catálogo.
+1. **Conclu?do ? coordena??o:** auditoria dos fundos, produ??o, integra??o e revis?o independente consolidadas na main.
+2. Conclu?do: ?ncoras, variantes, detalhamento, ocupa??o e CGs afetadas revisados, com originais preservados.
+3. Conclu?do no escopo documentado: cenas, navega??o, estados, composi??o e testes localizados no SDK.
+4. Conclu?do: HTMLs, invent?rio, matriz de 67 fam?lias e verifica??es documentais; ajustes finais do gerador cobertos por 32 testes.
+5. Conclu?do tecnicamente: bindings, identidade de cen?rios, dire??o Compasso e restaura??o sonora do cinema. Audi??o art?stica continua como limite de valida??o, sem promessa de aprova??o subjetiva.
+6. Conclu?do: commit principal cb9d801 na main local, cat?logo aberto no Firefox. N?o foi gerado novo pacote distribu?vel. Limites e tempor?rios bloqueados registrados no fechamento.
+
 
 TodoWrite indisponível: este plano mantém uma etapa coordenadora em andamento. Workers têm responsabilidades separadas; integração controla runtime, documentação controla catálogo, arte divide transições/fachadas/ambientes. Não executar SDK concorrente. Originais e alterações preexistentes são preservados. O áudio pertence à sessão db38d49b-70e3-46c8-9412-cdf2bc2dba63, autorizada para coordenação.
 
@@ -347,3 +348,8 @@ Usuário confirmou continuidade integral da orquestração, referências e liber
 ### Revisão independente do áudio concluída — 12/11, 17:31
 
 Revisor confirmou150bindings e correções de identidade dinâmica/Compasso/projeção,1028arquivos preservados e evidências técnicas com hashes correspondentes; nenhum P1 residual concreto no escopo. Audição artística continua não realizada e cobertura de percursos é amostral, registradas como limites, sem encomenda de trilha porPNG. Revisor prepara agora lista seletiva de artes e proveniência para commit, sem tocar índice. Runtime/composições finais permanecem com integrador ativo; documentação final será regenerada após entrega estável.
+
+
+### Encerramento da coordena??o ? 12/11
+
+Commit principal `cb9d801` integra 809 arquivos selecionados na main can?nica. Os63arquivos do autor foram revalidados sem altera??es; pr?via de ?udio da outra sess?o permaneceu fora do commit. A corre??o UTF-16 do cat?logo e classifica??o Celina/J2 foram verificadas por32testes aprovados. Revis?es hist?ricas permanecem preservadas e explicitamente supersedidas; n?o constituem pend?ncias ativas do escopo entregue. Ver fechamento-coordenador.md para limites de teste e reten??o de evid?ncias.

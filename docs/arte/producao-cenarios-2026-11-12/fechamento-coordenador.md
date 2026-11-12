@@ -13,3 +13,7 @@ Warnings de whitespace em arquivos .diff s?o conte?do das evid?ncias de patches,
 Verifica??es de runtime e ?udio: consultar qa-seis-pontos-espaciais.md, integracao-localidades.md e integracao-audio-contextos.md. Revis?o independente n?o encontrou P1 sonoro residual no escopo. Limites permanecem: campanha integral e Web n?o percorridos, cobertura de composi??o localizada/diurna e arte est?tica, sem aceite art?stico por audi??o. Nenhuma nova compila??o distribu?vel foi produzida nesta consolida??o.
 
 Pastas tempor?rias no X: cuja remo??o foi rejeitada pela pol?tica permanecem registradas nos relat?rios respectivos. Nenhuma remo??o foi contornada; evid?ncias finais est?o no reposit?rio. N?o foram criados Docker ou worktree nesta rodada.
+
+## Registro na main
+
+Commit principal `cb9d801` ? Integra cenarios detalhados, navegacao e audio contextual. Consolida??o realizada diretamente na branch principal local. Sem push e sem pacote distribu?vel novo.
