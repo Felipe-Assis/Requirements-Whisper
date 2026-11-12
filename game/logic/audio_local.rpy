@@ -6,6 +6,7 @@ default rw_audio_in_transit = False
 default rw_audio_last_voice = None
 default rw_audio_line = 0
 default rw_audio_voice_line = -10
+default rw_audio_voice_lines = {}
 default rw_audio_screens = None
 default rw_audio_achievements = None
 
@@ -16,6 +17,7 @@ init 20 python:
 
     RW_AUDIO = _rw_audio_json.loads(renpy.file("data/audio_local.json").read().decode("utf-8"))
     RW_AUDIO_ASSETS = RW_AUDIO["assets"]
+    RW_AUDIO_CUES = _rw_audio_json.loads(renpy.file("data/audio_voice_cues.json").read().decode("utf-8"))
     RW_AUDIO_LOG = []
     _rw_audio_ui_time = -10.0
     _rw_audio_ui_priority = 0
@@ -50,8 +52,7 @@ init 20 python:
             (r"^Uhum\b", "concordancia"), (r"^Aham\b", "concordancia_aham"),
             (r"^Hum\b", "duvida"), (r"^Ah!", "surpresa"),
             (r"^Ah(?:[, .]|$)", "percepcao"), (r"^Sim[,.!]", "sim"),
-            (r"^Não[,.!]", "nao"), (r"^Certo[,.!]", "certo"),
-            (r"^(?:Entendi|Combinado)[,.!]", "certo")):
+            (r"^Não[,.!]", "nao"), (r"^Certo[,.!]", "certo")):
             if _rw_audio_re.search(pattern, text, _rw_audio_re.I):
                 return reaction
         return None
@@ -65,6 +66,16 @@ init 20 python:
         _rw_audio_voice_time = _rw_audio_time.monotonic()
         rw_audio_log("voice", (cid, reaction))
         return True
+
+    def rw_audio_cue(cid, text, filename):
+        for cue in RW_AUDIO_CUES:
+            if cid is not None and cid != cue["character"]:
+                continue
+            if not filename.replace("\\", "/").endswith(cue["source"].rsplit(":", 1)[0]):
+                continue
+            if text == renpy.substitute(cue["text"]):
+                return cue["character"], cue["reaction"]
+        return None
 
     def rw_audio_sfx(name):
         path = RW_AUDIO_ASSETS["sfx"].get(name)
@@ -108,9 +119,18 @@ init 20 python:
             rw_audio_log("sfx", "group_laugh_soft")
         if text.startswith("Vocês fazem duas composições. Quando alguém entra ao fundo"):
             rw_audio_ui("camera_shutter", 2)
-        if reaction and store.rw_audio_line - store.rw_audio_voice_line >= 3:
-            if rw_audio_speak(cid, reaction):
+        cue = rw_audio_cue(cid, text, renpy.get_filename_line()[0])
+        if cue:
+            cid, reaction = cue
+        # Pessoas diferentes podem responder com um gesto na linha seguinte.
+        # Ao avançar o texto, o canal nativo encerra/substitui a voz anterior.
+        last = store.rw_audio_voice_lines.get(cid, -10)
+        if reaction:
+            if store.rw_audio_line - last < 3:
+                rw_audio_log("voice_suppressed", (cid, reaction, "person_spacing"))
+            elif rw_audio_speak(cid, reaction):
                 store.rw_audio_voice_line = store.rw_audio_line
+                store.rw_audio_voice_lines[cid] = store.rw_audio_line
 
     def rw_audio_label(name, abnormal):
         if name == "creditos_finais" or name.startswith(("scene_", "st_", "co_", "im_", "agenda_", "favor_", "joice_")):
@@ -126,13 +146,19 @@ init 20 python:
         if bg == "bg escritorio_medica" and route == "saude":
             music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
         if bg.startswith("bg escritorio_interior"):
-            music = RW_AUDIO_ASSETS["music"][{"saude":"saude_escuta", "startup":"startup", "corporativo":"corporativo"}.get(route, "saude_escuta")]
+            music = RW_AUDIO_ASSETS["music"][{"saude":"saude_escritorio", "startup":"startup", "corporativo":"corporativo"}.get(route, "saude_escritorio")]
+        if route == "saude" and label.startswith("scene_6_entrevista"):
+            music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
+        if label.startswith(("scene_10_criacao", "scene_12_especificacao", "scene_14_discussao", "scene_17_tarde", "scene_18_codificacao", "scene_18_2_codificacao", "scene_19_testes", "st_06_classificacao", "st_11_inspecao", "st_13_arquitetura", "st_16_codificacao", "st_17_testes")) and bg.startswith(("bg escritorio_interior", "bg startup_coworking")):
+            music = RW_AUDIO_ASSETS["music"]["estudo"]
         if bg.startswith("bg campus_") and "noite" in bg:
             music = RW_AUDIO_ASSETS["music"].get("campus_noite", music)
         if label.startswith("scene_epilogo") and bg != "bg creditos":
             music = RW_AUDIO_ASSETS["music"]["epilogo_reflexivo"]
-        if bg == "bg demo_day_auditorio" and label.startswith("st_18"):
+        if bg == "bg demo_day_auditorio":
             music = RW_AUDIO_ASSETS["music"]["startup_apresentacao"]
+        if bg == "bg escritorio_interior_festa":
+            ambience = RW_AUDIO_ASSETS["ambience"]["office_gathering"]
         if route == "corporativo" and bg in ("bg central_atendimento_noite", "bg escritorio_interior_noite"):
             music = RW_AUDIO_ASSETS["music"]["corporativo_plantao"]
         if label.startswith("favor_historia_prova") and stage == "evento":
@@ -164,6 +190,11 @@ init 20 python:
         bg = "bg " + " ".join(attrs) if attrs else None
         route = current_route()
         label = store.rw_audio_label
+        # Retornar de uma subrotina não dispara label_callback no chamador.
+        # O arquivo do statement restaura a fase narrativa da campanha.
+        source = renpy.get_filename_line()[0].replace("\\", "/").rsplit("/", 1)[-1].removesuffix(".rpy")
+        if source.startswith(("scene_", "st_", "co_")):
+            label = source
         stage = getattr(store, "etapa", None)
         cinema = favor_historia_valor("cineclube", "formato")
         context = (bg, route, label, stage, cinema)
@@ -210,6 +241,7 @@ init 20 python:
         _rw_audio_duck = speaking
         renpy.music.set_volume(.24 if speaking else .55, delay=.18 if speaking else .6)
         renpy.music.set_volume(.30 if speaking else .55, delay=.18 if speaking else .6, channel="rw_ambience")
+        renpy.music.set_volume(.15 if speaking else .3, delay=.18 if speaking else .6, channel="rw_atmosphere")
 
     def rw_audio_after_load():
         store.rw_audio_screens = None
@@ -253,6 +285,17 @@ init 20 python:
         # Esta callback roda no áudio: só leitura de dados estáticos, sem store.
         return RW_AUDIO["legacy_sfx"].get(filename, filename)
 
+    _rw_audio_say_previous = config.say_arguments_callback
+    def rw_audio_say_arguments(who, *args, **kwargs):
+        if _rw_audio_say_previous:
+            args, kwargs = _rw_audio_say_previous(who, *args, **kwargs)
+        if isinstance(who, str):
+            cid = RW_AUDIO["literal_speakers"].get(who)
+            if cid:
+                kwargs["cb_rw_audio_character"] = cid
+                kwargs["voice_tag"] = cid
+        return args, kwargs
+
     # Registro após os dados e ouvintes visuais já existentes.
     for _rw_ch in ("rw_ambience", "rw_atmosphere", "rw_travel"):
         renpy.music.register_channel(_rw_ch, mixer="sfx", loop=True)
@@ -262,6 +305,7 @@ init 20 python:
     style.button.activate_sound = RW_AUDIO_ASSETS["ui"]["ui_confirm"]
     style.button.hover_sound = RW_AUDIO_ASSETS["ui"]["ui_focus"]
     config.audio_filename_callback = rw_audio_filename
+    config.say_arguments_callback = rw_audio_say_arguments
     config.main_menu_music = RW_AUDIO_ASSETS["music"]["menu"]
     config.all_character_callbacks.append(rw_audio_character)
     config.label_callbacks.append(rw_audio_label)

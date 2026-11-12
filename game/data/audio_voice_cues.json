@@ -1,0 +1,387 @@
+[
+  {
+    "character": "doutora_2",
+    "text": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.",
+    "reaction": "risadinha",
+    "reason": "Rubrica `(risos)` na própria fala.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:24"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+    "reaction": "risada_curta",
+    "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:152"
+  },
+  {
+    "character": "developer_test",
+    "text": "Só não derruba no notebook, hein! (risos)",
+    "reaction": "risadinha",
+    "reason": "Rubrica `(risos)` ao brincar sobre o notebook.",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:93"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Ela ri da sua cara de surpresa.",
+    "reaction": "risadinha",
+    "reason": "Narrador atribui riso à entrevistadora presente.",
+    "source": "game/story/intermissoes/saude/comum.rpy:105"
+  },
+  {
+    "character": "doutora_2",
+    "text": "Veio mesmo! Achei que o pessoal da computação tinha alergia a ambulatório. (risos)",
+    "reaction": "risada_curta",
+    "reason": "Rubrica `(risos)` no encontro presencial.",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:17"
+  },
+  {
+    "character": "saude_npc_ivo",
+    "text": "Da turma do computador? Então senta aí e aprende comigo o que não fazer. (risos)",
+    "reaction": "risadinha",
+    "reason": "Rubrica `(risos)` na fala de Ivo.",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:51"
+  },
+  {
+    "character": "saude_npc_recepcao",
+    "text": "Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.",
+    "reaction": "suspiro",
+    "reason": "Sônia suspira explicitamente ao recolocar o papel.",
+    "source": "game/story/intermissoes/saude/s02.rpy:96"
+  },
+  {
+    "character": "saude_npc_ivo",
+    "text": "Ele ri e aponta o caderno fechado no seu colo.",
+    "reaction": "risada_curta",
+    "reason": "Ivo ri da brincadeira com o próprio time.",
+    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:10"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.",
+    "reaction": "risada_curta",
+    "reason": "Davi ri da própria piada; não vocalizar o jogador.",
+    "source": "game/story/intermissoes/startup/s01.rpy:99"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Você não faz ideia. Ela também não. As duas risadas saem juntas.",
+    "reaction": "risadinha",
+    "reason": "Uma das duas risadas é da personagem presente.",
+    "source": "game/story/intermissoes/startup/s01.rpy:209"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Você confessa que teria tentado convencer um dos dois. Ela ri.",
+    "reaction": "risadinha",
+    "reason": "Ela ri explicitamente da confissão do jogador.",
+    "source": "game/story/intermissoes/startup/s02.rpy:132"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.",
+    "reaction": "risada_contida",
+    "reason": "Riso nervoso seguido de relaxamento dos ombros.",
+    "source": "game/story/intermissoes/startup/s07.rpy:86"
+  },
+  {
+    "character": "st_ceo",
+    "text": "Você boceja no meio do aplauso de mentira. Vinícius ri.",
+    "reaction": "risada_curta",
+    "reason": "Vinícius ri explicitamente do bocejo.",
+    "source": "game/story/intermissoes/startup/s08.rpy:201"
+  },
+  {
+    "character": "co_supervisora",
+    "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
+    "reaction": "suspiro",
+    "reason": "Suspiro escrito, dono explícito.",
+    "source": "game/story/intermissoes/corporativo/s02.rpy:97"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.",
+    "reaction": "risada_curta",
+    "reason": "Ele ri da própria provocação à diretoria.",
+    "source": "game/story/intermissoes/corporativo/s02.rpy:133"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Ela ri sozinha.",
+    "reaction": "risadinha",
+    "reason": "Ela ri sozinha da brincadeira anterior.",
+    "source": "game/story/intermissoes/corporativo/s03.rpy:166"
+  },
+  {
+    "character": "co_legado",
+    "text": "[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.",
+    "reaction": "risada_contida",
+    "reason": "Riso emocionado ao receber a caneca.",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:61"
+  },
+  {
+    "character": "co_legado",
+    "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
+    "reaction": "risada_aberta",
+    "reason": "Texto diz que ri mais alto que a sala.",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:101"
+  },
+  {
+    "character": "joice",
+    "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
+    "reaction": "risadinha",
+    "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
+    "source": "game/story/favores/03_concurso_joice.rpy:49"
+  },
+  {
+    "character": "joice",
+    "text": "Passei a semana tirando excesso e vim vestida de sobra.",
+    "reaction": "risada_curta",
+    "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
+    "source": "game/story/favores/03_concurso_joice.rpy:65"
+  },
+  {
+    "character": "joice",
+    "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
+    "reaction": "suspiro",
+    "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
+    "source": "game/story/favores/03_concurso_joice.rpy:71"
+  },
+  {
+    "character": "favor_malu",
+    "text": "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas.",
+    "reaction": "risadinha",
+    "reason": "Direção: humor com o banco que recebe mais mochilas.",
+    "source": "game/story/favores/12_academia.rpy:7"
+  },
+  {
+    "character": "favor_malu",
+    "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
+    "reaction": "risada_curta",
+    "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
+    "source": "game/story/favores/12_academia.rpy:43"
+  },
+  {
+    "character": "favor_nara",
+    "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
+    "reaction": "risadinha",
+    "reason": "Direção: humor sobre morar no bico da arara.",
+    "source": "game/story/favores/10_portfolio.rpy:18"
+  },
+  {
+    "character": "favor_nara",
+    "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
+    "reaction": "risada_curta",
+    "reason": "Direção: humor da arara empregada com expediente menor.",
+    "source": "game/story/favores/10_portfolio.rpy:25"
+  },
+  {
+    "character": "favor_helena",
+    "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+    "reaction": "risadinha",
+    "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
+    "source": "game/story/favores/01_mostra.rpy:7"
+  },
+  {
+    "character": "favor_bento",
+    "text": "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também.",
+    "reaction": "risadinha",
+    "reason": "Direção: cão trabalha uma orelha de cada vez.",
+    "source": "game/story/favores/14_animais.rpy:23"
+  },
+  {
+    "character": "favor_bento",
+    "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
+    "reaction": "risada_curta",
+    "reason": "Direção: brincadeira de não demitir o focinho.",
+    "source": "game/story/favores/14_animais.rpy:41"
+  },
+  {
+    "character": "joice",
+    "text": "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas.",
+    "reaction": "risadinha",
+    "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
+    "source": "game/story/joice.rpy:43"
+  },
+  {
+    "character": "favor_nara",
+    "text": "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa.",
+    "reaction": "risadinha",
+    "reason": "Direção: humor sobre a arara sociável que fez amizade com todos os visitantes.",
+    "source": "game/story/favores/10_portfolio.rpy:7"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Isso mesmo! Qualidade nasce com bons requisitos e especificações. Sem isso, fica impossível testar direito.",
+    "reaction": "concordancia",
+    "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:33"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Concordo. Relação um-para-muitos entre paciente e atendimentos; exames referenciam o atendimento e paciente; tabelas de escala podem ficar normalizadas pra facilitar agregações futuras.",
+    "reaction": "concordancia_aham",
+    "reason": "Concorda explicitamente com as entidades de banco propostas pelo colega e desenvolve as relações.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:43"
+  },
+  {
+    "character": "developer_project",
+    "text": "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.",
+    "reaction": "concordancia",
+    "reason": "Aprova a contribuição coletiva para a festa e oferece ajuda com o desenho.",
+    "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:42"
+  },
+  {
+    "character": "developer_management",
+    "text": "Faz sentido. Entregando o que traz mais valor, já mostramos resultado.",
+    "reaction": "concordancia_aham",
+    "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:88"
+  },
+  {
+    "character": "developer_test",
+    "text": "Boa! Validação previne bugs e problemas para o usuário final.",
+    "reaction": "concordancia",
+    "reason": "Aprova a validação que o jogador acaba de adicionar ao campo na revisão.",
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:41"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Talvez falte clareza nos critérios de pronto. Podemos revisar juntos as definições de done?",
+    "reaction": "duvida",
+    "reason": "Levanta hipótese concreta sobre critérios de pronto que podem não estar claros; tom de reflexão, não confirmação.",
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:45"
+  },
+  {
+    "character": "developer_security",
+    "text": "Boa pergunta. Deixa eu ver.",
+    "reaction": "duvida",
+    "reason": "Acaba de ouvir pergunta sobre acesso da recepção à agenda; precisa conferir a permissão antes de responder.",
+    "source": "game/story/intermissoes/saude/s05.rpy:111"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Perfeito. Com uma história de verdade, os números ganham sentido.",
+    "reaction": "concordancia",
+    "reason": "Confirma a reformulação do roteiro pelo jogador para episódios recentes, após corrigir perguntas fechadas.",
+    "source": "game/story/rota_startup/st_04_preparacao.rpy:72"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro.",
+    "reaction": "concordancia_aham",
+    "reason": "Confirma que cancelar a exclusão mantém o gasto e transforma a proposta num critério.",
+    "source": "game/story/rota_startup/st_09_historias.rpy:132"
+  },
+  {
+    "character": "st_techlead",
+    "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
+    "reaction": "concordancia",
+    "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:66"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Perfeito. As mesmas cinco tarefas. Primeiro uso é outro teste.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita observar as mesmas cinco tarefas usadas pela pessoa que anota num caderno; primeiro uso é outro teste.",
+    "source": "game/story/intermissoes/startup/mentoria.rpy:200"
+  },
+  {
+    "character": "st_ceo",
+    "text": "Talvez eu devesse contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos de mãe valem mais que cem slides!",
+    "reaction": "percepcao",
+    "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
+    "source": "game/story/intermissoes/startup/s02.rpy:103"
+  },
+  {
+    "character": "st_estudante",
+    "text": "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.",
+    "reaction": "percepcao",
+    "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
+    "source": "game/story/intermissoes/startup/s05.rpy:172"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Boa. Não sei responder agora, e não quero chutar.",
+    "reaction": "duvida",
+    "reason": "Diante da pergunta sobre exclusão sem internet, admite não saber e evita chutar; Hum é ponderação dessa lacuna.",
+    "source": "game/story/rota_startup/st_09_historias.rpy:167"
+  },
+  {
+    "character": "co_mentora",
+    "text": "Exatamente. Agora as exceções do UC01. O que pode dar errado quando alguém consulta?",
+    "reaction": "concordancia",
+    "reason": "Confirma a observação de que os atores já correspondem aos perfis de acesso e passa às exceções.",
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:45"
+  },
+  {
+    "character": "co_mentora",
+    "text": "Boa, [NOME_CO_DEV]. Isso é um caso limite. [player_name], o que você propõe?",
+    "reaction": "concordancia_aham",
+    "reason": "Reconhece como válida a preocupação do colega com resolver chamado sem descrição; devolve a decisão ao jogador.",
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:91"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Fechado. Prefiro três linhas a nenhuma.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita o compromisso de descrição curta e modelos para casos comuns; três linhas são melhores que campo vazio.",
+    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:159"
+  },
+  {
+    "character": "co_dev",
+    "text": "Faz sentido. Até quinta, então, eu só brinco no protótipo.",
+    "reaction": "concordancia",
+    "reason": "Aceita aguardar a discussão da rotina de 72 horas e restringir o trabalho ao protótipo.",
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:163"
+  },
+  {
+    "character": "co_legado",
+    "text": "Fechado. Vou ter que dizer menos, senão não tem caderno que chegue.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a regra proposta pelo jogador: registrar a data quando disser que uma rotina tem história.",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:42"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Fechado. Lista registrada na RFC.",
+    "reaction": "concordancia",
+    "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:132"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Entendi o tamanho. Mas meu problema continua lá na Baixada.",
+    "reaction": "percepcao",
+    "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:163"
+  },
+  {
+    "character": "npc_roommate",
+    "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
+    "reaction": "concordancia_aham",
+    "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
+    "source": "game/story/favores/05_jantar.rpy:12"
+  },
+  {
+    "character": "favor_helena",
+    "text": "Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.",
+    "reaction": "percepcao",
+    "reason": "Ao ouvir o ensaio, passa a entender a utilidade do objeto, mas ainda espera ver a etiqueta.",
+    "source": "game/story/favores/01_mostra.rpy:27"
+  },
+  {
+    "character": "joice",
+    "text": "Fechado. Vamos dar nome para essas nuvens. Aquela parece uma bolsa que eu teria vergonha de vender.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a proposta de pausa sem assunto de trabalho e inicia a brincadeira com as nuvens.",
+    "source": "game/story/joice.rpy:235"
+  },
+  {
+    "character": "joice",
+    "text": "Perfeito. Minha primeira pergunta sem importância: essa cadeira é confortável ou a gente está só com medo de levantar?",
+    "reaction": "concordancia",
+    "reason": "Aceita o ramo de ficar um pouco sem discutir trabalho; a pergunta sobre a cadeira inaugura a pausa.",
+    "source": "game/story/joice.rpy:143"
+  }
+]

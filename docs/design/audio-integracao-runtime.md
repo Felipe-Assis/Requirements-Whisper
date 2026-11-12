@@ -1,5 +1,7 @@
 # Integração dos áudios no jogo
 
+Registro da entrega 1.6.1-audio. A revisão posterior [Uso real e primeira correção](audio-auditoria-uso.md) descreve a versão 1.7.1-audio, o aproveitamento baixo identificado e os ajustes. Os números de execução e tamanho abaixo pertencem ao pacote histórico.
+
 Pedido de 11/11/2026: disponibilizar os áudios produzidos no jogo e no pacote distribuído. Os sintetizadores, referências, raw e alternativas permanecem fora do runtime; o jogo recebe somente takes indicados e recursos escolhidos.
 
 TodoWrite não está disponível nesta sessão; acompanhamento equivalente:

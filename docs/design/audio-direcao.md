@@ -1,5 +1,7 @@
 # Direção de áudio — campanha, cidade e favores
 
+Estado atual (11/11/2026): 36 trilhas produzidas, sendo 32 bases e quatro variações. A organização por prédio/lugar e situação, com oito novas variantes planejadas, está em [Trilhas por lugar e situação](audio-trilhas-lugares-situacoes.md). A execução e os problemas de aproveitamento estão na [auditoria de uso](audio-auditoria-uso.md). Os parágrafos abaixo registram a direção original e suas etapas de produção, não o estado atual do inventário.
+
 Documento de produção para a futura regeneração de áudio. Não é uma declaração de que as faixas descritas já existem. O inventário atual está em `game/data/audio_library.rpy` e `game/audio/`; as chamadas por roteiro estão no [mapa de cues](audio-cenas.csv), extraído das fontes. Essa extração registra comandos, não atesta mixagem ou escuta integral.
 
 Revisão de 11/11/2026: o autor aprovou as amostras locais e pediu vozes distintas por personagem, mesmo usando apenas interjeições ou poucas palavras, e cobertura de toda a campanha, sidequests, cenários, HUD, itens, mapa e travessias. A aprovação das amostras valida o caminho de produção; não aprova automaticamente o elenco vocal proposto abaixo nem significa que ele já foi gerado.

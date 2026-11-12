@@ -17,8 +17,9 @@ label scene_5_preparacao_entrevista:
 
     $ advance_minutes(7)
     "O alarme toca mais uma vez... Você percebe que perdeu a hora!"
-    play sound "audio/effects/alarm_clock.ogg"
+    play sound "audio/local/sfx/alarm_clock.ogg" volume .55
     "Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus."
+    stop sound fadeout .2
     $ advance_minutes(5)
 
     scene bg transito_manha

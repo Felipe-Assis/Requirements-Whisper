@@ -1,0 +1,724 @@
+{
+ "rota": "corporativo",
+ "modo": "primeira",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  9,
+  18
+ ],
+ "escritas": [
+  1,
+  0
+ ],
+ "escritas_detalhe": {
+  "co_reabrir": {
+   "req": "A pessoa responsável pode corrigir o valor de um registro, desde que o novo valor seja maior que zero.",
+   "crit": "Dado um registro de R$ 20, quando a pessoa muda para R$ 15 e confirma, então a lista e o total mostram R$ 5 a menos.",
+   "checks": 4,
+   "status": "confirmado",
+   "marcas": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "planejamentos": {
+  "co_plano": {
+   "selecionados": [
+    0,
+    1
+   ],
+   "cobertura": 2,
+   "total": 2,
+   "primeira_cobertura": 2
+  }
+ },
+ "conquistas": [
+  "co_conq_memoria"
+ ],
+ "chosen_job": "corporativo",
+ "amizade_equipe": {
+  "co_mentora": 2.5,
+  "co_legado": 10,
+  "co_dev": 8.0,
+  "co_qualidade": 8.5
+ },
+ "interacoes": 1284,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Feminino"
+  ],
+  [
+   "joice_apresentacao",
+   "Ouvir a mensagem de [NOME_JOICE]"
+  ],
+  [
+   "joice_apresentacao",
+   "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional"
+  ],
+  [
+   "co_01_chegada",
+   "\"[NOME_CO_LEGADO], como era o SGC quando nasceu?\""
+  ],
+  [
+   "co_02_ciclo_legado",
+   "Reescrever o SGC do zero numa tecnologia nova, para não herdar problemas."
+  ],
+  [
+   "co_02_ciclo_legado",
+   "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar."
+  ],
+  [
+   "co_02_ciclo_legado",
+   "Ao [NOME_CO_LEGADO]: \"Como vocês descobrem o que o SGC faz sem documentação?\""
+  ],
+  [
+   "co_03_casa_sem1",
+   "\"Valeu! Vou dar uma olhada e anotar as dúvidas.\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "co_04_preparacao",
+   "No manual de 2011; é a documentação oficial."
+  ],
+  [
+   "co_04_preparacao",
+   "Comparar o que os dados mostram com o código e com o relato de quem usa."
+  ],
+  [
+   "co_04_preparacao",
+   "Me conta como essa regra das 72 h nasceu."
+  ],
+  [
+   "co_05_entrevista",
+   "Pergunto se preferem um aplicativo ou uma página web."
+  ],
+  [
+   "co_05_entrevista",
+   "[NOME_CO_SOLICITANTE], quando foi a última vez que você precisou saber de um chamado e não conseguiu?"
+  ],
+  [
+   "co_05_entrevista",
+   "Registro \"o acompanhamento deve ser fácil\"."
+  ],
+  [
+   "co_05_entrevista",
+   "O que precisava acontecer para você não ter ligado três vezes?"
+  ],
+  [
+   "pista_lembrar",
+   "Lembrar: [pl_titulo!t]"
+  ],
+  [
+   "pista_lembrar",
+   "Pergunto o que cada um quer evitar e busco um dado que os dois aceitem."
+  ],
+  [
+   "pista_lembrar",
+   "Agradeço à [NOME_CO_SUPERVISORA] pelo dado e peço para observar a central de novo."
+  ],
+  [
+   "co_06_avaliacao",
+   "Funcional: fala da consulta do chamado."
+  ],
+  [
+   "co_06_avaliacao",
+   "Como ele deve se comportar: é não funcional."
+  ],
+  [
+   "co_06_avaliacao",
+   "Restrição: limita a solução e vem do ambiente e da gestão de mudanças."
+  ],
+  [
+   "co_06_avaliacao",
+   "Quero entender onde acertei e onde errei."
+  ],
+  [
+   "co_07_cafe",
+   "[NOME_CO_LEGADO], como era programar em 2008?"
+  ],
+  [
+   "co_07_cafe",
+   "[NOME_CO_DEV], o que você trocaria primeiro, se pudesse?"
+  ],
+  [
+   "co_08_casa_sem2",
+   "Tombado pelo patrimônio. Ninguém mexe."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "amb_atividade.trocar",
+   "ser mais rápida que o SGC"
+  ],
+  [
+   "amb_atividade.trocar",
+   "ser o mais rápida possível"
+  ],
+  [
+   "amb_atividade.trocar",
+   "responder em até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h"
+  ],
+  [
+   "amb_atividade.trocar",
+   "mostrar o estado, o atendente responsável, a data da última mudança e a solução registrada"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com capricho e atenção"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com pelo menos 200 caracteres"
+  ],
+  [
+   "amb_atividade.trocar",
+   "em texto curto que diga o que foi feito, usando um modelo pronto quando houver, antes de mudar o chamado para Resolvido"
+  ],
+  [
+   "amb_atividade.fim",
+   "A pessoa solicitante deve receber atendimento de qualidade."
+  ],
+  [
+   "amb_atividade.fim",
+   "Registrar a situação inicial, a ação e o resultado que o solicitante confere."
+  ],
+  [
+   "pista_lembrar",
+   "Seguir sem lembrar"
+  ],
+  [
+   "pista_lembrar",
+   "Preencho automaticamente com 'Resolvido', para não atrasar o atendimento."
+  ],
+  [
+   "pista_lembrar",
+   "Descrição vazia mantém Em atendimento e mostra uma orientação; confirmar com a dona da regra."
+  ],
+  [
+   "pista_lembrar",
+   "Ainda não. Me ajuda a revisar os critérios? Assim você coda uma vez só."
+  ],
+  [
+   "co_10_almoco",
+   "Com [NOME_CO_LEGADO] e [NOME_CO_QUALIDADE], perto da janela."
+  ],
+  [
+   "co_10_almoco",
+   "[NOME_CO_QUALIDADE], qual foi o pior incidente que você já viu?"
+  ],
+  [
+   "co_11_inspecao",
+   "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior."
+  ],
+  [
+   "co_11_inspecao",
+   "Trocar por 'deve ser muito rápida e eficiente'."
+  ],
+  [
+   "co_11_inspecao",
+   "'Rápida' e 'pico': substituir por 3 s, 95%, 1.500 usuários, 9h."
+  ],
+  [
+   "co_11_inspecao",
+   "Apagar a RN-07; é regra velha do legado."
+  ],
+  [
+   "co_11_inspecao",
+   "Quem é dona do processo: a [NOME_CO_SUPERVISORA]."
+  ],
+  [
+   "exercicio_escrita.redigir",
+   "Agradeço o olhar crítico. Achei coisa que eu não veria por conta própria."
+  ],
+  [
+   "co_12_casa_sem3",
+   "Quem são os outros da foto?"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "co_13_arquitetura",
+   "Construir o Compasso dentro do SGC, acrescentando telas no JSF antigo."
+  ],
+  [
+   "co_13_arquitetura",
+   "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio."
+  ],
+  [
+   "co_13_arquitetura",
+   "Gravar num arquivo de log no servidor."
+  ],
+  [
+   "co_13_arquitetura",
+   "Cada mudança, com autor e horário, sem possibilidade de edição."
+  ],
+  [
+   "co_13_arquitetura",
+   "\"Sua ideia de serviços pode ser o destino. O estrangulamento é o caminho até lá.\""
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Incluir o WhatsApp e manter o prazo sem falar de capacidade."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Rever o acordo"
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Recusar porque o escopo já foi escrito."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Investigar o WhatsApp agora e renegociar a data de liberação."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Confirmar com os dois"
+  ],
+  [
+   "co_14_comemoracao",
+   "Ajudar o [NOME_CO_DEV] com o bolo: a tela do SGC em papel de arroz."
+  ],
+  [
+   "co_14_comemoracao",
+   "\"Um wiki 'Causos do SGC': o [NOME_CO_LEGADO] conta, a gente grava e registra.\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "atividade_planejamento.escolher",
+   "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis."
+  ],
+  [
+   "pista_lembrar",
+   "Lembrar: [pl_titulo!t]"
+  ],
+  [
+   "pista_lembrar",
+   "Deixar o [NOME_CO_LEGADO] de sobreaviso; ele resolve se der problema."
+  ],
+  [
+   "pista_lembrar",
+   "Ensaiar com dados reais e combinar quando parar e como voltar."
+  ],
+  [
+   "pista_lembrar",
+   "\"Eu fico com você no ensaio.\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "co_16_codificacao",
+   "Aproveitar e refatorar a tela de fechamento do SGC, que é confusa."
+  ],
+  [
+   "co_16_codificacao",
+   "Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada."
+  ],
+  [
+   "co_16_codificacao",
+   "Contar o causo do [NOME_CO_LEGADO]: a supervisora de Manaus reclamou disso em 2015"
+  ],
+  [
+   "rast_atividade.quadro",
+   "Aprovo: os testes passaram e o [NOME_CO_DEV] tem mais experiência."
+  ],
+  [
+   "rast_atividade.quadro",
+   "Pela API da integração. A validação precisa estar no servidor, com um teste que chame a API com descrição vazia."
+  ],
+  [
+   "rast_atividade.quadro",
+   "Agradecer e corrigir os dois pontos agora."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "rast_lembrar",
+   "Lembrar: o critério sem teste do quadro de rastreabilidade"
+  ],
+  [
+   "rast_lembrar",
+   "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada."
+  ],
+  [
+   "co_oficina_perfis",
+   "Só os testes do Compasso; o SGC não foi alterado."
+  ],
+  [
+   "co_oficina_perfis",
+   "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos."
+  ],
+  [
+   "co_oficina_perfis",
+   "Registro como vulnerabilidade e levo para [NOME_CO_QUALIDADE] e [NOME_CO_LEGADO], sem procurar culpados."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "pista_lembrar",
+   "Seguir sem lembrar"
+  ],
+  [
+   "pista_lembrar",
+   "Corrigir os registros na mão direto no banco de produção."
+  ],
+  [
+   "pista_lembrar",
+   "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema."
+  ],
+  [
+   "pista_lembrar",
+   "\"Seguimos o roteiro. Foi para isso que ensaiamos.\""
+  ]
+ ],
+ "segundos": 68.2,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "co_plano": {
+   "chamadas": 1,
+   "conferencias": [
+    2
+   ],
+   "base": 2
+  }
+ },
+ "contatos_vistos": 4,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 26,
+  "im_transicao": 23,
+  "interior_observar": 1,
+  "im_interior": 18,
+  "im_resumo": 8,
+  "contacts_screen": 4,
+  "agenda_semanal": 4,
+  "im_parada": 7,
+  "im_noite_escolha": 6,
+  "amb_marcar": 3,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "planejamento_quadro": 4,
+  "co_oficina_farol": 3,
+  "rast_quadro": 2,
+  "projeto_painel": 2,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "central",
+    "observar",
+    "central"
+   ],
+   [
+    "baia",
+    "conversar",
+    "co_dev"
+   ]
+  ],
+  "2": [
+   [
+    "arquivo",
+    "mentoria",
+    "co_legado"
+   ],
+   [
+    "central",
+    "observar",
+    "central"
+   ]
+  ],
+  "3": [
+   [
+    "arquivo",
+    "mentoria",
+    "co_legado"
+   ],
+   [
+    "central",
+    "observar",
+    "central"
+   ]
+  ],
+  "4": [
+   [
+    "baia",
+    "mentoria",
+    "co_legado"
+   ],
+   [
+    "central",
+    "observar",
+    "central"
+   ]
+  ],
+  "5": [
+   [
+    "arquivo",
+    "mentoria",
+    "co_legado"
+   ],
+   [
+    "arquivo",
+    "estudar",
+    "arquivo"
+   ]
+  ],
+  "6": [
+   [
+    "arquivo",
+    "mentoria",
+    "co_legado"
+   ],
+   [
+    "central",
+    "observar",
+    "central"
+   ]
+  ],
+  "7": [
+   [
+    "central",
+    "observar",
+    "central"
+   ],
+   [
+    "servidores",
+    "ajudar",
+    "co_qualidade"
+   ]
+  ],
+  "8": [
+   [
+    "central",
+    "observar",
+    "central"
+   ],
+   [
+    "baia",
+    "conversar",
+    "co_dev"
+   ],
+   [
+    "baia",
+    "conversar",
+    "co_qualidade"
+   ],
+   [
+    "cafe",
+    "conversar",
+    "co_mentora"
+   ]
+  ]
+ },
+ "energia": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 9,
+  "6": 10,
+  "7": 10,
+  "8": 10
+ },
+ "pistas": [
+  "co_p_acentos",
+  "co_p_ligacoes",
+  "co_p_norte",
+  "co_p_parada",
+  "co_p_vazio"
+ ],
+ "pistas_usadas": [
+  "co_p_acentos",
+  "co_p_ligacoes",
+  "co_p_norte"
+ ],
+ "mentoria": 5,
+ "conquistas_extra": [
+  "mentoria_conq_corporativo"
+ ],
+ "extras": [
+  1,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "prioridade",
+ "mapa_escolhas": [
+  [
+   1,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   1,
+   "baia",
+   "conversar",
+   "co_dev"
+  ],
+  [
+   2,
+   "arquivo",
+   "mentoria",
+   "co_legado"
+  ],
+  [
+   2,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   3,
+   "arquivo",
+   "mentoria",
+   "co_legado"
+  ],
+  [
+   3,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   4,
+   "baia",
+   "mentoria",
+   "co_legado"
+  ],
+  [
+   4,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   5,
+   "arquivo",
+   "mentoria",
+   "co_legado"
+  ],
+  [
+   5,
+   "arquivo",
+   "estudar",
+   "arquivo"
+  ],
+  [
+   6,
+   "arquivo",
+   "mentoria",
+   "co_legado"
+  ],
+  [
+   6,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   7,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   7,
+   "servidores",
+   "ajudar",
+   "co_qualidade"
+  ],
+  [
+   8,
+   "central",
+   "observar",
+   "central"
+  ],
+  [
+   8,
+   "baia",
+   "conversar",
+   "co_dev"
+  ],
+  [
+   8,
+   "baia",
+   "conversar",
+   "co_qualidade"
+  ],
+  [
+   8,
+   "cafe",
+   "conversar",
+   "co_mentora"
+  ]
+ ]
+}

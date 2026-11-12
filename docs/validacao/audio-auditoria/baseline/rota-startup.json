@@ -1,0 +1,671 @@
+{
+ "rota": "startup",
+ "modo": "primeira",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  26,
+  6
+ ],
+ "escritas": [
+  1,
+  0
+ ],
+ "escritas_detalhe": {
+  "st_escrita_valor": {
+   "req": "A pessoa responsável pode corrigir o valor de um registro, desde que o novo valor seja maior que zero.",
+   "crit": "Dado um registro de R$ 20, quando a pessoa muda para R$ 15 e confirma, então a lista e o total mostram R$ 5 a menos.",
+   "checks": 4,
+   "status": "confirmado",
+   "marcas": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "planejamentos": {
+  "st_plano": {
+   "selecionados": [
+    0,
+    1
+   ],
+   "cobertura": 2,
+   "total": 2,
+   "primeira_cobertura": 2
+  }
+ },
+ "conquistas": [
+  "st_conq_escuta",
+  "st_conq_criterio",
+  "st_conq_inspetor",
+  "st_conq_rascunho",
+  "st_conq_revisor",
+  "st_conq_guardiao",
+  "st_conq_lancamento",
+  "st_conq_equipe"
+ ],
+ "chosen_job": "startup",
+ "amizade_equipe": {
+  "st_mentora": 6.0,
+  "st_techlead": 7.0,
+  "st_mobile": 8.5,
+  "st_qualidade": 10
+ },
+ "interacoes": 1253,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Feminino"
+  ],
+  [
+   "joice_apresentacao",
+   "Ouvir a mensagem de [NOME_JOICE]"
+  ],
+  [
+   "joice_apresentacao",
+   "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira"
+  ],
+  [
+   "st_01_chegada",
+   "As avaliações dos estudantes. Quero entender o que está dando errado."
+  ],
+  [
+   "st_02_reuniao_ciclo",
+   "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade."
+  ],
+  [
+   "st_02_reuniao_ciclo",
+   "Fazendo junto, em par."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "st_04_preparacao",
+   "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos."
+  ],
+  [
+   "st_04_preparacao",
+   "Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista."
+  ],
+  [
+   "st_05_entrevista",
+   "[NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou?"
+  ],
+  [
+   "st_05_entrevista",
+   "Pergunto o que ela precisa conseguir fazer naquela situação."
+  ],
+  [
+   "st_05_entrevista",
+   "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar."
+  ],
+  [
+   "st_06_classificacao",
+   "Funcional: é um comportamento que o app executa."
+  ],
+  [
+   "st_06_classificacao",
+   "Não funcional, e precisa de número: abrir em até 2 segundos em 95% das vezes, num celular de entrada com 4G."
+  ],
+  [
+   "st_06_classificacao",
+   "Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD."
+  ],
+  [
+   "st_06_classificacao",
+   "Me mostra como você anotaria?"
+  ],
+  [
+   "st_07_social",
+   "Como foi seu primeiro app, [NOME_ST_MOBILE]?"
+  ],
+  [
+   "st_07_social",
+   "Topo assistir ao teste de usabilidade com os calouros."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "amb_atividade.trocar",
+   "o mais rápido possível"
+  ],
+  [
+   "amb_atividade.trocar",
+   "em até 2 segundos depois de salvar, em 95% das vezes, num celular de entrada com 4G"
+  ],
+  [
+   "amb_atividade.trocar",
+   "a partir do próprio gasto na lista, com uma confirmação que mostra o nome e o valor antes de apagar"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com backup diário no servidor"
+  ],
+  [
+   "amb_atividade.trocar",
+   "um gasto salvo sem internet fica guardado no celular, é enviado quando o sinal volta e aparece uma única vez na lista e no total"
+  ],
+  [
+   "amb_atividade.fim",
+   "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\""
+  ],
+  [
+   "amb_atividade.fim",
+   "\"Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
+  ],
+  [
+   "pista_lembrar",
+   "Lembrar: [pl_titulo!t]"
+  ],
+  [
+   "pista_lembrar",
+   "O gasto permanece e o total continua R$ 100; confirmo isso com a Bia."
+  ],
+  [
+   "pista_lembrar",
+   "Organizar a ordem do total, dos lançamentos e das ações."
+  ],
+  [
+   "st_oficina_interface",
+   "Bora!"
+  ],
+  [
+   "st_10_almoco",
+   "Com Otávio e Davi."
+  ],
+  [
+   "st_10_almoco",
+   "Como vocês resolviam a mensagem duplicada?"
+  ],
+  [
+   "st_11_inspecao",
+   "Ambíguo: \"muito\" precisa de referência, por exemplo, ao atingir 80% do orçamento do mês."
+  ],
+  [
+   "st_11_inspecao",
+   "Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia."
+  ],
+  [
+   "vn_reacao_startup",
+   "Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio."
+  ],
+  [
+   "exercicio_escrita.redigir",
+   "Agradeço à Lorena pelo checklist."
+  ],
+  [
+   "im_startup_mentoria_2",
+   "\"O que você acha?\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "pista_lembrar",
+   "Seguir sem lembrar"
+  ],
+  [
+   "pista_lembrar",
+   "Bloquear lançamentos quando o celular estiver sem internet."
+  ],
+  [
+   "pista_lembrar",
+   "Faço cada lançamento ter uma identidade própria desde o celular."
+  ],
+  [
+   "pista_lembrar",
+   "Texto, do jeito que aparece na tela: “R$ 20,00”."
+  ],
+  [
+   "pista_lembrar",
+   "Guardo em centavos inteiros e formato só na tela."
+  ],
+  [
+   "st_13_negociacao",
+   "Incluir a importação e manter o prazo, sem falar de capacidade."
+  ],
+  [
+   "st_13_negociacao",
+   "Recusar o pedido, porque a especificação já está fechada."
+  ],
+  [
+   "st_13_negociacao",
+   "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação."
+  ],
+  [
+   "st_13_negociacao",
+   "Rever o acordo antes de confirmar."
+  ],
+  [
+   "st_13_negociacao",
+   "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada."
+  ],
+  [
+   "st_13_negociacao",
+   "Rever o acordo antes de confirmar."
+  ],
+  [
+   "st_13_negociacao",
+   "Incluir a importação e manter o prazo, sem falar de capacidade."
+  ],
+  [
+   "st_13_negociacao",
+   "Recusar o pedido, porque a especificação já está fechada."
+  ],
+  [
+   "st_13_negociacao",
+   "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação."
+  ],
+  [
+   "st_13_negociacao",
+   "Confirmar o acordo com Vinícius, Davi e Tainá."
+  ],
+  [
+   "st_13_negociacao",
+   "Agradeço ao Otávio pela paciência em reproduzir o bug."
+  ],
+  [
+   "st_14_comemoracao",
+   "Monto a playlist com o Davi."
+  ],
+  [
+   "st_14_comemoracao",
+   "“Aos mil, e aos que vão continuar usando.”"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "st_15_gestao.feedback_plano",
+   "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+  ],
+  [
+   "pista_lembrar",
+   "Lembrar: [pl_titulo!t]"
+  ],
+  [
+   "pista_lembrar",
+   "Total de downloads."
+  ],
+  [
+   "pista_lembrar",
+   "Escolho um número que mostre se o estudante voltou e confiou no total."
+  ],
+  [
+   "pista_lembrar",
+   "“Com honestidade: a ansiedade aparece, mas o plano ajudou.”"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "st_16_codificacao",
+   "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno."
+  ],
+  [
+   "st_oficina_exclusao",
+   "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes."
+  ],
+  [
+   "st_oficina_exclusao",
+   "\"Valeu, ajustei o nome.\""
+  ],
+  [
+   "npc_retornos_oferecer",
+   "Rever as tarefas com [NOME_ST_NPC_ITALO]"
+  ],
+  [
+   "im_startup_retorno_italo",
+   "Anotar a diferença entre lembrar e entender na primeira vez"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "pista_lembrar",
+   "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos."
+  ],
+  [
+   "pista_lembrar",
+   "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco."
+  ],
+  [
+   "pista_lembrar",
+   "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela."
+  ],
+  [
+   "im_intermissao.fim",
+   "Peço à Lorena para reproduzirmos juntos."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "pista_lembrar",
+   "Enviar às lojas com antecedência, liberar aos poucos (10%, depois 50%, depois 100%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista."
+  ],
+  [
+   "im_intermissao.fim",
+   "Ensaio a fala da Bia com a Tainá."
+  ]
+ ],
+ "segundos": 67.6,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "st_plano": {
+   "chamadas": 1,
+   "conferencias": [
+    2
+   ],
+   "base": 2
+  }
+ },
+ "contatos_vistos": 8,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 25,
+  "im_interior": 17,
+  "im_transicao": 18,
+  "im_resumo": 8,
+  "contacts_screen": 8,
+  "agenda_semanal": 4,
+  "im_parada": 7,
+  "im_noite_escolha": 6,
+  "amb_marcar": 3,
+  "st_interface_tela": 1,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "planejamento_quadro": 4,
+  "artefatos_vivos_tela": 1,
+  "st_gastos_tela": 1,
+  "rast_quadro": 2,
+  "projeto_painel": 2,
+  "st_produto_previa": 1,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "mesa",
+    "ajudar",
+    "st_mobile"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "st_mobile"
+   ]
+  ],
+  "2": [
+   [
+    "bandejao",
+    "mentoria",
+    "st_qualidade"
+   ],
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ]
+  ],
+  "3": [
+   [
+    "bandejao",
+    "mentoria",
+    "st_qualidade"
+   ],
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ]
+  ],
+  "4": [
+   [
+    "bandejao",
+    "mentoria",
+    "st_qualidade"
+   ],
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ]
+  ],
+  "5": [
+   [
+    "bandejao",
+    "mentoria",
+    "st_qualidade"
+   ],
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ]
+  ],
+  "6": [
+   [
+    "terraco",
+    "mentoria",
+    "st_qualidade"
+   ],
+   [
+    "cafe",
+    "observar",
+    "cafe"
+   ]
+  ],
+  "7": [
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "st_techlead"
+   ]
+  ],
+  "8": [
+   [
+    "bandejao",
+    "observar",
+    "bandejao"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "st_mobile"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "st_techlead"
+   ]
+  ]
+ },
+ "energia": {
+  "1": 9,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10
+ },
+ "pistas": [
+  "st_p_bolsa",
+  "st_p_cancelar",
+  "st_p_leitor",
+  "st_p_tunel"
+ ],
+ "pistas_usadas": [
+  "st_p_bolsa",
+  "st_p_cancelar"
+ ],
+ "mentoria": 5,
+ "conquistas_extra": [
+  "mentoria_conq_startup"
+ ],
+ "extras": [
+  0,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "prioridade",
+ "mapa_escolhas": [
+  [
+   1,
+   "mesa",
+   "ajudar",
+   "st_mobile"
+  ],
+  [
+   1,
+   "mesa",
+   "conversar",
+   "st_mobile"
+  ],
+  [
+   2,
+   "bandejao",
+   "mentoria",
+   "st_qualidade"
+  ],
+  [
+   2,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   3,
+   "bandejao",
+   "mentoria",
+   "st_qualidade"
+  ],
+  [
+   3,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   4,
+   "bandejao",
+   "mentoria",
+   "st_qualidade"
+  ],
+  [
+   4,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   5,
+   "bandejao",
+   "mentoria",
+   "st_qualidade"
+  ],
+  [
+   5,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   6,
+   "terraco",
+   "mentoria",
+   "st_qualidade"
+  ],
+  [
+   6,
+   "cafe",
+   "observar",
+   "cafe"
+  ],
+  [
+   7,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   7,
+   "mesa",
+   "conversar",
+   "st_techlead"
+  ],
+  [
+   8,
+   "bandejao",
+   "observar",
+   "bandejao"
+  ],
+  [
+   8,
+   "mesa",
+   "conversar",
+   "st_mobile"
+  ],
+  [
+   8,
+   "mesa",
+   "conversar",
+   "st_techlead"
+  ]
+ ]
+}

@@ -1,6 +1,6 @@
 ﻿# Revisão do fluxo e direção de áudio
 
-Revisão de 11/11/2026. Abrange as três rotas, intermissões, Joice, 14 favores, mapa, travessias, objetos e HUD. Esta entrega localiza inserções e produz alternativas. Nenhum roteiro foi editado por este trabalho; os novos arquivos ainda não estão integrados ao Ren’Py.
+Revisão de produção de 11/11/2026. Abrange as três rotas, intermissões, Joice, 14 favores, mapa, travessias, objetos e HUD. Esta entrega localiza inserções e produz alternativas. Depois dela, arquivos selecionados foram integrados ao Ren’Py. O estado atual e as lacunas de uso estão em [auditoria de uso e primeira correção](audio-auditoria-uso.md); a tabela histórica abaixo não comprova que todas as suas sugestões foram implementadas.
 
 ## Acompanhamento
 

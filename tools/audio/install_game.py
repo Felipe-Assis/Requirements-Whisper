@@ -36,6 +36,11 @@ def install():
     paths={kind:{} for kind in assets}
     for kind,items in assets.items():
         for name,m in items.items():
+            if kind == 'sfx' and name == 'alarm_clock':
+                # A geração ficou concentrada em 8 kHz; preservar o bip original.
+                paths[kind][name]=copy(REPO/'game/audio/effects/alarm_clock.ogg',
+                    'audio/local/sfx/alarm_clock.ogg','curated__alarm_clock_original')
+                continue
             assert hashlib.sha256(Path(m['file']).read_bytes()).hexdigest()==m['sha256']
             paths[kind][name]=copy(m['file'],f'audio/local/{kind}/{name}{Path(m["file"]).suffix}',m['job']['id'])
     bank=json.loads((REPO/'docs/design/audio-vozes-banco.json').read_text(encoding='utf-8'))
@@ -59,7 +64,9 @@ def install():
                    'audio/effects/recompensa.ogg':paths['ui']['reward_object'],
                    'audio/effects/ambiente_reuniao.ogg':paths['ambience']['cab']})
     legacy_music=re.findall(r'=\s*"([^"]+)"',(REPO/'game/data/audio_library.rpy').read_text(encoding='utf-8'))
-    manifest={'assets':paths,'voices':voices,'bindings':bindings,'legacy_sfx':legacy,'legacy_music':legacy_music,'files':files}
+    plan=json.loads((REPO/'docs/design/audio-producao-jobs.json').read_text(encoding='utf-8'))
+    literal_speakers={v['name']:v['id'] for v in plan['voices']}
+    manifest={'assets':paths,'voices':voices,'bindings':bindings,'legacy_sfx':legacy,'legacy_music':legacy_music,'literal_speakers':literal_speakers,'files':files}
     (REPO/'game/data/audio_local.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'installed':len(files),'bytes':sum((REPO/'game'/f['path']).stat().st_size for f in files),
                       'families':{k:len(v) for k,v in paths.items()},'voices':len(voices),'scenarios':len(bindings)}))
