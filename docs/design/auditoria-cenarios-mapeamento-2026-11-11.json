@@ -1,0 +1,4147 @@
+{
+  "date": "2026-11-11",
+  "root": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper",
+  "method": "Leitura estatica de .rpy UTF8; exclui testes; SHA256 e cabecalho PNG sem modificar imagens. Referencias de substring sao candidatas, nao prova de alcancabilidade. Declaracao e uso dinamico nao garantem cena acessivel.",
+  "aliases": [
+    {
+      "alias": "tela_conquistas",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 18,
+      "expression": "bg_cobrir(\"images/bg/tela_conquistas.png\")",
+      "file": "game/images/bg/tela_conquistas.png",
+      "references": [
+        {
+          "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 2,
+          "label": "scene_epilogo_conquistas_final",
+          "text": "scene bg tela_conquistas"
+        }
+      ]
+    },
+    {
+      "alias": "creditos",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 19,
+      "expression": "bg_cobrir(\"images/bg/tela_conquistas.png\")",
+      "file": "game/images/bg/tela_conquistas.png",
+      "references": [
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 116,
+          "label": null,
+          "text": "if name == \"creditos_finais\" or name.startswith((\"scene_\", \"st_\", \"co_\", \"im_\", \"agenda_\", \"favor_\", \"joice_\")):"
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 132,
+          "label": null,
+          "text": "if label.startswith(\"scene_epilogo\") and bg != \"bg creditos\":"
+        },
+        {
+          "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 92,
+          "label": "scene_epilogo_conquistas_final",
+          "text": "jump creditos_finais"
+        },
+        {
+          "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 96,
+          "label": "creditos_finais",
+          "text": "label creditos_finais:"
+        },
+        {
+          "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 97,
+          "label": "creditos_finais",
+          "text": "scene bg creditos"
+        },
+        {
+          "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 28,
+          "label": null,
+          "text": "translate english creditos_finais_1acc6199:"
+        },
+        {
+          "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 34,
+          "label": null,
+          "text": "translate english creditos_finais_26529eda:"
+        },
+        {
+          "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 40,
+          "label": null,
+          "text": "translate english creditos_finais_e52c3037:"
+        },
+        {
+          "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 46,
+          "label": null,
+          "text": "translate english creditos_finais_28d38f67:"
+        }
+      ]
+    },
+    {
+      "alias": "fachada_instituto_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 21,
+      "expression": "bg_cobrir(\"images/bg/fachada_instituto_tarde.png\")",
+      "file": "game/images/bg/fachada_instituto_tarde.png",
+      "references": [
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 12,
+          "label": null,
+          "text": "\"bg\": \"fachada_instituto_tarde\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"observando\"},"
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 135,
+          "label": null,
+          "text": "\"campus\": {\"nome\": _(\"A pé pelo campus\"), \"fundo\": \"fachada_instituto_tarde\","
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+          "line": 161,
+          "label": "scene_6_entrevista_stakeholders",
+          "text": "scene bg fachada_instituto_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 44,
+          "label": "scene_21_avaliacao_final",
+          "text": "scene bg fachada_instituto_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_medica",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 23,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/saude_consultorio_dia.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 30,
+          "label": null,
+          "text": "\"bg\": \"escritorio_medica\", \"bg_noite\": \"saude_consultorio_noite\", \"abre\": 2, \"acoes\": [\"observar\"], \"icone\": \"atendendo\"},"
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 126,
+          "label": null,
+          "text": "if bg == \"bg escritorio_medica\" and route == \"saude\":"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+          "line": 7,
+          "label": "scene_6_entrevista_stakeholders",
+          "text": "scene bg escritorio_medica"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 50,
+          "label": "scene_21_avaliacao_final",
+          "text": "scene bg escritorio_medica"
+        }
+      ]
+    },
+    {
+      "alias": "saude_consultorio_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 24,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/saude_consultorio_noite.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/saude_consultorio_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 30,
+          "label": null,
+          "text": "\"bg\": \"escritorio_medica\", \"bg_noite\": \"saude_consultorio_noite\", \"abre\": 2, \"acoes\": [\"observar\"], \"icone\": \"atendendo\"},"
+        }
+      ]
+    },
+    {
+      "alias": "empresa_cafe_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 26,
+      "expression": "bg_cobrir(\"images/bg/empresa_cafe_manha.png\")",
+      "file": "game/images/bg/empresa_cafe_manha.png",
+      "references": []
+    },
+    {
+      "alias": "empresa_cafe_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 27,
+      "expression": "bg_cobrir(\"images/bg/empresa_cafe_tarde.png\")",
+      "file": "game/images/bg/empresa_cafe_tarde.png",
+      "references": [
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 15,
+          "label": null,
+          "text": "\"bg\": \"empresa_cafe_tarde\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 18,
+          "label": null,
+          "text": "\"bg\": \"empresa_cafe_tarde\", \"abre\": 1, \"acoes\": [\"visita_publica\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 156,
+          "label": null,
+          "text": "\"favor_cafe_esquina\": \"empresa_cafe_tarde\", \"favor_mercado_atelie\": \"favor_mercado_atelie\","
+        },
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 31,
+          "label": null,
+          "text": "\"bg\": \"empresa_cafe_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 24,
+          "label": null,
+          "text": "\"bg\": \"empresa_cafe_tarde\", \"abre\": 1, \"acoes\": [\"descansar\"], \"icone\": \"cafe\"},"
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 22,
+          "label": null,
+          "text": "{\"id\": \"cafe\", \"nome\": _(\"Café da esquina\"), \"lugar\": \"cafe_esquina\", \"sub\": _(\"térreo, na esquina\"), \"bg\": \"empresa_cafe_tarde\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 24,
+          "label": null,
+          "text": "\"sub\": _(\"mesa da janela · encontro combinado\"), \"bg\": \"empresa_cafe_tarde\","
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+          "line": 5,
+          "label": "scene_8_cafe_informal",
+          "text": "scene bg empresa_cafe_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 85,
+          "label": "scene_20_deploy_final",
+          "text": "scene bg empresa_cafe_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_07_cafe.rpy",
+          "line": 11,
+          "label": "co_07_cafe",
+          "text": "scene bg empresa_cafe_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_07_social.rpy",
+          "line": 9,
+          "label": "st_07_social",
+          "text": "scene bg empresa_cafe_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "refeitorio_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 30,
+      "expression": "bg_cobrir(\"images/bg/refeitorio_tarde.png\")",
+      "file": "game/images/bg/refeitorio_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 34,
+          "label": null,
+          "text": "\"bg\": \"refeitorio_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 26,
+          "label": null,
+          "text": "\"bg\": \"refeitorio_tarde\", \"abre\": 1, \"acoes\": [], \"icone\": \"conversando\"},"
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 28,
+          "label": null,
+          "text": "{\"id\": \"bandejao\", \"nome\": _(\"Bandejão da universidade\"), \"lugar\": \"bandejao\", \"sub\": _(\"salão do bandejão\"), \"bg\": \"refeitorio_tarde\","
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+          "line": 8,
+          "label": "scene_11_almoco_equipe",
+          "text": "scene bg refeitorio_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+          "line": 11,
+          "label": "co_10_almoco",
+          "text": "scene bg refeitorio_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_10_almoco.rpy",
+          "line": 10,
+          "label": "st_10_almoco",
+          "text": "scene bg refeitorio_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "cozinha_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 32,
+      "expression": "bg_cobrir(\"images/bg/cozinha_noite.png\")",
+      "file": "game/images/bg/cozinha_noite.png",
+      "references": [
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 57,
+          "label": "scene_4_retorno_casa",
+          "text": "scene bg cozinha_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "line": 21,
+          "label": "co_03_casa_sem1",
+          "text": "scene bg cozinha_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+          "line": 59,
+          "label": "st_03_casa_sem1",
+          "text": "scene bg cozinha_noite"
+        }
+      ]
+    },
+    {
+      "alias": "transito_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 34,
+      "expression": "bg_cobrir(\"images/bg/transito_manha.png\")",
+      "file": "game/images/bg/transito_manha.png",
+      "references": [
+        {
+          "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+          "line": 24,
+          "label": "scene_5_preparacao_entrevista",
+          "text": "scene bg transito_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 7,
+          "label": "st_01_chegada",
+          "text": "scene bg transito_manha"
+        }
+      ]
+    },
+    {
+      "alias": "transito_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 35,
+      "expression": "bg_cobrir(\"images/bg/transito_tarde.png\")",
+      "file": "game/images/bg/transito_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 48,
+          "label": null,
+          "text": "\"bg\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 26,
+          "label": null,
+          "text": "{\"id\": \"ponto\", \"nome\": _(\"Ponto de ônibus\"), \"lugar\": \"orla\", \"sub\": _(\"ponto do calçadão\"), \"bg\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 129,
+          "label": null,
+          "text": "\"onibus\": {\"nome\": _(\"Ônibus\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 131,
+          "label": null,
+          "text": "\"metro\": {\"nome\": _(\"Metrô\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 133,
+          "label": null,
+          "text": "\"calcada\": {\"nome\": _(\"A pé\"), \"fundo\": \"transito_tarde\","
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 37,
+          "label": "scene_21_avaliacao_final",
+          "text": "scene bg transito_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 138,
+          "label": "st_18_lancamento",
+          "text": "scene bg transito_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "transito_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 36,
+      "expression": "bg_cobrir(\"images/bg/transito_noite.png\")",
+      "file": "game/images/bg/transito_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 49,
+          "label": null,
+          "text": "\"bg_semana\": {8: \"transito_noite\"}, \"abre\": 2, \"acoes\": [\"descansar\"], \"icone\": \"descansando\"},"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 8,
+          "label": "scene_4_retorno_casa",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+          "line": 10,
+          "label": "scene_9_retorno_casa_sem2",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+          "line": 8,
+          "label": "scene_13_retorno_casa_sem3",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 128,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "line": 10,
+          "label": "co_03_casa_sem1",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+          "line": 11,
+          "label": "co_08_casa_sem2",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+          "line": 11,
+          "label": "co_12_casa_sem3",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+          "line": 7,
+          "label": "st_03_casa_sem1",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+          "line": 9,
+          "label": "st_08_casa_sem2",
+          "text": "scene bg transito_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+          "line": 10,
+          "label": "st_12_casa_sem3",
+          "text": "scene bg transito_noite"
+        }
+      ]
+    },
+    {
+      "alias": "sala_reunioes_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 38,
+      "expression": "bg_cobrir(\"images/bg/sala_reunioes_manha.png\")",
+      "file": "game/images/bg/sala_reunioes_manha.png",
+      "references": [
+        {
+          "path": "game/story/rota_corporativo/co_05_entrevista.rpy",
+          "line": 11,
+          "label": "co_05_entrevista",
+          "text": "scene bg sala_reunioes_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+          "line": 12,
+          "label": "co_13_arquitetura",
+          "text": "scene bg sala_reunioes_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 12,
+          "label": "co_15_gestao",
+          "text": "scene bg sala_reunioes_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+          "line": 7,
+          "label": "st_02_reuniao_ciclo",
+          "text": "scene bg sala_reunioes_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 11,
+          "label": "st_15_gestao",
+          "text": "scene bg sala_reunioes_manha"
+        }
+      ]
+    },
+    {
+      "alias": "sala_reunioes_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 39,
+      "expression": "bg_cobrir(\"images/bg/sala_reunioes_tarde.png\")",
+      "file": "game/images/bg/sala_reunioes_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 40,
+          "label": null,
+          "text": "\"bg\": \"sala_reunioes_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 22,
+          "label": null,
+          "text": "\"bg\": \"sala_reunioes_tarde\", \"abre\": 1, \"acoes\": [\"estudar\"], \"icone\": \"reuniao\"},"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+          "line": 4,
+          "label": "scene_3_reuniao_inicial",
+          "text": "scene bg sala_reunioes_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+          "line": 11,
+          "label": "co_02_ciclo_legado",
+          "text": "scene bg sala_reunioes_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_05_entrevista.rpy",
+          "line": 9,
+          "label": "st_05_entrevista",
+          "text": "scene bg sala_reunioes_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "quarto_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 42,
+      "expression": "bg_cobrir(\"images/evolucao/quarto/quarto_manha_base.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 159,
+          "label": null,
+          "text": "\"favor_galeria_mesa\": \"favor_galeria_corredor\", \"favor_quarto\": \"quarto_manha\", \"favor_galeria_corredor\": \"favor_galeria_corredor\","
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 187,
+          "label": null,
+          "text": "return \"quarto_manha\""
+        },
+        {
+          "path": "game/scripts/mechanics/favores_interacao.rpy",
+          "line": 69,
+          "label": "favores_epilogo_oferecer",
+          "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))"
+        },
+        {
+          "path": "game/scripts/mechanics/interiores_exploracao.rpy",
+          "line": 17,
+          "label": null,
+          "text": "return \"bg quarto_noite\" if time_period() == \"noite\" else \"bg quarto_manha\""
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+          "line": 6,
+          "label": "scene_1_quarto",
+          "text": "scene bg quarto_manha"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+          "line": 12,
+          "label": "scene_5_preparacao_entrevista",
+          "text": "scene bg quarto_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 185,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg quarto_manha"
+        }
+      ]
+    },
+    {
+      "alias": "quarto_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 43,
+      "expression": "bg_cobrir(\"images/evolucao/quarto/quarto_noite_base.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "references": [
+        {
+          "path": "game/scripts/mechanics/favores_interacao.rpy",
+          "line": 69,
+          "label": "favores_epilogo_oferecer",
+          "text": "and (renpy.showing(\"bg quarto_manha\") or renpy.showing(\"bg quarto_noite\")))"
+        },
+        {
+          "path": "game/scripts/mechanics/interiores_exploracao.rpy",
+          "line": 17,
+          "label": null,
+          "text": "return \"bg quarto_noite\" if time_period() == \"noite\" else \"bg quarto_manha\""
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 20,
+          "label": "scene_4_retorno_casa",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+          "line": 66,
+          "label": "scene_4_retorno_casa",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+          "line": 23,
+          "label": "scene_9_retorno_casa_sem2",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+          "line": 16,
+          "label": "scene_13_retorno_casa_sem3",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+          "line": 142,
+          "label": "scene_17_tarde_estudos_tecnicos",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 136,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 178,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 262,
+          "label": "scene_19_testes_seguranca",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+          "line": 79,
+          "label": "scene_epilogo_conquistas_final",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+          "line": 37,
+          "label": "co_03_casa_sem1",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+          "line": 21,
+          "label": "co_08_casa_sem2",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+          "line": 28,
+          "label": "co_12_casa_sem3",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 119,
+          "label": "co_14_comemoracao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+          "line": 27,
+          "label": "st_03_casa_sem1",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+          "line": 20,
+          "label": "st_08_casa_sem2",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+          "line": 20,
+          "label": "st_12_casa_sem3",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+          "line": 129,
+          "label": "st_14_comemoracao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 251,
+          "label": "st_15_gestao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 277,
+          "label": "st_16_codificacao",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 261,
+          "label": "st_17_testes_seguranca",
+          "text": "scene bg quarto_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 333,
+          "label": "st_18_lancamento",
+          "text": "scene bg quarto_noite"
+        }
+      ]
+    },
+    {
+      "alias": "empresa_exterior_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 46,
+      "expression": "bg_cobrir(\"images/bg/empresa_exterior_manha.png\")",
+      "file": "game/images/bg/empresa_exterior_manha.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 28,
+          "label": null,
+          "text": "\"bg\": \"empresa_exterior_manha\", \"abre\": 1, \"acoes\": [\"descansar\"], \"icone\": \"descansando\"},"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+          "line": 8,
+          "label": "scene_2_escritorio",
+          "text": "scene bg empresa_exterior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 10,
+          "label": "co_01_chegada",
+          "text": "scene bg empresa_exterior_manha"
+        }
+      ]
+    },
+    {
+      "alias": "empresa_exterior_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 47,
+      "expression": "bg_cobrir(\"images/bg/empresa_exterior_noite.png\")",
+      "file": "game/images/bg/empresa_exterior_noite.png",
+      "references": [
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 237,
+          "label": "co_18_implantacao_avaliacao",
+          "text": "scene bg empresa_exterior_noite"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_interior_festa",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 50,
+      "expression": "bg_cobrir(\"images/bg/escritorio_interior_festa.png\")",
+      "file": "game/images/bg/escritorio_interior_festa.png",
+      "references": [
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 73,
+          "label": "scene_15_aniversario_surpresa",
+          "text": "scene bg escritorio_interior_festa"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 51,
+          "label": "co_14_comemoracao",
+          "text": "scene bg escritorio_interior_festa"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_interior_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 51,
+      "expression": "bg_cobrir(\"images/bg/escritorio_interior_manha.png\")",
+      "file": "game/images/bg/escritorio_interior_manha.png",
+      "references": [
+        {
+          "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+          "line": 34,
+          "label": "scene_5_preparacao_entrevista",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+          "line": 8,
+          "label": "scene_10_criacao_casos_uso",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 9,
+          "label": "scene_14_discussao_arquitetura",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 5,
+          "label": "scene_16_reuniao_gerenciamento",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+          "line": 3,
+          "label": "scene_18_2_codificacao_final",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 4,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 9,
+          "label": "scene_19_testes_seguranca",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 6,
+          "label": "scene_20_deploy_final",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+          "line": 8,
+          "label": "scene_21_avaliacao_final",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+          "line": 32,
+          "label": "co_01_chegada",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+          "line": 11,
+          "label": "co_04_preparacao",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_09_historias.rpy",
+          "line": 11,
+          "label": "co_09_historias",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 11,
+          "label": "co_16_codificacao",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+          "line": 12,
+          "label": "co_17_testes_seguranca",
+          "text": "scene bg escritorio_interior_manha"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+          "line": 240,
+          "label": "co_17_testes_seguranca",
+          "text": "scene bg escritorio_interior_manha"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_interior_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 52,
+      "expression": "bg_cobrir(\"images/bg/escritorio_interior_tarde.png\")",
+      "file": "game/images/bg/escritorio_interior_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 25,
+          "label": null,
+          "text": "\"bg\": \"escritorio_interior_tarde\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 20,
+          "label": null,
+          "text": "\"bg\": \"escritorio_interior_tarde\", \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+          "line": 15,
+          "label": "scene_2_escritorio",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+          "line": 11,
+          "label": "scene_7_avaliacao_requisitos",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+          "line": 93,
+          "label": "scene_8_cafe_informal",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+          "line": 107,
+          "label": "scene_10_criacao_casos_uso",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+          "line": 225,
+          "label": "scene_11_almoco_equipe",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+          "line": 5,
+          "label": "scene_12_especificacao_requisitos",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 115,
+          "label": "scene_14_discussao_arquitetura",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 6,
+          "label": "scene_15_aniversario_surpresa",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 157,
+          "label": "scene_16_reuniao_gerenciamento",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+          "line": 8,
+          "label": "scene_17_tarde_estudos_tecnicos",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+          "line": 151,
+          "label": "scene_18_2_codificacao_final",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 195,
+          "label": "scene_19_testes_seguranca",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 101,
+          "label": "scene_20_deploy_final",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 147,
+          "label": "scene_20_deploy_final",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/saude/s04.rpy",
+          "line": 14,
+          "label": "im_saude_abertura_4",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+          "line": 11,
+          "label": "co_06_avaliacao",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_09_historias.rpy",
+          "line": 128,
+          "label": "co_09_historias",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+          "line": 87,
+          "label": "co_10_almoco",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+          "line": 11,
+          "label": "co_11_inspecao",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+          "line": 148,
+          "label": "co_13_arquitetura",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+          "line": 11,
+          "label": "co_14_comemoracao",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 152,
+          "label": "co_15_gestao",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 123,
+          "label": "co_16_codificacao",
+          "text": "scene bg escritorio_interior_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+          "line": 207,
+          "label": "co_16_codificacao",
+          "text": "scene bg escritorio_interior_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_interior_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 53,
+      "expression": "bg_cobrir(\"images/bg/escritorio_interior_noite.png\")",
+      "file": "game/images/bg/escritorio_interior_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 26,
+          "label": null,
+          "text": "\"bg_semana\": {8: \"escritorio_interior_noite\"}, \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 136,
+          "label": null,
+          "text": "if route == \"corporativo\" and bg in (\"bg central_atendimento_noite\", \"bg escritorio_interior_noite\"):"
+        },
+        {
+          "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+          "line": 233,
+          "label": "scene_12_especificacao_requisitos",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+          "line": 214,
+          "label": "scene_14_discussao_arquitetura",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+          "line": 131,
+          "label": "scene_15_aniversario_surpresa",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+          "line": 178,
+          "label": "scene_16_reuniao_gerenciamento",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+          "line": 81,
+          "label": "scene_17_tarde_estudos_tecnicos",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 121,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+          "line": 170,
+          "label": "scene_18_codificacao_implementacao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+          "line": 248,
+          "label": "scene_19_testes_seguranca",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+          "line": 212,
+          "label": "scene_20_deploy_final",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+          "line": 138,
+          "label": "co_06_avaliacao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+          "line": 158,
+          "label": "co_11_inspecao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+          "line": 169,
+          "label": "co_15_gestao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 14,
+          "label": "co_18_implantacao_avaliacao",
+          "text": "scene bg escritorio_interior_noite"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 46,
+          "label": "co_18_implantacao_avaliacao",
+          "text": "scene bg escritorio_interior_noite"
+        }
+      ]
+    },
+    {
+      "alias": "escritorio_interior_vazio",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 54,
+      "expression": "bg_cobrir(\"images/bg/escritorio_interior_vazio.png\")",
+      "file": "game/images/bg/escritorio_interior_vazio.png",
+      "references": [
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 137,
+          "label": null,
+          "text": "\"elevador\": {\"nome\": _(\"Elevador\"), \"fundo\": \"escritorio_interior_vazio\","
+        }
+      ]
+    },
+    {
+      "alias": "startup_coworking_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 56,
+      "expression": "bg_cobrir(\"images/bg/startup_coworking_manha.png\")",
+      "file": "game/images/bg/startup_coworking_manha.png",
+      "references": [
+        {
+          "path": "game/story/rota_startup/st_01_chegada.rpy",
+          "line": 16,
+          "label": "st_01_chegada",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_04_preparacao.rpy",
+          "line": 9,
+          "label": "st_04_preparacao",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_06_classificacao.rpy",
+          "line": 9,
+          "label": "st_06_classificacao",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_09_historias.rpy",
+          "line": 10,
+          "label": "st_09_historias",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+          "line": 11,
+          "label": "st_13_arquitetura",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 11,
+          "label": "st_16_codificacao",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 11,
+          "label": "st_17_testes_seguranca",
+          "text": "scene bg startup_coworking_manha"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 11,
+          "label": "st_18_lancamento",
+          "text": "scene bg startup_coworking_manha"
+        }
+      ]
+    },
+    {
+      "alias": "startup_coworking_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 57,
+      "expression": "bg_cobrir(\"images/bg/startup_coworking_tarde.png\")",
+      "file": "game/images/bg/startup_coworking_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 18,
+          "label": null,
+          "text": "{\"id\": \"mesa\", \"nome\": _(\"Mesa da equipe\"), \"lugar\": \"casarao\", \"sub\": _(\"2º andar · mesa da equipe\"), \"bg\": \"startup_coworking_tarde\","
+        },
+        {
+          "path": "game/data/mapa_cidade.rpy",
+          "line": 139,
+          "label": null,
+          "text": "\"escada\": {\"nome\": _(\"Escada do casarão\"), \"fundo\": \"startup_coworking_tarde\","
+        },
+        {
+          "path": "game/story/intermissoes/startup/s01.rpy",
+          "line": 11,
+          "label": "im_startup_abertura_1",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s02.rpy",
+          "line": 8,
+          "label": "im_startup_abertura_2",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s03.rpy",
+          "line": 8,
+          "label": "im_startup_abertura_3",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/intermissoes/startup/s04.rpy",
+          "line": 8,
+          "label": "im_startup_abertura_4",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_06_classificacao.rpy",
+          "line": 129,
+          "label": "st_06_classificacao",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_11_inspecao.rpy",
+          "line": 11,
+          "label": "st_11_inspecao",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+          "line": 149,
+          "label": "st_13_arquitetura",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_15_gestao.rpy",
+          "line": 214,
+          "label": "st_15_gestao",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 109,
+          "label": "st_16_codificacao",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 188,
+          "label": "st_17_testes_seguranca",
+          "text": "scene bg startup_coworking_tarde"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 94,
+          "label": "st_18_lancamento",
+          "text": "scene bg startup_coworking_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "startup_coworking_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 58,
+      "expression": "bg_cobrir(\"images/bg/startup_coworking_noite.png\")",
+      "file": "game/images/bg/startup_coworking_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 19,
+          "label": null,
+          "text": "\"bg_semana\": {6: \"startup_coworking_noite\"}, \"abre\": 1, \"acoes\": [], \"icone\": \"programando\"},"
+        },
+        {
+          "path": "game/story/rota_startup/st_11_inspecao.rpy",
+          "line": 165,
+          "label": "st_11_inspecao",
+          "text": "scene bg startup_coworking_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_16_codificacao.rpy",
+          "line": 238,
+          "label": "st_16_codificacao",
+          "text": "scene bg startup_coworking_noite"
+        },
+        {
+          "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+          "line": 227,
+          "label": "st_17_testes_seguranca",
+          "text": "scene bg startup_coworking_noite"
+        }
+      ]
+    },
+    {
+      "alias": "startup_terraco_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 59,
+      "expression": "bg_cobrir(\"images/bg/startup_terraco_noite.png\")",
+      "file": "game/images/bg/startup_terraco_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 24,
+          "label": null,
+          "text": "{\"id\": \"terraco\", \"nome\": _(\"Terraço\"), \"lugar\": \"casarao\", \"sub\": _(\"terraço\"), \"bg\": \"startup_terraco_noite\","
+        },
+        {
+          "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+          "line": 10,
+          "label": "st_14_comemoracao",
+          "text": "scene bg startup_terraco_noite"
+        }
+      ]
+    },
+    {
+      "alias": "demo_day_auditorio",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 60,
+      "expression": "bg_cobrir(\"images/bg/demo_day_auditorio.png\")",
+      "file": "game/images/bg/demo_day_auditorio.png",
+      "references": [
+        {
+          "path": "game/data/cidade_aberta.rpy",
+          "line": 21,
+          "label": null,
+          "text": "\"bg\": \"demo_day_auditorio\", \"abre\": 2, \"acoes\": [\"oficina\"], \"icone\": \"estudando\"},"
+        },
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 30,
+          "label": null,
+          "text": "{\"id\": \"aceleradora\", \"nome\": _(\"Aceleradora Maré\"), \"lugar\": \"aceleradora\", \"sub\": _(\"auditório do galpão\"), \"bg\": \"demo_day_auditorio\","
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 134,
+          "label": null,
+          "text": "if bg == \"bg demo_day_auditorio\" and label.startswith(\"st_18\"):"
+        },
+        {
+          "path": "game/story/rota_startup/st_18_lancamento.rpy",
+          "line": 145,
+          "label": "st_18_lancamento",
+          "text": "scene bg demo_day_auditorio"
+        }
+      ]
+    },
+    {
+      "alias": "central_atendimento_manha",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 61,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/farol_central_dia.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/farol_central_dia.png",
+      "references": [
+        {
+          "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+          "line": 80,
+          "label": "co_04_preparacao",
+          "text": "scene bg central_atendimento_manha"
+        }
+      ]
+    },
+    {
+      "alias": "central_atendimento_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 62,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/farol_central_dia.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/farol_central_dia.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 28,
+          "label": null,
+          "text": "\"bg\": \"central_atendimento_tarde\", \"bg_noite\": \"central_atendimento_noite\","
+        },
+        {
+          "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+          "line": 201,
+          "label": "co_17_testes_seguranca",
+          "text": "scene bg central_atendimento_tarde"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 171,
+          "label": "co_18_implantacao_avaliacao",
+          "text": "scene bg central_atendimento_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "central_atendimento_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 63,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/farol_central_noite.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/farol_central_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 28,
+          "label": null,
+          "text": "\"bg\": \"central_atendimento_tarde\", \"bg_noite\": \"central_atendimento_noite\","
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 136,
+          "label": null,
+          "text": "if route == \"corporativo\" and bg in (\"bg central_atendimento_noite\", \"bg escritorio_interior_noite\"):"
+        }
+      ]
+    },
+    {
+      "alias": "startup_sala_vidro_dia",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 64,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/trocado_entrevista_dia.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/trocado_entrevista_dia.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 20,
+          "label": null,
+          "text": "{\"id\": \"sala_vidro\", \"nome\": _(\"Sala de vidro\"), \"lugar\": \"casarao\", \"sub\": _(\"2º andar · sala de vidro\"), \"bg\": \"startup_sala_vidro_dia\", \"bg_noite\": \"startup_sala_vidro_noite\","
+        }
+      ]
+    },
+    {
+      "alias": "startup_sala_vidro_noite",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 65,
+      "expression": "bg_cobrir(\"images/evolucao/interiores/trocado_entrevista_noite.png\", largura=1672, altura=941)",
+      "file": "game/images/evolucao/interiores/trocado_entrevista_noite.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_startup.rpy",
+          "line": 20,
+          "label": null,
+          "text": "{\"id\": \"sala_vidro\", \"nome\": _(\"Sala de vidro\"), \"lugar\": \"casarao\", \"sub\": _(\"2º andar · sala de vidro\"), \"bg\": \"startup_sala_vidro_dia\", \"bg_noite\": \"startup_sala_vidro_noite\","
+        }
+      ]
+    },
+    {
+      "alias": "sala_servidores",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 66,
+      "expression": "bg_cobrir(\"images/bg/sala_servidores.png\")",
+      "file": "game/images/bg/sala_servidores.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 43,
+          "label": null,
+          "text": "\"bg\": \"sala_servidores\","
+        },
+        {
+          "path": "game/data/intermissoes_saude.rpy",
+          "line": 32,
+          "label": null,
+          "text": "\"bg\": \"sala_servidores\", \"abre\": 6, \"acoes\": [], \"icone\": \"computador\"},"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+          "line": 124,
+          "label": "co_02_ciclo_legado",
+          "text": "scene bg sala_servidores"
+        },
+        {
+          "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+          "line": 34,
+          "label": "co_18_implantacao_avaliacao",
+          "text": "scene bg sala_servidores"
+        }
+      ]
+    },
+    {
+      "alias": "sala_arquivo_tarde",
+      "definition": "game/data/backgrounds.rpy",
+      "line": 67,
+      "expression": "bg_cobrir(\"images/bg/sala_arquivo_tarde.png\")",
+      "file": "game/images/bg/sala_arquivo_tarde.png",
+      "references": [
+        {
+          "path": "game/data/intermissoes_corporativo.rpy",
+          "line": 37,
+          "label": null,
+          "text": "\"bg\": \"sala_arquivo_tarde\","
+        },
+        {
+          "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+          "line": 96,
+          "label": "co_04_preparacao",
+          "text": "scene bg sala_arquivo_tarde"
+        }
+      ]
+    },
+    {
+      "alias": "campus_sala_dia",
+      "definition": "game/data/campus_rotina.rpy",
+      "line": 19,
+      "expression": "Transform(\"images/evolucao/campus/campus_mesa.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/campus/campus_mesa.png",
+      "references": [
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 13,
+          "label": null,
+          "text": "\"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 21,
+          "label": null,
+          "text": "\"sub\": _(\"térreo · mesa de criação e estudo\"), \"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        }
+      ]
+    },
+    {
+      "alias": "campus_sala_noite",
+      "definition": "game/data/campus_rotina.rpy",
+      "line": 20,
+      "expression": "Transform(\"images/evolucao/campus/campus_noite_mesa.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/campus/campus_noite_mesa.png",
+      "references": [
+        {
+          "path": "game/data/campus_rotina.rpy",
+          "line": 13,
+          "label": null,
+          "text": "\"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 21,
+          "label": null,
+          "text": "\"sub\": _(\"térreo · mesa de criação e estudo\"), \"bg\": \"campus_sala_dia\", \"bg_noite\": \"campus_sala_noite\","
+        },
+        {
+          "path": "game/scripts/mechanics/agenda_semanal.rpy",
+          "line": 153,
+          "label": "agenda_noite",
+          "text": "scene bg campus_sala_noite"
+        }
+      ]
+    },
+    {
+      "alias": "favor_academia_estudio",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 6,
+      "expression": "Transform(\"images/favores/bg/academia_estudio.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/academia_estudio.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 134,
+          "label": null,
+          "text": "\"favor_academia_estudio\": {\"nome\": _(\"Academia Passo Livre · estúdio do grupo\"), \"lugar\": \"academia\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 161,
+          "label": null,
+          "text": "\"favor_academia_recepcao\": \"favor_academia_recepcao_tarde\", \"favor_academia_estudio\": \"favor_academia_estudio\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 190,
+          "label": null,
+          "text": "\"academia\": {\"preparar\": \"favor_academia_recepcao\", \"retorno\": \"favor_academia_recepcao\", \"continuidade\": \"favor_academia_estudio\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 243,
+          "label": null,
+          "text": "\"favor_academia_recepcao\": [(\"favor_academia_estudio\", (780, 200, 300, 400), _(\"Estúdio do grupo\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 244,
+          "label": null,
+          "text": "\"favor_academia_estudio\": [(\"favor_academia_recepcao\", _FAV_ATALHO_A, _(\"Recepção\"))],"
+        }
+      ]
+    },
+    {
+      "alias": "favor_academia_recepcao_manha",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 7,
+      "expression": "Transform(\"images/favores/bg/academia_recepcao_manha.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/academia_recepcao_manha.png",
+      "references": []
+    },
+    {
+      "alias": "favor_academia_recepcao_tarde",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 8,
+      "expression": "Transform(\"images/favores/bg/academia_recepcao_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/academia_recepcao_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 161,
+          "label": null,
+          "text": "\"favor_academia_recepcao\": \"favor_academia_recepcao_tarde\", \"favor_academia_estudio\": \"favor_academia_estudio\","
+        }
+      ]
+    },
+    {
+      "alias": "favor_aterro_abrigo",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 9,
+      "expression": "Transform(\"images/favores/bg/aterro_abrigo.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/aterro_abrigo.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 155,
+          "label": null,
+          "text": "\"favor_aterro\": \"favor_aterro_abrigo\", \"favor_orla\": \"favor_orla_tarde\","
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 140,
+          "label": null,
+          "text": "if label.startswith(\"favor_historia_varal_chuva\") or \"favor_aterro_abrigo\" in bg:"
+        }
+      ]
+    },
+    {
+      "alias": "favor_cine_foyer",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 10,
+      "expression": "Transform(\"images/favores/bg/cine_foyer_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/cine_foyer_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 116,
+          "label": null,
+          "text": "\"favor_cine_foyer\": {\"nome\": _(\"Cineclube · foyer\"), \"lugar\": \"cineclube\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 157,
+          "label": null,
+          "text": "\"favor_mercado_salao\": \"favor_mercado_salao\", \"favor_cine_foyer\": \"favor_cine_foyer\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 183,
+          "label": null,
+          "text": "\"cineclube\": {\"preparar\": \"favor_cine_foyer\", \"evento\": \"favor_cine_sala\", \"retorno\": \"favor_cine_foyer\", \"continuidade\": \"favor_cine_cabine\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 245,
+          "label": null,
+          "text": "\"favor_cine_foyer\": [(\"favor_cine_sala\", (770, 230, 420, 370), _(\"Sala de projeção\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 246,
+          "label": null,
+          "text": "\"favor_cine_sala\": [(\"favor_cine_foyer\", _FAV_ATALHO_A, _(\"Foyer\")),"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 289,
+          "label": null,
+          "text": "\"favor_cine_foyer\": ["
+        }
+      ]
+    },
+    {
+      "alias": "favor_cine_sala_acesa",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 11,
+      "expression": "Transform(\"images/favores/bg/cine_sala_acesa.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/cine_sala_acesa.png",
+      "references": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 194,
+          "label": null,
+          "text": "return (\"favor_cine_sala_acesa\" if _favor_etapa_aberta(\"cineclube\", (\"evento\",), semana)"
+        }
+      ]
+    },
+    {
+      "alias": "favor_cine_sala_escura",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 12,
+      "expression": "Transform(\"images/favores/bg/cine_sala_escura.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/cine_sala_escura.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 158,
+          "label": null,
+          "text": "\"favor_cine_sala\": \"favor_cine_sala_escura\", \"favor_cine_cabine\": \"favor_cine_sala_escura\","
+        },
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 144,
+          "label": null,
+          "text": "if \"favor_cine_sala_escura\" in bg and cinema != \"roda\" and label.startswith(\"favor_historia_cineclube\") and stage == \"evento\":"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 195,
+          "label": null,
+          "text": "else \"favor_cine_sala_escura\")"
+        }
+      ]
+    },
+    {
+      "alias": "favor_galeria_balcao",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 13,
+      "expression": "Transform(\"images/favores/bg/galeria_balcao_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/galeria_balcao_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 124,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": {\"nome\": _(\"Galeria Estação · balcão da loja\"), \"lugar\": \"galeria\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 160,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": \"favor_galeria_balcao\", \"favor_galeria_bancada\": \"favor_galeria_bancada\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 189,
+          "label": null,
+          "text": "\"catalogo\": {\"preparar\": \"favor_galeria_balcao\", \"retorno\": \"favor_galeria_balcao\", \"continuidade\": \"favor_galeria_bancada\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 237,
+          "label": null,
+          "text": "\"favor_galeria_corredor\": [(\"favor_galeria_balcao\", _FAV_ATALHO_A, _(\"Balcão da loja de Sérgio\")),"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 240,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": [(\"favor_galeria_corredor\", _FAV_ATALHO_A, _(\"Corredor da galeria\")),"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 242,
+          "label": null,
+          "text": "\"favor_galeria_bancada\": [(\"favor_galeria_balcao\", _FAV_ATALHO_A, _(\"Balcão da loja\"))],"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 257,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": ["
+        }
+      ]
+    },
+    {
+      "alias": "favor_galeria_bancada",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 14,
+      "expression": "Transform(\"images/favores/bg/galeria_bancada.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/galeria_bancada.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 129,
+          "label": null,
+          "text": "\"favor_galeria_bancada\": {\"nome\": _(\"Galeria Estação · bancada de reparos\"), \"lugar\": \"galeria\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 160,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": \"favor_galeria_balcao\", \"favor_galeria_bancada\": \"favor_galeria_bancada\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 189,
+          "label": null,
+          "text": "\"catalogo\": {\"preparar\": \"favor_galeria_balcao\", \"retorno\": \"favor_galeria_balcao\", \"continuidade\": \"favor_galeria_bancada\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 241,
+          "label": null,
+          "text": "(\"favor_galeria_bancada\", _FAV_ATALHO_B, _(\"Bancada de reparos\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 242,
+          "label": null,
+          "text": "\"favor_galeria_bancada\": [(\"favor_galeria_balcao\", _FAV_ATALHO_A, _(\"Balcão da loja\"))],"
+        }
+      ]
+    },
+    {
+      "alias": "favor_galeria_corredor",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 15,
+      "expression": "Transform(\"images/favores/bg/galeria_corredor_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/galeria_corredor_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 122,
+          "label": null,
+          "text": "\"favor_galeria_corredor\": {\"nome\": _(\"Galeria Estação · corredor\"), \"lugar\": \"galeria\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 159,
+          "label": null,
+          "text": "\"favor_galeria_mesa\": \"favor_galeria_corredor\", \"favor_quarto\": \"quarto_manha\", \"favor_galeria_corredor\": \"favor_galeria_corredor\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 188,
+          "label": null,
+          "text": "\"portfolio\": {\"preparar\": \"favor_galeria_corredor\", \"retorno\": \"favor_galeria_corredor\", \"continuidade\": \"favor_galeria_mesa\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 237,
+          "label": null,
+          "text": "\"favor_galeria_corredor\": [(\"favor_galeria_balcao\", _FAV_ATALHO_A, _(\"Balcão da loja de Sérgio\")),"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 239,
+          "label": null,
+          "text": "\"favor_galeria_mesa\": [(\"favor_galeria_corredor\", _FAV_ATALHO_A, _(\"Corredor da galeria\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 240,
+          "label": null,
+          "text": "\"favor_galeria_balcao\": [(\"favor_galeria_corredor\", _FAV_ATALHO_A, _(\"Corredor da galeria\")),"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 244,
+          "label": null,
+          "text": "\"favor_galeria_corredor\": ["
+        }
+      ]
+    },
+    {
+      "alias": "favor_jardim_joice",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 16,
+      "expression": "Transform(\"images/favores/bg/jardim_joice.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/jardim_joice.png",
+      "references": [
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 28,
+          "label": null,
+          "text": "\"j1_seco\": {\"noite\": True, \"momento\": \"favor_jardim_joice\"},"
+        },
+        {
+          "path": "game/data/cgs.rpy",
+          "line": 29,
+          "label": null,
+          "text": "\"j1_chuva\": {\"noite\": True, \"momento\": \"favor_jardim_joice\"},"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 28,
+          "label": null,
+          "text": "\"label\": \"favor_jardim_joice\", \"variante\": \"\", \"jardim\": True}"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 665,
+          "label": null,
+          "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_chuva\""
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 667,
+          "label": null,
+          "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_noite\" if time_period() == \"noite\" else \"favor_jardim_joice\""
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 133,
+          "label": "favor_jardim_joice",
+          "text": "label favor_jardim_joice(etapa=\"conhecer\"):"
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 136,
+          "label": "favor_jardim_joice",
+          "text": "call favor_jardim_joice_cena(etapa) from _favor_jardim_joice_cena"
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 141,
+          "label": "favor_jardim_joice_cena",
+          "text": "label favor_jardim_joice_cena(etapa=\"conhecer\"):"
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 151,
+          "label": "favor_jardim_joice_cena",
+          "text": "$ cg_mostrar(\"j1_chuva\" if favor_bg_jardim() == \"favor_jardim_joice_chuva\" else \"j1_seco\")"
+        }
+      ]
+    },
+    {
+      "alias": "favor_mercado_atelie",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 17,
+      "expression": "Transform(\"images/favores/bg/mercado_atelie_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 112,
+          "label": null,
+          "text": "\"favor_mercado_atelie\": {\"nome\": _(\"Mercado das Oficinas · ateliê\"), \"lugar\": \"mercado\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 156,
+          "label": null,
+          "text": "\"favor_cafe_esquina\": \"empresa_cafe_tarde\", \"favor_mercado_atelie\": \"favor_mercado_atelie\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 179,
+          "label": null,
+          "text": "\"concurso_joice\": {\"preparar\": \"favor_mercado_atelie\", \"confirmar\": \"campus_sala\", \"evento\": \"favor_mercado_salao\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 180,
+          "label": null,
+          "text": "\"relato\": \"campus_sala\", \"retorno\": \"campus_sala\", \"continuidade\": \"favor_mercado_atelie\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 249,
+          "label": null,
+          "text": "\"favor_mercado_atelie\": [(\"favor_mercado_salao\", _FAV_ATALHO_A, _(\"Salão da mostra\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 250,
+          "label": null,
+          "text": "\"favor_mercado_salao\": [(\"favor_mercado_atelie\", _FAV_ATALHO_A, _(\"Ateliê\"))],"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 275,
+          "label": null,
+          "text": "\"favor_mercado_atelie\": ["
+        }
+      ]
+    },
+    {
+      "alias": "favor_mercado_salao",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 18,
+      "expression": "Transform(\"images/favores/bg/mercado_salao.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/mercado_salao.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 114,
+          "label": null,
+          "text": "\"favor_mercado_salao\": {\"nome\": _(\"Mercado das Oficinas · salão da mostra\"), \"lugar\": \"mercado\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 157,
+          "label": null,
+          "text": "\"favor_mercado_salao\": \"favor_mercado_salao\", \"favor_cine_foyer\": \"favor_cine_foyer\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 179,
+          "label": null,
+          "text": "\"concurso_joice\": {\"preparar\": \"favor_mercado_atelie\", \"confirmar\": \"campus_sala\", \"evento\": \"favor_mercado_salao\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 249,
+          "label": null,
+          "text": "\"favor_mercado_atelie\": [(\"favor_mercado_salao\", _FAV_ATALHO_A, _(\"Salão da mostra\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 250,
+          "label": null,
+          "text": "\"favor_mercado_salao\": [(\"favor_mercado_atelie\", _FAV_ATALHO_A, _(\"Ateliê\"))],"
+        }
+      ]
+    },
+    {
+      "alias": "favor_orla_manha",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 19,
+      "expression": "Transform(\"images/favores/bg/orla_manha.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/orla_manha.png",
+      "references": []
+    },
+    {
+      "alias": "favor_orla_tarde",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 20,
+      "expression": "Transform(\"images/favores/bg/orla_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/orla_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 155,
+          "label": null,
+          "text": "\"favor_aterro\": \"favor_aterro_abrigo\", \"favor_orla\": \"favor_orla_tarde\","
+        }
+      ]
+    },
+    {
+      "alias": "favor_pontes_entrada",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 21,
+      "expression": "Transform(\"images/favores/bg/pontes_exterior.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/pontes_exterior.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 136,
+          "label": null,
+          "text": "\"favor_pontes_entrada\": {\"nome\": _(\"Centro Pontes · entrada\"), \"lugar\": \"pontes\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 162,
+          "label": null,
+          "text": "\"favor_pontes_entrada\": \"favor_pontes_entrada\", \"favor_pontes_sala\": \"favor_pontes_sala_plantao\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 192,
+          "label": null,
+          "text": "\"animais\": {\"preparar\": \"favor_pontes_sala\", \"retorno\": \"favor_pontes_sala\", \"continuidade\": \"favor_pontes_entrada\"},"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 251,
+          "label": null,
+          "text": "\"favor_pontes_entrada\": [(\"favor_pontes_sala\", (560, 430, 240, 170), _(\"Sala comunitária\"))],"
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 252,
+          "label": null,
+          "text": "\"favor_pontes_sala\": [(\"favor_pontes_entrada\", _FAV_ATALHO_A, _(\"Entrada e rua\")),"
+        }
+      ]
+    },
+    {
+      "alias": "favor_pontes_sala_fazer",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 22,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_fazer.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/pontes_sala_fazer.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 163,
+          "label": null,
+          "text": "\"favor_pontes_fazer\": \"favor_pontes_sala_fazer\","
+        }
+      ]
+    },
+    {
+      "alias": "favor_pontes_sala_janela",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 23,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_manha.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/pontes_sala_manha.png",
+      "references": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 191,
+          "label": null,
+          "text": "return (\"favor_pontes_sala_janela\" if _favor_etapa_aberta(\"voluntariado\", (\"preparar\", \"retorno\"), semana)"
+        }
+      ]
+    },
+    {
+      "alias": "favor_pontes_sala_plantao",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 24,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/pontes_sala_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 162,
+          "label": null,
+          "text": "\"favor_pontes_entrada\": \"favor_pontes_entrada\", \"favor_pontes_sala\": \"favor_pontes_sala_plantao\","
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 192,
+          "label": null,
+          "text": "else \"favor_pontes_sala_plantao\")"
+        }
+      ]
+    },
+    {
+      "alias": "favor_praca_feira",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 25,
+      "expression": "Transform(\"images/favores/bg/praca_feira.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/praca_feira.png",
+      "references": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 189,
+          "label": null,
+          "text": "return \"favor_praca_feira\" if semana in (7, 8) else \"favor_praca_tarde\""
+        }
+      ]
+    },
+    {
+      "alias": "favor_praca_manha",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 26,
+      "expression": "Transform(\"images/favores/bg/praca_manha.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/praca_manha.png",
+      "references": []
+    },
+    {
+      "alias": "favor_praca_tarde",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 27,
+      "expression": "Transform(\"images/favores/bg/praca_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/praca_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 148,
+          "label": null,
+          "text": "{\"id\": pid, \"nome\": s[\"nome\"], \"lugar\": s[\"lugar\"], \"sub\": s[\"sub\"], \"bg\": \"favor_praca_tarde\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 154,
+          "label": null,
+          "text": "\"favor_praca\": \"favor_praca_tarde\", \"favor_republica_cozinha\": \"favor_republica_cozinha\","
+        },
+        {
+          "path": "game/data/joice.rpy",
+          "line": 30,
+          "label": null,
+          "text": "\"sub\": _(\"praça das palmeiras · caminhada curta\"), \"bg\": \"favor_praca_tarde\","
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 189,
+          "label": null,
+          "text": "return \"favor_praca_feira\" if semana in (7, 8) else \"favor_praca_tarde\""
+        }
+      ]
+    },
+    {
+      "alias": "favor_republica_cozinha",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 28,
+      "expression": "Transform(\"images/favores/bg/republica_cozinha_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "references": [
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 104,
+          "label": null,
+          "text": "\"favor_republica_cozinha\": {\"nome\": _(\"República · cozinha coletiva\"), \"lugar\": \"republica\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 154,
+          "label": null,
+          "text": "\"favor_praca\": \"favor_praca_tarde\", \"favor_republica_cozinha\": \"favor_republica_cozinha\","
+        },
+        {
+          "path": "game/data/favores_mundo.rpy",
+          "line": 182,
+          "label": null,
+          "text": "\"jantar\": {\"preparar\": \"favor_republica_cozinha\", \"retorno\": \"favor_republica_cozinha\", \"continuidade\": \"favor_republica_cozinha\"},"
+        },
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 316,
+          "label": null,
+          "text": "\"favor_republica_cozinha\": ["
+        }
+      ]
+    },
+    {
+      "alias": "favor_republica_porta",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 29,
+      "expression": "Transform(\"images/favores/bg/republica_porta.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/favores/bg/republica_porta.png",
+      "references": []
+    },
+    {
+      "alias": "favor_jardim_joice_chuva",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 38,
+      "expression": "Transform(\"images/favores/bg/jardim_joice.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#c4d2dc\") * SaturationMatrix(0.7) * BrightnessMatrix(-0.1))",
+      "file": "game/images/favores/bg/jardim_joice.png",
+      "references": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 665,
+          "label": null,
+          "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_chuva\""
+        },
+        {
+          "path": "game/story/favores/09_foto_joice.rpy",
+          "line": 151,
+          "label": "favor_jardim_joice_cena",
+          "text": "$ cg_mostrar(\"j1_chuva\" if favor_bg_jardim() == \"favor_jardim_joice_chuva\" else \"j1_seco\")"
+        }
+      ]
+    },
+    {
+      "alias": "favor_academia_estudio_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 52,
+      "expression": "Transform(\"images/favores/bg/academia_estudio.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/academia_estudio.png",
+      "references": []
+    },
+    {
+      "alias": "favor_academia_recepcao_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 53,
+      "expression": "Transform(\"images/favores/bg/academia_recepcao_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/academia_recepcao_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_aterro_abrigo_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 54,
+      "expression": "Transform(\"images/favores/bg/aterro_abrigo.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/aterro_abrigo.png",
+      "references": []
+    },
+    {
+      "alias": "favor_cine_foyer_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 55,
+      "expression": "Transform(\"images/favores/bg/cine_foyer_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/cine_foyer_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_cine_sala_acesa_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 56,
+      "expression": "Transform(\"images/favores/bg/cine_sala_acesa.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/cine_sala_acesa.png",
+      "references": []
+    },
+    {
+      "alias": "favor_cine_sala_escura_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 57,
+      "expression": "Transform(\"images/favores/bg/cine_sala_escura.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/cine_sala_escura.png",
+      "references": []
+    },
+    {
+      "alias": "favor_galeria_balcao_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 58,
+      "expression": "Transform(\"images/favores/bg/galeria_balcao_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/galeria_balcao_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_galeria_bancada_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 59,
+      "expression": "Transform(\"images/favores/bg/galeria_bancada.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/galeria_bancada.png",
+      "references": []
+    },
+    {
+      "alias": "favor_galeria_corredor_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 60,
+      "expression": "Transform(\"images/favores/bg/galeria_corredor_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/galeria_corredor_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_jardim_joice_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 61,
+      "expression": "Transform(\"images/favores/bg/jardim_joice.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/jardim_joice.png",
+      "references": [
+        {
+          "path": "game/logic/favores_mundo.rpy",
+          "line": 667,
+          "label": null,
+          "text": "FAVORES_DIAG.bg = \"favor_jardim_joice_noite\" if time_period() == \"noite\" else \"favor_jardim_joice\""
+        }
+      ]
+    },
+    {
+      "alias": "favor_mercado_atelie_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 62,
+      "expression": "Transform(\"images/favores/bg/mercado_atelie_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_mercado_salao_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 63,
+      "expression": "Transform(\"images/favores/bg/mercado_salao.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/mercado_salao.png",
+      "references": []
+    },
+    {
+      "alias": "favor_orla_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 64,
+      "expression": "Transform(\"images/favores/bg/orla_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/orla_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_pontes_entrada_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 65,
+      "expression": "Transform(\"images/favores/bg/pontes_exterior.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/pontes_exterior.png",
+      "references": []
+    },
+    {
+      "alias": "favor_pontes_sala_fazer_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 66,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_fazer.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/pontes_sala_fazer.png",
+      "references": []
+    },
+    {
+      "alias": "favor_pontes_sala_janela_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 67,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_manha.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/pontes_sala_manha.png",
+      "references": []
+    },
+    {
+      "alias": "favor_pontes_sala_plantao_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 68,
+      "expression": "Transform(\"images/favores/bg/pontes_sala_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/pontes_sala_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_praca_feira_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 69,
+      "expression": "Transform(\"images/favores/bg/praca_feira.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/praca_feira.png",
+      "references": []
+    },
+    {
+      "alias": "favor_praca_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 70,
+      "expression": "Transform(\"images/favores/bg/praca_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/praca_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_republica_cozinha_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 71,
+      "expression": "Transform(\"images/favores/bg/republica_cozinha_tarde.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "references": []
+    },
+    {
+      "alias": "favor_republica_porta_noite",
+      "definition": "game/data/favores_mundo.rpy",
+      "line": 72,
+      "expression": "Transform(\"images/favores/bg/republica_porta.png\", xysize=(1920, 1080), fit=\"cover\", matrixcolor=TintMatrix(\"#aab8ff\") * BrightnessMatrix(-0.12))",
+      "file": "game/images/favores/bg/republica_porta.png",
+      "references": []
+    },
+    {
+      "alias": "joice_casa_dia",
+      "definition": "game/data/joice.rpy",
+      "line": 80,
+      "expression": "Transform(\"images/evolucao/joice/casa_dia.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/joice/casa_dia.png",
+      "references": []
+    },
+    {
+      "alias": "joice_casa_tarde",
+      "definition": "game/data/joice.rpy",
+      "line": 81,
+      "expression": "Transform(\"images/evolucao/joice/casa_tarde.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/joice/casa_tarde.png",
+      "references": [
+        {
+          "path": "game/data/joice.rpy",
+          "line": 27,
+          "label": null,
+          "text": "\"sub\": _(\"sala de estudo e criação · visita com convite\"), \"bg\": \"joice_casa_tarde\","
+        }
+      ]
+    },
+    {
+      "alias": "joice_casa_noite",
+      "definition": "game/data/joice.rpy",
+      "line": 82,
+      "expression": "Transform(\"images/evolucao/joice/casa_noite.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/joice/casa_noite.png",
+      "references": []
+    },
+    {
+      "alias": "joice_casa_chuva",
+      "definition": "game/data/joice.rpy",
+      "line": 83,
+      "expression": "Transform(\"images/evolucao/joice/casa_chuva.png\", xysize=(1920, 1080), fit=\"cover\")",
+      "file": "game/images/evolucao/joice/casa_chuva.png",
+      "references": [
+        {
+          "path": "game/logic/audio_local.rpy",
+          "line": 147,
+          "label": null,
+          "text": "if bg == \"bg joice_casa_chuva\":"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "game/images/bg/central_atendimento_manha.png",
+      "exists": true,
+      "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
+      "bytes": 2482822,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/central_atendimento_tarde.png",
+      "exists": true,
+      "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
+      "bytes": 2299086,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/cozinha_noite.png",
+      "exists": true,
+      "sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+      "bytes": 2066076,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "cozinha_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/demo_day_auditorio.png",
+      "exists": true,
+      "sha256": "d612e9ab8bc28f882ce4d9e067127aad8066e7661afac8622f45ecc2e56adcea",
+      "bytes": 2273045,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "demo_day_auditorio"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_manha.png",
+      "exists": true,
+      "sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3",
+      "bytes": 2161879,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "empresa_cafe_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_tarde.png",
+      "exists": true,
+      "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556",
+      "bytes": 2294071,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "empresa_cafe_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_manha.png",
+      "exists": true,
+      "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
+      "bytes": 2923837,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "empresa_exterior_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_noite.png",
+      "exists": true,
+      "sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614",
+      "bytes": 2609639,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "empresa_exterior_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_festa.png",
+      "exists": true,
+      "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
+      "bytes": 2949290,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "exists": true,
+      "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+      "bytes": 2377375,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "escritorio_interior_festa"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_manha.png",
+      "exists": true,
+      "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+      "bytes": 2359498,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "escritorio_interior_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_noite.png",
+      "exists": true,
+      "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d",
+      "bytes": 1898440,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "escritorio_interior_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde.png",
+      "exists": true,
+      "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+      "bytes": 2271103,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "escritorio_interior_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_vazio.png",
+      "exists": true,
+      "sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf",
+      "bytes": 2161790,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "escritorio_interior_vazio"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/escritorio_medica.png",
+      "exists": true,
+      "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
+      "bytes": 2646907,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/fachada_instituto_tarde.png",
+      "exists": true,
+      "sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b",
+      "bytes": 2732133,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "fachada_instituto_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/quarto_manha.png",
+      "exists": true,
+      "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
+      "bytes": 2318925,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/quarto_noite.png",
+      "exists": true,
+      "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
+      "bytes": 2088522,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/refeitorio_tarde.png",
+      "exists": true,
+      "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b",
+      "bytes": 2374166,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "refeitorio_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/sala_arquivo_tarde.png",
+      "exists": true,
+      "sha256": "651365c8a60dacc7e74cab26594e20cd125e5660a2319a00e2a72801841e8a47",
+      "bytes": 2452551,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "sala_arquivo_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_manha.png",
+      "exists": true,
+      "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
+      "bytes": 2536997,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "sala_reunioes_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_tarde.png",
+      "exists": true,
+      "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
+      "bytes": 2359459,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "sala_reunioes_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/sala_servidores.png",
+      "exists": true,
+      "sha256": "5ea60f07394358ce2b71f77317228cf8218e9c8d4244aad84b2b37d8af9d55ed",
+      "bytes": 2990695,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "sala_servidores"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_manha.png",
+      "exists": true,
+      "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c",
+      "bytes": 2632088,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "startup_coworking_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_noite.png",
+      "exists": true,
+      "sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8",
+      "bytes": 2390319,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "startup_coworking_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/startup_coworking_tarde.png",
+      "exists": true,
+      "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+      "bytes": 2597221,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "startup_coworking_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/startup_terraco_noite.png",
+      "exists": true,
+      "sha256": "7938c9321537fcd5b9edddc20e7f4810af29e1e74df1de1f0cfeb9d4e3b13cce",
+      "bytes": 2631779,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "startup_terraco_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/tela_conquistas.png",
+      "exists": true,
+      "sha256": "d06451cb2aa6520dff2f9c6c4d31a4deebb7104bf365147c3b702f9d0a450302",
+      "bytes": 2635675,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "tela_conquistas",
+        "creditos"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/transicao_calcada.png",
+      "exists": true,
+      "sha256": "e5205f5f9d9d23eeb457db9dc37061e7890702381c4ebc4b5e58dc45d2eedeaa",
+      "bytes": 3029736,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transicao_campus.png",
+      "exists": true,
+      "sha256": "9754346fc89d5c3da94af417552fcdd0a30b86d20541e225a2d014624900de71",
+      "bytes": 2981341,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transicao_elevador.png",
+      "exists": true,
+      "sha256": "9db96a467cc5adeb5a4178b339815797a81b463fa9fb37e1a30bf58d617a79d7",
+      "bytes": 2465125,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transicao_escada.png",
+      "exists": true,
+      "sha256": "b833e103e4866ef26b610a86b0699d70e765a8736efe2c1ecd7a860d876ea442",
+      "bytes": 2562001,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transicao_metro.png",
+      "exists": true,
+      "sha256": "fdcf2026a9d50d3ef3f6f0836f61ebbce0138c4cbbaca080c0fddaf24b961193",
+      "bytes": 2404555,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transicao_onibus.png",
+      "exists": true,
+      "sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8",
+      "bytes": 2470825,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_transicoes",
+      "role": "fundo_transicao_dinamica"
+    },
+    {
+      "path": "game/images/bg/transito_dia.png",
+      "exists": true,
+      "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
+      "bytes": 3221888,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "sem referencia .rpy encontrada; verificar autodefinicao/legado, nao remover automaticamente",
+      "role": "sem_referencia_estatica_encontrada"
+    },
+    {
+      "path": "game/images/bg/transito_manha.png",
+      "exists": true,
+      "sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22",
+      "bytes": 2718406,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "transito_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/transito_noite.png",
+      "exists": true,
+      "sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a",
+      "bytes": 2717356,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "transito_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/bg/transito_tarde.png",
+      "exists": true,
+      "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec",
+      "bytes": 2709522,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "transito_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/campus/campus_mesa.png",
+      "exists": true,
+      "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25",
+      "bytes": 2441541,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "campus_sala_dia"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/campus/campus_noite_mesa.png",
+      "exists": true,
+      "sha256": "ff16b1b15e89b0ba302ecdab29881e1a3006e36bfc455a0323daa10bbc88e10f",
+      "bytes": 2198861,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "campus_sala_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_dia.png",
+      "exists": true,
+      "sha256": "2a6c9a67b0b4e94eda4d3089a028a3788d6bcc9b21bd5891422106c0c73dde1e",
+      "bytes": 2489318,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "central_atendimento_manha",
+        "central_atendimento_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_central_noite.png",
+      "exists": true,
+      "sha256": "12e4d7964efb3a15aec096dde2b377790c3b951af42f881ef0a36c1417f49f3b",
+      "bytes": 2286853,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "central_atendimento_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/farol_terminal.png",
+      "exists": true,
+      "sha256": "7cdbd211847dd22ca2524068a6c0feb8686615d97ebad132db83dabf17f5ce61",
+      "bytes": 1318394,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [],
+      "direct_references": [
+        {
+          "path": "game/scripts/mechanics/interiores_integracao.rpy",
+          "line": 5,
+          "label": null,
+          "text": "\"farol_atendimento\": {\"arquivo\": \"images/evolucao/interiores/farol_terminal.png\", \"recorte\": (178, 169, 1145, 712), \"tamanho\": (160, 100), \"pos\": (80, 695)},"
+        }
+      ],
+      "status": "referencia literal fora de alias",
+      "role": "objeto_camada_nao_fundo"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_consultorio_dia.png",
+      "exists": true,
+      "sha256": "6b7ad2081c28f9728c77963541c195e82fafe8cbd2301e0ece7bd786e9c6e425",
+      "bytes": 2590763,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "escritorio_medica"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_consultorio_noite.png",
+      "exists": true,
+      "sha256": "226457c86d1d33f6a595d1373cdd3343223b7146a65345957069354564893c80",
+      "bytes": 2310943,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "saude_consultorio_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/saude_prancheta.png",
+      "exists": true,
+      "sha256": "0ace0ddaaceefd9e02ea432bfc418756d0256f7b66db24e2a64793caba6364a2",
+      "bytes": 1453546,
+      "native_size": [
+        2172,
+        724
+      ],
+      "aliases": [],
+      "direct_references": [
+        {
+          "path": "game/data/interiores_exploracao.rpy",
+          "line": 60,
+          "label": null,
+          "text": "\"mural\": {\"arquivo\": \"images/evolucao/interiores/saude_prancheta.png\", \"recorte\": (140, 55, 1885, 625), \"tamanho\": (200, 65)},"
+        },
+        {
+          "path": "game/scripts/mechanics/interiores_integracao.rpy",
+          "line": 3,
+          "label": null,
+          "text": "\"saude_ficha\": {\"arquivo\": \"images/evolucao/interiores/saude_prancheta.png\", \"recorte\": (140, 55, 1885, 625), \"tamanho\": (260, 86), \"pos\": (490, 746)},"
+        }
+      ],
+      "status": "referencia literal fora de alias",
+      "role": "objeto_camada_nao_fundo"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_entrevista_dia.png",
+      "exists": true,
+      "sha256": "adbd5e6d5e7e6a93f9b7e8c63a608fbdf2ab31794834ade2baa1a1989349914c",
+      "bytes": 2592133,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "startup_sala_vidro_dia"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_entrevista_noite.png",
+      "exists": true,
+      "sha256": "506801a9642d6231f5140e82fa84bec3da2495b92762005bef33eb88a748fce8",
+      "bytes": 2148760,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "startup_sala_vidro_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/interiores/trocado_pasta_recibo.png",
+      "exists": true,
+      "sha256": "efcdd86d2900c874f7814f234923af6ad7fb26ecaf07782e049ba30257e81fc7",
+      "bytes": 1480239,
+      "native_size": [
+        2172,
+        724
+      ],
+      "aliases": [],
+      "direct_references": [
+        {
+          "path": "game/scripts/mechanics/interiores_integracao.rpy",
+          "line": 4,
+          "label": null,
+          "text": "\"trocado_roteiro\": {\"arquivo\": \"images/evolucao/interiores/trocado_pasta_recibo.png\", \"recorte\": (105, 133, 1940, 505), \"tamanho\": (240, 63), \"pos\": (460, 680)},"
+        }
+      ],
+      "status": "referencia literal fora de alias",
+      "role": "objeto_camada_nao_fundo"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_chuva.png",
+      "exists": true,
+      "sha256": "0bdcdb9727151e9eb574930778e7aefefad6d82c9423dcfb8d7603ab062b3481",
+      "bytes": 2280553,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "joice_casa_chuva"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_dia.png",
+      "exists": true,
+      "sha256": "1e7626d5ccbbfa79fbc8956f162805089662832ddeb67e38cf6cd5ac5ca45280",
+      "bytes": 2430105,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "joice_casa_dia"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_noite.png",
+      "exists": true,
+      "sha256": "31f558b82e7181561c432de8eb047cbfd8f3461d3d71c6a7eb57e9beaf34b27f",
+      "bytes": 2198191,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "joice_casa_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/joice/casa_tarde.png",
+      "exists": true,
+      "sha256": "8a9a57990f8a132a9829828c424801d0664fa5dc0379ca1d9c0197e18215e60d",
+      "bytes": 2233934,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "joice_casa_tarde"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "exists": true,
+      "sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+      "bytes": 2410047,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "quarto_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "exists": true,
+      "sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+      "bytes": 2042978,
+      "native_size": [
+        1672,
+        941
+      ],
+      "aliases": [
+        "quarto_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/academia_estudio.png",
+      "exists": true,
+      "sha256": "593d7aeb616c1aa46d19c4f1f69a82350b7aa67d02d7cc75e8a62b266d44c6ef",
+      "bytes": 2435005,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_academia_estudio",
+        "favor_academia_estudio_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/academia_recepcao_manha.png",
+      "exists": true,
+      "sha256": "6a9fbeda832beb407892e6cd95b5f6ca46351f8ea13b047d6769806cd289bd22",
+      "bytes": 2589917,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_academia_recepcao_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/academia_recepcao_tarde.png",
+      "exists": true,
+      "sha256": "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2",
+      "bytes": 2701220,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_academia_recepcao_tarde",
+        "favor_academia_recepcao_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/aterro_abrigo.png",
+      "exists": true,
+      "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+      "bytes": 2851170,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_aterro_abrigo",
+        "favor_aterro_abrigo_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/cine_foyer_tarde.png",
+      "exists": true,
+      "sha256": "e74c7542d143c33c15f463808b43c2764745634911ff8be718df55e62d5b4ca1",
+      "bytes": 2662700,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_cine_foyer",
+        "favor_cine_foyer_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_acesa.png",
+      "exists": true,
+      "sha256": "920c235dea3efcdd2ba1ea98e9b8a423310d0ca4f3019794a4e57ec8926881a0",
+      "bytes": 2208976,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_cine_sala_acesa",
+        "favor_cine_sala_acesa_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/cine_sala_escura.png",
+      "exists": true,
+      "sha256": "cbc0dde6e5e636e7863e0d91c35a76b9c636e5612adeafd3f32731bcd509b9f6",
+      "bytes": 1934816,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_cine_sala_escura",
+        "favor_cine_sala_escura_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_balcao_tarde.png",
+      "exists": true,
+      "sha256": "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299",
+      "bytes": 2797810,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_galeria_balcao",
+        "favor_galeria_balcao_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_bancada.png",
+      "exists": true,
+      "sha256": "8d2f4be5a73eb3a652abd162a360952533fa52a97ba0bed08c7f552320b1da0b",
+      "bytes": 2832659,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_galeria_bancada",
+        "favor_galeria_bancada_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/galeria_corredor_tarde.png",
+      "exists": true,
+      "sha256": "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9",
+      "bytes": 3240232,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_galeria_corredor",
+        "favor_galeria_corredor_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/jardim_joice.png",
+      "exists": true,
+      "sha256": "01d2c24456d6f54ffa7e161e8b7bb49abc4d86710e70ef8e1fec08a9224dc2e4",
+      "bytes": 2927968,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_jardim_joice",
+        "favor_jardim_joice_chuva",
+        "favor_jardim_joice_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_atelie_tarde.png",
+      "exists": true,
+      "sha256": "681b8241f49f56cc64e9d3134f694599e74df9030fd2a79666413d73ef35f164",
+      "bytes": 2715979,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_mercado_atelie",
+        "favor_mercado_atelie_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/mercado_salao.png",
+      "exists": true,
+      "sha256": "0820a9c75e9dc7b6ce93ada686a96c0cb0a82b38e2c552255b39145cc0f0ca25",
+      "bytes": 2566725,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_mercado_salao",
+        "favor_mercado_salao_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/orla_manha.png",
+      "exists": true,
+      "sha256": "ac70e2a84a30bad1e792c8a86157d373b6745b89fd0b19bf703e39f8b4887eb8",
+      "bytes": 2991801,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_orla_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/orla_tarde.png",
+      "exists": true,
+      "sha256": "c6edbf003ab0d19a60e8453ba7506a73829533a39779b3f055aa0cdae3c6cdfd",
+      "bytes": 3320732,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_orla_tarde",
+        "favor_orla_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_exterior.png",
+      "exists": true,
+      "sha256": "d8b5392cfc9c216c9354ee2ead81ade23985afe52196d28e720290e8247a9d50",
+      "bytes": 3120389,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_pontes_entrada",
+        "favor_pontes_entrada_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_fazer.png",
+      "exists": true,
+      "sha256": "ab69a0d443b52d33a1d9c2d8d88b921155ec93503812b743a66d90f16b83ea52",
+      "bytes": 2731754,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_pontes_sala_fazer",
+        "favor_pontes_sala_fazer_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_manha.png",
+      "exists": true,
+      "sha256": "bb4f5af1d03fdd2b204ff59b384d4e6c5e82d96fe34d881100929c9c3a19b7b6",
+      "bytes": 2916160,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_pontes_sala_janela",
+        "favor_pontes_sala_janela_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/pontes_sala_tarde.png",
+      "exists": true,
+      "sha256": "f9b666fd89c98ca2ed163d442a54eba11a4c9597c47be1081c5d08d39b216421",
+      "bytes": 2728028,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_pontes_sala_plantao",
+        "favor_pontes_sala_plantao_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/praca_feira.png",
+      "exists": true,
+      "sha256": "495f56766d7b29964dd150d6bb32f77f5104df514f832c6b3f8cc04003f79fec",
+      "bytes": 2943368,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_praca_feira",
+        "favor_praca_feira_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/praca_manha.png",
+      "exists": true,
+      "sha256": "d88efca4daea844a62e571a5800f2f68113c738f1edc06b5f2cfc9ad99e5e7a1",
+      "bytes": 3093777,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_praca_manha"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/praca_tarde.png",
+      "exists": true,
+      "sha256": "a036c09f84c00233f95d590a23f661e9d5dc41d77db9a6ad3f8b3035ee9b9dea",
+      "bytes": 3224471,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_praca_tarde",
+        "favor_praca_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/republica_cozinha_tarde.png",
+      "exists": true,
+      "sha256": "7ed6a3837acf5178615c4c0693c9ab18a1605d9de1d8b489b45c9d01c5366140",
+      "bytes": 2323443,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_republica_cozinha",
+        "favor_republica_cozinha_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/favores/bg/republica_porta.png",
+      "exists": true,
+      "sha256": "4cb18579ac058d85257e9f05fe0311629b06d2a025b1962c9f0617cc9b80b9e0",
+      "bytes": 2409550,
+      "native_size": [
+        1536,
+        1024
+      ],
+      "aliases": [
+        "favor_republica_porta",
+        "favor_republica_porta_noite"
+      ],
+      "direct_references": [],
+      "status": "declarado; usos estaticos/dinamicos em aliases",
+      "role": "base_de_alias_bg"
+    },
+    {
+      "path": "game/images/mapa/lugares/academia.png",
+      "exists": true,
+      "sha256": "5e32dcc91b6713ec57d1119abcf27253bfcf897679417dfd94b751bf5829d00f",
+      "bytes": 2230069,
+      "native_size": [
+        1139,
+        1381
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/aceleradora.png",
+      "exists": true,
+      "sha256": "d2048dfe64b909c5a331de806056bcca00ca058543f0c8fcc38a8e485e3faa3a",
+      "bytes": 129330,
+      "native_size": [
+        320,
+        198
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/aterro.png",
+      "exists": true,
+      "sha256": "1816f304582b91ff814ea1dd1be4b2616ea2c8bb4c5ab7a28ce550c18df4617d",
+      "bytes": 86659,
+      "native_size": [
+        300,
+        133
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/bandejao.png",
+      "exists": true,
+      "sha256": "51e9744fbcc5e1160978f76a7a8d6895c4dd883df75fa0c1eea1d788d73f11e5",
+      "bytes": 100198,
+      "native_size": [
+        290,
+        160
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/cafe_esquina.png",
+      "exists": true,
+      "sha256": "594ce0969627da85c21bd8c56ba2a9afaa735428d4cecfe0896afbf34647cdb9",
+      "bytes": 44204,
+      "native_size": [
+        170,
+        121
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/casa_joice.png",
+      "exists": true,
+      "sha256": "d155277dfba826f503665738f1067f6d442540a9d4ae33218e03aa7eb810ce37",
+      "bytes": 1293149,
+      "native_size": [
+        1254,
+        1254
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/casarao.png",
+      "exists": true,
+      "sha256": "5d64d091425e94e819d86aeb051634dca9ca277383554754efc7cb25f0627473",
+      "bytes": 172518,
+      "native_size": [
+        330,
+        269
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/cineclube.png",
+      "exists": true,
+      "sha256": "964e4a2e8092d0313b10d06a011d9835f0c698cc9ec8c19f3f7936b7544dc2bd",
+      "bytes": 2255042,
+      "native_size": [
+        1379,
+        1141
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/galeria.png",
+      "exists": true,
+      "sha256": "5bc57ee5b86779661a95e10045eb07246bbe8d83317aff046b7ca2b3f6d1f762",
+      "bytes": 2528897,
+      "native_size": [
+        1411,
+        1115
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/instituto.png",
+      "exists": true,
+      "sha256": "df7e1856772198db08ac1f32e7f75435f6c0f947d158ea875ce47b1ce2695e1f",
+      "bytes": 122443,
+      "native_size": [
+        310,
+        200
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/mercado.png",
+      "exists": true,
+      "sha256": "8830867b88d841ca98fa6aa5d0025c42d53844ce8473b66830804ebd0ea343d5",
+      "bytes": 2413422,
+      "native_size": [
+        1679,
+        937
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/orla.png",
+      "exists": true,
+      "sha256": "88195a6b28160dfa32f3288a1a288b0ddf44ee0ff80ec1e7118c62fc47e1c476",
+      "bytes": 102551,
+      "native_size": [
+        280,
+        186
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/pontes.png",
+      "exists": true,
+      "sha256": "a9b3c85b90e552d38ebc648b08d62794ef006e58f4f59c26136128b440762025",
+      "bytes": 2486809,
+      "native_size": [
+        1402,
+        1122
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/praca_campus.png",
+      "exists": true,
+      "sha256": "ff19ae4876b9170d21acf23c149c32c0b364e371c3e83c9d3a5ce9e17e5a9905",
+      "bytes": 96636,
+      "native_size": [
+        250,
+        172
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/predio_projeto.png",
+      "exists": true,
+      "sha256": "dd1edbfbf370f674fdd95de2b4fc838ae8b990d146e8528a0769ae6365ecb5f6",
+      "bytes": 132874,
+      "native_size": [
+        330,
+        216
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/republica.png",
+      "exists": true,
+      "sha256": "44f615f94e8eda31174fc4745cbb04be2f54df79a766524a8202a368ec82cc84",
+      "bytes": 114149,
+      "native_size": [
+        220,
+        256
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/subestacao.png",
+      "exists": true,
+      "sha256": "f97abcddd3091e32a8af7ec8813a76167b39e822798fc21179305b2db65eb3e4",
+      "bytes": 99334,
+      "native_size": [
+        260,
+        179
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    },
+    {
+      "path": "game/images/mapa/lugares/torre_vertice.png",
+      "exists": true,
+      "sha256": "cbb42426eac90233d5af4a79f346c25219a011d37cdd3ecf05d16ea86ce0e409",
+      "bytes": 171449,
+      "native_size": [
+        270,
+        420
+      ],
+      "aliases": [],
+      "direct_references": [],
+      "status": "carregamento dinamico MAPA_CIDADE pasta_lugares",
+      "role": "sprite_lugar_mapa"
+    }
+  ],
+  "sharing_proofs": [
+    {
+      "id": "mesa_saude_e_baia_compasso",
+      "path": "game/images/bg/escritorio_interior_tarde.png",
+      "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+      "contexts": [
+        "saude/mesa/predio_projeto",
+        "corporativo/baia/torre_vertice"
+      ],
+      "evidence": [
+        "game/data/intermissoes_saude.rpy:20-21",
+        "game/data/intermissoes_corporativo.rpy:24-26",
+        "game/data/backgrounds.rpy:52"
+      ]
+    },
+    {
+      "id": "fachada_narrativa_compartilhada",
+      "path": "game/images/bg/empresa_exterior_manha.png",
+      "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
+      "contexts": [
+        "scene_2_escritorio",
+        "co_01_chegada"
+      ],
+      "evidence": [
+        "game/story/act1_descoberta/scene_2_escritorio.rpy:8",
+        "game/story/rota_corporativo/co_01_chegada.rpy:10"
+      ]
+    },
+    {
+      "id": "mapa_polo",
+      "path": "game/images/mapa/lugares/predio_projeto.png",
+      "sha256": "dd1edbfbf370f674fdd95de2b4fc838ae8b990d146e8528a0769ae6365ecb5f6",
+      "contexts": [
+        "predio_projeto"
+      ],
+      "evidence": [
+        "game/data/mapa_cidade.rpy:51-54"
+      ]
+    },
+    {
+      "id": "mapa_torre",
+      "path": "game/images/mapa/lugares/torre_vertice.png",
+      "sha256": "cbb42426eac90233d5af4a79f346c25219a011d37cdd3ecf05d16ea86ce0e409",
+      "contexts": [
+        "torre_vertice"
+      ],
+      "evidence": [
+        "game/data/mapa_cidade.rpy:79-81"
+      ]
+    }
+  ],
+  "selectors": [
+    {
+      "path": "game/logic/intermissao.rpy",
+      "lines": "169-185",
+      "function": "im_poi_bg",
+      "behavior": "bg_noite; bg_semana; troca sufixo por time_period se alias existe"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "lines": "175-214",
+      "function": "favor_sala_bg/favor_poi_estado",
+      "behavior": "base por sala/etapa e alias noturno"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "lines": "55-82",
+      "function": "im_mapa_base/im_predio_imagem",
+      "behavior": "base temporal existente ou matriz fallback; sprites sempre matriz por periodo"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "lines": "340-344",
+      "function": "im_transicao_fundo",
+      "behavior": "PNG dinamico se loadable, senao alias legado de MAPA_MEIOS"
+    }
+  ]
+}
