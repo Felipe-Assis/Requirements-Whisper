@@ -1,0 +1,678 @@
+{
+ "rota": "startup",
+ "modo": "ultima",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  4,
+  28
+ ],
+ "escritas": [
+  0,
+  1
+ ],
+ "escritas_detalhe": {
+  "st_escrita_valor": {
+   "req": "Quem {{b}corrige{{/b} [[valor] e 100% das vezes",
+   "crit": "Dado [[x], quando {{i}confirma{{/i}, então 50% muda",
+   "checks": 0,
+   "status": "pendente",
+   "marcas": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "planejamentos": {
+  "st_plano": {
+   "selecionados": [
+    0,
+    1
+   ],
+   "cobertura": 2,
+   "total": 2,
+   "primeira_cobertura": 0
+  }
+ },
+ "conquistas": [
+  "st_conq_acordo"
+ ],
+ "chosen_job": "startup",
+ "amizade_equipe": {
+  "st_mentora": 4.0,
+  "st_techlead": 3.0,
+  "st_mobile": 2.5,
+  "st_qualidade": 7.0
+ },
+ "interacoes": 1062,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Outro"
+  ],
+  [
+   "joice_apresentacao",
+   "Responder depois e continuar procurando as vagas"
+  ],
+  [
+   "joice_apresentacao",
+   "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira"
+  ],
+  [
+   "st_01_chegada",
+   "Como vocês aguentam o ritmo com tão pouca gente?"
+  ],
+  [
+   "st_02_reuniao_ciclo",
+   "Um protótipo bonito para impressionar os investidores."
+  ],
+  [
+   "st_02_reuniao_ciclo",
+   "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?"
+  ],
+  [
+   "st_02_reuniao_ciclo",
+   "Vendo os usuários usarem o app."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "st_04_preparacao",
+   "Um questionário de sim ou não com a lista de funcionalidades."
+  ],
+  [
+   "st_04_preparacao",
+   "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio."
+  ],
+  [
+   "st_04_preparacao",
+   "Fico revisando o roteiro em silêncio."
+  ],
+  [
+   "st_05_entrevista",
+   "Você usaria mais se a tela tivesse menos botões?"
+  ],
+  [
+   "st_05_entrevista",
+   "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?"
+  ],
+  [
+   "st_05_entrevista",
+   "Troco por \"moderno e intuitivo\", que soa mais profissional."
+  ],
+  [
+   "st_05_entrevista",
+   "O que precisa acontecer para o problema que você contou não se repetir?"
+  ],
+  [
+   "st_05_entrevista",
+   "Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance."
+  ],
+  [
+   "st_05_entrevista",
+   "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum."
+  ],
+  [
+   "st_06_classificacao",
+   "Ideia a validar."
+  ],
+  [
+   "st_06_classificacao",
+   "Coloco o post-it na coluna que permite testar do jeito certo."
+  ],
+  [
+   "st_06_classificacao",
+   "Não funcional, e \"rápido\" já é suficiente."
+  ],
+  [
+   "st_06_classificacao",
+   "Coloco o post-it na coluna que permite testar do jeito certo."
+  ],
+  [
+   "st_06_classificacao",
+   "Descartar, porque a [NOME_ST_ESTUDANTE] não quer."
+  ],
+  [
+   "st_06_classificacao",
+   "Coloco o post-it na coluna que permite testar do jeito certo."
+  ],
+  [
+   "st_06_classificacao",
+   "É só uma anotação, depois eu lembro."
+  ],
+  [
+   "st_07_social",
+   "Qual app de banco mais irrita vocês?"
+  ],
+  [
+   "st_07_social",
+   "Vou descansar no fim de semana."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "amb_atividade.trocar",
+   "instantaneamente"
+  ],
+  [
+   "amb_atividade.trocar",
+   "em até 2 segundos depois de salvar, em 95% das vezes, num celular de entrada com 4G"
+  ],
+  [
+   "amb_atividade.trocar",
+   "de forma intuitiva"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com um botão grande e colorido"
+  ],
+  [
+   "amb_atividade.trocar",
+   "a partir do próprio gasto na lista, com uma confirmação que mostra o nome e o valor antes de apagar"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com segurança total"
+  ],
+  [
+   "amb_atividade.trocar",
+   "um gasto salvo sem internet fica guardado no celular, é enviado quando o sinal volta e aparece uma única vez na lista e no total"
+  ],
+  [
+   "amb_atividade.fim",
+   "\"Como usuário, quero um app fácil de usar.\""
+  ],
+  [
+   "amb_atividade.fim",
+   "Reescrevo dizendo quem é a pessoa, a ação e o benefício."
+  ],
+  [
+   "amb_atividade.fim",
+   "\"O botão Excluir deve ficar visível na lista.\""
+  ],
+  [
+   "amb_atividade.fim",
+   "Escrevo situação inicial, ação e resultado com valores."
+  ],
+  [
+   "pista_lembrar",
+   "A janela fecha; não precisa conferir lista nem total."
+  ],
+  [
+   "pista_lembrar",
+   "Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia."
+  ],
+  [
+   "pista_lembrar",
+   "Manter a disposição atual."
+  ],
+  [
+   "pista_lembrar",
+   "Hoje prefiro revisar os critérios por conta própria, mas amanhã topo."
+  ],
+  [
+   "st_10_almoco",
+   "Com Tainá e Lorena."
+  ],
+  [
+   "st_10_almoco",
+   "Como é um teste de usabilidade na prática?"
+  ],
+  [
+   "st_11_inspecao",
+   "Está bom, o dev escolhe o limite."
+  ],
+  [
+   "st_11_inspecao",
+   "Releio com a pergunta do checklist que encaixa e corrijo a frase."
+  ],
+  [
+   "st_11_inspecao",
+   "Está completo e dá para testar."
+  ],
+  [
+   "st_11_inspecao",
+   "Releio com a pergunta do checklist que encaixa e corrijo a frase."
+  ],
+  [
+   "vn_reacao_startup",
+   "Não é problema, métrica é importante para o demo day."
+  ],
+  [
+   "vn_reacao_startup",
+   "Releio com a pergunta do checklist que encaixa e corrijo a frase."
+  ],
+  [
+   "exercicio_escrita.redigir",
+   "Comento que é cansativo, mas útil."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "st_12_casa_sem3",
+   "Deixar para depois"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "pista_lembrar",
+   "O servidor apaga gastos com o mesmo valor e a mesma data."
+  ],
+  [
+   "pista_lembrar",
+   "Faço cada lançamento ter uma identidade própria desde o celular."
+  ],
+  [
+   "pista_lembrar",
+   "Número inteiro em centavos: R$ 20,00 vira 2000."
+  ],
+  [
+   "st_13_negociacao",
+   "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada."
+  ],
+  [
+   "st_13_negociacao",
+   "Confirmar o acordo com Vinícius, Davi e Tainá."
+  ],
+  [
+   "st_13_negociacao",
+   "Vou direto registrar a decisão no documento."
+  ],
+  [
+   "st_14_comemoracao",
+   "Preparo o guaraná com gelo e os copos para todo mundo."
+  ],
+  [
+   "st_14_comemoracao",
+   "“Ao próximo bug que a gente vai achar antes do usuário.”"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "st_15_gestao.feedback_plano",
+   "Refaço o plano com os dois itens que a Bia confirmou como necessidade."
+  ],
+  [
+   "st_15_gestao.feedback_plano",
+   "Refaço o plano com os dois itens que a Bia confirmou como necessidade."
+  ],
+  [
+   "st_15_gestao.feedback_plano",
+   "Fazer uma planilha com todos os riscos possíveis, sem dono."
+  ],
+  [
+   "st_15_gestao.feedback_plano",
+   "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um."
+  ],
+  [
+   "pista_lembrar",
+   "Número de funcionalidades entregues."
+  ],
+  [
+   "pista_lembrar",
+   "Escolho um número que mostre se o estudante voltou e confiou no total."
+  ],
+  [
+   "pista_lembrar",
+   "“Tudo tranquilo!”"
+  ],
+  [
+   "cidade_oficina",
+   "Ouvir uma dúvida de quem visita a mostra"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "st_16_codificacao",
+   "Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações."
+  ],
+  [
+   "st_16_codificacao",
+   "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão."
+  ],
+  [
+   "st_oficina_exclusao",
+   "Comento \"isso está estranho, refaz\"."
+  ],
+  [
+   "st_oficina_exclusao",
+   "Aponto a linha, explico o risco e sugiro a correção."
+  ],
+  [
+   "st_oficina_exclusao",
+   "Ajusto sem responder."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "pista_lembrar",
+   "Não precisa: serverless escala sozinho."
+  ],
+  [
+   "pista_lembrar",
+   "Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos."
+  ],
+  [
+   "pista_lembrar",
+   "Pedir a senha do banco e guardá-la criptografada no servidor."
+  ],
+  [
+   "pista_lembrar",
+   "Uso o cofre do sistema e o consentimento da instituição, sem senha."
+  ],
+  [
+   "pista_lembrar",
+   "Apagar só do celular dela."
+  ],
+  [
+   "pista_lembrar",
+   "Apago nos dois lugares, revogo o consentimento e confirmo para a Bia."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "im_intermissao.fim",
+   "Tento resolver por conta própria até tarde."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "pista_lembrar",
+   "Esperar o demo day passar para lançar com calma."
+  ],
+  [
+   "pista_lembrar",
+   "Libero em etapas, com a novidade desligável e o painel aberto."
+  ],
+  [
+   "im_intermissao.fim",
+   "Reviso com a Lorena se os slides têm contraste e legenda."
+  ]
+ ],
+ "segundos": 56.9,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "st_plano": {
+   "chamadas": 3,
+   "conferencias": [
+    0,
+    1,
+    2
+   ],
+   "base": 0
+  }
+ },
+ "contatos_vistos": 8,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 22,
+  "im_transicao": 22,
+  "im_interior": 14,
+  "im_resumo": 8,
+  "contacts_screen": 8,
+  "im_parada": 7,
+  "im_noite_escolha": 6,
+  "agenda_semanal": 3,
+  "amb_marcar": 3,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "planejamento_quadro": 12,
+  "artefatos_vivos_tela": 1,
+  "st_gastos_tela": 1,
+  "rast_quadro": 3,
+  "projeto_painel": 2,
+  "st_produto_previa": 1,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "st_mobile"
+   ]
+  ],
+  "2": [],
+  "3": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "4": [],
+  "5": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "6": [],
+  "7": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ]
+  ],
+  "8": []
+ },
+ "energia": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10
+ },
+ "pistas": [],
+ "pistas_usadas": [],
+ "mentoria": 0,
+ "conquistas_extra": [],
+ "extras": [
+  0,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "ultima",
+ "mapa_escolhas": [
+  [
+   1,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   1,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   1,
+   "mesa",
+   "conversar",
+   "st_mobile"
+  ],
+  [
+   3,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   3,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   3,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   3,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   5,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   5,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   5,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   5,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   7,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   7,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   7,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ]
+ ]
+}

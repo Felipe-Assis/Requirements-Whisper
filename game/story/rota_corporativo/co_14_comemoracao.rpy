@@ -64,6 +64,7 @@ label co_14_comemoracao:
     co_legado "Entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar. Achei que ia ficar dois anos."
     co_legado "Já que estão todos aqui, vou aproveitar. Eu me aposento em março."
 
+    $ rw_audio_direct("silencio")
     "{i}A sala fica em silêncio. Dá para ouvir o ar-condicionado.{/i}"
     show co_qualidade thinking at right_zoom
     with dissolve
@@ -103,6 +104,7 @@ label co_14_comemoracao:
             co_mentora "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem."
 
     show co_dev neutral at right_zoom
+    $ rw_audio_direct("celebracao")
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio."
     $ advance_minutes(30)
 

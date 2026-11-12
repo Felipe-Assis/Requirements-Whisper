@@ -6,12 +6,16 @@ style st_app_titulo is miudo_titulo:
     size 38
 
 label st_oficina_exclusao:
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = True
     $ st_gastos_iniciar()
     call screen st_gastos_tela
     $ _st_resultado_oficina = st_gastos_guardar()
     return _st_resultado_oficina
 
 label st_oficina_interface:
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = True
     call screen st_interface_tela
     return
 

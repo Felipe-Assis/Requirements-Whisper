@@ -166,7 +166,7 @@ init 21 python:
             now = _rw_audio_time.monotonic()
             elapsed = min(now - _rw_at_last_poll, .5)
             _rw_at_last_poll = now
-            for channel in ("music", "rw_ambience", "rw_atmosphere", "rw_travel", "sound", "voice", "rw_ui", "rw_notice"):
+            for channel in ("music", "rw_music_tail", "rw_ambience", "rw_atmosphere", "rw_travel", "sound", "voice", "rw_ui", "rw_notice"):
                 path = renpy.music.get_playing(channel=channel)
                 if path:
                     path = rw_audio_filename(path)

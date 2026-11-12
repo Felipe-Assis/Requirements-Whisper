@@ -1,0 +1,50 @@
+{
+  "inventory": {
+    "files": 2027,
+    "music": 44,
+    "installedSamples": 1000,
+    "variants": 8,
+    "signals": 2,
+    "error": ""
+  },
+  "tracks": [
+    {
+      "src": "../../game/audio/local/music/saude_foco.ogg",
+      "seconds": 83.723292
+    },
+    {
+      "src": "../../game/audio/local/music/saude_celebracao.ogg",
+      "seconds": 85.002667
+    },
+    {
+      "src": "../../game/audio/local/music/startup_foco.ogg",
+      "seconds": 85.002667
+    },
+    {
+      "src": "../../game/audio/local/music/startup_tensao.ogg",
+      "seconds": 85.387104
+    },
+    {
+      "src": "../../game/audio/local/music/startup_celebracao.ogg",
+      "seconds": 84.447375
+    },
+    {
+      "src": "../../game/audio/local/music/corporativo_foco.ogg",
+      "seconds": 84.548063
+    },
+    {
+      "src": "../../game/audio/local/music/corporativo_tensao.ogg",
+      "seconds": 83.480667
+    },
+    {
+      "src": "../../game/audio/local/music/corporativo_celebracao.ogg",
+      "seconds": 85.002667
+    }
+  ],
+  "filtered": "44 de 2027 amostras · 1–12",
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "errors": []
+}

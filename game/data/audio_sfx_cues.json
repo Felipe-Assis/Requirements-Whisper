@@ -1,0 +1,254 @@
+[
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.",
+    "sfx": "walk_wood",
+    "volume": 0.36,
+    "reason": "Subida presente pela escada de madeira; o efeito de passos anterior terminou no exterior.",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:20"
+  },
+  {
+    "character": null,
+    "actor": "st_mentora",
+    "text": "[NOME_ST_MENTORA] escreve com caneta para vidro, em letra grande:",
+    "sfx": "pen_mark",
+    "volume": 0.32,
+    "reason": "Escreve agora as quatro colunas no vidro; não sonorizar os post-its só por serem citados.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:18"
+  },
+  {
+    "character": null,
+    "actor": "st_mentora",
+    "text": "[NOME_ST_MENTORA] te entrega o primeiro post-it.",
+    "sfx": "paper_handle",
+    "volume": 0.3,
+    "reason": "Entrega física do primeiro post-it, antes da pergunta de classificação.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:30"
+  },
+  {
+    "character": null,
+    "actor": "st_qualidade",
+    "text": "Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.",
+    "sfx": "chair_slide",
+    "volume": 0.34,
+    "reason": "Lorena puxa a cadeira ao lado do jogador, ação presente antes da revisão.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:135"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você abre o editor e escreve o primeiro teste antes de qualquer linha da tela.",
+    "sfx": "typing_short",
+    "volume": 0.28,
+    "reason": "Escrita atual do primeiro teste, sem som de aprovação dos testes vermelhos esperados.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:81"
+  },
+  {
+    "character": null,
+    "actor": "co_mentora",
+    "text": "[NOME_CO_MENTORA] puxa uma cadeira para você ao lado da mesa dela e abre o SGC no monitor.",
+    "sfx": "chair_slide",
+    "volume": 0.34,
+    "reason": "Puxa a cadeira para o jogador e abre a consulta no monitor.",
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:65"
+  },
+  {
+    "character": null,
+    "actor": "co_qualidade",
+    "text": "Ela desenha quatro colunas no quadro: Funcional, Não funcional, Restrição, Desejo.",
+    "sfx": "pen_mark",
+    "volume": 0.32,
+    "reason": "Escreve as colunas no quadro durante a classificação.",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:40"
+  },
+  {
+    "character": null,
+    "actor": "co_dev",
+    "text": "[NOME_CO_DEV] escreve o teste novo. Ele falha, como devia. A regra vai para o servidor, e o teste passa.",
+    "sfx": "typing_short",
+    "volume": 0.28,
+    "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:171"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você abre o notebook com o roteiro da entrevista e o formulário de história clínica. É sua chance de ouvir com atenção e entender o que elas precisam.",
+    "sfx": "laptop_open",
+    "volume": 0.35,
+    "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:27"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.",
+    "sfx": "laptop_close",
+    "volume": 0.35,
+    "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217"
+  },
+  {
+    "character": null,
+    "actor": "st_estudante",
+    "text": "Você confessa que derivada nunca entrou direito na sua cabeça. Ela fecha a apostila.",
+    "sfx": "document_close",
+    "volume": 0.28,
+    "reason": "Bia fecha a apostila para explicar a dúvida do jogador.",
+    "source": "game/story/intermissoes/startup/s03.rpy:105"
+  },
+  {
+    "character": null,
+    "actor": "atendente_cafe",
+    "text": "Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.",
+    "sfx": "cup_place",
+    "volume": 0.3,
+    "reason": "O atendente deixa agora um copo de água ao lado, apenas no ramo de cansaço.",
+    "source": "game/story/intermissoes/corporativo/s03.rpy:152"
+  },
+  {
+    "character": null,
+    "actor": "joice",
+    "text": "Você ri. Ela deixa o celular virado para baixo.",
+    "sfx": "object_place",
+    "volume": 0.28,
+    "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
+    "source": "game/story/joice.rpy:128"
+  },
+  {
+    "character": null,
+    "actor": "joice",
+    "text": "Ela abre a garrafa e toma um gole. Por alguns minutos, a mesa do campus fica sem caderno aberto e sem pressa de fazer outra coisa.",
+    "sfx": "water_drink",
+    "volume": 0.3,
+    "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
+    "source": "game/story/joice.rpy:148"
+  },
+  {
+    "character": null,
+    "actor": "publico",
+    "text": "Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.",
+    "sfx": "group_laugh_soft",
+    "volume": 0.4,
+    "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
+    "source": "game/story/favores/01_mostra.rpy:64"
+  },
+  {
+    "character": null,
+    "actor": "favor_nair",
+    "text": "Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.",
+    "sfx": "label_handle",
+    "volume": 0.28,
+    "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
+    "source": "game/story/favores/04_feira.rpy:4"
+  },
+  {
+    "character": null,
+    "actor": "favor_nair",
+    "text": "Ela confere a luminária e a põe de volta na mesa. O canto do quarto fica sem o objeto emprestado.",
+    "sfx": "object_place",
+    "volume": 0.32,
+    "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
+    "source": "game/story/favores/04_feira.rpy:69"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você distribui os pratos. Uma pessoa testa a passagem até a pia antes de todo mundo sentar.",
+    "sfx": "plate_place",
+    "volume": 0.32,
+    "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
+    "source": "game/story/favores/05_jantar.rpy:44"
+  },
+  {
+    "character": null,
+    "actor": "grupo_jantar",
+    "text": "[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.",
+    "sfx": "cutlery",
+    "volume": 0.32,
+    "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
+    "source": "game/story/favores/05_jantar.rpy:48"
+  },
+  {
+    "character": null,
+    "actor": "favor_dora",
+    "text": "A chuva forte já passou. No abrigo, Dora retira uma etiqueta molhada; Iara mantém um envelope seco sob o braço.",
+    "sfx": "label_handle",
+    "volume": 0.28,
+    "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
+    "source": "game/story/favores/07_varal.rpy:4"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você confirma o enquadramento livre de terceiros e tira a primeira fotografia. A outra pessoa não fica em nenhuma cópia.",
+    "sfx": "camera_shutter",
+    "volume": 0.34,
+    "reason": "Primeira fotografia realmente tirada depois de terceiros saírem do quadro.",
+    "source": "game/story/favores/08_campus_avesso.rpy:41"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.",
+    "sfx": "camera_shutter",
+    "volume": 0.34,
+    "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
+    "source": "game/story/favores/09_foto_joice.rpy:55"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você dobra a folha. A margem interna diminui; Nara pede que abra antes de marcar o corte.",
+    "sfx": "paper_handle",
+    "volume": 0.28,
+    "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
+    "source": "game/story/favores/10_portfolio.rpy:77"
+  },
+  {
+    "character": null,
+    "actor": "telefone_loja",
+    "text": "O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.",
+    "sfx": "phone_ring_soft",
+    "volume": 0.34,
+    "reason": "Telefone toca agora; o apoio da luminária não ganha um segundo efeito na mesma âncora.",
+    "source": "game/story/favores/11_catalogo.rpy:5"
+  },
+  {
+    "character": null,
+    "actor": "favor_aline",
+    "text": "Ela retira a fita do cartão vazio e o vira para usar como rascunho.",
+    "sfx": "tape_peel",
+    "volume": 0.28,
+    "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
+    "source": "game/story/favores/13_voluntariado.rpy:19"
+  },
+  {
+    "character": null,
+    "actor": "jogador",
+    "text": "Você recolhe as aparas e devolve a chave. Ela volta ao gancho, e o caderno feito fica com você.",
+    "sfx": "object_place",
+    "volume": 0.3,
+    "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
+    "source": "game/story/favores/13_voluntariado.rpy:80"
+  },
+  {
+    "character": null,
+    "actor": "favor_bento",
+    "text": "Pingo estica a pata. Bento recua a cadeira para deixar espaço e só então continua.",
+    "sfx": "chair_slide",
+    "volume": 0.3,
+    "reason": "Bento move a cadeira para abrir espaço; cão não late no texto.",
+    "source": "game/story/favores/14_animais.rpy:34"
+  },
+  {
+    "character": null,
+    "actor": "pingo",
+    "text": "Pingo levanta ao ver Bento com a guia e caminha até a porta. O passeio começa na rua de acesso do centro.",
+    "sfx": "paws",
+    "volume": 0.3,
+    "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",
+    "source": "game/story/favores/14_animais.rpy:91"
+  }
+]

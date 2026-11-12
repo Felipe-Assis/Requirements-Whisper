@@ -220,6 +220,8 @@ init python:
 
 
 label amb_atividade(aid):
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = True
     $ amb_iniciar(aid)
 
 label .marcar:

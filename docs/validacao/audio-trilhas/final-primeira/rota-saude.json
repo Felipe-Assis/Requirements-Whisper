@@ -1,0 +1,805 @@
+{
+ "rota": "saude",
+ "modo": "primeira",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  8,
+  9
+ ],
+ "escritas": [
+  1,
+  0
+ ],
+ "escritas_detalhe": {
+  "saude_escrita": {
+   "req": "A pessoa responsável pode corrigir o valor de um registro, desde que o novo valor seja maior que zero.",
+   "crit": "Dado um registro de R$ 20, quando a pessoa muda para R$ 15 e confirma, então a lista e o total mostram R$ 5 a menos.",
+   "checks": 4,
+   "status": "confirmado",
+   "marcas": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "planejamentos": {
+  "saude_plano": {
+   "selecionados": [
+    0,
+    1
+   ],
+   "cobertura": 2,
+   "total": 2,
+   "primeira_cobertura": 2
+  }
+ },
+ "conquistas": [
+  "badge_bug_buster",
+  "conquista_bug_vuln",
+  "medalha_estudioso",
+  "checklist_qualidade"
+ ],
+ "chosen_job": "saude",
+ "amizade_equipe": {
+  "developer_ai": 0.5,
+  "developer_coding": 6.0,
+  "developer_management": 1.0,
+  "developer_requirements": 6.5,
+  "developer_quality": 3.5,
+  "developer_project": 2.0,
+  "developer_security": 4.5,
+  "developer_test": 2.5
+ },
+ "interacoes": 1220,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Feminino"
+  ],
+  [
+   "joice_apresentacao",
+   "Ouvir a mensagem de [NOME_JOICE]"
+  ],
+  [
+   "joice_apresentacao",
+   "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade"
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Qual a importância de cada fase para o sucesso do projeto?"
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Prefiro aprender fazendo, mas gosto de pedir dicas."
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Para evitar vulnerabilidades desde o começo."
+  ],
+  [
+   "objeto_emprestimo_caneta",
+   "Emprestar a caneta"
+  ],
+  [
+   "objeto_emprestimo_caneta",
+   "Perguntar por que a dor importa num requisito"
+  ],
+  [
+   "im_saude_fio_developer_coding_1",
+   "Perguntar o que risoto tem a ver com código"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_5_preparacao_entrevista",
+   "Desculpe o atraso, o ônibus demorou demais."
+  ],
+  [
+   "scene_5_preparacao_entrevista",
+   "Sim, pego dois cafés e ofereço um para ela."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Pergunto quais funções elas gostariam de ter no sistema novo."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?"
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Priorizar notificações, mas sem esquecer relatórios."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Anoto \"o cadastro deve ser prático\" e deixo a equipe decidir o que isso quer dizer."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?"
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Como lidam com histórico de saúde, comorbidades e psiquiatria?"
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "Claro, quero sempre melhorar!"
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "Requisito não funcional."
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "É funcional: descreve uma ação do sistema, com entrada e resultado."
+  ],
+  [
+   "vn_reacao_saude",
+   "Desejo da equipe clínica."
+  ],
+  [
+   "vn_reacao_saude",
+   "É não funcional: diz como o sistema precisa se comportar, com uma medida."
+  ],
+  [
+   "vn_reacao_saude",
+   "Requisito não funcional de aparência."
+  ],
+  [
+   "vn_reacao_saude",
+   "É desejo: anoto e confirmo com as médicas antes de virar requisito."
+  ],
+  [
+   "scene_8_cafe_informal",
+   "Pergunto sobre experiências em projetos anteriores."
+  ],
+  [
+   "scene_8_cafe_informal",
+   "Gosto de revisar o código dos outros e receber revisão também."
+  ],
+  [
+   "im_saude_s2_observar_ambulatorio",
+   "Perguntar à Sônia o que acontece com esses papéis"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "amb_atividade.trocar",
+   "com a tela abrindo em até 2 s e um retorno sem mudanças registrado em até 3 minutos"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com os campos obrigatórios marcados antes de salvar e os dados da visita anterior já preenchidos"
+  ],
+  [
+   "amb_atividade.trocar",
+   "para a profissional que acompanha o caso, no mesmo dia em que o paciente faltar à consulta de retorno"
+  ],
+  [
+   "amb_atividade.fim",
+   "Pergunto sobre desafios enfrentados em projetos antigos."
+  ],
+  [
+   "scene_11_almoco_equipe",
+   "Sentar com [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT]."
+  ],
+  [
+   "scene_11_almoco_equipe",
+   "Gosto de padrões clássicos, como MVC."
+  ],
+  [
+   "pista_lembrar",
+   "Lembrar: [pl_titulo!t]"
+  ],
+  [
+   "pista_lembrar",
+   "Está bom assim: o cálculo da HAD é conhecido, cada dev sabe fazer."
+  ],
+  [
+   "pista_lembrar",
+   "Registro a dúvida: o que o sistema faz quando o paciente deixa perguntas sem resposta?"
+  ],
+  [
+   "pista_lembrar",
+   "Faltam a lista de substâncias e o que fazer com uma que não está na lista."
+  ],
+  [
+   "pista_lembrar",
+   "Trocaria os \"==\" por palavras, para o texto ficar mais elegante."
+  ],
+  [
+   "pista_lembrar",
+   "Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras."
+  ],
+  [
+   "pista_lembrar",
+   "Melhor trocar por \"o sistema deve ser rápido\", fica mais simples."
+  ],
+  [
+   "pista_lembrar",
+   "Descrevo como medir: a ferramenta, o cenário de carga e as telas incluídas."
+  ],
+  [
+   "pista_lembrar",
+   "Agradece e valoriza o olhar crítico do time."
+  ],
+  [
+   "im_saude_s3_observar_ambulatorio",
+   "Anotar as respostas que mudaram"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Defendo o monolito, priorizando simplicidade e entrega rápida."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Aceitar a integração e manter o prazo, sem falar da capacidade da equipe."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Recusar, porque a integração não estava na especificação."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Confirmar o acordo com os dois."
+  ],
+  [
+   "im_intermissao.fim",
+   "Fico responsável por comprar o bolo na padaria."
+  ],
+  [
+   "im_intermissao.fim",
+   "Baixar uma playlist divertida para animar a sala."
+  ],
+  [
+   "im_intermissao.fim",
+   "Desejo sucesso e agradeço pela parceria no projeto."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Acho que estamos no ritmo certo, entregando com qualidade."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Sim, algumas tarefas estão demorando mais do que o previsto."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Priorizar tarefas de maior impacto, mesmo que sejam mais complexas."
+  ],
+  [
+   "pista_lembrar",
+   "Seguir sem lembrar"
+  ],
+  [
+   "atividade_planejamento.escolher",
+   "Planejar reuniões rápidas diárias para monitorar e ajustar o plano."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Deve ser objetivo, mensurável e validável."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Revisão do código por um colega para identificar melhorias e evitar bugs."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Sim, quero responder mais perguntas!"
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Desenvolver testes antes do código de produção."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Manutenibilidade."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software."
+  ],
+  [
+   "npc_retornos_oferecer",
+   "Conversar com [NOME_SAUDE_NPC_IVO] antes de sair"
+  ],
+  [
+   "im_saude_retorno_ivo",
+   "Dizer que uma consulta não substitui as anteriores"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_18_codificacao_implementacao",
+   "Implementar rápido, mas sem muitos comentários e testes."
+  ],
+  [
+   "im_saude_s6_observar_ambulatorio",
+   "Perguntar se esse erro aparece sempre"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Testes de unidade"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Testes de integração"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Validação de permissões"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Testes de injeção"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Anonimiza os dados antes da exportação: sem nome, CPF ou contato."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Pelo log de auditoria: usuário, data, campo e valor anterior."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Chama [NOME_DEVELOPER_CODING] para revisar código seguro."
+  ],
+  [
+   "npc_retornos_oferecer",
+   "Ouvir como [NOME_SAUDE_NPC_CELIA] reencontra os controles"
+  ],
+  [
+   "im_saude_retorno_celia",
+   "Perguntar o que alguém usando pela primeira vez precisaria ver"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Sim, revisamos e está no Wiki da equipe."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Sim, cobertura acima de 85% e sem falhas."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Sim, já salvei o backup em nuvem e local."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Servidor próprio, controle total sobre tudo."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Identifico vazamento de memória e otimizo a função."
+  ],
+  [
+   "im_saude_s8_conversar_developer_requirements",
+   "Ouvir casos reais. Quase tudo de importante veio de alguém contando o que aconteceu."
+  ],
+  [
+   "im_saude_fio_developer_management_1",
+   "Perguntar como ele decide hoje"
+  ],
+  [
+   "im_saude_fio_developer_project_1",
+   "Perguntar o que é o tridente"
+  ]
+ ],
+ "segundos": 65.4,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "saude_plano": {
+   "chamadas": 1,
+   "conferencias": [
+    2
+   ],
+   "base": 2
+  }
+ },
+ "contatos_vistos": 3,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 32,
+  "im_interior": 24,
+  "im_transicao": 17,
+  "im_resumo": 8,
+  "contacts_screen": 3,
+  "agenda_semanal": 4,
+  "im_parada": 7,
+  "im_noite_escolha": 4,
+  "amb_marcar": 3,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "interior_observar": 1,
+  "planejamento_quadro": 4,
+  "rast_quadro": 2,
+  "sa_oficina_cadastro_tela": 1,
+  "projeto_painel": 2,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "sala_reunioes",
+    "estudar",
+    "sala_reunioes"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "developer_requirements"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "developer_coding"
+   ]
+  ],
+  "2": [
+   [
+    "ambulatorio",
+    "mentoria",
+    "doutora_2"
+   ],
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ]
+  ],
+  "3": [
+   [
+    "ambulatorio",
+    "mentoria",
+    "doutora_2"
+   ],
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ]
+  ],
+  "4": [
+   [
+    "ambulatorio",
+    "mentoria",
+    "doutora_2"
+   ],
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ]
+  ],
+  "5": [
+   [
+    "ambulatorio",
+    "mentoria",
+    "doutora_2"
+   ],
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ]
+  ],
+  "6": [
+   [
+    "ambulatorio",
+    "mentoria",
+    "doutora_2"
+   ],
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ]
+  ],
+  "7": [
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "mesa",
+    "ajudar",
+    "developer_test"
+   ]
+  ],
+  "8": [
+   [
+    "ambulatorio",
+    "observar",
+    "ambulatorio"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "developer_requirements"
+   ],
+   [
+    "mesa",
+    "conversar",
+    "developer_management"
+   ],
+   [
+    "sala_reunioes",
+    "conversar",
+    "developer_project"
+   ]
+  ]
+ },
+ "energia": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 9,
+  "8": 9
+ },
+ "pistas": [
+  "saude_p_autosave",
+  "saude_p_cpf",
+  "saude_p_had",
+  "saude_p_memoria",
+  "saude_p_papeis"
+ ],
+ "pistas_usadas": [
+  "saude_p_had"
+ ],
+ "mentoria": 5,
+ "conquistas_extra": [
+  "mentoria_conq_saude"
+ ],
+ "extras": [
+  1,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "prioridade",
+ "mapa_escolhas": [
+  [
+   1,
+   "sala_reunioes",
+   "estudar",
+   "sala_reunioes"
+  ],
+  [
+   1,
+   "mesa",
+   "conversar",
+   "developer_requirements"
+  ],
+  [
+   1,
+   "mesa",
+   "conversar",
+   "developer_coding"
+  ],
+  [
+   2,
+   "ambulatorio",
+   "mentoria",
+   "doutora_2"
+  ],
+  [
+   2,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   2,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   3,
+   "ambulatorio",
+   "mentoria",
+   "doutora_2"
+  ],
+  [
+   3,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   3,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   4,
+   "ambulatorio",
+   "mentoria",
+   "doutora_2"
+  ],
+  [
+   4,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   4,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   5,
+   "ambulatorio",
+   "mentoria",
+   "doutora_2"
+  ],
+  [
+   5,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   5,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   6,
+   "ambulatorio",
+   "mentoria",
+   "doutora_2"
+  ],
+  [
+   6,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   6,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   7,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   7,
+   "mesa",
+   "ajudar",
+   "developer_test"
+  ],
+  [
+   8,
+   "ambulatorio",
+   "observar",
+   "ambulatorio"
+  ],
+  [
+   8,
+   "mesa",
+   "conversar",
+   "developer_requirements"
+  ],
+  [
+   8,
+   "mesa",
+   "conversar",
+   "developer_management"
+  ],
+  [
+   8,
+   "sala_reunioes",
+   "conversar",
+   "developer_project"
+  ]
+ ]
+}

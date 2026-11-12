@@ -4,6 +4,7 @@
 # autoavaliação. A escrita pendente pode ser retomada na st_12.
 
 label st_11_inspecao:
+    $ rw_audio_direct("social")
     $ set_available("st_techlead", "st_mobile", "st_ceo", "st_estudante")
     $ set_time(14, 0)
 
@@ -20,6 +21,7 @@ label st_11_inspecao:
 
     show st_qualidade thinking at right_zoom
     with dissolve
+    $ rw_audio_direct("foco")
     st_qualidade "Checklist curto, quatro perguntas. Primeiro: falta alguma coisa? Segundo: dá para entender de dois jeitos?"
     st_qualidade "Terceiro: contradiz outra regra? Quarto: dá para testar?"
     st_qualidade "Se um requisito falha numa delas, a gente corrige aqui. Hoje custa uma tarde. Depois do lançamento, custa uma versão nova na loja."
@@ -133,6 +135,7 @@ label st_11_inspecao:
         st_qualidade "Três requisitos, [st_inspecao_acertos] defeitos achados de primeira. Isso é olho de inspeção."
     else:
         st_qualidade "Quem inspeciona pela primeira vez erra o nome do defeito. O que importa é que agora você sabe qual pergunta fazer a cada linha."
+    $ rw_audio_direct("social")
     $ advance_minutes(30)
 
     show st_mentora thinking at left_zoom

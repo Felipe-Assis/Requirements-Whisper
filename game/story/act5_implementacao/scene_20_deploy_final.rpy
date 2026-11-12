@@ -190,6 +190,7 @@ label scene_20_deploy_final:
             "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
             $ inventario.append("badge_bug_buster")
 
+    $ rw_audio_direct("celebracao")
     "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
 
     # Feedback coletivo — clima de vitória

@@ -1,0 +1,680 @@
+{
+ "rota": "saude",
+ "modo": "ultima",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  8,
+  9
+ ],
+ "escritas": [
+  0,
+  1
+ ],
+ "escritas_detalhe": {
+  "saude_escrita": {
+   "req": "Quem {{b}corrige{{/b} [[valor] e 100% das vezes",
+   "crit": "Dado [[x], quando {{i}confirma{{/i}, então 50% muda",
+   "checks": 0,
+   "status": "pendente",
+   "marcas": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "planejamentos": {
+  "saude_plano": {
+   "selecionados": [
+    2,
+    3
+   ],
+   "cobertura": 0,
+   "total": 2,
+   "primeira_cobertura": 0
+  }
+ },
+ "conquistas": [
+  "badge_devops",
+  "badge_resiliencia",
+  "mindfulness_dev"
+ ],
+ "chosen_job": "saude",
+ "amizade_equipe": {
+  "developer_ai": 2.5,
+  "developer_coding": 2.5,
+  "developer_management": 1.5,
+  "developer_requirements": 3.5,
+  "developer_quality": 2.5,
+  "developer_project": 1.5,
+  "developer_security": 3.5,
+  "developer_test": 4.5
+ },
+ "interacoes": 931,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Outro"
+  ],
+  [
+   "joice_apresentacao",
+   "Responder depois e continuar procurando as vagas"
+  ],
+  [
+   "joice_apresentacao",
+   "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade"
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Vocês usam métodos ágeis ou tradicionais?"
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Posso ajudar no que for preciso!"
+  ],
+  [
+   "scene_3_reuniao_inicial",
+   "Nunca pensei nisso, mas quero aprender."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_5_preparacao_entrevista",
+   "Quase perdi a hora, mas prometo que foi só hoje!"
+  ],
+  [
+   "scene_5_preparacao_entrevista",
+   "Prefiro não tomar café agora."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Pergunto se preferem um sistema com uma tela só ou com várias abas."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?"
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue."
+  ],
+  [
+   "scene_6_entrevista_stakeholders",
+   "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?"
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "Só se for algo rápido, o dia foi longo..."
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "Desejo da médica."
+  ],
+  [
+   "scene_7_avaliacao_requisitos",
+   "É funcional: descreve uma ação do sistema, com entrada e resultado."
+  ],
+  [
+   "vn_reacao_saude",
+   "Requisito não funcional."
+  ],
+  [
+   "vn_reacao_saude",
+   "Desejo, para confirmar depois."
+  ],
+  [
+   "scene_8_cafe_informal",
+   "Conto um perrengue engraçado que vivi em outro estágio."
+  ],
+  [
+   "scene_8_cafe_informal",
+   "O ideal é combinar os dois, né?"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "amb_atividade.trocar",
+   "mais rápido que no sistema atual"
+  ],
+  [
+   "amb_atividade.trocar",
+   "o mais rápido possível"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com a tela abrindo em até 2 s e um retorno sem mudanças registrado em até 3 minutos"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com no máximo uma tela e poucos campos"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com uma interface intuitiva e amigável"
+  ],
+  [
+   "amb_atividade.trocar",
+   "com os campos obrigatórios marcados antes de salvar e os dados da visita anterior já preenchidos"
+  ],
+  [
+   "amb_atividade.trocar",
+   "a cada alteração no prontuário"
+  ],
+  [
+   "amb_atividade.trocar",
+   "quando a médica achar importante"
+  ],
+  [
+   "amb_atividade.trocar",
+   "para a profissional que acompanha o caso, no mesmo dia em que o paciente faltar à consulta de retorno"
+  ],
+  [
+   "amb_atividade.fim",
+   "Falo sobre como a universidade está ajudando no trabalho."
+  ],
+  [
+   "scene_11_almoco_equipe",
+   "Sentar com [NOME_DEVELOPER_QUALITY] e [NOME_DEVELOPER_SECURITY]."
+  ],
+  [
+   "scene_11_almoco_equipe",
+   "Comento sobre bugs que já presenciei em outros projetos."
+  ],
+  [
+   "pista_lembrar",
+   "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
+  ],
+  [
+   "pista_lembrar",
+   "Deveria dizer que o cadastro precisa ser rápido."
+  ],
+  [
+   "pista_lembrar",
+   "Peço a lista de substâncias e um campo \"outra\" para os casos fora dela."
+  ],
+  [
+   "pista_lembrar",
+   "Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras."
+  ],
+  [
+   "pista_lembrar",
+   "Baixaria o limite para 1 segundo, por segurança."
+  ],
+  [
+   "pista_lembrar",
+   "Descrevo como medir: a ferramenta, o cenário de carga e as telas incluídas."
+  ],
+  [
+   "pista_lembrar",
+   "Acha cansativo, mas entende o valor."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Proponho uma abordagem híbrida, com base em modularização progressiva."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Investigar a integração agora e renegociar a data da primeira entrega."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Rever o acordo antes de confirmar."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Rever o acordo antes de confirmar."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Recusar, porque a integração não estava na especificação."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Aceitar a integração e manter o prazo, sem falar da capacidade da equipe."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Investigar a integração agora e renegociar a data da primeira entrega."
+  ],
+  [
+   "scene_14_discussao_arquitetura",
+   "Confirmar o acordo com os dois."
+  ],
+  [
+   "im_intermissao.fim",
+   "Sugiro fazer cartões de parabéns assinados por toda a equipe."
+  ],
+  [
+   "im_intermissao.fim",
+   "Preparar uma apresentação de slides com fotos engraçadas da equipe."
+  ],
+  [
+   "im_intermissao.fim",
+   "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time."
+  ],
+  [
+   "scene_16_reuniao_gerenciamento",
+   "Dividir o time em duplas para que todos avancem juntos, equilibrando desafios."
+  ],
+  [
+   "atividade_planejamento.escolher",
+   "Confiar no time para resolver problemas conforme eles aparecem."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Serve só para a documentação ficar mais completa."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Testar a performance do sistema."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Prefiro avançar para as próximas tarefas."
+  ],
+  [
+   "scene_17_tarde_estudos_tecnicos",
+   "Vou pesquisar por conta própria por enquanto."
+  ],
+  [
+   "cidade_oficina",
+   "Ouvir uma dúvida de quem visita a mostra"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_18_codificacao_implementacao",
+   "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter."
+  ],
+  [
+   "im_intermissao.fim",
+   "Deixar para finalizar pela manhã, descansando e evitando erros por cansaço."
+  ],
+  [
+   "sa_oficina_cadastro",
+   "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes."
+  ],
+  [
+   "sa_oficina_cadastro",
+   "Chama [NOME_DEVELOPER_QUALITY] para revisar documentação."
+  ],
+  [
+   "sa_oficina_cadastro",
+   "Entrega direto, mas deixa um recado avisando no grupo."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Verificação de logs e backups"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Testes de autenticação"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Cobertura de código"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Testes de injeção"
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Exporta tudo; quem recebe é médica e sabe o que faz."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Perguntando no grupo da equipe médica."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Ainda não temos plano, mas a gente resolve na hora."
+  ],
+  [
+   "scene_19_testes_seguranca",
+   "Procura documentação e fóruns especializados."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Tem coisa solta no drive ainda..."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Ficaram alguns testes quebrando, mas nada grave."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Ainda não, mas vou fazer agora."
+  ],
+  [
+   "scene_20_deploy_final",
+   "Docker, CI/CD e tudo automatizado, mirando o futuro!"
+  ],
+  [
+   "scene_20_deploy_final",
+   "Rodo um script de rollback para evitar downtime e aviso a todos."
+  ]
+ ],
+ "segundos": 50.4,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "saude_plano": {
+   "chamadas": 1,
+   "conferencias": [
+    0
+   ],
+   "base": 0
+  }
+ },
+ "contatos_vistos": 3,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 23,
+  "im_transicao": 23,
+  "im_interior": 15,
+  "im_resumo": 8,
+  "contacts_screen": 3,
+  "im_parada": 7,
+  "agenda_semanal": 3,
+  "im_noite_escolha": 4,
+  "amb_marcar": 3,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "planejamento_quadro": 4,
+  "rast_quadro": 3,
+  "sa_oficina_cadastro_tela": 2,
+  "projeto_painel": 2,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "2": [],
+  "3": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "4": [],
+  "5": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "6": [],
+  "7": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "8": []
+ },
+ "energia": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10
+ },
+ "pistas": [],
+ "pistas_usadas": [],
+ "mentoria": 0,
+ "conquistas_extra": [],
+ "extras": [
+  0,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "ultima",
+ "mapa_escolhas": [
+  [
+   1,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   1,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   1,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   3,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   3,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   3,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   3,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   5,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   5,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   5,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   5,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   7,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   7,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   7,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   7,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ]
+ ]
+}

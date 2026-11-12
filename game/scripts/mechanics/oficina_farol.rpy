@@ -222,9 +222,14 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
 
 
 label co_oficina_resolucao:
+    $ renpy.dynamic("rw_audio_activity")
+    $ renpy.dynamic("rw_audio_activity_before")
+    $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_iniciar()
     co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. A rotina das 72 h também entra; o fuso do Norte continua fora desta RFC."
+    $ rw_audio_activity = True
     call screen co_oficina_farol("resolucao")
+    $ rw_audio_activity = rw_audio_activity_before
     if co_farol_testes_prontos():
         co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
     elif not co_farol_reproduzido:
@@ -234,10 +239,15 @@ label co_oficina_resolucao:
     return
 
 label co_oficina_perfis:
+    $ renpy.dynamic("rw_audio_activity")
+    $ renpy.dynamic("rw_audio_activity_before")
+    $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_iniciar()
     co_qualidade "Agora tente a operação por fora da tela: Edson em chamado alheio, atendente em outro setor e atendente na trilha. Quero ver a recusa e quem tentou."
     $ co_farol_perfis_abertos = True
+    $ rw_audio_activity = True
     call screen co_oficina_farol("perfis")
+    $ rw_audio_activity = rw_audio_activity_before
     if all(co_farol_testes.get(caso) == "passou" for caso, titulo in CO_FAROL_PERFIS):
         co_qualidade "Nesta versão, as três tentativas foram negadas na operação e registradas. Isso é evidência da bancada; a regressão da RFC ainda tem seu próprio roteiro."
     else:
@@ -245,9 +255,14 @@ label co_oficina_perfis:
     return
 
 label co_oficina_reabertura:
+    $ renpy.dynamic("rw_audio_activity")
+    $ renpy.dynamic("rw_audio_activity_before")
+    $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_preparar_reabertura()
     co_solicitante "Na amostra do Wellington eu consigo conferir o que aparece de cada lado. Vou escrever o motivo da reabertura, como fiz no celular."
+    $ rw_audio_activity = True
     call screen co_oficina_farol("reabertura")
+    $ rw_audio_activity = rw_audio_activity_before
     if co_farol_resumo()["reaberto"]:
         co_solicitante "Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar."
         co_supervisora "É o retorno de uso que eu preciso. Guardar o relato não significa que alguém já corrigiu a VPN. A equipe vai conferir com você."

@@ -1,0 +1,622 @@
+{
+ "rota": "corporativo",
+ "modo": "ultima",
+ "motivo": "ok",
+ "chegou_epilogo": true,
+ "cenas_faltando": [],
+ "final_cena": null,
+ "final_rota": null,
+ "resumo_registros": "Notebook: 8 de 8 registros",
+ "registros": [
+  8,
+  8
+ ],
+ "decisoes": [
+  10,
+  17
+ ],
+ "escritas": [
+  0,
+  1
+ ],
+ "escritas_detalhe": {
+  "co_reabrir": {
+   "req": "Quem {{b}corrige{{/b} [[valor] e 100% das vezes",
+   "crit": "Dado [[x], quando {{i}confirma{{/i}, então 50% muda",
+   "checks": 0,
+   "status": "pendente",
+   "marcas": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "planejamentos": {
+  "co_plano": {
+   "selecionados": [
+    2,
+    3
+   ],
+   "cobertura": 0,
+   "total": 2,
+   "primeira_cobertura": 0
+  }
+ },
+ "conquistas": [
+  "co_conq_acordo"
+ ],
+ "chosen_job": "corporativo",
+ "amizade_equipe": {
+  "co_mentora": 3.0,
+  "co_legado": 2.0,
+  "co_dev": 2.0,
+  "co_qualidade": 3.0
+ },
+ "interacoes": 967,
+ "escolhas": [
+  [
+   "quarto_pegar",
+   "Outro"
+  ],
+  [
+   "joice_apresentacao",
+   "Responder depois e continuar procurando as vagas"
+  ],
+  [
+   "joice_apresentacao",
+   "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional"
+  ],
+  [
+   "co_01_chegada",
+   "\"[NOME_CO_QUALIDADE], o que é esse calendário na parede?\""
+  ],
+  [
+   "co_02_ciclo_legado",
+   "Alterar direto a tela de fechamento; é uma mudança pequena."
+  ],
+  [
+   "co_02_ciclo_legado",
+   "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar."
+  ],
+  [
+   "co_02_ciclo_legado",
+   "À [NOME_CO_MENTORA]: \"Posso acompanhar você nas conversas com a central?\""
+  ],
+  [
+   "co_03_casa_sem1",
+   "Só curtir a mensagem."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "co_04_preparacao",
+   "Perguntar só ao [NOME_CO_LEGADO]; ele fez o sistema."
+  ],
+  [
+   "co_04_preparacao",
+   "Comparar o que os dados mostram com o código e com o relato de quem usa."
+  ],
+  [
+   "co_04_preparacao",
+   "Anoto e sigo."
+  ],
+  [
+   "co_05_entrevista",
+   "Pergunto se um aviso automático de chamado resolvido já ajudaria."
+  ],
+  [
+   "co_05_entrevista",
+   "[NOME_CO_SOLICITANTE], quando foi a última vez que você precisou saber de um chamado e não conseguiu?"
+  ],
+  [
+   "co_05_entrevista",
+   "Pergunto o que ele precisa conseguir fazer nessa situação."
+  ],
+  [
+   "pista_lembrar",
+   "Anoto os dois pedidos como estão e deixo a equipe decidir depois."
+  ],
+  [
+   "pista_lembrar",
+   "O que cada um de vocês quer evitar?"
+  ],
+  [
+   "pista_lembrar",
+   "Agradeço aos dois juntos e encerro."
+  ],
+  [
+   "co_06_avaliacao",
+   "Não funcional: define desempenho, com número, carga e momento."
+  ],
+  [
+   "co_06_avaliacao",
+   "Desejo da equipe de qualidade."
+  ],
+  [
+   "co_06_avaliacao",
+   "O ambiente e o CAB; limita a solução, então é restrição."
+  ],
+  [
+   "co_06_avaliacao",
+   "Classificação parece burocracia."
+  ],
+  [
+   "co_07_cafe",
+   "Qual o código mais estranho que vocês já viram aqui?"
+  ],
+  [
+   "co_07_cafe",
+   "Prefiro ouvir mais antes de opinar."
+  ],
+  [
+   "co_08_casa_sem2",
+   "Não respondo hoje."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "amb_atividade.trocar",
+   "responder em até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h"
+  ],
+  [
+   "amb_atividade.trocar",
+   "mostrar todas as informações"
+  ],
+  [
+   "amb_atividade.trocar",
+   "mostrar as informações que o solicitante precisar"
+  ],
+  [
+   "amb_atividade.trocar",
+   "mostrar o estado, o atendente responsável, a data da última mudança e a solução registrada"
+  ],
+  [
+   "amb_atividade.trocar",
+   "em texto curto que diga o que foi feito, usando um modelo pronto quando houver, antes de mudar o chamado para Resolvido"
+  ],
+  [
+   "amb_atividade.fim",
+   "Dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta do solicitante mostra Resolvido e o texto registrado."
+  ],
+  [
+   "pista_lembrar",
+   "Mudo o estado e o atendente explica depois por telefone."
+  ],
+  [
+   "pista_lembrar",
+   "Descrição vazia mantém Em atendimento e mostra uma orientação; confirmar com a dona da regra."
+  ],
+  [
+   "pista_lembrar",
+   "Manda ver."
+  ],
+  [
+   "co_10_almoco",
+   "Com [NOME_CO_MENTORA] e [NOME_CO_DEV], na mesa do meio."
+  ],
+  [
+   "co_10_almoco",
+   "Como vocês decidem o que entra numa versão?"
+  ],
+  [
+   "co_11_inspecao",
+   "O problema é o verbo: troque 'pode' por 'deve'."
+  ],
+  [
+   "co_11_inspecao",
+   "Quem, até quando, com qual motivo e o que acontece com a solução anterior."
+  ],
+  [
+   "co_11_inspecao",
+   "Definir tempo, percentual, carga e onde medir, como fizemos na classificação."
+  ],
+  [
+   "co_11_inspecao",
+   "Manter as duas; o código decide qual roda primeiro."
+  ],
+  [
+   "co_11_inspecao",
+   "Quem é dona do processo: a [NOME_CO_SUPERVISORA]."
+  ],
+  [
+   "exercicio_escrita.redigir",
+   "Acho cansativo, mas entendo o motivo."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "co_12_casa_sem3",
+   "Curtir a foto."
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "co_13_arquitetura",
+   "Reescrever tudo em microsserviços e desligar o SGC num grande dia de virada."
+  ],
+  [
+   "co_13_arquitetura",
+   "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio."
+  ],
+  [
+   "co_13_arquitetura",
+   "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo; ninguém altera nem apaga."
+  ],
+  [
+   "co_13_arquitetura",
+   "Deixar o assunto morrer e voltar para a mesa."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Investigar o WhatsApp agora e renegociar a data de liberação."
+  ],
+  [
+   "co_13_arquitetura.negociar",
+   "Confirmar com os dois"
+  ],
+  [
+   "co_14_comemoracao",
+   "Ajudar a [NOME_CO_QUALIDADE] a circular um cartão coletivo pela central."
+  ],
+  [
+   "co_14_comemoracao",
+   "\"E agora a Tia Neide se aposenta junto?\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "atividade_planejamento.escolher",
+   "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo."
+  ],
+  [
+   "atividade_planejamento.escolher",
+   "O que muda, o impacto, quando, como testamos e como voltamos."
+  ],
+  [
+   "pista_lembrar",
+   "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste."
+  ],
+  [
+   "pista_lembrar",
+   "Ensaiar com dados reais e combinar quando parar e como voltar."
+  ],
+  [
+   "pista_lembrar",
+   "\"Vou descansar; tenho prova na quinta.\""
+  ],
+  [
+   "cidade_oficina",
+   "Ouvir uma dúvida de quem visita a mostra"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "co_16_codificacao",
+   "Copiar a consulta SQL do relatório antigo para ganhar tempo."
+  ],
+  [
+   "co_16_codificacao",
+   "Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada."
+  ],
+  [
+   "rast_atividade.quadro",
+   "A regra está só na tela. A API também precisa recusar descrição vazia, com um teste para isso."
+  ],
+  [
+   "rast_atividade.quadro",
+   "\"Mas funciona.\""
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Revisar a agenda da próxima semana."
+  ],
+  [
+   "rast_lembrar",
+   "Esconder os botões de quem não tem permissão."
+  ],
+  [
+   "rast_lembrar",
+   "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha."
+  ],
+  [
+   "co_oficina_perfis",
+   "Testar manualmente em produção depois da janela."
+  ],
+  [
+   "co_oficina_perfis",
+   "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos."
+  ],
+  [
+   "co_oficina_perfis",
+   "Posto no grupo geral da TI para todo mundo ver."
+  ],
+  [
+   "cidade_oficina",
+   "Experimentar duas versões do cartaz"
+  ],
+  [
+   "agenda_planejar_proxima",
+   "Continuar com a agenda atual."
+  ],
+  [
+   "pista_lembrar",
+   "Seguir assim; quase ninguém consulta chamado antigo."
+  ],
+  [
+   "pista_lembrar",
+   "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema."
+  ],
+  [
+   "pista_lembrar",
+   "\"Vou dar uma volta para esfriar a cabeça.\""
+  ]
+ ],
+ "segundos": 52.3,
+ "erros": [],
+ "imagens_ausentes": [],
+ "imagens_nao_encontradas": [],
+ "audios_ausentes": [],
+ "chats": [],
+ "planos_piloto": {
+  "co_plano": {
+   "chamadas": 1,
+   "conferencias": [
+    0
+   ],
+   "base": 0
+  }
+ },
+ "contatos_vistos": 4,
+ "telas": {
+  "quarto_objetos": 2,
+  "input": 1,
+  "im_abertura_cartao": 8,
+  "im_mapa": 22,
+  "im_transicao": 22,
+  "im_interior": 14,
+  "im_resumo": 8,
+  "contacts_screen": 4,
+  "im_parada": 7,
+  "im_noite_escolha": 6,
+  "agenda_semanal": 3,
+  "amb_marcar": 3,
+  "escrita_input": 2,
+  "escrita_revisao": 1,
+  "planejamento_quadro": 4,
+  "co_oficina_farol": 3,
+  "rast_quadro": 3,
+  "projeto_painel": 2,
+  "resumo_rota": 1
+ },
+ "intermissoes": 8,
+ "intermissoes_puladas": 0,
+ "acoes_intermissao": {
+  "1": [
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ]
+  ],
+  "2": [],
+  "3": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "4": [],
+  "5": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "6": [],
+  "7": [
+   [
+    "cidade_oficina",
+    "oficina",
+    "cidade_oficina"
+   ],
+   [
+    "cidade_instituto",
+    "visita_publica",
+    "cidade_instituto"
+   ],
+   [
+    "cidade_casarao",
+    "visita_publica",
+    "cidade_casarao"
+   ],
+   [
+    "cidade_torre",
+    "visita_publica",
+    "cidade_torre"
+   ]
+  ],
+  "8": []
+ },
+ "energia": {
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10
+ },
+ "pistas": [],
+ "pistas_usadas": [],
+ "mentoria": 0,
+ "conquistas_extra": [],
+ "extras": [
+  0,
+  10
+ ],
+ "conteudo_generico": [],
+ "relogio_volta": [],
+ "telas_deslocamento": [
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao",
+  "cartao"
+ ],
+ "mapa_estrategia": "ultima",
+ "mapa_escolhas": [
+  [
+   1,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   1,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   3,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   3,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   3,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   3,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   5,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   5,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   5,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   5,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ],
+  [
+   7,
+   "cidade_oficina",
+   "oficina",
+   "cidade_oficina"
+  ],
+  [
+   7,
+   "cidade_instituto",
+   "visita_publica",
+   "cidade_instituto"
+  ],
+  [
+   7,
+   "cidade_casarao",
+   "visita_publica",
+   "cidade_casarao"
+  ],
+  [
+   7,
+   "cidade_torre",
+   "visita_publica",
+   "cidade_torre"
+  ]
+ ]
+}

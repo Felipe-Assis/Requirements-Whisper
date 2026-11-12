@@ -13,7 +13,10 @@
       "cidade": "audio/local/music/cidade.ogg",
       "cineclube": "audio/local/music/cineclube.ogg",
       "corporativo": "audio/local/music/corporativo.ogg",
+      "corporativo_celebracao": "audio/local/music/corporativo_celebracao.ogg",
+      "corporativo_foco": "audio/local/music/corporativo_foco.ogg",
       "corporativo_plantao": "audio/local/music/corporativo_plantao.ogg",
+      "corporativo_tensao": "audio/local/music/corporativo_tensao.ogg",
       "epilogo_reflexivo": "audio/local/music/epilogo_reflexivo.ogg",
       "estudo": "audio/local/music/estudo.ogg",
       "feira": "audio/local/music/feira.ogg",
@@ -30,11 +33,16 @@
       "pontes": "audio/local/music/pontes.ogg",
       "refeitorio": "audio/local/music/refeitorio.ogg",
       "republica": "audio/local/music/republica.ogg",
+      "saude_celebracao": "audio/local/music/saude_celebracao.ogg",
       "saude_escritorio": "audio/local/music/saude_escritorio.ogg",
       "saude_escuta": "audio/local/music/saude_escuta.ogg",
+      "saude_foco": "audio/local/music/saude_foco.ogg",
       "servidores": "audio/local/music/servidores.ogg",
       "startup": "audio/local/music/startup.ogg",
       "startup_apresentacao": "audio/local/music/startup_apresentacao.ogg",
+      "startup_celebracao": "audio/local/music/startup_celebracao.ogg",
+      "startup_foco": "audio/local/music/startup_foco.ogg",
+      "startup_tensao": "audio/local/music/startup_tensao.ogg",
       "terraco": "audio/local/music/terraco.ogg",
       "varal": "audio/local/music/varal.ogg"
     },
@@ -180,6 +188,7 @@
       "choice_commit": "audio/local/ui/choice_commit.wav",
       "clock_commit": "audio/local/ui/clock_commit.wav",
       "contact_unlocked": "audio/local/ui/contact_unlocked.wav",
+      "day_end": "audio/local/ui/day_end.wav",
       "dialogue_advance": "audio/local/ui/dialogue_advance.wav",
       "document_check": "audio/local/ui/document_check.wav",
       "favor_accept": "audio/local/ui/favor_accept.wav",
@@ -1838,9 +1847,27 @@
       "reference_sha256": null
     },
     {
+      "path": "audio/local/music/corporativo_celebracao.ogg",
+      "sha256": "e2dd3be6d67ba7a39c876794158634eb53fbc620e27ecf292e73c764e26e2262",
+      "source_id": "music__corporativo_celebracao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/corporativo_foco.ogg",
+      "sha256": "4c13779e68682dbe8b0831bc64c1c23c65f2aec40bf5558cfc5c3f06cc45cfb3",
+      "source_id": "music__corporativo_foco",
+      "reference_sha256": null
+    },
+    {
       "path": "audio/local/music/corporativo_plantao.ogg",
       "sha256": "d57d83209a6a101402e9a887a5beb0d1b6b5a205bfad838153d458b139d1ca74",
       "source_id": "music__corporativo_plantao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/corporativo_tensao.ogg",
+      "sha256": "977b2eb80a8169ccf1f67f9d67f75460209e68a759371e3f91bfbf0c55869f96",
+      "source_id": "music__corporativo_tensao",
       "reference_sha256": null
     },
     {
@@ -1940,6 +1967,12 @@
       "reference_sha256": null
     },
     {
+      "path": "audio/local/music/saude_celebracao.ogg",
+      "sha256": "405506b8b11ace27a50f5d9e301353294ca9244a6f9f78bed717c0afb2537472",
+      "source_id": "music__saude_celebracao",
+      "reference_sha256": null
+    },
+    {
       "path": "audio/local/music/saude_escritorio.ogg",
       "sha256": "eb8679fe837e8a75b6941fc938fad5ca90c38d8ba155667ce10691c591fe976f",
       "source_id": "music__saude_escritorio",
@@ -1949,6 +1982,12 @@
       "path": "audio/local/music/saude_escuta.ogg",
       "sha256": "9ecd32930ee8c002226aac58181fad8b8ec43c912ffbc8501dc5364c62530b68",
       "source_id": "music__saude_escuta",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/saude_foco.ogg",
+      "sha256": "cd8752c23e83f2a0325b90becd72154c2230b64965a099d03bb1738f5881f841",
+      "source_id": "music__saude_foco",
       "reference_sha256": null
     },
     {
@@ -1967,6 +2006,24 @@
       "path": "audio/local/music/startup_apresentacao.ogg",
       "sha256": "fc5676f34866e7885d96108fab6dc3aec5a4b8ecf23bdef58adf33ad2cd4ace3",
       "source_id": "music__startup_apresentacao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/startup_celebracao.ogg",
+      "sha256": "1118acebb003405086b3c56d01dece308117b9611c07d880fc87d505f5d2bbf0",
+      "source_id": "music__startup_celebracao",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/startup_foco.ogg",
+      "sha256": "82eb9acb8c630cd869364659c8c16ac73469c56f01875930b277fd6ba5667b33",
+      "source_id": "music__startup_foco",
+      "reference_sha256": null
+    },
+    {
+      "path": "audio/local/music/startup_tensao.ogg",
+      "sha256": "804c63ed21cd29adc46d3aa7a5bb0013821ae809a38596a773b4aea3f1519ebc",
+      "source_id": "music__startup_tensao",
       "reference_sha256": null
     },
     {
@@ -2804,6 +2861,12 @@
       "reference_sha256": null
     },
     {
+      "path": "audio/local/ui/day_end.wav",
+      "sha256": "909a88556453af1f3baa206608c00304c271633079c728c4ed801982fa598bc0",
+      "source_id": "ui__day_end",
+      "reference_sha256": null
+    },
+    {
       "path": "audio/local/ui/dialogue_advance.wav",
       "sha256": "90e33a72d0f2b4cbaaa919783fc6d128fd0f8f891f4024dab3be94b01baa0191",
       "source_id": "ui__dialogue_advance",
@@ -2829,8 +2892,8 @@
     },
     {
       "path": "audio/local/ui/favor_complete.wav",
-      "sha256": "358e522d415b434e71bcd92b7372c25f9a072e994bb4412564810f8a49d05308",
-      "source_id": "ui__favor_complete",
+      "sha256": "d783d5373bbfd852d35f447d7eac76d7d1b2a56c3461be534b3bfadbd1226a3c",
+      "source_id": "ui__favor_complete__warm",
       "reference_sha256": null
     },
     {

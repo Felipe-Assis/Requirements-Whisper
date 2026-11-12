@@ -2,6 +2,7 @@
 # Rota Startup, semana 2, terça, 10h00 a 16h00. Bíblia: docs/rotas/startup.md (st_06).
 
 label st_06_classificacao:
+    $ rw_audio_direct("social")
     $ set_available("st_techlead", "st_mobile", "st_ceo", "st_estudante")
     $ set_time(10, 0)
 
@@ -25,6 +26,7 @@ label st_06_classificacao:
     st_qualidade "Se o post-it vai para a coluna errada, a gente testa do jeito errado. E passa achando que está tudo certo."
 
     $ advance_minutes(20)
+    $ rw_audio_direct("foco")
     "{i}[NOME_ST_MENTORA] te entrega o primeiro post-it.{/i}"
     "\"Excluir um gasto lançado por engano, com confirmação, e ver o total atualizado.\""
 
@@ -120,6 +122,7 @@ label st_06_classificacao:
     $ st_classif_acertos = st_contar("st_d06_funcional", "st_d06_nao_funcional", "st_d06_ideia")
 
     "{i}Os outros post-its vão mais rápido. O modo escuro vai para ideia a validar. \"Apagar a conta e os dados\" vai para funcional, com um post-it de restrição ao lado: LGPD e regras das lojas.{/i}"
+    $ rw_audio_direct("social")
     hide st_mentora
     hide st_qualidade
     with dissolve

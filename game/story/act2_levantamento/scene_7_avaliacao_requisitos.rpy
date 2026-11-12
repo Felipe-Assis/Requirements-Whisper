@@ -1,4 +1,5 @@
 label scene_7_avaliacao_requisitos:
+    $ rw_audio_direct("social")
 #     $ disponivel_developer_ai = True
 #     $ disponivel_developer_coding = True
 #     $ disponivel_developer_management = True
@@ -55,6 +56,7 @@ label scene_7_avaliacao_requisitos:
     developer_quality "Funcional é o que o sistema faz. Não funcional é como ele precisa se comportar: rapidez, segurança, facilidade de uso. Desejo é preferência sem uma necessidade clara por trás."
     $ advance_minutes(2)
 
+    $ rw_audio_direct("foco")
     # ITEM 1: funcional
     "Item 1: \"Calcular a carga tabágica a partir dos cigarros por dia e dos anos de fumo.\""
     menu (tipo="trabalho"):
@@ -130,6 +132,7 @@ label scene_7_avaliacao_requisitos:
     show developer_requirements enthusiastic at left_zoom
     developer_requirements "Separar assim ajuda a decidir o que entra primeiro e como cada item vai ser testado."
     $ registrar("saude_reg_classificacao")
+    $ rw_audio_direct("social")
     developer_quality "E se pintar dúvida, não hesite em voltar aos stakeholders, mesmo que seja por mensagem. Um bom documento de requisitos acompanha a realidade do projeto!"
     $ advance_minutes(2)
 

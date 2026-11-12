@@ -1,0 +1,396 @@
+{
+  "technical_pass": true,
+  "subjective_review": "pending",
+  "files": [
+    {
+      "id": "music__saude_foco",
+      "sha256": "cd8752c23e83f2a0325b90becd72154c2230b64965a099d03bb1738f5881f841",
+      "audio": {
+        "seconds": 83.720625,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.531263530254364,
+        "rms": 0.0881713105612568,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.0008031581528484821,
+        "true_peak_4x_dbtp": -5.3260776683472315,
+        "integrated_lufs": -19.999672223589762,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -19.99999999999999,
+        "true_peak_4x_dbtp": -4.429658026739313,
+        "gain_db": -2.6271017126249276,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 223.33865525006323,
+        "spectral_bands": [
+          0.6691952882259532,
+          0.24303108286390104,
+          0.0689576934104149,
+          0.012095653659379448,
+          0.006720281840351394
+        ]
+      },
+      "variant": {
+        "centroid_hz": 207.5659114417596,
+        "spectral_bands": [
+          0.6636856535226665,
+          0.22806169618924074,
+          0.09639148725500139,
+          0.007029828848248837,
+          0.004831334184842666
+        ]
+      },
+      "spectral_band_l1_difference": 0.054867587689172825
+    },
+    {
+      "id": "music__saude_celebracao",
+      "sha256": "405506b8b11ace27a50f5d9e301353294ca9244a6f9f78bed717c0afb2537472",
+      "audio": {
+        "seconds": 85.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.45919114351272583,
+        "rms": 0.08175076384891557,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.0005720518529415131,
+        "true_peak_4x_dbtp": -6.75407604934967,
+        "integrated_lufs": -19.97767639493102,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -19.999999999999986,
+        "true_peak_4x_dbtp": -6.826667525315897,
+        "gain_db": -4.784736726155794,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 223.33865525006323,
+        "spectral_bands": [
+          0.6691952882259532,
+          0.24303108286390104,
+          0.0689576934104149,
+          0.012095653659379448,
+          0.006720281840351394
+        ]
+      },
+      "variant": {
+        "centroid_hz": 141.33944554430383,
+        "spectral_bands": [
+          0.6888121785157117,
+          0.285107772853264,
+          0.021946128753589613,
+          0.0031115755883998272,
+          0.0010223442890347839
+        ]
+      },
+      "spectral_band_l1_difference": 0.123387160558243
+    },
+    {
+      "id": "music__startup_foco",
+      "sha256": "82eb9acb8c630cd869364659c8c16ac73469c56f01875930b277fd6ba5667b33",
+      "audio": {
+        "seconds": 85.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.4659293293952942,
+        "rms": 0.08084087600815108,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 8.791370783001184e-05,
+        "true_peak_4x_dbtp": -6.628071637999733,
+        "integrated_lufs": -19.98648914900295,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -20.000000000000007,
+        "true_peak_4x_dbtp": -6.7113060183307365,
+        "gain_db": -4.724084859874944,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 253.14450190457205,
+        "spectral_bands": [
+          0.4307720708052231,
+          0.40063345201203293,
+          0.147320506523725,
+          0.02028295812874573,
+          0.0009910125302732753
+        ]
+      },
+      "variant": {
+        "centroid_hz": 226.60515367226049,
+        "spectral_bands": [
+          0.6164542859600806,
+          0.22274959756860074,
+          0.13868315164844672,
+          0.021326791091089013,
+          0.0007861737317829118
+        ]
+      },
+      "spectral_band_l1_difference": 0.37345209623440156
+    },
+    {
+      "id": "music__startup_tensao",
+      "sha256": "804c63ed21cd29adc46d3aa7a5bb0013821ae809a38596a773b4aea3f1519ebc",
+      "audio": {
+        "seconds": 85.384438,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.6257283091545105,
+        "rms": 0.07975453950155854,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.0016312492080032825,
+        "true_peak_4x_dbtp": -3.715028318125813,
+        "integrated_lufs": -20.033807503164542,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -20.0,
+        "true_peak_4x_dbtp": -3.43599126077974,
+        "gain_db": -1.3940604616196381,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 253.14450190457205,
+        "spectral_bands": [
+          0.4307720708052231,
+          0.40063345201203293,
+          0.147320506523725,
+          0.02028295812874573,
+          0.0009910125302732753
+        ]
+      },
+      "variant": {
+        "centroid_hz": 294.19344417935037,
+        "spectral_bands": [
+          0.7086187877167275,
+          0.1568771352823153,
+          0.0894899617355988,
+          0.03532045048315392,
+          0.009693664782204544
+        ]
+      },
+      "spectral_band_l1_difference": 0.6031737230356876
+    },
+    {
+      "id": "music__startup_celebracao",
+      "sha256": "1118acebb003405086b3c56d01dece308117b9611c07d880fc87d505f5d2bbf0",
+      "audio": {
+        "seconds": 84.444708,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.7133588194847107,
+        "rms": 0.08011571959435702,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.0011430205777287483,
+        "true_peak_4x_dbtp": -2.7866946469520966,
+        "integrated_lufs": -20.0316696755008,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -20.0,
+        "true_peak_4x_dbtp": -2.6562258253190016,
+        "gain_db": -0.6142950261588993,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 253.14450190457205,
+        "spectral_bands": [
+          0.4307720708052231,
+          0.40063345201203293,
+          0.147320506523725,
+          0.02028295812874573,
+          0.0009910125302732753
+        ]
+      },
+      "variant": {
+        "centroid_hz": 243.7637619329117,
+        "spectral_bands": [
+          0.6753118743772331,
+          0.20539418187962497,
+          0.09109016742849592,
+          0.021442509654556907,
+          0.006761266660089192
+        ]
+      },
+      "spectral_band_l1_difference": 0.5029392184552741
+    },
+    {
+      "id": "music__corporativo_foco",
+      "sha256": "4c13779e68682dbe8b0831bc64c1c23c65f2aec40bf5558cfc5c3f06cc45cfb3",
+      "audio": {
+        "seconds": 84.545396,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.6397132277488708,
+        "rms": 0.07827305841036329,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.007563143968582153,
+        "true_peak_4x_dbtp": -3.874766005210505,
+        "integrated_lufs": -19.994115542020417,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -20.000000000000004,
+        "true_peak_4x_dbtp": -3.5534875986800527,
+        "gain_db": -1.5600577879758504,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 229.75276158173676,
+        "spectral_bands": [
+          0.7825919684905353,
+          0.10894879049849143,
+          0.08803012305196206,
+          0.012917029066618547,
+          0.007512088892392821
+        ]
+      },
+      "variant": {
+        "centroid_hz": 228.53178935911694,
+        "spectral_bands": [
+          0.5782976083426499,
+          0.2506851066693569,
+          0.14524640380032358,
+          0.025725172241695148,
+          4.5708945974441314e-05
+        ]
+      },
+      "spectral_band_l1_difference": 0.4235214801886073
+    },
+    {
+      "id": "music__corporativo_tensao",
+      "sha256": "977b2eb80a8169ccf1f67f9d67f75460209e68a759371e3f91bfbf0c55869f96",
+      "audio": {
+        "seconds": 83.478,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.569383442401886,
+        "rms": 0.08367178627802165,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 0.0006683841347694397,
+        "true_peak_4x_dbtp": -4.886375949644069,
+        "integrated_lufs": -20.003752355322003,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -19.999999999999996,
+        "true_peak_4x_dbtp": -4.36663696770243,
+        "gain_db": -2.4449785647546385,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 229.75276158173676,
+        "spectral_bands": [
+          0.7825919684905353,
+          0.10894879049849143,
+          0.08803012305196206,
+          0.012917029066618547,
+          0.007512088892392821
+        ]
+      },
+      "variant": {
+        "centroid_hz": 259.6414738549482,
+        "spectral_bands": [
+          0.7045216341644847,
+          0.159525600843614,
+          0.11463652635447971,
+          0.01262881092533221,
+          0.008687427712089418
+        ]
+      },
+      "spectral_band_l1_difference": 0.15671710493467375
+    },
+    {
+      "id": "music__corporativo_celebracao",
+      "sha256": "e2dd3be6d67ba7a39c876794158634eb53fbc620e27ecf292e73c764e26e2262",
+      "audio": {
+        "seconds": 85.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.5301896929740906,
+        "rms": 0.08738474637763678,
+        "seam_wav_delta": 0.0,
+        "seam_encoded_delta": 8.375421748496592e-05,
+        "true_peak_4x_dbtp": -5.471346051540658,
+        "integrated_lufs": -19.999688304040866,
+        "clipped_samples": 0
+      },
+      "mastering": {
+        "target_lufs": -20,
+        "lufs": -20.000000000000014,
+        "true_peak_4x_dbtp": -4.987881731530971,
+        "gain_db": -3.254777934289063,
+        "peak_limited": false
+      },
+      "source": {
+        "centroid_hz": 229.75276158173676,
+        "spectral_bands": [
+          0.7825919684905353,
+          0.10894879049849143,
+          0.08803012305196206,
+          0.012917029066618547,
+          0.007512088892392821
+        ]
+      },
+      "variant": {
+        "centroid_hz": 212.22506934430928,
+        "spectral_bands": [
+          0.7779962662083427,
+          0.1544187485782527,
+          0.04874964750588931,
+          0.008779068957662842,
+          0.010056268749852255
+        ]
+      },
+      "spectral_band_l1_difference": 0.09602827587444167
+    }
+  ],
+  "within_route_comparisons": [
+    {
+      "left": "music__saude_foco",
+      "right": "music__saude_celebracao",
+      "spectral_band_l1_difference": 0.16434520331413718
+    },
+    {
+      "left": "music__startup_foco",
+      "right": "music__startup_tensao",
+      "spectral_band_l1_difference": 0.2301313043982668
+    },
+    {
+      "left": "music__startup_foco",
+      "right": "music__startup_celebracao",
+      "spectral_band_l1_difference": 0.12989679981785324
+    },
+    {
+      "left": "music__startup_tensao",
+      "right": "music__startup_celebracao",
+      "spectral_band_l1_difference": 0.10023450458041357
+    },
+    {
+      "left": "music__corporativo_foco",
+      "right": "music__corporativo_tensao",
+      "spectral_band_l1_difference": 0.26973148917589945
+    },
+    {
+      "left": "music__corporativo_foco",
+      "right": "music__corporativo_celebracao",
+      "spectral_band_l1_difference": 0.4194184353391414
+    },
+    {
+      "left": "music__corporativo_tensao",
+      "right": "music__corporativo_celebracao",
+      "spectral_band_l1_difference": 0.149686946163242
+    }
+  ],
+  "contrast_note": "Spectral distances describe signal differences; they do not establish musical suitability."
+}

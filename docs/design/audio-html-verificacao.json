@@ -1,14 +1,16 @@
 {
-  "checkedUtc": "2026-11-12T00:31:54.743990+00:00",
-  "files": 2017,
+  "checkedUtc": "2026-11-12T01:18:05.839937+00:00",
+  "files": 2027,
   "originalFiles": 1945,
-  "revisionFiles": 72,
+  "revisionFiles": 82,
+  "newMusicVariants": 8,
+  "newSceneSignals": 2,
   "counts": {
     "voice_design": 121,
-    "music": 36,
+    "music": 44,
     "ambience": 94,
     "sfx": 174,
-    "ui": 58,
+    "ui": 60,
     "voice_base": 944,
     "vocalization": 590
   },
@@ -25,11 +27,11 @@
   "missingScenarios": [],
   "missingPaths": [],
   "insertionRows": 595,
-  "shiftedAnchors": 77,
+  "shiftedAnchors": 127,
   "unresolvedAnchors": [],
   "favors": 14,
   "favorStages": 49,
   "runtimeIntegrated": true,
-  "runtimeFiles": 992,
+  "runtimeFiles": 1001,
   "artisticReview": "pending"
 }

@@ -18,13 +18,50 @@ def select_assets(records):
         parts=normalized.split('__');name=parts[1]
         if kind=='sfx' and parts[-1]!='01':continue
         previous=result[kind].get(name)
-        if previous is None or jid.startswith(('eq__','ui_excerpt__')):
+        if previous is None or job.get('runtime_preferred') or (not previous['job'].get('runtime_preferred') and jid.startswith(('eq__','ui_excerpt__'))):
             result[kind][name]=m
     return result
 
 
+def load_delivery_records(plan_path, kind='music'):
+    """Só aceita o lote completo e a direção que produziu cada arquivo."""
+    plan = json.loads(Path(plan_path).read_text(encoding='utf-8'))
+    root = Path(plan['output'])
+    records = []
+    seen = set()
+    for job in plan['jobs']:
+        if job['kind'] != kind or job['id'] in seen:
+            raise ValueError(f"Job musical inválido ou duplicado: {job['id']}")
+        seen.add(job['id'])
+        meta = json.loads((root/'metadata'/(job['id']+'.json')).read_text(encoding='utf-8'))
+        if meta['job'] != job or Path(meta['file']).resolve() != (root/job['path']).resolve():
+            raise ValueError(f"Direção/entrega musical desatualizada: {job['id']}")
+        checks = [(Path(meta['file']), meta['sha256'])]
+        if job.get('src_audio'):
+            if meta.get('conditioning_reference_sha256') != job['src_audio_sha256']:
+                raise ValueError(f"Referência musical desatualizada: {job['id']}")
+            checks.append((Path(job['src_audio']), job['src_audio_sha256']))
+        if job.get('original_reference'):
+            checks.append((Path(job['original_reference']), job['original_reference_sha256']))
+        for path, expected in checks:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise ValueError(f"Áudio musical alterado: {path}")
+        records.append(meta)
+    return records
+
+
+def load_music_records(plan_path):
+    return load_delivery_records(plan_path, kind='music')
+
+
 def install():
     records=[json.loads(p.read_text(encoding='utf-8')) for root in (ROOT,ROOT/'revisao-fluxo-20261111') for p in (root/'metadata').glob('*.json')]
+    music_plan = REPO/'docs/design/audio-trilhas-situacoes-jobs.json'
+    if music_plan.exists():
+        records += load_music_records(music_plan)
+    scene_plan = REPO/'docs/design/audio-transicoes-jobs.json'
+    if scene_plan.exists():
+        records += load_delivery_records(scene_plan, kind='ui')
     assets=select_assets(records);files=[]
     def copy(source,relative,jid,reference=None):
         source=Path(source);dest=REPO/'game'/relative

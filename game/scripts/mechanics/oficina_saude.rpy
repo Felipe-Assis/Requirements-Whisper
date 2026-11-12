@@ -6,6 +6,9 @@ style sa_cadastro_botao_text is byebyefumo_botao_text:
     size 28
 
 label sa_oficina_cadastro:
+    $ renpy.dynamic("rw_audio_activity")
+    $ renpy.dynamic("rw_audio_activity_before")
+    $ rw_audio_activity_before = rw_audio_activity
     $ sa_cadastro_aberta = True
     show developer_requirements thinking at right_zoom2
     if sa_cadastro_provisorio_confirmado():
@@ -14,7 +17,9 @@ label sa_oficina_cadastro:
         developer_requirements "A alternativa sem CPF ainda precisa de confirmação clínica. Deixe essa dúvida registrada; não invente uma regra só para o teste ficar verde."
     hide developer_requirements
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
+    $ rw_audio_activity = True
     call screen sa_oficina_cadastro_tela(em_cena=True)
+    $ rw_audio_activity = rw_audio_activity_before
     if sa_cadastro_pronto():
         developer_test "Conferi seu rastro: cadastro novo entrou uma vez; os casos recusados preservaram as fichas anteriores. Essa evidência é da bancada. Os testes do módulo continuam no nosso checklist."
     elif any(r["indevida"] for r in sa_cadastro_resultados.values() if sa_cadastro_evidencia_atual(r)):

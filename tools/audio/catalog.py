@@ -13,6 +13,7 @@ import soundfile as sf
 from audio_edit import write_delivery
 from produce import digest, write_json, job_is_complete
 from voice_bank import build_voice_jobs
+from install_game import load_music_records, load_delivery_records
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = REPO / 'docs/catalogo'
@@ -55,6 +56,12 @@ def run():
     records = load_records(Path(plan['output']), plan['jobs'])
     original_count = len(records)
     records += load_records(Path(revision['output']), revision['jobs'])
+    music_plan_path = design/'audio-trilhas-situacoes-jobs.json'
+    music_records = load_music_records(music_plan_path) if music_plan_path.exists() else []
+    records += music_records
+    scene_plan_path = design/'audio-transicoes-jobs.json'
+    scene_records = load_delivery_records(scene_plan_path, kind='ui') if scene_plan_path.exists() else []
+    records += scene_records
     runtime_path = REPO/'game/data/audio_local.json'
     installed = json.loads(runtime_path.read_text(encoding='utf-8'))['files'] if runtime_path.exists() else []
     installed_ids = {f['source_id'] for f in installed}
@@ -63,6 +70,8 @@ def run():
     recommended = {cell['preferred']['id'] for cell in json.loads(bank_path.read_text(encoding='utf-8'))['cells']} if bank_path.exists() else set()
     samples = []
     revision_ids = {j['id'] for j in revision['jobs']}
+    revision_ids.update(m['job']['id'] for m in music_records)
+    revision_ids.update(m['job']['id'] for m in scene_records)
     for m in records:
         job = m['job']; jid = job['id']; kind = job['kind']
         limit = 30 if kind == 'voice_design' else 12 if kind == 'music' else 8
@@ -122,7 +131,9 @@ def run():
     favors_source = (REPO/'game/data/favores_mundo.rpy').read_text(encoding='utf-8')
     favor_stages = ast.literal_eval(re.search(r'FAVORES_ETAPA_POI\s*=\s*(\{.*?\n    \})', favors_source, re.S)[1])
     coverage = {'checkedUtc': datetime.now(timezone.utc).isoformat(),
-                'files': len(samples), 'originalFiles': original_count, 'revisionFiles': len(revision['jobs']),
+                'files': len(samples), 'originalFiles': original_count, 'revisionFiles': len(revision['jobs']) + len(music_records) + len(scene_records),
+                'newMusicVariants': len(music_records),
+                'newSceneSignals': len(scene_records),
                 'counts': dict(Counter(s['kind'] for s in samples)),
                 'charactersDeclared': len(characters), 'charactersPlanned': len(voices),
                 'selectedVoices': len(choices['selections']), 'pendingVoices': len(voices)-len(choices['selections']),

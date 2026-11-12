@@ -108,6 +108,10 @@ init python:
 # Escrita livre de requisito + critério, com revisão e autoavaliação
 # -------------------------------
 label exercicio_escrita(eid, pedido):
+    $ renpy.dynamic("rw_audio_activity")
+    $ renpy.dynamic("rw_audio_activity_before")
+    $ rw_audio_activity_before = rw_audio_activity
+    $ rw_audio_activity = True
     # Escrita livre de um requisito e de um critério de aceitação. Guarda em
     # escritas[eid] = {"req", "crit", "checks", "status", "marcas"}; chamado
     # de novo com o mesmo eid, retoma o rascunho e as marcas da autoavaliação.
@@ -133,6 +137,7 @@ label .redigir:
         jump .redigir
 
     $ escrita_atual["status"] = escrita_guardar(eid, _return)
+    $ rw_audio_activity = rw_audio_activity_before
     if escrita_atual["status"] == "confirmado":
         "Rascunho guardado como confirmado por você. O jogo não avalia o significado do texto: o próximo passo seria revisar com a equipe e com quem fez o pedido."
     else:
@@ -144,6 +149,8 @@ label .redigir:
 # Planejamento com capacidade (ex.: 2 de 4 itens)
 # -------------------------------
 label atividade_planejamento(pid, itens, necessarios, capacidade=2):
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = True
     # O quadro mantém candidatos e compromisso da entrega lado a lado.
     # Devolve a cobertura (0..len(necessarios)) em _return e grava em
     # planejamentos[pid]. necessarios = índices (ou textos) de itens.

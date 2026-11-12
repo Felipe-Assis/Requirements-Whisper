@@ -108,6 +108,7 @@ label st_14_comemoracao:
     with dissolve
 
     $ set_time(20, 40)
+    $ rw_audio_direct("conversa")
     "{i}Mais tarde, a música baixa e a equipe se espalha pelos puffs. Você vai até o guarda-corpo pegar um pouco de vento. Otávio já está lá.{/i}"
 
     show st_techlead thinking at center_zoom

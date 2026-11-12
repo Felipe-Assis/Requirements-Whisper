@@ -1,0 +1,30 @@
+{
+  "output": "X:/audio-local/producao/requirements-whisper-20261111/transicoes-20261111",
+  "voices": [],
+  "jobs": [
+    {
+      "id": "ui__day_end",
+      "kind": "ui",
+      "seconds": 1.2,
+      "frequencies": [523.25, 392.0, 261.63],
+      "peak": 0.12,
+      "seed": 2026111121,
+      "loop": false,
+      "runtime_preferred": true,
+      "path": "entrega/ui/day_end.wav",
+      "prompt": "Sinal não diegético suave de encerramento do dia: três tons descendentes com ataque macio. Só ao desligar a luz/fechar o dia de fato; sem ronco, respiração de personagem ou vitória."
+    },
+    {
+      "id": "ui__favor_complete__warm",
+      "kind": "ui",
+      "seconds": 1.08,
+      "frequencies": [392.0, 493.88, 587.33],
+      "peak": 0.14,
+      "seed": 2026111122,
+      "loop": false,
+      "runtime_preferred": true,
+      "path": "entrega/ui/favor_complete.wav",
+      "prompt": "Fechamento musical curto e contido de um favor, com três tons macios. Não é aprovação da rota inteira nem fanfarra; usa o ponto idempotente de conclusão existente."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ class AudioLocalSelectionTests(unittest.TestCase):
         tree=ast.parse(source)
         data=json.loads((root/'game/data/audio_local.json').read_text(encoding='utf-8'))
         ns={'_rw_audio_re':re,'RW_AUDIO':data,'RW_AUDIO_ASSETS':data['assets']}
-        funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('rw_audio_reaction','rw_audio_resolve')]
+        funcs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('rw_audio_reaction','rw_audio_resolve','rw_audio_direction')]
         exec(compile(ast.Module(body=funcs,type_ignores=[]),'<audio rules>','exec'),ns)
         return ns
 
@@ -35,7 +35,7 @@ class AudioLocalSelectionTests(unittest.TestCase):
         self.assertIsNone(music)
         self.assertEqual(f('bg favor_aterro_abrigo','saude','favor_historia_varal_chuva','preparar')[1],a['ambience']['after_rain_shelter'])
         self.assertIsNone(f('bg favor_cine_sala_escura','saude','favor_historia_cineclube','evento','roda')[2])
-        self.assertEqual(f('bg favor_cine_sala_escura','saude','favor_historia_cineclube','evento','curta')[2],a['ambience']['projector_loop'])
+        self.assertEqual(f('bg favor_cine_sala_escura','saude','favor_historia_cineclube','evento','curta','projecao')[2],a['ambience']['projector_loop'])
         self.assertEqual(f('bg creditos','saude','scene_epilogo_conquistas_final')[0],a['music']['menu'])
         self.assertIsNone(f('bg favor_jardim_joice_chuva','saude','favor_jardim_joice','conhecer')[2])
 
@@ -53,7 +53,7 @@ class AudioLocalSelectionTests(unittest.TestCase):
         ns=self.rules();f=ns['rw_audio_resolve'];a=ns['RW_AUDIO_ASSETS']
         self.assertEqual(f('bg demo_day_auditorio','startup','im_intermissao.fim')[0],a['music']['startup_apresentacao'])
         self.assertEqual(f('bg escritorio_interior_festa','saude','im_intermissao.fim')[1],a['ambience']['office_gathering'])
-        self.assertEqual(f('bg escritorio_interior_manha','saude','scene_10_criacao_casos_uso')[0],a['music']['estudo'])
+        self.assertEqual(f('bg escritorio_interior_manha','saude','scene_10_criacao_casos_uso')[0],a['music']['saude_foco'])
         self.assertEqual(f('bg escritorio_interior_manha','saude','scene_2_escritorio')[0],a['music']['saude_escritorio'])
 
     def test_directed_cues_keep_their_real_text_owner_and_audio(self):

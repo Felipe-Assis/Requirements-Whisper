@@ -269,6 +269,8 @@ init python:
 
 
 label rast_atividade(qid):
+    $ renpy.dynamic("rw_audio_activity")
+    $ rw_audio_activity = True
     $ rast_iniciar(qid)
 
 label .quadro:

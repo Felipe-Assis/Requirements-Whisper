@@ -1,0 +1,136 @@
+"""Direção narrativa pura, sem inicializar o SDK ou carregar áudio."""
+import ast
+import json
+from pathlib import Path
+import textwrap
+import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def rules():
+    source = (ROOT / 'game/logic/audio_local.rpy').read_text(encoding='utf-8')
+    tree = ast.parse(textwrap.dedent(source.split('init 20 python:\n', 1)[1]))
+    data = json.loads((ROOT / 'game/data/audio_local.json').read_text(encoding='utf-8'))
+    for family in ('saude_foco', 'saude_celebracao', 'startup_foco', 'startup_tensao',
+                   'startup_celebracao', 'corporativo_foco', 'corporativo_tensao',
+                   'corporativo_celebracao'):
+        data['assets']['music'].setdefault(family, family + '.ogg')
+    ns = {'RW_AUDIO': data, 'RW_AUDIO_ASSETS': data['assets']}
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+    exec(compile(ast.Module(body=functions, type_ignores=[]), '<audio direction>', 'exec'), ns)
+    return ns
+
+
+class MusicDirectionTests(unittest.TestCase):
+    def test_focus_keeps_each_route_identity(self):
+        ns = rules()
+        for route, label, bg in (
+            ('saude', 'scene_18_codificacao_implementacao', 'bg escritorio_interior_manha'),
+            ('startup', 'st_17_testes_seguranca', 'bg startup_coworking_tarde'),
+            ('corporativo', 'co_16_codificacao', 'bg escritorio_interior_tarde')):
+            self.assertEqual(ns['rw_audio_resolve'](bg, route, label)[0],
+                             ns['RW_AUDIO_ASSETS']['music'][route + '_foco'])
+
+    def test_release_tension_requires_the_problem_moment(self):
+        ns = rules(); f = ns['rw_audio_resolve']; music = ns['RW_AUDIO_ASSETS']['music']
+        for route, label, bg in (('startup', 'st_18_lancamento', 'bg startup_coworking_tarde'),
+                                 ('corporativo', 'co_18_implantacao_avaliacao', 'bg escritorio_interior_noite')):
+            self.assertNotEqual(f(bg, route, label)[0], music[route + '_tensao'])
+            self.assertEqual(f(bg, route, label, moment='problema')[0], music[route + '_tensao'])
+            self.assertNotEqual(f(bg, route, label, moment='recuperacao')[0], music[route + '_tensao'])
+
+    def test_celebration_is_local_and_does_not_approve_a_demonstration(self):
+        ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
+        self.assertEqual(f('bg startup_terraco_noite', 'startup', 'st_14_comemoracao')[0], m['startup_celebracao'])
+        self.assertEqual(f('bg escritorio_interior_festa', 'saude', 'scene_15_aniversario_surpresa')[0], m['saude_celebracao'])
+        self.assertEqual(f('bg escritorio_interior_festa', 'corporativo', 'co_14_comemoracao', moment='silencio')[0], None)
+        self.assertEqual(f('bg escritorio_interior_tarde', 'saude', 'scene_20_deploy_final')[0], m['saude_foco'])
+        self.assertEqual(f('bg escritorio_interior_noite', 'saude', 'scene_20_deploy_final', moment='celebracao')[0], m['saude_celebracao'])
+        self.assertEqual(f('bg demo_day_auditorio', 'startup', 'st_18_lancamento')[0], m['startup_apresentacao'])
+        self.assertEqual(f('bg demo_day_auditorio', 'startup', 'st_18_lancamento', moment='resultado')[0], m['epilogo_reflexivo'])
+
+    def test_projection_ends_before_the_conversation(self):
+        ns = rules(); f = ns['rw_audio_resolve']; bg = 'bg favor_cine_sala_escura'
+        self.assertEqual(f(bg, 'saude', 'favor_historia_cineclube', 'evento', 'curta', 'projecao')[2], ns['RW_AUDIO_ASSETS']['ambience']['projector_loop'])
+        self.assertIsNone(f(bg, 'saude', 'favor_historia_cineclube', 'evento', 'curta', 'conversa')[2])
+        self.assertIsNone(f(bg, 'saude', 'favor_historia_cineclube', 'evento', 'roda', 'projecao')[2])
+        self.assertIsNone(f(bg, 'saude', 'favor_historia_cineclube', 'evento', 'curta', 'presente')[0])
+        self.assertIsNone(f(bg, 'saude', 'favor_historia_cineclube', 'evento', 'curta', 'presente')[2])
+        self.assertEqual(f('bg favor_cine_sala_acesa', 'saude', 'favor_historia_cineclube', 'evento', 'comentada', 'projecao')[2], ns['RW_AUDIO_ASSETS']['ambience']['projector_loop'])
+
+    def test_retirement_silence_removes_the_gathering_until_cake(self):
+        ns = rules(); f = ns['rw_audio_resolve']; a = ns['RW_AUDIO_ASSETS']
+        quiet = f('bg escritorio_interior_festa', 'corporativo', 'co_14_comemoracao', moment='silencio')
+        cake = f('bg escritorio_interior_festa', 'corporativo', 'co_14_comemoracao', moment='celebracao')
+        self.assertIsNone(quiet[0])
+        self.assertEqual(quiet[1], a['ambience']['escritorio_noite'])
+        self.assertEqual(cake[:2], (a['music']['corporativo_celebracao'], a['ambience']['office_gathering']))
+
+    def test_special_rooms_and_home_keep_their_identity(self):
+        ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
+        for bg, route, label, expected in (
+            ('bg sala_reunioes_manha', 'corporativo', 'co_13_arquitetura', 'cab'),
+            ('bg sala_servidores', 'corporativo', 'co_18_implantacao_avaliacao', 'servidores'),
+            ('bg escritorio_medica', 'saude', 'scene_6_entrevista_doutoras', 'saude_escuta')):
+            self.assertEqual(f(bg, route, label)[0], m[expected])
+        self.assertNotEqual(f('bg quarto_noite', 'startup', 'st_16_codificacao')[0], m['startup_foco'])
+
+    def test_context_switches_keep_same_track_and_apply_gain(self):
+        ns = rules()
+        store = SimpleNamespace(rw_audio_context=None, rw_audio_label='st_16_codificacao',
+                                rw_audio_moment=None, rw_audio_in_transit=False,
+                                rw_audio_legacy_seen=None, rw_audio_screens=None,
+                                rw_audio_achievements=None)
+        renpy = Mock()
+        renpy.get_attributes.return_value = ('startup_coworking_manha',)
+        renpy.get_filename_line.return_value = ('game/story/rota_startup/st_16_codificacao.rpy', 30)
+        renpy.get_screen.return_value = None
+        renpy.music.get_playing.return_value = None
+        ns.update(store=store, renpy=renpy, current_route=lambda: 'startup',
+                  favor_historia_valor=lambda *args: None, rw_audio_allowed=lambda: True,
+                  RW_AUDIO_LOG=[], rw_audio_music_play=Mock())
+        ns['rw_audio_tick']()
+        renpy.get_attributes.return_value = ('startup_coworking_tarde',)
+        ns['rw_audio_tick']()
+        music_calls = ns['rw_audio_music_play'].call_args_list
+        self.assertEqual(len(music_calls), 2)
+        self.assertEqual(music_calls[0].args, music_calls[1].args)
+        self.assertTrue(all(call.kwargs['transition'] == 1.5 for call in music_calls))
+        self.assertEqual(store.rw_audio_music_gain, .4)
+
+    def test_voice_ducking_follows_scene_gain_and_load_refreshes_mix(self):
+        ns = rules(); renpy = Mock()
+        ns.update(store=SimpleNamespace(rw_audio_context=None, rw_audio_music_gain=.4),
+                  renpy=renpy, _rw_audio_time=SimpleNamespace(monotonic=lambda: 100.),
+                  _rw_audio_voice_time=0., _rw_audio_mix=None, rw_audio_music_volume=Mock())
+        renpy.music.get_playing.return_value = None
+        ns['rw_audio_volumes']()
+        ns['rw_audio_music_volume'].assert_any_call(.4, delay=.6)
+        renpy.music.get_playing.return_value = 'voice.ogg'
+        ns['rw_audio_volumes']()
+        ns['rw_audio_music_volume'].assert_any_call(.4 * .44, delay=.18)
+        ns['rw_audio_after_load']()
+        self.assertIsNone(ns['_rw_audio_mix'])
+
+    def test_late_terrace_conversation_lowers_the_same_celebration(self):
+        ns = rules(); f = ns['rw_audio_direction']
+        party = f('bg startup_terraco_noite', 'startup', 'st_14_comemoracao')
+        quiet = f('bg startup_terraco_noite', 'startup', 'st_14_comemoracao', 'conversa')
+        self.assertEqual(party[0], quiet[0])
+        self.assertEqual(party[1], .44)
+        self.assertEqual(quiet[1], .30)
+
+    def test_story_source_restores_context_after_helpers(self):
+        ns = rules(); f = ns['rw_audio_story_label']
+        self.assertEqual(f('game/story/rota_startup/st_18_lancamento.rpy', 'im_intermissao.fim'), 'st_18_lancamento')
+        self.assertEqual(f('game/story/favores/02_prova.rpy', 'favor_historia_presente'), 'favor_historia_prova')
+        self.assertEqual(f('game/scripts/mechanics/oficina_startup.rpy', 'st_16_codificacao'), 'st_16_codificacao')
+        self.assertEqual(f('game/story/intermissoes/startup/s08.rpy', 'favor_historia_prova'), 'im_intermissao')
+
+
+if __name__ == '__main__':
+    unittest.main()

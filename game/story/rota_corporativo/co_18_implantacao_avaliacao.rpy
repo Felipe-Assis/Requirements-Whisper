@@ -54,6 +54,7 @@ label co_18_implantacao_avaliacao:
     $ set_time(2, 10)
     show co_dev serious at right_zoom
     with dissolve
+    $ rw_audio_direct("problema")
     co_dev "Opa. A validação acusou registro com caractere quebrado."
 
     if co_ok_risco:
@@ -116,6 +117,7 @@ label co_18_implantacao_avaliacao:
     co_legado "Rodando o script de reversão do passo quatro. O mesmo que a gente testou no ensaio."
     "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
 
+    $ rw_audio_direct("recuperacao")
     $ set_time(2, 30)
     hide co_legado
     hide co_qualidade

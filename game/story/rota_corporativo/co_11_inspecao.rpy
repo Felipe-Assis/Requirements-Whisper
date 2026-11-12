@@ -4,6 +4,7 @@
 # conquista co_conq_inspetor. Fonte: docs/rotas/corporativo.md, co_11.
 
 label co_11_inspecao:
+    $ rw_audio_direct("social")
     $ set_available("co_legado", "co_dev", "co_supervisora", "co_solicitante")
     $ set_time(14, 0)
 
@@ -21,6 +22,7 @@ label co_11_inspecao:
     co_mentora "A [NOME_CO_QUALIDADE] conduz. Eu observo e dou palpite quando ela deixar."
 
     show co_qualidade thinking at right_zoom
+    $ rw_audio_direct("foco")
     co_qualidade "Checklist curto. Para cada requisito, cinco perguntas:"
     "Falta alguma coisa?\nTem duas leituras?\nBriga com outra regra?"
     "É estranho ao contexto?\nDá para testar?"
@@ -126,6 +128,7 @@ label co_11_inspecao:
 
     $ advance_minutes(30)
     show co_qualidade thinking at right_zoom
+    $ rw_audio_direct("social")
     co_qualidade "Último, e esse é bônus. Apareceu no documento ontem à noite:"
     "\"RF-12: O Compasso deve ter um chatbot com avatar 3D para receber o solicitante.\""
     co_qualidade "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado."

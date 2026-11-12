@@ -1,4 +1,5 @@
 label scene_12_especificacao_requisitos:
+    $ rw_audio_direct("social")
     $ set_available("developer_ai", "developer_coding", "developer_management", "developer_project", "developer_security", "developer_test")
 
     play music music_office_focused_2 fadein 1.0
@@ -16,6 +17,7 @@ label scene_12_especificacao_requisitos:
     pause 0.4
     window show
 
+    $ rw_audio_direct("foco")
     "Checklist de inspeção:\n• Alguma informação importante está ausente?\n• Existe ambiguidade (dupla interpretação)?\n• Alguma regra está inconsistente ou contraditória?\n• Tem algum detalhe estranho, que foge do contexto ou da linguagem do usuário?\n• O requisito é testável, específico e mensurável?"
 
     "{i}Vocês abrem juntos o documento de requisitos e começam a analisar linha por linha.{/i}"
@@ -167,6 +169,7 @@ label scene_12_especificacao_requisitos:
 
     "{i}Vocês seguem aplicando o checklist nos próximos requisitos, encontrando e corrigindo detalhes ausentes ou ambíguos, e ajustando a linguagem técnica para a do usuário final.{/i}"
     $ registrar("saude_reg_inspecao")
+    $ rw_audio_direct("social")
 
     show developer_quality serious at right_zoom
     developer_quality "Deixa eu inspecionar também? Requisito estranho ou fora do padrão a gente corta antes de complicar pro time!"

@@ -4,6 +4,7 @@
 # co_reg_classificacao. Fonte: docs/rotas/corporativo.md, co_06.
 
 label co_06_avaliacao:
+    $ rw_audio_direct("social")
     $ set_available("co_legado", "co_dev", "co_supervisora", "co_solicitante")
     $ set_time(14, 0)
 
@@ -41,6 +42,7 @@ label co_06_avaliacao:
 
     $ advance_minutes(30)
     show co_qualidade thinking at right_zoom
+    $ rw_audio_direct("foco")
     co_qualidade "Agora você. Este aqui veio da [NOME_CO_SUPERVISORA]."
     "\"A consulta do chamado deve responder em até 3 s para 95\% dos acessos, com 1.500 usuários simultâneos no pico das 9h.\""
 
@@ -112,6 +114,7 @@ label co_06_avaliacao:
 
     co_qualidade "O motivo das colunas: cada tipo se verifica de um jeito. Funcional, com teste de função. Não funcional, com teste de carga."
     co_qualidade "Restrição, com revisão de arquitetura. Desejo, com conversa com quem pediu."
+    $ rw_audio_direct("social")
     co_qualidade "E olha, ninguém acerta tudo de primeira. Uma vez eu classifiquei \"relatório em PDF\" como restrição. Passei vergonha no CAB."
 
     menu (tipo="conversa"):

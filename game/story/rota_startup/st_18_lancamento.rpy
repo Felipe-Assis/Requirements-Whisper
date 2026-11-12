@@ -113,6 +113,7 @@ label st_18_lancamento:
         $ advance_minutes(40)
         "{i}Às 12h40 o pico passa, e ninguém precisou fazer nada. É a melhor coisa que pode acontecer num pico.{/i}"
     else:
+        $ rw_audio_direct("problema")
         $ advance_minutes(15)
         "{i}Às 12h15, o tempo de abertura da lista sobe de 2 para 6 segundos.{/i}"
         show st_mobile serious at center_zoom
@@ -121,6 +122,7 @@ label st_18_lancamento:
         st_techlead "O banco está no limite de conexões. O teste que a gente refez semana passada mostrou isso, mas o ajuste ficou na fila. Faltou aplicar antes do pico."
         "{i}Otávio aplica o limite de conexões nas funções. Vinte minutos depois, a lista volta a abrir em 1,6 segundo.{/i}"
         $ advance_minutes(20)
+        $ rw_audio_direct("recuperacao")
         st_qualidade "Ninguém perdeu dado. Mas foram vinte minutos de gente esperando no bandejão."
         st_techlead "Anota para a retrospectiva: teste que acha problema só ajuda se a correção entrar antes do pico."
         $ energia_gastar(1, _("pico do semestre sem o ajuste"))
@@ -272,6 +274,7 @@ label st_18_lancamento:
 
     show st_mentora neutral at center_zoom
     with dissolve
+    $ rw_audio_direct("resultado")
     $ _st_status = projeto_avaliar("startup")["status"]
     if _st_status == "consistente":
         st_mentora "Cancelar, confirmar e desfazer passaram na amostra da revisão demonstrada. Essa é a conclusão que o relatório sustenta."

@@ -1,5 +1,7 @@
 # Trilhas por lugar e situação
 
+Execução concluída no projeto 1.8.0-trilhas: as oito variantes deste plano foram geradas e instaladas, totalizando 44 trilhas. Os parágrafos de planejamento abaixo preservam a proposta original de 36 + 8. Estado, uso e testes atuais em [audio-trilhas-entrega.md](audio-trilhas-entrega.md); evolução da direção em [audio-paisagem-sonora.md](audio-paisagem-sonora.md).
+
 Atualização de 11/11/2026, após o autor pedir mais variedade por cenário/prédio e por situação. Há **36 trilhas produzidas: 32 bases e quatro variações** (`saude_escuta`, `startup_apresentacao`, `corporativo_plantao`, `epilogo_reflexivo`). Isso é inventário, não prova de que todas aparecem numa partida.
 
 A [auditoria de uso](audio-auditoria-uso.md) confirmou tanto problemas de seleção quanto falta de variantes dramáticas. A primeira correção reaproveitou arquivos; a próxima produção deve resolver os contrastes ainda ausentes.

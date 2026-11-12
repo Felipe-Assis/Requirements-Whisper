@@ -123,7 +123,7 @@
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:101"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:102"
   },
   {
     "character": "joice",
@@ -383,5 +383,362 @@
     "reaction": "concordancia",
     "reason": "Aceita o ramo de ficar um pouco sem discutir trabalho; a pergunta sobre a cadeira inaugura a pausa.",
     "source": "game/story/joice.rpy:143"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo.",
+    "reaction": "concordancia_aham",
+    "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:51"
+  },
+  {
+    "character": "developer_security",
+    "text": "Perfeito. Prevenção é sempre melhor que remediar depois. É como dizemos no projeto: 'Corrigir bug de segurança no início custa centavos, no fim custa caro!'",
+    "reaction": "concordancia",
+    "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:129"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:90"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Boa solução! Vamos equilibrar essas demandas no levantamento, pensando em fluxos práticos para cada perfil de usuário.",
+    "reaction": "concordancia",
+    "reason": "Aprova o equilíbrio proposto entre notificações e relatórios, sem escolher apenas uma médica.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:85"
+  },
+  {
+    "character": "doutora_1",
+    "text": "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.",
+    "reaction": "concordancia_aham",
+    "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:88"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Ótima observação, [NOME_DEVELOPER_PROJECT]! Essa separação é fundamental para facilitar manutenções e evitar bugs futuros.",
+    "reaction": "concordancia",
+    "reason": "Concorda presencialmente com a revisão do fluxograma; a fala anterior do colega é escrita no chat.",
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:54"
+  },
+  {
+    "character": "developer_requirements",
+    "text": "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app móvel do ByeByeFumo e a geração automática de indicadores.",
+    "reaction": "concordancia_aham",
+    "reason": "Reconhece a ideia de IA, mas mantém o fluxo básico como prioridade; gesto de acolhimento, sem aprovar entrega futura.",
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:62"
+  },
+  {
+    "character": "developer_ai",
+    "text": "Gostei. Se precisar automatizar migração, posso ajudar com scripts e pipelines.",
+    "reaction": "concordancia",
+    "reason": "Aceita a proposta híbrida e oferece colaboração com migração.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:92"
+  },
+  {
+    "character": "developer_project",
+    "text": "Interessante! Podemos começar simples e ir separando módulos críticos aos poucos.",
+    "reaction": "percepcao",
+    "reason": "Percebe como a proposta híbrida pode começar simples e separar módulos gradualmente.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:88"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Combinado. Mantemos o que já foi especificado e testado. A integração fica registrada para investigar, sem data prometida.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita o acordo de preservar autosave e escalas e investigar a integração sem data prometida.",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:176"
+  },
+  {
+    "character": "developer_coding",
+    "text": "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro.",
+    "reaction": "concordancia",
+    "reason": "Valida a refatoração que acabou de ser selecionada, sem aprovar os outros itens pendentes do PR.",
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:35"
+  },
+  {
+    "character": "developer_quality",
+    "text": "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita o chamado para revisar documentação, dentro do ramo correspondente.",
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:47"
+  },
+  {
+    "character": "developer_security",
+    "text": "Exato. Em dado clínico, rastreabilidade é requisito, não luxo.",
+    "reaction": "concordancia",
+    "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:148"
+  },
+  {
+    "character": "developer_project",
+    "text": "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:123"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Começou pelo lugar certo.",
+    "reaction": "concordancia",
+    "reason": "Aprova o interesse inicial do jogador pelas avaliações dos estudantes.",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:133"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total.",
+    "reaction": "concordancia",
+    "reason": "Confirma a classificação funcional e explica sua forma de teste.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:39"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende.",
+    "reaction": "concordancia_aham",
+    "reason": "Confirma ideia a validar com restrições; não promete importação na versão 1.0.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:100"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita mostrar como reescrever a anotação durante a revisão da tarde.",
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:150"
+  },
+  {
+    "character": "st_techlead",
+    "text": "Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido.",
+    "reaction": "concordancia",
+    "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:123"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.",
+    "reaction": "risada_aberta",
+    "reason": "Davi é explicitamente quem ri da história do SMS; não atribuir riso ao narrador.",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:44"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
+    "reaction": "risadinha",
+    "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:124"
+  },
+  {
+    "character": "st_mentora",
+    "text": "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.",
+    "reaction": "concordancia",
+    "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:224"
+  },
+  {
+    "character": "st_ceo",
+    "text": "Então no demo day eu mostro a Bia confiando no total e o consentimento como próximo passo. Gostei. Dá pra contar essa história.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:226"
+  },
+  {
+    "character": "st_techlead",
+    "text": "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.",
+    "reaction": "concordancia",
+    "reason": "Aceita o plano de testes antes do código e PR pequeno, não o resultado de uma bancada ainda não feita.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:48"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Pô, nem vi. Botei esse log pra depurar e esqueci lá.",
+    "reaction": "percepcao",
+    "reason": "Descobre o log esquecido após o comentário preciso do jogador; percepção do erro, sem riso.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:135"
+  },
+  {
+    "character": "st_mobile",
+    "text": "Discussão boa. Fica o seu, com um comentário explicando os dois caminhos.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a explicação do nome da função e combina documentar os dois caminhos.",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:187"
+  },
+  {
+    "character": "co_mentora",
+    "text": "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\".",
+    "reaction": "concordancia",
+    "reason": "Confirma a inferência de que a falta de descrição faz a pessoa ligar novamente.",
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:76"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar.",
+    "reaction": "concordancia_aham",
+    "reason": "Confirma desempenho como não funcional; apenas a resposta selecionada recebe assentimento.",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:66"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir.",
+    "reaction": "concordancia",
+    "reason": "Confirma a restrição de ambiente e CAB, depois de outra pergunta e bloco de trabalho.",
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:87"
+  },
+  {
+    "character": "co_legado",
+    "text": "Isso. E com a central atendendo o tempo todo, que ninguém aqui pode parar.",
+    "reaction": "concordancia",
+    "reason": "Concorda com a reformulação do colega: substituir aos poucos, mantendo a central aberta.",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:63"
+  },
+  {
+    "character": "co_dev",
+    "text": "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3.",
+    "reaction": "percepcao",
+    "reason": "Compreende que a camada traduz o código 3 do legado; gesto de descoberta, sem dizer Certo.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:70"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
+    "reaction": "concordancia_aham",
+    "reason": "Valida histórico só de inclusão no ramo que o propõe.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:104"
+  },
+  {
+    "character": "co_dev",
+    "text": "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos.",
+    "reaction": "concordancia",
+    "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:132"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
+    "reaction": "concordancia_aham",
+    "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:203"
+  },
+  {
+    "character": "co_legado",
+    "text": "Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe.",
+    "reaction": "concordancia",
+    "reason": "Concorda com caracterizar o comportamento antes da mudança pequena.",
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:48"
+  },
+  {
+    "character": "co_dev",
+    "text": "Pegou. Os testes passavam porque nenhum chamava a API direto.",
+    "reaction": "percepcao",
+    "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:158"
+  },
+  {
+    "character": "co_dev",
+    "text": "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:169"
+  },
+  {
+    "character": "developer_management",
+    "text": "Gostei das perguntas abertas. Glossário bom também mostra o que a gente ainda não sabe.",
+    "reaction": "concordancia_aham",
+    "reason": "Aprova as perguntas marcadas como dúvidas no glossário da primeira semana.",
+    "source": "game/story/intermissoes/saude/s01.rpy:37"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Oxe. Se eu olhasse só a lista, ia achar que os sucos também estavam errados.",
+    "reaction": "percepcao",
+    "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
+    "source": "game/story/intermissoes/startup/s03.rpy:140"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Olha só. Então vocês já estavam pensando nisso antes de ele perguntar.",
+    "reaction": "percepcao",
+    "reason": "Descobre que a inspeção fez as mesmas perguntas sobre reabertura que Wellington faria.",
+    "source": "game/story/intermissoes/corporativo/s03.rpy:85"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Fechada. Prometo.",
+    "reaction": "concordancia",
+    "reason": "Aceita observar a central em silêncio, sem encobrir a conversa do atendimento com mais vozes.",
+    "source": "game/story/intermissoes/corporativo/s03.rpy:98"
+  },
+  {
+    "character": "joice",
+    "text": "Claro. O lápis está aqui justamente para essas horas.",
+    "reaction": "concordancia",
+    "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
+    "source": "game/story/joice.rpy:116"
+  },
+  {
+    "character": "joice",
+    "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
+    "source": "game/story/joice.rpy:201"
+  },
+  {
+    "character": "joice",
+    "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
+    "reaction": "concordancia",
+    "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
+    "source": "game/story/joice.rpy:281"
+  },
+  {
+    "character": "favor_nina",
+    "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
+    "source": "game/story/favores/03_concurso_joice.rpy:47"
+  },
+  {
+    "character": "favor_lia",
+    "text": "Isso, por favor.",
+    "reaction": "concordancia",
+    "reason": "Aceita o compromisso de comer primeiro enquanto os outros assumem serviço e limpeza.",
+    "source": "game/story/favores/05_jantar.rpy:34"
+  },
+  {
+    "character": "favor_iara",
+    "text": "Ela ri primeiro e alisa o envelope.",
+    "reaction": "risadinha",
+    "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
+    "source": "game/story/favores/07_varal.rpy:13"
+  },
+  {
+    "character": "joice",
+    "text": "Combinado. O passeio continua tendo acontecido.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
+    "source": "game/story/favores/08_campus_avesso.rpy:91"
+  },
+  {
+    "character": "favor_nara",
+    "text": "Essa frase eu quero. Pode usar.",
+    "reaction": "concordancia",
+    "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
+    "source": "game/story/favores/10_portfolio.rpy:38"
+  },
+  {
+    "character": "favor_sergio",
+    "text": "Esse consigo manter. Se precisar de você para trocar uma palavra, a página envelhece no balcão.",
+    "reaction": "concordancia_aham",
+    "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
+    "source": "game/story/favores/11_catalogo.rpy:33"
+  },
+  {
+    "character": "favor_aline",
+    "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
+    "reaction": "concordancia",
+    "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
+    "source": "game/story/favores/13_voluntariado.rpy:32"
   }
 ]
