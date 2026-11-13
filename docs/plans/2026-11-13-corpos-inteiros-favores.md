@@ -4,21 +4,21 @@
 
 TodoWrite indisponível nesta sessão; este plano mantém o acompanhamento equivalente.
 
-- [em andamento] Coordenação: contratos de arte e cenas, produção, integração, revisão, HTML e commits na main local.
+- [concluído] Coordenação: contratos, produção, integração, revisão, HTML e implementação na main local, commit `7cac26b`. Fechamento e limites em `../reviews/2026-11-13-fechamento-elenco-copa-varal.md`.
 - [concluído] Contrato de uso: 42 variações mapeadas por roupa, gesto, encontro e condições, em [contrato-cenas](../arte/corpos-favores-2026-11-13/contrato-cenas.md). Posicionamento final depende das artes.
 - [concluído] Produção A: Dora, Iara, Lia e Guto — 24 sprites entregues, alfa e hashes conferidos pelo produtor; composição no motor ainda pendente.
 - [concluído] Produção B: Dona Nair, Seu Ademar e Nina — 18 sprites entregues e conferidos pelo integrador. Uso no motor e resíduos de alfa ainda exigem QA.
 - [concluído] Integração das 42 variações, preservando retratos, identidades e regras dos favores; QA final em `docs/arte/corpos-favores-2026-11-13/qa-integracao.md` supersede as pendências de composição acima.
 - [concluído] Testes no motor: corpos 62/308, isolamento 11/36, avatares 16/79, presença 32/146, cinco testes CPU e lint 13h10 limpo. Revisão e consolidação finais do coordenador ainda pendentes.
 - [concluído] Catálogos reconciliados com os 42 corpos, 18 sprites esportivos, duas CGs e 15 favores; fontes e provas por hash em `docs/arte/catalogo-final-elenco-copa-2026-11-13/`.
-- [pendente] Consolidação e commit seletivo pelo coordenador; nenhum commit desta frente documental.
-- [pendente] Varredura de worktrees autorizada pelo usuário: remover apenas limpos, inativos e integrados; registrar exceções e preservar trabalhos ativos.
+- [concluído] Consolidação seletiva: 331 arquivos integrados em `7cac26b`, preservando 63 arquivos preexistentes, a prévia de áudio externa e resíduos de origem não comprovada.
+- [concluído] Varredura dedicada do jogo: baseline `continuidade-compat-base` integrada e pacote Git temporário redundante removidos; campanha-completa e demais trabalhos não comprovadamente descartáveis preservados. Auditorias globais entregues no X:; a outra sessão assumiu o restante da limpeza e Docker/WSL.
 - [concluído] Limpeza seletiva do Docker: 18 containers temporários, 24 imagens sem consumidores e nove volumes de dependências/cache removidos; bancos e demais volumes preservados. Docker restaurado, 29 containers presentes e 27 em execução. VHDX não compactado: a elevação do Windows foi cancelada. Registros no X:, em `limpeza-global-13nov/docker/`.
 - [concluído] Correções F1/F2: colega visível no jantar, fundos secos próprios para a Copa e vínculos de áudio preservados; evidências em `docs/arte/campeonato-2026-11-13/integracao/`.
 - [concluído] Reancoragem inequívoca de 34 referências de áudio deslocadas por alterações de roteiro; apenas campos `source` alterados, 42 testes CPU aprovados, sem mudar falas ou sons.
 - [concluído] Composição do varal corrigida por contexto de enquadramento, inspeção da série adicionada à folha existente e gates preservados. SDK: 44 casos/196 asserções, save/load e rollback aprovados. A leitura visual do reflexo continua ambígua; ver `docs/arte/varal-serie-2026-11-13/integracao/qa-motor.md`.
-- [pendente] Reconciliação final dos HTMLs e hashes após F1/F2/Varal; frente documental designada, sem alterações ao motor.
-- [pendente] Triagem das 48 falhas e 24 erros da bateria CPU geral: separar verificações antigas de regressões reais, corrigir o que pertence à entrega e registrar limites com evidência. Frente de QA designada, separada dos catálogos.
+- [concluído] HTMLs e contrato de preservação reconciliados: 858 hashes, 2.931 links, 83 movimentos históricos e 543 verificações de preservação. Evidências antigas não foram promovidas a execução atual.
+- [concluído] Triagem encerrada: suíte CPU final com 431 testes, zero falhas e um teste opcional pulado; lint final limpo. Correções de fixtures e âncoras documentadas, sem mudar áudio ou falas para contornar testes.
 
 ## Direção aprovada e decisões de execução
 

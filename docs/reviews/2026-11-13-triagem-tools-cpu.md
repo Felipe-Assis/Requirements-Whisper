@@ -1,5 +1,7 @@
 # Triagem da suíte CPU `tools/` — 13/11/2026
 
+Fechamento posterior pelo coordenador: as cinco pendências abaixo foram resolvidas pelas frentes de áudio e preservação. A execução consolidada teve 431 testes, zero falhas e um opcional pulado. A matriz e os totais intermediários foram mantidos para rastrear o diagnóstico; ver [fechamento final](2026-11-13-fechamento-elenco-copa-varal.md).
+
 Pasta canônica, HEAD `619e2be` + árvore de trabalho. Só testes foram alterados (8 arquivos, +56/−10); nenhum runtime, catálogo, áudio ou arte. Diff em [`2026-11-13-triagem-tools-cpu.patch`](2026-11-13-triagem-tools-cpu.patch); hashes em [`2026-11-13-triagem-tools-cpu.json`](2026-11-13-triagem-tools-cpu.json). Sem commit e sem HTML. Não foi preciso SDK: nada de runtime mudou.
 
 ## Resultado

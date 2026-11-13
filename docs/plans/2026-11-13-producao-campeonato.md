@@ -13,7 +13,7 @@ A única etapa coordenadora em andamento permanece no [plano dos corpos inteiros
 - [concluído] Ambiente seco/noite vinculado aos recursos existentes; chuva herdada corrigida. Nenhum áudio novo produzido, nem audição artística realizada nesta rodada.
 - [concluído] Registro no mapa, inventário, conquistas e retornos; coexistência com o Varal verificada.
 - [concluído] Testes CPU/motor, save/load/rollback, teclado/texto ampliado, HTML e revisão documentados nos relatórios abaixo.
-- [pendente] Conferência consolidada e commits na main local pelo coordenador.
+- [concluído] Conferência consolidada e integração na main local em `7cac26b`; suíte CPU final com 431 testes, zero falhas e um teste opcional pulado. Lint limpo e fechamento em `../reviews/2026-11-13-fechamento-elenco-copa-varal.md`.
 
 ## Supersessão documental após QA final
 

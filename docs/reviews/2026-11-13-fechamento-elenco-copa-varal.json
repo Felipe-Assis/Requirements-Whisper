@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-13",
+  "branch": "main",
+  "implementation_commit": "7cac26b",
+  "cpu": {
+    "command": "python -B -m unittest discover -s tools -p test_*.py",
+    "tests": 431,
+    "skipped": 1,
+    "failures": 0,
+    "exit_code": 0
+  },
+  "renpy_lint": {
+    "version": "8.5.3.26051504",
+    "exit_code": 0,
+    "dialogue_blocks": 6354,
+    "menus": 384,
+    "images": 565,
+    "screens": 135
+  },
+  "logs": [
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\continuidade-qa\\cpu-final-13nov.txt",
+      "sha256": "7dcb07b5e968a108895c370b1598e729d61b20a12dbe53bb51cb418370587be0"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\continuidade-qa\\lint-final-13nov.txt",
+      "sha256": "a9002b46a3234bac7ec3362b745abb5ab3010c33f6c5bd8cdbde95989d5fdfa9"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\continuidade-qa\\lint-final-result.json",
+      "sha256": "77b43bec6cbe72f20bb9481861ffc15d0f193c083648752ffc2c7f87245d2c34"
+    }
+  ],
+  "preserved_author_files": 63,
+  "excluded_external_audio": "docs/catalogo/amostras-audio/previa_transicoes.ogg",
+  "scope": "CPU complete; motor results and sampled captures are linked in the closing report. No full campaign, Web, audio audition or new executable."
+}
