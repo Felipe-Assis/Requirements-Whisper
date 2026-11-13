@@ -3,9 +3,13 @@ import hashlib
 import json
 import re
 from pathlib import Path
+try:
+    from .catalog_occurrences import enrich_occurrences
+except ImportError:
+    from catalog_occurrences import enrich_occurrences
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/arte/localidades-final-2026-11-12"
+OUT = ROOT / "docs/arte/mainquests-progresso-2026-11-13"
 FAMILY_PLACES = {
     "republica": ["Cozinha da República", "Quarto atual protagonista", "Entrada República"],
     "predio_projeto": ["Copa Polo", "Fachada Polo", "Festa Polo ativa", "Escritório Polo cotidiano", "Arquivo", "Reunião Polo", "Servidores", "Biblioteca", "Laboratório"],
@@ -32,7 +36,7 @@ def main():
     audit = json.loads((ROOT / "docs/arte/auditoria-conteudo-fundos-2026-11-12/inventario.json").read_text(encoding="utf-8"))
     backgrounds = {x["path"]: x for x in audit["backgrounds"]}
     assets = {x["path"]: x for x in atlas["assets"]}
-    registry_path = OUT / "registro-imagens.json"
+    registry_path = ROOT / "docs/arte/localidades-final-2026-11-12/registro-imagens.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else {}
     places = atlas["maps"]["locations"]
     sources = {}
@@ -124,10 +128,28 @@ def main():
         if "joice" in path.lower() and not family:
             lids += ["casa_joice", "praca_campus", "orla", "galeria"]
         cg_places = {"j6_campus": ["predio_projeto"], "j7_casual_preto": ["cafe_esquina"], "j8_chuva": ["casa_joice"], "j9_casa": ["casa_joice"], "j9_casa_noite": ["casa_joice"], "j10_praia": ["praca_campus"], "j2_cafe": ["cafe_esquina"], "j2_cafe_noite": ["cafe_esquina"], "j2_orla": ["orla"], "j1_seco": ["casa_joice"], "j1_chuva": ["casa_joice"], "j5_casa": ["casa_joice"], "j5_campus": ["predio_projeto"]}
+        cg_places.update({"favor_mostra": ["aceleradora"], "favor_cineclube": ["cineclube"],
+                          "favor_portfolio": ["galeria"], "favor_catalogo": ["galeria"],
+                          "favor_academia": ["academia"], "favor_voluntariado": ["pontes"],
+                          "favor_animais": ["pontes"], "favor_prova": ["predio_projeto"],
+                          "favor_feira": ["praca_campus"], "favor_feira_noite": ["praca_campus"],
+                          "favor_jantar": ["republica"], "favor_varal_chuva": ["aterro"],
+                          "favor_varal_chuva_noite": ["aterro"], "favor_campus_avesso": ["predio_projeto"]})
         if "/cgs/" in path and file.stem in cg_places:
             lids = cg_places[file.stem]
+        if file.stem.startswith(tuple(lugar + "_exterior_" for lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"))):
+            lugar = file.stem.split("_exterior_")[0]
+            lids = [lugar]
+            family = "Fachada " + {"republica": "República", "aceleradora": "Aceleradora", "bandejao": "Bandejão", "cafe_esquina": "Café da esquina", "mercado": "Mercado", "cineclube": "Cineclube", "galeria": "Galeria", "academia": "Academia"}[lugar]
+            dynamic.append({"source": "game/logic/cenarios_novos.rpy", "selector": "cenario_fachada(" + lugar + ")",
+                            "reach": "im_deslocar → cenario_chegada; República também no retorno im_ir_para_casa. Uma visita por lugar/período; dia reutiliza base diurna, noite usa arte própria. Sem custo adicional."})
         if file.stem == "pontes_arranjo_dois_turnos":
             lids = ["pontes"]
+        if file.stem == "aterro_abrigo_noite":
+            lids = ["aterro"]
+            family = "Abrigo Aterro"
+            dynamic.append({"source": "game/logic/favores_mundo.rpy", "selector": "favor_sala_bg / _favor_noturno",
+                            "reach": "Abrigo às 18h ou depois; respeita bloco e agenda existentes. Camada de fotos segue composição e retorno, sem exposição antecipada."})
         if "/favores/cinema/" in path:
             lids = ["cineclube"]
             dynamic.append({"source": "game/scripts/mechanics/cinema_projecao.rpy", "selector": "programa do cinema", "reach": "Quadro da sessão alternativa, disponível somente após autorização; confirmar registro e avanço na projeção, não apenas imagem no catálogo"})
@@ -168,7 +190,8 @@ def main():
     for row in rows:
         if not row["localities"]:
             row["localities"] = sorted({lid for ref in row["references"] for lid in source_places.get(ref["path"], [])})
-    data = {"scope": "Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos assets narrativos. Alcance estático e dinâmico discriminados, não playtest de campanha. Associação indireta por arquivo de cena não significa presença simultânea.", "places": places, "assets": rows,
+    occurrence_counts = enrich_occurrences(ROOT, rows, sources)
+    data = {"scope": "Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos assets narrativos. Alcance estático e dinâmico discriminados, não playtest de campanha. Associação indireta por arquivo de cena não significa presença simultânea.", "places": places, "assets": rows, "occurrence_counts": occurrence_counts,
             "counts": {"files": len(rows), "archived": sum(r["archived"] for r in rows), "pending": sum(bool(r["pending"]) for r in rows)}}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "matriz-uso.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

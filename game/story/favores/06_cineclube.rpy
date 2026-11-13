@@ -18,11 +18,13 @@ label favor_historia_cineclube(etapa="preparar"):
             return False
         call screen favor_folha(_("Quando a rua acorda"), [(_("Quatro quadros da cópia recebida"), _("Portão levantando. Mãos estendendo uma toalha. Banca de frutas. Ônibus vazio virando a esquina.")), (_("Fim da cópia"), _("A projeção escurece depois do ônibus. Duração: 12 minutos."))], origem=_("Filme ficcional do cineclube · leitura sem espera real"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))
         $ celina_mostrar("preparo", "conferir")
+        $ cg_mostrar("favor_cineclube")
         favor_celina "Ué. Acabou. Eu lembrava de outra última cena."
         "{i}O envelope da montadora distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}"
         favor_ademar "Minha filha perguntou se eu tinha tempo de fala."
         favor_celina "Na cópia que chegou, sua conversa não aparece. Devia ter conferido antes de convidar você desse jeito."
         favor_ademar "Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado."
+        $ cg_retirar()
         call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
         if _return is False:
             $ localidades_conteudo_limpar()

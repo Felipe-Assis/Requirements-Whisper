@@ -205,6 +205,8 @@ label .feedback_plano:
     st_mentora "Aprovado. Escreve no quadro, Lorena."
 
     $ registrar("st_reg_metricas")
+    call screen av_documento_tela(av_documentos_didaticos("startup")[0])
+    st_qualidade "Essa é a medida que acabamos de combinar, mesmo que a primeira ideia tenha sido outra. A retenção de trinta dias continua separada da semanal."
 
     hide st_mentora
     hide st_qualidade
@@ -223,6 +225,8 @@ label .feedback_plano:
 
     show st_mentora thinking at center_zoom
     with dissolve
+    $ st_av_itens = "; ".join(artefato_vivo("startup")["no_ciclo"])
+    st_mentora "Ficaram no ciclo: [st_av_itens]. A definição de pronto vale para esses cartões; os adiados continuam fora desta entrega."
     st_mentora "Ei, [player_name]. Antes de você ir: como você tá com essa pressão toda? Três semanas, lojas, demo day..."
 
     menu (tipo="conversa"):

@@ -70,8 +70,10 @@ label favor_historia_mostra(etapa="preparar"):
             "{i}Você desenha uma seta enorme. Alguém reconhece a seta perdida, agora inteira, e ri.{/i}"
             favor_helena "Agora dá para ver até do ponto de ônibus."
         else:
+            $ cg_mostrar("favor_mostra")
             "{i}Helena encena a retirada. Vocês hesitam ao trocar a fala e deixam a comparação final nos cartões, sem estourar os três minutos.{/i}"
             favor_helena "Gostei do sinal com o cartão. Eu já ia continuar a sua parte."
+            $ cg_retirar()
         "Visitante" "Tenho um guarda-chuva em casa que nunca descobri de quem era."
         "{i}Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.{/i}"
         favor_helena "Sua parte terminou. Obrigada por ficar na montagem e pelo cuidado com o que a gente podia dizer."

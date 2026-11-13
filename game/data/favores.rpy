@@ -12,7 +12,7 @@ init -2 python:
         "foto_joice": {"titulo": _("Uma foto só minha"), "icone": "gui/favores/foto_joice.svg", "alt": _("Moldura azul com fita no canto"), "resumo": _("Passear com Joice e ajudá-la a escolher uma lembrança sua.")},
         "portfolio": {"titulo": _("Uma vitrine, duas histórias"), "icone": "gui/favores/portfolio.svg", "alt": _("Duas páginas abertas de um zine"), "resumo": _("Revisar com Nara a apresentação dos seus trabalhos.")},
         "catalogo": {"titulo": _("O catálogo que ficou grande demais"), "icone": "gui/favores/catalogo.svg", "alt": _("Etiqueta de papel com furo e cordão"), "resumo": _("Experimentar com Sérgio uma apresentação menor da loja.")},
-        "academia": {"titulo": _("Tem lugar para mim nessa aula?"), "icone": "gui/favores/academia.svg", "alt": _("Banco de apoio com assento largo"), "resumo": _("Revisar com Malu as informações para escolher uma aula.")},
+        "academia": {"titulo": _("Tem lugar para mim nessa aula?"), "icone": "gui/favores/academia.svg", "alt": _("Banco de apoio com assento largo"), "resumo": _("Revisar com Antônio as informações para escolher uma aula.")},
         "voluntariado": {"titulo": _("Sábado não tem gente infinita"), "icone": "gui/favores/voluntariado.svg", "alt": _("Mesa comunitária com três assentos"), "resumo": _("Ajudar Aline a combinar uma atividade com quem pode participar.")},
         "animais": {"titulo": _("Conhecer antes de levar"), "icone": "gui/favores/animais.svg", "alt": _("Tigela com uma pequena onda de água"), "resumo": _("Revisar com Bento uma apresentação para conhecer Jujuba.")},
     }

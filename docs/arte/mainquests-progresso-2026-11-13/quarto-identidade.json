@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-13",
+  "task": "task_4db3a7a19f60",
+  "tool": "image_gen built-in",
+  "status": "bases entregues; QA runtime pendente",
+  "source_size": [
+    1672,
+    941
+  ],
+  "images": [
+    {
+      "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "original": "docs/arte/mainquests-progresso-2026-11-13/_deprecated/refs/quarto/quarto_manha_base.png",
+      "before_sha256": "C5F976784A972B3BCA24E902CF4758CD3679D41D134A81A0B7F596D9983B6C8B",
+      "after_sha256": "959A9EADF42F77918425CD62E8F02A9A731D56FF911384458BD47E4C54A5C5DB",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-5c67441c-da69-4f42-9db7-99e24ebc4eee.png",
+      "prompt": "Localized edit of this EXACT1672x941 approved university student's bedroom background. STRICT preserve camera, every furniture edge, bed/nightstand/desk/chair/window geometry, blue bedding/curtain/rug, wood materials and morning light. Add student identity with very few permanent objects in precise safe areas: (1) EMPTY cork pinboard with thin wood frame on LEFT wall rectangle source x90..545,y105..335; plain unmarked cork, no notes/photos/certificates/calendars. Runtime will overlay real progress. (2) Small narrow tasteful botanical/abstract campus-leaf poster, no words, x45..140 y355..510, beneath board left of bed. (3) ONE small physical alarm clock at rear LEFT of nightstand source approx x135..185 y535..565, subtle plain face with NO readable digits or clock hands/time (screen dark from this angle); do not occupy center/front tabletop x196..279 y568..584, reserved for removable phone. (4) Three used university textbooks on LOWER nightstand shelf, blank muted spines without words. (5) Small wall-mounted pencil/wooden ruler holder near right desk at source x1580..1630 y360..445, no portable blue pen or notebook. Keep entire desk tabletop EMPTY for layered notebook and reward props, particularly x1370..1555 y486..520; no laptop/phone/notepad/bottle/backpack added. Keep wall above right desk otherwise EMPTY for reward layers. Window same precise wood frame/blue curtain but lower half of view now leafy residential Laranjeiras: modest distant terracotta roofs, pale houses and green hillside beyond, subtle branch at edge, coherent upper-floor view, NO ocean/campus skyscraper or famous monument. Preserve open sky upper window. No people, new furniture or legible text. Material-specific finish, reflected glass highlights, lived-in but uncluttered, exact original camera and morning illumination. Not redesigned room; output1672x941."
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "original": "docs/arte/mainquests-progresso-2026-11-13/_deprecated/refs/quarto/quarto_noite_base.png",
+      "before_sha256": "F6AF891B1D8AA51D87E011950C5A580590897A72C8420C7EDCE3EAF807FAA150",
+      "after_sha256": "EDBFF26602691CD818C535BD0A7F1B2E0304E0451C8FE7D56A3DCAB3D29B54D8",
+      "native": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-8e44c0a9-015d-4c68-bc11-0852754fcbb6.png",
+      "prompt": "Turn FIRST reference (new furnished morning bedroom) into NIGHT with EXACT same camera/geometries and ALL decorations at exact positions: blank corkboard shape, botanical poster, small dark-faced clock, three books on nightstand lower shelf, wall pencil/ruler holder, leafy residential roof/hill view. SECOND reference is the approved original night bedroom lighting: retain blue bedding/curtain/rug and wooden furniture without global filter. Exterior sky dark navy; same roofs/hills/branches in silhouette, a few restrained warm residential windows. Remove all sunlight beams and floor sun patches. Warm indirect practical lamp illumination from off-frame left creates localized pool on bedside wall and nightstand; cool natural window fill on bed and desk, detailed material response and modest reflections. Keep desk tabletop completely empty for removable notebook, central/front nightstand area clear for phone. No people/text/new objects, do not fill board or display a readable clock time. Preserve exact furniture edge coordinates, room colors and drawing finish.1672x941."
+    }
+  ],
+  "references_viewed": [
+    "game/images/evolucao/quarto/quarto_manha_base.png",
+    "game/images/evolucao/quarto/quarto_noite_base.png",
+    "game/images/_deprecated/bg/quarto_manha.png",
+    "game/images/mapa/lugares/republica.png",
+    "game/images/mapa/cidade_base.png"
+  ],
+  "mural_source_quad": [
+    [
+      112,
+      109
+    ],
+    [
+      424,
+      143
+    ],
+    [
+      424,
+      316
+    ],
+    [
+      112,
+      316
+    ]
+  ],
+  "safe_text_source_rect": [
+    125,
+    150,
+    410,
+    300
+  ],
+  "alarm_source_rect": [
+    153,
+    533,
+    197,
+    578
+  ],
+  "phone_source_rect": [
+    196,
+    568,
+    279,
+    584
+  ],
+  "holder_source_rect": [
+    1515,
+    305,
+    1575,
+    415
+  ],
+  "qa": {
+    "visual": "Manhã inspecionada antes da variante; ambas inspecionadas. Mesma geometria, mobiliário e decoração; mesa e área do celular livres; mural vazio; noite com iluminação localizada e exterior escuro.",
+    "runtime": "Não executado; integrador precisa testar hover/coleta e lembranças normal/ampliada.",
+    "limits": [
+      "Alarme quase toca área do celular.",
+      "Mural menor que proposta inicial: remapear lembranças, nunca coletáveis.",
+      "Porta-lápis conflita potencialmente com slot decorativo direito runtime (1770,380)."
+    ]
+  }
+}

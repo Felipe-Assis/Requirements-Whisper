@@ -106,6 +106,9 @@ label co_16_codificacao:
     "{i}Com a rede pronta, a mudança cabe em poucas linhas: sem descrição, o chamado continua Em atendimento; na rotina das 72 h, entra o texto padrão e o autor \"sistema\".{/i}"
 
     call co_oficina_resolucao from _co16_oficina_resolucao
+    call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
+    $ co_av_mudanca = __(dict(CO_FAROL_PATCHES)[co_farol_patch])
+    co_dev "Você deixou a mudança “[co_av_mudanca]” na bancada. O histórico mostra os eventos dessa amostra; isso ainda não publica uma mudança no SGC."
 
     # Quadro de rastreabilidade (docs/design/intermissoes-corporativo.md, seção 7.1).
     # A lacuna achada aqui decide como o bug aparece na co_17.
@@ -113,6 +116,7 @@ label co_16_codificacao:
     co_dev "Antes do almoço, a [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu. Vai anexo na RFC."
     co_dev "Cada critério liga num requisito e num teste. Se não liga, alguém pergunta no CAB."
     call rast_atividade("co_rast_farol") from _rast_co16
+    call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
     if rast_lacuna_achada("co_rast_farol"):
         co_dev "Critério sem teste. Bem achado. Escrevo agora: atendente pela URL, acesso negado, tentativa na trilha."
         "{i}O teste novo entra na suíte. Ele falha, como devia: a verificação ainda está só na tela. O [NOME_CO_DEV] anota para corrigir no servidor.{/i}"

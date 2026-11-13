@@ -75,7 +75,7 @@ NOMES = {
     "co_solicitante": "Solicitante (Vértice)", "saude_npc_recepcao": "Recepção (saúde)",
     "saude_npc_ivo": "Ivo", "saude_npc_celia": "Célia", "st_npc_joana": "Joana", "st_npc_rayane": "Rayane",
     "st_npc_italo": "Ítalo", "joice": "Joice", "helena": "Helena", "nara": "Nara", "sergio": "Sérgio",
-    "malu": "Malu", "aline": "Aline", "bento": "Bento",
+    "malu": "Antônio", "aline": "Aline", "bento": "Bento",
 }
 ROTA_POR_PREFIXO = (("developer_", "saude"), ("doutora_", "saude"), ("saude_", "saude"), ("st_", "startup"), ("co_", "corporativo"))
 

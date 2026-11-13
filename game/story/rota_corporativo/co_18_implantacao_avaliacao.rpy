@@ -199,6 +199,7 @@ label co_18_implantacao_avaliacao:
     co_solicitante "Ninguém ligou para ninguém. Pela primeira vez."
 
     call co_oficina_reabertura from _co18_oficina_reabertura
+    call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
 
     window hide
     $ projeto_registrar_resultado_historico("corporativo")

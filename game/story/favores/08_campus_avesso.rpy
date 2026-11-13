@@ -65,9 +65,11 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             joice "Ainda falta nosso segundo passeio. Não vou preencher os espaços com fotos que a gente não tirou."
             hide joice
             return False
+        $ cg_mostrar("favor_campus_avesso")
         joice "‘O campus que ninguém vê’? Tem alguém que consertou esse banco."
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora parece você falando."
+        $ cg_retirar()
         $ fh_opcoes_ordem = [(ordem, " → ".join(FAVOR_CAMPUS_QUADROS[q][0] for q in ordem), "\n\n".join(FAVOR_CAMPUS_QUADROS[q][1] for q in ordem)) for ordem in (fh_quadros, (fh_quadros[1], fh_quadros[0], fh_quadros[2]), (fh_quadros[2], fh_quadros[1], fh_quadros[0]))]
         call screen favor_folha(_("Três lugares na série"), [(FAVOR_CAMPUS_QUADROS[q][0], FAVOR_CAMPUS_QUADROS[q][1]) for q in fh_quadros], fh_opcoes_ordem, origem=_("Escolha a ordem das fotografias realmente feitas"), imagem=favor_historia_asset("campus_fotos_serie", "artefatos"))
         if _return is False:

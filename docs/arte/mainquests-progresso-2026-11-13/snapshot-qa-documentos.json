@@ -1,0 +1,310 @@
+{
+  "inicio": "2026-11-13T01:38:31-03:00",
+  "fim": "2026-11-13T01:44:43-03:00",
+  "sdk": "8.5.3.26051504",
+  "audio_driver": "dummy",
+  "escopo": "documentos e artefatos vivos; nao campanha inteira, CGs ou quarto",
+  "resultados": {
+    "mainquest_documentos": {
+      "casos": 14,
+      "assercoes": 42
+    },
+    "artefatos_vivos": {
+      "casos": 6,
+      "assercoes": 46
+    },
+    "lint": "limpo"
+  },
+  "sources": [
+    {
+      "path": "game/logic/artefatos_vivos.rpy",
+      "sha256": "c0cb318c226335b4dbdc8f233e451ea9743186b231f2bff32fab17049f5a191d"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy",
+      "sha256": "e0f1297f3faacf0de5442b1f8a0f96b5feaa8d8693bac8c672305593c6c70527"
+    },
+    {
+      "path": "game/scripts/mechanics/artefatos_vivos.rpy",
+      "sha256": "3fda71e35582da8b0147bfe854e96993e2e2a4858752a796e9bd0df5be874adf"
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "sha256": "d3bb00c68240aa36198f0645194523e7f600c7c39f291fb612380f3dd1bc6cb2"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "sha256": "5f73e2f16cdd432069ab5c8ccfde46a4b059bb5ab7af3a7d9056b52fe22fdeb4"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "sha256": "c22c2ddf3ac9b44cb52d02a525c77112406979592d9f7fee8a4074edf23ca576"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "sha256": "216742cc44ab8f2b3c21cd4dafa6f6a3f3d45d32fc06a99559b955dba34aebda"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+      "sha256": "f3d3e980077d47db4e0f2b4530218a7c98fd958f30830412d8ad7ff23e5b4b60"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+      "sha256": "6faed3ef262d31769e37b5a69e7b48636690afd06444f41b0e15a97d23eaca57"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "sha256": "0d03a815d2dc8d38e11fc36bdf96b60ae1cd10737f8582a05c089145cc6796c7"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy",
+      "sha256": "5c09d3011846fd9a0a5665a6b64985c3b40498ffdc6651bfa797ca6a6dab73f4"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy",
+      "sha256": "add8ba9420b1e0b83d29bb3bbf95f5065a6195038eb7ccf4f456d6f45a72f5f9"
+    },
+    {
+      "path": "game/tests/mainquest_documentos.rpy",
+      "sha256": "6ccf9a5fab123b4ef60d80681d79ccdf29b8a7e5049b76202a0f81c765bfc18d"
+    },
+    {
+      "path": "tools/test_mainquest_documentos.py",
+      "sha256": "fc70ebff181537023634c956c7a03ea5389bf5dc0fc6b7bc9afa5828a3db689e"
+    },
+    {
+      "path": "game/tests/artefatos_vivos.rpy",
+      "sha256": "660e76c2215e691c695c551e79653c379fafec7ee72aad890f91050747b74fc9"
+    }
+  ],
+  "evidencias": [
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_gravacao_prematura.png",
+      "sha256": "ee17b2b1258ac1b7613fb476f5ffe8f19af3163e5004040a403f013c9fcb2bfa"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_gravacao_prematura_abaixo.png",
+      "sha256": "bfbc6dcadf8f32f26363ccb339136c2ef4d70cff53fbd8146f868594f8ab89d9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_gravacao_prematura_abaixo_maior.png",
+      "sha256": "2a62847e61037c890481085cfa1be6208b01ac50c848237bd450dca3333de5b6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_gravacao_prematura_maior.png",
+      "sha256": "d38b030185b17988cb4b3c7c56f917857fccff3d4bd57c0726f681503a84d51e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_ordem_corrigida.png",
+      "sha256": "79d0abde0c270794cdceed686501b21afba2b8c2c5cfd00ccbdd5cb8b0065b5c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_ordem_corrigida_maior.png",
+      "sha256": "ee93ccb776c04932a586dbd621e657a0b02aa8934efb7afa582c07a66d3bbd01"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_sem_ensaio.png",
+      "sha256": "9cb972dbc2b4d36fcd18e467a3c6828dad97a475b6ce058905920ad884380ef8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_cadastro_sem_ensaio_maior.png",
+      "sha256": "9136583f2ef2986ec272339dc088603a35b4bec54a86bf2b76d0131ac00089ac"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_farol_divergente.png",
+      "sha256": "1e399a544dd0a604749b08d99f0347f14336a95cb5d487cd178b27e882fcd387"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_farol_divergente_maior.png",
+      "sha256": "cd22e97083e4ec645fa31a292865cdfaf27c1275563e7da0597086abb81d2a87"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_farol_publicado.png",
+      "sha256": "148350e357a7aafb0f3cdc0248073058c3c0cd11f729a68136d3d871a5d31207"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_farol_publicado_maior.png",
+      "sha256": "c85b5d8bd6bd27724dc2946bf0005cfb019246d25b1a989e0ed06976555875b9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_cancelar_falha.png",
+      "sha256": "64f240f0e229d461e183077e105d9ed2a05b9401be6a6d4f20301240ac730db1"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_cancelar_falha_maior.png",
+      "sha256": "5c049c49ad834f09b2af45c2ad19cf988781309dd3195a3ed901cf095a75ed1e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_extras.png",
+      "sha256": "e666f0795c1005b7dfd0406fc1a18fc1b9d346341114a5135425492c4917dad8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_extras_maior.png",
+      "sha256": "689a0337a3fdd0533bc16b80f4dd88ecdb34eff6df2ada02a665f6754b816e80"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_revisado.png",
+      "sha256": "5bfc7735ba7d0fc2ac12ee88fd10a5f3526877a02c541e0b854b27208924cb75"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_kanban_revisado_maior.png",
+      "sha256": "b8abb6502aede4a0e1c50aa22f2325440c82bc13b002c55f32f6b09e40ac1eeb"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_notebook_antes_artefato.png",
+      "sha256": "f7a6a2af94bba3748649ab11021da5c28472e6cc1799c280beb59c29c7f29748"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_notebook_antes_artefato_maior.png",
+      "sha256": "b25fe7d8a68329842327b2ed8e8f2cbab0deaf46c95439a3b0fa8abf95b609bf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_trocado_atual.png",
+      "sha256": "b9fc9bcbcd83f72d3d0a443105b24ec32fdefb00127f5eb9e46abe877493e27b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/av_trocado_atual_maior.png",
+      "sha256": "5d5681bca28ae32aa696ba644bdeef7e4fa7dff0428ab55f4f05008906ef747b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/consumidor_compasso_trilha.png",
+      "sha256": "4b55186dfaa4f15721fef55f86c4a0112d9b48675d0b3cb9ef3987297f2dcf27"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/consumidor_saude_revisao.png",
+      "sha256": "6c098e1233ff52bab9d94391db0d4b62452ddfed12c09cf48eec33d86e3b12b0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/consumidor_startup_acordo.png",
+      "sha256": "0b0d82c45aa3e1d59e0b35308a9ecc53b98f5e37568319ee104b4dfc88f0724d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/consumidor_startup_kanban.png",
+      "sha256": "1c42b99276b034d5c84a3c075050923766e09d4292b5cbe884f9367c51d9ee3c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_corporativo.png",
+      "sha256": "94383ee8f7261b0ffa1bf06aa8eb464e21b2a9d6df9ae34f32405f44289ba8b3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_corporativo_limite.png",
+      "sha256": "3d5e75897e13d890510bf5c670c86a940b18343921ad5f3b323a59a0588c7421"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_corporativo_limite_maior.png",
+      "sha256": "7ce56dcc84078cad76c0dcc4fc2a96d4bbc8393a97da4fb910995f916abc8a06"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_corporativo_maior.png",
+      "sha256": "9dc16315fee93bfc53cc019e2e29704f1ae726dbcf4ba0bf5c744833573fd5a0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_corporativo.png",
+      "sha256": "46047a9ccc93105dfc9dcc62d15ab1b1f43b3017e51c83d58e88bdab92403c5c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_corporativo_maior.png",
+      "sha256": "b7522f63fd3665c6c6369fc63e1cb1091328457323ea0f6fd68d0ee65a744dcb"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_saude.png",
+      "sha256": "8f08f7ac3c32426355ddc2f4e389191e34a3f203eef2b63d9fc1c2298590e494"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_saude_maior.png",
+      "sha256": "b4f45764ab78f8bea2f66d4f969f4cd8509f34f2149c6969d6e751ad62279772"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_startup.png",
+      "sha256": "a858666858e6454c8c68ace5d4218d8800bd793e2512285986f4553ededa6670"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_notebook_startup_maior.png",
+      "sha256": "a16fddbcdd07b89c034576c992563fb129e4da203c3b9d51b17043567683ac87"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_saude.png",
+      "sha256": "7a6918f0f2f040f960f72bcebe8932b0d166526ce1ecb4d520fb37660991e539"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_saude_limite.png",
+      "sha256": "01e4c308b0efa1619a761f391bb5c4b4ffdd4fdc2ee2eca8d2d1eb096a2f8ccc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_saude_limite_maior.png",
+      "sha256": "164ce2953012fce271dff4350787a69e98fc04fdb9687f4f0d138ef79512c4e9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_saude_maior.png",
+      "sha256": "556daf5c9300e29b476a969946a968b78987049eed639ce0b8bd8886fda148b9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_startup.png",
+      "sha256": "2c0100273208b56abedd51ce529ecebbc7da84098cbf40d33f1a3f89d1054172"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_startup_limite.png",
+      "sha256": "572e0b0516a8cd8d0202cc735d783ae5ad247d69953e0b6ffecb060abe47e4de"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_startup_limite_maior.png",
+      "sha256": "e7be141170135b109f5b0a476ad1d23b44c34255fa8a540858eab61aeb1c8b33"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/documento_startup_maior.png",
+      "sha256": "00accdd5f9cfc14cbe73203629da8fd2f42284fe61a5182a9f9a6b62f220d439"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/lint-final.txt",
+      "sha256": "d50d6b85c53012f56ebdc93b223a4b2cbb4e6a2638f11a730befc3bf84174811"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/test-artefatos-2.txt",
+      "sha256": "e8c1586b5e8812bca5f9aa289ba0ce663d5d9dd2c9487a9b5c1e2ce775f66ece"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/test-artefatos-3.txt",
+      "sha256": "b075e957a419f69b13bfccc585deba93dd83d99f52a538a1ebfb0a117191a787"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/test-artefatos.txt",
+      "sha256": "4cde8907389003fd6f17651bab88882134ec46c2c500849880b4cff6331e2415"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/test-documentos-3.txt",
+      "sha256": "a967fd69307962d3d583bbe7be9d88b02b6edb7263cc15c95415033e74a52f6c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_corporativo_achou.png",
+      "sha256": "4af9c71817573d2f15bce3ee12b1cfaf986961a34c442681b14cb98b069afd80"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_corporativo_fim_False.png",
+      "sha256": "018b755f357b56defadecb921fd317d8b9c99f625aa146332135a5ddec197c06"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_corporativo_fim_True.png",
+      "sha256": "018b755f357b56defadecb921fd317d8b9c99f625aa146332135a5ddec197c06"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_corporativo_pendente.png",
+      "sha256": "4af9c71817573d2f15bce3ee12b1cfaf986961a34c442681b14cb98b069afd80"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_saude_achou.png",
+      "sha256": "58d562a010637469bf991874e3183fb118d4bc3c6367a29c401ff9f269c0c2a0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_saude_fim_False.png",
+      "sha256": "cdd9f3321d8e783a6e2f16c30a254de963e04ad40d3560c90967c885e26e152d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_saude_fim_True.png",
+      "sha256": "1ffe3529bc1b3fcca5e0766a84ae3181755b13dd269caaaf1a8fadbdf6d1397e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos/trilha_saude_pendente.png",
+      "sha256": "58d562a010637469bf991874e3183fb118d4bc3c6367a29c401ff9f269c0c2a0"
+    }
+  ]
+}

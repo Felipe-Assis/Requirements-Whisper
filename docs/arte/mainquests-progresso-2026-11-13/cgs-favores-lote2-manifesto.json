@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "snapshot_utc": "2026-11-13T06:19:13.459817+00:00",
+  "status": "art_delivered_visual_QA_complete_runtime_pending_integrator",
+  "tool": "built-in image_gen",
+  "runtime_modified": false,
+  "sdk_executed": false,
+  "contracts": [
+    "msg_b38e6bf9d7e7",
+    "msg_c08c3e8eb3dc",
+    "msg_e690b2c9ab04",
+    "msg_2cb5f7d949ea"
+  ],
+  "identity_reference": {
+    "path": "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+    "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc",
+    "bytes": 2723726,
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "identity_source": {
+    "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-adb7f891-3a7b-47f1-9511-c1d8b9c25a1f.png",
+    "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc",
+    "bytes": 2723726,
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "identity_prompt": {
+    "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-identidades-lote2.txt",
+    "sha256": "b7425a23a68aa0fd7cb7895a96230bdadfd6e25a21e11cafe2d72da10307495f",
+    "bytes": 1734
+  },
+  "identity_style_refs": [
+    {
+      "path": "game/images/characters/developer_test/confident.png",
+      "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+      "bytes": 831356,
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "path": "game/images/characters/st_mentora/neutral.png",
+      "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+      "bytes": 817084,
+      "size": [
+        1024,
+        1536
+      ]
+    }
+  ],
+  "identity_limit": "First approved designs of existing cast; visual ages/appearance are art decisions, not script facts. Sheet is not implemented sprites.",
+  "assets": [
+    {
+      "path": "game/images/cgs/favor_prova.png",
+      "sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+      "bytes": 2201100,
+      "size": [
+        1672,
+        941
+      ],
+      "id": "favor_prova",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-cb0d7fca-2e20-4e60-9125-ad0391373214.png",
+        "sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+        "bytes": 2201100,
+        "size": [
+          1672,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-prova.txt",
+        "sha256": "800bfbcf1d6793a92d3b65c08620e5523b4ec400411f5b5b3eac198ec1aa11de",
+        "bytes": 2698
+      },
+      "references": [
+        {
+          "path": "game/images/characters/helena/retorno_neutral.png",
+          "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29",
+          "bytes": 1502241,
+          "size": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "path": "game/images/evolucao/campus/campus_mesa.png",
+          "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25",
+          "bytes": 2441541,
+          "size": [
+            1672,
+            941
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/02_prova.rpy",
+        "sha256": "ea32a056551b4911ff9c24172b0f15790333c090b25c572ae5fcea80857eadab",
+        "bytes": 9423
+      },
+      "consumer_gate": "retorno weeks5-8 before Folha devolvida",
+      "visual_qa": "Hands and sheets above540; no grade; interior practical lights.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_feira.png",
+      "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+      "bytes": 2750819,
+      "size": [
+        1671,
+        941
+      ],
+      "id": "favor_feira",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-39a772c6-40b7-429d-9bf3-c08f13cad301.png",
+        "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+        "bytes": 2750819,
+        "size": [
+          1671,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-feira.txt",
+        "sha256": "b7ae7b8c8315f8e163f18bf7ad57d1d266743f4714a5928deb49eed622bed958",
+        "bytes": 2367
+      },
+      "references": [
+        {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+          "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc",
+          "bytes": 2723726,
+          "size": [
+            1774,
+            887
+          ]
+        },
+        {
+          "path": "game/images/favores/bg/praca_feira_ocupada.png",
+          "sha256": "4b27b7bf304aa36063d0e61f45d3c33da69b06c9bd062b0c03c8f56b638e0c64",
+          "bytes": 2500540,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "game/images/favores/objetos/feira_luminaria.png",
+          "sha256": "0bd07c3f32724b7bbaeeecc457090b63f79a03820b18e1a05de93ec0a3ac819a",
+          "bytes": 1462776,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/04_feira.rpy",
+        "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715",
+        "bytes": 6722
+      },
+      "consumer_gate": "preparar week7 after Mesa de trocas before menu",
+      "visual_qa": "Nair and lamp still at table, hands/lamp above500, daylight.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_jantar.png",
+      "sha256": "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef",
+      "bytes": 2178214,
+      "size": [
+        1672,
+        941
+      ],
+      "id": "favor_jantar",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-e23fa145-e2e7-42da-8030-16b902cb9706.png",
+        "sha256": "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef",
+        "bytes": 2178214,
+        "size": [
+          1672,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-jantar.txt",
+        "sha256": "8ab61acdfa5d89465d484f2d99dc1436f5cfdec6d1b846781bffed917eb465bd",
+        "bytes": 2308
+      },
+      "references": [
+        {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+          "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc",
+          "bytes": 2723726,
+          "size": [
+            1774,
+            887
+          ]
+        },
+        {
+          "path": "game/images/favores/bg/republica_cozinha_tarde.png",
+          "sha256": "ec14b45a6a10d37ffc6856cdaa290983faa7f2a3405b7575a871c08b4f31a81f",
+          "bytes": 2250469,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/05_jantar.rpy",
+        "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2",
+        "bytes": 7962
+      },
+      "consumer_gate": "preparar weeks3-4 before Uma refeicao possivel",
+      "visual_qa": "Lia and male Guto, hands/towel/chair back above480, passage clear, salad present, private container closed, no chosen menu. Missing legs corrected.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_varal_chuva.png",
+      "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+      "bytes": 2800112,
+      "size": [
+        1672,
+        941
+      ],
+      "id": "favor_varal_chuva",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d029c96e-7194-4fd2-9db6-214e31074644.png",
+        "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+        "bytes": 2800112,
+        "size": [
+          1672,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-varal-chuva.txt",
+        "sha256": "10ae75deba2dbdae84a8bce9e6ae38675dfe07ef0bccb299494702c121c4fda3",
+        "bytes": 1679
+      },
+      "references": [
+        {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+          "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc",
+          "bytes": 2723726,
+          "size": [
+            1774,
+            887
+          ]
+        },
+        {
+          "path": "game/images/favores/bg/aterro_abrigo.png",
+          "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+          "bytes": 2851170,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/07_varal.rpy",
+        "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7",
+        "bytes": 6274
+      },
+      "consumer_gate": "preparar weeks5-6 before O que cabe no abrigo",
+      "visual_qa": "Dora peels damp label, Iara protects closed dry envelope, no selected photos/falling rain/completed exhibit. Hands above440.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_campus_avesso.png",
+      "sha256": "99ad3a4eb5fc0622e21762814075a7ed6b0de506622bbd3f8babaa890d978d93",
+      "bytes": 2393434,
+      "size": [
+        1672,
+        941
+      ],
+      "id": "favor_campus_avesso",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-65393191-6e81-4b8b-8704-60349b226d1c.png",
+        "sha256": "99ad3a4eb5fc0622e21762814075a7ed6b0de506622bbd3f8babaa890d978d93",
+        "bytes": 2393434,
+        "size": [
+          1672,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-campus-avesso.txt",
+        "sha256": "21ef1bba16f7d70e797f4bb6f9cbcb7f7f51e4b76154385b391804971fa6c177",
+        "bytes": 2489
+      },
+      "references": [
+        {
+          "path": "game/images/characters/joice/campus_neutral.png",
+          "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb",
+          "bytes": 1653415,
+          "size": [
+            1024,
+            1536
+          ]
+        },
+        {
+          "path": "game/images/evolucao/campus/campus_mesa.png",
+          "sha256": "a7b67b597395edecf0678c8be2fa7e8e7c5515a2d8e8042c297c1d722d27cd25",
+          "bytes": 2441541,
+          "size": [
+            1672,
+            941
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/08_campus_avesso.rpy",
+        "sha256": "47fcda84c975d783496252437705fae602badf8832d7cd2bf87411b88107df6d",
+        "bytes": 10083
+      },
+      "consumer_gate": "selecionar week6 len(quadros)==3; caption exchange before Tres lugares na serie",
+      "visual_qa": "Three photo backs, Joice campus outfit, pencil gesture above470; notebook bottom555 needs large-font capture. No fixed order/destination/caption. Interior lights.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_feira_noite.png",
+      "sha256": "5ba95f72d34a2e88b9f6bec84fb2a90a6d67b8f116b7895d39136e6a15923a7c",
+      "bytes": 2528283,
+      "size": [
+        1671,
+        941
+      ],
+      "id": "favor_feira_noite",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-b07ee3d5-0bc0-4e58-8f08-f9edd0ced11e.png",
+        "sha256": "5ba95f72d34a2e88b9f6bec84fb2a90a6d67b8f116b7895d39136e6a15923a7c",
+        "bytes": 2528283,
+        "size": [
+          1671,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-feira-noite.txt",
+        "sha256": "5a73eab0410248735b9ac72fda16ff8970f5c34564e2fbfb0916fea6229660b0",
+        "bytes": 1002
+      },
+      "references": [
+        {
+          "path": "game/images/cgs/favor_feira.png",
+          "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+          "bytes": 2750819,
+          "size": [
+            1671,
+            941
+          ]
+        },
+        {
+          "path": "game/images/favores/bg/praca_feira_ocupada_noite.png",
+          "sha256": "045b62d3610916f46e5a227ab9ef5745d0c78180668d00852e9f2a12f2ae8e8b",
+          "bytes": 2633472,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/04_feira.rpy",
+        "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715",
+        "bytes": 6722
+      },
+      "consumer_gate": "same Feira gate with time_period()==noite",
+      "visual_qa": "Same composition, facade lanterns and festoon lights, display lamp not emitting light, no sunlight patches.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/cgs/favor_varal_chuva_noite.png",
+      "sha256": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+      "bytes": 2539021,
+      "size": [
+        1672,
+        941
+      ],
+      "id": "favor_varal_chuva_noite",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-36bfecf0-e195-4558-b66a-fca2d7fd6a01.png",
+        "sha256": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+        "bytes": 2539021,
+        "size": [
+          1672,
+          941
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-varal-chuva-noite.txt",
+        "sha256": "684ef115be57d6abe3eed96c089f3b2639d9e83ec3e372fa647914449c6a3d31",
+        "bytes": 960
+      },
+      "references": [
+        {
+          "path": "game/images/cgs/favor_varal_chuva.png",
+          "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+          "bytes": 2800112,
+          "size": [
+            1672,
+            941
+          ]
+        }
+      ],
+      "consumer_snapshot": {
+        "path": "game/story/favores/07_varal.rpy",
+        "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7",
+        "bytes": 6274
+      },
+      "consumer_gate": "same Varal gate with time_period()==noite",
+      "visual_qa": "Same composition/identities, ceiling spots and park lights, no falling rain/exhibit. Integrator visual acknowledgement msg_e464660648f9, not engine approval.",
+      "visual_inspected": true,
+      "runtime_qa": false
+    },
+    {
+      "path": "game/images/favores/bg/aterro_abrigo_noite.png",
+      "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb",
+      "bytes": 2463802,
+      "size": [
+        1536,
+        1024
+      ],
+      "id": "aterro_abrigo_noite",
+      "source": {
+        "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-9f46f830-33b2-4408-8ca7-6085cba76325.png",
+        "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb",
+        "bytes": 2463802,
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "prompt": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/prompt-aterro-abrigo-noite.txt",
+        "sha256": "cf34778f8e37fe599f15cca0c62787b11b382231aaa1d15650860e1ae9f0c70a",
+        "bytes": 1253
+      },
+      "references": [
+        {
+          "path": "game/images/favores/bg/aterro_abrigo.png",
+          "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+          "bytes": 2851170,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "game/images/cgs/favor_varal_chuva_noite.png",
+          "sha256": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+          "bytes": 2539021,
+          "size": [
+            1672,
+            941
+          ]
+        }
+      ],
+      "authorization": "msg_2cb5f7d949ea",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "visual_qa": "Same frontal camera, two empty panels/bare cord/columns/four spots. True night, no rain falling or exhibit. Replace runtime tint in integrator ownership; compare scene-CG-return."
+    }
+  ],
+  "rejected_sources_preserved": [
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-ecaf6fdb-c3ad-4d97-92c1-f35c05f824ca.png",
+      "sha256": "e8effce1b25974448bf10ea6b428f3b17e9e1deac1807d62ed607f5d9ba18945",
+      "bytes": 2150036,
+      "size": [
+        1672,
+        941
+      ],
+      "reason": "Prova gesture too low"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-f2d730c1-054e-43fb-89b6-9ce291575a42.png",
+      "sha256": "a29c4ceb05c418097b71e9752958e9236c264a13d38c5eb37b387b5f32556991",
+      "bytes": 2593327,
+      "size": [
+        1672,
+        941
+      ],
+      "reason": "Feira lamp/hand too low"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-03753f2b-63ef-45ab-9e30-c5232b6fa9a9.png",
+      "sha256": "7bb29fab1680cfb71d00262ce811d49e993d9d746616dff59bfb5854d4e36211",
+      "bytes": 2396826,
+      "size": [
+        1672,
+        941
+      ],
+      "reason": "Lia lower legs omitted"
+    },
+    {
+      "path": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-a49fbfad-28ba-4851-9b6c-5f4b214a66d2.png",
+      "sha256": "6353b8ec86c810342e4b2138790e569a9d431cdf3c314e7da182ab3a858b4e3a",
+      "bytes": 2251919,
+      "size": [
+        1672,
+        941
+      ],
+      "reason": "Campus pencil too low"
+    }
+  ],
+  "three_UI_corrections_manifest": "docs/arte/mainquests-progresso-2026-11-13/cgs-favores-manifesto.json",
+  "limits": [
+    "No SDK/gameplay test by artist. PNG/alias does not prove execution.",
+    "Integrator must verify hooks, enlarged font, actual periods, hiding before UI/menu, entry/CG/return.",
+    "Grades, photo choice/order/caption/destination, meal and trade outcomes remain runtime data.",
+    "No new hotspots or approved text quads.",
+    "Both Feira day/night source widths are1671, other dimensions recorded exactly, no programmatic resizing or image editing performed.",
+    "Original daytime refs unchanged; sources preserved at listed paths; final copies byte-identical.",
+    "Previous Academia human display name is now Antonio; legacy IDs/pasta malu unchanged."
+  ]
+}

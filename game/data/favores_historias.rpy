@@ -2,7 +2,7 @@
 define NOME_FAVOR_HELENA = _("Helena Duarte")
 define NOME_FAVOR_NARA = _("Nara")
 define NOME_FAVOR_SERGIO = _("Sérgio")
-define NOME_FAVOR_MALU = _("Malu")
+define NOME_FAVOR_MALU = _("Antônio")
 define NOME_FAVOR_ALINE = _("Aline")
 define NOME_FAVOR_BENTO = _("Bento")
 define NOME_FAVOR_NINA = _("Nina")
@@ -20,14 +20,14 @@ define favor_sergio = Character(NOME_FAVOR_SERGIO, color="#D7B46A", image="favor
 define favor_malu = Character(NOME_FAVOR_MALU, color="#8DD694", image="favor_pessoa")
 define favor_aline = Character(NOME_FAVOR_ALINE, color="#9BB8F0", image="favor_pessoa")
 define favor_bento = Character(NOME_FAVOR_BENTO, color="#C6A0D7", image="favor_pessoa")
-define favor_nina = Character(NOME_FAVOR_NINA, color="#D7B46A")
-define favor_nair = Character(NOME_FAVOR_NAIR, color="#D7B46A")
-define favor_lia = Character(NOME_FAVOR_LIA, color="#D7B46A")
-define favor_guto = Character(NOME_FAVOR_GUTO, color="#9BB8F0")
+define favor_nina = Character(NOME_FAVOR_NINA, color="#D7B46A", image="favor_nina")
+define favor_nair = Character(NOME_FAVOR_NAIR, color="#D7B46A", image="favor_nair")
+define favor_lia = Character(NOME_FAVOR_LIA, color="#D7B46A", image="favor_lia")
+define favor_guto = Character(NOME_FAVOR_GUTO, color="#9BB8F0", image="favor_guto")
 define favor_celina = Character(NOME_FAVOR_CELINA, color="#C6A0D7")
-define favor_ademar = Character(NOME_FAVOR_ADEMAR, color="#D7B46A")
-define favor_dora = Character(NOME_FAVOR_DORA, color="#9BB8F0")
-define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7")
+define favor_ademar = Character(NOME_FAVOR_ADEMAR, color="#D7B46A", image="favor_ademar")
+define favor_dora = Character(NOME_FAVOR_DORA, color="#9BB8F0", image="favor_dora")
+define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7", image="favor_iara")
 
 init -1 python:
     # (etapa, título, primeira semana, última semana, lugar, minutos, energia)
@@ -83,7 +83,7 @@ init -1 python:
             ("retorno", _("Conferir a atualização de Sérgio"), 4, 8, "galeria", 15, 0),
             ("continuidade", _("Usar a bancada acompanhada"), 5, 8, "galeria", 30, -1)]),
         "academia": ("preparar", [
-            ("preparar", _("Revisar a chegada com Malu"), 3, 7, "academia", 45, -1),
+            ("preparar", _("Revisar a chegada com Antônio"), 3, 7, "academia", 45, -1),
             ("retorno", _("Conferir o quadro na recepção"), 4, 8, "academia", 15, 0),
             ("continuidade", _("Conhecer o grupo no estúdio"), 5, 8, "academia", 30, -1)]),
         "voluntariado": ("retorno", [
@@ -232,7 +232,7 @@ init python:
             return _("Sérgio atualizou a saída da luminária sozinho. O espaço vazio no balcão e o estado escrito contam a mesma história.")
         if favor_id == "academia":
             if escolhas.get("visita"):
-                return _("Malu reconhece sua visita ao grupo. O cartão só ganhou marca depois de você comparecer, se aceitou guardá-lo.")
+                return _("Antônio reconhece sua visita ao grupo. O cartão só ganhou marca depois de você comparecer, se aceitou guardá-lo.")
             return _("Quadro e página da academia dizem que a chegada precisa de confirmação. Um pedido recebido continua diferente de uma vaga.")
         if favor_id == "voluntariado":
             return _("Aline contou o que houve no sábado. O mural preserva a manhã realizada e o que ficou para combinar; ouvir o relato não criou uma presença sua na oficina.")

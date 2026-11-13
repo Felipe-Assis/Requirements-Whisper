@@ -41,6 +41,23 @@ init -2 python:
         "j10_praia": {"momento": "joice_semana_7"},
     }
 
+    CGS.update({
+        "favor_mostra": {"momento": "favor_historia_mostra"},
+        "favor_cineclube": {"momento": "favor_historia_cineclube"},
+        "favor_portfolio": {"momento": "favor_historia_portfolio"},
+        "favor_catalogo": {"momento": "favor_historia_catalogo"},
+        "favor_academia": {"momento": "favor_historia_academia"},
+        "favor_voluntariado": {"momento": "favor_historia_voluntariado"},
+        "favor_animais": {"momento": "favor_historia_animais"},
+        "favor_prova": {"momento": "favor_historia_prova"},
+        "favor_feira": {"momento": "favor_historia_feira"},
+        "favor_feira_noite": {"momento": "favor_historia_feira"},
+        "favor_jantar": {"momento": "favor_historia_jantar"},
+        "favor_varal_chuva": {"momento": "favor_historia_varal_chuva"},
+        "favor_varal_chuva_noite": {"momento": "favor_historia_varal_chuva"},
+        "favor_campus_avesso": {"momento": "favor_historia_campus_avesso"},
+    })
+
     for _cid, _dados in CGS.items():
         _dados.setdefault("ocultar", [])
         _dados.setdefault("noite", False)
@@ -94,3 +111,19 @@ image cg_j8_chuva = cg_cobrir(CGS["j8_chuva"]["arquivo"])
 image cg_j9_casa = cg_cobrir(CGS["j9_casa"]["arquivo"])
 image cg_j9_casa_noite = cg_cobrir(CGS["j9_casa_noite"]["arquivo"])
 image cg_j10_praia = cg_cobrir(CGS["j10_praia"]["arquivo"])
+
+image cg_favor_mostra = cg_cobrir(CGS["favor_mostra"]["arquivo"])
+image cg_favor_cineclube = cg_cobrir(CGS["favor_cineclube"]["arquivo"])
+image cg_favor_portfolio = cg_cobrir(CGS["favor_portfolio"]["arquivo"])
+image cg_favor_catalogo = cg_cobrir(CGS["favor_catalogo"]["arquivo"])
+image cg_favor_academia = cg_cobrir(CGS["favor_academia"]["arquivo"])
+image cg_favor_voluntariado = cg_cobrir(CGS["favor_voluntariado"]["arquivo"])
+image cg_favor_animais = cg_cobrir(CGS["favor_animais"]["arquivo"])
+
+image cg_favor_prova = cg_cobrir(CGS["favor_prova"]["arquivo"])
+image cg_favor_feira = cg_cobrir(CGS["favor_feira"]["arquivo"])
+image cg_favor_feira_noite = cg_cobrir(CGS["favor_feira_noite"]["arquivo"])
+image cg_favor_jantar = cg_cobrir(CGS["favor_jantar"]["arquivo"])
+image cg_favor_varal_chuva = cg_cobrir(CGS["favor_varal_chuva"]["arquivo"])
+image cg_favor_varal_chuva_noite = cg_cobrir(CGS["favor_varal_chuva_noite"]["arquivo"])
+image cg_favor_campus_avesso = cg_cobrir(CGS["favor_campus_avesso"]["arquivo"])

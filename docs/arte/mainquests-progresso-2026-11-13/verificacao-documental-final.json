@@ -1,0 +1,33 @@
+{
+  "determinismo": {
+    "docs/catalogo/integral-data.js": "f99b6d8d781fc0718a9bb1c7c90c5997547430a4e9f3535cc19d4f12922531a1",
+    "docs/catalogo/localidades-data.js": "867528256da50986df80d642cd01f080347b07cca665f2f9f9bdd6f256fe7590",
+    "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json": "0bba9cbbb6a5fe5107cba5f54960ae527ee361534fd90acf372e2f0f96f8a0c9",
+    "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.md": "c2d1e739b57c74a280a262df62eb1cb71fe61132c99aaa21aa535f400bc85498"
+  },
+  "links_html": 2871,
+  "arquivos": 785,
+  "movimentos_preservados": 83,
+  "regressoes_classificacao": 4,
+  "python_tests": 55,
+  "render": "Desktop e 390px: lightbox, check atual e evidencia superada; sem overflow ou imagem quebrada; associacao abrigo corrigida no gerador",
+  "escopo_determinismo": "Registro historico das duas geracoes anteriores a revisao documental de ocupacao e J3; hashes preservados para rastreio.",
+  "revisao_documental_ocupacao_j3": {
+    "classificacoes_explicitas": 13,
+    "execucoes_confirmadas": 35,
+    "contagens": {
+      "referencia_estatica": 644,
+      "reserva": 99,
+      "arquivada": 7,
+      "execucao_confirmada": 35
+    },
+    "verificacao": "check_locality_catalog: 785 arquivos/hashes e fontes, 2871 links HTML, 83 movimentos preservados, 4 regressoes passaram; sem SDK ou alteracao runtime. Determinismo anterior permanece historico, sem alegar nova dupla geracao.",
+    "hashes": {
+      "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json": "8cba30ac8a14e7e8e9b083dc55c997f8114ceed99bbb919e1c0ec14a3729281d",
+      "docs/arte/mainquests-progresso-2026-11-13/qa-cgs-favores-final.md": "98e7bfa78a7adc232a6cab683c3ecc6a698902e12cbaaacc2fc4bef4824ec8db",
+      "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json": "83cf82f4af8437499d2fb2eb72b6e1a65571f4fea7444edf72c98b7fb5f9789c",
+      "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.md": "c2d1e739b57c74a280a262df62eb1cb71fe61132c99aaa21aa535f400bc85498",
+      "docs/catalogo/localidades-data.js": "496da5600c4f58d4882fece74020b6913e3d372ab89a7c2cb296c439c95df636"
+    }
+  }
+}

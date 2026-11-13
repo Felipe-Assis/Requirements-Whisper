@@ -213,6 +213,7 @@ label .negociar:
     "{i}Perto das 17h, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
     "{i}A trilha é uma tabela só de inclusão. E pedido novo no meio do caminho se trata assim: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ co_registrar("co_reg_transicao")
+    call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
     $ co_conceder("co_conq_transicao")
     $ set_time(17, 0)
 

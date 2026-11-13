@@ -1,0 +1,273 @@
+{
+  "scope": "Antônio corrigido; cinco preparos; sem freeze",
+  "test_cases": 30,
+  "assertions": 210,
+  "sources": [
+    {
+      "path": "game/data/favores_historias.rpy",
+      "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy",
+      "sha256": "2501061099852ed637a9ecc573e7116f7d3d9ed4e711c3d8f1bd90e343760f58"
+    },
+    {
+      "path": "game/tests/cgs_favores_sete.rpy",
+      "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h11.png",
+      "sha256": "0a51c840a825362398b3b3ea490725c938f4a731562c616261f24d93bc5bfe31"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h11_maior.png",
+      "sha256": "3a569299a61730e7374db28fbca47cc200c6878932afec08c8b84f8b67811274"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h16.png",
+      "sha256": "d62d4d19941028ff93d0b9ed07bd755b89469dbd9f6b7f5a731aea7150bda297"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h16_maior.png",
+      "sha256": "421fc7a41c13f24ab3bb2bc042ecce1631c6725c0370285b5b3b6a1662ce06f6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h19.png",
+      "sha256": "8045995b3d4a9ed95a01ba6152b680af0cdc37e11a1c5bd38c070cc2d470eee8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h19_maior.png",
+      "sha256": "2bb318df355eaac07cbd9123ed4c3b3410a2908899bfb75dbe6fa124400b5d80"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h11.png",
+      "sha256": "6b855a24dbb2573319f8f0fb72ae13aeca23f44f8f2254ac402d643d3830df26"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h11_maior.png",
+      "sha256": "5fe879bbd1dae3b1f5737153747049555c44d5e8101da20d081c125094c1c41b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h16.png",
+      "sha256": "29de5911a0046eab6f21ab842b9cc2f6b23b1c908d4063325ca6f6c60ab7a5b3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h16_maior.png",
+      "sha256": "bfec3b8f7d83c726b1d9010abe167ecad59501185d07a4caa3c0066e1694b38a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h19.png",
+      "sha256": "57eae50863fb7ab1db4536b8d3925bbc80d54623dee3620eb4bee85b3e8daabf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_retorno_h19_maior.png",
+      "sha256": "5725d8e4b4a67248a9a63e4e65a9fc9d4c82d4637e18ba28ddf8b553ca0a1ba1"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h11.png",
+      "sha256": "14d2d9856cb2af71c89f8c9d0a4c1820a9d4db2b94b40597db14f12d2352bcb0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h11_maior.png",
+      "sha256": "655bdfec782c3b1d2fd910521bef336b8a0e94a72a44ff0ae9d8ce2cd0ecb634"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h16.png",
+      "sha256": "b1d4c883e3406ffb9336295d8a0ee7c4f67c9dde7739c12fb1ba7b7d426ec49b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h16_maior.png",
+      "sha256": "6d62243bd2a19b7ce4dbb84fc8d1aa0bd3c62bbcdb2bf55f7f4930252c896a8d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h19.png",
+      "sha256": "8224925db39565c66eed8a7dc29963eeb7e12296d571a58aad5f8256da3d03c7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h19_maior.png",
+      "sha256": "868ba0a820fdf75978ff0132d502c50263b4a1d3600bb81e87a0c21d962979ec"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h11.png",
+      "sha256": "6af6ad1963af23b9f24d30f98cdfeb4e4913d9fb3a3ffa4c54894cfaeaf5cf7f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h11_maior.png",
+      "sha256": "491b18c963759d290c5e541e3a393c8bd56c9c38735ae092538183e4bc180daa"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h16.png",
+      "sha256": "e93e5b89390f79233204ea438ed701a24fb4d0b78ae90da8c33022130837114d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h16_maior.png",
+      "sha256": "47e09500884889bf660d3c47b73fe3debd26a542d203b8783508463b4bb190bf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h19.png",
+      "sha256": "da5e6b93005d820f8e63367bd69df1688304e9efd5f7d27056be167101564f00"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_retorno_h19_maior.png",
+      "sha256": "20791d9fe5756a982256c4848d96da8e33a2948c114e0579a6c7831a09e076c7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h11.png",
+      "sha256": "31fd1926bb14814ceb13b8f690f23192adcad6799c429b9c1edfe2331c7dc447"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h11_maior.png",
+      "sha256": "9610570f3fd089bc1d018ca8260de6ff6d67175d69ff92f7da888610b12e457b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h16.png",
+      "sha256": "a033b2569c9e6db3e86b92bc0fec7dca4131dd3eebaf52699839d85fe8caa3d9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h16_maior.png",
+      "sha256": "e26f45bca8087975cd3c240ce6ceeda457996b87c36226089989ddbd34436ee8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h19.png",
+      "sha256": "67a29c2c479bb8aead07b429dec7ec3b756c30e70c7fd63fd6f981938a1ef31e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h19_maior.png",
+      "sha256": "2d8c10dc69096616c26e0ba46f9696a2f18de07b9bfb798b910e8bcc68312f5e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h11.png",
+      "sha256": "076b98319e5646a172e17c1b5393a654882bc7cf44993ea3347ba8739305ee0b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h11_maior.png",
+      "sha256": "1709f69d4838ac424c7ed0b9879fd06d53c68e2bf024a6a1d81eede851f656ed"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h16.png",
+      "sha256": "088e7ebccbef776d6e18c305a42701da2a8c91dde47957daf43cfcf0c7675f30"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h16_maior.png",
+      "sha256": "9b1556dd8b53fb84843d4e580a6656f8f3199a78225c4656ff3473389a22a2f4"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h19.png",
+      "sha256": "40726b21101a26c8cb08d0db8a85679f64d7b08c3277f7b8924bd1e1df86b824"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_retorno_h19_maior.png",
+      "sha256": "7b6a83d0700d2546ec72c12f025c8fb5bafc1f280ee8a39f931ae9e6de3a0358"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/lint.txt",
+      "sha256": "bbdf2e8ec492d624801745b3c6c9842cde4ca9539fcf56f53923934fa3c40b4c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h11.png",
+      "sha256": "6935b85c0d93c0d6c810e6adbaa5bb0d701ff5b60bbc9a45c18e8fc9c8dd8100"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h11_maior.png",
+      "sha256": "188d6d20eddca8135291a00e62bdd8819bc9a2eb0a2df0ab56b1a4f8aba487bc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h16.png",
+      "sha256": "83e02b521d3abd54f2f73f483fe5d926a8f8fe263e3a4ddc089ee09b7939bf46"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h16_maior.png",
+      "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h19.png",
+      "sha256": "375cb1cd1cee12baf5ca48c3d25045503a1f5f52ddc3cb02bf6f90a70e47bd36"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h19_maior.png",
+      "sha256": "3a07ed421525505a4424ed24ec6c4c936ab9b8dc1e6f3160a1bdaeadad41a127"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h11.png",
+      "sha256": "98bfedc8fb9d5a0741014d6461d29fca7efc273a50fa103878ce44a86666d6f0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h11_maior.png",
+      "sha256": "956b27808c9a64831fc21f526ef46e4a61a13cce7a7e57c7b1f1e51fdc896c39"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h16.png",
+      "sha256": "8f61a252f55c39ad2d4ae0fd62addf782d155f125616862bb46d9d4ddacb6ced"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h16_maior.png",
+      "sha256": "6b3c63cee5a6c967d959cbd22936ba5e860812ed358e396cbd074ba6101700ca"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h19.png",
+      "sha256": "27c36bd3677d8152201d320b0ca841028cde80a523dbbba47aef3dd2103a87e6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_retorno_h19_maior.png",
+      "sha256": "0cd3deb7cc84c0fe3d1bcd4270724b3f78d5cbdaa5debcd77d092dcee9d1844f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+      "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h11.png",
+      "sha256": "ad39426bf2b0bccd17aacc73255083e9c3e053983088d89088e2430750162c44"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h11_maior.png",
+      "sha256": "54ab58fb0326f53fd55160a93208cda6a449ce8881ae8777539aba82b1b9f9e6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h16.png",
+      "sha256": "3e31b8c1c9e21296306a9bec9645acac4a9306dd6e3e6c79164e129c2f154d14"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h16_maior.png",
+      "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h19.png",
+      "sha256": "9fce1e6f03a8d17fc838dd5b6a0634ce30b9d774816c95f4d82c1d06dc90d991"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h19_maior.png",
+      "sha256": "f524328fb1ab292528c81e7d19c7df6838ee1888b7adc41e6d5549e2281fb855"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h11.png",
+      "sha256": "7ad003cc3ab70f940897fa763baaaa381a246c361d11804042507eeed7119833"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h11_maior.png",
+      "sha256": "766f155f18233f1e72430e995161c8e5cbbbd94869a252fe0edbd812b4b4bf6f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h16.png",
+      "sha256": "0b2c76dba8b992bb5db240232add2844c22feb120a816aff1651af3b975e605c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h16_maior.png",
+      "sha256": "ecf2e61b200a91ed8e917cddd67148e49b56c135bdf65637b600906d6f627692"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h19.png",
+      "sha256": "11c91415258945eea2a28d3c1bb5e2b91b4dfa3a28e1dddd53edc1c49ca60d39"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_retorno_h19_maior.png",
+      "sha256": "47d489b74ea6ddca1b11bbaacecfee325066fc407d260e05cd58320378bc89bf"
+    }
+  ]
+}

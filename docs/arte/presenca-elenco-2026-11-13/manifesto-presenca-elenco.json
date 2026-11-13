@@ -1,0 +1,265 @@
+{
+  "status": "Conversas e encaixe compartilhado verificados; retratos novos pendentes; sem commit pelo worker",
+  "sources": [
+    {
+      "path": "game/logic/presenca_elenco.rpy",
+      "sha256": "1557bf5bf3bfe5409615c0b912907781c7303776a8691a4b0cfdc72595804d92"
+    },
+    {
+      "path": "game/story/intermissoes/presenca_elenco.rpy",
+      "sha256": "e4d17ed947e8bd1fde2bd9f49173e8a685522323844e92df45b9a4b9173f3ea7"
+    },
+    {
+      "path": "game/tests/presenca_elenco.rpy",
+      "sha256": "c6aa5870b7b45f4fc496dbdc0f38ca942bfacf7774ee115dcb2c5556e90043d9"
+    },
+    {
+      "path": "tools/test_presenca_elenco.py",
+      "sha256": "508634aacd167cb608637ce8107258cd4878bdd20c1b1e94183963ce08b9d389"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "sha256": "aff254354b74c164c3fb51d213144393856d2eef4b02c18c2fe3409671e5544c"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "sha256": "71e2cb8a414ca104a3dc64c7e76e076bf27ac1f4fb123df9ad1764b034342789"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+      "sha256": "98b1c9cfb8136c4ce4b533e64bf3438ed822a95183e278a688b4884b202e0eee"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+      "sha256": "97aba994c89179bbce3db8412d9148255448546531b2de3f99e45da7a1729308"
+    },
+    {
+      "path": "game/screens.rpy",
+      "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "a4e7799a6513b58705bc46d623742e33c81059898a55c0a2a915eeb1f047ca1c"
+    }
+  ],
+  "baselines": [
+    {
+      "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "baseline_sha256": "97532b987b21c66e16e5bb5d461a682387f4353d5184d71cbc0510d807b1a048",
+      "current_sha256": "aff254354b74c164c3fb51d213144393856d2eef4b02c18c2fe3409671e5544c",
+      "baseline_equals_HEAD_normalized": true,
+      "delta": "Uma chamada antes de contacts_screen; restante preservado"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "baseline_sha256": "8bb419f63dddac49d33f26345037392f505def2bd9542d490e26fd43b23ad526",
+      "current_sha256": "71e2cb8a414ca104a3dc64c7e76e076bf27ac1f4fb123df9ad1764b034342789",
+      "baseline_equals_HEAD_normalized": true,
+      "delta": "Uma chamada antes de contacts_screen; restante preservado"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+      "baseline_sha256": "a36ac4884015a17cf2f59196f9d561b2baa07c1e54d421b6edb044e6d43ba96a",
+      "current_sha256": "98b1c9cfb8136c4ce4b533e64bf3438ed822a95183e278a688b4884b202e0eee",
+      "baseline_equals_HEAD_normalized": true,
+      "delta": "Uma chamada antes de contacts_screen; restante preservado"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+      "baseline_sha256": "29be6b88cfa02c2db331133073eabd294bdee7fd2ed1fbdf5fc37359cac5c702",
+      "current_sha256": "97aba994c89179bbce3db8412d9148255448546531b2de3f99e45da7a1729308",
+      "baseline_equals_HEAD_normalized": true,
+      "delta": "Uma chamada antes de contacts_screen; restante preservado"
+    },
+    {
+      "path": "game/screens.rpy",
+      "baseline_sha256": "a3a04fc7378d58b226f9f437467140965178904cab4497a56e3e5ae8bdf4dc38",
+      "current_sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff",
+      "delta": "Encaixe de retrato remoto no frame da fala; baseline preservado antes da edicao"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "baseline_sha256": "2e35ca0b1364c0ff4417c0491893da64873b48c0c1b604a9e09fadd51f7be6c8",
+      "current_sha256": "a4e7799a6513b58705bc46d623742e33c81059898a55c0a2a915eeb1f047ca1c",
+      "delta": "Encaixe de retrato remoto no frame da fala; baseline preservado antes da edicao"
+    }
+  ],
+  "qa": {
+    "cases": 42,
+    "assertions": 187,
+    "cpu_tests": 10,
+    "lint": "2026-11-13 04:35 limpo",
+    "screenshots_current": 32,
+    "screenshots_before": 2,
+    "audio": "dummy; sem audicao artistica"
+  },
+  "documents": [
+    {
+      "path": "docs/plans/2026-11-13-presenca-elenco.md",
+      "sha256": "ccc5e0980bd79f95acc776222f676545fb8469e3a83533cb15f6697a60bdb5f3"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/qa-presenca-elenco.md",
+      "sha256": "b0810cb8d29099759db8e10cb948df52cc4e3c4b4f7b5aa439a6dcf416dcc127"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/cgs.log",
+      "sha256": "f037d56528d7bc1faa6f038a69f255276a3e13ee829d81695386c8eca3f10695"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/consumidor_co_12_casa_sem3.png",
+      "sha256": "d76205de2829cb34422c547fd67243a8bc496dccae93790e4622713b693ebf20"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/consumidor_scene_13_retorno_casa_sem3.png",
+      "sha256": "1e255daaf617ac5392f7abe05edd9a742a6cbcefa139812aca9f95f747122fff"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/consumidor_scene_9_retorno_casa_sem2.png",
+      "sha256": "40881bcd8ce4c619c70ccf6fc13942da0abcbe0e904e596b4dded5bab3b73c5c"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/consumidor_st_12_casa_sem3.png",
+      "sha256": "d92068021887b1bf5fcb6a7f1f1f90515f828354ca431a6b92c487577c7c94d1"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/final-sheet.jpg",
+      "sha256": "97ccc645b3ad82be25ddae3379ff2dab4fe8da6b822651083c33dc3f4533fc6c"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/final.log",
+      "sha256": "c90fb953b9f483926dff5cbf213cbed706b8c80074dbc9b2fef00c046510f03f"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/jorge-antes.png",
+      "sha256": "0b8bfe15babd169657726f608af1e7adf17bfd8ab4ea1263721b1dc972b657b1"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/jorge_longo_1280.png",
+      "sha256": "61ff51a14d627435bd12fa9a327079a5f35bdc09bf484a81eba8e4a0cfc53f11"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/jorge_longo_1280_maior.png",
+      "sha256": "7949ae631b34f58ab5529dcf89023b633c8577393a3f461ce49999ab00862af7"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/jorge_longo_1920.png",
+      "sha256": "921026a8c1393bb8c13ab8d6938d297c5adc8bc7d2fcfbcfa33f7aebd5c435f9"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/jorge_longo_1920_maior.png",
+      "sha256": "3170aabcbd5d38415d7658ca185fd9c6f6d93b700118475c06b9958f15f2e99f"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/lint-final.txt",
+      "sha256": "7dc8567dc1c6ef5d200dd1299d7f716d546937266ab20a16d33a4e5b0bddfe6d"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/lorena-antes.png",
+      "sha256": "5b8c8161eb28a0874d826ecb5e3d61cc0257b42f7fc68e988ff5887adc0d39f6"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_dev.png",
+      "sha256": "d585f790a124363b98c2db25229fdc58a487d166e016444be551a0ebb01b8839"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_dev_maior.png",
+      "sha256": "8861fc84b0d87d0b4c874c824f29330297e41f381253e825167ec21fd08ac6b4"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_legado.png",
+      "sha256": "8eb47102fc157feb8f36c758a06d8ab3913f04e8503f10ed2072dc2333974dfe"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_legado_maior.png",
+      "sha256": "67404172241a1926e8d2cef4addadda23d28bbd0246ad9f402d0385c149a65fd"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_mentora.png",
+      "sha256": "f40297635d0afe1da94f8e3733d565925339882082eebd412eca88b6bea351ae"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_co_mentora_maior.png",
+      "sha256": "e03a31e89b11ebf7432f96e5bf67d046fc3f1f42f063add61a9f18235a1df69e"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_ai.png",
+      "sha256": "d05597ee9b117459c9b9128b50e09aed6ee5bdebbd86282adb5ea7c0283c8ca3"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_ai_maior.png",
+      "sha256": "2f5b8a83e4cadff2e0e640609242c57045abf9efe96640784999c4ab4b2b4693"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_coding.png",
+      "sha256": "b68eb0929c17eebdfbac7612354588ef8a72c0bbbe98f381f1b6c54624e3c0d8"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_coding_maior.png",
+      "sha256": "4e976e769bb18edfcd57169232cd41b8499fe011e8cdf935c59706abbccb126f"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_requirements.png",
+      "sha256": "fc6c58edc37cf1ced3118ca8e1a14018b12bb374b083f75eeeef3c3c4e6c855b"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_requirements_maior.png",
+      "sha256": "66956f28289aaf6aa0a1d847e6e7aab0cbe35e610b095366a615cf875e518667"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_test.png",
+      "sha256": "0bd2f04a2755fb9f80926422bec90d3cca5962519df14f1ce5e6064ba0d731c5"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_developer_test_maior.png",
+      "sha256": "1e7a4c78bdffe69cd64da26e9a7aa96dd15108ffe37df7ddc33884bd166ed920"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_mobile.png",
+      "sha256": "8aa72bb5439376e94701ad29773ebb6f26f23af8f257bea06bd57703f4b40ef4"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_mobile_maior.png",
+      "sha256": "ec79df51de1ea86cb7fe444d4c2d17cf1a9cc83739dfe79ed4a6d7fc5c43fa6a"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_qualidade.png",
+      "sha256": "06b63975ffa320625db5d2ed1040d9bd5ee8096c44527b9f2bf19cb51f4a02f6"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_qualidade_maior.png",
+      "sha256": "37652a2862f6e97460b00511e9cbe1ae88bdae5d9b69e3d43f91926beadb522e"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_techlead.png",
+      "sha256": "160d7eccad94e32ce57ed954fa47af0869568ad0b7a22e556b2e18205a36cdf0"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/presenca_st_techlead_maior.png",
+      "sha256": "664afb830bc58131059f0724c8c08d097e8bd866aef56987c890ea1d8b1aff2c"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/sem_retrato_1280.png",
+      "sha256": "f2b3d1d774e2f4627801337172c3c8082b3fcefdd1b3d6d6bb7f35c1fc6de03d"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/sem_retrato_1280_maior.png",
+      "sha256": "a84e60d3501ef9408f477a90eae5dc636ce082ec0babe0487ae8d6f9f9da243e"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/sem_retrato_1920.png",
+      "sha256": "5c384b8e2035c74b170b81f458d1f94471185dd839e57ce6ff09892811812009"
+    },
+    {
+      "path": "docs/arte/presenca-elenco-2026-11-13/evidencias/sem_retrato_1920_maior.png",
+      "sha256": "1ab92a951e5322cb420628795dfedc48e17f882724ebd3cd3d78ee6b91c60cc7"
+    }
+  ],
+  "pending": [
+    "Retratos sete favores: aguardar entrega do artista e nova integracao",
+    "Consolidacao seletiva e commit pelo coordenador"
+  ],
+  "temporary_cleanup": "X:/dev-tmp/requirements-whisper/presenca-elenco: remocao rejeitada pela politica, sem repeticao"
+}

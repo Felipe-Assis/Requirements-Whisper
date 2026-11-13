@@ -111,6 +111,7 @@ init python:
                 "corpo": escapar_texto(co_farol_documento()),
             })
         documentos.extend(artefatos_vivos_documentos(rota))
+        documentos.extend(av_documentos_didaticos(rota))
         documentos.extend(interior_documentos(rota))
         documentos.extend(agenda_documentos(rota))
         documentos.extend(universidade_documentos(rota))

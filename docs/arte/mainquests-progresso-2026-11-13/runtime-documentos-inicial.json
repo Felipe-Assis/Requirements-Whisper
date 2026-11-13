@@ -1,0 +1,61 @@
+{
+  "status": "implementado; SDK e captura pendentes; nao freeze",
+  "paths": [
+    {
+      "path": "game/logic/artefatos_vivos.rpy",
+      "sha256": "c0cb318c226335b4dbdc8f233e451ea9743186b231f2bff32fab17049f5a191d"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy",
+      "sha256": "e0f1297f3faacf0de5442b1f8a0f96b5feaa8d8693bac8c672305593c6c70527"
+    },
+    {
+      "path": "game/scripts/mechanics/artefatos_vivos.rpy",
+      "sha256": "09116498c309a33699585b6f0f92087e8d725b91ce3406a410d083a0d1d82012"
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "sha256": "4d5a4265d710ad9218296baa27c45729edf07e59b6ae5d77ab7f4218fe2710b9"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "sha256": "5f73e2f16cdd432069ab5c8ccfde46a4b059bb5ab7af3a7d9056b52fe22fdeb4"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "sha256": "c22c2ddf3ac9b44cb52d02a525c77112406979592d9f7fee8a4074edf23ca576"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "sha256": "216742cc44ab8f2b3c21cd4dafa6f6a3f3d45d32fc06a99559b955dba34aebda"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+      "sha256": "f3d3e980077d47db4e0f2b4530218a7c98fd958f30830412d8ad7ff23e5b4b60"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+      "sha256": "6faed3ef262d31769e37b5a69e7b48636690afd06444f41b0e15a97d23eaca57"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "sha256": "0d03a815d2dc8d38e11fc36bdf96b60ae1cd10737f8582a05c089145cc6796c7"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy",
+      "sha256": "5c09d3011846fd9a0a5665a6b64985c3b40498ffdc6651bfa797ca6a6dab73f4"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy",
+      "sha256": "add8ba9420b1e0b83d29bb3bbf95f5065a6195038eb7ccf4f456d6f45a72f5f9"
+    },
+    {
+      "path": "game/tests/mainquest_documentos.rpy",
+      "sha256": "c5239773b6f9877f31860f865c1d9b0b201ed0384a9d13f67f6c91f213ea75dd"
+    },
+    {
+      "path": "tools/test_mainquest_documentos.py",
+      "sha256": "fc70ebff181537023634c956c7a03ea5389bf5dc0fc6b7bc9afa5828a3db689e"
+    }
+  ]
+}

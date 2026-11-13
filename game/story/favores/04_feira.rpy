@@ -10,7 +10,9 @@ label favor_historia_feira(etapa="preparar"):
             favor_nair "Tudo bem. O rádio continua tentando escolher uma estação por nós."
             return False
         call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))
+        $ cg_mostrar("favor_feira_noite" if time_period() == "noite" else "favor_feira")
         favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
+        $ cg_retirar()
         $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido")
         $ fh_feira_feita = False
         while not fh_feira_feita:

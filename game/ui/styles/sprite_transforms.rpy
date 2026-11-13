@@ -35,13 +35,32 @@ transform compasso_meio_direita:
     yanchor 1.0 ypos 960
     zoom 0.5
 
-# Busto remoto fica acima até da caixa ampliada (topo em y648).
+# O show mantém a identidade no save; a caixa de fala desenha o retrato.
 transform retrato_remoto:
-    xanchor 0.0
-    xpos 80
-    yanchor 1.0
-    ypos 624
-    zoom 0.6
+    alpha 0.0
+
+init python:
+    def retrato_remoto_na_fala():
+        if getattr(store, "cg_ativa", None):
+            return None
+        falante = renpy.get_say_image_tag()
+        # Pessoas sem sprite: o avatar pertence somente à fala atual, não ao fundo.
+        if falante in ("favor_dora", "favor_iara", "favor_lia", "favor_guto",
+                       "favor_nair", "favor_ademar", "favor_nina"):
+            return "images/characters/" + falante + "/portrait.png"
+        candidatos = []
+        for tag in renpy.get_showing_tags("master"):
+            if retrato_remoto not in (renpy.get_at_list(tag, layer="master") or []):
+                continue
+            if tag == "presenca_remota":
+                candidatos.append((getattr(store, "pe_cid", None), getattr(store, "pe_cid", "") + " portrait"))
+            else:
+                atributos = renpy.get_attributes(tag, layer="master") or ()
+                if "portrait" in atributos:
+                    candidatos.append((tag, " ".join((tag,) + atributos)))
+        if not candidatos:
+            return None
+        return next((imagem for tag, imagem in candidatos if tag == falante), candidatos[-1][1])
 
 # Pé no piso do plano médio, antes da mesa em primeiro plano.
 transform campus_pessoa:

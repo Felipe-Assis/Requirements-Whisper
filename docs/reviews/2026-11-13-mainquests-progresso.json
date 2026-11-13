@@ -1,0 +1,146 @@
+﻿{
+    "task":  "task_e684e53114f2",
+    "date":  "2026-11-13",
+    "mode":  "read-only review; no SDK execution",
+    "p1":  [
+
+           ],
+    "findings":  [
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/cgs/favor_academia.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     },
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/cgs/favor_mostra.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     },
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/cgs/favor_portfolio.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     },
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/cgs/favor_voluntariado.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     },
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/evolucao/quarto/quarto_manha_base.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     },
+                     {
+                         "severity":  "P2",
+                         "kind":  "generated_catalog_stale",
+                         "asset":  "game/images/evolucao/quarto/quarto_noite_base.png",
+                         "recorded":  "execucao_confirmada",
+                         "verified_current":  false,
+                         "action":  "Regenerate with current evidence or mark evidence superseded; never refresh historical hashes without re-execution"
+                     }
+                 ],
+    "snapshots":  [
+                      {
+                          "path":  "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-documentos-compactos.json",
+                          "sha256":  "7261dc84ab5a1148b5307698d1f1406e2f0f3e1d812d6e11d24b4fe5401d5364",
+                          "sources":  {
+                                          "count":  15,
+                                          "changed_or_missing":  [
+
+                                                                 ]
+                                      },
+                          "evidencias":  {
+                                             "count":  32,
+                                             "changed_or_missing":  [
+
+                                                                    ]
+                                         }
+                      },
+                      {
+                          "path":  "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-sete-quarto.json",
+                          "sha256":  "53a6ebb6e4b003b5d684559d0cb83310304e052b063a25fbbb6865f24432bf44",
+                          "sources":  {
+                                          "count":  18,
+                                          "changed_or_missing":  [
+                                                                     "game/data/cgs.rpy",
+                                                                     "game/story/favores/12_academia.rpy",
+                                                                     "game/tests/cgs_favores_sete.rpy",
+                                                                     "game/tests/quarto_progresso.rpy",
+                                                                     "game/logic/cenarios_novos.rpy",
+                                                                     "game/story/interiores/cenarios_novos.rpy",
+                                                                     "game/tests/fachadas_progresso.rpy"
+                                                                 ]
+                                      },
+                          "evidence":  {
+                                           "count":  103,
+                                           "changed_or_missing":  [
+
+                                                                  ]
+                                       },
+                          "assets":  {
+                                         "count":  13,
+                                         "changed_or_missing":  [
+                                                                    "game/images/cgs/favor_animais.png",
+                                                                    "game/images/cgs/favor_catalogo.png",
+                                                                    "game/images/cgs/favor_cineclube.png"
+                                                                ]
+                                     }
+                      }
+                  ],
+    "visual_sample":  [
+                          {
+                              "path":  "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos-compactos/documento_notebook_saude_maior.png",
+                              "sha256":  "4beff63f6c32d377810162b308a624134d333ba6b269d04cb014563f0eda94b4",
+                              "viewed":  true
+                          },
+                          {
+                              "path":  "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos-compactos/documento_notebook_startup_maior.png",
+                              "sha256":  "0d2bfa40b37cdfd37952f058d87cccac40615f58bcd7e86de30bc9940f2bc8ed",
+                              "viewed":  true
+                          },
+                          {
+                              "path":  "docs/arte/mainquests-progresso-2026-11-13/evidencias-documentos-compactos/documento_notebook_corporativo_maior.png",
+                              "sha256":  "8961351b3abc41590055931eb82bc939870289a7fc0a8545811ccf3020c5ddb0",
+                              "viewed":  true
+                          },
+                          {
+                              "path":  "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/quarto_celular_hover_maior.png",
+                              "sha256":  "95d2d477918ddee99ea873517ddf2f49cf5411bd4e5988c5cfb05e9403cdd2fb",
+                              "viewed":  true
+                          },
+                          {
+                              "path":  "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_startup_h19.png",
+                              "sha256":  "8548d4a95de1605c90536cf8565380751c204544b2343f14448000f1cee55b2a",
+                              "viewed":  true
+                          }
+                      ],
+    "limits":  [
+                   "No full campaign or new SDK test run",
+                   "Historical quarto8/48 does not cover newly expanded font matrix",
+                   "Quarto art authored previously by this reviewer; not independent aesthetic second opinion",
+                   "Shared workspace evidence may change after snapshot"
+               ],
+    "followup":  {
+                     "independently_reverified":  false,
+                     "message":  "msg_07a0c968ff36",
+                     "reported_recapture":  "30/210",
+                     "status":  "integrator regenerating catalog",
+                     "reported_quarto":  "14/84"
+                 }
+}

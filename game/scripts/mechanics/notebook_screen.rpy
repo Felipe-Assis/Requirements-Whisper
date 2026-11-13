@@ -234,15 +234,18 @@ screen notebook_registros():
                             style "nb_documento"
                             vbox:
                                 spacing 20
-                                text documento["titulo"] style "nb_documento_titulo" size (tam_texto + 8)
-                                text documento["origem"] style "nb_documento_meta" size tam_texto
-                                text documento["estado"] style "nb_documento_meta" size tam_texto bold True
-                                add Solid("#82918d") ysize 2
-                                text documento["corpo"]:
-                                    style "nb_documento_texto"
-                                    id "notebook_documento_corpo"
-                                    size tam_texto
-                                    xmaximum 1260
+                                if "linhas" in documento:
+                                    use av_documento_conteudo(documento, tam_texto, papel=True)
+                                else:
+                                    text documento["titulo"] style "nb_documento_titulo" size (tam_texto + 8)
+                                    text documento["origem"] style "nb_documento_meta" size tam_texto
+                                    text documento["estado"] style "nb_documento_meta" size tam_texto bold True
+                                    add Solid("#82918d") ysize 2
+                                    text documento["corpo"]:
+                                        style "nb_documento_texto"
+                                        id "notebook_documento_corpo"
+                                        size tam_texto
+                                        xmaximum 1260
 
                     elif aba == "documentos":
                         if not documentos:

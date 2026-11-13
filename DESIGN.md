@@ -58,3 +58,7 @@ Lugar, busca, tipo e horário são restauráveis pela URL. Filtros vazios têm r
 | Select/Listbox | native | `integral.html` e `localidades.js` | Tipo e horário, sem escolhas obrigatórias | Teclado e URL |
 | Form | filtros locais | `localidades.js` | Consulta sem envio e sem validação de dados | Vazio e limpar |
 | Scrollbar | navegador | `localidades.css` | Rolagem de página e diálogo | Teclado e viewport estreito |
+
+### Ocorrências e evidências — 13/11
+
+O filtro Estado reutiliza o select nativo e a URL (`estado`). Cards e lightbox distinguem referência, reserva, proposta e execução amostrada. O check exige imagem, fontes, teste e captura com hashes correspondentes; mudanças invalidam a evidência, sem apagar o histórico. Cada ocorrência mostra label/cena, rota, semana, horário e condição, incluindo desconhecido explícito. Vazio intencional é atributo contextual separado do estado de execução. Não usar cor como única indicação nem tratar aprovação artística como execução.

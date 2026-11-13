@@ -1,0 +1,849 @@
+{
+  "window": "2026-11-13 02:38-02:51 -03:00",
+  "status": "partial_before_Antonio_rename_and_remaining_CGs; no freeze",
+  "sources": [
+    {
+      "path": "game/data/audio_local.json",
+      "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+    },
+    {
+      "path": "game/data/favores_historias.rpy",
+      "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "sha256": "48926c47fad7197ff212363fdae70c2fd8de7858aec345dbfe11735da9f1d99a"
+    },
+    {
+      "path": "game/logic/cenarios_novos.rpy",
+      "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+    },
+    {
+      "path": "game/scripts/mechanics/cgs.rpy",
+      "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy",
+      "sha256": "ae9035868378de6691ae5cece4dbf482bb9aeae626d863b2318604e8362b5a03"
+    },
+    {
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+      "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+    },
+    {
+      "path": "game/scripts/mechanics/quarto_objetos.rpy",
+      "sha256": "0775f5e51048346b1e1e2464c1f4e38476a19ae97401fd35678a1fc4ffa432f3"
+    },
+    {
+      "path": "game/story/favores/01_mostra.rpy",
+      "sha256": "b7a07306edaef04ee0fad54587707666f18008451c2c9cb57c75eb79488188b6"
+    },
+    {
+      "path": "game/story/favores/02_prova.rpy",
+      "sha256": "ea32a056551b4911ff9c24172b0f15790333c090b25c572ae5fcea80857eadab"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+    },
+    {
+      "path": "game/story/favores/10_portfolio.rpy",
+      "sha256": "29c2a5f66f200a56bb619514e7bbe2faa35e227b6ed6ae0e79beabc929d4f58e"
+    },
+    {
+      "path": "game/story/favores/11_catalogo.rpy",
+      "sha256": "0c53ae7e840db287f326cbc549b983aa6a12cc4132afcb0e31ddab5e8e52eb9d"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy",
+      "sha256": "dad3edb32adf316f8c3578086dacf3db3e716bde92f0078689221f8354435526"
+    },
+    {
+      "path": "game/story/favores/13_voluntariado.rpy",
+      "sha256": "48a2e87accf6b02c7333cdbb914eb9cc5897767344a6551e7c42b19a131c6ba9"
+    },
+    {
+      "path": "game/story/favores/14_animais.rpy",
+      "sha256": "b5f08a114eb4728eba092110cbee44baf7a3542169501ef37dd637ef19ea6e39"
+    },
+    {
+      "path": "game/story/interiores/cenarios_novos.rpy",
+      "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+    },
+    {
+      "path": "game/tests/cgs_favores_sete.rpy",
+      "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+    },
+    {
+      "path": "game/tests/fachadas_progresso.rpy",
+      "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+    },
+    {
+      "path": "game/tests/fachadas_transporte.rpy",
+      "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+    },
+    {
+      "path": "game/tests/quarto_progresso.rpy",
+      "sha256": "9df76f225e97cb7afcfa17d93f8380bff9e692bbb78e7a5516077770604b1890"
+    }
+  ],
+  "assets": [
+    {
+      "path": "game/images/bg/academia_exterior_dia.png",
+      "sha256": "4183db02f1aadf289daf13c477e60968b68919938cc445a6b7814196f0cedca3"
+    },
+    {
+      "path": "game/images/bg/academia_exterior_noite.png",
+      "sha256": "9ddec3fcbc821186816aebdea30c470ebeb0246bad2d309c35f67ea984a3abad"
+    },
+    {
+      "path": "game/images/bg/aceleradora_exterior_dia.png",
+      "sha256": "50f2f87309d98c4d15e6a634262df5652d9ad4682abe9d653d8872bb28f8f62f"
+    },
+    {
+      "path": "game/images/bg/aceleradora_exterior_noite.png",
+      "sha256": "77dbc47ee3f00785ce332c36534a1f7bb3d86591d225700beeff6381c65caa2b"
+    },
+    {
+      "path": "game/images/bg/bandejao_exterior_dia.png",
+      "sha256": "7f440e5f84586723eabff78361d197e6b793ecb7600d04c500677cfc0801c9ed"
+    },
+    {
+      "path": "game/images/bg/bandejao_exterior_noite.png",
+      "sha256": "18b6a186447da6a508533767971927875b414189d231ce7c2ff52694848f8b8e"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_exterior_dia.png",
+      "sha256": "d5b69907fe5f12594e5f4bc6887fb02a9201be4b8ecae0e7ee46a86791a5299c"
+    },
+    {
+      "path": "game/images/bg/cafe_esquina_exterior_noite.png",
+      "sha256": "13257d0730ec480bef2eb6629e259703f438ce26425b9a08cadaa1eb8776309d"
+    },
+    {
+      "path": "game/images/bg/cineclube_exterior_dia.png",
+      "sha256": "6d8b3c0573703804fd3171c8790ac8eb21d409bd2af2e47ed7daf13e81eab06a"
+    },
+    {
+      "path": "game/images/bg/cineclube_exterior_noite.png",
+      "sha256": "22351b6ec70133b871fff3cdd9a37f0f52c28152c29db6d47c3ca2ca0dc10197"
+    },
+    {
+      "path": "game/images/bg/galeria_exterior_dia.png",
+      "sha256": "5bbb9436db85321a72e6356b7b962555d38fab15553385ffc6fb93db2dd6150c"
+    },
+    {
+      "path": "game/images/bg/galeria_exterior_noite.png",
+      "sha256": "f9306b29296637e108c7891e0db2578900c8f1c52ca9648c1dbe32950c00777f"
+    },
+    {
+      "path": "game/images/bg/mercado_exterior_dia.png",
+      "sha256": "5db3855e5fee2e731c69495a189d7e35b4bc7036dc12f879bdc2457c05c1dff1"
+    },
+    {
+      "path": "game/images/bg/mercado_exterior_noite.png",
+      "sha256": "f68d57e837144d20266d7f2d62b434d31165685f073457d56780ff12f00053fb"
+    },
+    {
+      "path": "game/images/bg/republica_exterior_manha.png",
+      "sha256": "41db5e7edc80b516c3f9362ef12d448942c1dc435f2f987154956395404da813"
+    },
+    {
+      "path": "game/images/bg/republica_exterior_noite.png",
+      "sha256": "175c4c75fcbf90d36024055226e1ebab6a0f3d0116a2bd072eb1d2f280450761"
+    },
+    {
+      "path": "game/images/cgs/favor_academia.png",
+      "sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211"
+    },
+    {
+      "path": "game/images/cgs/favor_animais.png",
+      "sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85"
+    },
+    {
+      "path": "game/images/cgs/favor_catalogo.png",
+      "sha256": "f75b7f33594b82d3e8441a52d2d9e5583af89c27427fe21aaf8e98df85f8ad99"
+    },
+    {
+      "path": "game/images/cgs/favor_cineclube.png",
+      "sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59"
+    },
+    {
+      "path": "game/images/cgs/favor_mostra.png",
+      "sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d"
+    },
+    {
+      "path": "game/images/cgs/favor_portfolio.png",
+      "sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5"
+    },
+    {
+      "path": "game/images/cgs/favor_prova.png",
+      "sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d"
+    },
+    {
+      "path": "game/images/cgs/favor_voluntariado.png",
+      "sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "sha256": "959a9eadf42f77918425cd62e8f02a9a731d56ff911384458bd47e4c54a5c5db"
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "sha256": "edbff26602691cd818c535bd0a7f1b2e0304e0451c8fe7d56a3dcab3d29b54d8"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h11.png",
+      "sha256": "7f1bbf8cb8fa17ee6e8dc2fcb1b08554a0be51a5e3b34e5da7c3c0443382cf14"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h11_maior.png",
+      "sha256": "9d409549e10dcd33724e05abe999e80ed23a8db69ac5cb6b87c8c6d001a4380d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h16.png",
+      "sha256": "91ad207abb184c2a021e6c0e41be8f4182768c207a65b77f58215e74ce37add3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h16_maior.png",
+      "sha256": "6fb0314a235df4288e8f2cf0c5c5e297b251ee9d33a2576eeedea28934159c57"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h19.png",
+      "sha256": "6cc5b657df770dec5eb09d8d0f126c8ec041c182f8af2db20b3d8ec964d9dfa7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_h19_maior.png",
+      "sha256": "a30d3d3c39a4698592d1ea0561a9bbd00248049351fc5dc581c31b7d49fbfa30"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h11.png",
+      "sha256": "94d59688ec57a33322a8df8b060410a64c6e60682ec9e0afb950455df15c83e2"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h11_maior.png",
+      "sha256": "5fe879bbd1dae3b1f5737153747049555c44d5e8101da20d081c125094c1c41b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h16.png",
+      "sha256": "29de5911a0046eab6f21ab842b9cc2f6b23b1c908d4063325ca6f6c60ab7a5b3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h16_maior.png",
+      "sha256": "bfec3b8f7d83c726b1d9010abe167ecad59501185d07a4caa3c0066e1694b38a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h19.png",
+      "sha256": "57eae50863fb7ab1db4536b8d3925bbc80d54623dee3620eb4bee85b3e8daabf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/academia_retorno_h19_maior.png",
+      "sha256": "5725d8e4b4a67248a9a63e4e65a9fc9d4c82d4637e18ba28ddf8b553ca0a1ba1"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h11.png",
+      "sha256": "14d2d9856cb2af71c89f8c9d0a4c1820a9d4db2b94b40597db14f12d2352bcb0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h11_maior.png",
+      "sha256": "655bdfec782c3b1d2fd910521bef336b8a0e94a72a44ff0ae9d8ce2cd0ecb634"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h16.png",
+      "sha256": "b1d4c883e3406ffb9336295d8a0ee7c4f67c9dde7739c12fb1ba7b7d426ec49b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h16_maior.png",
+      "sha256": "6d62243bd2a19b7ce4dbb84fc8d1aa0bd3c62bbcdb2bf55f7f4930252c896a8d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h19.png",
+      "sha256": "8224925db39565c66eed8a7dc29963eeb7e12296d571a58aad5f8256da3d03c7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h19_maior.png",
+      "sha256": "868ba0a820fdf75978ff0132d502c50263b4a1d3600bb81e87a0c21d962979ec"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h11.png",
+      "sha256": "6af6ad1963af23b9f24d30f98cdfeb4e4913d9fb3a3ffa4c54894cfaeaf5cf7f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h11_maior.png",
+      "sha256": "491b18c963759d290c5e541e3a393c8bd56c9c38735ae092538183e4bc180daa"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h16.png",
+      "sha256": "e93e5b89390f79233204ea438ed701a24fb4d0b78ae90da8c33022130837114d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h16_maior.png",
+      "sha256": "47e09500884889bf660d3c47b73fe3debd26a542d203b8783508463b4bb190bf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h19.png",
+      "sha256": "da5e6b93005d820f8e63367bd69df1688304e9efd5f7d27056be167101564f00"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_retorno_h19_maior.png",
+      "sha256": "20791d9fe5756a982256c4848d96da8e33a2948c114e0579a6c7831a09e076c7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/bento_plantao_h11_maior.png",
+      "sha256": "655bdfec782c3b1d2fd910521bef336b8a0e94a72a44ff0ae9d8ce2cd0ecb634"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/bento_plantao_h19_maior.png",
+      "sha256": "868ba0a820fdf75978ff0132d502c50263b4a1d3600bb81e87a0c21d962979ec"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h11.png",
+      "sha256": "8df599e55e8a8e8eedc913c78755f9ad0cd7f286a814541300fe0cb5f0e33883"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h11_maior.png",
+      "sha256": "0fec068b32757343611c4ba1e04f564cb29567732805402bda49596137a842e7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h16.png",
+      "sha256": "d0b53d10a6a5e3bfc574a5e54dc64fd8b1d933c7acbbf2086f917a318e70bb29"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h16_maior.png",
+      "sha256": "5af1fa641c775e1ca823e4bbe7fe743efa810774295a70e476201aa62cdae44d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h19.png",
+      "sha256": "013d4c3e68eb64c42c09ba7666fb327ca18bb7edf31e4aa295a3d83414b2cb90"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h19_maior.png",
+      "sha256": "26ccf318ca5b6525ae07c71d4c6316d6e8f74c57830da8b204b6db265a7bdbe0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h11.png",
+      "sha256": "d107b86383dd808b5c37f2fa771022b2989841dabe173669b4391b96253e9fcc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h11_maior.png",
+      "sha256": "6032b9ba37ea284eb6e2ccb7e214ab1000481ab510d159f8b531f35ad1b7b489"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h16.png",
+      "sha256": "8069dd861ff8235ff11ee6d5d95953aab54c155056edd0f45aaacdf2d9100723"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h16_maior.png",
+      "sha256": "798fb41c19ac9e6ddc71c35823f61c4b4100e130d70d6779d0e42d8cfd01c200"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h19.png",
+      "sha256": "376b965c736c61d756efa321a390f94246cd1937fc4f3b2b7755b2ad0c2a279b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_retorno_h19_maior.png",
+      "sha256": "5e58281ca81fe12c4f98eea9d93a3e789d86daebe1ca458feaab64faab15af75"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h11.png",
+      "sha256": "31fd1926bb14814ceb13b8f690f23192adcad6799c429b9c1edfe2331c7dc447"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h11_maior.png",
+      "sha256": "9610570f3fd089bc1d018ca8260de6ff6d67175d69ff92f7da888610b12e457b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h16.png",
+      "sha256": "a033b2569c9e6db3e86b92bc0fec7dca4131dd3eebaf52699839d85fe8caa3d9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h16_maior.png",
+      "sha256": "e26f45bca8087975cd3c240ce6ceeda457996b87c36226089989ddbd34436ee8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h19.png",
+      "sha256": "67a29c2c479bb8aead07b429dec7ec3b756c30e70c7fd63fd6f981938a1ef31e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h19_maior.png",
+      "sha256": "2d8c10dc69096616c26e0ba46f9696a2f18de07b9bfb798b910e8bcc68312f5e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h11.png",
+      "sha256": "076b98319e5646a172e17c1b5393a654882bc7cf44993ea3347ba8739305ee0b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h11_maior.png",
+      "sha256": "1709f69d4838ac424c7ed0b9879fd06d53c68e2bf024a6a1d81eede851f656ed"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h16.png",
+      "sha256": "088e7ebccbef776d6e18c305a42701da2a8c91dde47957daf43cfcf0c7675f30"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h16_maior.png",
+      "sha256": "9b1556dd8b53fb84843d4e580a6656f8f3199a78225c4656ff3473389a22a2f4"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h19.png",
+      "sha256": "40726b21101a26c8cb08d0db8a85679f64d7b08c3277f7b8924bd1e1df86b824"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_retorno_h19_maior.png",
+      "sha256": "7b6a83d0700d2546ec72c12f025c8fb5bafc1f280ee8a39f931ae9e6de3a0358"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_dupla.png",
+      "sha256": "b679d4b61b3e7d855705fd0ceb82f7011265fd3169e33c485db28a7f6ab673f0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_dupla_maior.png",
+      "sha256": "db67914a4b0cd94522cbe237663bb36f46510e1548320c008d5b29fd50a8ac6c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_dupla.png",
+      "sha256": "c59afcd1a94e6a01e33bf7d07e90570ecc7ee6229cbb170fcdc5e66bec40879b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_dupla_maior.png",
+      "sha256": "93fa8cbf300042baf111d6baaf1ddcd32ac651e62029022fb49ccff1c3fd43a1"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_mesa.png",
+      "sha256": "c59afcd1a94e6a01e33bf7d07e90570ecc7ee6229cbb170fcdc5e66bec40879b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_mesa_maior.png",
+      "sha256": "93fa8cbf300042baf111d6baaf1ddcd32ac651e62029022fb49ccff1c3fd43a1"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_seta.png",
+      "sha256": "c75db364d70f0a35015b5a868a864d33355d00bd5c2f766d74c0ab04d7ea4939"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_retorno_seta_maior.png",
+      "sha256": "db0e007b82e1e473ae259401371b578a982d01d2100a09f5631dbe9fe62e3111"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h11.png",
+      "sha256": "6935b85c0d93c0d6c810e6adbaa5bb0d701ff5b60bbc9a45c18e8fc9c8dd8100"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h11_maior.png",
+      "sha256": "188d6d20eddca8135291a00e62bdd8819bc9a2eb0a2df0ab56b1a4f8aba487bc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h16.png",
+      "sha256": "83e02b521d3abd54f2f73f483fe5d926a8f8fe263e3a4ddc089ee09b7939bf46"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h16_maior.png",
+      "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h19.png",
+      "sha256": "375cb1cd1cee12baf5ca48c3d25045503a1f5f52ddc3cb02bf6f90a70e47bd36"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h19_maior.png",
+      "sha256": "3a07ed421525505a4424ed24ec6c4c936ab9b8dc1e6f3160a1bdaeadad41a127"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h11.png",
+      "sha256": "98bfedc8fb9d5a0741014d6461d29fca7efc273a50fa103878ce44a86666d6f0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h11_maior.png",
+      "sha256": "956b27808c9a64831fc21f526ef46e4a61a13cce7a7e57c7b1f1e51fdc896c39"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h16.png",
+      "sha256": "8f61a252f55c39ad2d4ae0fd62addf782d155f125616862bb46d9d4ddacb6ced"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h16_maior.png",
+      "sha256": "6b3c63cee5a6c967d959cbd22936ba5e860812ed358e396cbd074ba6101700ca"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h19.png",
+      "sha256": "27c36bd3677d8152201d320b0ca841028cde80a523dbbba47aef3dd2103a87e6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_retorno_h19_maior.png",
+      "sha256": "0cd3deb7cc84c0fe3d1bcd4270724b3f78d5cbdaa5debcd77d092dcee9d1844f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h11.png",
+      "sha256": "b1611f89254ac5d5a19b1f5e9fe45bf79338e65ac6a750c19920b166adf810f6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h11_maior.png",
+      "sha256": "b10d00377f167b35b013ce733b960088e10669bb1ba4c627a27512b70ec7c7a4"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h16.png",
+      "sha256": "9c00a4e0866490737ae3962e4fca087ecde2e58fc93c4ac3db0e724504ea24fb"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h16_maior.png",
+      "sha256": "72dcffd3fc517ebfb5c9c21ba150ab5970793936f3e5a3fd37c8ce503bf15917"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h19.png",
+      "sha256": "bb8b741ca12c4d43fa1d78818d1f57c0ead814918743e1ca37a68efbd1396fcc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h19_maior.png",
+      "sha256": "56e4cf7a2161eb0c3554a19b23700c812584ae9d0175e85bee1847a9ecf59eb3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h11.png",
+      "sha256": "ad39426bf2b0bccd17aacc73255083e9c3e053983088d89088e2430750162c44"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h11_maior.png",
+      "sha256": "54ab58fb0326f53fd55160a93208cda6a449ce8881ae8777539aba82b1b9f9e6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h16.png",
+      "sha256": "3e31b8c1c9e21296306a9bec9645acac4a9306dd6e3e6c79164e129c2f154d14"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h16_maior.png",
+      "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h19.png",
+      "sha256": "9fce1e6f03a8d17fc838dd5b6a0634ce30b9d774816c95f4d82c1d06dc90d991"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h19_maior.png",
+      "sha256": "f524328fb1ab292528c81e7d19c7df6838ee1888b7adc41e6d5549e2281fb855"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h11.png",
+      "sha256": "7ad003cc3ab70f940897fa763baaaa381a246c361d11804042507eeed7119833"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h11_maior.png",
+      "sha256": "766f155f18233f1e72430e995161c8e5cbbbd94869a252fe0edbd812b4b4bf6f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h16.png",
+      "sha256": "0b2c76dba8b992bb5db240232add2844c22feb120a816aff1651af3b975e605c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h16_maior.png",
+      "sha256": "ecf2e61b200a91ed8e917cddd67148e49b56c135bdf65637b600906d6f627692"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h19.png",
+      "sha256": "11c91415258945eea2a28d3c1bb5e2b91b4dfa3a28e1dddd53edc1c49ca60d39"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_retorno_h19_maior.png",
+      "sha256": "47d489b74ea6ddca1b11bbaacecfee325066fc407d260e05cd58320378bc89bf"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+      "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h15.png",
+      "sha256": "14107a39966753fbed23aa8affae0fb2c4defb1d656821503905bb3b3a2c9d6b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h15_maior.png",
+      "sha256": "458d395708c64275514bf3c512c2451067e3eed1742a9f941c24898f22871c42"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h19.png",
+      "sha256": "f8609935eff7e1b6c127445e9c1d68891edfe4abdf45cfd71921aff3919c908a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h19_maior.png",
+      "sha256": "529e230856c5187ff37921b27287a73517814bbbc99d76c904d06344b03f6873"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h9.png",
+      "sha256": "d9bea62e5bab864668f0dba075de1692f1653e1d33657ef8de0f7335692dc768"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h9_maior.png",
+      "sha256": "3f8953e49dd00dc26f9bd8790afd3c5dad14c764318faf929a9f803a6665b105"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h15.png",
+      "sha256": "d21bec17df99454c99a7c9576058b8d2f7341b45396c2747fe27ffb1231296ed"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h15_maior.png",
+      "sha256": "5381e8a893cdea02da127a14f1b985e695eeb819d465425fd90c30edaffed125"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h19.png",
+      "sha256": "647cbcb14e18e9ab7502609fbeda2938cc9dc73f7029a2891e924dc4da9a308e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h19_maior.png",
+      "sha256": "553fb2e5745b1280681c1c12c9f806890b6caa6cd9cb88dc333b8cf8268a1586"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h9.png",
+      "sha256": "6346159fc3e09ac59b267df7b28660dd6e9e3b3df95b6fbcb2349db29d3d1161"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h9_maior.png",
+      "sha256": "121c24d3d342c7053a1c60fbf5e56b19e2ae191087f081e5d5686320e534df47"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h15.png",
+      "sha256": "2e894a705a70aafe222a4c7500d5fe94fbe0b594be940a18fee95cade129b8bb"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h15_maior.png",
+      "sha256": "4779137ef590fa21fde3c620bca8d4faf890634fbdec8a007ab03cb8892a0068"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h19.png",
+      "sha256": "0e94debacaa7b1833fd08d376cd5e70840621e36fab9d6ecbcdd24e8c00d9688"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h19_maior.png",
+      "sha256": "39312a29cd7cdd6ad9a7b6d4af280482ff8518ef4eb0c74502474f84beacee0a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h9.png",
+      "sha256": "d3cbc45417663088e352ac3174a4169a24f30cc91b870b7be8c2c41287def2f8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h9_maior.png",
+      "sha256": "8ae5513c18a06c25728aefa716385abaa009198ec46b95eb48eedd1bbf6a0b1f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h15.png",
+      "sha256": "b16af2fac60a26282a135fa447a79a6cdb1a84603f23c58924a56a76cdb40795"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h15_maior.png",
+      "sha256": "4bbc41a4d89e0d1d2f2e944123dd24696da04600adb6db3ad5cbe8a3335e7125"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h19.png",
+      "sha256": "184e70a808f0dcdd7c462695d85f6afc61de58486cad2185814155a0f93e7f09"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h19_maior.png",
+      "sha256": "604c6b4678406fa26e1a7dc5728a0892e72a77cb13ee7a85f29a8244ca049a2a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h9.png",
+      "sha256": "27f1240d796432e770ab40b44c8a9ef3d3ed2fcc20837bf4d0e5b35f52868cd2"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h9_maior.png",
+      "sha256": "d3382b8de14554776e55d6e9d1b9c243ad969f2a71f8d4b42ba94898c12ce47d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h15.png",
+      "sha256": "dd6481d9c36a4ffb5b05737b60f25f36ab056e508409f5e658f54bf7a0feb878"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h15_maior.png",
+      "sha256": "5aac04108af0997eb2afdcd6fc125c841ccb70359596d56a6607c5de766ff75b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h19.png",
+      "sha256": "b785feeb309c63ab4c706a376bb0a34c48ca56168ff1c9c6822bc99562f6fdcc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h19_maior.png",
+      "sha256": "874bdb4f85c105d6aff58bc1bb27148d4565eb01ebd3ce959c9af1c221e42f6a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h9.png",
+      "sha256": "e6e7783779a62d3b121643feb8fdccdb69458e091e43f76644ecc1636cb5a109"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h9_maior.png",
+      "sha256": "c0c80e03f1a93cfcd1671aa6c5b40e9d65d9613828b4e9f41422944a54018a6d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h15.png",
+      "sha256": "8844f9dfc16ae9d8456e246e5b8d86943838659d578682a036ed9a579e026597"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h15_maior.png",
+      "sha256": "7ef1a54cebb2aa4b3d75758fb268dc4ec67d82bdaaa43854357e7d7cfed1a6a6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h19.png",
+      "sha256": "b425e17e18d6dc00ef22b16a97b7c08d9a4474f620f6806a4a7b96122821adad"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h19_maior.png",
+      "sha256": "da4a13ee2bd25c78269ec62aea5b5be22b95d45a0ac210297ed594ab3d819ef2"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h9.png",
+      "sha256": "8f5fb21937548213dbf25d528a44868768ad0327410728c98b4c99ec8812dbb8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h9_maior.png",
+      "sha256": "92c3de1f2da6d10c015d1dd68bcabfbde5e1d993d8b607e256988c3634bedf0b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h15.png",
+      "sha256": "5bffc6d602bdb3ded7167e813c6410a3743d3fda2b5173c24b54c5658c54f2bd"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h15_maior.png",
+      "sha256": "dab803323d4aadb0c6eb1e7c516522239dd84b3d9ce62bda8d73a55b44061a6e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h19.png",
+      "sha256": "8d16e3ed2aafd726171ef737d723b7e758d0a3d75b285997322de2b2cb307a08"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h19_maior.png",
+      "sha256": "db36946dc30c3a94ee6e76bda402c10619b19dcaa6be7093a173a11e57971cdc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h9.png",
+      "sha256": "b42c502da70cc89bdedb14ea80d228f5c50dd1041a2fd44b1bb6e1c92c6c7529"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h9_maior.png",
+      "sha256": "7ab76b1472b5d250c9f582582c4592d690251ac28b3ee3eedf5a90e29632620c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h15.png",
+      "sha256": "df9e02779e8f7a5ca7d0813cfc55f56d0b92d2a3484cf506bfaf528f87c603fd"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h15_maior.png",
+      "sha256": "c206be3ca6e7665d2e53dd40533084f415079f5a4440aa99e97cfa0987dfe6d7"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h19.png",
+      "sha256": "a0c254f9f0c60f194e88475eae12ebd9f8e41f43f2870d40698768494feba663"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h19_maior.png",
+      "sha256": "a31385fd78a8518c5029f2a3621eaba5af2bf1d11ca9f3b1e90633e65682aa33"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h9.png",
+      "sha256": "efc6caea78a9b47b44acf09ef0659c086aaceb450945ad7814ed3c5cc9571ebe"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h9_maior.png",
+      "sha256": "41afca39e27cbd607d13a4e84e25601b79bea408cfe79caf8e064480d3c599e8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+      "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/lint.txt",
+      "sha256": "06187b252c70dfd2bac282fe476f59268602ce65b0d2d4dfb545d4ecbf79a214"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_corporativo_h19.png",
+      "sha256": "ab869f0f8e40cc37c34b7dc0ab5f5a120b3954d9c1c92e2a033f984df822b025"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_corporativo_h19_maior.png",
+      "sha256": "fd42641fe01ea2917cab82287ce37a34c19dbbdac8ef718f2721c144c54a0a61"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_corporativo_h8.png",
+      "sha256": "fb1ff6ef61ab995f23b63f06d6a7a1e9c4e1ac86aea428a2c02eeaa32ebfb9c9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_corporativo_h8_maior.png",
+      "sha256": "0302bc813b0d23076e8c1b2588debe7073a879b64afa0533cf05b80a5adb82d8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_saude_h19.png",
+      "sha256": "d2dcf1b4b5ab949aa5035240abe4fa5628c94a126cf65d3164a444c20c6893dc"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_saude_h19_maior.png",
+      "sha256": "fe23c6142ae2fb14d33376ca7db12e91a3314615ea4d5af4b9dfbaa05ae8c401"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_saude_h8.png",
+      "sha256": "491fd1637a7e9107c77a609de8337df8818f5db76f2f6372f344476700c2cbda"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_saude_h8_maior.png",
+      "sha256": "cc305c18e94304645814e292953f4d159b2181c138a8f011ee60e61f85c860ce"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_startup_h19.png",
+      "sha256": "070b2cd4e9011ddde5dd8fea7372f2356af78e1ef82daf55b5d6e71bff5f01d6"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_startup_h19_maior.png",
+      "sha256": "8548d4a95de1605c90536cf8565380751c204544b2343f14448000f1cee55b2a"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_startup_h8.png",
+      "sha256": "f4fb04d7702f55a3568f66f7777db5298eee3b7c57c695f86ce06073e1df7ea9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/mural_startup_h8_maior.png",
+      "sha256": "7d1a18f1773c71ca5b6fb51f452884306ff37959036939832082b4d65b162025"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/quarto_celular_hover.png",
+      "sha256": "31605478873a3fa861ca6900495233c123eb3b369f25065a81d123c657085f85"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/quarto_celular_hover_maior.png",
+      "sha256": "95d2d477918ddee99ea873517ddf2f49cf5411bd4e5988c5cfb05e9403cdd2fb"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/quarto_notebook_hover.png",
+      "sha256": "3d5387baf582e7149557aae552fb65133e54600e7ac804071abc12a9e0102a3b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto/quarto_notebook_hover_maior.png",
+      "sha256": "04bdf1cc9ec629cc3cc8a94439ee34c26a10f392654e8385dc9c70fd0dd6eabd"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/quarto.txt",
+      "sha256": "d74e7b5142d2b9a1c678d5b58fe8f46188a0cbe27c680699b83a44e7a9434802"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/transporte.txt",
+      "sha256": "db16facdf7f1a68d4621d3fa155ab95777a9d45f135e8455c980d51af91a6e02"
+    }
+  ],
+  "tests": {
+    "fachadas": [
+      55,
+      392
+    ],
+    "transporte": [
+      17,
+      163
+    ],
+    "cgs_including_prova": [
+      55,
+      269
+    ],
+    "quarto": [
+      14,
+      84
+    ]
+  },
+  "audio": "SDL dummy; no subjective listening"
+}

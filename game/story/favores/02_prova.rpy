@@ -56,6 +56,7 @@ label favor_historia_prova(etapa="preparar"):
         if biblioteca_nota:
             favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
         $ favor_historia_pessoa("helena", "retorno_thinking")
+        $ cg_mostrar("favor_prova")
         favor_helena "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você."
         $ favor_historia_pessoa("helena", "retorno_neutral")
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
@@ -68,6 +69,7 @@ label favor_historia_prova(etapa="preparar"):
             favor_helena "Você mostrou um caminho e onde precisava confirmar."
         else:
             favor_helena "Sua pergunta deixou visível o que faltava."
+        $ cg_retirar()
         call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · não altera a avaliação do estágio.")), (_("Anotação de Helena"), _("Questão 1: retirar, atualizar e comparar. Questão 2: faltaram prazo e papel responsável no enunciado."))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))
         menu (tipo="conversa"):
             "Completar a resposta com verificação e pergunta explícita":

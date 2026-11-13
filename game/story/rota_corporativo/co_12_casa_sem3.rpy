@@ -62,6 +62,7 @@ label co_12_casa_sem3:
 
     "{i}A semana pesou, mas foi boa. Talvez valha mandar mensagem para mais alguém antes de dormir.{/i}"
 
+    call presenca_elenco_conversa(3) from _presenca_corporativo_s3
     call screen contacts_screen
 
     $ set_time(22, 0)

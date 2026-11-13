@@ -1,0 +1,86 @@
+{
+  "status": "Primeira rodada; sem freeze de runtime, contratos externos pendentes",
+  "verification": {
+    "unit_tests": 5,
+    "checked_files": 754,
+    "html_links": 2868,
+    "archive_integrity": 83,
+    "classification_regressions": 3,
+    "executed_assets_explicitly_reconciled": 6
+  },
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "sha256": "b9c8086724cd910f64bfc2e57dcd9af0480b888f8964325e62e5644dc1fbc150"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/auditoria-inicial.md",
+      "sha256": "0f7bb7d7ca08735d039e198ef14758093c96f82ce9a1c1b67e45b9030ae01b4d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/contrato-integracao.md",
+      "sha256": "d1abf067cc7a554c4d2087006e45b0b9bff486e53886a2e2baf0aaeffeacbf6e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json",
+      "sha256": "b12b1e6034b2c242a62a91e9c7fef35cf300fc4e66374d4e0246cf33dc72d876"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.md",
+      "sha256": "3a436b000422d72cb6cb7ac51443d66de368c2c390e6b97606b147c1c0f283e3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-desktop.png",
+      "sha256": "d26b9d27603e381a8c344495d9d14a1eefcf5826c4bcf048b15fcd555b599aee"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json",
+      "sha256": "54d9936f87dffab50860e5cdacb6168de5f02085c6d1aa7f9b6be79a0684e868"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-mobile-vazio.png",
+      "sha256": "3360b27fdaf24d47dce4547a049296664469fbd35aecfee793d6562d1dd18d75"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/premium-inicial.json",
+      "sha256": "431f7f933604ab1bfd48005e0cc410ffacf1e426578f368f7eef0b25d3fdae2a"
+    },
+    {
+      "path": "docs/catalogo/integral.html",
+      "sha256": "ffc82423a0f57d0ad9ebe291d05c7121d2dbe1074137454764f4100f89b3681d"
+    },
+    {
+      "path": "docs/catalogo/localidades-data.js",
+      "sha256": "84a38f7aaac26e4a001414840b134bc093651fe2df36974235aad84d2b2454c0"
+    },
+    {
+      "path": "docs/catalogo/localidades.css",
+      "sha256": "d946bbaf70319e778af2b3a18ef85e033f66b920a0c2daf5c172d5f4a2f878b2"
+    },
+    {
+      "path": "docs/catalogo/localidades.js",
+      "sha256": "cbadf1b4135c0232be2612729de3d682642f4853784020d0f56b4a334b3197b6"
+    },
+    {
+      "path": "docs/plans/2026-11-13-mainquests-progresso.md",
+      "sha256": "432bd6c658d8cbf775505bd8004961a193812e38ee9235079e580523dbdb566a"
+    },
+    {
+      "path": "tools/build_locality_catalog.py",
+      "sha256": "a0af3cc1670c8d32dcd3b4a936c15d073d30095b3f2160af99911e7c64b222b9"
+    },
+    {
+      "path": "tools/catalog_occurrences.py",
+      "sha256": "6c7cfbeafab2587f92993e3229583cb1d7258259476fb1ca3707663d83b67fcd"
+    },
+    {
+      "path": "tools/check_locality_catalog.py",
+      "sha256": "747d4cd9dcb89429069623fb7e78099424b0135dce0d18b97ec320bacbaf0514"
+    },
+    {
+      "path": "tools/test_catalog_occurrences.py",
+      "sha256": "cf66927a33bc322f6f9c749286cfae642dcfde6f2097fbe53833ebbf6d6e95d3"
+    }
+  ],
+  "temporary": "X:/dev-tmp/requirements-whisper/ocorrencias-2026-11-13; mantido para continuação desta tarefa; servidor encerrado"
+}

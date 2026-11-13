@@ -18,6 +18,21 @@ init python:
         },
     }
 
+    def quarto_mural_progresso():
+        # Semana e reservas não comprovam aprendizagem nem entrega.
+        rota = current_route()
+        marcos = {
+            "saude": ("saude_reg_inspecao", __("Fagerström revisado")),
+            "startup": ("st_reg_metricas", __("Métricas combinadas")),
+            "corporativo": ("co_reg_transicao", __("Transição registrada")),
+        }
+        registro, titulo = marcos.get(rota, (None, ""))
+        linhas = [titulo] if registro in store.registros else []
+        entrega = projeto_entrega(rota)
+        if entrega:
+            linhas.append(__("Demonstração · revisão {n}").format(n=entrega["revisao"]))
+        return linhas
+
     def quarto_objeto_imagem(oid, destaque=False):
         dados = QUARTO_OBJETOS[oid]
         return Transform(dados["arquivo"], crop=dados["recorte"],

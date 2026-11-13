@@ -39,6 +39,7 @@ label scene_9_retorno_casa_sem2:
     "Quem será que ainda está online?"
 
     hide notebook
+    call presenca_elenco_conversa(2) from _presenca_saude_s2
     call screen contacts_screen
 
     window hide

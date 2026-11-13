@@ -644,7 +644,7 @@
   {
    "id": "npc_malu_neutral",
    "tipo": "sprite_npc",
-   "nome": "Malu · neutral (âncora aprovada)",
+   "nome": "Antônio · neutral (âncora aprovada)",
    "roteiros": [
     "academia"
    ],
@@ -686,7 +686,7 @@
   {
    "id": "npc_malu_expressoes",
    "tipo": "sprite_npc",
-   "nome": "Malu · thinking e positive",
+   "nome": "Antônio · thinking e positive",
    "roteiros": [
     "academia"
    ],
@@ -698,7 +698,7 @@
     "game/images/characters/malu/positive.png"
    ],
    "estilo": "sprite",
-   "prompt": "Mesma pessoa da primeira imagem (Malu: instrutor da Passo Livre, homem branco (ele/dele), cabelo castanho curto, colete verde sobre camiseta creme, bermuda cinza, tênis verde-petróleo), mesma roupa, corpo, idade e enquadramento; não redesenhar. Mude só a expressão (sobrancelhas, olhos, boca) e, no máximo, a posição de um braço. thinking = pensativo: mão no rosto soltando o ar, sobrancelhas franzidas, olhar para o mural; positive = rindo: boca aberta, olhos fechados em arco. Referência de expressão neutral: atento: sobrancelhas retas, olhar direto, cabeça levemente inclinada. Um arquivo por chamada.",
+   "prompt": "Mesma pessoa da primeira imagem (Antônio: instrutor da Passo Livre, homem branco (ele/dele), cabelo castanho curto, colete verde sobre camiseta creme, bermuda cinza, tênis verde-petróleo), mesma roupa, corpo, idade e enquadramento; não redesenhar. Mude só a expressão (sobrancelhas, olhos, boca) e, no máximo, a posição de um braço. thinking = pensativo: mão no rosto soltando o ar, sobrancelhas franzidas, olhar para o mural; positive = rindo: boca aberta, olhos fechados em arco. Referência de expressão neutral: atento: sobrancelhas retas, olhar direto, cabeça levemente inclinada. Um arquivo por chamada.",
    "refs": [
     "docs/arte/sidequests/npcs/malu.png",
     "docs/arte/referencias/estilo-c-emily.png",
@@ -757,7 +757,7 @@
   {
    "id": "npc_malu_portrait",
    "tipo": "retrato",
-   "nome": "Malu · retrato do celular",
+   "nome": "Antônio · retrato do celular",
    "roteiros": [
     "academia"
    ],
@@ -771,7 +771,7 @@
   {
    "id": "npc_malu_retorno",
    "tipo": "sprite_npc",
-   "nome": "Malu · roupa alternativa mínima",
+   "nome": "Antônio · roupa alternativa mínima",
    "roteiros": [
     "academia"
    ],
@@ -784,7 +784,7 @@
     "game/images/characters/malu/retorno_positive.png"
    ],
    "estilo": "sprite",
-   "prompt": "Mesma pessoa da primeira imagem (Malu), mesmo rosto, corpo e idade, nova roupa para o retorno: retorno sentado no banco de apoio com um pote de comida e uma colher pequena (pose sentada, mesma roupa). Mesmas 3 expressões da âncora (neutral, thinking, positive).",
+   "prompt": "Mesma pessoa da primeira imagem (Antônio), mesmo rosto, corpo e idade, nova roupa para o retorno: retorno sentado no banco de apoio com um pote de comida e uma colher pequena (pose sentada, mesma roupa). Mesmas 3 expressões da âncora (neutral, thinking, positive).",
    "refs": [
     "docs/arte/sidequests/npcs/malu.png",
     "docs/arte/referencias/estilo-c-emily.png",
@@ -6235,12 +6235,11 @@
     "fora_do_destino": [],
     "uso_runtime": {
      "consumidos": [
-      "game/images/favores/objetos/pontes_arranjo_oficina_menor.png"
-     ],
-     "nao_consumidos": [
+      "game/images/favores/objetos/pontes_arranjo_oficina_menor.png",
       "game/images/favores/objetos/pontes_arranjo_dois_turnos.png"
      ],
-     "estado": "parcial"
+     "nao_consumidos": [],
+     "estado": "consumido"
     },
     "situacao": "carregado pelo runtime, aguardando QA/aprovação para contar como integrado"
    },
@@ -7530,12 +7529,12 @@
   "rejeitados_historico": 3,
   "destino_por_variantes": 22,
   "uso_runtime": {
-   "consumido": 97,
-   "parcial": 6,
+   "consumido": 98,
+   "parcial": 5,
    "nao_consumido": 5
   },
   "arquivos_entregues": 169,
-  "arquivos_carregados_pelo_runtime": 153
+  "arquivos_carregados_pelo_runtime": 154
  },
  "rejeitados_historico": [
   {

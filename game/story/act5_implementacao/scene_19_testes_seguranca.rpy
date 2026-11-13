@@ -18,6 +18,9 @@ label scene_19_testes_seguranca:
 
     developer_quality "Vamos começar pelo checklist de qualidade. Lembre-se: um sistema pode funcionar, mas só é confiável se passar nos testes."
     developer_security "E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!"
+    if "saude_reg_inspecao" in registros:
+        call screen av_documento_tela(notebook_documento("sa_doc_fagerstrom"))
+        developer_quality "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa de 11 vieram da inspeção. Vamos usar a ficha como especificação, sem marcar caso como aprovado só porque está escrito."
     if energia_cansaco():
         developer_quality "Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado."
 

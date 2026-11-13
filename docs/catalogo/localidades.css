@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){.locality-atlas *{scroll-behavior:auto;transition:none;animation:none}}
 
 .place-list button[aria-pressed=true] small{color:var(--white);opacity:.9}
+
+.occurrence-state{display:block;margin-top:10px;font-weight:600;color:var(--ink)}.occurrence-legend{font-size:14px;max-width:880px}.occurrence{border-top:1px solid var(--line);padding:14px 0}.occurrence h4{margin:0 0 8px}.occurrence p{margin:8px 0}

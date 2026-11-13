@@ -132,6 +132,8 @@ label scene_12_especificacao_requisitos:
                 pass
 
     developer_requirements "O critério de aceitação ganha os valores de fronteira: 2 e 3, 4 e 5, 7 e 8, e um valor inválido como 11, que deve ser recusado."
+    call screen av_documento_tela(av_ficha_fagerstrom())
+    developer_requirements "A revisão fica na ficha. Quando formos testar, conferimos esses casos; escrever o critério ainda não é executar o teste."
 
     # EXEMPLO 4: não funcional, como medir
     window hide

@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-13",
+  "status": "aceito_no_escopo_com_limites_documentados",
+  "p1": [],
+  "reviewer_sdk_executed": false,
+  "product_modified": false,
+  "coverage": [
+    {
+      "favor": "Mostra",
+      "cg": "favor_mostra",
+      "gate": "evento: somente dupla; retirada antes da fala seguinte"
+    },
+    {
+      "favor": "Prova",
+      "cg": "favor_prova",
+      "gate": "retorno: antes da decisão de revisão; sem nota pintada"
+    },
+    {
+      "favor": "Concurso",
+      "cg": "j3",
+      "gate": "reuso antes da escolha/resultado; sem prêmio antecipado"
+    },
+    {
+      "favor": "Feira",
+      "cg": "favor_feira / favor_feira_noite",
+      "gate": "preparar após aceite; luminária ainda de Nair"
+    },
+    {
+      "favor": "Jantar",
+      "cg": "favor_jantar",
+      "gate": "preparar antes do cardápio; pote fechado e passagem livre"
+    },
+    {
+      "favor": "Cineclube",
+      "cg": "favor_cineclube",
+      "gate": "preparar: envelope antes da confirmação"
+    },
+    {
+      "favor": "Varal",
+      "cg": "favor_varal_chuva / favor_varal_chuva_noite",
+      "gate": "preparar antes da composição; exposição por estado no retorno"
+    },
+    {
+      "favor": "Campus pelo avesso",
+      "cg": "favor_campus_avesso",
+      "gate": "selecionar exige três quadros; versos não fixam ordem/destino"
+    },
+    {
+      "favor": "Foto de Joice",
+      "cg": "j2_orla / j2_cafe / j2_cafe_noite",
+      "gate": "reuso conforme local e período; retirada antes de prosseguir"
+    },
+    {
+      "favor": "Portfólio",
+      "cg": "favor_portfolio",
+      "gate": "preparar antes da ordem das obras"
+    },
+    {
+      "favor": "Catálogo",
+      "cg": "favor_catalogo",
+      "gate": "retorno: decisão sobre condição continua no roteiro"
+    },
+    {
+      "favor": "Academia",
+      "cg": "favor_academia",
+      "gate": "preparar antes do formato de visita; Antônio visível"
+    },
+    {
+      "favor": "Voluntariado",
+      "cg": "favor_voluntariado",
+      "gate": "preparar antes do calendário; sem disponibilidade confirmada"
+    },
+    {
+      "favor": "Animais",
+      "cg": "favor_animais",
+      "gate": "preparar após aceite; Pingo distinto de Jujuba; sem adoção"
+    }
+  ],
+  "snapshot_checks": {
+    "assets": {
+      "count": 19,
+      "mismatches": []
+    },
+    "sources": {
+      "count": 23,
+      "mismatches": []
+    },
+    "evidence": {
+      "count": 216,
+      "mismatches": []
+    }
+  },
+  "current_checks_independently_verified": 35,
+  "catalog_counts": {
+    "assets": 785,
+    "confirmed": 35,
+    "static": 644,
+    "reserve": 99,
+    "archived": 7
+  },
+  "runtime_evidence": {
+    "cases": 146,
+    "assertions": 679,
+    "failed": 0,
+    "source": "qa-cgs-favores-final.md; quatro test.txt UTF-16 conferidos"
+  },
+  "captures_opened": [
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/cineclube_h19_maior.png",
+      "sha256": "2d8c10dc69096616c26e0ba46f9696a2f18de07b9bfb798b910e8bcc68312f5e"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/animais_h19_maior.png",
+      "sha256": "868ba0a820fdf75978ff0132d502c50263b4a1d3600bb81e87a0c21d962979ec"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/catalogo_h19_maior.png",
+      "sha256": "26ccf318ca5b6525ae07c71d4c6316d6e8f74c57830da8b204b6db265a7bdbe0"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/academia_h19_maior.png",
+      "sha256": "2bb318df355eaac07cbd9123ed4c3b3410a2908899bfb75dbe6fa124400b5d80"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/feira_h19_maior.png",
+      "sha256": "ced8b5c9c9d3c6da8fc3fc3a4d257a3404a3e70468f0f25a1a1ce9d762dd76f8"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/jantar_h16_maior.png",
+      "sha256": "e1bb820998b5bddc2714d0e350d43baf2a1fee463dcaf8cab257e15a8ad3958f"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_h19_maior.png",
+      "sha256": "1d31a1b60239ff60e2729b6500d2b11e3767c97920c3928bb4986e44a238c00d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/campus_avesso_h16_maior.png",
+      "sha256": "d1bf9d8ad67af241f6ff3685113ce8f09652adb7e80ba57ad81a224b0fd85fc5"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/mostra_dupla_maior.png",
+      "sha256": "db67914a4b0cd94522cbe237663bb36f46510e1548320c008d5b29fd50a8ac6c"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/prova_h16_maior.png",
+      "sha256": "72dcffd3fc517ebfb5c9c21ba150ab5970793936f3e5a3fd37c8ce503bf15917"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/portfolio_h16_maior.png",
+      "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/voluntariado_h16_maior.png",
+      "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_exposicao_rodizio_h19_maior.png",
+      "sha256": "778d3937277ddcae7e92c9a56530fc44f436bf9c9856f6e1d18d4a20f7b26f91"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_exposicao_segunda_etapa_h19_maior.png",
+      "sha256": "d4092340bb62ef8aafa4d783e266d5b19ac77de044995ae360c41258747a5939"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_cafe_noite_maior.png",
+      "sha256": "d896ee0d4a9934be89a84363ef223743b114b49a9e259d60a610804475bb23e5"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/concurso_j3_maior.png",
+      "sha256": "9b751ffaa3bacae2b478c499dc3a697d639e4c3c5f4d83ee6dfbad4544c3d038"
+    }
+  ],
+  "limitations": [
+    "Não executado SDK nesta revisão; logs e capturas do integrador foram conferidos.",
+    "Cobertura localizada com estados preparados, não campanha inteira/web/audição artística.",
+    "Quarto sem check atual: fonte compartilhada mudou; evidência anterior é histórica.",
+    "O revisor participou da produção anterior de fachadas/quarto; revisão independente de integração não é segunda autoria estética."
+  ],
+  "documentary_notes": [
+    {
+      "severity": "P3",
+      "issue": "Ocupação permanece nao_classificado em 12 fachadas (seis famílias) e abrigo noturno; não confundir check de execução com classificação de ocupação.",
+      "blocks_delivery": false
+    },
+    {
+      "severity": "P3",
+      "issue": "QA chama J3 de momento de resultado; código mostra antes da escolha/resultado, confirmado pela captura.",
+      "blocks_delivery": false
+    }
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-cgs-final.json",
+      "sha256": "1d2afb1140b6b6df3e177f8f138bbf12159f62109b4e0631ed4de911587bba8b"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json",
+      "sha256": "0bba9cbbb6a5fe5107cba5f54960ae527ee361534fd90acf372e2f0f96f8a0c9"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json",
+      "sha256": "6fae96ff7b065144bf4381c8710f57e79f1571ded38c64d48981561981898f64"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/verificacao-documental-final.json",
+      "sha256": "daa68524079f5b65295340cc134c2c2fc284c405b2971bfe84bbf1ce1a70a6d3"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/cgs-favores-manifesto.json",
+      "sha256": "284923b4a34a3ce7ba75904cca87debb6d98ed011dd07dbbe0a5edf53b6fe8c5"
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/cgs-favores-lote2-manifesto.json",
+      "sha256": "c3699230df5b8ce3c9338f926a52b73ddc4e771a19feb4d244df73bec0bd7aa0"
+    },
+    {
+      "path": "docs/catalogo/integral-data.js",
+      "sha256": "f99b6d8d781fc0718a9bb1c7c90c5997547430a4e9f3535cc19d4f12922531a1"
+    },
+    {
+      "path": "docs/catalogo/localidades-data.js",
+      "sha256": "867528256da50986df80d642cd01f080347b07cca665f2f9f9bdd6f256fe7590"
+    }
+  ]
+}

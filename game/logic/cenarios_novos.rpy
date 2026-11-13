@@ -146,6 +146,10 @@ init python:
         return "images/bg/transicao_%s%s.png" % (meio, sufixo)
 
     def cenario_fachada(lugar):
+        # Fachadas diurnas compartilhadas entre manhã/tarde; noite tem arte própria.
+        if lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"):
+            periodo = "noite" if time_period() == "noite" else ("manha" if lugar == "republica" else "dia")
+            return "images/bg/%s_exterior_%s.png" % (lugar, periodo)
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
         return "images/bg/%s_%s.png" % (base, time_period()) if base else None

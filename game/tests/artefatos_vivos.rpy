@@ -100,8 +100,12 @@ testsuite artefatos_vivos:
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         click id "notebook_aba_documentos"
+        if eval maior:
+            keysym "K_PAGEDOWN"
+            pause 0.2
         click id "notebook_documento_corporativo_doc_artefato"
         pause 0.2
+        screenshot rw_insp.cap("av_notebook_antes_artefato", maior)
         click id "notebook_ver_artefato"
         pause until screen "artefatos_vivos_tela"
         assert eval co_farol_registros == rw_av_antes

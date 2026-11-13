@@ -141,6 +141,7 @@ label im_ir_para_casa:
     if im_desl is None:
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
+    call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
     return
 

@@ -19,7 +19,9 @@ label favor_historia_voluntariado(etapa="preparar"):
         $ favor_historia_pessoa("aline", "thinking")
         favor_aline "Li ‘ajudar’ e completei o resto sozinha. Já distribuí carimbo para uma versão imaginária de uma pessoa."
         $ favor_historia_pessoa("aline", "neutral")
+        $ cg_mostrar("favor_voluntariado")
         "{i}Ela retira a fita do cartão vazio e o vira para usar como rascunho.{/i}"
+        $ cg_retirar()
         call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))
         if _return is False:
             $ localidades_conteudo_limpar()

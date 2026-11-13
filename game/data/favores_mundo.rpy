@@ -52,7 +52,7 @@ transform favor_chao(x=640, y=735, z=0.13):
 # Variantes de noite: o mesmo fundo escurecido e esfriado, como o mapa faz (im_mapa_luz).
 image bg favor_academia_estudio_noite = Transform("images/favores/bg/academia_estudio.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 image bg favor_academia_recepcao_noite = Transform("images/favores/bg/academia_recepcao_tarde.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
-image bg favor_aterro_abrigo_noite = Transform("images/favores/bg/aterro_abrigo.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
+image bg favor_aterro_abrigo_noite = Transform("images/favores/bg/aterro_abrigo_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_cine_foyer_noite = bg_cobrir("images/favores/bg/cine_foyer_noite.png")
 image bg favor_cine_sala_acesa_noite = bg_cobrir("images/favores/bg/cine_sala_acesa.png")
 image bg favor_cine_sala_escura_noite = bg_cobrir("images/favores/bg/cine_sala_escura.png")
@@ -287,12 +287,12 @@ init 5 python:
         "bento_caderno_campo": "mesa", "pontes_caderno": "mesa",
     }
     FAVORES_QUARTO_TAM = {"foto_joice_moldura": (170, 150), "foto_joice_bilhete": (150, 105),
-                          "varal_impressao": (250, 170), "campus_suporte_fotos": (230, 160),
+                          "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
     # (x do centro, y do pé) sobre a imagem do quarto em 1920x1080.
     FAVORES_QUARTO_SLOTS = {
         "mesa": [(1320, 600), (1720, 598), (1810, 598)],
-        "parede": [(240, 330), (430, 320), (1650, 260), (1770, 380)],
+        "parede": [(225, 355), (405, 355), (1650, 260), (1630, 430)],
     }
 
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.

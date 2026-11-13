@@ -1,14 +1,20 @@
 """Confere arquivos, vínculos e regressões de classificação do atlas atual."""
 import hashlib
 import json
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+try:
+    from .catalog_occurrences import verified_evidence
+except ImportError:
+    from catalog_occurrences import verified_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
-data = json.loads((ROOT / "docs/arte/localidades-final-2026-11-12/matriz-uso.json").read_text(encoding="utf-8"))
+data = json.loads((ROOT / "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json").read_text(encoding="utf-8"))
 assets = {a["path"]: a for a in data["assets"]}
 errors = []
+proofs = json.loads((ROOT / "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json").read_text(encoding="utf-8"))
 for asset in assets.values():
     file = ROOT / asset["path"]
     if not file.is_file():
@@ -19,6 +25,15 @@ for asset in assets.values():
         source = reference.get("path", reference.get("source"))
         if not (ROOT / source).is_file():
             errors.append("Fonte ausente: " + source)
+    if asset.get("occurrence_status") == "execucao_confirmada" and not any(
+            verified_evidence(ROOT, asset, proof) for proof in proofs.get("executions", {}).get(asset["path"], [])):
+        errors.append("Check sem evidência atual: " + asset["path"])
+    for occurrence in asset.get("occurrences", []):
+        for evidence in occurrence.get("evidence", []):
+            if not (ROOT / evidence["path"]).is_file():
+                errors.append("Evidência ausente: " + evidence["path"])
+if dict(Counter(a.get("occurrence_status") for a in assets.values())) != data.get("occurrence_counts"):
+    errors.append("Contagem de estados de ocorrência diverge")
 
 old = assets["game/images/artifacts/main_screen_old.png"]
 if old["archived"] or not any("scene_18_2_codificacao_final.rpy" in r["path"] and not r["declaration"] for r in old["references"]):
@@ -29,6 +44,9 @@ if len(frames) != 9 or any(a["localities"] != ["cineclube"] or a["archived"] for
 copa = assets["game/images/bg/copa_casarao_tarde.png"]
 if copa["dynamic"] or copa["use_status"] != "alias apenas declarado" or copa["archived"]:
     errors.append("Regressão: copa vazia sem consumidor promovida a cena ou arquivada")
+abrigo = assets["game/images/favores/bg/aterro_abrigo_noite.png"]
+if abrigo["localities"] != ["aterro"] or abrigo["archived"]:
+    errors.append("Regressão: abrigo noturno não aparece na localidade Aterro")
 if len(assets) != data["counts"]["files"]:
     errors.append("Contagem de arquivos não corresponde a caminhos únicos")
 
@@ -66,4 +84,4 @@ for move in archive["moves"]:
         errors.append("Arquivo movido perdeu integridade: " + move["to"])
 if errors:
     raise SystemExit("\n".join(sorted(set(errors))))
-print(f"{len(assets)} arquivos/hashes e fontes, {checked_links} links HTML, {len(archive['moves'])} movimentos com integridade; 3 regressões de classificação passaram.")
+print(f"{len(assets)} arquivos/hashes e fontes, {checked_links} links HTML, {len(archive['moves'])} movimentos com integridade; 4 regressões de classificação passaram.")

@@ -1,0 +1,222 @@
+{
+  "status": "Integrado e testado no escopo dirigido; HTML aguardando consolidacao root",
+  "artist_manifest": {
+    "path": "docs/arte/avatares-favores-2026-11-13/avatares.json",
+    "sha256": "7220d24574e5a3f8b5e57e86a9ca4671f7ad26c7041c92ce65269c30941e9813"
+  },
+  "sources": [
+    {
+      "path": "game/data/favores_historias.rpy",
+      "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+    },
+    {
+      "path": "game/tests/avatares_favores.rpy",
+      "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+    },
+    {
+      "path": "tools/test_avatares_favores.py",
+      "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+    }
+  ],
+  "shared_baselines": [
+    {
+      "path": "game/data/favores_historias.rpy",
+      "baseline_sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b",
+      "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "baseline_sha256": "a4e7799a6513b58705bc46d623742e33c81059898a55c0a2a915eeb1f047ca1c",
+      "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+    }
+  ],
+  "assets": [
+    {
+      "path": "game/images/characters/favor_dora/portrait.png",
+      "sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_iara/portrait.png",
+      "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_lia/portrait.png",
+      "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_guto/portrait.png",
+      "sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_nair/portrait.png",
+      "sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_ademar/portrait.png",
+      "sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    },
+    {
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+      "kind": "avatar na moldura; nao sprite fullbody"
+    }
+  ],
+  "consumers": [
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy",
+      "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+    }
+  ],
+  "qa": {
+    "cases": 48,
+    "assertions": 225,
+    "cpu_tests": 11,
+    "lint": "2026-11-13 04:53:09 limpo",
+    "audio": "dummy",
+    "captures_avatars": 18,
+    "captures_regression_selected": 4
+  },
+  "docs": [
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/qa.md",
+      "sha256": "dc8a15667a2503558d3dd2465a35572ac32551ff208808ad540fb4a9ddfa0065"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/delta-runtime.patch",
+      "sha256": "17628bbf5a91afa499957b66868cf7288ac7afaf9e4e5af839d96fb75ff4d084"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_ademar.png",
+      "sha256": "75f1b1967caa51efe0616b26eed1aeb1a19bf7f340dcdf3b2c9d155411161aa1"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_ademar_maior.png",
+      "sha256": "6997c8b25de1c264ab918a350e60551799216b99753c1732a5d05df3f3bf72ea"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_cg_sem_duplicar.png",
+      "sha256": "19d417318dd66694267c5c99d14cc19b47e9ddf6c3ba5fe1b3cc577c9c1050be"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_consulta.png",
+      "sha256": "db078966c59ce06a5274adf06dd0a3764b1af4327fc3fbe4df8b39231b65e1d5"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_dora.png",
+      "sha256": "53690e72abe91268832375099a70f7b7228cf588020494dff2a68f4f042461a0"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_dora_maior.png",
+      "sha256": "8f6cfe638e87435881b33496d515902e5b199203e40733be869b15a37fa4c826"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_guto.png",
+      "sha256": "3553dfe208d472d3e8366e5a1190f305cdaba0635766c1b4ff31846d006e815b"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_guto_maior.png",
+      "sha256": "75f32883532a20c892a84abb931ff5b3d289212b4cbae7913ffcef46becceb5e"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_iara.png",
+      "sha256": "aaec67ca4ddba3c043a8bc2e8073697ee7d7a7cc7072942d0161977f0dd991e9"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_iara_maior.png",
+      "sha256": "f27090abe4a80bb96421ee0418f462690de4391091ef18fe163040f6c9ed618a"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_lia.png",
+      "sha256": "1561eca8899d0505c3e5d285767a586bf45f3f59c4d624ce38c9d3dcfb41ba8f"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_lia_maior.png",
+      "sha256": "514e82741b9696c2c11e6478fe58e692d293c03bb1764bd2a4db63685e67c6c1"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nair.png",
+      "sha256": "dbb02f1a2872cbc2ca2165c10f4a7fb6542b6b47bcc0a72345e692c559bef361"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nair_maior.png",
+      "sha256": "50b6c890730a981c701edc3ac66367297ea68490c271afda1c7b92e481a9d9a2"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_narracao.png",
+      "sha256": "a381651f8895641444aca69c31cf6f05f5cb625e922bccb7ea4d87ca0048211b"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nina.png",
+      "sha256": "30ad86a667b125a74f0ae5e0990ef6afe98bf85e2f19ed451394b6d6a47e4030"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nina_maior.png",
+      "sha256": "2f9531a700b6a3e68956759833341b32815bb2fe5feffb7d7a5f8745badc06ee"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_saida_mapa.png",
+      "sha256": "fff51c98413384e03b0445eb18ec42c7daee7776f66a520052b2605f2288cfb0"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/final-atual.log",
+      "sha256": "a585410cde04512e36350921df90743e796647f8eb1c288debd032300cadac73"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/lint.txt",
+      "sha256": "d9fce4edc56c1dc10ff21bd6708fa2924a5205f4cf0c0eb9987a523f1b752824"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/regressao_jorge_longo_1280_maior.png",
+      "sha256": "7949ae631b34f58ab5529dcf89023b633c8577393a3f461ce49999ab00862af7"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/regressao_presenca_co_legado_maior.png",
+      "sha256": "189a7e86e21a724f8c9b97f8ba9557aa927c4464cf9ccd78595c8c3fcb6dc2c9"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/regressao_presenca_st_qualidade_maior.png",
+      "sha256": "6ccb2ac1379750ff89f7ceba3d78b0356f181ba2a928698199f9d9c9a0b21055"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/regressao_sem_retrato_1280_maior.png",
+      "sha256": "a84e60d3501ef9408f477a90eae5dc636ce082ec0babe0487ae8d6f9f9da243e"
+    },
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/telefone.log",
+      "sha256": "356be2aa92301e5b22bcaf0d10b777f51698ee03de4ad08c4afd70d8d3e4ea71"
+    }
+  ],
+  "pending": [
+    "Atualizar ocorrencias no integral somente apos consolidacao das fontes pelo coordenador",
+    "Commit pelo coordenador"
+  ],
+  "cleanup_pending": "X:/dev-tmp/requirements-whisper/avatares-integracao; bloqueio de politica, sem repeticao"
+}

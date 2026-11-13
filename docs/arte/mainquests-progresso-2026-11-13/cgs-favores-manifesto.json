@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-13",
+  "status": "seven_anchor_images_delivered_pending_runtime_QA",
+  "tool": "built-in image_gen",
+  "runtime_modified": false,
+  "sdk_executed": false,
+  "contract": "docs/arte/mainquests-progresso-2026-11-13/contrato-consumidores.md",
+  "coverage": "All seven are visually plausible across natural periods without tint due to motivated interior counter-angle; integrator must validate actual contexts. No permanent fallback accepted. No extra variants currently evidenced by artwork.",
+  "assets": [
+    {
+      "id": "favor_mostra",
+      "path": "game/images/cgs/favor_mostra.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-80f43738-bfd4-40cf-ab7a-245fcbc64ad0.png",
+      "references": [
+        "game/images/characters/helena/neutral.png",
+        "game/images/bg/mostra_auditorio.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-mostra.txt",
+      "consumer_gate": "evento/formato=dupla",
+      "visual_qa": "Artificial stage light; no exterior. Hands and face clear; cards are blank.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+      "bytes": 2072328,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/helena/neutral.png",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6"
+        },
+        {
+          "path": "game/images/bg/mostra_auditorio.png",
+          "sha256": "6f90a326a163d7268297fd1f67e3cde88788cbd1bd147fdfddd9383eaf3fc784"
+        }
+      ],
+      "prompt_sha256": "864366bfe548edd6e2f627064ec6ac2f9707dc5066805f63358ae48180ef170d"
+    },
+    {
+      "id": "favor_cineclube",
+      "path": "game/images/cgs/favor_cineclube.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-c13c9896-5284-47c9-9f7e-3ecd681a65a0.png",
+      "references": [
+        "game/images/favores/personagens/celina_preparo_conferir.png",
+        "game/images/favores/bg/cine_foyer_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-cineclube.txt",
+      "consumer_gate": "preparar/after first sheet before format",
+      "visual_qa": "Revised after real large-font capture: essential gesture/prop above y560 in 1672x941; fresh runtime QA required.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+      "bytes": 2111480,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+      "reference_snapshots": [
+        {
+          "path": "game/images/favores/personagens/celina_preparo_conferir.png",
+          "sha256": "6e740cfc062524b32b690554ad4b23f66b00a94747cba3c5dcf775c3e5ff2c23"
+        },
+        {
+          "path": "game/images/favores/bg/cine_foyer_tarde.png",
+          "sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d"
+        }
+      ],
+      "prompt_sha256": "7c63aba5702cd0b8b321f50f2bccbcac0e40c02d4628c0bce51b2e524f98beac",
+      "revision_prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-revisao-ui-cineclube.txt",
+      "revision_prompt_sha256": "0a8972be8573b6ab803359ebdc56edbeee8b7396dff75a3906c4ef3c007830da"
+    },
+    {
+      "id": "favor_portfolio",
+      "path": "game/images/cgs/favor_portfolio.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-bc23a16d-b6e0-4056-a2f4-44fd05e4e6c9.png",
+      "references": [
+        "game/images/characters/nara/neutral.png",
+        "game/images/favores/bg/galeria_corredor_tarde.png",
+        "game/images/favores/artefatos/nara_obra_janela.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-portfolio.txt",
+      "consumer_gate": "preparar/after authorized works before opening",
+      "visual_qa": "Corridor under interior lights; no exterior. Existing artwork is illustrated reference, not selected opening or publication.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+      "bytes": 2471663,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/nara/neutral.png",
+          "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616"
+        },
+        {
+          "path": "game/images/favores/bg/galeria_corredor_tarde.png",
+          "sha256": "c171effe99f53464e8040cece55d7e8505738c441fabb1b3e878bd0c007740d9"
+        },
+        {
+          "path": "game/images/favores/artefatos/nara_obra_janela.png",
+          "sha256": "0dcf7707858e2b0f5b46911664a90f9323269487e91dbbb12046dfd5ee0fbc4b"
+        }
+      ],
+      "prompt_sha256": "e64b17a61db43a376a914d42352a61152f19f6a4463b5952a11077193fd4e4cb"
+    },
+    {
+      "id": "favor_catalogo",
+      "path": "game/images/cgs/favor_catalogo.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d58fb85c-60c6-4376-a253-d7c509717c64.png",
+      "references": [
+        "game/images/characters/sergio/retorno_neutral.png",
+        "game/images/favores/bg/galeria_balcao_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-catalogo.txt",
+      "consumer_gate": "retorno/before risk choice",
+      "visual_qa": "Revised after real large-font capture: essential gesture/prop above y560 in 1672x941; fresh runtime QA required.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "f75b7f33594b82d3e8441a52d2d9e5583af89c27427fe21aaf8e98df85f8ad99",
+      "bytes": 2281823,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "f75b7f33594b82d3e8441a52d2d9e5583af89c27427fe21aaf8e98df85f8ad99",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/sergio/retorno_neutral.png",
+          "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+        },
+        {
+          "path": "game/images/favores/bg/galeria_balcao_tarde.png",
+          "sha256": "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299"
+        }
+      ],
+      "prompt_sha256": "ad5611524b94099c0a342c742fc2b64412ed49d010c060177b99c1e5612103ad",
+      "revision_prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-revisao-ui-catalogo.txt",
+      "revision_prompt_sha256": "d208fc9ffc993acd5a77b9522d5b40eafbd1b852800c704558a8c1f384b0458e"
+    },
+    {
+      "id": "favor_academia",
+      "path": "game/images/cgs/favor_academia.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-d0a3f59b-5b0d-4502-8541-80e55b309f12.png",
+      "references": [
+        "game/images/characters/malu/neutral.png",
+        "game/images/favores/bg/academia_recepcao_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-academia.txt",
+      "consumer_gate": "preparar/after entry sheet before format",
+      "visual_qa": "Interior pendants; no exterior or sunlight. Male identity preserved. Lower route gesture may meet textbox; upper bulletin gesture clear.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211",
+      "bytes": 2310390,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/malu/neutral.png",
+          "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc"
+        },
+        {
+          "path": "game/images/favores/bg/academia_recepcao_tarde.png",
+          "sha256": "cee0bd69846cd6d892b3f071056d5a0bd3ca873be31ea2ceb2700b6a89bd33e2"
+        }
+      ],
+      "prompt_sha256": "12ae0dddd052e4633e3bd0e16607f746479bf6a2ad4790a52ed88f79d5e634b7"
+    },
+    {
+      "id": "favor_voluntariado",
+      "path": "game/images/cgs/favor_voluntariado.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-e944e3a1-f7a7-4857-847f-6da5bd136ab0.png",
+      "references": [
+        "game/images/characters/aline/neutral.png",
+        "game/images/favores/bg/pontes_sala_manha.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-voluntariado.txt",
+      "consumer_gate": "preparar/blank card before calendar",
+      "visual_qa": "Interior pendants; fixed community mural preserved. Blank availability cards; no completed Saturday.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+      "bytes": 2109695,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/aline/neutral.png",
+          "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3"
+        },
+        {
+          "path": "game/images/favores/bg/pontes_sala_manha.png",
+          "sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a"
+        }
+      ],
+      "prompt_sha256": "936dd86655ad9fb212021319bdfa2eddc6a8be78885ab747d7b3edfdf5c8582e"
+    },
+    {
+      "id": "favor_animais",
+      "path": "game/images/cgs/favor_animais.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-265ef14a-9dba-4d5f-9fcb-35e27b1de8d2.png",
+      "references": [
+        "game/images/characters/bento/neutral.png",
+        "game/images/favores/animais/pingo_deitado.png",
+        "game/images/favores/bg/pontes_sala_manha.png",
+        "game/images/favores/bg/pontes_sala_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-animais.txt",
+      "consumer_gate": "preparar/after Jujuba sheet before format",
+      "visual_qa": "Revised after real large-font capture: essential gesture/prop above y560 in 1672x941; fresh runtime QA required.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85",
+      "bytes": 2305664,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/bento/neutral.png",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        },
+        {
+          "path": "game/images/favores/animais/pingo_deitado.png",
+          "sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8"
+        },
+        {
+          "path": "game/images/favores/bg/pontes_sala_manha.png",
+          "sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a"
+        },
+        {
+          "path": "game/images/favores/bg/pontes_sala_tarde.png",
+          "sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415"
+        }
+      ],
+      "prompt_sha256": "629769dfbae0d82b5a8d265fa864e9eab9d7ea12132d9004057bdef46e293474",
+      "revision_prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-revisao-ui-animais.txt",
+      "revision_prompt_sha256": "308dbc8bc6ef443618dab22447ac15982479ad59a14e48f449c58b971c60b62d"
+    }
+  ],
+  "rejected_sources": [
+    {
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-0ff15f12-eb4f-426c-93fe-6584a795b3c6.png",
+      "reason": "Wrong catalogue item globe; pointing gesture too low. Replaced by edit.",
+      "sha256": "ee5e384f3f4aea89dfa058e2cbe0bf9db3d3c9c087490ceaf9ea454cc4338451"
+    },
+    {
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-78f0b8e0-9ef5-41d5-bb1e-3f3571c8697a.png",
+      "reason": "Pingo face/paw too low for dialogue. Reframed by edit.",
+      "sha256": "742b518d5365c66b9a1a16f022757af07ba8319b17f0082385d6d706a0ac79ac"
+    }
+  ],
+  "preservation": "All existing references unchanged; new final files; generated originals retained at source paths.",
+  "pending_favors": [
+    "prova",
+    "campus_avesso",
+    "feira",
+    "jantar",
+    "varal_chuva"
+  ],
+  "existing_specific_cgs": {
+    "concurso_joice": [
+      "j3"
+    ],
+    "foto_joice": [
+      "j2_orla",
+      "j2_cafe",
+      "j2_cafe_noite",
+      "j1_seco",
+      "j1_chuva"
+    ]
+  },
+  "contract_sha256": "8028fc3d075982341b7bf47fcc9175748105b1fe468eb675de84e12169b20b47",
+  "superseded_by_ui_review": [
+    {
+      "id": "favor_cineclube",
+      "path": "game/images/cgs/favor_cineclube.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-2af16162-8deb-4c57-969a-f2258d6c10d2.png",
+      "references": [
+        "game/images/favores/personagens/celina_preparo_conferir.png",
+        "game/images/favores/bg/cine_foyer_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-cineclube.txt",
+      "consumer_gate": "preparar/after first sheet before format",
+      "visual_qa": "Interior ceiling light; no exterior. Lower hand/envelope may meet textbox; test UI.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "d7cbc52258e2f3318b91a0a0fb57a75295a4a71d49b11da4689d471a6e15993c",
+      "bytes": 2152760,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "d7cbc52258e2f3318b91a0a0fb57a75295a4a71d49b11da4689d471a6e15993c",
+      "reference_snapshots": [
+        {
+          "path": "game/images/favores/personagens/celina_preparo_conferir.png",
+          "sha256": "6e740cfc062524b32b690554ad4b23f66b00a94747cba3c5dcf775c3e5ff2c23"
+        },
+        {
+          "path": "game/images/favores/bg/cine_foyer_tarde.png",
+          "sha256": "05c98e1cc4f284f2b53641d2c4d5f397324501055713956749ba0549832b4f8d"
+        }
+      ],
+      "prompt_sha256": "7c63aba5702cd0b8b321f50f2bccbcac0e40c02d4628c0bce51b2e524f98beac",
+      "backup_path": "docs/arte/mainquests-progresso-2026-11-13/_deprecated/cgs-antes-texto-ampliado/favor_cineclube.png"
+    },
+    {
+      "id": "favor_animais",
+      "path": "game/images/cgs/favor_animais.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-24aeb49b-bc26-43de-ad74-2c50cb05fd9d.png",
+      "references": [
+        "game/images/characters/bento/neutral.png",
+        "game/images/favores/animais/pingo_deitado.png",
+        "game/images/favores/bg/pontes_sala_manha.png",
+        "game/images/favores/bg/pontes_sala_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-animais.txt",
+      "consumer_gate": "preparar/after Jujuba sheet before format",
+      "visual_qa": "Shared interior wall and furnishings; no exterior/solar cue. Male Bento and canonical Pingo; raised dog/paw above y650 after QA edit. No adoption or bowl moved.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "57746c5620e0eff31d0c4314a9cbe5e2716bd30c9f929adce121b9b445cc3d9b",
+      "bytes": 2294652,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "57746c5620e0eff31d0c4314a9cbe5e2716bd30c9f929adce121b9b445cc3d9b",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/bento/neutral.png",
+          "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+        },
+        {
+          "path": "game/images/favores/animais/pingo_deitado.png",
+          "sha256": "8faa8d3155ddb0dd57f5b961d48bab864f878b182c3b2bb2405c0af968b3f2a8"
+        },
+        {
+          "path": "game/images/favores/bg/pontes_sala_manha.png",
+          "sha256": "551468ea8794d566648a0170a4418e718963b3fac38a9b4faa87e37598c32c7a"
+        },
+        {
+          "path": "game/images/favores/bg/pontes_sala_tarde.png",
+          "sha256": "ffe64d40774c6cd0c42d5638d24baa06493ff50b80241d209aa8ee47dae31415"
+        }
+      ],
+      "prompt_sha256": "629769dfbae0d82b5a8d265fa864e9eab9d7ea12132d9004057bdef46e293474",
+      "backup_path": "docs/arte/mainquests-progresso-2026-11-13/_deprecated/cgs-antes-texto-ampliado/favor_animais.png"
+    },
+    {
+      "id": "favor_catalogo",
+      "path": "game/images/cgs/favor_catalogo.png",
+      "source": "C:/Users/Felipe/.codex/generated_images/01a1d000-a03e-7212-8910-1a26e9f0da19/exec-bf5e049b-ae59-4e42-89bf-a27e6e094fc5.png",
+      "references": [
+        "game/images/characters/sergio/retorno_neutral.png",
+        "game/images/favores/bg/galeria_balcao_tarde.png"
+      ],
+      "prompt": "docs/arte/mainquests-progresso-2026-11-13/prompt-favor-catalogo.txt",
+      "consumer_gate": "retorno/before risk choice",
+      "visual_qa": "Interior pendant; sold desk lamp absent. Box sketch corrected and pointing gesture raised. No selected wording.",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "sha256": "880ba56161082a75f002d0b9431b48fce4cd053c8b34c2dd4ec03c1004301fcb",
+      "bytes": 2240744,
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "880ba56161082a75f002d0b9431b48fce4cd053c8b34c2dd4ec03c1004301fcb",
+      "reference_snapshots": [
+        {
+          "path": "game/images/characters/sergio/retorno_neutral.png",
+          "sha256": "ebcc65c6ce817b95183d66e658bfc3d77afc98865b1205c115c560b713496a95"
+        },
+        {
+          "path": "game/images/favores/bg/galeria_balcao_tarde.png",
+          "sha256": "451c40e0510c95a6509b6c5e9fa22a2ba8a4a3236e6f0c5c646785451c99e299"
+        }
+      ],
+      "prompt_sha256": "ad5611524b94099c0a342c742fc2b64412ed49d010c060177b99c1e5612103ad",
+      "backup_path": "docs/arte/mainquests-progresso-2026-11-13/_deprecated/cgs-antes-texto-ampliado/favor_catalogo.png"
+    }
+  ]
+}

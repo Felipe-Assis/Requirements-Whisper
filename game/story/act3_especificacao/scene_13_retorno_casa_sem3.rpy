@@ -53,6 +53,7 @@ label scene_13_retorno_casa_sem3:
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
 
     hide notebook
+    call presenca_elenco_conversa(3) from _presenca_saude_s3
     call screen contacts_screen
 
 

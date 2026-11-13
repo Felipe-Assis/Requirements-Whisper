@@ -227,6 +227,8 @@ label st_18_lancamento:
     show screen informacoes_demoday
     $ demoday_slide_mostrar()
     st_ceo "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41%% para 57%%. E 312 estudantes fecharam o último mês com o total conferido."
+    $ st_metricas_apresentadas = True
+    call screen av_documento_tela(notebook_documento("st_doc_coorte"))
 
     "{i}É a métrica que vocês combinaram na semana 5, no aquário. Na plateia, alguém anota.{/i}"
 

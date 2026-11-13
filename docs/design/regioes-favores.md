@@ -66,7 +66,7 @@ Os seis sprites de lugar são **faltantes** (P1). Usar o mesmo pedido de `docs/a
 
 **Objetos separados.** Folha do mural em duas versões (“turma aberta” / “recebe novas pessoas mediante confirmação”, texto pela interface), tachinha, cartão de pedido, banco de apoio, mochilas no banco, gancho com e sem mochila, pote de comida com colher pequena (retorno), cartão de participação do grupo com espaço para carimbos (sem carimbo / com carimbos).
 
-**Slots de NPC.** Malu em `center_zoom` diante do vão; no retorno, **sentado no banco** (pose nova, P2). Uma pessoa do grupo, de costas ou só por fala.
+**Slots de NPC.** Antônio em `center_zoom` diante do vão; no retorno, **sentado no banco** (pose nova, P2). Uma pessoa do grupo, de costas ou só por fala.
 
 **Estado depois do favor.** Folha corrigida, banco livre fora da passagem, mochila no gancho. Sem favor: folha original continua.
 

@@ -112,6 +112,8 @@ style frame:
 screen say(who, what):
 
     $ maior = texto_maior_ativo()
+    $ retrato = retrato_remoto_na_fala()
+    $ inicio_texto = 340 if retrato else 180
 
     window:
         id "window"
@@ -121,11 +123,17 @@ screen say(who, what):
         ysize (390 if maior else gui.textbox_height)
         background moldura_dialogo(390 if maior else gui.textbox_height)
 
+        if retrato:
+            add Transform(retrato, xysize=(220, 220), fit="contain"):
+                id "retrato_remoto_fala"
+                xpos 60
+                yalign 0.5
+
         if who is not None:
             window:
                 id "namebox"
                 style "namebox"
-                xpos 180
+                xpos inicio_texto
                 ypos 26
                 background None
                 padding (0, 0)
@@ -133,9 +141,9 @@ screen say(who, what):
 
         text what:
             id "what"
-            xpos 180
+            xpos inicio_texto
             ypos (92 if who is not None else 48)
-            xsize 1480
+            xsize (1320 if retrato else 1480)
             size (42 if maior else gui.text_size)
             color "#f5f0e7"
 

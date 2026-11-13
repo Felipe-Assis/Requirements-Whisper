@@ -98,7 +98,18 @@ screen favor_portas_overlay():
 # Objetos que você deixou à vista no quarto, em qualquer cena que mostre o quarto.
 screen favores_quarto_ambiente():
     zorder 4
-    if favor_quarto_visivel():
+    if favor_quarto_visivel() and not cg_ativa:
+        $ mural = quarto_mural_progresso()
+        if mural:
+            frame:
+                pos (146, 177)
+                xsize 324
+                padding (10, 8)
+                background Solid("#eee4c9" if time_period() != "noite" else "#c7b695")
+                vbox:
+                    spacing 3
+                    for linha in mural:
+                        text linha size 19 color "#253e43" substitute False
         for imagem, posicao, tamanho in favor_quarto_desenho():
             add favor_peca_imagem(imagem, tamanho, (-0.12 if time_period() == "noite" else 0.0)):
                 pos posicao

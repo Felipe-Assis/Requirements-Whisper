@@ -1,0 +1,3304 @@
+{
+  "policy": "Check somente por ocorrência explicitamente revisada; verificar hashes de imagem, fontes, teste e capturas. Regex nunca concede execução. Evidência superada conserva histórico sem check.",
+  "executions": {
+    "game/images/cgs/j6_campus.png": [
+      {
+        "asset_sha256": "aeeaf8e8fc614d45732801015662f6fe1b27e79015e81ef7443ce031bf8eaee0",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_1",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "1",
+        "time": "06h–17h59; amostra 16h30",
+        "condition": "im_local=joice_campus; figurino=campus; escolha: Continuar a conversa após o caderno; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_False.png",
+            "sha256": "773ff68824936db2eaba59791cb6c096d450f7347cb79d716731bce3a09a28ce"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j6_campus_startup_True.png",
+            "sha256": "253c10b715a8b5a24cedbb6546e1cbb4bfdf5cc5e2826793ed0b6b9ec9788998"
+          }
+        ],
+        "line": 92
+      }
+    ],
+    "game/images/cgs/j7_casual_preto.png": [
+      {
+        "asset_sha256": "d0ee343359cd9c906d147e61eab2b253592d60e88823ffabd8b9b854151aed75",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_2",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "2",
+        "time": "06h–17h59; amostra 16h",
+        "condition": "im_local=joice_cafe; figurino=casual_preto; escolha: Ficar um pouco sem discutir trabalho; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_False.png",
+            "sha256": "fe0fc7b66b7c646b873e2e77e11f26503c20ae20250b934e379efdea966953ff"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j7_casual_preto_startup_True.png",
+            "sha256": "7ed5cf16c8412d678a6ad0f554f86a636c04ac90a824464dfd69bba8f724c3b0"
+          }
+        ],
+        "line": 157
+      }
+    ],
+    "game/images/cgs/j8_chuva.png": [
+      {
+        "asset_sha256": "c5c9dca300fa82f380038379ae5a93f08f2f8e2e04cfa0cd4ec53d04edbeee73",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_5",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "5",
+        "time": "06h–17h59; amostra 16h15",
+        "condition": "im_local=joice_casa; figurino=chuva; escolha: Propor um intervalo sem assuntos de trabalho; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_False.png",
+            "sha256": "65236d8a69e3fe7977adfc02aa73b219282be344e229a81a565fd6ac04489e1f"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j8_chuva_startup_True.png",
+            "sha256": "788f94671050e1cafd1c11ba7065aa77e64227ae4c4b5129a175c8b3b632e2f5"
+          }
+        ],
+        "line": 265
+      }
+    ],
+    "game/images/cgs/j9_casa.png": [
+      {
+        "asset_sha256": "361160bf9a9fe8aad6a0817bf41f1c116dd9cda54cf0d68310184586d134520e",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_6",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "6",
+        "time": "16h–17h59; amostra controlada 16h15, não agenda inicial Startup",
+        "condition": "im_local=joice_casa; figurino=casa; escolha: Pedir que ela conte a decisão que deu mais trabalho; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_False.png",
+            "sha256": "5427a90f027f23dd2a0f8c726616077160fa3e8c854c48915fca84de34a2b6e3"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_startup_True.png",
+            "sha256": "5ffcffbe9f81c9c87144c5663062f024287ef117f2a4a29de5b8a99c52c5b041"
+          }
+        ],
+        "line": 297
+      }
+    ],
+    "game/images/cgs/j9_casa_noite.png": [
+      {
+        "asset_sha256": "26a14908e227114a58ff7f0b2e231b4e9aeb920f83ebe7fa340be3d21f0986f6",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_6",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "6",
+        "time": "Noite; amostra 19h15, agenda natural Startup também coberta no log",
+        "condition": "im_local=joice_casa; figurino=casa; escolha: Pedir que ela conte a decisão que deu mais trabalho; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_False.png",
+            "sha256": "5fab27058fc212bd6edc545d24b0feb2bfe3175ddce45755ac6eea0c7a8d2a08"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j9_casa_noite_startup_True.png",
+            "sha256": "1d4817fb628b807428e9c757bd43a3d3e060233a03bcd32a15cee010fb4f3bd9"
+          }
+        ],
+        "line": 297
+      }
+    ],
+    "game/images/cgs/j10_praia.png": [
+      {
+        "asset_sha256": "ecefbd6110da115fbaa0edaac23e52e3bda2ba1b56a380e41de9d5e7e7113f3b",
+        "source": "game/story/joice.rpy",
+        "scene": "label joice_semana_7",
+        "route": "Startup (amostra normal/ampliada)",
+        "week": "7",
+        "time": "06h–17h59; amostra 16h30",
+        "condition": "im_local=joice_passeio; figurino=praia; escolha: Entrada do encontro na praça, antes do menu; preserva convite e disponibilidade do fluxo",
+        "sources": [
+          {
+            "path": "game/story/joice.rpy",
+            "sha256": "d0e8d3a7d8d43d867dd254e39e149dbc67003cea6161c36b2c4e5d74bfdfb253"
+          },
+          {
+            "path": "game/data/joice.rpy",
+            "sha256": "240dcef41e4ef6277ab9c332ec1643af53b04b757df8f072d78397507a5418be"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "51f40c417ae5ac84b7928419100ec5c376ce6d4199b2597d27d9574aa2a23c4e"
+          },
+          {
+            "path": "game/logic/intermissao.rpy",
+            "sha256": "568055c9e386c6cf6d29005acb715c7fc7e1166ca6e07f03624230a1d542c0fc"
+          },
+          {
+            "path": "game/tests/joice_cgs_figurinos.rpy",
+            "sha256": "489cd23756b0706dd1ba552ea9310136fa958b804bcb576a4a5bdda6c5c61ed4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/test-joice-final.txt",
+          "sha256": "f92b872cb5124b5136c0b27b6c9a64df5306fbad03bd0b2f89412febe5f31a2a"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_False.png",
+            "sha256": "d3e1a956c958efe0a73bed1ec3fce72ccfaba05c42e7623e129ca712a87b4815"
+          },
+          {
+            "path": "docs/arte/localidades-final-2026-11-12/evidencias-finais/joice_dialogo_j10_praia_startup_True.png",
+            "sha256": "99f6d118e70ef6272e60c4191f7c5001d21be614ed40f3b32f4587e87330b450"
+          }
+        ],
+        "line": 329
+      }
+    ],
+    "game/images/cgs/favor_mostra.png": [
+      {
+        "asset_sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+        "source": "game/story/favores/01_mostra.rpy",
+        "scene": "label favor_historia_mostra",
+        "route": "Saúde; entrada controlada, não campanha",
+        "week": "4",
+        "time": "7h (fixture de formato, não janela de agenda)",
+        "condition": "evento/formato dupla; mesa/seta sem CG",
+        "sources": [
+          {
+            "path": "game/story/favores/01_mostra.rpy",
+            "sha256": "b7a07306edaef04ee0fad54587707666f18008451c2c9cb57c75eb79488188b6"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "1e29cb4b7d63ae32a9b92ebeb472cd64f8211493534ef81342146f0cb87d5147"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "144ce79989afafa893fc4fccca49328873196f4556431b678a8355acff5e00c1"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-sete.txt",
+          "sha256": "04af33a655d77e8bc8c3b2cd9adf6b7072f5435c2e84cc767cfd822a24f4f826"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mostra_dupla.png",
+            "sha256": "418a4feb90b5b515c025759da740c2eb6d65ae758392f5da3882caa1741aa322"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mostra_dupla_maior.png",
+            "sha256": "609aec3ce561329839baafcdc7f37814de7c068f0a7bb38ae4e73030bb1a04c9"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+        "source": "game/story/favores/01_mostra.rpy",
+        "scene": "label favor_historia_mostra",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Mostra apenas formato dupla.",
+        "sources": [
+          {
+            "path": "game/story/favores/01_mostra.rpy",
+            "sha256": "b7a07306edaef04ee0fad54587707666f18008451c2c9cb57c75eb79488188b6"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_dupla.png",
+            "sha256": "b679d4b61b3e7d855705fd0ceb82f7011265fd3169e33c485db28a7f6ab673f0"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/mostra_dupla_maior.png",
+            "sha256": "db67914a4b0cd94522cbe237663bb36f46510e1548320c008d5b29fd50a8ac6c"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+        "source": "game/story/favores/01_mostra.rpy",
+        "scene": "consumidor real; etapa evento",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "4",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/01_mostra.rpy",
+            "sha256": "b7a07306edaef04ee0fad54587707666f18008451c2c9cb57c75eb79488188b6"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/mostra_dupla.png",
+            "sha256": "b679d4b61b3e7d855705fd0ceb82f7011265fd3169e33c485db28a7f6ab673f0"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/mostra_dupla_maior.png",
+            "sha256": "db67914a4b0cd94522cbe237663bb36f46510e1548320c008d5b29fd50a8ac6c"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_portfolio.png": [
+      {
+        "asset_sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+        "source": "game/story/favores/10_portfolio.rpy",
+        "scene": "label favor_historia_portfolio",
+        "route": "Saúde; entrada controlada, não campanha",
+        "week": "5",
+        "time": "11h/16h/19h; capturas anexas 16h",
+        "condition": "preparo após aceite e primeira folha; saída antes da decisão/cancelamento; normal/ampliada",
+        "sources": [
+          {
+            "path": "game/story/favores/10_portfolio.rpy",
+            "sha256": "29c2a5f66f200a56bb619514e7bbe2faa35e227b6ed6ae0e79beabc929d4f58e"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "1e29cb4b7d63ae32a9b92ebeb472cd64f8211493534ef81342146f0cb87d5147"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "144ce79989afafa893fc4fccca49328873196f4556431b678a8355acff5e00c1"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-sete.txt",
+          "sha256": "04af33a655d77e8bc8c3b2cd9adf6b7072f5435c2e84cc767cfd822a24f4f826"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/portfolio_h16.png",
+            "sha256": "26d3c94042d120b98804520f7a4efe72ea88932921f39a4bf8afcdfd87d13654"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/portfolio_h16_maior.png",
+            "sha256": "24f33d9d0e896ec976654dbfcdf5addfe5298ece9d72daeb83542d35633c8e57"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+        "source": "game/story/favores/10_portfolio.rpy",
+        "scene": "label favor_historia_portfolio",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.",
+        "sources": [
+          {
+            "path": "game/story/favores/10_portfolio.rpy",
+            "sha256": "29c2a5f66f200a56bb619514e7bbe2faa35e227b6ed6ae0e79beabc929d4f58e"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h16.png",
+            "sha256": "83e02b521d3abd54f2f73f483fe5d926a8f8fe263e3a4ddc089ee09b7939bf46"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/portfolio_h16_maior.png",
+            "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+        "source": "game/story/favores/10_portfolio.rpy",
+        "scene": "label favor_historia_portfolio",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.; repetido com nome Antônio corrigido, 30 casos/210 asserções no recorte de cinco preparos",
+        "sources": [
+          {
+            "path": "game/story/favores/10_portfolio.rpy",
+            "sha256": "29c2a5f66f200a56bb619514e7bbe2faa35e227b6ed6ae0e79beabc929d4f58e"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+          "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h16.png",
+            "sha256": "83e02b521d3abd54f2f73f483fe5d926a8f8fe263e3a4ddc089ee09b7939bf46"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/portfolio_h16_maior.png",
+            "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "d2e2781d16d80af3a75e600b5f6f865b5bf6014b264d4dd5ba903d2f81d726e5",
+        "source": "game/story/favores/10_portfolio.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/10_portfolio.rpy",
+            "sha256": "29c2a5f66f200a56bb619514e7bbe2faa35e227b6ed6ae0e79beabc929d4f58e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/portfolio_h16.png",
+            "sha256": "83e02b521d3abd54f2f73f483fe5d926a8f8fe263e3a4ddc089ee09b7939bf46"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/portfolio_h16_maior.png",
+            "sha256": "0cedc410e178a99a4c769ad8cadf57a4fc34880e3b74c469892b691a2855b41d"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_academia.png": [
+      {
+        "asset_sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211",
+        "source": "game/story/favores/12_academia.rpy",
+        "scene": "label favor_historia_academia",
+        "route": "Saúde; entrada controlada, não campanha",
+        "week": "5",
+        "time": "11h/16h/19h; capturas anexas 16h",
+        "condition": "preparo após aceite e primeira folha; saída antes da decisão/cancelamento; normal/ampliada",
+        "sources": [
+          {
+            "path": "game/story/favores/12_academia.rpy",
+            "sha256": "0ae5c8ad770cf333a55a5bb9e63512b0c2ad2df48ed8365c19e00f4108685ced"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "1e29cb4b7d63ae32a9b92ebeb472cd64f8211493534ef81342146f0cb87d5147"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "144ce79989afafa893fc4fccca49328873196f4556431b678a8355acff5e00c1"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-sete.txt",
+          "sha256": "04af33a655d77e8bc8c3b2cd9adf6b7072f5435c2e84cc767cfd822a24f4f826"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/academia_h16.png",
+            "sha256": "e4271bb54e1d0662f391efa0c3fcbbedd1a8513902e802fc422f8e592c9d9fcb"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/academia_h16_maior.png",
+            "sha256": "946dfa625c3d038e3e09c2c2e86aa304396de6c429e1348d6593f662e5ed9464"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211",
+        "source": "game/story/favores/12_academia.rpy",
+        "scene": "label favor_historia_academia",
+        "route": "Saúde; entrada controlada, não campanha",
+        "week": "5",
+        "time": "11h/16h/19h; capturas anexas 16h",
+        "condition": "preparo após aceite e primeira folha; saída antes da decisão/cancelamento; normal/ampliada; repetido com nome Antônio corrigido, 30 casos/210 asserções no recorte de cinco preparos",
+        "sources": [
+          {
+            "path": "game/story/favores/12_academia.rpy",
+            "sha256": "2501061099852ed637a9ecc573e7116f7d3d9ed4e711c3d8f1bd90e343760f58"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+          "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h16.png",
+            "sha256": "d62d4d19941028ff93d0b9ed07bd755b89469dbd9f6b7f5a731aea7150bda297"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/academia_h16_maior.png",
+            "sha256": "421fc7a41c13f24ab3bb2bc042ecce1631c6725c0370285b5b3b6a1662ce06f6"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "be87c79ac26074b51d22d5a95f277249f531109c9b5e1ba7647ecabf2b85d211",
+        "source": "game/story/favores/12_academia.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/12_academia.rpy",
+            "sha256": "2501061099852ed637a9ecc573e7116f7d3d9ed4e711c3d8f1bd90e343760f58"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/academia_h16.png",
+            "sha256": "d62d4d19941028ff93d0b9ed07bd755b89469dbd9f6b7f5a731aea7150bda297"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/academia_h16_maior.png",
+            "sha256": "421fc7a41c13f24ab3bb2bc042ecce1631c6725c0370285b5b3b6a1662ce06f6"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_voluntariado.png": [
+      {
+        "asset_sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+        "source": "game/story/favores/13_voluntariado.rpy",
+        "scene": "label favor_historia_voluntariado",
+        "route": "Saúde; entrada controlada, não campanha",
+        "week": "5",
+        "time": "11h/16h/19h; capturas anexas 16h",
+        "condition": "preparo após aceite e primeira folha; saída antes da decisão/cancelamento; normal/ampliada",
+        "sources": [
+          {
+            "path": "game/story/favores/13_voluntariado.rpy",
+            "sha256": "48a2e87accf6b02c7333cdbb914eb9cc5897767344a6551e7c42b19a131c6ba9"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "1e29cb4b7d63ae32a9b92ebeb472cd64f8211493534ef81342146f0cb87d5147"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "144ce79989afafa893fc4fccca49328873196f4556431b678a8355acff5e00c1"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-sete.txt",
+          "sha256": "04af33a655d77e8bc8c3b2cd9adf6b7072f5435c2e84cc767cfd822a24f4f826"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/voluntariado_h16.png",
+            "sha256": "eb1363eff6dc640fcb529a1d2e18ca350321868a283421809b7b16eecaf39a37"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/voluntariado_h16_maior.png",
+            "sha256": "349694156108f1e401034bea838693ad8a55f8766e9288584b8bcced476df3b2"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+        "source": "game/story/favores/13_voluntariado.rpy",
+        "scene": "label favor_historia_voluntariado",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.",
+        "sources": [
+          {
+            "path": "game/story/favores/13_voluntariado.rpy",
+            "sha256": "48a2e87accf6b02c7333cdbb914eb9cc5897767344a6551e7c42b19a131c6ba9"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h16.png",
+            "sha256": "3e31b8c1c9e21296306a9bec9645acac4a9306dd6e3e6c79164e129c2f154d14"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/voluntariado_h16_maior.png",
+            "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+        "source": "game/story/favores/13_voluntariado.rpy",
+        "scene": "label favor_historia_voluntariado",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.; repetido com nome Antônio corrigido, 30 casos/210 asserções no recorte de cinco preparos",
+        "sources": [
+          {
+            "path": "game/story/favores/13_voluntariado.rpy",
+            "sha256": "48a2e87accf6b02c7333cdbb914eb9cc5897767344a6551e7c42b19a131c6ba9"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+          "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h16.png",
+            "sha256": "3e31b8c1c9e21296306a9bec9645acac4a9306dd6e3e6c79164e129c2f154d14"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/voluntariado_h16_maior.png",
+            "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "100edb681af0abe6bc316f3e70943c2c2fd94500f9f18304aca1fa0c9fd0a818",
+        "source": "game/story/favores/13_voluntariado.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/13_voluntariado.rpy",
+            "sha256": "48a2e87accf6b02c7333cdbb914eb9cc5897767344a6551e7c42b19a131c6ba9"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/voluntariado_h16.png",
+            "sha256": "3e31b8c1c9e21296306a9bec9645acac4a9306dd6e3e6c79164e129c2f154d14"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/voluntariado_h16_maior.png",
+            "sha256": "001bc35aed91b1eca0047cc795676d5ee7d16e8c757ff3246075d132028a378d"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/republica_exterior_manha.png": [
+      {
+        "asset_sha256": "41db5e7edc80b516c3f9362ef12d448942c1dc435f2f987154956395404da813",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Compartilhada; teste controlado do consumidor",
+        "week": "sem restrição adicional pela fachada",
+        "time": "15h; base diurna também exercitada às 9h",
+        "condition": "chegada com confirmação; repetição não reapresenta nem cobra; República testou retorno sem custo",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "830b20429ae81fa8cb1dc63d66a2e2a6746dfdb9bf8e70e6d001071a8cdbf479"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "ea301a902c5c2805258712f6909270559d29599b3f92b689c3eb87cd8b3b7ab7"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "02fa53ee9d663681e0d3c42d500c4f4a5e5e2e7c39ca8c0f4b59ba3055f819a4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-fachadas.txt",
+          "sha256": "8f71ff616eab997aa67f282027b455ea2012cd88d0030d2e24670448a8b322d4"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/fachada_republica_h15.png",
+            "sha256": "c206be3ca6e7665d2e53dd40533084f415079f5a4440aa99e97cfa0987dfe6d7"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "41db5e7edc80b516c3f9362ef12d448942c1dc435f2f987154956395404da813",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h9.png",
+            "sha256": "efc6caea78a9b47b44acf09ef0659c086aaceb450945ad7814ed3c5cc9571ebe"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h9_maior.png",
+            "sha256": "41afca39e27cbd607d13a4e84e25601b79bea408cfe79caf8e064480d3c599e8"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/republica_exterior_noite.png": [
+      {
+        "asset_sha256": "175c4c75fcbf90d36024055226e1ebab6a0f3d0116a2bd072eb1d2f280450761",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Compartilhada; teste controlado do consumidor",
+        "week": "sem restrição adicional pela fachada",
+        "time": "19h; base diurna também exercitada às 9h",
+        "condition": "chegada com confirmação; repetição não reapresenta nem cobra; República testou retorno sem custo",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "830b20429ae81fa8cb1dc63d66a2e2a6746dfdb9bf8e70e6d001071a8cdbf479"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "ea301a902c5c2805258712f6909270559d29599b3f92b689c3eb87cd8b3b7ab7"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "02fa53ee9d663681e0d3c42d500c4f4a5e5e2e7c39ca8c0f4b59ba3055f819a4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-fachadas.txt",
+          "sha256": "8f71ff616eab997aa67f282027b455ea2012cd88d0030d2e24670448a8b322d4"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/fachada_republica_h19.png",
+            "sha256": "a31385fd78a8518c5029f2a3621eaba5af2bf1d11ca9f3b1e90633e65682aa33"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "175c4c75fcbf90d36024055226e1ebab6a0f3d0116a2bd072eb1d2f280450761",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h19.png",
+            "sha256": "a0c254f9f0c60f194e88475eae12ebd9f8e41f43f2870d40698768494feba663"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_republica_h19_maior.png",
+            "sha256": "a31385fd78a8518c5029f2a3621eaba5af2bf1d11ca9f3b1e90633e65682aa33"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/aceleradora_exterior_dia.png": [
+      {
+        "asset_sha256": "50f2f87309d98c4d15e6a634262df5652d9ad4682abe9d653d8872bb28f8f62f",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Compartilhada; teste controlado do consumidor",
+        "week": "sem restrição adicional pela fachada",
+        "time": "15h; base diurna também exercitada às 9h",
+        "condition": "chegada com confirmação; repetição não reapresenta nem cobra; República testou retorno sem custo",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "830b20429ae81fa8cb1dc63d66a2e2a6746dfdb9bf8e70e6d001071a8cdbf479"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "ea301a902c5c2805258712f6909270559d29599b3f92b689c3eb87cd8b3b7ab7"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "02fa53ee9d663681e0d3c42d500c4f4a5e5e2e7c39ca8c0f4b59ba3055f819a4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-fachadas.txt",
+          "sha256": "8f71ff616eab997aa67f282027b455ea2012cd88d0030d2e24670448a8b322d4"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/fachada_aceleradora_h15.png",
+            "sha256": "5381e8a893cdea02da127a14f1b985e695eeb819d465425fd90c30edaffed125"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "50f2f87309d98c4d15e6a634262df5652d9ad4682abe9d653d8872bb28f8f62f",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h9.png",
+            "sha256": "6346159fc3e09ac59b267df7b28660dd6e9e3b3df95b6fbcb2349db29d3d1161"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h9_maior.png",
+            "sha256": "121c24d3d342c7053a1c60fbf5e56b19e2ae191087f081e5d5686320e534df47"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/aceleradora_exterior_noite.png": [
+      {
+        "asset_sha256": "77dbc47ee3f00785ce332c36534a1f7bb3d86591d225700beeff6381c65caa2b",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Compartilhada; teste controlado do consumidor",
+        "week": "sem restrição adicional pela fachada",
+        "time": "19h; base diurna também exercitada às 9h",
+        "condition": "chegada com confirmação; repetição não reapresenta nem cobra; República testou retorno sem custo",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "830b20429ae81fa8cb1dc63d66a2e2a6746dfdb9bf8e70e6d001071a8cdbf479"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "ea301a902c5c2805258712f6909270559d29599b3f92b689c3eb87cd8b3b7ab7"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "02fa53ee9d663681e0d3c42d500c4f4a5e5e2e7c39ca8c0f4b59ba3055f819a4"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-fachadas.txt",
+          "sha256": "8f71ff616eab997aa67f282027b455ea2012cd88d0030d2e24670448a8b322d4"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/fachada_aceleradora_h19.png",
+            "sha256": "553fb2e5745b1280681c1c12c9f806890b6caa6cd9cb88dc333b8cf8268a1586"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "77dbc47ee3f00785ce332c36534a1f7bb3d86591d225700beeff6381c65caa2b",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h19.png",
+            "sha256": "647cbcb14e18e9ab7502609fbeda2938cc9dc73f7029a2891e924dc4da9a308e"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_aceleradora_h19_maior.png",
+            "sha256": "553fb2e5745b1280681c1c12c9f806890b6caa6cd9cb88dc333b8cf8268a1586"
+          }
+        ]
+      }
+    ],
+    "game/images/evolucao/quarto/quarto_manha_base.png": [
+      {
+        "asset_sha256": "959a9eadf42f77918425cd62e8f02a9a731d56ff911384458bd47e4c54a5c5db",
+        "source": "game/scripts/mechanics/favores_interacao.rpy",
+        "scene": "screen favores_quarto_ambiente / abertura scene_1_quarto",
+        "route": "Saúde, Startup e Corporativo; marcos controlados",
+        "week": "semana não cria progresso",
+        "time": "8h",
+        "condition": "marco da rota e revisão demonstrada; dois itens próprios colocados; save/load; abertura mouse/hover normal e ampliado",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/quarto_objetos.rpy",
+            "sha256": "0775f5e51048346b1e1e2464c1f4e38476a19ae97401fd35678a1fc4ffa432f3"
+          },
+          {
+            "path": "game/scripts/mechanics/favores_interacao.rpy",
+            "sha256": "ae9035868378de6691ae5cece4dbf482bb9aeae626d863b2318604e8362b5a03"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "48926c47fad7197ff212363fdae70c2fd8de7858aec345dbfe11735da9f1d99a"
+          },
+          {
+            "path": "game/tests/quarto_progresso.rpy",
+            "sha256": "654f00a01dfe6073c8bb5ae6f999997d9186cc4f31f6824c756b607fa8079743"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-quarto.txt",
+          "sha256": "f0bf19d524c501b4c10c556a72bd55d7eb17ff3726288bf17176537853c9c751"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_saude_h8.png",
+            "sha256": "cc305c18e94304645814e292953f4d159b2181c138a8f011ee60e61f85c860ce"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_startup_h8.png",
+            "sha256": "7d1a18f1773c71ca5b6fb51f452884306ff37959036939832082b4d65b162025"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_corporativo_h8.png",
+            "sha256": "0302bc813b0d23076e8c1b2588debe7073a879b64afa0533cf05b80a5adb82d8"
+          }
+        ]
+      }
+    ],
+    "game/images/evolucao/quarto/quarto_noite_base.png": [
+      {
+        "asset_sha256": "edbff26602691cd818c535bd0a7f1b2e0304e0451c8fe7d56a3dcab3d29b54d8",
+        "source": "game/scripts/mechanics/favores_interacao.rpy",
+        "scene": "screen favores_quarto_ambiente / abertura scene_1_quarto",
+        "route": "Saúde, Startup e Corporativo; marcos controlados",
+        "week": "semana não cria progresso",
+        "time": "19h",
+        "condition": "marco da rota e revisão demonstrada; dois itens próprios colocados; save/load; abertura mouse/hover normal e ampliado",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/quarto_objetos.rpy",
+            "sha256": "0775f5e51048346b1e1e2464c1f4e38476a19ae97401fd35678a1fc4ffa432f3"
+          },
+          {
+            "path": "game/scripts/mechanics/favores_interacao.rpy",
+            "sha256": "ae9035868378de6691ae5cece4dbf482bb9aeae626d863b2318604e8362b5a03"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "48926c47fad7197ff212363fdae70c2fd8de7858aec345dbfe11735da9f1d99a"
+          },
+          {
+            "path": "game/tests/quarto_progresso.rpy",
+            "sha256": "654f00a01dfe6073c8bb5ae6f999997d9186cc4f31f6824c756b607fa8079743"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/test-quarto.txt",
+          "sha256": "f0bf19d524c501b4c10c556a72bd55d7eb17ff3726288bf17176537853c9c751"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_saude_h19.png",
+            "sha256": "fe23c6142ae2fb14d33376ca7db12e91a3314615ea4d5af4b9dfbaa05ae8c401"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_startup_h19.png",
+            "sha256": "8548d4a95de1605c90536cf8565380751c204544b2343f14448000f1cee55b2a"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-sete-quarto/mural_corporativo_h19.png",
+            "sha256": "fd42641fe01ea2917cab82287ce37a34c19dbbdac8ef718f2721c144c54a0a61"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_cineclube.png": [
+      {
+        "asset_sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+        "source": "game/story/favores/06_cineclube.rpy",
+        "scene": "label favor_historia_cineclube",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.",
+        "sources": [
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h16.png",
+            "sha256": "a033b2569c9e6db3e86b92bc0fec7dca4131dd3eebaf52699839d85fe8caa3d9"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/cineclube_h16_maior.png",
+            "sha256": "e26f45bca8087975cd3c240ce6ceeda457996b87c36226089989ddbd34436ee8"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+        "source": "game/story/favores/06_cineclube.rpy",
+        "scene": "label favor_historia_cineclube",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.; repetido com nome Antônio corrigido, 30 casos/210 asserções no recorte de cinco preparos",
+        "sources": [
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+          "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h16.png",
+            "sha256": "a033b2569c9e6db3e86b92bc0fec7dca4131dd3eebaf52699839d85fe8caa3d9"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/cineclube_h16_maior.png",
+            "sha256": "e26f45bca8087975cd3c240ce6ceeda457996b87c36226089989ddbd34436ee8"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+        "source": "game/story/favores/06_cineclube.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/cineclube_h16.png",
+            "sha256": "a033b2569c9e6db3e86b92bc0fec7dca4131dd3eebaf52699839d85fe8caa3d9"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/cineclube_h16_maior.png",
+            "sha256": "e26f45bca8087975cd3c240ce6ceeda457996b87c36226089989ddbd34436ee8"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_catalogo.png": [
+      {
+        "asset_sha256": "f75b7f33594b82d3e8441a52d2d9e5583af89c27427fe21aaf8e98df85f8ad99",
+        "source": "game/story/favores/11_catalogo.rpy",
+        "scene": "label favor_historia_catalogo",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.",
+        "sources": [
+          {
+            "path": "game/story/favores/11_catalogo.rpy",
+            "sha256": "0c53ae7e840db287f326cbc549b983aa6a12cc4132afcb0e31ddab5e8e52eb9d"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h16.png",
+            "sha256": "d0b53d10a6a5e3bfc574a5e54dc64fd8b1d933c7acbbf2086f917a318e70bb29"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/catalogo_h16_maior.png",
+            "sha256": "5af1fa641c775e1ca823e4bbe7fe743efa810774295a70e476201aa62cdae44d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "f75b7f33594b82d3e8441a52d2d9e5583af89c27427fe21aaf8e98df85f8ad99",
+        "source": "game/story/favores/11_catalogo.rpy",
+        "scene": "consumidor real; etapa retorno",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/11_catalogo.rpy",
+            "sha256": "0c53ae7e840db287f326cbc549b983aa6a12cc4132afcb0e31ddab5e8e52eb9d"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/catalogo_h16.png",
+            "sha256": "d0b53d10a6a5e3bfc574a5e54dc64fd8b1d933c7acbbf2086f917a318e70bb29"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/catalogo_h16_maior.png",
+            "sha256": "5af1fa641c775e1ca823e4bbe7fe743efa810774295a70e476201aa62cdae44d"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_animais.png": [
+      {
+        "asset_sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85",
+        "source": "game/story/favores/14_animais.rpy",
+        "scene": "label favor_historia_animais",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.",
+        "sources": [
+          {
+            "path": "game/story/favores/14_animais.rpy",
+            "sha256": "b5f08a114eb4728eba092110cbee44baf7a3542169501ef37dd637ef19ea6e39"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h16.png",
+            "sha256": "b1d4c883e3406ffb9336295d8a0ee7c4f67c9dde7739c12fb1ba7b7d426ec49b"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/animais_h16_maior.png",
+            "sha256": "6d62243bd2a19b7ce4dbb84fc8d1aa0bd3c62bbcdb2bf55f7f4930252c896a8d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85",
+        "source": "game/story/favores/14_animais.rpy",
+        "scene": "label favor_historia_animais",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Preparo/retorno na etapa contratada.; repetido com nome Antônio corrigido, 30 casos/210 asserções no recorte de cinco preparos",
+        "sources": [
+          {
+            "path": "game/story/favores/14_animais.rpy",
+            "sha256": "b5f08a114eb4728eba092110cbee44baf7a3542169501ef37dd637ef19ea6e39"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/test.txt",
+          "sha256": "904ff8f1031baa92ffab90c0606ac638b90d45261e7568ccd513b6735a80cb4c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h16.png",
+            "sha256": "b1d4c883e3406ffb9336295d8a0ee7c4f67c9dde7739c12fb1ba7b7d426ec49b"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-antonio-corrigido/animais_h16_maior.png",
+            "sha256": "6d62243bd2a19b7ce4dbb84fc8d1aa0bd3c62bbcdb2bf55f7f4930252c896a8d"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "a210dcccdd3e1a98f3fb3ccbe5f52e229092b77560a3457acc8ad8b28ec9cc85",
+        "source": "game/story/favores/14_animais.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/14_animais.rpy",
+            "sha256": "b5f08a114eb4728eba092110cbee44baf7a3542169501ef37dd637ef19ea6e39"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/animais_h16.png",
+            "sha256": "b1d4c883e3406ffb9336295d8a0ee7c4f67c9dde7739c12fb1ba7b7d426ec49b"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/animais_h16_maior.png",
+            "sha256": "6d62243bd2a19b7ce4dbb84fc8d1aa0bd3c62bbcdb2bf55f7f4930252c896a8d"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_prova.png": [
+      {
+        "asset_sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+        "source": "game/story/favores/02_prova.rpy",
+        "scene": "label favor_historia_prova",
+        "route": "Saude; entrada controlada, nao campanha",
+        "week": "5 (fixture; agenda da Mostra nao simulada)",
+        "time": "11h/16h/19h; Mostra usa horario da fixture",
+        "condition": "Versao revisada; normal/ampliada; gesto visivel e retorno ao consumidor, sem alterar escolhas. Prova antes de Folha devolvida; nota revisada nao antecipada.",
+        "sources": [
+          {
+            "path": "game/story/favores/02_prova.rpy",
+            "sha256": "ea32a056551b4911ff9c24172b0f15790333c090b25c572ae5fcea80857eadab"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "23660678d33fb7a7f0c391873c5f065d011a23789b09b9c095feecb87d431762"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "ae1a8960111d1146e236af2e24d50efa499d72cccfd7fbb036e8c446e5acb387"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "be34a34c0c91c931adb661f18466f60c23e6be8ec497cb0c54c7631ed7c10d11"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs.txt",
+          "sha256": "46c47a06bdf95b3b9dd8d2455ee8cf2bc01034b1bf39daead0b6ce64084934a0"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h16.png",
+            "sha256": "9c00a4e0866490737ae3962e4fca087ecde2e58fc93c4ac3db0e724504ea24fb"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/cgs/prova_h16_maior.png",
+            "sha256": "72dcffd3fc517ebfb5c9c21ba150ab5970793936f3e5a3fd37c8ce503bf15917"
+          }
+        ]
+      },
+      {
+        "asset_sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+        "source": "game/story/favores/02_prova.rpy",
+        "scene": "consumidor real; etapa retorno",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5-8",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/02_prova.rpy",
+            "sha256": "ea32a056551b4911ff9c24172b0f15790333c090b25c572ae5fcea80857eadab"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/prova_h16.png",
+            "sha256": "9c00a4e0866490737ae3962e4fca087ecde2e58fc93c4ac3db0e724504ea24fb"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/prova_h16_maior.png",
+            "sha256": "72dcffd3fc517ebfb5c9c21ba150ab5970793936f3e5a3fd37c8ce503bf15917"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/bandejao_exterior_dia.png": [
+      {
+        "asset_sha256": "7f440e5f84586723eabff78361d197e6b793ecb7600d04c500677cfc0801c9ed",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h9.png",
+            "sha256": "d3cbc45417663088e352ac3174a4169a24f30cc91b870b7be8c2c41287def2f8"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h9_maior.png",
+            "sha256": "8ae5513c18a06c25728aefa716385abaa009198ec46b95eb48eedd1bbf6a0b1f"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/bandejao_exterior_noite.png": [
+      {
+        "asset_sha256": "18b6a186447da6a508533767971927875b414189d231ce7c2ff52694848f8b8e",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h19.png",
+            "sha256": "0e94debacaa7b1833fd08d376cd5e70840621e36fab9d6ecbcdd24e8c00d9688"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_bandejao_h19_maior.png",
+            "sha256": "39312a29cd7cdd6ad9a7b6d4af280482ff8518ef4eb0c74502474f84beacee0a"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/cafe_esquina_exterior_dia.png": [
+      {
+        "asset_sha256": "d5b69907fe5f12594e5f4bc6887fb02a9201be4b8ecae0e7ee46a86791a5299c",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h9.png",
+            "sha256": "27f1240d796432e770ab40b44c8a9ef3d3ed2fcc20837bf4d0e5b35f52868cd2"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h9_maior.png",
+            "sha256": "d3382b8de14554776e55d6e9d1b9c243ad969f2a71f8d4b42ba94898c12ce47d"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/cafe_esquina_exterior_noite.png": [
+      {
+        "asset_sha256": "13257d0730ec480bef2eb6629e259703f438ce26425b9a08cadaa1eb8776309d",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h19.png",
+            "sha256": "184e70a808f0dcdd7c462695d85f6afc61de58486cad2185814155a0f93e7f09"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cafe_esquina_h19_maior.png",
+            "sha256": "604c6b4678406fa26e1a7dc5728a0892e72a77cb13ee7a85f29a8244ca049a2a"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/mercado_exterior_dia.png": [
+      {
+        "asset_sha256": "5db3855e5fee2e731c69495a189d7e35b4bc7036dc12f879bdc2457c05c1dff1",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h9.png",
+            "sha256": "b42c502da70cc89bdedb14ea80d228f5c50dd1041a2fd44b1bb6e1c92c6c7529"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h9_maior.png",
+            "sha256": "7ab76b1472b5d250c9f582582c4592d690251ac28b3ee3eedf5a90e29632620c"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/mercado_exterior_noite.png": [
+      {
+        "asset_sha256": "f68d57e837144d20266d7f2d62b434d31165685f073457d56780ff12f00053fb",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h19.png",
+            "sha256": "8d16e3ed2aafd726171ef737d723b7e758d0a3d75b285997322de2b2cb307a08"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_mercado_h19_maior.png",
+            "sha256": "db36946dc30c3a94ee6e76bda402c10619b19dcaa6be7093a173a11e57971cdc"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/cineclube_exterior_dia.png": [
+      {
+        "asset_sha256": "6d8b3c0573703804fd3171c8790ac8eb21d409bd2af2e47ed7daf13e81eab06a",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h9.png",
+            "sha256": "e6e7783779a62d3b121643feb8fdccdb69458e091e43f76644ecc1636cb5a109"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h9_maior.png",
+            "sha256": "c0c80e03f1a93cfcd1671aa6c5b40e9d65d9613828b4e9f41422944a54018a6d"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/cineclube_exterior_noite.png": [
+      {
+        "asset_sha256": "22351b6ec70133b871fff3cdd9a37f0f52c28152c29db6d47c3ca2ca0dc10197",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h19.png",
+            "sha256": "b785feeb309c63ab4c706a376bb0a34c48ca56168ff1c9c6822bc99562f6fdcc"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_cineclube_h19_maior.png",
+            "sha256": "874bdb4f85c105d6aff58bc1bb27148d4565eb01ebd3ce959c9af1c221e42f6a"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/galeria_exterior_dia.png": [
+      {
+        "asset_sha256": "5bbb9436db85321a72e6356b7b962555d38fab15553385ffc6fb93db2dd6150c",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h9.png",
+            "sha256": "8f5fb21937548213dbf25d528a44868768ad0327410728c98b4c99ec8812dbb8"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h9_maior.png",
+            "sha256": "92c3de1f2da6d10c015d1dd68bcabfbde5e1d993d8b607e256988c3634bedf0b"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/galeria_exterior_noite.png": [
+      {
+        "asset_sha256": "f9306b29296637e108c7891e0db2578900c8f1c52ca9648c1dbe32950c00777f",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h19.png",
+            "sha256": "b425e17e18d6dc00ef22b16a97b7c08d9a4474f620f6806a4a7b96122821adad"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_galeria_h19_maior.png",
+            "sha256": "da4a13ee2bd25c78269ec62aea5b5be22b95d45a0ac210297ed594ab3d819ef2"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/academia_exterior_dia.png": [
+      {
+        "asset_sha256": "4183db02f1aadf289daf13c477e60968b68919938cc445a6b7814196f0cedca3",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "9h/15h; captura 9h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h9.png",
+            "sha256": "d9bea62e5bab864668f0dba075de1692f1653e1d33657ef8de0f7335692dc768"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h9_maior.png",
+            "sha256": "3f8953e49dd00dc26f9bd8790afd3c5dad14c764318faf929a9f803a6665b105"
+          }
+        ]
+      }
+    ],
+    "game/images/bg/academia_exterior_noite.png": [
+      {
+        "asset_sha256": "9ddec3fcbc821186816aebdea30c470ebeb0246bad2d309c35f67ea984a3abad",
+        "source": "game/story/interiores/cenarios_novos.rpy",
+        "scene": "label cenario_chegada",
+        "route": "Oito destinos; transporte amostrado Startup, nao campanha",
+        "week": "5 (fixture)",
+        "time": "19h",
+        "condition": "Primeira chegada e repeticao; consulta forcada; normal/ampliada. Transporte/Skip/Esc/save-load/rollback sem custo duplicado; agenda de acesso preservada.",
+        "sources": [
+          {
+            "path": "game/logic/cenarios_novos.rpy",
+            "sha256": "aa7245aa97a00b8cafcfeec24d30e90b782e5a263b51647cb84fad1781142e4e"
+          },
+          {
+            "path": "game/story/interiores/cenarios_novos.rpy",
+            "sha256": "870a09b6862ea8fb1ee1983227fcc76175a5cc845f933bec3c13e1de14cbd0b0"
+          },
+          {
+            "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+            "sha256": "65b2e031e8d1abd6a77e4b3c1063aae35758b011957a38dbc4d2dfbd0a917fec"
+          },
+          {
+            "path": "game/data/audio_local.json",
+            "sha256": "795dd8c40fb83c3ed9b53d96d069787b941d0f566d91e01ba17c4d5ced79693b"
+          },
+          {
+            "path": "game/tests/fachadas_progresso.rpy",
+            "sha256": "33ae4ef75222e435e9117b3a332f4220dd0626cfd1e0bf53f39f66910fb47f82"
+          },
+          {
+            "path": "game/tests/fachadas_transporte.rpy",
+            "sha256": "7582877db32a22979e016311cd6c59425d80bacf5e00b6395e78b56c723c8492"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas.txt",
+          "sha256": "6893a9610bc251513fe7eaf53316978e33d202f55d62a830fe327a51ce546cf6"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h19.png",
+            "sha256": "f8609935eff7e1b6c127445e9c1d68891edfe4abdf45cfd71921aff3919c908a"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-revisao-fachadas/fachadas/fachada_academia_h19_maior.png",
+            "sha256": "529e230856c5187ff37921b27287a73517814bbbc99d76c904d06344b03f6873"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_feira.png": [
+      {
+        "asset_sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+        "source": "game/story/favores/04_feira.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "7",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/feira_h16.png",
+            "sha256": "ed93843cbb59b2e2bedb383347b71a28851f64311b02a4d7ba25c3b3d67413a7"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/feira_h16_maior.png",
+            "sha256": "bc0c98d65c9b5a744c9ae08196226a8b9df604c30ef71729427a4fa1649711b3"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_feira_noite.png": [
+      {
+        "asset_sha256": "5ba95f72d34a2e88b9f6bec84fb2a90a6d67b8f116b7895d39136e6a15923a7c",
+        "source": "game/story/favores/04_feira.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "7",
+        "time": "19h",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/feira_h19.png",
+            "sha256": "09cc3ac23989e714af8cdb3ca9065cc7898b5147136e486b5dfad83bcfca52c4"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/feira_h19_maior.png",
+            "sha256": "ced8b5c9c9d3c6da8fc3fc3a4d257a3404a3e70468f0f25a1a1ce9d762dd76f8"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_jantar.png": [
+      {
+        "asset_sha256": "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef",
+        "source": "game/story/favores/05_jantar.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "3-4",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/jantar_h16.png",
+            "sha256": "5ab4fa8b853c3a0a8e449a3e66e5e103779d84295e07a9f74f8c6d337b52f4c5"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/jantar_h16_maior.png",
+            "sha256": "e1bb820998b5bddc2714d0e350d43baf2a1fee463dcaf8cab257e15a8ad3958f"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_varal_chuva.png": [
+      {
+        "asset_sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+        "source": "game/story/favores/07_varal.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5-6",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_h16.png",
+            "sha256": "26168bc9e11d85f61889e1f33fa56a5dcaffb4011b385f62b003939f6fcc6b14"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_h16_maior.png",
+            "sha256": "2ddacf11d9c7bed9eebf6cf0f278eabdf4df6d6e1a7059f81e90d5b1436390be"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_varal_chuva_noite.png": [
+      {
+        "asset_sha256": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+        "source": "game/story/favores/07_varal.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5-6",
+        "time": "19h",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_h19.png",
+            "sha256": "1cd445d30b930b1e9d67826fe5553f0ad21d2bdfed9e300a40620d87346504a0"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_h19_maior.png",
+            "sha256": "1d31a1b60239ff60e2729b6500d2b11e3767c97920c3928bb4986e44a238c00d"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/favor_campus_avesso.png": [
+      {
+        "asset_sha256": "99ad3a4eb5fc0622e21762814075a7ed6b0de506622bbd3f8babaa890d978d93",
+        "source": "game/story/favores/08_campus_avesso.rpy",
+        "scene": "consumidor real; etapa selecionar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "6",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/08_campus_avesso.rpy",
+            "sha256": "47fcda84c975d783496252437705fae602badf8832d7cd2bf87411b88107df6d"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/campus_avesso_h16.png",
+            "sha256": "da136ab882600793263d553703a59c139ea96d36d3df7104e111f2d2a1d0bbd8"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/campus_avesso_h16_maior.png",
+            "sha256": "d1bf9d8ad67af241f6ff3685113ce8f09652adb7e80ba57ad81a224b0fd85fc5"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/j3.png": [
+      {
+        "asset_sha256": "2603fd618950b5e03ef52173b0f43ea2b148584826633d731caaa4ec80460db9",
+        "source": "game/story/favores/03_concurso_joice.rpy",
+        "scene": "consumidor real; etapa evento",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "7",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/tests/cgs_favores_reuso.rpy",
+            "sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/test.txt",
+          "sha256": "137cf118560530241e2eaaa3c4564b8c2ffaabac99c77b9f25422fc07486fa71"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/concurso_j3.png",
+            "sha256": "782db18b3e6602d5815e3bbb9e1e30597a99f2195546290c911aa96f07ba85e2"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/concurso_j3_maior.png",
+            "sha256": "9b751ffaa3bacae2b478c499dc3a697d639e4c3c5f4d83ee6dfbad4544c3d038"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/j2_orla.png": [
+      {
+        "asset_sha256": "a379317ff64542e399a3efd9296ebc91872046b88625776ac4737c667585dec8",
+        "source": "game/story/favores/09_foto_joice.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/09_foto_joice.rpy",
+            "sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+          },
+          {
+            "path": "game/tests/cgs_favores_reuso.rpy",
+            "sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/test.txt",
+          "sha256": "137cf118560530241e2eaaa3c4564b8c2ffaabac99c77b9f25422fc07486fa71"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_orla.png",
+            "sha256": "5c9bed81b683218490b7b4e67e6e21950b42e3a5e7ba4cbefea0dafacf2e85e8"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_orla_maior.png",
+            "sha256": "5178308db6d676059e227fe28425025ebf7c3c288b0c1416fa74c6be901d52f7"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/j2_cafe.png": [
+      {
+        "asset_sha256": "290728e20a0c2c1bed0406b4f73075467319b3ec3cdc417fbcf7804c04b7f0ec",
+        "source": "game/story/favores/09_foto_joice.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "16h; demais amostras discriminadas no log",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/09_foto_joice.rpy",
+            "sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+          },
+          {
+            "path": "game/tests/cgs_favores_reuso.rpy",
+            "sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/test.txt",
+          "sha256": "137cf118560530241e2eaaa3c4564b8c2ffaabac99c77b9f25422fc07486fa71"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_cafe.png",
+            "sha256": "fcf9974224bbfff537fd825e8dee5c1397e006fcee2ca46cd0dba8505cd51f39"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_cafe_maior.png",
+            "sha256": "c60c56b0057f8ba2e43cd0fcc8dbb4a835cb17c084fc0c8219d935a075c6684d"
+          }
+        ]
+      }
+    ],
+    "game/images/cgs/j2_cafe_noite.png": [
+      {
+        "asset_sha256": "f17595742558286619adf234e8fbc048447f7732c4b5917b1caded8e33d994b0",
+        "source": "game/story/favores/09_foto_joice.rpy",
+        "scene": "consumidor real; etapa preparar",
+        "route": "Saúde; entrada controlada, não campanha completa",
+        "week": "5",
+        "time": "19h",
+        "condition": "Condições e saídas descritas em qa-cgs-favores-final.md; normal/ampliada; sem resultado automático",
+        "sources": [
+          {
+            "path": "game/story/favores/09_foto_joice.rpy",
+            "sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+          },
+          {
+            "path": "game/tests/cgs_favores_reuso.rpy",
+            "sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a"
+          },
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/test.txt",
+          "sha256": "137cf118560530241e2eaaa3c4564b8c2ffaabac99c77b9f25422fc07486fa71"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_cafe_noite.png",
+            "sha256": "cfd14e3bf3eb48f9a0b7612f668c7ce489fb1c0063b3568f30c72fcaf2324e55"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_reuso/j2_cafe_noite_maior.png",
+            "sha256": "d896ee0d4a9934be89a84363ef223743b114b49a9e259d60a610804475bb23e5"
+          }
+        ]
+      }
+    ],
+    "game/images/favores/bg/aterro_abrigo_noite.png": [
+      {
+        "asset_sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb",
+        "source": "game/story/favores/07_varal.rpy",
+        "scene": "favor_historia_varal_chuva; preparar e retorno",
+        "route": "Saúde; entrada controlada",
+        "week": "5",
+        "time": "19h",
+        "condition": "Antes da montagem; retorno com rodízio confirmado, história ou etapa pendente; não abre agenda noturna",
+        "sources": [
+          {
+            "path": "game/data/cgs.rpy",
+            "sha256": "202d5f89105b1c71eff6432f37bf867fc77fc072f3f686f9fd297cb7db2299e4"
+          },
+          {
+            "path": "game/scripts/mechanics/cgs.rpy",
+            "sha256": "6a181932169564393dda3643513049a4886a36867211c932aad739b936d3a91c"
+          },
+          {
+            "path": "game/data/favores_mundo.rpy",
+            "sha256": "31d149292a1a10ac1c3e19276b5bb24b2cc7b9f5d60ed7be8d010ea88bc60e53"
+          },
+          {
+            "path": "game/logic/favores_mundo.rpy",
+            "sha256": "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2"
+          },
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "561bc2433ebd1dac291bf4969564a7da3fdacce6783ff350e1930b48ba1a758b"
+          },
+          {
+            "path": "game/tests/preparacao_visual_cgs.rpy",
+            "sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "5560655f4de47a70b12e6595c94587c19c2e7675a23e354988f04f81f4452459"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5046a801468fbb37321e5d36637d3ab35b9d94d2b98acd64d60444b518178d8c"
+          }
+        ],
+        "test": {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/test.txt",
+          "sha256": "601dc68ca97d87aef9a34b2a15773162233e38d6904402b0111ebb3ff779be5c"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_chuva_entrada_h19.png",
+            "sha256": "a2e83f0902df211f91d9c165695dc64a7bb2dea9461024b06f5f9b39ce5d0c7b"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_exposicao_rodizio_h19_maior.png",
+            "sha256": "778d3937277ddcae7e92c9a56530fc44f436bf9c9856f6e1d18d4a20f7b26f91"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_exposicao_historia_h19_maior.png",
+            "sha256": "dc96c76fe491279aeee3e6d31cbaa6c0c4cee5e02b8474a75cf757aadad8c5fc"
+          },
+          {
+            "path": "docs/arte/mainquests-progresso-2026-11-13/evidencias-cgs-finais/cgs_favores_sete/varal_exposicao_segunda_etapa_h19_maior.png",
+            "sha256": "d4092340bb62ef8aafa4d783e266d5b19ac77de044995ae360c41258747a5939"
+          }
+        ]
+      }
+    ]
+  },
+  "occupancy": {
+    "game/images/bg/copa_casarao_tarde.png": {
+      "state": "vazio_intencional",
+      "note": "Base vazia preservada como acervo; alias declarado sem visita demonstrada, não é copa em serviço.",
+      "source": "docs/arte/localidades-final-2026-11-12/fechamento.md"
+    },
+    "game/images/evolucao/interiores/farol_central_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Reserva vazia diurna: a operação atual usa a base ocupada; não alegar consumidor para esta reserva.",
+      "source": "docs/arte/localidades-final-2026-11-12/fechamento.md"
+    },
+    "game/images/evolucao/interiores/farol_central_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Reserva vazia noturna: a operação atual usa a base ocupada; não alegar consumidor para esta reserva.",
+      "source": "docs/arte/localidades-final-2026-11-12/fechamento.md"
+    },
+    "game/images/favores/bg/cine_foyer_tarde.png": {
+      "state": "vazio_intencional",
+      "note": "Base sem atendente pintada; visita recompõe Celina e programa em camadas, conforme estado. Vazio do PNG não significa ausência na cena.",
+      "source": "docs/arte/localidades-final-2026-11-12/fechamento.md"
+    },
+    "game/images/favores/bg/cine_foyer_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Base sem atendente pintada; atores e programa são camadas do consumidor, não duplicar NPC na arte.",
+      "source": "docs/arte/localidades-final-2026-11-12/fechamento.md"
+    },
+    "game/images/evolucao/quarto/quarto_manha_base.png": {
+      "state": "base_composicao",
+      "note": "Base vazia preservada: notebook/celular coletáveis e mural/lembranças surgem por estado real; decoração fixa e geometria inspecionadas."
+    },
+    "game/images/evolucao/quarto/quarto_noite_base.png": {
+      "state": "base_composicao",
+      "note": "Base vazia preservada: notebook/celular coletáveis e mural/lembranças surgem por estado real; decoração fixa e geometria inspecionadas."
+    },
+    "game/images/bg/republica_exterior_manha.png": {
+      "state": "vazio_intencional",
+      "note": "Fachada de chegada; não representa evento em andamento nem autorização de entrada. Inspeção visual e teste de chegada em 13/11."
+    },
+    "game/images/bg/republica_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Fachada de chegada; não representa evento em andamento nem autorização de entrada. Inspeção visual e teste de chegada em 13/11."
+    },
+    "game/images/bg/aceleradora_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Fachada de chegada; não representa evento em andamento nem autorização de entrada. Inspeção visual e teste de chegada em 13/11."
+    },
+    "game/images/bg/aceleradora_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Fachada de chegada; não representa evento em andamento nem autorização de entrada. Inspeção visual e teste de chegada em 13/11."
+    },
+    "game/images/bg/bandejao_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/bandejao_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/cafe_esquina_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/cafe_esquina_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/mercado_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/mercado_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/cineclube_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/cineclube_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/galeria_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/galeria_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/academia_exterior_dia.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/bg/academia_exterior_noite.png": {
+      "state": "vazio_intencional",
+      "note": "Exterior de chegada sem NPC fixo; apresenta o endereço antes do interior, sem afirmar atendimento ou evento em andamento. Respeita agenda e período; não cria presença ou acesso por si só.",
+      "source": "game/story/interiores/cenarios_novos.rpy"
+    },
+    "game/images/favores/bg/aterro_abrigo_noite.png": {
+      "state": "base_composicao",
+      "note": "Base noturna de preparo sem exposição pintada. Fotos e pregadores entram em camada conforme composição escolhida e troca confirmada; etapa pendente conserva o varal vazio. A presença de atores depende do consumidor, sem NPC fixo acrescentado ao PNG.",
+      "source": "game/scripts/mechanics/materiais_cenas.rpy"
+    }
+  }
+}

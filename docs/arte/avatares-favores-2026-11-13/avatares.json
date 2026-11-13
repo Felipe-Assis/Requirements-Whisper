@@ -1,0 +1,734 @@
+{
+  "assets": [
+    {
+      "id": "favor_dora",
+      "path": "game/images/characters/favor_dora/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-0bb3d33f-4336-45ce-a246-7659a1fe70c7.png",
+      "sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+      "bytes": 1484258,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 961600,
+      "opaque_pixels": 529,
+      "alpha_bbox": [
+        0,
+        55,
+        1234,
+        1254
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-dora.txt",
+      "prompt_sha256": "f4ca737524bf48aa532e54b4ea1c9ae80434f171f9c0a32090e159ca3504cdde",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/07_varal.rpy",
+          "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7",
+          "dialogue": [
+            {
+              "line": 6,
+              "text": "favor_dora \"Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje.\""
+            },
+            {
+              "line": 8,
+              "text": "favor_dora \"Quer ajudar por quarenta e cinco minutos? Sem carregar nada molhado. Essas peças vão para secagem comigo.\""
+            },
+            {
+              "line": 22,
+              "text": "favor_dora \"Obrigada pela ajuda até aqui. Eu assumo a montagem; sua saída não confirma uma composição.\""
+            },
+            {
+              "line": 29,
+              "text": "favor_dora \"Consultei as outras autoras. Eu faço a troca depois que você sair e aviso os horários na entrada.\""
+            },
+            {
+              "line": 36,
+              "text": "favor_dora \"Vou pedir o abrigo. O aviso fica ‘data em confirmação’, sem número inventado.\""
+            },
+            {
+              "line": 43,
+              "text": "favor_dora \"Troquei no horário combinado. As três ficaram juntas.\""
+            },
+            {
+              "line": 49,
+              "text": "favor_dora \"Ainda não liberaram o abrigo. Iara preferiu esperar a levar o conjunto para um lugar pior.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "game/images/cgs/favor_varal_chuva.png"
+      ]
+    },
+    {
+      "id": "favor_iara",
+      "path": "game/images/characters/favor_iara/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-52301816-5610-4499-8dd4-f9b5c403abca.png",
+      "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+      "bytes": 1294385,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 969370,
+      "opaque_pixels": 774,
+      "alpha_bbox": [
+        33,
+        35,
+        1164,
+        1188
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-iara.txt",
+      "prompt_sha256": "4635396a136b7a03c1382e70efea5f86ed51e1ffd584b95f1d8f17d9dc973c9f",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/07_varal.rpy",
+          "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7",
+          "dialogue": [
+            {
+              "line": 7,
+              "text": "favor_iara \"E o meu trabalho é a parte comprida.\""
+            },
+            {
+              "line": 11,
+              "text": "favor_iara \"Vai por ali, que o chão está menos encharcado. A gente decide a montagem por aqui.\""
+            },
+            {
+              "line": 15,
+              "text": "favor_iara \"São três fotos da minha janela. Tirando duas, parece que só fotografei janela. Com as três, parece que passei o dia fazendo isso.\""
+            },
+            {
+              "line": 17,
+              "text": "favor_iara \"Mas dá para ver o dia mudando. É essa parte que quero mostrar.\""
+            },
+            {
+              "line": 28,
+              "text": "favor_iara \"Minha mãe só chega depois. Para mim, o segundo funciona. Quero as três juntas.\""
+            },
+            {
+              "line": 31,
+              "text": "favor_iara \"De manhã fotografei a cortina. À tarde, a sombra. À noite, descobri meu reflexo nas três.\""
+            },
+            {
+              "line": 35,
+              "text": "favor_iara \"Prefiro mostrar juntas, mesmo que não seja hoje.\""
+            },
+            {
+              "line": 45,
+              "text": "favor_iara \"Minha mãe achou meu reflexo antes de mim. Pediu uma cópia e perguntou por que nunca abro a janela.\""
+            },
+            {
+              "line": 47,
+              "text": "favor_iara \"Deixei a história escrita. Contei seis vezes e comecei a trocar manhã por noite. Minha janela ganhou fuso horário.\""
+            },
+            {
+              "line": 55,
+              "text": "favor_iara \"Mandei fazer algumas cópias. Esta é da janela da tarde; os originais continuam comigo.\""
+            },
+            {
+              "line": 60,
+              "text": "favor_iara \"Achou um canto para a janela da tarde? Na minha parede faz companhia para a janela de verdade.\""
+            },
+            {
+              "line": 67,
+              "text": "favor_iara \"A cópia que te mostrei ficou comigo. Trouxe junto das outras para a próxima conversa.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "game/images/cgs/favor_varal_chuva.png"
+      ]
+    },
+    {
+      "id": "favor_lia",
+      "path": "game/images/characters/favor_lia/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-3a647504-447b-4099-a572-dd35f2e6282e.png",
+      "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+      "bytes": 1363674,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 951021,
+      "opaque_pixels": 773,
+      "alpha_bbox": [
+        75,
+        61,
+        1218,
+        1224
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-lia.txt",
+      "prompt_sha256": "7f5e4fbd8ad2acb65274f79646a55e30a4479cca43b4f20c81ee42ca47e29e09",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/05_jantar.rpy",
+          "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2",
+          "dialogue": [
+            {
+              "line": 7,
+              "text": "favor_lia \"Como assim sete?\""
+            },
+            {
+              "line": 9,
+              "text": "favor_lia \"Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca.\""
+            },
+            {
+              "line": 19,
+              "text": "favor_lia \"Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho.\""
+            },
+            {
+              "line": 21,
+              "text": "favor_lia \"Você falou isso para eles?\""
+            },
+            {
+              "line": 25,
+              "text": "favor_lia \"Quero comer com vocês. Não ficar aqui ouvindo vocês comerem.\""
+            },
+            {
+              "line": 29,
+              "text": "favor_lia \"Eu assumo daqui. Depois a gente conta o que conseguiu combinar.\""
+            },
+            {
+              "line": 36,
+              "text": "favor_lia \"Isso, por favor.\""
+            },
+            {
+              "line": 42,
+              "text": "favor_lia \"Mostro. E depois sento.\""
+            },
+            {
+              "line": 51,
+              "text": "favor_lia \"Eu estava quase com raiva de alguém que nem sabia que precisava trazer pão.\""
+            },
+            {
+              "line": 53,
+              "text": "favor_lia \"Posso pedir que lave a tábua?\""
+            },
+            {
+              "line": 83,
+              "text": "favor_lia \"O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.\""
+            },
+            {
+              "line": 87,
+              "text": "favor_lia \"Sobrou pão. Não sobrou tudo para mim.\""
+            },
+            {
+              "line": 88,
+              "text": "favor_lia \"O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares.\""
+            },
+            {
+              "line": 92,
+              "text": "favor_lia \"Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Ainda bem que dá para perguntar.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "game/images/cgs/favor_jantar.png"
+      ]
+    },
+    {
+      "id": "favor_guto",
+      "path": "game/images/characters/favor_guto/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-b85de6c6-b173-4231-9550-d49fa420aba6.png",
+      "sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+      "bytes": 1302925,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 923407,
+      "opaque_pixels": 631,
+      "alpha_bbox": [
+        0,
+        64,
+        1166,
+        1254
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-guto.txt",
+      "prompt_sha256": "6fd757c313638f6cd3e527ce37704bd502b262037f40aea24db8fadcd7ac9533",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/05_jantar.rpy",
+          "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2",
+          "dialogue": [
+            {
+              "line": 6,
+              "text": "favor_guto \"Pequena com sete pessoas.\""
+            },
+            {
+              "line": 20,
+              "text": "favor_guto \"Achei que cada um ia trazer alguma coisa.\""
+            },
+            {
+              "line": 34,
+              "text": "favor_guto \"Conferi: dois chegam depois mesmo. Eu sirvo o segundo grupo e lavo a tábua.\""
+            },
+            {
+              "line": 38,
+              "text": "favor_guto \"Pão confirmado, fruta confirmada. E um ‘vejo o que consigo’.\""
+            },
+            {
+              "line": 41,
+              "text": "favor_guto \"Corto os legumes. Se alguém mostrar o tamanho.\""
+            },
+            {
+              "line": 52,
+              "text": "favor_guto \"Pode ficar um pouco com raiva de mim. Eu fiz o convite.\""
+            },
+            {
+              "line": 54,
+              "text": "favor_guto \"Muito mais concreto.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "game/images/cgs/favor_jantar.png"
+      ]
+    },
+    {
+      "id": "favor_nair",
+      "path": "game/images/characters/favor_nair/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-650972ea-162b-4d62-bc74-7e72fb1164eb.png",
+      "sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+      "bytes": 1444515,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 981482,
+      "opaque_pixels": 726,
+      "alpha_bbox": [
+        0,
+        57,
+        1232,
+        1240
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-nair.txt",
+      "prompt_sha256": "463706fe73135d1335f7192847d3a8d1f195b837e4b5c89982719fdae4f372f9",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/04_feira.rpy",
+          "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715",
+          "dialogue": [
+            {
+              "line": 6,
+              "text": "favor_nair \"Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação.\""
+            },
+            {
+              "line": 7,
+              "text": "favor_nair \"Tem uma hora para passear? Não precisa levar nada para a visita valer.\""
+            },
+            {
+              "line": 10,
+              "text": "favor_nair \"Tudo bem. O rádio continua tentando escolher uma estação por nós.\""
+            },
+            {
+              "line": 14,
+              "text": "favor_nair \"Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar.\""
+            },
+            {
+              "line": 21,
+              "text": "favor_nair \"Até a semana que vem. Se couber no seu canto, também volta. Aí a gente combina outra coisa.\""
+            },
+            {
+              "line": 27,
+              "text": "favor_nair \"Sem uma devolução possível, vamos experimentar só aqui na mesa.\""
+            },
+            {
+              "line": 31,
+              "text": "favor_nair \"Veio de mãos vazias? Ótimo tamanho de bagagem. Escolha outra lembrança.\""
+            },
+            {
+              "line": 39,
+              "text": "favor_nair \"A troca eu aceito. A divisória continua por sua conta.\""
+            },
+            {
+              "line": 42,
+              "text": "favor_nair \"Troquei o apoio. Agora fica em pé sem encostar em outra coisa.\""
+            },
+            {
+              "line": 54,
+              "text": "favor_nair \"Essa não precisa de sacola. A luminária continua aqui.\""
+            },
+            {
+              "line": 59,
+              "text": "favor_nair \"O tempo sumiu debaixo da mancha. Escreve ‘conferir’, não inventa um forno obediente.\""
+            },
+            {
+              "line": 65,
+              "text": "favor_nair \"Coube?\""
+            },
+            {
+              "line": 67,
+              "text": "favor_nair \"Às vezes o canto é que estava grande demais. Vamos acertar a devolução?\""
+            },
+            {
+              "line": 75,
+              "text": "favor_nair \"Então continua emprestada. Não vou transformar o prazo numa troca que não fizemos.\""
+            },
+            {
+              "line": 77,
+              "text": "favor_nair \"O apoio ficou firme? Pode deixar vazia até escolher uma imagem que possa guardar.\""
+            },
+            {
+              "line": 79,
+              "text": "favor_nair \"A divisória e os botões fizeram as pazes? O que você trouxe seguiu para alguém que precisava.\""
+            },
+            {
+              "line": 81,
+              "text": "favor_nair \"Ficou com a curva da luminária, né? Ela mesma continua por aqui.\""
+            },
+            {
+              "line": 83,
+              "text": "favor_nair \"Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "game/images/cgs/favor_feira.png"
+      ]
+    },
+    {
+      "id": "favor_ademar",
+      "path": "game/images/characters/favor_ademar/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-971960e7-ef60-4174-98af-f1d5eaf7bf79.png",
+      "sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+      "bytes": 1576025,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 857459,
+      "opaque_pixels": 664,
+      "alpha_bbox": [
+        0,
+        71,
+        1196,
+        1254
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-ademar.txt",
+      "prompt_sha256": "40a7b407203d52d7905312b298d5bb6e1a64eb2680a46eafa56726809b2546fa",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/06_cineclube.rpy",
+          "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5",
+          "dialogue": [
+            {
+              "line": 24,
+              "text": "favor_ademar \"Minha filha perguntou se eu tinha tempo de fala.\""
+            },
+            {
+              "line": 26,
+              "text": "favor_ademar \"Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado.\""
+            },
+            {
+              "line": 49,
+              "text": "favor_ademar \"Ela chegou atrasada nesse dia. No filme, espera comigo para sempre.\""
+            },
+            {
+              "line": 52,
+              "text": "favor_ademar \"Tiraram a placa para pintar o muro. Fiquei segurando. Um moço perguntou se eu era o endereço.\""
+            },
+            {
+              "line": 62,
+              "text": "favor_ademar \"A rua ficou bonita. Mais apressada do que eu lembro.\""
+            },
+            {
+              "line": 72,
+              "text": "favor_ademar \"O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "game/images/favores/artefatos/cine_foto_ademar.png",
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png"
+      ]
+    },
+    {
+      "id": "favor_nina",
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1cfcd-0999-7a01-9e50-82c38e740767\\exec-bc20305e-2452-4dfe-b731-276a8f726c41.png",
+      "sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+      "bytes": 1476143,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 901338,
+      "opaque_pixels": 638,
+      "alpha_bbox": [
+        0,
+        9,
+        1180,
+        1254
+      ],
+      "prompt": "docs/arte/avatares-favores-2026-11-13/prompt-nina.txt",
+      "prompt_sha256": "69f8207d5c63c8345e518688d546688fe390b5891c202aba8a61e9206045d90b",
+      "visual_inspected": true,
+      "runtime_qa": false,
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "dialogue_sources": [
+        {
+          "path": "game/story/favores/03_concurso_joice.rpy",
+          "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6",
+          "dialogue": [
+            {
+              "line": 30,
+              "text": "favor_nina \"Posso sentar antes de vocês me olharem com cara de pesquisa?\""
+            },
+            {
+              "line": 33,
+              "text": "favor_nina \"Aqui puxa quando levanto o braço. Parada, gosto. Sentada, fico tentando fazer a roupa parar de reclamar.\""
+            },
+            {
+              "line": 44,
+              "text": "favor_nina \"Uma vez, devagar. Depois quero tirar.\""
+            },
+            {
+              "line": 47,
+              "text": "favor_nina \"Melhor. Assim consigo apontar sem puxar minha própria roupa.\""
+            },
+            {
+              "line": 50,
+              "text": "favor_nina \"Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.\""
+            }
+          ]
+        }
+      ],
+      "generated_source_sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+      "circular_preview_sizes": [
+        96,
+        144
+      ],
+      "miniature_visual_qa": "passed; complete face and crown; recognizable costume",
+      "alpha_note": "Native alpha preserved; face sample 253/255; faint edge pixels not suitable for auto-tight crop",
+      "generation_references": [
+        "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png"
+      ]
+    }
+  ],
+  "date": "2026-11-13",
+  "tool": "image_gen built-in",
+  "status": "art_delivered_visual_QA_complete_runtime_pending_integrator",
+  "references": [
+    {
+      "original": {
+        "path": "docs/arte/mainquests-progresso-2026-11-13/referencia-identidades-lote2.png",
+        "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc"
+      },
+      "preserved": {
+        "path": "docs/arte/avatares-favores-2026-11-13/refs/referencia-identidades-lote2.png",
+        "sha256": "684db563b5480992bd9fcc5519bc4ea08940cf02ffb66a83cb07f8754d62babc"
+      }
+    },
+    {
+      "original": {
+        "path": "game/images/cgs/favor_varal_chuva.png",
+        "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b"
+      },
+      "preserved": {
+        "path": "docs/arte/avatares-favores-2026-11-13/refs/favor_varal_chuva.png",
+        "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b"
+      }
+    },
+    {
+      "original": {
+        "path": "game/images/cgs/favor_jantar.png",
+        "sha256": "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef"
+      },
+      "preserved": {
+        "path": "docs/arte/avatares-favores-2026-11-13/refs/favor_jantar.png",
+        "sha256": "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef"
+      }
+    },
+    {
+      "original": {
+        "path": "game/images/cgs/favor_feira.png",
+        "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39"
+      },
+      "preserved": {
+        "path": "docs/arte/avatares-favores-2026-11-13/refs/favor_feira.png",
+        "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39"
+      }
+    },
+    {
+      "original": {
+        "path": "game/images/favores/artefatos/cine_foto_ademar.png",
+        "sha256": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1"
+      },
+      "preserved": {
+        "path": "docs/arte/avatares-favores-2026-11-13/refs/cine_foto_ademar.png",
+        "sha256": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1"
+      }
+    }
+  ],
+  "contracts": [
+    "msg_1047d4f1db36",
+    "msg_5ca446b202ca"
+  ],
+  "sdk_executed": false,
+  "runtime_modified": false,
+  "miniature_QA": {
+    "path": "docs/arte/avatares-favores-2026-11-13/qa-miniaturas.png",
+    "sha256": "a0d2ae20f7be4a06f3be372112a89dda6e6656905604201fce10f5a21541a238"
+  },
+  "comparison_references": [
+    {
+      "path": "game/images/characters/sergio/neutral.png",
+      "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923"
+    },
+    {
+      "path": "game/images/characters/saude_npc_ivo/neutral.png",
+      "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8"
+    },
+    {
+      "path": "game/images/characters/bento/neutral.png",
+      "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e"
+    }
+  ],
+  "limits": [
+    "Runtime normal/enlarged UI QA remains integrator responsibility.",
+    "Seven existing speaking characters; no new biographies or full-body sprites.",
+    "Nina design approved before production; Ademar existing sepia photo discovered and used as identity anchor."
+  ]
+}

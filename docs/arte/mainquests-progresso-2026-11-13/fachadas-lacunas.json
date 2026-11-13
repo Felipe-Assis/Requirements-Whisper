@@ -1,0 +1,265 @@
+﻿{
+    "date":  "2026-11-13",
+    "authorization":  "msg_7112eeb7a735",
+    "status":  "16 imagens de oito famílias produzidas e inspecionadas; integração e QA no motor pendentes com integrador",
+    "tool":  "image_gen built-in",
+    "size":  [
+                 1536,
+                 1024
+             ],
+    "assets":  [
+                   {
+                       "path":  "game/images/bg/republica_exterior_manha.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-1f463582-d846-452e-adac-6cfc7dd8c712.png",
+                       "prompt":  "Create a full landscape 1536x1024 visual novel establishing background of the student REPUBLICA in residential Laranjeiras, Rio-inspired fictional city. Reference1 is EXACT building identity: narrow THREE storeys total, pale sage green weathered stucco, cream ornate trim/pediment with shell, red clay tile roof, three upper arched window bays, middle floor iron balcony with a few ordinary drying towels and plant, ground floor two windows and wooden entrance on RIGHT. Reference2 is interior of entrance: exterior wooden entrance must be compatible with its paneled double wood door and arched transom. Reference3 is rendering finish ONLY, do NOT copy its yellow two-storey building, rooftop cafe or landmark. Eye-level camera across quiet street, slight three-quarter angle showing right side, whole building roof and sidewalk visible, ample foreground for character sprites. Residential neighboring facades subtly cropped, leafy hillside glimpsed, no beach or famous landmark. Mosaic sidewalk, flowering tree to left and one parked bicycle without obstructing entrance. Bright clear MORNING with neutral blue sky, localized sunlight and soft leafy shadows; detailed plaster, wood, glass reflections and ironwork, polished illustrated architectural VN style matching reference3. No people, text, house numbers, quest items, signs or result posters. Keep modest student residence scale and all three storeys, not palatial. Door closed, continuous accessible sidewalk. No new interior scene or collage.",
+                       "references":  [
+                                          "game/images/mapa/lugares/republica.png",
+                                          "game/images/favores/bg/republica_porta.png",
+                                          "game/images/bg/casarao_exterior_manha.png"
+                                      ],
+                       "qa":  "Três pavimentos e três vãos, verde/creme, telhas, varanda e entrada direita correspondem ao sprite. Porta dupla e bandeira arqueada compatíveis com hall. Sem NPC/texto. Inspeção visual aprovada como âncora.",
+                       "entrance_source_rect":  [
+                                                    850,
+                                                    615,
+                                                    942,
+                                                    805
+                                                ],
+                       "sha256":  "41DB5E7EDC80B516C3F9362EF12D448942C1DC435F2F987154956395404DA813",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/aceleradora_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ab4b9478-2265-4bbd-93c9-9c9756e8c333.png",
+                       "prompt":  "Create a full landscape 1536x1024 polished illustrated visual novel establishing background, exterior of accelerator in Cais da Mare at NIGHT. Reference1 map sprite fixes architecture EXACTLY: one large industrial redbrick warehouse, curved grey metal barrel roof with three small raised vents, cream masonry arch trim at gable, large teal double entrance doors, high clerestory panes along side, orange/navy/cream geometric mural panels on side, dockside old crane. Reference2 interior is spatial/material context ONLY: retrofit auditorium inside warehouse with modern infrastructure; do NOT copy its audience, projector graph or daylight. Reference3 establishes detailed architectural drawing finish ONLY, do NOT copy residential facade. Eye-level from landward public forecourt, slight three-quarter angle showing entrance and long mural wall, entire barrel roof visible. Foreground is safe broad clear paving for actors; quay water and old stationary crane only far right edge/background, not across entry path. Evening/night motivated cool navy sky and water, neutral white practical doorway downlights revealing brick/teal and low amber side lamps, restrained interior light behind high windows; NO sun/ sunset beams and no global blue filter. Preserve redbrick, metal reflections, concrete wear and planter greens. Closed double doors, no people, vehicles, commercial branding, event posters, outcome claims, text or fixed quest props. No futuristic tower; modest converted industrial scale. No rain, puddles or universal wet street. Realistic lit nighttime access, reference sprite recognizable. Output single landscape background.",
+                       "references":  [
+                                          "game/images/mapa/lugares/aceleradora.png",
+                                          "game/images/bg/demo_day_auditorio.png",
+                                          "game/images/bg/casarao_exterior_manha.png"
+                                      ],
+                       "qa":  "Galpão vermelho, cobertura curva com três respiros, porta teal, mural geométrico e guindaste mantidos. Iluminação localizada, céu noturno, pátio seco livre, sem NPC nem resultado de evento. Inspeção visual aprovada como âncora.",
+                       "entrance_source_rect":  [
+                                                    292,
+                                                    440,
+                                                    604,
+                                                    738
+                                                ],
+                       "sha256":  "77DBC47EE3F00785CE332C36534A1F7BB3D86591D225700BEEFF6381C65CAA2B",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/republica_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-fb194356-9f19-41d1-8f19-e956b86bc4b6.png",
+                       "prompt":  "Edit this EXACT approved Republica exterior into night. Preserve every architectural edge, three storeys, right double wooden door, window positions, green/cream plaster, laundry, bicycle, tree, neighboring homes and hillside, camera and framing. Dark navy sky, subdued hillside silhouettes with sparse residential windows. Remove sunlight and tree sun shadows; use cool ambient sky fill plus small believable warm interior window lights and soft streetlamp illumination from off-frame left, preserving material colors and texture. Do not make every window glow or turn facade uniform orange/blue. No new lamps attached, no people/text, no changed objects. Same1536x1024 landscape geometry. Keep entrance legible and foreground usable for sprites.",
+                       "qa":  "Arquitetura e objetos preservados; luz localizada à esquerda e janelas pontuais; sem sol.",
+                       "sha256":  "175C4C75FCBF90D36024055226E1EBAB6A0F3D0116A2BD072EB1D2F280450761",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/republica_exterior_manha.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/aceleradora_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-31f91b7e-ccf2-4d70-b3d1-c30a57a159cd.png",
+                       "prompt":  "Edit EXACT reference night warehouse exterior to bright DIFFUSE DAYLIGHT compatible late morning/afternoon without golden hour. Same camera, architectural geometry, roof vents, brick wall, teal doors, mural, windows, crane, trees and paving. Pale blue sky with soft high clouds, diffuse neutral light and restrained soft shadows, no sunset orange or dramatic low sun. Turn off exterior lamps, daylight reflections in glazing, preserve visible indoor infrastructure subdued. Water daylight blue-green, texture metal/brick/plants distinct. No people, signs, text, events, new props or architecture. Single1536x1024 VN background, preserve all positions.",
+                       "qa":  "Luz difusa neutra compatível manhã/tarde; luminárias apagadas, mesma câmera e geometria.",
+                       "sha256":  "50F2F87309D98C4D15E6A634262DF5652D9AD4682ABE9D653D8872BB28F8F62F",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/aceleradora_exterior_noite.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/bandejao_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-68095595-d809-41f1-936a-3e2ef6d5883f.png",
+                       "prompt":  "Create1536x1024 full exterior VN background of university BANDEJAO. Reference1 map sprite exact identity: low two-level rectangular concrete modernist pavilion on pilotis with flat roof, small roof utility block and vents, continuous blue/white geometric mosaic band across front upper facade, side horizontal clerestory windows, sheltered ground entrance, accessible ramp to right, yellow flowering ipe tree left, bicycle rack. Reference2 approved interior: concrete beams, horizontal louver glazing and mint tiles, long communal dining hall; glimpse only subtle compatible interior, no people/food/outcome. Eye-level three-quarter from broad campus footpath, entire roof and entrance visible, green campus gardens and distant low academic blocks, no landmarks. Bright diffuse neutral daylight, soft shadows compatible late morning/afternoon, no low orange sun. Detailed architectural illustrated finish, materials/reflections, legible walkway foreground for sprites. No people, text, announcements, menu prices, quest objects or extra floors. Preserve functional modest university identity.",
+                       "references":  [
+                                          "game/images/mapa/lugares/bandejao.png",
+                                          "game/images/bg/bandejao_universitario_tarde.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: concreto, faixa azul/branca, ipê, bicicletas e interior compatível; luz diurna sem poente, entrada frontal livre.",
+                       "sha256":  "7F440E5F84586723EABFF78361D197E6B793ECB7600D04C500677CFC0801C9ED",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/bandejao_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9395f200-4a49-4488-8d65-9256aad18bf4.png",
+                       "prompt":  "Relight EXACT reference campus dining pavilion to NIGHT, same1536x1024 composition and all geometry, trees, flowers, bicycles, tiled mosaic, ramp and windows. Dark navy sky, subtle cool ambient campus light, neutral white fluorescent fixtures ALREADY under pavilion now illuminate concrete columns, mint tile and empty tables; light spill on entrance path with physically plausible falloff, some distant campus windows. No new objects/people/signs/hours, no rain. Preserve blue/white mosaic colors, yellow tree as muted yellow, concrete material; no global blue tint, no daylight shadows or low sun. Entrance remains legible; this is still the SAME empty dining location, not an event.",
+                       "qa":  "Mesma geometria e objetos; luminárias neutras existentes acesas e exterior escuro; sem pessoas.",
+                       "sha256":  "18B6A186447DA6A508533767971927875B414189D231CE7C2FF52694848F8B8E",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/bandejao_exterior_dia.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/cafe_esquina_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-84cec68e-0ea2-4eb1-bf2e-f124fdd9c2db.png",
+                       "prompt":  "Generate1536x1024 exterior establishing illustration for VN, small CAFÉ DA ESQUINA in Botafogo residential street. Reference1 exact compact corner storefront identity: cream plaster fascia, dark forest-green wood/glass storefront, green-and-cream striped awnings wrapping both sides of corner, modest flat parapet, two small round outdoor tables and bentwood chairs; no second storey invented above this compact unit. Reference2 approved interior establishes green paneled counter, brass pendants, wood furniture, pastries/cups on shelves; only subtle interior glimpse through glass, NO people (do not duplicate attendant from reference). Eye-level three-quarter across sidewalk, entrance visible near corner, large front glazing with realistic subtle reflections, broader continuous sidewalk foreground for actors, neighboring low residential buildings/trees. Neutral bright diffuse daylight suitable late morning and afternoon, no warm sunset or sunbeams. Architectural illustrated finish detailed wood/metal/glass/plaster. No name/logo/prices/menu text, no chalkboard blocking path, no quest props or specific customers. Make entrance door tall green glazed single leaf compatible with interior. Maintain small local cafe identity and striped canopy geometry.",
+                       "references":  [
+                                          "game/images/mapa/lugares/cafe_esquina.png",
+                                          "game/images/bg/cafe_esquina_tarde.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: toldo verde/creme, porta e vitrine coerentes; sem pessoas duplicadas. Luz neutra sem poente serve manhã tardia/tarde; vista Botafogo.",
+                       "sha256":  "D5B69907FE5F12594E5F4BC6887FB02A9201BE4B8ECAE0E7EE46A86791A5299C",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/cafe_esquina_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ad066d2a-4849-449c-bff3-bb9084f6656c.png",
+                       "prompt":  "Change EXACT reference cafe exterior to NIGHT preserving every architectural and object position, camera, striped awnings, tables/chairs, door, pastries/shelves/cups, plant, neighbors and distant mountain silhouette. Dark navy sky. Existing brass pendant lights inside provide localized warm pools and illuminate window display; cool ambient street fill outside keeps green wood and cream fabric identifiable. Subtle glass reflections at night, natural falloff on sidewalk; no sun shadows, no sunset, no global blue filter. Do not add people/reflected people/attendant, furniture, lamps, rain, signs/text or event. Dry paving, door closed, same1536x1024.",
+                       "qa":  "Mesma arquitetura, toldos, vitrine e mesas; pendentes acesos e céu escuro; nenhum atendente duplicado.",
+                       "sha256":  "13257D0730EC480BEF2EB6629E259703F438CE26425B9A08CADAA1EB8776309D",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/cafe_esquina_exterior_dia.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/mercado_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-d9acae42-2fec-47e1-a888-678336b78f31.png",
+                       "prompt":  "Create1536x1024 exterior establishing VN background of Botafogo covered craft market. Reference1 fixes identity: green riveted metal trusses/frame, long pitched terracotta tile roof, open entrance with rolled-up metal shutter, cream halfwalls and horizontal green louvers on sides, small striped stall awnings visible within, flower tree left, bicycle beside wall. Reference2 final interior material/space consistency only: green metal and terracotta roof, market stalls, no stage/event or people copied. Eye-level gentle three-quarter camera from street showing entire roof and front/long right side. Broad continuous sidewalk foreground, unobstructed entrance, modest neighborhood market not monumental station. A few ordinary pottery/baskets visible in fixed stalls, no contest paintings, labels/prices/names/result/quest objects. Bright DIFFUSE neutral daylight suitable morning/afternoon, soft short shadows, no sunset. Detailed illustrated architectural materials and glass/metal reflections, no people. Trees and low residential neighboring edges, no famous landmark. Preserve map roof shape and green structure.",
+                       "references":  [
+                                          "game/images/mapa/lugares/mercado.png",
+                                          "game/images/favores/bg/mercado_salao.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: pavilhão verde/telha, entrada livre e mercadorias genéricas; sem montagem do concurso. Dia neutro sem poente.",
+                       "sha256":  "5DB3855E5FEE2E731C69495A189D7E35B4BC7036DC12F879BDC2457C05C1DFF1",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/mercado_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-6f144b17-338c-4f60-bb76-11479498afd2.png",
+                       "prompt":  "Relight EXACT reference covered market exterior to NIGHT with same camera and architecture, stalls, ordinary pottery/baskets, plants, bicycle, roof and rolled-up shutter positions. Deep navy sky and dim cool exterior ambient; existing green pendants under roof illuminate interior stalls and entrance with localized neutral-warm practical pools. Preserve green metal and terracotta color identity, subtle reflected light on metal, natural falloff onto dry sidewalk; no sunlight, global blue filter or universal orange. No people, new lights/objects, event displays, posters, text, rain or changes in opening.1536x1024.",
+                       "qa":  "Mesmo pavilhão, acesso e bancas; luz por pendentes existentes, noite legível e sem evento pintado.",
+                       "sha256":  "F68D57E837144D20266D7F2D62B434D31165685F073457D56780FF12F00053FB",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/mercado_exterior_dia.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/cineclube_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-91ec146b-c997-47f6-8933-7c73f3520fce.png",
+                       "prompt":  "Create1536x1024 exterior VN establishing illustration of small Centro neighborhood CINECLUBE. Reference1 EXACT architecture: two-storey red/burgundy historic facade with cream ornate shell pediment, terracotta pitched roof, three tall arched upper windows with burgundy curtains, curved cream BLANK marquee with fine horizontal bands above entrance, two blank framed poster cases flanking entrance. Reference2 foyer consistency: burgundy walls, brass/cream fixtures, wood inner auditorium doors, glazed green entrance frame. Exterior entry must be glazed dark green framed doors with brass pulls matching outer foyer entrance, not its internal auditorium doors. Eye-level slight three-quarter camera across broad mosaic sidewalk, whole roof/pediment visible, subtle adjacent Centro historic buildings and two flowering trees sides; foreground clear for actors. Diffuse neutral DAYLIGHT, no sunset beams, no heavy warm wash. Detailed plaster, glazing and brass. Blank marquee/poster panels only, NO film/title/date/prices/text or fixed event. No people, no actors in windows, no vehicles. Preserve small cultural venue scale, not multiplex.",
+                       "references":  [
+                                          "game/images/mapa/lugares/cineclube.png",
+                                          "game/images/favores/bg/cine_foyer_tarde.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: frontão/mapa preservado, entrada verde compatível com foyer; marquise e quadros vazios; dia difuso.",
+                       "sha256":  "6D8B3C0573703804FD3171C8790AC8EB21D409BD2AF2E47ED7DAF13E81EAB06A",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/cineclube_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-468cfab4-e2d0-4b75-b38f-59e2f0c34cf9.png",
+                       "prompt":  "Relight EXACT reference cineclub exterior to NIGHT1536x1024, preserve camera, building geometry, green glazed doors, visible foyer, trees, neighbors and all blank sign panels. Dark blue night sky, existing marquee downlights and poster-case lamps produce localized warm pools and brass reflections; interior practical lights visible, cool street ambient on upper plaster. Keep burgundy/cream identity and distinct materials, no uniform orange/blue wash. Same empty marquee and empty poster cases with NO text/images/film/dates. No people/new furnishings/rain, no sunlight. Exterior street legible in shade.",
+                       "qa":  "Marquise e quadros sem texto, mesma câmera/arquitetura, downlights e foyer motivam luz; exterior noturno.",
+                       "sha256":  "22351B6EC70133B871FFF3CDD9A37F0F52C28152C29DB6D47C3CA2CA0DC10197",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/cineclube_exterior_dia.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/galeria_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-b48409a0-f90e-41b8-b47b-9ec1f3860e8e.png",
+                       "prompt":  "Create1536x1024 architectural VN exterior of Centro historic shopping/art GALERIA. Reference1 exact facade identity: two-storey cream/beige ornate shell pediment, three upper arched bays with green iron balcony rails and flowerboxes, central tall arched open green ornamental gate, two storefronts flanking gate, terracotta side roofs and long raised green framed glass skylight ridge over central arcade. Reference2 approved arcade interior supplies continuity: dark green iron floral arches, cream plaster, blue/white tile dado, shop glass, plants and tiled path. Entrance should glimpse that same central arcade, not invent modern mall. Reference1 curved skylight silhouette retained but roof structure plausible with glazed ridge. Eye-level three-quarter from broad Centro mosaic sidewalk, entire facade and roof visible, subtly framed neighboring historic buildings/tree/bicycle. Neutral bright diffuse daylight compatible morning/afternoon, gentle shadows no sunset. Detailed material/reflection finish, cream stone and green iron identity. No people/mannequins mistaken for people, no fixed quest lamp/portfolio/exhibition labels, no readable signs or event. Generic shop boxes/pottery only, entry clear and foreground space for actors.",
+                       "references":  [
+                                          "game/images/mapa/lugares/galeria.png",
+                                          "game/images/favores/bg/galeria_corredor_tarde.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: portal, cobertura verde/vidro, fachada creme e corredor compatíveis; vitrine genérica não representa luminária de quest nem catálogo concluído. Dia claro sem poente.",
+                       "sha256":  "5BBB9436DB85321A72E6356B7B962555D38FAB15553385FFC6FB93DB2DD6150C",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/galeria_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-ce943380-4380-462c-b655-a3b94d90ec92.png",
+                       "prompt":  "Relight EXACT approved gallery facade to NIGHT, same1536x1024 camera/geometry/storefront contents/gates/flowers/bicycle/skylight and neighboring buildings. Dark navy sky reflected in glass roof, existing pendant lamps inside arcade and shop windows illuminate localized areas, cool ambient fill on cream stone and green iron. Remove all sunlight patches and sun shadows including inner corridor; far street seen through arcade must also be nighttime. Subtle glass highlights, preserve materials, no global orange or blue tint. No people/text/labels/events/new objects, no rain. Shop lamps are generic merchandise only, do not emphasize one as quest prop. Maintain clear entrance.",
+                       "qa":  "Mesma geometria/portal/vitrines; cobertura reflete céu noturno e rua ao fundo escureceu; luz localizada nos interiores.",
+                       "sha256":  "F9306B29296637E108C7891E0DB2578900C8F1C52CA9648C1DBE32950C00777F",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/galeria_exterior_dia.png"
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/academia_exterior_dia.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f85aabde-b08d-46db-b90d-0a59e6589c2c.png",
+                       "prompt":  "Create1536x1024 full exterior architectural VN illustration of small neighborhood ACADEMIA in leafy residential Laranjeiras. Reference1 exact building identity FOUR storeys total: ground-floor glazed gym entrance beneath green fabric awning, THREE upper residential-looking floors each with three arched windows and ornate iron balcony, pale sage green/cream historic plaster, shell pediment, red tile roof, flower pots and modest laundry on middle balcony, tree left. Reference2 approved reception material/space: green wall/wood floor, blue pendant lamps and exercise studio; subtle glimpse through ground glazing with generic exercise equipment and neutral reception, NO people. Eye-level camera from across quiet street, slight three-quarter show right side, entire tall building roof visible, clear sidewalk foreground for actors, sparse neighboring low houses/hills no landmark. Bright diffuse neutral DAYLIGHT, soft shadows, no sunset. Preserve green/cream identity and four-storey proportions, do not confuse with three-storey Republica. No text, branding, hours, class announcements, quest objects, people or cars. Detailed material textures, realistic glass reflections and ironwork.",
+                       "references":  [
+                                          "game/images/mapa/lugares/academia.png",
+                                          "game/images/favores/bg/academia_recepcao_tarde.png"
+                                      ],
+                       "qa":  "Âncora inspecionada: quatro pavimentos, varandas, toldo e térreo verde preservados; interior remete recepção/estúdio, sem aula/participantes. Dia sem poente.",
+                       "sha256":  "4183DB02F1AADF289DAF13C477E60968B68919938CC445A6B7814196F0CEDCA3",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ]
+                   },
+                   {
+                       "path":  "game/images/bg/academia_exterior_noite.png",
+                       "native":  "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-9050d884-e006-42bb-a0d4-18ff412317c3.png",
+                       "prompt":  "Relight EXACT reference four-storey neighborhood gym exterior to NIGHT1536x1024. Strict same camera, four floors, green/cream plaster, balconies, plants/laundry, glazed ground entrance, awning, generic gym equipment and reception. Dark navy sky and dim hillside with sparse warm house windows. Existing blue pendant fixtures illuminate ground floor with neutral warm light spilling softly through glazing; only a few residential windows above lit. Cool ambient street fill, material-specific subtle reflections and natural falloff. Remove sunbeams and sunlight patterns including interior exercise studio and distant windows, no uniform blue/orange tint. No people/classes/signs/hours/text/new objects/rain. Maintain clear sidewalk and recognizable green facade.",
+                       "qa":  "Mesmos quatro pisos, toldo e equipamentos; luz localizada no térreo, janelas pontuais, sem aula/NPC e sem sol no estúdio.",
+                       "sha256":  "9DDEC3FCBC821186816AEBDEA30C470EBEB0246BAD2D309C35F67EA984A3ABAD",
+                       "dimensions":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "references":  [
+                                          "game/images/bg/academia_exterior_dia.png"
+                                      ]
+                   }
+               ],
+    "limits":  [
+                   "Retângulos são indicação visual, não hotspots implementados.",
+                   "Nenhum SDK/recorte runtime validado.",
+                   "Mapa usa sprite estilizado: perspectiva externa foi construída, não extraída de planta métrica.",
+                   "Auditorio usado apenas para material/infraestrutura; gráfico e público não reproduzidos.",
+                   "Nenhuma família existente foi substituída."
+               ]
+}

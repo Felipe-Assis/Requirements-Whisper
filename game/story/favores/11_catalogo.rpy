@@ -53,10 +53,12 @@ label favor_historia_catalogo(etapa="preparar"):
             favor_sergio "Risquei a linha antes de abrir. O telefone ainda tentou me vencer."
         else:
             favor_sergio "Guardei o recibo, troquei o estado. Na mesma viagem até a mesa."
+        $ cg_mostrar("favor_catalogo")
         "{i}Na caixa, a descrição nova diz ‘risco pequeno’. Você pergunta: pequeno quanto?{/i}"
         $ favor_historia_pessoa("sergio", "retorno_thinking")
         favor_sergio "Fui eu que escrevi com saudade da propaganda."
         $ favor_historia_pessoa("sergio", "retorno_neutral")
+        $ cg_retirar()
         menu (tipo="conversa"):
             "Usar Risco visível na tampa; ver foto":
                 $ favor_escolher("catalogo", "risco", "visivel")

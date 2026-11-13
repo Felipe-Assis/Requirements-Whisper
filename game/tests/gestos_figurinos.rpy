@@ -275,7 +275,7 @@ testsuite gestos_figurinos:
         pause 0.3
         screenshot rw_insp.cap("gestos_st_qualidade_thinking", maior)
 
-    # Malu sentada: mesmas três roupas de retorno, com o banco como âncora.
+    # Antônio sentada: mesmas três roupas de retorno, com o banco como âncora.
     testcase malu_retorno_com_banco:
         parameter estado = ["retorno_neutral", "retorno_positive", "retorno_thinking"]
         parameter maior = [False, True]
@@ -764,7 +764,7 @@ init 999 python in rw_gf:
 
 # Favores pelo mapa, como o jogador faz: o piloto joga a campanha até o epílogo e só abre o mapa onde há etapa dos favores
 # pedidos (mesma configuração de favores_campanha.matriz_campanha, sem pausa e sem salvar/carregar no meio).
-# A: Helena (mostra, prova). B: Nara, Sérgio, Malu. C: Aline e Bento.
+# A: Helena (mostra, prova). B: Nara, Sérgio, Antônio. C: Aline e Bento.
 testsuite gestos_figurinos_campanha_favores:
     enabled False
 

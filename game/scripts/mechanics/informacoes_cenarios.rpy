@@ -27,7 +27,7 @@ init python:
                     _("Arroz, feijão e legumes · consulte a equipe sobre a oferta. Devolva louça e bandejas no ponto de recolhimento."))
         if any(renpy.showing("bg " + nome) for nome in ("favor_academia_recepcao_manha", "favor_academia_recepcao_tarde", "favor_academia_recepcao_noite")):
             return (_("Passo Livre · primeira visita"),
-                    _("Terça 10h · quarta 16h · sexta 15h. Horários demonstrativos; combine com Malu antes de vir. Pedido recebido não confirma vaga."))
+                    _("Terça 10h · quarta 16h · sexta 15h. Horários demonstrativos; combine com Antônio antes de vir. Pedido recebido não confirma vaga."))
         if any(renpy.showing("bg " + nome) for nome in ("favor_galeria_balcao", "favor_galeria_balcao_noite")):
             return (_("Galeria Estação · peças únicas"),
                     _("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras."))
@@ -78,7 +78,7 @@ init python:
             quad = ((215, 330), (310, 340), (310, 415), (215, 430))
         elif renpy.showing("bg favor_academia_recepcao_manha") or renpy.showing("bg favor_academia_recepcao_tarde") or renpy.showing("bg favor_academia_recepcao_noite"):
             quad = ((398, 245), (574, 245), (574, 350), (398, 350))
-            texto = _("Terça · 10h\nQuarta · 16h\nSexta · 15h\n\nCombine com Malu.\nPedido não confirma vaga.")
+            texto = _("Terça · 10h\nQuarta · 16h\nSexta · 15h\n\nCombine com Antônio.\nPedido não confirma vaga.")
         elif renpy.showing("bg favor_galeria_balcao") or renpy.showing("bg favor_galeria_balcao_noite"):
             quad = ((310, 630), (550, 630), (590, 665), (320, 665))
             texto = _("Peças únicas\nConsulte Sérgio sobre a disponibilidade.\nReservas e reparos têm estados próprios.")

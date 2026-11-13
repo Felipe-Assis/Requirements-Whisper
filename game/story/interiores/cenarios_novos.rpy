@@ -5,7 +5,8 @@ label cenario_chegada(lugar, forcar=False):
     if cn_fachada and (forcar or cn_chave not in cenarios_fachadas_vistas):
         if not renpy.loadable(cn_fachada):
             $ renpy.error("Fachada ainda não entregue: " + cn_fachada)
-        scene expression cenario_cobrir(cn_fachada)
+        $ renpy.scene()
+        $ renpy.show("bg " + cn_fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(cn_fachada))
         $ cn_nome = __(MAPA_LUGARES[lugar]["nome"])
         window hide
         call screen cenario_endereco(lugar, cn_nome)
@@ -30,8 +31,24 @@ screen cenario_endereco(lugar, nome):
                 text _("Entrada pública pela marquise à direita. Consultórios somente com encontro autorizado.") style "nb_texto" size 26
             elif lugar == "torre_vertice":
                 text _("Café público no térreo. Elevadores e áreas de trabalho exigem autorização.") style "nb_texto" size 26
-            else:
+            elif lugar == "casarao":
                 text _("Café público no térreo. GranaGo no segundo andar, pela escada.") style "nb_texto" size 26
+            elif lugar == "republica":
+                text _("Sua casa em Laranjeiras. A cozinha é compartilhada; o quarto guarda suas coisas.") style "nb_texto" size 26
+            elif lugar == "aceleradora":
+                text _("Aceleradora Maré. Oficina e auditório recebem as atividades combinadas na agenda.") style "nb_texto" size 26
+            elif lugar == "bandejao":
+                text _("Bandejão da universidade. A entrada dá acesso ao refeitório.") style "nb_texto" size 26
+            elif lugar == "cafe_esquina":
+                text _("Café da esquina. O balcão e as mesas ficam no térreo.") style "nb_texto" size 26
+            elif lugar == "mercado":
+                text _("Mercado das Oficinas. Ateliê e salão compartilham esta entrada.") style "nb_texto" size 26
+            elif lugar == "cineclube":
+                text _("Cineclube do Centro. O foyer recebe quem chega; a sessão depende da programação.") style "nb_texto" size 26
+            elif lugar == "galeria":
+                text _("Galeria Estação. O corredor reúne a vitrine e o balcão de consulta.") style "nb_texto" size 26
+            elif lugar == "academia":
+                text _("Academia Passo Livre. A recepção orienta o acesso ao estúdio.") style "nb_texto" size 26
             textbutton _("Continuar · Enter") style "nb_botao" action Return()
     key "dismiss" action Return()
     key "K_ESCAPE" action Return()

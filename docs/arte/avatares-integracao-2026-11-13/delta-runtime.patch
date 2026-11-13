@@ -1,0 +1,46 @@
+--- game/data/favores_historias.rpy (baseline desta rodada)
++++ game/data/favores_historias.rpy (atual)
+@@ -20,14 +20,14 @@
+ define favor_malu = Character(NOME_FAVOR_MALU, color="#8DD694", image="favor_pessoa")
+ define favor_aline = Character(NOME_FAVOR_ALINE, color="#9BB8F0", image="favor_pessoa")
+ define favor_bento = Character(NOME_FAVOR_BENTO, color="#C6A0D7", image="favor_pessoa")
+-define favor_nina = Character(NOME_FAVOR_NINA, color="#D7B46A")
+-define favor_nair = Character(NOME_FAVOR_NAIR, color="#D7B46A")
+-define favor_lia = Character(NOME_FAVOR_LIA, color="#D7B46A")
+-define favor_guto = Character(NOME_FAVOR_GUTO, color="#9BB8F0")
++define favor_nina = Character(NOME_FAVOR_NINA, color="#D7B46A", image="favor_nina")
++define favor_nair = Character(NOME_FAVOR_NAIR, color="#D7B46A", image="favor_nair")
++define favor_lia = Character(NOME_FAVOR_LIA, color="#D7B46A", image="favor_lia")
++define favor_guto = Character(NOME_FAVOR_GUTO, color="#9BB8F0", image="favor_guto")
+ define favor_celina = Character(NOME_FAVOR_CELINA, color="#C6A0D7")
+-define favor_ademar = Character(NOME_FAVOR_ADEMAR, color="#D7B46A")
+-define favor_dora = Character(NOME_FAVOR_DORA, color="#9BB8F0")
+-define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7")
++define favor_ademar = Character(NOME_FAVOR_ADEMAR, color="#D7B46A", image="favor_ademar")
++define favor_dora = Character(NOME_FAVOR_DORA, color="#9BB8F0", image="favor_dora")
++define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7", image="favor_iara")
+ 
+ init -1 python:
+     # (etapa, título, primeira semana, última semana, lugar, minutos, energia)
+--- game/ui/styles/sprite_transforms.rpy (baseline desta rodada)
++++ game/ui/styles/sprite_transforms.rpy (atual)
+@@ -43,6 +43,11 @@
+     def retrato_remoto_na_fala():
+         if getattr(store, "cg_ativa", None):
+             return None
++        falante = renpy.get_say_image_tag()
++        # Pessoas sem sprite: o avatar pertence somente à fala atual, não ao fundo.
++        if falante in ("favor_dora", "favor_iara", "favor_lia", "favor_guto",
++                       "favor_nair", "favor_ademar", "favor_nina"):
++            return "images/characters/" + falante + "/portrait.png"
+         candidatos = []
+         for tag in renpy.get_showing_tags("master"):
+             if retrato_remoto not in (renpy.get_at_list(tag, layer="master") or []):
+@@ -55,7 +60,6 @@
+                     candidatos.append((tag, " ".join((tag,) + atributos)))
+         if not candidatos:
+             return None
+-        falante = renpy.get_say_image_tag()
+         return next((imagem for tag, imagem in candidatos if tag == falante), candidatos[-1][1])
+ 
+ # Pé no piso do plano médio, antes da mesa em primeiro plano.

@@ -63,6 +63,7 @@ label st_12_casa_sem3:
     "{i}Embaixo da foto, Davi responde com um emoji de lupa, e Tainá com um coração coral.{/i}"
     "Semana que vem começa a arquitetura. Talvez valha falar com alguém antes."
 
+    call presenca_elenco_conversa(3) from _presenca_startup_s3
     call screen contacts_screen
 
     play music music_home_dreamy fadein 1.0

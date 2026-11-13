@@ -35,7 +35,7 @@ class FavoresNucleoTests(unittest.TestCase):
             "im_salas_predio": lambda semana, rota=None: [],
             "im_pagar_acao": lambda op: self.pagos.append(op["valor"]),
             "im_aplicar_recompensa": lambda op: None,
-            **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento")},
+            **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento", "Celina")},
             "MAPA_LUGARES": {}, "IM_ACOES": {}, "IM_ORDEM_ACOES": [], "MAPA_ICONE_ACAO": {},
             "ROUTES": {r: {"mapa": {"pois": []}} for r in ("saude", "startup", "corporativo")},
             "renpy": SimpleNamespace(
@@ -433,13 +433,14 @@ class FavoresNucleoTests(unittest.TestCase):
             self.assertEqual(dados["lugar"], existentes.get(poi) or salas[poi]["lugar"])
 
     def test_fundos_portas_e_objetos_apontam_para_arquivos_e_salas_reais(self):
-        raiz = ROOT / "game" / "images" / "favores" / "bg"
+        declaracoes = dict(re.findall(r"^image bg (\w+)\s*=\s*(.+)$", "\n".join(
+            p.read_text(encoding="utf-8") for p in (ROOT / "game/data").rglob("*.rpy")), re.M))
         for poi, bg in self.f["FAVORES_BG"].items():
             self.assertIn(poi, self.f["FAVORES_SALAS"])
-        arquivos = {p.name for p in raiz.glob("*.png")}
-        texto = (ROOT / "game/data/favores_mundo.rpy").read_text(encoding="utf-8")
-        for nome in arquivos:
-            self.assertIn(nome, texto, "fundo sem image bg: " + nome)
+            # Reservas preservadas em disco não são consumidores ativos.
+            self.assertIn(bg, declaracoes, "fundo ativo sem image bg: " + bg)
+            for caminho in re.findall(r'"(images/[^"\n]+\.png)"', declaracoes[bg]):
+                self.assertTrue((ROOT / "game" / caminho).is_file(), caminho)
         for poi, portas in self.f["FAVORES_PORTAS"].items():
             self.assertIn(poi, self.f["FAVORES_SALAS"])
             for destino, rect, _r in portas:

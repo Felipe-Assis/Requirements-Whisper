@@ -97,7 +97,7 @@ NPCS = {
                ("entretido: sobrancelhas levantadas, sorriso de canto, olhar para o objeto", "preocupado: sobrancelhas em telhado, olhar para o telefone, boca torcida", "satisfeito: sorriso largo, olhos semicerrados, mãos no avental"),
                "bancada de reparos: mesmo avental, mangas dobradas, óculos de proteção na testa",
                "Âncora aprovada; manter corpo, barba e idade como na neutral."),
-    "malu": ("Malu", ["academia"], "instrutor da Passo Livre, homem branco (ele/dele), cabelo castanho curto, colete verde sobre camiseta creme, bermuda cinza, tênis verde-petróleo",
+    "malu": ("Antônio", ["academia"], "instrutor da Passo Livre, homem branco (ele/dele), cabelo castanho curto, colete verde sobre camiseta creme, bermuda cinza, tênis verde-petróleo",
              ("atento: sobrancelhas retas, olhar direto, cabeça levemente inclinada", "pensativo: mão no rosto soltando o ar, sobrancelhas franzidas, olhar para o mural", "rindo: boca aberta, olhos fechados em arco"),
              "retorno sentado no banco de apoio com um pote de comida e uma colher pequena (pose sentada, mesma roupa)",
              "Âncora aprovada; não alterar corpo nem cabeça."),

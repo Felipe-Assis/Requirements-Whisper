@@ -127,6 +127,7 @@ label scene_17_tarde_estudos_tecnicos:
     developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
     developer_test "Aliás, já que você está aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado ao requisito de onde veio e ao teste que cobre."
     call rast_atividade("saude_rast_acesso") from _rast_s17
+    call screen av_documento_tela(notebook_documento("sa_doc_trilha"))
     if rast_lacuna_achada("saude_rast_acesso"):
         developer_test "C3 sem teste... bem visto. Escrevo hoje: teste_recepcao_nao_abre_historico. Entra na pipeline amanhã."
     else:
