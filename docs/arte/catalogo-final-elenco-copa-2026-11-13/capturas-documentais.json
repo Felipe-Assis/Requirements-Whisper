@@ -1,0 +1,38 @@
+[
+  {
+    "original": {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/consulta_documentos.png",
+      "sha256": "60abf54a17c8e59c8942fe10c3a4feaea085c69351d58bd7f7550f32a13ab3c4",
+      "bytes": 335301
+    },
+    "preview": {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/consulta_documentos.webp",
+      "sha256": "cb3e339c69d83f071e4d6e9859b83ac26f2a6413470ec869512920a6a778f80c"
+    }
+  },
+  {
+    "original": {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_5False_maior.png",
+      "sha256": "ebe3e3230d19a88763eb82d7e74b872f578f0fffc0d4998fd7b8290910c88e0d",
+      "bytes": 735635
+    },
+    "preview": {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/formulario_rolado_5False_maior.webp",
+      "sha256": "1f2e3b9a2b5629c5e3d1254df606bae5711443fe6142e37e68530f9531b59889"
+    }
+  },
+  {
+    "preview": {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/desktop-lightbox.webp",
+      "sha256": "550271f161640f8677dea523afdd916272edbcb4f827c9d10e09d02e815073c4"
+    },
+    "kind": "documentary browser capture; not game QA"
+  },
+  {
+    "preview": {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/mobile-lightbox.webp",
+      "sha256": "cf9972fcbfb391371953e79d11e746ff541b17b62ad19e8dc951670ef535f829"
+    },
+    "kind": "documentary browser capture; not game QA"
+  }
+]

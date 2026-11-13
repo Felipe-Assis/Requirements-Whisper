@@ -210,6 +210,11 @@ screen notebook_registros():
                                 style "nb_botao"
                                 id "notebook_revisitar_bancada"
                                 action Show("sa_oficina_cadastro_tela", em_cena=False)
+                        elif documento_id == "favor_doc_copa_casos":
+                            textbutton _("Consultar site da copa"):
+                                style "nb_botao"
+                                id "notebook_consultar_copa"
+                                action Show("copa_site", etapa="consulta", em_cena=False)
                         elif documento_id == "st_doc_oficina_gastos":
                             textbutton _("Revisitar bancada"):
                                 style "nb_botao"

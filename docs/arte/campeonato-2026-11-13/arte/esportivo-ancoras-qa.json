@@ -1,0 +1,83 @@
+[
+  {
+    "file": "game/images/characters/copa_tomas/b_reserva.png",
+    "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      0,
+      26,
+      1008,
+      1506
+    ],
+    "alpha_bbox_128": [
+      247,
+      28,
+      764,
+      1501
+    ],
+    "pose": "b_reserva",
+    "clothing": "B uniform team colors",
+    "transparent_pixels": 1155456
+  },
+  {
+    "file": "game/images/characters/copa_danilo/b_diferencas.png",
+    "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      73,
+      10,
+      1004,
+      1523
+    ],
+    "alpha_bbox_128": [
+      260,
+      13,
+      795,
+      1521
+    ],
+    "pose": "b_diferencas",
+    "clothing": "B uniform team colors",
+    "transparent_pixels": 1162242
+  },
+  {
+    "file": "game/images/characters/copa_renato/b_celular.png",
+    "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      105,
+      0,
+      984,
+      1520
+    ],
+    "alpha_bbox_128": [
+      241,
+      7,
+      671,
+      1515
+    ],
+    "pose": "b_celular",
+    "clothing": "B uniform team colors",
+    "transparent_pixels": 1158688
+  }
+]

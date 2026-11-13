@@ -8,8 +8,9 @@ screen localidade_camadas_visita(sala):
         $ etapa_cartaz = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
         add DynamicDisplayable(foyer_cartaz_dinamico, etapa_cartaz)
         add celina_imagem("preparo", "conferir", foyer=True)
-    elif sala == "favor_aterro" and favor_estado("varal_chuva")["concluido"]:
-        add DynamicDisplayable(varal_exposicao_material)
+    elif sala in ("favor_aterro", "copa_mesa") and favor_estado("varal_chuva")["concluido"]:
+        # O fundo do mapa fica no topo da tela; o da cena, alinhado embaixo (ver materiais_cenas.rpy).
+        add DynamicDisplayable(varal_exposicao_material, contexto="mapa")
     elif (im_poi_bg(sala, im_semana_atual) or "").startswith("startup_coworking_"):
         $ etapa_painel = "lancamento" if im_semana_atual == 8 else "kanban" if im_semana_atual >= 6 else "metricas"
         add DynamicDisplayable(coworking_tela_dinamica, etapa_painel)
@@ -177,4 +178,29 @@ label localidades_conteudo_inspecionar(local, etapa, resultado_anterior=None):
             call screen st_produto_previa
         else:
             call screen favor_folha(lc_documento["titulo"], lc_documento["cartoes"], origem=_("Consulta do material desta cena"), imagem=lc_documento["imagem"])
+    return resultado_anterior
+
+# O painel "Outras salas" cobre a parte de baixo das fotos na tela do mapa; a série pode ser
+# examinada aqui, na folha existente, sem mudar o que está na linha.
+init python:
+    config.overlay_screens.append("varal_serie_consulta")
+
+screen varal_serie_consulta():
+    zorder 64
+    if (renpy.get_screen("im_interior") and im_local in ("favor_aterro", "copa_mesa") and im_bloco_atual in FAVORES_BLOCOS
+            and varal_periodos() and favor_estado("varal_chuva")["concluido"]):
+        if not any(renpy.get_screen(t) for t in ("say", "choice", "copa_site", "favor_folha", "inventory_screen", "notebook_registros", "game_menu")):
+            textbutton _("Examinar a série da janela"):
+                id "varal_serie_examinar"
+                style "nb_botao"
+                xpos 180 ypos 275
+                xmaximum 820
+                text_size (30 if texto_maior_ativo() else 25)
+                action Call("varal_serie_inspecionar", _return, from_current=True)
+
+label varal_serie_inspecionar(resultado_anterior=None):
+    $ renpy.dynamic("vs_dados")
+    $ vs_dados = varal_serie_dados()
+    if vs_dados:
+        call screen favor_folha(vs_dados["titulo"], vs_dados["cartoes"], origem=vs_dados["origem"], imagem=vs_dados["imagem"])
     return resultado_anterior

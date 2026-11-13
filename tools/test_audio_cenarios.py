@@ -1,7 +1,10 @@
 """Regressões dos contextos novos; usa o resolvedor real sem mixer."""
 import unittest
 from types import SimpleNamespace
-from test_audio_music_direction import rules
+try:
+    from tools.test_audio_music_direction import rules
+except ImportError:  # executado de dentro de tools/
+    from test_audio_music_direction import rules
 
 
 class ContextosTests(unittest.TestCase):

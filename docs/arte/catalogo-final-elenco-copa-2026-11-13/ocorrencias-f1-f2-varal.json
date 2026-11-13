@@ -1,0 +1,259 @@
+{
+  "executions": {
+    "game/images/favores/artefatos/varal_impressao_tarde.png": [
+      {
+        "asset_sha256": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b",
+        "source": "game/scripts/mechanics/materiais_cenas.rpy",
+        "scene": "varal_serie: mapa, retorno e cena Copa",
+        "route": "Fixtures compartilhadas; regressao Copa nas tres rotas relatada separadamente",
+        "week": "Estado preparado; nao campanha inteira",
+        "time": "11h/19h, normal/ampliada",
+        "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+          },
+          {
+            "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+            "sha256": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+          },
+          {
+            "path": "game/tests/varal_serie.rpy",
+            "sha256": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37"
+          }
+        ],
+        "test": {
+          "path": "X:/dev-tmp/requirements-whisper/varal-serie-13nov/sdk/test-2.txt",
+          "sha256": "8529418c359b7acfbf04218551d628a818abe074c0fe7ed6148dc5a27903f3de"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
+            "sha256": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-mapa-copa-noite.jpg",
+            "sha256": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-inspecao-ampliada.jpg",
+            "sha256": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+          }
+        ]
+      }
+    ],
+    "game/images/favores/artefatos/varal_impressao_manha.png": [
+      {
+        "asset_sha256": "0b935ac97daa7f2a918d267515e056905b1d7313135cf9053b0df8af96fcc4ff",
+        "source": "game/scripts/mechanics/materiais_cenas.rpy",
+        "scene": "varal_serie: mapa, retorno e cena Copa",
+        "route": "Fixtures compartilhadas; regressao Copa nas tres rotas relatada separadamente",
+        "week": "Estado preparado; nao campanha inteira",
+        "time": "11h/19h, normal/ampliada",
+        "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+          },
+          {
+            "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+            "sha256": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+          },
+          {
+            "path": "game/tests/varal_serie.rpy",
+            "sha256": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37"
+          }
+        ],
+        "test": {
+          "path": "X:/dev-tmp/requirements-whisper/varal-serie-13nov/sdk/test-2.txt",
+          "sha256": "8529418c359b7acfbf04218551d628a818abe074c0fe7ed6148dc5a27903f3de"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
+            "sha256": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-mapa-copa-noite.jpg",
+            "sha256": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-inspecao-ampliada.jpg",
+            "sha256": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+          }
+        ]
+      }
+    ],
+    "game/images/favores/artefatos/varal_impressao_noite.png": [
+      {
+        "asset_sha256": "599d8de102bd1ce4e0baaee17780a8fee3126910c6b4a16d560d52c582348cd1",
+        "source": "game/scripts/mechanics/materiais_cenas.rpy",
+        "scene": "varal_serie: mapa, retorno e cena Copa",
+        "route": "Fixtures compartilhadas; regressao Copa nas tres rotas relatada separadamente",
+        "week": "Estado preparado; nao campanha inteira",
+        "time": "11h/19h, normal/ampliada",
+        "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+          },
+          {
+            "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+            "sha256": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+          },
+          {
+            "path": "game/tests/varal_serie.rpy",
+            "sha256": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37"
+          }
+        ],
+        "test": {
+          "path": "X:/dev-tmp/requirements-whisper/varal-serie-13nov/sdk/test-2.txt",
+          "sha256": "8529418c359b7acfbf04218551d628a818abe074c0fe7ed6148dc5a27903f3de"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
+            "sha256": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-mapa-copa-noite.jpg",
+            "sha256": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-inspecao-ampliada.jpg",
+            "sha256": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+          }
+        ]
+      }
+    ],
+    "game/images/favores/bg/copa_aterro_dia.png": [
+      {
+        "asset_sha256": "5954aa0d1258a5809a328b81e62e358ac487bd51a621d8778953c34314d3f90e",
+        "source": "game/scripts/mechanics/materiais_cenas.rpy",
+        "scene": "varal_serie: mapa, retorno e cena Copa",
+        "route": "Fixtures compartilhadas; regressao Copa nas tres rotas relatada separadamente",
+        "week": "Estado preparado; nao campanha inteira",
+        "time": "11h/19h, normal/ampliada",
+        "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+          },
+          {
+            "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+            "sha256": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+          },
+          {
+            "path": "game/tests/varal_serie.rpy",
+            "sha256": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37"
+          }
+        ],
+        "test": {
+          "path": "X:/dev-tmp/requirements-whisper/varal-serie-13nov/sdk/test-2.txt",
+          "sha256": "8529418c359b7acfbf04218551d628a818abe074c0fe7ed6148dc5a27903f3de"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
+            "sha256": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-mapa-copa-noite.jpg",
+            "sha256": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-inspecao-ampliada.jpg",
+            "sha256": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+          }
+        ]
+      }
+    ],
+    "game/images/favores/bg/copa_aterro_noite.png": [
+      {
+        "asset_sha256": "b09669b5bf16374e9cb181a2a4660da75826a20cc5917026e83d9ee595f3190a",
+        "source": "game/scripts/mechanics/materiais_cenas.rpy",
+        "scene": "varal_serie: mapa, retorno e cena Copa",
+        "route": "Fixtures compartilhadas; regressao Copa nas tres rotas relatada separadamente",
+        "week": "Estado preparado; nao campanha inteira",
+        "time": "11h/19h, normal/ampliada",
+        "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
+        "sources": [
+          {
+            "path": "game/scripts/mechanics/materiais_cenas.rpy",
+            "sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+          },
+          {
+            "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+            "sha256": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e"
+          },
+          {
+            "path": "game/tests/cgs_favores_sete.rpy",
+            "sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+          },
+          {
+            "path": "game/tests/varal_serie.rpy",
+            "sha256": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37"
+          }
+        ],
+        "test": {
+          "path": "X:/dev-tmp/requirements-whisper/varal-serie-13nov/sdk/test-2.txt",
+          "sha256": "8529418c359b7acfbf04218551d628a818abe074c0fe7ed6148dc5a27903f3de"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
+            "sha256": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-mapa-copa-noite.jpg",
+            "sha256": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b"
+          },
+          {
+            "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-inspecao-ampliada.jpg",
+            "sha256": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+          }
+        ]
+      }
+    ]
+  }
+}

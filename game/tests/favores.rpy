@@ -23,7 +23,7 @@ screen rw_favores_simbolos():
         align (0.5, 0.5)
         spacing 32
         text "Inspeção dos símbolos · catálogo editorial" style "nb_titulo" xalign 0.5
-        grid 7 2:
+        grid 5 3:
             spacing 18
             for favor in FAVORES.values():
                 frame:
@@ -66,7 +66,7 @@ testsuite favores:
             del renpy._rw_favores_prefs
 
     testcase catalogo_e_aceite_idempotente:
-        assert eval len(FAVORES) == 14
+        assert eval len(FAVORES) == 15 and "copa_aterro" in FAVORES
         assert eval all(renpy.loadable(f["icone"]) for f in FAVORES.values())
         assert eval favores_lista_dados() == []
         $ rw_favor_invalido = favor_aceitar("inexistente")
@@ -81,7 +81,7 @@ testsuite favores:
         run Show("rw_favores_simbolos")
         pause until screen "rw_favores_simbolos"
         pause 0.3
-        screenshot rw_insp.cap("favores_14_simbolos")
+        screenshot rw_insp.cap("favores_15_simbolos")
         assert eval not favores_aceitos
 
     testcase aceitar_na_cena_real_com_aviso_e_fonte_maior:

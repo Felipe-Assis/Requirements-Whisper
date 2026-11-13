@@ -1,0 +1,56 @@
+{
+  "id": "dora",
+  "variant": "alternativo_neutral",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Dora, mature adult woman, freckles, brown hair with silver front streak tied low bun, silver rectangular earrings, light freckled complexion. Preserve exact face and age. Her watch ALWAYS on anatomical RIGHT wrist (image left in neutral), never left wrist. Outfit: rust colored casual button shirt sleeves rolled to forearms, dark indigo straight jeans, same brown ankle boots, same earrings and wristwatch. Gesture: arms relaxed beside hips, quietly attentive. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Only this casual alternative outfit; no original outfit pieces except stated accessories. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_varal_chuva.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-8a6adc0d-6a24-474f-b640-762fd491777c.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    0,
+    41,
+    1010,
+    1536
+  ],
+  "sha256": "486120eab20517cee5c905c4a6a8b634ffb8177fc62758a18f72e6b2b9155a55",
+  "path": "game/images/characters/favor_dora/alternativo_neutral.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/dora-alternativo_neutral-exec-8a6adc0d-6a24-474f-b640-762fd491777c.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1189720,
+    "pixels_alpha_1_to_8": 18216,
+    "pixels_alpha_240_to_255": 352362,
+    "bbox_alpha_128": [
+      318,
+      47,
+      726,
+      1502
+    ],
+    "footline_y_last_solid": 1501,
+    "axis_x_bbox": 522.0,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "alternativo",
+  "gesture": "neutral",
+  "consumer_stage": "retorno",
+  "consumer_script": "game/story/favores/07_varal.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "20645e8fc93fd11fa88717432afaf364da8dcfdf3549f39b88ac4dc7a0928f23"
+}

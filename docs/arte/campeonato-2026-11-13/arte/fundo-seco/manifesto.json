@@ -1,0 +1,24 @@
+{
+  "data": "2026-11-13",
+  "ferramenta": "image_gen builtin",
+  "assets": [
+    {
+      "arquivo": "game/images/favores/bg/copa_aterro_dia.png",
+      "sha256": "5954aa0d1258a5809a328b81e62e358ac487bd51a621d8778953c34314d3f90e",
+      "referencias": [
+        {"arquivo": "game/images/favores/bg/aterro_abrigo.png", "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92", "papel": "imagem editada"},
+        {"arquivo": "game/images/cgs/copa_aterro_revisao.png", "sha256": "30396b5a0c1b81ba3824786acf72b748fad62f12b22dffe162d021b4996b9fe3", "papel": "referência de luz e detalhes secos"}
+      ],
+      "prompt": "Use case: lighting-weather. Edit image 1, a visual novel background, to make a dry daytime version of exactly the same shelter; image 2 is a lighting and dry environmental-detail reference only. Preserve the exact camera, framing, perspective, structural geometry, columns, ceiling, two display panels, rope running between panels at the same height and position, park, trees, skyline, paths, and clear central floor space for three separately layered full-body sprites. Keep all existing decorative life. Change only rain aftermath to a dry day: remove hanging droplets, puddles, wet streaks and wet reflections, make paths dry matte, with soft natural daylight usable for both morning and afternoon, not sunset. Keep the rope bare for the separate exhibition overlay. No people, no organizers, no text, no added objects. Match the original illustrated visual novel style."
+    },
+    {
+      "arquivo": "game/images/favores/bg/copa_aterro_noite.png",
+      "sha256": "b09669b5bf16374e9cb181a2a4660da75826a20cc5917026e83d9ee595f3190a",
+      "referencias": [
+        {"arquivo": "game/images/favores/bg/aterro_abrigo_noite.png", "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb", "papel": "imagem editada"},
+        {"arquivo": "game/images/cgs/copa_aterro_revisao_noite.png", "sha256": "a294efb9dcaf58dac82ecb148c7ebdd484a87cce73586793181e0bd13a3cd449", "papel": "referência de luz e detalhes secos"}
+      ],
+      "prompt": "Use case: lighting-weather. Edit image 1, a visual novel background, to make a dry nighttime version of exactly the same shelter; image 2 is a nighttime lighting and dry environmental-detail reference only. Preserve the exact camera, framing, perspective, structural geometry, columns, ceiling, two display panels, rope running between panels at the same height and position, park, trees, skyline, paths, and clear central floor space for three separately layered full-body sprites. Keep all existing decorative life. Change only rain aftermath to dry weather: remove puddles, wet streaks and wet reflections, make paths dry matte while retaining believable warm overhead lights and nighttime atmosphere. Keep the rope bare for the separate exhibition overlay. No people, no organizers, no text, no added objects. Match the original illustrated visual novel style."
+    }
+  ]
+}

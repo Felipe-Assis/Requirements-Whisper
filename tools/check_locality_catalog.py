@@ -11,10 +11,14 @@ except ImportError:
     from catalog_occurrences import verified_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
-data = json.loads((ROOT / "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json").read_text(encoding="utf-8"))
+data = json.loads((ROOT / "docs/arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.json").read_text(encoding="utf-8"))
 assets = {a["path"]: a for a in data["assets"]}
 errors = []
 proofs = json.loads((ROOT / "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json").read_text(encoding="utf-8"))
+for path, records in json.loads((ROOT / "docs/arte/catalogo-final-elenco-copa-2026-11-13/ocorrencias-evidencias.json").read_text(encoding="utf-8")).get("executions", {}).items():
+    proofs.setdefault("executions", {}).setdefault(path, []).extend(records)
+for path, records in json.loads((ROOT / "docs/arte/catalogo-final-elenco-copa-2026-11-13/ocorrencias-f1-f2-varal.json").read_text(encoding="utf-8")).get("executions", {}).items():
+    proofs.setdefault("executions", {}).setdefault(path, []).extend(records)
 for asset in assets.values():
     file = ROOT / asset["path"]
     if not file.is_file():
@@ -49,6 +53,20 @@ if abrigo["localities"] != ["aterro"] or abrigo["archived"]:
     errors.append("Regressão: abrigo noturno não aparece na localidade Aterro")
 if len(assets) != data["counts"]["files"]:
     errors.append("Contagem de arquivos não corresponde a caminhos únicos")
+current_proofs = json.loads((ROOT / "docs/arte/catalogo-final-elenco-copa-2026-11-13/ocorrencias-evidencias.json").read_text(encoding="utf-8"))["executions"]
+if len(current_proofs) != 62:
+    errors.append("Esperados 42 corpos, 18 esportivos e duas CGs na entrega atual")
+for path in current_proofs:
+    if not assets[path]["references"]:
+        errors.append("Entrega perdeu consumidor: " + path)
+# Mudanças de fonte invalidam os checks antigos; a regressão nova sem captura
+# correspondente não autoriza trocar apenas o hash e reutilizar a prova antiga.
+for asset in assets.values():
+    if "/characters/copa_" in asset["path"] and asset["localities"] != ["aterro"]:
+        errors.append("Sprite Copa fora do Aterro: " + asset["path"])
+for path in ("game/images/bg/copa_casarao_tarde.png", "game/images/bg/copa_torre_tarde.png"):
+    if "aterro" in assets[path]["localities"]:
+        errors.append("Copa de cozinha confundida com campeonato: " + path)
 
 class Links(HTMLParser):
     def __init__(self):

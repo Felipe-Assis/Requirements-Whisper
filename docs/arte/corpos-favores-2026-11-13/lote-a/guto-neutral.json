@@ -1,0 +1,55 @@
+{
+  "id": "guto",
+  "variant": "neutral",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Guto, young adult Black man medium dark brown skin, short black twists, short neat beard and mustache, single silver hoop earring, exact approved face. Outfit: mustard yellow short-sleeve T-shirt with thin dark horizontal stripes, charcoal straight chinos, brown canvas sneakers with cream soles. Gesture: arms at sides, relaxed attentive mild smile. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_guto/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_jantar.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_ai/positive.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-33fc2aa6-4be9-420c-bc94-a627f78b3094.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    33,
+    19,
+    954,
+    1492
+  ],
+  "sha256": "87b830abc8e7de5ba36ffd8333f3d5e025a9abdc2a29bc03c049149616517f98",
+  "path": "game/images/characters/favor_guto/neutral.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/guto-neutral-exec-33fc2aa6-4be9-420c-bc94-a627f78b3094.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1149368,
+    "pixels_alpha_1_to_8": 18908,
+    "pixels_alpha_240_to_255": 393634,
+    "bbox_alpha_128": [
+      299,
+      23,
+      737,
+      1488
+    ],
+    "footline_y_last_solid": 1487,
+    "axis_x_bbox": 518.0,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "neutral",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/05_jantar.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "517388bfe253ef81ba34b088598d95f8661fcf770ef71fc5524a90cc34ca7c52"
+}

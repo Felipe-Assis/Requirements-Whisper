@@ -44,9 +44,12 @@ init python:
         if getattr(store, "cg_ativa", None):
             return None
         falante = renpy.get_say_image_tag()
-        # Pessoas sem sprite: o avatar pertence somente à fala atual, não ao fundo.
+        # Presença local ocupa o cenário; telefone mantém o retrato na moldura.
         if falante in ("favor_dora", "favor_iara", "favor_lia", "favor_guto",
                        "favor_nair", "favor_ademar", "favor_nina"):
+            if (falante in renpy.get_showing_tags("master") and
+                    retrato_remoto not in (renpy.get_at_list(falante, layer="master") or [])):
+                return None
             return "images/characters/" + falante + "/portrait.png"
         candidatos = []
         for tag in renpy.get_showing_tags("master"):

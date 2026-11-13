@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "static_only",
+  "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
+  "error_count": 0,
+  "drift_count": 0,
+  "checks": 543,
+  "limitations": [
+    "Confere declarações, referências e hashes; não demonstra execução ou acessibilidade.",
+    "Não testa save/load no motor, a resposta da API nem a experiência de jogo."
+  ],
+  "findings": []
+}

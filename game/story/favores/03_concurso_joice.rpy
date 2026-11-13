@@ -27,10 +27,14 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             $ localidades_conteudo_limpar()
             return False
         "{i}No encontro combinado, a peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] prende o cabelo e olha para a prancheta.{/i}"
+        show favor_nina neutral at favor_corpo_atelie
         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
         joice "Por favor. Essa é justamente uma das coisas."
+        hide favor_nina
         "{i}Ela senta, ajeita a barra e levanta, sem que ninguém toque na roupa que está vestindo.{/i}"
+        show favor_nina explicando at favor_corpo_atelie
         favor_nina "Aqui puxa quando levanto o braço. Parada, gosto. Sentada, fico tentando fazer a roupa parar de reclamar."
+        show favor_nina neutral at favor_corpo_atelie
         call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))
         if _return is False:
             hide joice
@@ -41,12 +45,15 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Pedir uma repetição confortável e encerrar":
                     $ favor_escolher("concurso_joice", "observacao", "repetir")
+                    show favor_nina reacao at favor_corpo_atelie
                     favor_nina "Uma vez, devagar. Depois quero tirar."
                 "Parar e guardar o relato":
                     $ favor_escolher("concurso_joice", "observacao", "relato")
+                    show favor_nina reacao at favor_corpo_atelie
                     favor_nina "Melhor. Assim consigo apontar sem puxar minha própria roupa."
         else:
             $ favor_escolher("concurso_joice", "observacao", _return)
+            show favor_nina reacao at favor_corpo_atelie
             favor_nina "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome."
         "{i}Você entrega as anotações a [NOME_JOICE]. Ela marca a linha, sem cortar o tecido ainda.{/i}"
         joice "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel."
@@ -108,9 +115,15 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         call favor_historia_presente("concurso_joice", "amostra_tecido", _("Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela."))
         call favor_historia_acesso("concurso_joice", _("Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8."))
     elif etapa == "continuidade":
+        show favor_nina alternativo_neutral at favor_corpo_atelie
+        favor_nina "Hoje vim só olhar o retalho."
         joice "Olha como a dobra muda quando prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
+        show favor_nina alternativo_explicando at favor_corpo_atelie
+        favor_nina "Dá para comparar as dobras sem vestir de novo."
         $ localidades_conteudo_mostrar("atelie", "continuidade")
+        show favor_nina alternativo_reacao at favor_corpo_atelie
+        favor_nina "Assim eu acompanho sem virar prova outra vez."
         joice "Foi bom terminar uma sequência dos estudos. Não virou uma coleção inteira de repente."
         $ favor_retornar("concurso_joice", "continuidade")
     hide joice

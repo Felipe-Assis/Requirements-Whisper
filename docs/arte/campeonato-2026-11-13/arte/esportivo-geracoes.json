@@ -1,0 +1,35 @@
+[
+  {
+    "tag": "copa_tomas",
+    "name": "b_reserva",
+    "prompt": "Edit THIS exact Tom\u00e1s character anchor into the approved sports-team OUTFIT B, preserving his IDENTICAL face, white Brazilian age28, copper short wavy hair, freckles, broad solid body build and clean warm canonical cel-shaded finish. Change clothes ONLY: yellow short-sleeve football team jersey with green collar and green sleeve trim, green soccer shorts with small yellow trim, white knee sports socks with green bands, gray/green low turf football trainers for amateur practice. Inspired by Brazil team colors, NO badge, logo, sponsor, text or number. Do NOT change nationality/profession or put trophy/ball. Keep same two cream old/new reservation sheets held side-by-side at upper chest, same friendly restrained conversational expression, no readable text. Full body, shoes/feet entirely visible, natural compact 6.5-head adult proportions and wide shoulders; no long legs. EXACT 1024x1536 canvas, center x512, head top around30, soles around1510, clear margins. Genuine alpha transparency, no floor, no cast shadow, no smoke/halo, no scenery, no other people. One sprite only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_tomas/b_reserva.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "b_diferencas",
+    "prompt": "Edit THIS exact Danilo anchor into approved sports-team OUTFIT B, preserving IDENTICAL Black Brazilian identity age25, dark brown skin, tight short black curls low fade, long narrow face and slim compact build. Keep approved clean simple canonical cel finish, no grain or realistic gradients. Change clothing ONLY: short sleeve football team jersey broad HORIZONTAL alternating RED and BLACK stripes, solid black sports shorts with discreet red side piping, black knee football socks with thin red band, red/black low turf football trainers, SAME dark canvas crossbody messenger bag. Inspired by Flamengo colors, NO club badge, logo, sponsor, text, numbers. Do not give trophy or change fictional team. Keep left hand holding two cream version pages at upper chest, right index pointing difference between pages, animated conversational expression. No readable words. Whole full body and complete shoes, human compact ~6.5-head adult proportions, not lanky elongated fashion drawing. Maintain 1024x1536 transparent canvas, center x512, hair top around25, sole baseline around1510. Genuine alpha background outside precise silhouette and objects; no floor, cast shadow, glow, smoke, scenery, extra people. ONE sprite only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_danilo/b_diferencas.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "b_celular",
+    "prompt": "Edit THIS Renato anchor for the approved visual revision. He remains Renato Nakamura age31, BRAZILIAN man of Japanese ancestry, museum educator and talkative humorous amateur goalkeeper, warm light skin, rounded adult face, medium straight black hair gathered in a small low tie, same oval eyeglasses. His approved face needs a subtle redrawing to better communicate his Japanese ancestry within this game's clean anime-influenced illustrated style: natural horizontally almond-shaped dark brown eyes with a restrained upper-lid fold, straighter dark brows, slightly broader softly rounded cheek structure and subtle flatter bridge beneath glasses, natural small soft nose tip. Keep nuanced, warm and specific adult face, NOT caricature, no exaggerated eye slant or tiny slit eyes. Friendly lively open conversational smile, looking toward viewer. Keep age31, not a teenager, preserve medium straight black hair/low tie and oval glasses. No costume stereotype.\nOutfit B change EXACTLY to blue short-sleeve football team jersey with white collar and white sleeve trim and SMALL red side accent; white football shorts with thin blue side piping; dark navy knee football socks with red/white narrow band; charcoal/blue low turf football trainers. Inspired by Japan colors, NO flag, crest, text, sponsor, logo or numbers. No gloves needed, no ball, no uniform of a profession. Keep pose: smartphone in left hand at upper chest, right index checking screen, screen neutral abstract blocks no words.\nMaintain body's ordinary compact build, SAME natural approximately6.5-head proportions and clean warm cel shading from anchor, simplify cloth texture, defined ink outlines. Full entire body, complete shoes, 1024x1536 transparent canvas, center x512 hair top around25 soles around1510. Genuine alpha=0 outside silhouette; no floor, shadow, glow, scenery, extra characters, no sheet. ONE revised anchor only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_renato/b_celular.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  }
+]

@@ -1,6 +1,7 @@
 # O catálogo identifica os roteiros; só um aceite em cena o revela na partida.
 init -2 python:
     FAVORES = {
+        "copa_aterro": {"titulo": _("A tabela também joga"), "icone": "gui/favores/copa_aterro.svg", "alt": _("Calendário com dois horários deslocados"), "resumo": _("Revisar inscrições, horários e avisos da copa com Tomás, Danilo e Renato.")},
         "mostra": {"titulo": _("Mostra dos três minutos"), "icone": "gui/favores/mostra.svg", "alt": _("Três cartões sobrepostos"), "resumo": _("Preparar uma pequena apresentação com espaço para uma dúvida.")},
         "prova": {"titulo": _("Prova de consulta"), "icone": "gui/favores/prova.svg", "alt": _("Folha dobrada com anotações a lápis"), "resumo": _("Estudar junto e participar da avaliação com consulta.")},
         "concurso_joice": {"titulo": _("Bonita quando se move"), "icone": "gui/favores/concurso_joice.svg", "alt": _("Carretel coral com uma ponta de linha solta"), "resumo": _("Ajudar Joice a anotar os movimentos que ela quer observar na peça.")},

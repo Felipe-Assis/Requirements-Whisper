@@ -1,0 +1,931 @@
+{
+  "task": "task_7a4b2f222320",
+  "tool": "image_gen built-in",
+  "date": "2026-11-13",
+  "contract": "docs/arte/corpos-favores-2026-11-13/contrato-cenas.md",
+  "integrator": "ctx_5f219fcc57c2",
+  "assets": [
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_explicando.png",
+      "sha256": "48fad04c0e79fa341ac4d435ae2ebf19317bbce87b29abd7cfb79b4ffe5006cc",
+      "bytes": 1357430,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        23,
+        16,
+        1006,
+        1520
+      ],
+      "alpha_bbox_gt8": [
+        262,
+        19,
+        858,
+        1518
+      ],
+      "foot_baseline_exclusive_gt8": 1518,
+      "transparent_pixels": 1156665,
+      "low_alpha_pixels_1_to_8": 14915,
+      "person": "favor_ademar",
+      "outfit": "alternativo",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-90fca65b-6666-4234-9ff0-deb571af8bb4.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_neutral.png",
+      "sha256": "a1acb21549fef55c384b2baba247909dfc4054df5f864b9daba39e2594ef79ef",
+      "bytes": 1473530,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        41,
+        17,
+        1008,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        282,
+        19,
+        736,
+        1517
+      ],
+      "foot_baseline_exclusive_gt8": 1517,
+      "transparent_pixels": 1130521,
+      "low_alpha_pixels_1_to_8": 20293,
+      "person": "favor_ademar",
+      "outfit": "alternativo",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-ee3e58d0-4544-46d5-af78-a562029356b9.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_reacao.png",
+      "sha256": "f9b80636990430c160d73a7bc770163169847c764b82a721a75e6df073799cd8",
+      "bytes": 1428995,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        49,
+        17,
+        980,
+        1521
+      ],
+      "alpha_bbox_gt8": [
+        277,
+        24,
+        732,
+        1517
+      ],
+      "foot_baseline_exclusive_gt8": 1517,
+      "transparent_pixels": 1161027,
+      "low_alpha_pixels_1_to_8": 15898,
+      "person": "favor_ademar",
+      "outfit": "alternativo",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-9d479106-7b9c-424c-add8-691014a4c533.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/explicando.png",
+      "sha256": "bdcbaddc19ff0274e5c9167d04741fc0e21e2c7eec44f2c839e36bca16805bc9",
+      "bytes": 1522165,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        16,
+        1004,
+        1522
+      ],
+      "alpha_bbox_gt8": [
+        239,
+        18,
+        957,
+        1518
+      ],
+      "foot_baseline_exclusive_gt8": 1518,
+      "transparent_pixels": 1136711,
+      "low_alpha_pixels_1_to_8": 16144,
+      "person": "favor_ademar",
+      "outfit": "base",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-21bc0723-011c-4c56-ab36-5c311279d434.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/neutral.png",
+      "sha256": "2f2b0329b0df7986150c6833eed5fd39d82581b8e738546f761ec963297ca415",
+      "bytes": 1473870,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        33,
+        17,
+        1004,
+        1522
+      ],
+      "alpha_bbox_gt8": [
+        283,
+        20,
+        735,
+        1516
+      ],
+      "foot_baseline_exclusive_gt8": 1516,
+      "transparent_pixels": 1134404,
+      "low_alpha_pixels_1_to_8": 17077,
+      "person": "favor_ademar",
+      "outfit": "base",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-262553f6-4b49-45cd-8058-602f6e7c3fb1.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/portrait.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/reacao.png",
+      "sha256": "d18c045185006f5527fe8a37f50fe5d18285208888194f018710ebe52c245d76",
+      "bytes": 1452159,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        49,
+        15,
+        1004,
+        1519
+      ],
+      "alpha_bbox_gt8": [
+        242,
+        18,
+        745,
+        1516
+      ],
+      "foot_baseline_exclusive_gt8": 1516,
+      "transparent_pixels": 1149825,
+      "low_alpha_pixels_1_to_8": 16217,
+      "person": "favor_ademar",
+      "outfit": "base",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-22e8174d-33ab-4a70-896a-2668d014841b.png",
+      "references_primary": [
+        "game/images/characters/favor_ademar/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_explicando.png",
+      "sha256": "abaca6a4b770b36177754a3bc4fd16f12781bc254daebe43472278edbfed9beb",
+      "bytes": 1604691,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        18,
+        986,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        243,
+        20,
+        966,
+        1526
+      ],
+      "foot_baseline_exclusive_gt8": 1526,
+      "transparent_pixels": 1048259,
+      "low_alpha_pixels_1_to_8": 18720,
+      "person": "favor_nair",
+      "outfit": "alternativo",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-fa826e1e-186c-4d8f-964e-bdcc35c3bbd0.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_neutral.png",
+      "sha256": "7369ae1fe3c46fa56a7f994383009b922af82c67f62e5fccd6d6c445d1c74b84",
+      "bytes": 1603458,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        120,
+        20,
+        992,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        241,
+        22,
+        768,
+        1526
+      ],
+      "foot_baseline_exclusive_gt8": 1526,
+      "transparent_pixels": 1045882,
+      "low_alpha_pixels_1_to_8": 13533,
+      "person": "favor_nair",
+      "outfit": "alternativo",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-933ca4cb-91ac-4111-9287-9e82742b9ab5.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_reacao.png",
+      "sha256": "4379a2f5e85a972783e9baba1ef3b3ff812e56921a512c7ed6a933d6f74cc054",
+      "bytes": 1541941,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        17,
+        1010,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        240,
+        21,
+        760,
+        1526
+      ],
+      "foot_baseline_exclusive_gt8": 1526,
+      "transparent_pixels": 1062293,
+      "low_alpha_pixels_1_to_8": 14310,
+      "person": "favor_nair",
+      "outfit": "alternativo",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-b4c958e5-e598-4312-9386-3461fdb78141.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/explicando.png",
+      "sha256": "d3a1f3b7d7510bf8d0ec1a95fb4f387241c73cdb04827b5b0830d20fc1c31017",
+      "bytes": 1661022,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        41,
+        19,
+        996,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        242,
+        21,
+        994,
+        1525
+      ],
+      "foot_baseline_exclusive_gt8": 1525,
+      "transparent_pixels": 1041836,
+      "low_alpha_pixels_1_to_8": 12803,
+      "person": "favor_nair",
+      "outfit": "base",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-7accd048-c34c-4843-be08-ec5de70cfedc.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/neutral.png",
+      "sha256": "5f36091860de678ed49e1c6998fb9ae94b4619aadb9b3f7a16a70e3cbdf87171",
+      "bytes": 1662904,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        97,
+        20,
+        962,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        242,
+        22,
+        767,
+        1525
+      ],
+      "foot_baseline_exclusive_gt8": 1525,
+      "transparent_pixels": 1049491,
+      "low_alpha_pixels_1_to_8": 9732,
+      "person": "favor_nair",
+      "outfit": "base",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-20daaacb-549d-4542-b7b0-0ef218f4643f.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/portrait.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nair/reacao.png",
+      "sha256": "123adbe69077ecb89787ab114c0f16ac6f25972a6e66d8d5d6d545a0a25c09fc",
+      "bytes": 1669985,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        19,
+        996,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        249,
+        22,
+        829,
+        1525
+      ],
+      "foot_baseline_exclusive_gt8": 1525,
+      "transparent_pixels": 1044980,
+      "low_alpha_pixels_1_to_8": 15667,
+      "person": "favor_nair",
+      "outfit": "base",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-a71d1f55-6fad-4f6f-b388-ea88eb1d7154.png",
+      "references_primary": [
+        "game/images/characters/favor_nair/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "sha256": "3f5887ab48032ef074180091b144fe5ff58ddc1d641b8b12a333e7fbe6a1fdf6",
+      "bytes": 1240383,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        69,
+        16,
+        1004,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        330,
+        19,
+        697,
+        1523
+      ],
+      "foot_baseline_exclusive_gt8": 1523,
+      "transparent_pixels": 1211962,
+      "low_alpha_pixels_1_to_8": 11303,
+      "person": "favor_nina",
+      "outfit": "alternativo",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-2fde8d1a-a654-4941-b944-cb6f592ab9a3.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "sha256": "65c62cb56061150e681bf0bf831326120cde164f709a3f38d1b16a409da7615a",
+      "bytes": 1372973,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        18,
+        996,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        309,
+        20,
+        714,
+        1523
+      ],
+      "foot_baseline_exclusive_gt8": 1523,
+      "transparent_pixels": 1181476,
+      "low_alpha_pixels_1_to_8": 17057,
+      "person": "favor_nina",
+      "outfit": "alternativo",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-d24dcf26-5a3f-4ecd-bc97-b2f9e1550f55.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "sha256": "6f8153a074e38a101453f13e61ddeb4a18ceda14201642dcb776056a409f39e9",
+      "bytes": 1319053,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        49,
+        16,
+        1004,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        323,
+        20,
+        752,
+        1523
+      ],
+      "foot_baseline_exclusive_gt8": 1523,
+      "transparent_pixels": 1194405,
+      "low_alpha_pixels_1_to_8": 17684,
+      "person": "favor_nina",
+      "outfit": "alternativo",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-d0da87f2-dc5b-4d91-a4e2-8af13714202f.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/alternativo_neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/explicando.png",
+      "sha256": "10b140ab5db74e61d58b05c0a0cca1367e58e530546ed038660f734988a78508",
+      "bytes": 1505152,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        33,
+        14,
+        994,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        327,
+        17,
+        858,
+        1523
+      ],
+      "foot_baseline_exclusive_gt8": 1523,
+      "transparent_pixels": 1176772,
+      "low_alpha_pixels_1_to_8": 21404,
+      "person": "favor_nina",
+      "outfit": "base",
+      "gesture": "explicando",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-272c7ceb-2a5e-4a58-89b5-f972f0d4aeb5.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/neutral.png",
+      "sha256": "b26b64abf5db2d89e2b622233f7a8895b54c0efd936ae59d4759d3deefdbf7cf",
+      "bytes": 1492262,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        0,
+        18,
+        1005,
+        1526
+      ],
+      "alpha_bbox_gt8": [
+        309,
+        20,
+        715,
+        1523
+      ],
+      "foot_baseline_exclusive_gt8": 1523,
+      "transparent_pixels": 1178879,
+      "low_alpha_pixels_1_to_8": 18322,
+      "person": "favor_nina",
+      "outfit": "base",
+      "gesture": "neutral",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-6285c755-bd94-4867-9ff3-46deadac9e3b.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/portrait.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    },
+    {
+      "path": "game/images/characters/favor_nina/reacao.png",
+      "sha256": "ca93ea96029770ea6024861564336217a07a1f3b1c2b44d401b4e26d35826d72",
+      "bytes": 1406097,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox_raw": [
+        49,
+        16,
+        1002,
+        1536
+      ],
+      "alpha_bbox_gt8": [
+        315,
+        18,
+        696,
+        1524
+      ],
+      "foot_baseline_exclusive_gt8": 1524,
+      "transparent_pixels": 1193815,
+      "low_alpha_pixels_1_to_8": 12785,
+      "person": "favor_nina",
+      "outfit": "base",
+      "gesture": "reacao",
+      "source_archive": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-81382834-b295-4261-8968-8ac0f82a1bf5.png",
+      "references_primary": [
+        "game/images/characters/favor_nina/neutral.png"
+      ],
+      "visual_review": "Inspecionada individualmente: identidade, figurino, corpo completo, pes, maos, gesto e ausencia de texto/props dependentes de escolhas.",
+      "runtime_review": "Nao executado; integrador valida encaixe e consumidores."
+    }
+  ],
+  "references": [
+    {
+      "path": "game/images/characters/favor_nair/portrait.png",
+      "sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+      "view_image_inspected": true,
+      "matches_git_HEAD": true
+    },
+    {
+      "path": "game/images/characters/favor_ademar/portrait.png",
+      "sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+      "view_image_inspected": true,
+      "matches_git_HEAD": true
+    },
+    {
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+      "view_image_inspected": true,
+      "matches_git_HEAD": true
+    },
+    {
+      "path": "game/images/cgs/favor_feira.png",
+      "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+      "view_image_inspected": true
+    },
+    {
+      "path": "docs/arte/avatares-favores-2026-11-13/refs/cine_foto_ademar.png",
+      "sha256": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/developer_requirements/neutral.png",
+      "sha256": "70b239b9d3a779ef5c5d2f4354eac14c24f5c7829e4a11a2dd1198c67cd3348f",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/developer_test/confident.png",
+      "sha256": "fad790a2cc87900d0ad6f32656ecf4124ba763793030fdeb98eb50f34f95da09",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/developer_ai/positive.png",
+      "sha256": "650e695c97362768d54152d03233346c7523c3bb139b8b399c71d86ac3defa9e",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/developer_quality/positive.png",
+      "sha256": "a8dca212b4c14a210b361fbeaf9d13a333421c4ecfbf4e5da3a8b9f1a520f3b4",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/st_mentora/neutral.png",
+      "sha256": "65c7ca030833b76d875bd2cb8c5d126ec8e948b0f4de54ec8f14c38190c9a7a9",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+      "view_image_inspected": true
+    },
+    {
+      "path": "game/images/characters/joice/campus_neutral.png",
+      "sha256": "c7b1aeb5ce9906a46090ac85eb34fcf2541e5f4bd00f53d743a2beea315fb8cb",
+      "view_image_inspected": true
+    }
+  ],
+  "sources": [
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-90fca65b-6666-4234-9ff0-deb571af8bb4.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-90fca65b-6666-4234-9ff0-deb571af8bb4.png",
+      "sha256": "48fad04c0e79fa341ac4d435ae2ebf19317bbce87b29abd7cfb79b4ffe5006cc",
+      "final_path": "game/images/characters/favor_ademar/alternativo_explicando.png",
+      "prompt": "Create explaining gesture variant of this EXACT Ademar alternate outfit fullbody sprite: cream short sleeve shirt charcoal trousers belt brown shoes unchanged, exact older face gray hair mustache unchanged. Both forearms raised naturally at waist level, one hand open toward listener and the other lightly pointing to his own chest while recalling his part in a conversation; calm speaking smile. Same natural body proportions and framing, head and soles remain same positions on1024x1536. No prop or staff accessory. Fullbody true transparent alpha isolated silhouette, no shadow glow floor or background. Same clean drawn linework and restrained celshading.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-ee3e58d0-4544-46d5-af78-a562029356b9.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-ee3e58d0-4544-46d5-af78-a562029356b9.png",
+      "sha256": "a1acb21549fef55c384b2baba247909dfc4054df5f864b9daba39e2594ef79ef",
+      "final_path": "game/images/characters/favor_ademar/alternativo_neutral.png",
+      "prompt": "Change ONLY outfit of Ademar neutral fullbody sprite to a second everyday outfit for attending cineclub: plain warm cream short-sleeved collared button shirt, open top button and small chest pocket, tucked in the SAME charcoal trousers brown belt and brown shoes. No stripes/logos/uniform/badge. Preserve identical older face gray hair mustache skin tone, body proportions, neutral arms low pose, scale and feet alignment on same 1024x1536 canvas. Same restrained illustrated linework shading. Entire body and feet visible. True alpha transparent background, no scene shadow glow or objects.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-9d479106-7b9c-424c-add8-691014a4c533.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-9d479106-7b9c-424c-add8-691014a4c533.png",
+      "sha256": "f9b80636990430c160d73a7bc770163169847c764b82a721a75e6df073799cd8",
+      "final_path": "game/images/characters/favor_ademar/alternativo_reacao.png",
+      "prompt": "Edit this exact Ademar alternate neutral fullbody sprite into reaction: one hand raised near chest palm outward in friendly modest refusal of fame, other hand in trouser pocket, small amused smile and one eyebrow slightly raised. Preserve SAME mature face grayhair graymustache brown skin cream short-sleeve shirt charcoal trousers belt brownshoes. Exact body scale framing head and feet positions on1024x1536. No prop badge uniform or scenery. Fullbody isolated true transparent alpha outside silhouette, no floor shadow glow. Clean restrained illustrated linework matching reference.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-21bc0723-011c-4c56-ab36-5c311279d434.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-21bc0723-011c-4c56-ab36-5c311279d434.png",
+      "sha256": "bdcbaddc19ff0274e5c9167d04741fc0e21e2c7eec44f2c839e36bca16805bc9",
+      "final_path": "game/images/characters/favor_ademar/explicando.png",
+      "prompt": "Edit this Ademar fullbody sprite into explaining pose. Preserve exact mature face identity gray hair mustache, petrol rolled-sleeve shirt dark trousers brown belt shoes, body proportions scale and head/feet positions on same 1024x1536 canvas. One forearm raised outward with palm open upward as he asks to know the conversation format in advance; other hand loosely near belt. Mild thoughtful speaking expression, eyebrows slightly engaged. No badge, no clipboard, no ticket, he is participant not staff. Single fullbody isolated sprite true alpha transparency, no background glow floor shadow. Match drawn restrained style.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-262553f6-4b49-45cd-8058-602f6e7c3fb1.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-262553f6-4b49-45cd-8058-602f6e7c3fb1.png",
+      "sha256": "2f2b0329b0df7986150c6833eed5fd39d82581b8e738546f761ec963297ca415",
+      "final_path": "game/images/characters/favor_ademar/neutral.png",
+      "prompt": "Create ONE fullbody transparent game sprite of Ademar. Identity reference1 portrait MUST match: mature older Brazilian man warm tan brown skin, receding short wavy gray hair, thick gray brows, brown eyes, gray mustache, subtle chin stubble not full beard, lined face and gentle smile. Ref2 historic photo supports identity only; no sign pole/sepia. Ref3 Otavio supports clean hand-drawn VN linework, restrained cel shading and adult proportions only: do NOT copy his baldness, beard or glasses. Ademar wears dark petrol teal collared button shirt chest pocket pale cream buttons, sleeves rolled to forearms, tucked into charcoal straight trousers with plain brown belt and brown casual closed shoes. Ordinary cinema participant, no employee uniform, badge, props. Neutral relaxed arms by sides, gentle closed smile, slight threequarter facing viewer. Natural adult 7.5head proportions, no giant head, no photorealistic skin texture. Entire head and both feet visible, centered on 1024x1536 portrait canvas with safe margins head y50 feet y1490. TRUE alpha transparency outside silhouette, no scenery floor shadow glow text. One man one pose.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-22e8174d-33ab-4a70-896a-2668d014841b.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-22e8174d-33ab-4a70-896a-2668d014841b.png",
+      "sha256": "d18c045185006f5527fe8a37f50fe5d18285208888194f018710ebe52c245d76",
+      "final_path": "game/images/characters/favor_ademar/reacao.png",
+      "prompt": "Edit same Ademar sprite into a good-humored reaction to not having to rehearse a speech: one hand touches back of neck in mild sheepish amusement, other arm relaxed with hand loosely at trouser pocket, warm small smile and gently lifted brow. Preserve exact mature man identity hair mustache face, petrol rolled-sleeve shirt charcoal trousers brown belt shoes, proportions scale head height and feet positions. Same 1024x1536 fullbody framing, both shoes completely visible. Drawn restrained celshading. Transparent alpha cutout only, no props floor background shadow glow. Single pose.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-fa826e1e-186c-4d8f-964e-bdcc35c3bbd0.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-fa826e1e-186c-4d8f-964e-bdcc35c3bbd0.png",
+      "sha256": "abaca6a4b770b36177754a3bc4fd16f12781bc254daebe43472278edbfed9beb",
+      "final_path": "game/images/characters/favor_nair/alternativo_explicando.png",
+      "prompt": "Make an explaining pose variant of this exact fullbody Nair sprite. Same elderly face silver curls earrings olive blouse cream skirt sandals, body scale and exact head/feet positions on 1024x1536 canvas. Both hands now at waist/chest level with open palms facing up as she discusses a visitor's experience, one hand farther outward, friendly speaking expression. Strongly distinct arm silhouette from neutral, anatomically natural hands. No object implying gift/loan completion. Fullbody isolated clean alpha transparency outside silhouette, no floor glow shadow text scenery. Match restrained hand-drawn style.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-933ca4cb-91ac-4111-9287-9e82742b9ab5.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-933ca4cb-91ac-4111-9287-9e82742b9ab5.png",
+      "sha256": "7369ae1fe3c46fa56a7f994383009b922af82c67f62e5fccd6d6c445d1c74b84",
+      "final_path": "game/images/characters/favor_nair/alternativo_neutral.png",
+      "prompt": "Edit ONLY clothing of this Nair fullbody neutral sprite to her second civilian outfit: muted sage olive short sleeve plain blouse with modest rounded neckline, softly tailored loose fit, tucked into warm cream A-line midcalf skirt. Same brown flat leather sandals and same amber earrings. Preserve EXACT elderly Black woman face, silver curls, mature body proportions, neutral arms down pose, scale, head and feet positions, 1024x1536 canvas. This is same woman on a later fair visit, not younger or different skin. Restrained drawn linework and shading. True transparent alpha outside silhouette, no floor/shadow/glow/background/props/text.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-b4c958e5-e598-4312-9386-3461fdb78141.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-b4c958e5-e598-4312-9386-3461fdb78141.png",
+      "sha256": "4379a2f5e85a972783e9baba1ef3b3ff812e56921a512c7ed6a933d6f74cc054",
+      "final_path": "game/images/characters/favor_nair/alternativo_reacao.png",
+      "prompt": "Edit this exact Nair fullbody neutral sprite into farewell reaction. Preserve identical elderly face silver curls amber earrings olive blouse cream midcalf skirt brown sandals, mature body scale and feet position on 1024x1536 canvas. One hand raised near shoulder in a small relaxed goodbye wave, other hand resting across lower abdomen; affectionate modest smile, relaxed brows. Clearly different pose from neutral and two-palms-up explanation. No items. True transparent alpha background, no glow, no shadow, no scenery. Entire body with feet visible. Same restrained illustrated rendering.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-7accd048-c34c-4843-be08-ec5de70cfedc.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-7accd048-c34c-4843-be08-ec5de70cfedc.png",
+      "sha256": "d3a1f3b7d7510bf8d0ec1a95fb4f387241c73cdb04827b5b0830d20fc1c31017",
+      "final_path": "game/images/characters/favor_nair/explicando.png",
+      "prompt": "Edit the reference fullbody sprite into Nair's explaining gesture. Preserve SAME woman identity, age, face, hair, earrings, terracotta dress, sandals, body proportions, exact 1024x1536 canvas, scale and feet baseline. Change arms clearly: one arm extends outward at elbow height with open upward palm inviting someone to browse the fair, other hand rests gently near waist; warm speaking smile. Keep head height and body position unchanged. Whole body including sandals visible. Single clean isolated game sprite on true transparent alpha; all outside silhouette fully transparent, no glow, shadow, backdrop, furniture, props or text. Restrained illustrated linework/cel shading exactly like reference.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-a71d1f55-6fad-4f6f-b388-ea88eb1d7154.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-a71d1f55-6fad-4f6f-b388-ea88eb1d7154.png",
+      "sha256": "123adbe69077ecb89787ab114c0f16ac6f25972a6e66d8d5d6d545a0a25c09fc",
+      "final_path": "game/images/characters/favor_nair/reacao.png",
+      "prompt": "Edit Nair reference into reaction sprite, SAME exact face age hair amber earrings terracotta dress sandals anatomy scale framing and foot positions on 1024x1536 transparent canvas. Change both arms clearly: her right hand laid over upper chest in warm acknowledgment, left hand raised a little palm outward gently accepting someone's decision, kind thoughtful closed smile and slightly raised brow. Not an excited surprise. No props. Preserve fullbody and visible feet. True transparent alpha cutout with no background, no ground shadow, no halo. Clean restrained illustrated style matching reference.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-2fde8d1a-a654-4941-b944-cb6f592ab9a3.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-2fde8d1a-a654-4941-b944-cb6f592ab9a3.png",
+      "sha256": "3f5887ab48032ef074180091b144fe5ff58ddc1d641b8b12a333e7fbe6a1fdf6",
+      "final_path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "prompt": "Make explaining variant of exact Nina alternate fullbody sprite. Preserve face identity low brown ponytail blacktie, burgundy threequarter sleeve blouse charcoal trousers offwhite sneakers, body proportions scale head/feet fixed on1024x1536. Change arms: both hands held in front at waist/chest height, one palm flat upward and other hand hovering above with fingers together illustrating two folds being compared WITHOUT holding actual fabric. Engaged calm speaking expression. Clearly distinct from neutral. No objects or prototype clothes. Text-free, no speechbubble. Entirebody and feet visible on true transparent alpha, no glow shadow floor scenery. Same drawn restrained style.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-d24dcf26-5a3f-4ecd-bc97-b2f9e1550f55.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-d24dcf26-5a3f-4ecd-bc97-b2f9e1550f55.png",
+      "sha256": "65c62cb56061150e681bf0bf831326120cde164f709a3f38d1b16a409da7615a",
+      "final_path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "prompt": "Change ONLY clothing of Nina neutral fullbody sprite to second everyday outfit: muted burgundy simple loose blouse with modest round neckline and three-quarter sleeves, charcoal straight casual trousers, SAME offwhite sneakers. Preserve exact adult face brown low ponytail black tie cheekmarks skin tone, body proportions, neutral arms low and fixed head and feet positions on1024x1536 canvas. No jewelry/new accessory. Clean restrained drawn celshading. Fullbody bothfeet visible. True transparent alpha isolated character no shadow glow scenery props text or speech bubbles.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-d0da87f2-dc5b-4d91-a4e2-8af13714202f.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-d0da87f2-dc5b-4d91-a4e2-8af13714202f.png",
+      "sha256": "6f8153a074e38a101453f13e61ddeb4a18ceda14201642dcb776056a409f39e9",
+      "final_path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "prompt": "Edit exact Nina alternate neutral fullbody sprite into relieved friendly reaction: one hand rests lightly over upper chest and the other hand settles on hip, small warm closed smile with softened eyebrows. Natural relaxed adult posture, no exaggerated emotion. Preserve exact face identity lowbrownponytail blacktie, burgundy threequartersleeve blouse charcoal trousers offwhite sneakers, same proportions, headheight and footpositions on1024x1536. Strongly different arm silhouette from neutral and comparing-folds pose. Fullbody bothshoesvisible. No text speechbubble props scenery floor shadow glow; true transparent alpha outside silhouette. Same restrained hand-drawn celshading.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-272c7ceb-2a5e-4a58-89b5-f972f0d4aeb5.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-272c7ceb-2a5e-4a58-89b5-f972f0d4aeb5.png",
+      "sha256": "10b140ab5db74e61d58b05c0a0cca1367e58e530546ed038660f734988a78508",
+      "final_path": "game/images/characters/favor_nina/explicando.png",
+      "prompt": "Edit exact Nina fullbody sprite to explaining movement pose: lift her LEFT upper arm gently sideways to shoulder level, elbow bent so forearm points upward and hand relaxed near head, RIGHT hand points to upper sleeve/underarm seam area to explain 'Aqui puxa quando levanto o braco'. Mild thoughtful speaking expression not pain. Shirt remains same modest bluegray crewneck, no prototype gown or added garment, no exposed torso. Preserve exact adult face brown low ponytail black tie, body proportions, dark jeans offwhite sneakers. Same1024x1536 canvas, head and feet positions unchanged, both feet fully visible. Distinct natural anatomical arm pose with clean hands. Isolated true transparent alpha no floor shadow glow background props. Same restrained illustrated style.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-6285c755-bd94-4867-9ff3-46deadac9e3b.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-6285c755-bd94-4867-9ff3-46deadac9e3b.png",
+      "sha256": "b26b64abf5db2d89e2b622233f7a8895b54c0efd936ae59d4759d3deefdbf7cf",
+      "final_path": "game/images/characters/favor_nina/neutral.png",
+      "prompt": "Create one fullbody standing VN sprite of Nina, exact adult woman from portrait ref1: warm lightmedium skin, brown eyes, brown sidepart hair in LOW ponytail with black tie, loose face strands, thick brown eyebrows, small cheek beauty marks, no earrings/glasses. Preserve her face identity. Ref2 Joice only for clean illustrated adult body proportions and restrained drawn shading, NOT face/clothes/curly hair. Nina wears plain bluegray crewneck short-sleeve T-shirt matching portrait, dark indigo straight jeans and offwhite casual sneakers. Natural adult 7.5head proportions, neither chibi nor model exaggeration. Neutral attentive closed smile, arms relaxed by sides, slight threequarter facing viewer. Whole body including both feet.1024x1536 portrait canvas, head y40, soles y1500, centered with clear margins. True transparent alpha background no scenery shadow glow text props. Clean linework, simple celshading, not photoreal.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-81382834-b295-4261-8968-8ac0f82a1bf5.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-81382834-b295-4261-8968-8ac0f82a1bf5.png",
+      "sha256": "ca93ea96029770ea6024861564336217a07a1f3b1c2b44d401b4e26d35826d72",
+      "final_path": "game/images/characters/favor_nina/reacao.png",
+      "prompt": "Remove the entire speech bubble and all writing in upper right from this sprite, replace that area with fully transparent alpha. Preserve Nina unchanged: exact full body pose raised palm, hand at waist, face hair clothing proportions feet positions, same1024x1536. This is a text-free character sprite. No letters, no symbols, no speech bubbles, no graphics anywhere. True clean transparent alpha background; keep only woman silhouette, no shadow or glow.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-3e7ccbb7-8193-4308-9332-f30b8d28eab7.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-3e7ccbb7-8193-4308-9332-f30b8d28eab7.png",
+      "sha256": "e8f6f19c3afc077fed97f9d9be34eb92970455d5b0c4b8bb847b1fa382c61d7d",
+      "final_path": null,
+      "prompt": "Create ONE full-body standing visual novel sprite of Nair, elderly Black Brazilian woman, faithfully matching identity in reference1 portrait and reference2 CG: silver short tight curls, mature broad friendly face with age lines, brown eyes, amber drop earrings, warm dark brown skin. Reference3 is STYLE and adult body proportion only, do not copy its young face. Clean restrained hand-drawn anime linework and cel shading, no photographic rendering, no oversized head. Nair wears the canonical terracotta square-neck gathered short-puff-sleeve dress extending to mid calf and simple flat brown leather sandals. Comfortable mature fuller body, natural seven-head proportions. Neutral greeting: both arms relaxed low, gentle closed smile, slight three-quarter stance facing viewer. Entire head to soles visible. Vertical 1024x1536 canvas, centered body, head near y60 and soles near y1480, generous transparent margins, no floor or shadow, no furniture, no text, no props. True transparent alpha background. Single character single pose, not a sheet.",
+      "status": "substituida"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-20daaacb-549d-4542-b7b0-0ef218f4643f.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-20daaacb-549d-4542-b7b0-0ef218f4643f.png",
+      "sha256": "5f36091860de678ed49e1c6998fb9ae94b4619aadb9b3f7a16a70e3cbdf87171",
+      "final_path": "game/images/characters/favor_nair/neutral.png",
+      "prompt": "Edit this sprite ONLY to remove the entire soft brown gray luminous haze/halo around the character. Keep Nair herself pixel-faithful in design, pose, face, outfit, full body sandals, exact canvas framing. Produce a clean isolated game character cutout: ALL pixels outside the actual human/dress/shoes silhouette must be fully transparent alpha=0, including gaps between arms/body and legs. Interior character fully opaque alpha=255, only narrow antialiasing at silhouette edges. No shadow, no glow, no ambient background, no vignette. Do not paint black background. True transparent PNG.",
+      "status": "aceita"
+    },
+    {
+      "original_path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-5ac633d1-6696-46b3-9e0b-8a22c304b089.png",
+      "archive_path": "X:\\dev-tmp\\requirements-whisper\\corpos-favores-13nov\\lote-b\\exec-5ac633d1-6696-46b3-9e0b-8a22c304b089.png",
+      "sha256": "0ad5c1941052f173e2da621cc88839ee613952f33f09c434b8b1945787b1755b",
+      "final_path": null,
+      "prompt": "Edit exact Nina neutral fullbody into reaction pose setting a calm boundary: one hand raised at chest height palm gently outward saying 'uma vez devagar', other forearm loosely across lower waist, composed confident expression slight closed smile. Not fear, no anger. Preserve exact adult facial identity brown low ponytail black tie cheek marks, bluegray T-shirt darkjeans offwhite sneakers, natural body proportions and fixed head/feet positions same1024x1536 canvas. Entirebody feetvisible. True transparent alpha background, no props glow floor shadow scenery text. Same restrained handdrawn style.",
+      "status": "rejeitada: balao de fala"
+    }
+  ],
+  "limits": [
+    "Sem SDK ou QA em jogo nesta entrega",
+    "Alfa verdadeiro preservado sem pos-processamento; residuos de baixa opacidade medidos, verificar composicao no motor",
+    "Fontes arquivadas no X por restricao de espaco; paths e hashes conservados",
+    "Retratos identicos ao HEAD; nenhum runtime/audio/HTML alterado pelo produtor"
+  ]
+}

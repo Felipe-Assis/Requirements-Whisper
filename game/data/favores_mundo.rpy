@@ -74,6 +74,10 @@ image bg favor_praca_noite = Transform("images/favores/bg/praca_tarde.png", xysi
 image bg favor_republica_cozinha_noite = bg_cobrir("images/favores/bg/republica_cozinha_noite.png")
 image bg favor_republica_porta_noite = Transform("images/favores/bg/republica_porta.png", xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aab8ff") * BrightnessMatrix(-0.12))
 
+# Mesa da Copa: o Aterro seco, sem a chuva do Varal. Só o relógio escolhe entre os dois (favor_sala_bg).
+image bg copa_aterro_dia = Transform("images/favores/bg/copa_aterro_dia.png", xysize=(1920, 1080), fit="cover")
+image bg copa_aterro_noite = Transform("images/favores/bg/copa_aterro_noite.png", xysize=(1920, 1080), fit="cover")
+
 init 5 python:
     FAVORES_SEMANA_INICIAL = 3
     FAVORES_BLOCOS = ("principal", "legado")
@@ -102,6 +106,8 @@ init 5 python:
     # lugar: de onde vem o local no mapa; "reservada": só aparece quando a visita
     # combinada está de fato aberta (reserva confirmada, pessoa presente).
     FAVORES_SALAS = {
+        "copa_mesa": {"nome": _("Mesa da Copa do Aterro"), "lugar": "aterro",
+                      "sub": _("mesa lateral da organização · sem ocupar a exposição"), "icone": "conversando"},
         "favor_praca": {"nome": _("Praça das Palmeiras"), "lugar": "praca_campus",
                         "sub": _("alameda e bancos · mesas ao ar livre quando há feira"), "icone": "observando"},
         "favor_republica_cozinha": {"nome": _("República · cozinha coletiva"), "lugar": "republica",
@@ -154,6 +160,7 @@ init 5 python:
     ]
     # Fundo estático de cada sala (os que variam com a história são decididos em favor_sala_bg).
     FAVORES_BG = {
+        "copa_mesa": "favor_aterro_abrigo",
         "favor_praca": "favor_praca_tarde", "favor_republica_cozinha": "favor_republica_cozinha",
         "favor_aterro": "favor_aterro_abrigo", "favor_orla": "favor_orla_tarde",
         "favor_cafe_esquina": "cafe_esquina_tarde", "favor_mercado_atelie": "favor_mercado_atelie",
@@ -177,6 +184,7 @@ init 5 python:
     # Onde cada etapa acontece. O lugar do mapa vem de FAVORES_HISTORIAS (Astra);
     # aqui só se escolhe a sala. Rotas e semanas não mudam o endereço.
     FAVORES_ETAPA_POI = {
+        "copa_aterro": {e: "copa_mesa" for e in ("combinar", "conferir", "remarcar", "retorno")},
         "mostra": {"preparar": "campus_sala", "evento": "cidade_oficina", "retorno": "campus_sala", "continuidade": "cidade_oficina"},
         "prova": {"preparar": "campus_sala", "evento": "campus_sala", "retorno": "campus_sala", "continuidade": "campus_sala"},
         "concurso_joice": {"preparar": "favor_mercado_atelie", "confirmar": "campus_sala", "evento": "favor_mercado_salao",
@@ -223,6 +231,7 @@ init 5 python:
     }
 
     FAVORES_ITEM_FAVOR = {
+        "copa_casos": "copa_aterro", "copa_cartao": "copa_aterro",
         "cartoes_mostra": "mostra", "passe_colaborador": "mostra", "folha_prova": "prova",
         "amostra_tecido": "concurso_joice", "feira_luminaria": "feira", "feira_caixa_costura": "feira",
         "feira_porta_retrato": "feira", "feira_desenho": "feira", "feira_receita": "feira",
@@ -246,6 +255,8 @@ init 5 python:
     _FAV_ATALHO_B = (500, 536, 440, 64)
     FAVORES_ATALHOS = (_FAV_ATALHO_A, _FAV_ATALHO_B)
     FAVORES_PORTAS = {
+        "favor_aterro": [("copa_mesa", _FAV_ATALHO_A, _("Mesa da copa"))],
+        "copa_mesa": [("favor_aterro", _FAV_ATALHO_A, _("Voltar ao abrigo e à exposição"))],
         "favor_galeria_corredor": [("favor_galeria_balcao", _FAV_ATALHO_A, _("Balcão da loja de Sérgio")),
                                    ("favor_galeria_mesa", (700, 400, 220, 200), _("Mesa de artistas"))],
         "favor_galeria_mesa": [("favor_galeria_corredor", _FAV_ATALHO_A, _("Corredor da galeria"))],
@@ -281,6 +292,7 @@ init 5 python:
     }
     # O que pode ficar à vista no quarto: objetos próprios com arte. "parede" ou "mesa".
     FAVORES_QUARTO_TIPO = {
+        "copa_cartao": "mesa",
         "foto_joice_moldura": "mesa", "foto_joice_bilhete": "mesa", "varal_impressao": "parede",
         "nara_zine": "mesa", "passe_colaborador": "mesa", "amostra_tecido": "mesa",
         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
@@ -298,6 +310,9 @@ init 5 python:
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {
+        "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
+        "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro",)},
+        "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},
         "favor_celina": {"nome": NOME_FAVOR_CELINA, "arquivo": "images/favores/personagens/celina_portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",)},
         "favor_helena": {"nome": NOME_FAVOR_HELENA, "arquivo": "images/characters/helena/neutral.png", "favores": ("mostra", "prova")},
         "favor_nara": {"nome": NOME_FAVOR_NARA, "arquivo": "images/characters/nara/neutral.png", "favores": ("portfolio",)},

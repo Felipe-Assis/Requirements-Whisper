@@ -112,8 +112,8 @@ testsuite favores_historias:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_fh_prefs
             del renpy._rw_fh_prefs
 
-    testcase quatorze_historias_com_etapas_reais:
-        assert eval len(FAVORES_HISTORIAS) == 14
+    testcase quinze_historias_com_etapas_reais:
+        assert eval len(FAVORES_HISTORIAS) == 15 and "copa_aterro" in FAVORES_HISTORIAS
         assert eval all(renpy.has_label(h["label"]) for h in FAVORES_HISTORIAS.values())
         assert eval all(h["conclusao"] != "convite" for h in FAVORES_HISTORIAS.values())
 

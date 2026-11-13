@@ -32,6 +32,11 @@ define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7", image="favor_iar
 init -1 python:
     # (etapa, título, primeira semana, última semana, lugar, minutos, energia)
     _FAVOR_ETAPAS_HISTORIAS = {
+        "copa_aterro": ("retorno", [
+            ("combinar", _("O quarto time · combinar a copa"), 3, 4, "aterro", 30, 0),
+            ("conferir", _("Duas partidas, um campo · conferir"), 4, 5, "aterro", 30, -1),
+            ("remarcar", _("O aviso que chegou pela metade"), 6, 6, "aterro", 30, 0),
+            ("retorno", _("Quem olhou antes de sair"), 7, 8, "aterro", 15, 0)]),
         "mostra": ("evento", [
             ("preparar", _("Preparar os três cartões"), 3, 3, "predio_projeto", 30, 0),
             ("evento", _("Participar da mostra"), 4, 4, "aceleradora", 60, -1),
@@ -105,6 +110,8 @@ init -1 python:
 init python:
     # IDs consumidos pelas narrativas; o núcleo decide posse, lugar e devolução.
     FAVORES_HISTORIAS_ITENS = {
+        "copa_casos": {"nome": _("Casos que a tabela aprendeu"), "tipo": "documento", "asset": None},
+        "copa_cartao": {"nome": _("Cartão da Copa do Aterro"), "tipo": "proprio", "asset": "copa_cartao"},
         "cartoes_mostra": {"nome": _("Três cartões da mostra"), "tipo": "proprio", "asset": "cartoes_mostra"},
         "passe_colaborador": {"nome": _("Passe da edição da mostra"), "tipo": "proprio", "asset": "passe_colaborador"},
         "folha_prova": {"nome": _("Folha corrigida da optativa"), "tipo": "documento", "asset": "folha_prova", "pasta": "artefatos"},
@@ -226,6 +233,8 @@ init python:
             if not escolhas.get("copia"):
                 return _("Joice ficou com o retrato que escolheu. Você conservou a lembrança do passeio, sem uma cópia da fotografia.")
             return _("O retrato escolhido por Joice permaneceu privado, como vocês combinaram. A fotografia não precisou virar apresentação de trabalho.")
+        if favor_id == "copa_aterro":
+            return _("A revisão da copa conservou o antes, o depois e quem conferiu cada parte. O relato não atribui um resultado esportivo a você.")
         if favor_id == "portfolio":
             return (_("Na galeria, a janela apresenta as histórias de Nara antes da seção de encomendas.") if escolhas.get("abertura") == "tema" else _("Na galeria, as duas impressões abrem a conversa sobre o processo de Nara. A primeira tentativa continua tendo lugar."))
         if favor_id == "catalogo":

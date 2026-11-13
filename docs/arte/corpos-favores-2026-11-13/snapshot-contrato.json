@@ -1,0 +1,94 @@
+{
+    "files":  [
+                  {
+                      "sha256":  "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6",
+                      "path":  "game/story/favores/03_concurso_joice.rpy"
+                  },
+                  {
+                      "sha256":  "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715",
+                      "path":  "game/story/favores/04_feira.rpy"
+                  },
+                  {
+                      "sha256":  "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2",
+                      "path":  "game/story/favores/05_jantar.rpy"
+                  },
+                  {
+                      "sha256":  "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5",
+                      "path":  "game/story/favores/06_cineclube.rpy"
+                  },
+                  {
+                      "sha256":  "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7",
+                      "path":  "game/story/favores/07_varal.rpy"
+                  },
+                  {
+                      "sha256":  "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0",
+                      "path":  "game/data/favores_historias.rpy"
+                  },
+                  {
+                      "sha256":  "496c3e60860c63bf7dd24b7a188204cec771bdc7fdcacea38de06d415176b7c2",
+                      "path":  "game/logic/favores_mundo.rpy"
+                  },
+                  {
+                      "sha256":  "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991",
+                      "path":  "game/ui/styles/sprite_transforms.rpy"
+                  },
+                  {
+                      "sha256":  "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff",
+                      "path":  "game/screens.rpy"
+                  },
+                  {
+                      "sha256":  "7220d24574e5a3f8b5e57e86a9ca4671f7ad26c7041c92ce65269c30941e9813",
+                      "path":  "docs/arte/avatares-favores-2026-11-13/avatares.json"
+                  },
+                  {
+                      "sha256":  "c6669be3943eb80fa815e6950311d62c0ac9944dbc1bed850d69dfa5dc2ecb01",
+                      "path":  "docs/arte/corpos-favores-2026-11-13/contrato-cenas.md"
+                  },
+                  {
+                      "sha256":  "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+                      "path":  "game/images/characters/favor_dora/portrait.png"
+                  },
+                  {
+                      "sha256":  "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+                      "path":  "game/images/characters/favor_iara/portrait.png"
+                  },
+                  {
+                      "sha256":  "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+                      "path":  "game/images/characters/favor_lia/portrait.png"
+                  },
+                  {
+                      "sha256":  "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+                      "path":  "game/images/characters/favor_guto/portrait.png"
+                  },
+                  {
+                      "sha256":  "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+                      "path":  "game/images/characters/favor_nair/portrait.png"
+                  },
+                  {
+                      "sha256":  "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+                      "path":  "game/images/characters/favor_ademar/portrait.png"
+                  },
+                  {
+                      "sha256":  "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+                      "path":  "game/images/characters/favor_nina/portrait.png"
+                  },
+                  {
+                      "sha256":  "1c4a498c08bd4c70beebb43715751c1099ac93c9c752799d309b4a127db80bef",
+                      "path":  "game/images/cgs/favor_jantar.png"
+                  },
+                  {
+                      "sha256":  "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+                      "path":  "game/images/cgs/favor_varal_chuva.png"
+                  },
+                  {
+                      "sha256":  "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+                      "path":  "game/images/cgs/favor_feira.png"
+                  },
+                  {
+                      "sha256":  "25ea0ca5d2a9304102e6b27855f0726e0e7f149f68e5087d60061081cbfa7e59",
+                      "path":  "game/images/cgs/favor_cineclube.png"
+                  }
+              ],
+    "head":  "619e2be09713aa212f70abb25d846cc9bbf0099e",
+    "stage":  "contrato parcial; runtime intacto; sem SDK"
+}

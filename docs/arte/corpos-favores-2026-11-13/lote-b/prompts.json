@@ -1,0 +1,15 @@
+[
+  {
+    "key": "nairNeutralPrompt",
+    "file": "exec-3e7ccbb7-8193-4308-9332-f30b8d28eab7.png",
+    "status": "substituida",
+    "prompt": "Create ONE full-body standing visual novel sprite of Nair, elderly Black Brazilian woman, faithfully matching identity in reference1 portrait and reference2 CG: silver short tight curls, mature broad friendly face with age lines, brown eyes, amber drop earrings, warm dark brown skin. Reference3 is STYLE and adult body proportion only, do not copy its young face. Clean restrained hand-drawn anime linework and cel shading, no photographic rendering, no oversized head. Nair wears the canonical terracotta square-neck gathered short-puff-sleeve dress extending to mid calf and simple flat brown leather sandals. Comfortable mature fuller body, natural seven-head proportions. Neutral greeting: both arms relaxed low, gentle closed smile, slight three-quarter stance facing viewer. Entire head to soles visible. Vertical 1024x1536 canvas, centered body, head near y60 and soles near y1480, generous transparent margins, no floor or shadow, no furniture, no text, no props. True transparent alpha background. Single character single pose, not a sheet."
+  },
+  {
+    "key": "nairNeutralCleanPrompt",
+    "file": "exec-20daaacb-549d-4542-b7b0-0ef218f4643f.png",
+    "status": "aceita",
+    "final": "game/images/characters/favor_nair/neutral.png",
+    "prompt": "Edit this sprite ONLY to remove the entire soft brown gray luminous haze/halo around the character. Keep Nair herself pixel-faithful in design, pose, face, outfit, full body sandals, exact canvas framing. Produce a clean isolated game character cutout: ALL pixels outside the actual human/dress/shoes silhouette must be fully transparent alpha=0, including gaps between arms/body and legs. Interior character fully opaque alpha=255, only narrow antialiasing at silhouette edges. No shadow, no glow, no ambient background, no vignette. Do not paint black background. True transparent PNG."
+  }
+]

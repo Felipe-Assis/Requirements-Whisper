@@ -40,7 +40,9 @@ class CronologiaQuartoTests(unittest.TestCase):
         self.ns["set_time"](8, 11)
         frames = self.fundos("game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
             '    play sound "audio/effects/feedback_positive.ogg"', "    $ set_available('all')")
-        self.assertEqual([("bg escritorio_interior_tarde", 15, 17), ("bg quarto_manha", 15, 29)], frames)
+        # O que o teste protege é o relógio (15:17 no escritório, 15:29 no quarto). O escritório de tarde com
+        # gente é o fundo declarado desde cb9d801 (cenarios_novos.rpy); o nome antigo não existe mais na cena.
+        self.assertEqual([("bg escritorio_interior_tarde_ocupado", 15, 17), ("bg quarto_manha", 15, 29)], frames)
 
     def test_avaliacao_nao_inventa_hora_noturna_ao_voltar(self):
         self.ns["set_time"](14, 0)

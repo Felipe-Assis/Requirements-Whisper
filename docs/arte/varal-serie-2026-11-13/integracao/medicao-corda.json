@@ -1,0 +1,69 @@
+{
+  "escala_cover": 1.25,
+  "deslocamento_y": {
+    "cena": -200,
+    "mapa": 0
+  },
+  "fundos": {
+    "aterro_abrigo": {
+      "arquivo": "game/images/favores/bg/aterro_abrigo.png",
+      "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+      "tamanho": [
+        1536,
+        1024
+      ],
+      "corda_y_fonte_central": 469.2,
+      "colunas": 16,
+      "corda_y_1920_cena": 386.6,
+      "corda_y_1920_mapa": 586.6
+    },
+    "aterro_abrigo_exposicao": {
+      "arquivo": "game/images/favores/bg/aterro_abrigo_exposicao.png",
+      "sha256": "ae50b4418af87454a479b72ca5ed3e895d0d9d701df25e3e83a7362c2ed6fcdf",
+      "tamanho": [
+        1536,
+        1024
+      ],
+      "corda_y_fonte_central": 469.2,
+      "colunas": 16,
+      "corda_y_1920_cena": 386.6,
+      "corda_y_1920_mapa": 586.6
+    },
+    "aterro_abrigo_noite": {
+      "arquivo": "game/images/favores/bg/aterro_abrigo_noite.png",
+      "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb",
+      "tamanho": [
+        1536,
+        1024
+      ],
+      "corda_y_fonte_central": 469.2,
+      "colunas": 16,
+      "corda_y_1920_cena": 386.5,
+      "corda_y_1920_mapa": 586.5
+    },
+    "copa_aterro_dia": {
+      "arquivo": "game/images/favores/bg/copa_aterro_dia.png",
+      "sha256": "5954aa0d1258a5809a328b81e62e358ac487bd51a621d8778953c34314d3f90e",
+      "tamanho": [
+        1536,
+        1024
+      ],
+      "corda_y_fonte_central": 469.0,
+      "colunas": 16,
+      "corda_y_1920_cena": 386.2,
+      "corda_y_1920_mapa": 586.2
+    },
+    "copa_aterro_noite": {
+      "arquivo": "game/images/favores/bg/copa_aterro_noite.png",
+      "sha256": "b09669b5bf16374e9cb181a2a4660da75826a20cc5917026e83d9ee595f3190a",
+      "tamanho": [
+        1536,
+        1024
+      ],
+      "corda_y_fonte_central": 468.5,
+      "colunas": 16,
+      "corda_y_1920_cena": 385.6,
+      "corda_y_1920_mapa": 585.6
+    }
+  }
+}

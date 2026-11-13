@@ -1,0 +1,1022 @@
+{
+  "status": "current: esportivo aprovado msg_068e9d4c7c68",
+  "assets": [
+    {
+      "file": "game/images/characters/copa_tomas/b_reserva.png",
+      "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_reserva",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_tomas/b_reserva.png",
+          "sha256": "490d9b45c39683ce60115908bf7141dbe12a26bad25c3e1f6e9acbf1d41fb2ff"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        26,
+        1008,
+        1506
+      ],
+      "alpha_bbox_128": [
+        247,
+        28,
+        764,
+        1501
+      ],
+      "transparent_pixels": 1155456,
+      "foot_profile": {
+        "left": [
+          310,
+          1250,
+          417,
+          1501
+        ],
+        "right": [
+          531,
+          1250,
+          722,
+          1483
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+      "native_sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/b_diferencas.png",
+      "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_diferencas",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_danilo/b_diferencas.png",
+          "sha256": "56a39ac06e919a90da501e890bbfa46d99b72eec2105c22f1954efb0f5169999"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        73,
+        10,
+        1004,
+        1523
+      ],
+      "alpha_bbox_128": [
+        260,
+        13,
+        795,
+        1521
+      ],
+      "transparent_pixels": 1162242,
+      "foot_profile": {
+        "left": [
+          324,
+          1250,
+          512,
+          1521
+        ],
+        "right": [
+          512,
+          1250,
+          702,
+          1506
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+      "native_sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+    },
+    {
+      "file": "game/images/characters/copa_renato/b_celular.png",
+      "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_celular",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_renato/b_celular.png",
+          "sha256": "d3a8f7ef4df508244a5b60bb2360f0bf19eb9be1f11b864fcb2016a2c2917f7b"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        105,
+        0,
+        984,
+        1520
+      ],
+      "alpha_bbox_128": [
+        241,
+        7,
+        671,
+        1515
+      ],
+      "transparent_pixels": 1158688,
+      "foot_profile": {
+        "left": [
+          241,
+          1250,
+          512,
+          1515
+        ],
+        "right": [
+          512,
+          1250,
+          671,
+          1489
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+      "native_sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+    },
+    {
+      "file": "game/images/characters/copa_tomas/a_prancheta.png",
+      "sha256": "e6c82beca8a2d4db7e737047dbc98c2772de1beb0df5d8a737a14d72fe73c3eb",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_prancheta",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+          "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        31,
+        25,
+        1005,
+        1504
+      ],
+      "alpha_bbox_128": [
+        244,
+        28,
+        751,
+        1502
+      ],
+      "transparent_pixels": 1162547,
+      "foot_profile": {
+        "left": [
+          310,
+          1250,
+          415,
+          1502
+        ],
+        "right": [
+          529,
+          1250,
+          715,
+          1486
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-4a6ad7e8-02d1-486c-837c-eff3e5a82454.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-4a6ad7e8-02d1-486c-837c-eff3e5a82454.png",
+      "native_sha256": "e6c82beca8a2d4db7e737047dbc98c2772de1beb0df5d8a737a14d72fe73c3eb"
+    },
+    {
+      "file": "game/images/characters/copa_tomas/a_comparando.png",
+      "sha256": "b1bc1070a6e9e5b7c87da797971ce9a137a734da8ac26d25d59912dba2603238",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_comparando",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_prancheta.png",
+          "sha256": "e6c82beca8a2d4db7e737047dbc98c2772de1beb0df5d8a737a14d72fe73c3eb"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        21,
+        1002,
+        1505
+      ],
+      "alpha_bbox_128": [
+        279,
+        25,
+        740,
+        1502
+      ],
+      "transparent_pixels": 1161020,
+      "foot_profile": {
+        "left": [
+          308,
+          1250,
+          417,
+          1502
+        ],
+        "right": [
+          528,
+          1250,
+          715,
+          1487
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-b989531a-2f10-4213-a044-ff888eb14b16.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-b989531a-2f10-4213-a044-ff888eb14b16.png",
+      "native_sha256": "b1bc1070a6e9e5b7c87da797971ce9a137a734da8ac26d25d59912dba2603238"
+    },
+    {
+      "file": "game/images/characters/copa_tomas/a_aberto.png",
+      "sha256": "935599cdcef6b413694ba4a6874d2071943beaa645249861de3979feda9804ab",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_aberto",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_prancheta.png",
+          "sha256": "e6c82beca8a2d4db7e737047dbc98c2772de1beb0df5d8a737a14d72fe73c3eb"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        21,
+        1004,
+        1505
+      ],
+      "alpha_bbox_128": [
+        34,
+        24,
+        987,
+        1502
+      ],
+      "transparent_pixels": 1121123,
+      "foot_profile": {
+        "left": [
+          309,
+          1250,
+          415,
+          1502
+        ],
+        "right": [
+          528,
+          1250,
+          716,
+          1487
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-f39e53a3-b908-41d4-baf0-7af7cbc302bd.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-f39e53a3-b908-41d4-baf0-7af7cbc302bd.png",
+      "native_sha256": "935599cdcef6b413694ba4a6874d2071943beaa645249861de3979feda9804ab"
+    },
+    {
+      "file": "game/images/characters/copa_tomas/b_banco.png",
+      "sha256": "c9a8fc6334536d3f5a62a649df9d12bfc43fcc99dfc9abb9cc9348e0dd9bb856",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_banco",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+          "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        9,
+        992,
+        1505
+      ],
+      "alpha_bbox_128": [
+        255,
+        27,
+        804,
+        1502
+      ],
+      "transparent_pixels": 1130363,
+      "foot_profile": {
+        "left": [
+          310,
+          1250,
+          419,
+          1502
+        ],
+        "right": [
+          531,
+          1250,
+          723,
+          1484
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-d0400a06-1048-45a2-8006-3843d10d92df.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-d0400a06-1048-45a2-8006-3843d10d92df.png",
+      "native_sha256": "c9a8fc6334536d3f5a62a649df9d12bfc43fcc99dfc9abb9cc9348e0dd9bb856"
+    },
+    {
+      "file": "game/images/characters/copa_tomas/b_cartao.png",
+      "sha256": "0e11538929661e7655cec7a1754e945a279d3aa9c88950f7ab3461f515776a2c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_cartao",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+          "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        49,
+        23,
+        998,
+        1505
+      ],
+      "alpha_bbox_128": [
+        282,
+        26,
+        755,
+        1502
+      ],
+      "transparent_pixels": 1162596,
+      "foot_profile": {
+        "left": [
+          309,
+          1250,
+          418,
+          1502
+        ],
+        "right": [
+          531,
+          1250,
+          721,
+          1484
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-0af4cbbc-bbbc-4340-bf36-3392c041cf93.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-0af4cbbc-bbbc-4340-bf36-3392c041cf93.png",
+      "native_sha256": "0e11538929661e7655cec7a1754e945a279d3aa9c88950f7ab3461f515776a2c"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/a_papel.png",
+      "sha256": "22a473e8fec00bf3d4c5d7306f91d77986aa831c8f1643312015192a9c1c492f",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_papel",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+          "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1010,
+        1521
+      ],
+      "alpha_bbox_128": [
+        260,
+        11,
+        743,
+        1517
+      ],
+      "transparent_pixels": 1147219,
+      "foot_profile": {
+        "left": [
+          321,
+          1250,
+          512,
+          1517
+        ],
+        "right": [
+          512,
+          1250,
+          707,
+          1506
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-3a4f7ae4-8de6-438f-9f56-9a777eb86532.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-3a4f7ae4-8de6-438f-9f56-9a777eb86532.png",
+      "native_sha256": "22a473e8fec00bf3d4c5d7306f91d77986aa831c8f1643312015192a9c1c492f"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/a_pendencia.png",
+      "sha256": "a1f98edbfc2c237503603ab560e41884befec3ca1c951329ad42ab4b36422362",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_pendencia",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_papel.png",
+          "sha256": "22a473e8fec00bf3d4c5d7306f91d77986aa831c8f1643312015192a9c1c492f"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        27,
+        1,
+        1004,
+        1521
+      ],
+      "alpha_bbox_128": [
+        260,
+        10,
+        761,
+        1518
+      ],
+      "transparent_pixels": 1152766,
+      "foot_profile": {
+        "left": [
+          321,
+          1250,
+          512,
+          1518
+        ],
+        "right": [
+          512,
+          1250,
+          707,
+          1507
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-ab3cc56c-e82a-4f85-8103-95c60bc15210.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-ab3cc56c-e82a-4f85-8103-95c60bc15210.png",
+      "native_sha256": "a1f98edbfc2c237503603ab560e41884befec3ca1c951329ad42ab4b36422362"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/a_escuta.png",
+      "sha256": "6819d4d45726f45ba091cd77a6748331edace5c907d3ecdc79555876d2de082f",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_escuta",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_papel.png",
+          "sha256": "22a473e8fec00bf3d4c5d7306f91d77986aa831c8f1643312015192a9c1c492f"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        33,
+        1,
+        1004,
+        1520
+      ],
+      "alpha_bbox_128": [
+        260,
+        9,
+        706,
+        1517
+      ],
+      "transparent_pixels": 1154084,
+      "foot_profile": {
+        "left": [
+          321,
+          1250,
+          512,
+          1517
+        ],
+        "right": [
+          512,
+          1250,
+          706,
+          1507
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-f34103b4-1d0d-42c7-be6e-a0c6a6da46a2.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-f34103b4-1d0d-42c7-be6e-a0c6a6da46a2.png",
+      "native_sha256": "6819d4d45726f45ba091cd77a6748331edace5c907d3ecdc79555876d2de082f"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/b_escuta.png",
+      "sha256": "6198bb2a2e6423de9c153947744375f03de727649facf53feec1f56da79b3f2c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_escuta",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+          "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        0,
+        10,
+        972,
+        1523
+      ],
+      "alpha_bbox_128": [
+        223,
+        13,
+        793,
+        1521
+      ],
+      "transparent_pixels": 1152658,
+      "foot_profile": {
+        "left": [
+          323,
+          1250,
+          512,
+          1521
+        ],
+        "right": [
+          512,
+          1250,
+          703,
+          1506
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-9e9342f1-fb00-428c-afd7-8b0da0bd2917.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-9e9342f1-fb00-428c-afd7-8b0da0bd2917.png",
+      "native_sha256": "6198bb2a2e6423de9c153947744375f03de727649facf53feec1f56da79b3f2c"
+    },
+    {
+      "file": "game/images/characters/copa_danilo/b_copia.png",
+      "sha256": "48fccddf5286a863c0c52491724fceb52b11bb56dfdc2408ea7617089ffcf3c4",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_copia",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+          "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        199,
+        10,
+        1004,
+        1523
+      ],
+      "alpha_bbox_128": [
+        258,
+        13,
+        702,
+        1521
+      ],
+      "transparent_pixels": 1177710,
+      "foot_profile": {
+        "left": [
+          323,
+          1250,
+          512,
+          1521
+        ],
+        "right": [
+          512,
+          1250,
+          702,
+          1506
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-58e09697-e1a4-443a-8dfb-025c6aa94af8.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-58e09697-e1a4-443a-8dfb-025c6aa94af8.png",
+      "native_sha256": "48fccddf5286a863c0c52491724fceb52b11bb56dfdc2408ea7617089ffcf3c4"
+    },
+    {
+      "file": "game/images/characters/copa_renato/a_notebook.png",
+      "sha256": "55e9c588c883bc5aafe65d5e8071e760f9351d52dc03a5aefe58dfab088d5738",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_notebook",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+          "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        49,
+        0,
+        988,
+        1518
+      ],
+      "alpha_bbox_128": [
+        240,
+        6,
+        774,
+        1508
+      ],
+      "transparent_pixels": 1146809,
+      "foot_profile": {
+        "left": [
+          240,
+          1250,
+          512,
+          1508
+        ],
+        "right": [
+          512,
+          1250,
+          671,
+          1489
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-9324a8e4-d803-410c-993c-8af6d7fa320e.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-9324a8e4-d803-410c-993c-8af6d7fa320e.png",
+      "native_sha256": "55e9c588c883bc5aafe65d5e8071e760f9351d52dc03a5aefe58dfab088d5738"
+    },
+    {
+      "file": "game/images/characters/copa_renato/a_anotando.png",
+      "sha256": "164156b1c358ac567d2b8cef0ba6bd45dbba9ca957af461621c4775cb91e20c9",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_anotando",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_notebook.png",
+          "sha256": "55e9c588c883bc5aafe65d5e8071e760f9351d52dc03a5aefe58dfab088d5738"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        149,
+        0,
+        1006,
+        1522
+      ],
+      "alpha_bbox_128": [
+        239,
+        8,
+        671,
+        1510
+      ],
+      "transparent_pixels": 1168917,
+      "foot_profile": {
+        "left": [
+          239,
+          1250,
+          512,
+          1510
+        ],
+        "right": [
+          512,
+          1250,
+          671,
+          1490
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-1acd45c8-3463-478b-877b-1b7dfbf03649.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-1acd45c8-3463-478b-877b-1b7dfbf03649.png",
+      "native_sha256": "164156b1c358ac567d2b8cef0ba6bd45dbba9ca957af461621c4775cb91e20c9"
+    },
+    {
+      "file": "game/images/characters/copa_renato/a_narrando.png",
+      "sha256": "2fa8a2428def532e961999eee132aee99d301ea1fbb4f12e75e48987d2d9aa63",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "a_narrando",
+      "clothing": "A esportiva casual",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_notebook.png",
+          "sha256": "55e9c588c883bc5aafe65d5e8071e760f9351d52dc03a5aefe58dfab088d5738"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        33,
+        0,
+        1008,
+        1518
+      ],
+      "alpha_bbox_128": [
+        191,
+        6,
+        950,
+        1509
+      ],
+      "transparent_pixels": 1135546,
+      "foot_profile": {
+        "left": [
+          239,
+          1250,
+          512,
+          1509
+        ],
+        "right": [
+          512,
+          1250,
+          672,
+          1490
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-4b963e6a-df48-410d-8b5a-e72718cbbecb.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-4b963e6a-df48-410d-8b5a-e72718cbbecb.png",
+      "native_sha256": "2fa8a2428def532e961999eee132aee99d301ea1fbb4f12e75e48987d2d9aa63"
+    },
+    {
+      "file": "game/images/characters/copa_renato/b_conversa.png",
+      "sha256": "fb5f29ea83d273d437469939890eb8a641c77706fb60f42928d3a1c85888fadd",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_conversa",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+          "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        33,
+        0,
+        994,
+        1520
+      ],
+      "alpha_bbox_128": [
+        227,
+        6,
+        685,
+        1515
+      ],
+      "transparent_pixels": 1147829,
+      "foot_profile": {
+        "left": [
+          241,
+          1250,
+          512,
+          1515
+        ],
+        "right": [
+          512,
+          1250,
+          671,
+          1490
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-5de773ff-825e-4b5e-89db-78ce53b8a745.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-5de773ff-825e-4b5e-89db-78ce53b8a745.png",
+      "native_sha256": "fb5f29ea83d273d437469939890eb8a641c77706fb60f42928d3a1c85888fadd"
+    },
+    {
+      "file": "game/images/characters/copa_renato/b_seta.png",
+      "sha256": "983f0175fa63939d9f38525f9aa41327c355ecce6eadd23fe741f1e57bb3606c",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pose": "b_seta",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+          "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+        }
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "alpha_bbox": [
+        105,
+        0,
+        1004,
+        1520
+      ],
+      "alpha_bbox_128": [
+        241,
+        7,
+        707,
+        1515
+      ],
+      "transparent_pixels": 1143293,
+      "foot_profile": {
+        "left": [
+          241,
+          1250,
+          512,
+          1515
+        ],
+        "right": [
+          512,
+          1250,
+          671,
+          1490
+        ]
+      },
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-a15c5c1f-b421-44d5-b333-e09ccc3ed897.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-a15c5c1f-b421-44d5-b333-e09ccc3ed897.png",
+      "native_sha256": "983f0175fa63939d9f38525f9aa41327c355ecce6eadd23fe741f1e57bb3606c"
+    },
+    {
+      "file": "game/images/cgs/copa_aterro_revisao.png",
+      "sha256": "30396b5a0c1b81ba3824786acf72b748fad62f12b22dffe162d021b4996b9fe3",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "pose": "copa_aterro_revisao",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/cgs/copa_aterro_revisao.png",
+          "sha256": "2e477dd7bd1cdb42231b930919fe24131431148bc906a1797b0596e54f54075a"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+          "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+          "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+          "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+        }
+      ],
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-f184211b-46ff-44fd-83ba-c756db3d5d80.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-f184211b-46ff-44fd-83ba-c756db3d5d80.png",
+      "native_sha256": "30396b5a0c1b81ba3824786acf72b748fad62f12b22dffe162d021b4996b9fe3"
+    },
+    {
+      "file": "game/images/cgs/copa_aterro_revisao_noite.png",
+      "sha256": "a294efb9dcaf58dac82ecb148c7ebdd484a87cce73586793181e0bd13a3cd449",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "pose": "copa_aterro_revisao_noite",
+      "clothing": "B uniforme de treino",
+      "method": "builtin image_gen; bytes sem edicao",
+      "references": [
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/copa_aterro_revisao.png",
+          "sha256": "30396b5a0c1b81ba3824786acf72b748fad62f12b22dffe162d021b4996b9fe3"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/aterro_abrigo_noite.png",
+          "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb"
+        }
+      ],
+      "native_original": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d559-ebec-70a0-bae7-e0b11faa50fe\\exec-ede1a7fe-8106-4cca-a691-e2c1c3c68d4a.png",
+      "native_archive": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\exec-ede1a7fe-8106-4cca-a691-e2c1c3c68d4a.png",
+      "native_sha256": "a294efb9dcaf58dac82ecb148c7ebdd484a87cce73586793181e0bd13a3cd449"
+    }
+  ],
+  "qa_previews": [
+    {
+      "file": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\qa-esportivo-real-copa_tomas.png",
+      "sha256": "a2195844fb6f92be7d4b338bb2d61bcb13898268d8b19b324406ef1b93d7433d",
+      "method": "Captura da interface nativa WinForms DrawToBitmap, PictureBox com asset original e BackgroundImage de abrigo dia/noite; nao altera asset"
+    },
+    {
+      "file": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\qa-esportivo-real-copa_danilo.png",
+      "sha256": "1349bee3aea3aa503111f080c98626f29536e5af70225e7c0bb2f2a5d5126fd0",
+      "method": "Captura da interface nativa WinForms DrawToBitmap, PictureBox com asset original e BackgroundImage de abrigo dia/noite; nao altera asset"
+    },
+    {
+      "file": "X:\\dev-tmp\\requirements-whisper\\campeonato-13nov\\arte\\qa-esportivo-real-copa_renato.png",
+      "sha256": "30b5f044985764f9e57bd71fca5e5bd2690e961ce0c6c12cdb8e029d7f099b4a",
+      "method": "Captura da interface nativa WinForms DrawToBitmap, PictureBox com asset original e BackgroundImage de abrigo dia/noite; nao altera asset"
+    }
+  ],
+  "verification_limits": [
+    "Inspecao visual de cada retorno image_gen e preview nativo com fundos reais; sem SDK/HTML",
+    "Sem teste de consumidores narrativos, save/load/rollback ou caixas reais de dialogo",
+    "Bbox alpha>0 inclui residuos baixos; perfil de pes usa alpha>=128",
+    "Sem edicao de bitmap fora do builtin image_gen; bytes finais identicos ao nativo"
+  ]
+}

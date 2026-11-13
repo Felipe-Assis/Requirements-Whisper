@@ -19,6 +19,12 @@ def verified_evidence(root, asset, record):
 def enrich_occurrences(root, rows, sources):
     registry = root / "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json"
     records = json.loads(registry.read_text(encoding="utf-8")) if registry.exists() else {}
+    for name in ("ocorrencias-evidencias.json", "ocorrencias-f1-f2-varal.json"):
+        current = root / "docs/arte/catalogo-final-elenco-copa-2026-11-13" / name
+        if current.exists():
+            additions = json.loads(current.read_text(encoding="utf-8"))
+            for path, proofs in additions.get("executions", {}).items():
+                records.setdefault("executions", {}).setdefault(path, []).extend(proofs)
     conditions = {}
     for path, lines in sources.items():
         stack = []

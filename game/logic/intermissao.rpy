@@ -298,6 +298,9 @@ init python:
         return (acao,)
 
     def im_ja_feita(semana, acao, poi, alvo, rota=None):
+        # Guardar o site cobra a atividade, mas não impede retomar a mesma etapa.
+        if acao == "favor" and str(alvo).startswith("copa_aterro:"):
+            return str(alvo).split(":")[1] in _favor_ref("copa_aterro")["etapas"]
         if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
             reg = im_registro_bloco(semana, rota, criar=False)
         else:

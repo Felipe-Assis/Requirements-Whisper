@@ -1,0 +1,105 @@
+diff --git a/game/tests/favores.rpy b/game/tests/favores.rpy
+index bdc812f..4c0ad30 100644
+--- a/game/tests/favores.rpy
++++ b/game/tests/favores.rpy
+@@ -23,7 +23,7 @@ screen rw_favores_simbolos():
+         align (0.5, 0.5)
+         spacing 32
+         text "Inspeção dos símbolos · catálogo editorial" style "nb_titulo" xalign 0.5
+-        grid 7 2:
++        grid 5 3:
+             spacing 18
+             for favor in FAVORES.values():
+                 frame:
+@@ -66,7 +66,7 @@ testsuite favores:
+             del renpy._rw_favores_prefs
+ 
+     testcase catalogo_e_aceite_idempotente:
+-        assert eval len(FAVORES) == 14
++        assert eval len(FAVORES) == 15 and "copa_aterro" in FAVORES
+         assert eval all(renpy.loadable(f["icone"]) for f in FAVORES.values())
+         assert eval favores_lista_dados() == []
+         $ rw_favor_invalido = favor_aceitar("inexistente")
+@@ -81,7 +81,7 @@ testsuite favores:
+         run Show("rw_favores_simbolos")
+         pause until screen "rw_favores_simbolos"
+         pause 0.3
+-        screenshot rw_insp.cap("favores_14_simbolos")
++        screenshot rw_insp.cap("favores_15_simbolos")
+         assert eval not favores_aceitos
+ 
+     testcase aceitar_na_cena_real_com_aviso_e_fonte_maior:
+diff --git a/game/tests/favores_historias.rpy b/game/tests/favores_historias.rpy
+index 5f2f446..104f065 100644
+--- a/game/tests/favores_historias.rpy
++++ b/game/tests/favores_historias.rpy
+@@ -112,8 +112,8 @@ testsuite favores_historias:
+             persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._rw_fh_prefs
+             del renpy._rw_fh_prefs
+ 
+-    testcase quatorze_historias_com_etapas_reais:
+-        assert eval len(FAVORES_HISTORIAS) == 14
++    testcase quinze_historias_com_etapas_reais:
++        assert eval len(FAVORES_HISTORIAS) == 15 and "copa_aterro" in FAVORES_HISTORIAS
+         assert eval all(renpy.has_label(h["label"]) for h in FAVORES_HISTORIAS.values())
+         assert eval all(h["conclusao"] != "convite" for h in FAVORES_HISTORIAS.values())
+ 
+diff --git a/game/tests/favores_integracao.rpy b/game/tests/favores_integracao.rpy
+index 57ca899..dafe58a 100644
+--- a/game/tests/favores_integracao.rpy
++++ b/game/tests/favores_integracao.rpy
+@@ -73,7 +73,7 @@ testsuite favores_integracao:
+             del renpy._rw_fi_prefs
+ 
+     testcase mapa_so_oferece_etapas_abertas_na_semana:
+-        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar"}
++        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar", "copa_aterro:combinar"}
+         assert eval not [o for o in im_opcoes(3, todas=True) if o["acao"] == "favor" and o["alvo"] == "concurso_joice:preparar"]
+         assert eval not favores_aceitos
+ 
+diff --git a/tools/test_favores.py b/tools/test_favores.py
+index 83747ba..f1b0c4a 100644
+--- a/tools/test_favores.py
++++ b/tools/test_favores.py
+@@ -26,12 +26,13 @@ class FavoresTests(unittest.TestCase):
+         load_init("game/data/favores.rpy", self.ns)
+         load_init("game/logic/favores.rpy", self.ns)
+ 
+-    def test_catalogo_tem_quatorze_simbolos_distintos_validos(self):
++    def test_catalogo_tem_quinze_simbolos_distintos_validos(self):
+         catalogo = self.ns["FAVORES"]
+-        self.assertEqual(len(catalogo), 14)
++        self.assertEqual(len(catalogo), 15)
++        self.assertIn("copa_aterro", catalogo)
+         icons = [ROOT / "game" / favor["icone"] for favor in catalogo.values()]
+-        self.assertEqual(len(set(icons)), 14)
+-        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), 14)
++        self.assertEqual(len(set(icons)), 15)
++        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), 15)
+         for icon in icons:
+             self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+ 
+diff --git a/tools/test_favores_integracao.py b/tools/test_favores_integracao.py
+index 54ed5af..6bcb994 100644
+--- a/tools/test_favores_integracao.py
++++ b/tools/test_favores_integracao.py
+@@ -36,9 +36,11 @@ class FavoresNucleoTests(unittest.TestCase):
+             "im_pagar_acao": lambda op: self.pagos.append(op["valor"]),
+             "im_aplicar_recompensa": lambda op: None,
+             **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento", "Celina")},
++            "NOME_COPA_TOMAS": "Tomás Azevedo", "NOME_COPA_DANILO": "Danilo Moura", "NOME_COPA_RENATO": "Renato Nakamura",
+             "MAPA_LUGARES": {}, "IM_ACOES": {}, "IM_ORDEM_ACOES": [], "MAPA_ICONE_ACAO": {},
+             "ROUTES": {r: {"mapa": {"pois": []}} for r in ("saude", "startup", "corporativo")},
+             "renpy": SimpleNamespace(
++                image=lambda *a, **k: None,
+                 show_screen=lambda *a, **k: self.avisos.append((a, k)),
+                 sound=SimpleNamespace(play=lambda *a, **k: self.sons.append(a)),
+                 notify=lambda texto: self.notas.append(texto),
+@@ -47,6 +49,7 @@ class FavoresNucleoTests(unittest.TestCase):
+                 hide=lambda tag: None),
+         }
+         for caminho in ("game/data/favores.rpy", "game/data/favores_historias.rpy", "game/logic/favores.rpy",
++                        "game/data/campeonato.rpy", "game/logic/campeonato.rpy",
+                         "game/data/favores_mundo.rpy", "game/logic/favores_mundo.rpy"):
+             load_init(caminho, self.ns)
+         self.f = self.ns

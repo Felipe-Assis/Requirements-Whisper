@@ -1,0 +1,634 @@
+{
+  "scope": "static_only",
+  "reviews": [
+    {
+      "path": "game/data/backgrounds.rpy",
+      "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+      "reviewed_sha256": "4989381d6b0e54ca2e8d9fb11e3179079488d16fe6340cdc229cf88e68f9250d",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "5689a114e85478a2583cfc1fcad1bb5f58a4003543921a151bdb25b792384b09",
+          "justification": "Bases dia/noite do quarto, consultório, central Farol e sala de vidro Trocado com dimensões reais; aliases compartilhados e arquivos antigos preservados.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        }
+      ]
+    },
+    {
+      "path": "game/data/intermissoes_saude.rpy",
+      "original_sha256": "0d585f00c957bde5ca730b76a26146326bed9b66a5191f8d75fa037047b55780",
+      "reviewed_sha256": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "e42096487a1a2dd085efc39743d39141107fa2589ad8452007647e4c90152b42",
+          "justification": "Variante noturna do mesmo POI ambulatório, sem mudar semana de abertura, local ou ações.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        },
+        {
+          "reviewed_sha256": "93f995ad0a58340787c5b62a14494d7da8ece1389bb93c856f4b9539262eff19",
+          "justification": "Retornos opcionais de Ivo e Célia; conteúdo anterior preservado integralmente.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        }
+      ]
+    },
+    {
+      "path": "game/data/intermissoes_startup.rpy",
+      "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
+      "reviewed_sha256": "66787e150dd13c97fe81145864a29f9610b7efc3470fb7583154ee7595344e50",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "6ffa0c23a4ee236eb2c890403b31ec9e94d78d0302fd88f35ce2ae1b2ee0ae85",
+          "justification": "Sala de vidro própria do segundo andar do casarão, com variante noturna; agenda e ações preservadas.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        },
+        {
+          "reviewed_sha256": "84ace380ac331db863429d7edf95630f5f8157e2e5030cae740c0e306672e993",
+          "justification": "Retornos opcionais de Ítalo; conteúdo e clube anteriores preservados.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        }
+      ]
+    },
+    {
+      "path": "game/data/intermissoes_corporativo.rpy",
+      "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
+      "reviewed_sha256": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "b648123154840a280a5dec526cc466ec8843e9d003d109f62ef5567268b051ed",
+          "justification": "Variante noturna da central do terceiro andar, com agenda e ações preservadas.",
+          "review_document": "docs/validacao/integracao-preservacao.md"
+        },
+        {
+          "reviewed_sha256": "36d05c1cbfb24335cb00ec17473520f4b3b23ddb92240e888c3f5b2b26ba2e74",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
+      "reviewed_sha256": "4d108b5bca19dd4f5c3b166d9fc52b0ec3109146983318d61b119bd04421dc4c",
+      "justification": "Intermissao integrada a Copa; im_ja_feita cobre calendario do favor sem alterar abertura.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/campeonato-2026-11-13/integracao/snapshot-final.json",
+          "sha256": "a873c4a0f712f64e0d17fb879713ab8cfeef7ccb2e81c7c58609914f8ac139bf"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
+          "justification": "Blocos de noite, migração e custo idempotente; presença de Joice e campus sem remover funções e conteúdos anteriores.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "956eb22c0b22b2ab74cd011fde7becc39746265620b5d0afbad0d96a575d04e7",
+          "justification": "Campus usa custos e registros existentes; interiores usam hora corrente, sem cobrar troca de sala. Agendas e três rotas preservadas. Revisão e testes do motor registrados no relatório.",
+          "review_document": "docs/validacao/evolucao-integrada.md"
+        },
+        {
+          "reviewed_sha256": "a2c7ac17bdc34d4e54525bed1776b0e719ec802b3c32a30f53a929a94422c9e5",
+          "justification": "Visitas públicas limitadas por local e oficina opcional usam as opções, custos e registros semanais existentes. Os gates privados, as noites de campus, os defaults e labels anteriores permanecem; a consulta pública não concede contatos, amizade, pistas ou registros de outra rota.",
+          "review_document": "docs/validacao/revisao-cruzada-nov10.md"
+        },
+        {
+          "reviewed_sha256": "d831a1537033a0444535ade9bf3bd7034a7ff259e90d42f0cad563685d30c2b2",
+          "justification": "Extensões de favores nos locais, opções, custos e rótulos existentes; nomes de pessoas adicionais, resumo de amizade com ganho efetivo e aviso de conquista sem duplicação. Diff examinado pelo coordenador; fontes e manifestos históricos preservados.",
+          "review_document": "docs/validacao/preservacao-favores-hud.md"
+        }
+      ]
+    },
+    {
+      "path": "game/story/intermissoes/startup/mentoria.rpy",
+      "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
+      "reviewed_sha256": "adc2873535596b0dcf897a046fc509b4f48c87f0fc72b9e83203d351d5282bc2",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
+          "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "caf9adabf3e7bc302cd2803334e946ef1fe93f93adeda52eb2d435dec1919119",
+          "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "f9908fc53c8ff310d0c5df16f2cec78e9ea04abdeb81945d3d392ee5020f6940",
+          "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        }
+      ]
+    },
+    {
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+      "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
+      "reviewed_sha256": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6",
+      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
+          "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
+          "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        }
+      ]
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_manha_base.png",
+      "original_sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f",
+      "reviewed_sha256": "959a9eadf42f77918425cd62e8f02a9a731d56ff911384458bd47e4c54a5c5db",
+      "justification": "Base do quarto enriquecida na rodada mainquests; snapshot sete-quarto substitui o candidato piloto e preserva flags de progresso.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-sete-quarto.json",
+          "sha256": "53a6ebb6e4b003b5d684559d0cb83310304e052b063a25fbbb6865f24432bf44"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "c5f976784a972b3bca24e902cf4758cd3679d41d134a81a0b7f596d9983b6c8b",
+          "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+          "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/interiores-piloto/originais/quarto_manha_base.png",
+        "sha256": "e5f5e9b51328a7660f6e07616e6394235eab5209cc6a34887f7747cd5685a24f"
+      }
+    },
+    {
+      "path": "game/images/evolucao/quarto/quarto_noite_base.png",
+      "original_sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595",
+      "reviewed_sha256": "edbff26602691cd818c535bd0a7f1b2e0304e0451c8fe7d56a3dcab3d29b54d8",
+      "justification": "Base do quarto enriquecida na rodada mainquests; snapshot sete-quarto substitui o candidato piloto e preserva flags de progresso.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-sete-quarto.json",
+          "sha256": "53a6ebb6e4b003b5d684559d0cb83310304e052b063a25fbbb6865f24432bf44"
+        }
+      ],
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "f6af891b1d8aa51d87e011950c5a580590897a72c8420c7edce3eaf807faa150",
+          "justification": "Acabamento do piloto dos interiores aprovado pelo coordenador nas pranchas comparativas (docs/arte/interiores-piloto/qa/comparativo.png e quarto-qa-comparativa.png), sem mudar geometria, hotspots nem alias. Original conferido por hash e preservado em docs/arte/interiores-piloto/originais/; reverter = copiar o original de volta. Teste no SDK e QA final ainda pendentes.",
+          "review_document": "docs/arte/interiores-piloto/integracao-manifesto.json"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/interiores-piloto/originais/quarto_noite_base.png",
+        "sha256": "54c0bc3a77ccbe3f9accbdd2f174319a4ef097a177cd7c831856445ceca1c595"
+      }
+    },
+    {
+      "path": "game/images/bg/cozinha_noite.png",
+      "original_sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8",
+      "reviewed_sha256": "a972afd34079c4a5fcfeea07dcd101e0f8d35269b99a036444b30e702f4c9152",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-cozinha-cinema/cozinha_noite.png",
+        "sha256": "79a9bfc09a2225b9181247becce07df8f00c5e5f28900d98d11de4c39fd3b9c8"
+      }
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_manha.png",
+      "original_sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3",
+      "reviewed_sha256": "6dd00d1e3db4c094f2da27a1ac75ee24e468e5ebe1aa19e07d30e3487afd6c5b",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_manha.png",
+        "sha256": "dfafc31621aaf34ae23b9afbd77be5b3b7c40ea9cd1c7658b61b1fa725aaa5f3"
+      }
+    },
+    {
+      "path": "game/images/bg/empresa_cafe_tarde.png",
+      "original_sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556",
+      "reviewed_sha256": "6082704123977ea9671009dbda3c84228361b8f72237995209dddebbe980dce1",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/empresa_cafe_tarde.png",
+        "sha256": "57e6a14c4fba47435bde23deb1137a0695eaa4eb3d6b1a532ce468bc54761556"
+      }
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_manha.png",
+      "original_sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3",
+      "reviewed_sha256": "9b764897741e450067ad4891b05a077d9eec44dd6937bdaaaa9c36085f9020aa",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+          "sha256": "41f66265a6a486e6b4d50f372369472d99fe681b7cebe41ed616aca7fce75447"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_manha.png",
+        "sha256": "7424bfa7c2910096680c45087eff75b64d8238998045d05f34068968c95d6ad3"
+      }
+    },
+    {
+      "path": "game/images/bg/empresa_exterior_noite.png",
+      "original_sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614",
+      "reviewed_sha256": "c09ff27db82dee7819a1cea80ace25c3f558001503b60db2e5fa13ecc01f2f9d",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+          "sha256": "41f66265a6a486e6b4d50f372369472d99fe681b7cebe41ed616aca7fce75447"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/empresa_exterior_noite.png",
+        "sha256": "9fa2d3f6c2a809ef701402570cbbfe915f84f6bf3dae2829d44a9249537d2614"
+      }
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_festa.png",
+      "original_sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983",
+      "reviewed_sha256": "00642315c4d9a4e645e22bf95cb300032025aa3a24d9d34fa1745f14fd77d2ae",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_festa.png",
+        "sha256": "8a59463d05ba5aaa64d7dc0c64626cd411eee7483f445cb0f20e053e65259983"
+      }
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_manha.png",
+      "original_sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e",
+      "reviewed_sha256": "6585145ffa36c7469e5e468614c1e42de92264e3d3768e106cd63a1f6becfd64",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_manha.png",
+        "sha256": "f6e5e83ccd4dcaf6da06d0636071dbe3f7ce856f418372de96596fb60540da7e"
+      }
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_noite.png",
+      "original_sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d",
+      "reviewed_sha256": "d2c5a42626f960a19d1678b773aa2ee59a068cd5c86348982f8834bda9df9839",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_noite.png",
+        "sha256": "3871134fcc9ad60b5e27f844be82b03d9ff2ad0ae2870bf9e15085275581df8d"
+      }
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_tarde.png",
+      "original_sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45",
+      "reviewed_sha256": "455e6ff626d51e1ea989da3b3015463d0afdbca1b6e0e4be43e549979e3e5a12",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_tarde.png",
+        "sha256": "fcbec3927ff2a5e8f77afa61910414a64d415a7e2c2bfd48a5dfe22049930e45"
+      }
+    },
+    {
+      "path": "game/images/bg/escritorio_interior_vazio.png",
+      "original_sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf",
+      "reviewed_sha256": "9202d1af74f62b8b685ec5c403432d35cacb920346327e8f7bfb51a8bc27b7a1",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/escritorios-originais/escritorio_interior_vazio.png",
+        "sha256": "f1a175085cb334ed0e4336b8ae6207e5d2b60e454064bdd67dfcf7b70c1c0ebf"
+      }
+    },
+    {
+      "path": "game/images/bg/fachada_instituto_tarde.png",
+      "original_sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b",
+      "reviewed_sha256": "51cb2540676d25606adfe6e6f90f90339ab3e7c046bee34ee76f0d04771248cb",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+          "sha256": "41f66265a6a486e6b4d50f372369472d99fe681b7cebe41ed616aca7fce75447"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/fachadas-originais/fachada_instituto_tarde.png",
+        "sha256": "90472f245374fa66f08c66191403eca905584d6e8dcde1086bc83c784ab2303b"
+      }
+    },
+    {
+      "path": "game/images/bg/refeitorio_tarde.png",
+      "original_sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b",
+      "reviewed_sha256": "f86acc7e35d90d2fcbc5ac1d298dd38f984b4b0de49e1fd278637a07269480fe",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais/refeitorios/refeitorio_tarde.png",
+        "sha256": "51eb13d350b0582c8f6ae6dceabee638fcca434e38ff30456e8200be836b494b"
+      }
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_manha.png",
+      "original_sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df",
+      "reviewed_sha256": "9ddbea164f3d21071f7f1dbbd66e9b310613b2e09559ece7b25a9717899b249e",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_manha.png",
+        "sha256": "b8f31dc6b791de0475c539302167854d990a7d7499f41cd9d3e11e0b9d05e3df"
+      }
+    },
+    {
+      "path": "game/images/bg/sala_reunioes_tarde.png",
+      "original_sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505",
+      "reviewed_sha256": "44f1ee2307c314ea648c7f6dea5f445facdbd45fc19e90585cb60026d407fc86",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-localidades.json",
+          "sha256": "406fd4ba647e350efb5d83af7788fd22080e39426f1d7bfb26fe07edb49e8640"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/polo-refinos-originais/sala_reunioes_tarde.png",
+        "sha256": "2f39a20062285a8840a2569811a6385a07e615ed5589c88eeba112778012b505"
+      }
+    },
+    {
+      "path": "game/images/bg/startup_coworking_manha.png",
+      "original_sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c",
+      "reviewed_sha256": "a4ffd375efcace7bd2977d4add8db7bfbc94121e5be3ad12ed4b0abab762761c",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_manha.png",
+        "sha256": "b9e78ca2d3155716563effe8d3c5d28928477b6b95ed4b36aedb3e0d8d1db08c"
+      }
+    },
+    {
+      "path": "game/images/bg/startup_coworking_noite.png",
+      "original_sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8",
+      "reviewed_sha256": "0b9ffdc803df950aa8ba6eb52f52ef52a38907a36722cd6a41b82772c920f678",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_noite.png",
+        "sha256": "92a3ac793002faca18d7dfff7721801ea39035406e3625adc8cfcf92ff3840b8"
+      }
+    },
+    {
+      "path": "game/images/bg/startup_coworking_tarde.png",
+      "original_sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5",
+      "reviewed_sha256": "33f5dae65a210f49d54f5a4fe91dc7a6b41ab1308dabb525d125e24121a49db7",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-coworking-telas/startup_coworking_tarde.png",
+        "sha256": "5acfd65bf3e7745e3ec2b8a101cfaa38eda2b51f8bc1cddc3e6d1cfc0afcd7b5"
+      }
+    },
+    {
+      "path": "game/images/bg/transicao_onibus.png",
+      "original_sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8",
+      "reviewed_sha256": "ab56aa85240e967f4b062c1fd7c4f1fedc9779ade6e19af29ada07f394b104b9",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-documentacao.json",
+          "sha256": "41f66265a6a486e6b4d50f372369472d99fe681b7cebe41ed616aca7fce75447"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transicoes/transicao_onibus.png",
+        "sha256": "1867ca98b46a9a1512d7b3512ddf3b82432b9aed6538a7bffc33b3ec6a1dc6a8"
+      }
+    },
+    {
+      "path": "game/images/bg/transito_manha.png",
+      "original_sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22",
+      "reviewed_sha256": "209079a5847ca72deab92e0229904d1a1952e7c4933cd9f4ef0f59fa9641e691",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_manha.png",
+        "sha256": "169873ce7a7bdc8af7918f6fba285399365adea114e1be0ae8c242245f308c22"
+      }
+    },
+    {
+      "path": "game/images/bg/transito_noite.png",
+      "original_sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a",
+      "reviewed_sha256": "55911a55d30c816f6f2aff16d86389bba95911f1a8c2b7fb048d9057ef808d79",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_noite.png",
+        "sha256": "64ea01b5890e76c8128abb906fd9829e55eac039cbebcc73fb7e0fca3d7f8b0a"
+      }
+    },
+    {
+      "path": "game/images/bg/transito_tarde.png",
+      "original_sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec",
+      "reviewed_sha256": "6e9431aca89d0412cb4f75fc2e8e44c1b9e1b55546e344fc77d221567b3cc7fc",
+      "justification": "Substituicao de cenario integrada e registrada no manifesto indicado; original preservado separadamente, sem restaurar arte superada.",
+      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "evidence": [
+        {
+          "path": "docs/arte/producao-cenarios-2026-11-12/manifesto-integracao-vida.json",
+          "sha256": "5d0da7ddf32fd9dee701ee9d71edf6b149aad6deb5ae22bee2673f463c033da3"
+        }
+      ],
+      "preserved_original": {
+        "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
+        "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
+      }
+    }
+  ],
+  "archived_references": {
+    "game/images/bg/central_atendimento_manha.png": {
+      "path": "game/images/_deprecated/bg/central_atendimento_manha.png",
+      "sha256": "5c3b3c4fd38e48dc6d8b83c1634ddc0a6db16dd402f451541352470dc84797c0",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/central_atendimento_tarde.png": {
+      "path": "game/images/_deprecated/bg/central_atendimento_tarde.png",
+      "sha256": "6d4fdbbf3130931786ab9da7afebc16b7fdc2df149c60d1f02432aeccbe191f5",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/escritorio_festa.png": {
+      "path": "game/images/_deprecated/bg/escritorio_festa.png",
+      "sha256": "8e7b9dbaac2db034e76bf6ed95e5009a9561b6fcc06741925b427ff6cc61f999",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/escritorio_medica.png": {
+      "path": "game/images/_deprecated/bg/escritorio_medica.png",
+      "sha256": "101126c5f777ca6cc7dcd0ecde48f7930a5cc101f317c54662ea3c9d3ec9b206",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/quarto_manha.png": {
+      "path": "game/images/_deprecated/bg/quarto_manha.png",
+      "sha256": "a7b2ef70488e04475cc92b6ef254991760d66eb8abd0c359ce1ca84c9b25a886",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/quarto_noite.png": {
+      "path": "game/images/_deprecated/bg/quarto_noite.png",
+      "sha256": "05869f50d5ccefaef050d1021dfcb8f33baef59af6a9a44c4fb77d3273c94f74",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    },
+    "game/images/bg/transito_dia.png": {
+      "path": "game/images/_deprecated/bg/transito_dia.png",
+      "sha256": "9c224df48815c01dfc37fff85dd1e8debbc7c1551d89bf6fc0c88e9b4819a635",
+      "manifest": "docs/arte/localidades-final-2026-11-12/arquivamento.json",
+      "manifest_sha256": "5d3b3c9c1b68e5dd1c0af5fc2f9d4b609e7d024479e399d87ef7211788d12f02"
+    }
+  }
+}

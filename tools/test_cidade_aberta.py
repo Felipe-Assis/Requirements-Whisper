@@ -2,7 +2,10 @@
 import unittest
 from types import SimpleNamespace
 
-from test_world_routine import load_init
+try:
+    from tools.test_world_routine import load_init
+except ImportError:  # executado de dentro de tools/
+    from test_world_routine import load_init
 
 
 class CidadeAbertaTests(unittest.TestCase):
@@ -28,6 +31,8 @@ class CidadeAbertaTests(unittest.TestCase):
         }
         load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/logic/intermissao.rpy", self.ns)
+        load_init("game/logic/cenarios_novos.rpy", self.ns)
+        self.ns.setdefault("CENARIOS_ACOES", {})
         load_init("game/logic/joice.rpy", self.ns)
         load_init("game/data/cidade_aberta.rpy", self.ns)
         load_init("game/logic/cidade_aberta.rpy", self.ns)

@@ -1,0 +1,35 @@
+{
+  "stage": "B integrado em codigo; CPU4 passed; SDK pendente; A nao registrado",
+  "files": [
+    {
+      "path": "game/data/favores_corpos.rpy",
+      "sha256": "08e753ecefcb80836b74e58bb27a870dd0f590c60315d88fcf1260072d4019db"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "3157aac1fd3b628ae6674930d69cc6677a5bd387456825ab8a82870c79075653"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "89bbe53963a8e6f7117ffe7a00e306f267a3bb78ad6258d9ee35a9036b5a5391"
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "sha256": "e8ef75b9b302893d5947bc7e9ff493ae949baa95f59dd84b00b0b14ca95f60c1"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "sha256": "036c199d20884fc22c2014553f02c36c95fd109a15b88b8ac154af17c0a3e995"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "1846207b684581711bab20257f25b3acb9222a6e6132db7942a373a2c4f251e1"
+    },
+    {
+      "path": "tools/test_corpos_favores.py",
+      "sha256": "d462d73a9beb927d755da386ca0293931fbab0284b390a8d78c58794432672f8"
+    }
+  ],
+  "baseline_common": "baseline-pos-copa.json",
+  "delta": "delta-integracao-b.patch"
+}

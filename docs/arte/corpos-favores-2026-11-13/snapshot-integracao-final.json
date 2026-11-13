@@ -1,0 +1,1063 @@
+{
+  "status": "Integration tested; no commit; HTML deferred to coordinator",
+  "sdk_released_message": "msg_80da6e5a1a0c",
+  "runtime_and_test_files": [
+    {
+      "path": "game/data/favores_corpos.rpy",
+      "sha256": "be153c3470d7937901468d7fc072b5c75c990e15e946c13c5b5226bf9a056462",
+      "bytes": 4551
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "8fff0a78cbcbf79fc4002f10a4b95de0a7035e8ced5b9a60b09c2182a587159c",
+      "bytes": 38792
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "3157aac1fd3b628ae6674930d69cc6677a5bd387456825ab8a82870c79075653",
+      "bytes": 3054
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "sha256": "e8ef75b9b302893d5947bc7e9ff493ae949baa95f59dd84b00b0b14ca95f60c1",
+      "bytes": 10855
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "sha256": "036c199d20884fc22c2014553f02c36c95fd109a15b88b8ac154af17c0a3e995",
+      "bytes": 7678
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy",
+      "sha256": "a3291b5ddfbfdddba2858f8a43e7a836c4198d1b39f3a9ad944b1d2ebdfb3d5d",
+      "bytes": 10128
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "1846207b684581711bab20257f25b3acb9222a6e6132db7942a373a2c4f251e1",
+      "bytes": 9649
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "sha256": "d38c952c6d1f5190a0cf9bb4a5042e9ce9be7acca75995d88fd4776eb0990b3d",
+      "bytes": 8348
+    },
+    {
+      "path": "game/tests/avatares_favores.rpy",
+      "sha256": "4dbf38f9bbd5ff26b41b6cf5da085f8f68ff9f22b9f556cbefde90bd70a6b8a3",
+      "bytes": 5097
+    },
+    {
+      "path": "game/tests/corpos_favores.rpy",
+      "sha256": "aecb7ca81f6930c35c6d76de260ce44af0894a4b17d16d3370a0a12a27cbd9ff",
+      "bytes": 6905
+    },
+    {
+      "path": "game/tests/corpos_favores_isolamento.rpy",
+      "sha256": "457179fb27bcd3cf762b825b4249b74aa4e727259edbbc831f76f91752d98df9",
+      "bytes": 5091
+    },
+    {
+      "path": "tools/test_corpos_favores.py",
+      "sha256": "1827770554ea52843110c4e7a3a52faacc52b1080adecc7417f048731b31bbe7",
+      "bytes": 3984
+    }
+  ],
+  "assets": [
+    {
+      "path": "game/images/characters/favor_dora/neutral.png",
+      "sha256": "7f328d10ca31df892a5904c2a8f8d9433f3186687cb0e3a609363a48117f46da",
+      "bytes": 1417904,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 14,
+          "command": "show favor_dora neutral at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_dora/explicando.png",
+      "sha256": "d0811d9df0c0dce59bc18a2b3e9a39f52c65d04ae037b4641b34cd565603a202",
+      "bytes": 1470785,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 18,
+          "command": "show favor_dora explicando at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_dora/reacao.png",
+      "sha256": "40ccd39893a3837bfe2903d152a66ce1e88e3e84aff9198ac0107626fc69d4b4",
+      "bytes": 1305150,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 33,
+          "command": "show favor_dora reacao at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_dora/alternativo_neutral.png",
+      "sha256": "486120eab20517cee5c905c4a6a8b634ffb8177fc62758a18f72e6b2b9155a55",
+      "bytes": 1497222,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 62,
+          "command": "show favor_dora alternativo_neutral at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_dora/alternativo_explicando.png",
+      "sha256": "6d55993a083f09833918906a106070165d38756124c46b2b1fc9c09fb93474b9",
+      "bytes": 1544443,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 66,
+          "command": "show favor_dora alternativo_explicando at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_dora/alternativo_reacao.png",
+      "sha256": "282bf52934823964aa3744ab15001caae5f7a1c32855367ee710035ca90657c9",
+      "bytes": 1425624,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 85,
+          "command": "show favor_dora alternativo_reacao at favor_corpo_varal_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/neutral.png",
+      "sha256": "d3be65bb216b4a643112225f3683dbcf41d54caf73c161f7fb32cf61eea3bfcb",
+      "bytes": 1300044,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 15,
+          "command": "show favor_iara neutral at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/explicando.png",
+      "sha256": "d70b214cf178c7e6d59febe418a65ae29fd0c3cf593c2a3d373ade20a9934fee",
+      "bytes": 1322813,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 35,
+          "command": "show favor_iara explicando at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/reacao.png",
+      "sha256": "c80a8eab936c10e9f55559675917113e87e12ea2c2bf5f4cfea5d8a2e8a0ed26",
+      "bytes": 1286291,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 22,
+          "command": "show favor_iara reacao at favor_corpo_varal_direita"
+        },
+        {
+          "line": 37,
+          "command": "show favor_iara reacao at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/alternativo_neutral.png",
+      "sha256": "35fe6397aad76b3e7a62c6d77f1ddbd116d2759f3ce6bf8edf80b965fdce3a56",
+      "bytes": 1312404,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 63,
+          "command": "show favor_iara alternativo_neutral at favor_corpo_varal_direita"
+        },
+        {
+          "line": 90,
+          "command": "show favor_iara alternativo_neutral at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/alternativo_explicando.png",
+      "sha256": "d911c60a5c8e05b74c83246c44c1a8283c8b8c9041959a43cb1559b3e36305c0",
+      "bytes": 1348460,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 67,
+          "command": "show favor_iara alternativo_explicando at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_iara/alternativo_reacao.png",
+      "sha256": "c8f625acbcedb9ffe4996ea19135807756b00bdbdf075535011c1243a38ffd0a",
+      "bytes": 1321522,
+      "consumer": "game/story/favores/07_varal.rpy",
+      "shows": [
+        {
+          "line": 83,
+          "command": "show favor_iara alternativo_reacao at favor_corpo_varal_direita"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/neutral.png",
+      "sha256": "23c7d45aa35bd7a86f7e4903b6059a7c4daa3693b6c6032c7c56645af075b86f",
+      "bytes": 1531210,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 16,
+          "command": "show favor_lia neutral at favor_corpo_cozinha_esquerda"
+        },
+        {
+          "line": 43,
+          "command": "show favor_lia neutral at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/explicando.png",
+      "sha256": "73e0e9ca02e6f19662bdc2f88d3db1e6263f0a270abd093ff21ad29c72739175",
+      "bytes": 1462719,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 30,
+          "command": "show favor_lia explicando at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/reacao.png",
+      "sha256": "c99209a0ed88c4c3dadfe5091bbcce938900ac39a68caf4f25e11003e796e31d",
+      "bytes": 1437953,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 34,
+          "command": "show favor_lia reacao at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_neutral.png",
+      "sha256": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587",
+      "bytes": 1473796,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 92,
+          "command": "show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda"
+        },
+        {
+          "line": 128,
+          "command": "show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_explicando.png",
+      "sha256": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0",
+      "bytes": 1537420,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 119,
+          "command": "show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_reacao.png",
+      "sha256": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2",
+      "bytes": 1429042,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 123,
+          "command": "show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/neutral.png",
+      "sha256": "87b830abc8e7de5ba36ffd8333f3d5e025a9abdc2a29bc03c049149616517f98",
+      "bytes": 1427111,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 15,
+          "command": "show favor_guto neutral at favor_corpo_cozinha_direita(30)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/explicando.png",
+      "sha256": "d52d8ed69d0baeb21dcee4c9bf506a6fd3ae0ca3ed4974e4e2f39a1a777b29c7",
+      "bytes": 1431642,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 32,
+          "command": "show favor_guto explicando at favor_corpo_cozinha_direita(0)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/reacao.png",
+      "sha256": "66c49c28c5d01d91d58cd69bf41cdc1af74a33cbbaaf1bb91268be0a03e0a05a",
+      "bytes": 1413187,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 44,
+          "command": "show favor_guto reacao at favor_corpo_cozinha_direita(18)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/alternativo_neutral.png",
+      "sha256": "0a9d0d5569d81413016b4a468e6a801dc8273b9a168807e92be0da02d9f9b54b",
+      "bytes": 1333303,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 93,
+          "command": "show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/alternativo_explicando.png",
+      "sha256": "9be4552f45082543030fd5ac00c9947cbe28d0512216876e6ee7fb874b68762a",
+      "bytes": 1379135,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 112,
+          "command": "show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_guto/alternativo_reacao.png",
+      "sha256": "271f1280c8547543ab050aebf250098680e24d964849381439fa2804f879585a",
+      "bytes": 1385761,
+      "consumer": "game/story/favores/05_jantar.rpy",
+      "shows": [
+        {
+          "line": 121,
+          "command": "show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_explicando.png",
+      "sha256": "48fad04c0e79fa341ac4d435ae2ebf19317bbce87b29abd7cfb79b4ffe5006cc",
+      "bytes": 1357430,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 66,
+          "command": "show favor_ademar alternativo_explicando at favor_corpo_cinema"
+        },
+        {
+          "line": 70,
+          "command": "show favor_ademar alternativo_explicando at favor_corpo_cinema"
+        },
+        {
+          "line": 82,
+          "command": "show favor_ademar alternativo_explicando at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_neutral.png",
+      "sha256": "a1acb21549fef55c384b2baba247909dfc4054df5f864b9daba39e2594ef79ef",
+      "bytes": 1473530,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 54,
+          "command": "show favor_ademar alternativo_neutral at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/alternativo_reacao.png",
+      "sha256": "f9b80636990430c160d73a7bc770163169847c764b82a721a75e6df073799cd8",
+      "bytes": 1428995,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 93,
+          "command": "show favor_ademar alternativo_reacao at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/explicando.png",
+      "sha256": "bdcbaddc19ff0274e5c9167d04741fc0e21e2c7eec44f2c839e36bca16805bc9",
+      "bytes": 1522165,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 38,
+          "command": "show favor_ademar explicando at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/neutral.png",
+      "sha256": "2f2b0329b0df7986150c6833eed5fd39d82581b8e738546f761ec963297ca415",
+      "bytes": 1473870,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 36,
+          "command": "show favor_ademar neutral at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_ademar/reacao.png",
+      "sha256": "d18c045185006f5527fe8a37f50fe5d18285208888194f018710ebe52c245d76",
+      "bytes": 1452159,
+      "consumer": "game/story/favores/06_cineclube.rpy",
+      "shows": [
+        {
+          "line": 40,
+          "command": "show favor_ademar reacao at favor_corpo_cinema"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_explicando.png",
+      "sha256": "abaca6a4b770b36177754a3bc4fd16f12781bc254daebe43472278edbfed9beb",
+      "bytes": 1604691,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 79,
+          "command": "show favor_nair alternativo_explicando at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_neutral.png",
+      "sha256": "7369ae1fe3c46fa56a7f994383009b922af82c67f62e5fccd6d6c445d1c74b84",
+      "bytes": 1603458,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 77,
+          "command": "show favor_nair alternativo_neutral at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/alternativo_reacao.png",
+      "sha256": "4379a2f5e85a972783e9baba1ef3b3ff812e56921a512c7ed6a933d6f74cc054",
+      "bytes": 1541941,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 100,
+          "command": "show favor_nair alternativo_reacao at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/explicando.png",
+      "sha256": "d3a1f3b7d7510bf8d0ec1a95fb4f387241c73cdb04827b5b0830d20fc1c31017",
+      "bytes": 1661022,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 16,
+          "command": "show favor_nair explicando at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/neutral.png",
+      "sha256": "5f36091860de678ed49e1c6998fb9ae94b4619aadb9b3f7a16a70e3cbdf87171",
+      "bytes": 1662904,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 14,
+          "command": "show favor_nair neutral at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nair/reacao.png",
+      "sha256": "123adbe69077ecb89787ab114c0f16ac6f25972a6e66d8d5d6d545a0a25c09fc",
+      "bytes": 1669985,
+      "consumer": "game/story/favores/04_feira.rpy",
+      "shows": [
+        {
+          "line": 20,
+          "command": "show favor_nair reacao at favor_corpo_feira"
+        },
+        {
+          "line": 28,
+          "command": "show favor_nair reacao at favor_corpo_feira"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "sha256": "3f5887ab48032ef074180091b144fe5ff58ddc1d641b8b12a333e7fbe6a1fdf6",
+      "bytes": 1240383,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 122,
+          "command": "show favor_nina alternativo_explicando at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "sha256": "65c62cb56061150e681bf0bf831326120cde164f709a3f38d1b16a409da7615a",
+      "bytes": 1372973,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 118,
+          "command": "show favor_nina alternativo_neutral at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "sha256": "6f8153a074e38a101453f13e61ddeb4a18ceda14201642dcb776056a409f39e9",
+      "bytes": 1319053,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 125,
+          "command": "show favor_nina alternativo_reacao at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/explicando.png",
+      "sha256": "10b140ab5db74e61d58b05c0a0cca1367e58e530546ed038660f734988a78508",
+      "bytes": 1505152,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 35,
+          "command": "show favor_nina explicando at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/neutral.png",
+      "sha256": "b26b64abf5db2d89e2b622233f7a8895b54c0efd936ae59d4759d3deefdbf7cf",
+      "bytes": 1492262,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 30,
+          "command": "show favor_nina neutral at favor_corpo_atelie"
+        },
+        {
+          "line": 37,
+          "command": "show favor_nina neutral at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    },
+    {
+      "path": "game/images/characters/favor_nina/reacao.png",
+      "sha256": "ca93ea96029770ea6024861564336217a07a1f3b1c2b44d401b4e26d35826d72",
+      "bytes": 1406097,
+      "consumer": "game/story/favores/03_concurso_joice.rpy",
+      "shows": [
+        {
+          "line": 48,
+          "command": "show favor_nina reacao at favor_corpo_atelie"
+        },
+        {
+          "line": 52,
+          "command": "show favor_nina reacao at favor_corpo_atelie"
+        },
+        {
+          "line": 56,
+          "command": "show favor_nina reacao at favor_corpo_atelie"
+        }
+      ],
+      "execution": "corpos_favores::gestos_no_encontro",
+      "note": "All three gestures asserted; screenshot records final reaction, not each gesture."
+    }
+  ],
+  "unchanged_portraits": [
+    {
+      "path": "game/images/characters/favor_dora/portrait.png",
+      "sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+      "bytes": 1484258
+    },
+    {
+      "path": "game/images/characters/favor_iara/portrait.png",
+      "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+      "bytes": 1294385
+    },
+    {
+      "path": "game/images/characters/favor_lia/portrait.png",
+      "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+      "bytes": 1363674
+    },
+    {
+      "path": "game/images/characters/favor_guto/portrait.png",
+      "sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+      "bytes": 1302925
+    },
+    {
+      "path": "game/images/characters/favor_nair/portrait.png",
+      "sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+      "bytes": 1444515
+    },
+    {
+      "path": "game/images/characters/favor_ademar/portrait.png",
+      "sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+      "bytes": 1576025
+    },
+    {
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+      "bytes": 1476143
+    }
+  ],
+  "test_results": {
+    "corpos": [
+      62,
+      308
+    ],
+    "isolamento": [
+      11,
+      36
+    ],
+    "avatares": [
+      16,
+      79
+    ],
+    "presenca": [
+      32,
+      146
+    ],
+    "cpu": 5,
+    "lint": "clean 2026-11-13 13:10"
+  },
+  "logs": [
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/corpos-final.log",
+      "sha256": "6c0e27f0ddeb114deb3ebfef14280a5e3e3a8998e2ba9bc87ed004e7714eecca",
+      "bytes": 26108
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/isolamento-teclas-final.log",
+      "sha256": "bc2166965b8d627af3c22b6403f40e715c3df99d29073b6119644bd66449df4a",
+      "bytes": 5612
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/avatares-corrigido.log",
+      "sha256": "531688ddcc8cdfc9bd307139a65367a290812dfa9f06f6773a369ee0471a7a7e",
+      "bytes": 5906
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/presenca-final.log",
+      "sha256": "4951338cf8e94e53352d173b88f610606d8d6d0403bddda4a3039be529f7dfa8",
+      "bytes": 13354
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/lint-final.log",
+      "sha256": "6416bd95ac03a2f45416b535bb145a250f6f7d6371fe764d814d0a4d5c180900",
+      "bytes": 1230
+    }
+  ],
+  "captures": [
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_alternativo_h11.png",
+      "sha256": "d67207ebc998ac53ca91ffdbe472cb3042e459a02761b2f700ae8a555fe7c74d",
+      "bytes": 3764063
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_alternativo_h11_maior.png",
+      "sha256": "1ea7df999ce71f45cd055fd03ef3f5fb5108d85c50d05b2cb58af442a26ddc64",
+      "bytes": 3465747
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_alternativo_h19.png",
+      "sha256": "55a8cbb7deb9ecdac62563d23e59c26f623e001bab42b4ac603182e4ed5aafd5",
+      "bytes": 3765389
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_alternativo_h19_maior.png",
+      "sha256": "9d9b1d204c8285887d6aa8d2c82a18b7dfc5d3ddfb5cae1e4b42b08a971886dd",
+      "bytes": 3467290
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_base_h11.png",
+      "sha256": "eeebfab632424739af873754692f9017e53bf4589ab8b4cc28642dcf5ccfdb6f",
+      "bytes": 3933512
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_base_h11_maior.png",
+      "sha256": "64232dc465b5ec7d7e1363cc0f695d63a5c2e497fc7c9cb6d2a2f810e938f28d",
+      "bytes": 3645721
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_base_h19.png",
+      "sha256": "9ec5a0e9ba49f5507b83b405300ff11529014907b1ec80c41a1b7bfbbb010465",
+      "bytes": 3571682
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_ademar_base_h19_maior.png",
+      "sha256": "54b66604b4c0d3e538d7ba69eed55bad80fcbcfb86ba083fdc57d889965df0ce",
+      "bytes": 3312986
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_alternativo_h11.png",
+      "sha256": "c02e17fccbc4612baebb15f92481fd7bd2c9c4de81605000f45d7d36d4e28cf8",
+      "bytes": 5139336
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_alternativo_h11_maior.png",
+      "sha256": "5a819f5f14e365f741fc10c07112989cc6bad48dd537731e748035da3f055914",
+      "bytes": 4844399
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_alternativo_h19.png",
+      "sha256": "a711bfd2f8c86fd595b81f9db1bb8ba3c2eb689fadad41fd989fa39fab412ffc",
+      "bytes": 4495268
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_alternativo_h19_maior.png",
+      "sha256": "c47e9da159f353bf9bfaf915c4344bfa09275293e868cfa6f3709424c4e6e52b",
+      "bytes": 4176636
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_base_h11.png",
+      "sha256": "ffe4869b8542853c0068773f59d81781d4b4f792776a08f7edebf31d1332492a",
+      "bytes": 5044791
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_base_h11_maior.png",
+      "sha256": "de39be7c2b0fe826e283a9cdf0d0243935dd74df626b993f8571acbdb23159d1",
+      "bytes": 4750216
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_base_h19.png",
+      "sha256": "28aa2c5d1c789094c7e539e2993002b87f9a9498562182378c0b72e0d9e86338",
+      "bytes": 4299641
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_dora_base_h19_maior.png",
+      "sha256": "8cd59e302fbe52b5401347fd7e257440dc3134b97f33775e8f89f1f0c8fb91a4",
+      "bytes": 4014333
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_alternativo_h11.png",
+      "sha256": "e2ea0c16730d591b09363a5f41228ca799be9bfea8d19a1ceee47b11bdd7970b",
+      "bytes": 3937027
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_alternativo_h11_maior.png",
+      "sha256": "9557d2a6c318e40c51db8c355bd26d89466f54267cc7f27e90bdb4e720942359",
+      "bytes": 3668906
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_alternativo_h19.png",
+      "sha256": "eff14900a16d4cff5d6dc760fb90c65ba4432af758a2814e4c3ecf844ffc3f10",
+      "bytes": 3759810
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_alternativo_h19_maior.png",
+      "sha256": "d25eb38cbcc6ec9dbc1cb93dda9da128d92b689edfe3445e2aed75163801042e",
+      "bytes": 3500275
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_base_h11.png",
+      "sha256": "0f90c69fc2123e1b337af0d3ab80a52e48bd2c9efcb584b901067c56efd2bfbb",
+      "bytes": 3943184
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_base_h11_maior.png",
+      "sha256": "df31db09a9924180b61b147632df0bb35bc44ea97a8d9af19cbcfe243133f316",
+      "bytes": 3669377
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_base_h19.png",
+      "sha256": "64912c16a88bfef40eaba78f2067613fb71b6bcb707a0efd970507c2d770a461",
+      "bytes": 3779767
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_guto_base_h19_maior.png",
+      "sha256": "9a3319279cfb0209d0be44525b945f6b0c64bc2ddf1d4c04840837e670d2e53f",
+      "bytes": 3509189
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_alternativo_h11.png",
+      "sha256": "aab0bd29e2dab199b6f5b3d4a48006a05d526585012a4ef7bafa572d4eb2398b",
+      "bytes": 5134661
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_alternativo_h11_maior.png",
+      "sha256": "840993c32baf074b2ebe665a536c883c5324a1023ba47005ad467ac6ba3873d8",
+      "bytes": 4837202
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_alternativo_h19.png",
+      "sha256": "32672b87e42e487d051604726ff1b091deb303c57d4f06ab54473e56a01be196",
+      "bytes": 4478356
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_alternativo_h19_maior.png",
+      "sha256": "43dac48442dd1724b8b3107dfb5ad7bd30e2761985ce0388d74726c8eefef9ae",
+      "bytes": 4187090
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_base_h11.png",
+      "sha256": "9768f07dc27898612e6910a1627a707609fadea391f2938c5beae42ffa7ce8cc",
+      "bytes": 5063068
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_base_h11_maior.png",
+      "sha256": "2aa758c69641d9c41f11203643966d83c30d27f6bac60465998d69d5518c138f",
+      "bytes": 4770575
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_base_h19.png",
+      "sha256": "8fb136a7ecd587ce21636d4fff36d2a4449060fd69b39b932f32bd1723acbbfb",
+      "bytes": 4381375
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_iara_base_h19_maior.png",
+      "sha256": "726fc441ac5b7ed5b9702107614d434eb8fc3ae6597dc8c24c69347b0e9a8005",
+      "bytes": 4080822
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_alternativo_h11.png",
+      "sha256": "4ca18e72cae1b8bcb31563d3bcaff4f3db44b82b8e24f224ead9cc86a02c3f88",
+      "bytes": 3904811
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_alternativo_h11_maior.png",
+      "sha256": "7e9b376ffd6e76feae0d223afb58c370319be14f132dbd7fed5819ca253d1850",
+      "bytes": 3652151
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_alternativo_h19.png",
+      "sha256": "0f248daf16334a278efb8e464135d8268cf5c7c16dd2cf5f897ad60a4c77a40a",
+      "bytes": 3745169
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_alternativo_h19_maior.png",
+      "sha256": "b37aa82f1bc520c68bab8fadef86db62e9c1e88cc8e8d77067eaf3233c7f40e0",
+      "bytes": 3485461
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_base_h11.png",
+      "sha256": "3d5273814318dc632187ba48372c53adcd02e14fde9cb7fd83ddd8dd3b113afb",
+      "bytes": 3897928
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_base_h11_maior.png",
+      "sha256": "c197e81262cceb044fd845bdb7218fc3ab56ac27a97b0ca5225506da7df41bf0",
+      "bytes": 3663514
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_base_h19.png",
+      "sha256": "fd814b460272e7954d9e8054682ce566ca52b37f984ede3cd76e90454a7ff4f6",
+      "bytes": 3748059
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_lia_base_h19_maior.png",
+      "sha256": "5e626c8c06abe140328fdca7b8e54beef34c72d6714f0531de50bada18492beb",
+      "bytes": 3496185
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_alternativo_h11.png",
+      "sha256": "9630f4818512b3997a1397a6d763a9ede91f97297be4a3ad12eb5f07d18fa245",
+      "bytes": 4913255
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_alternativo_h11_maior.png",
+      "sha256": "097455ef69991e5d6b715cf1a9c2a845da6109eefb32b7d9f4060608bbd7e659",
+      "bytes": 4634411
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_alternativo_h19.png",
+      "sha256": "2e0e1b4e58f785a9375f8d7149d46174d124aed2741151e94d28b9ef7e7405fe",
+      "bytes": 4985339
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_alternativo_h19_maior.png",
+      "sha256": "b6d9896cc9991f55e3076645d636014a0d1ba0aa19bbc5e022651ab6e812f02d",
+      "bytes": 4690357
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_base_h11.png",
+      "sha256": "7b2bb81dff29fbe1e144667496f067ba57e8a8781d0c356b7b93ae39d1c4fefe",
+      "bytes": 4926588
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_base_h11_maior.png",
+      "sha256": "3c4f7e855fd709283b1868f126600cea0f76d40ce74e019a04651cca28197b87",
+      "bytes": 4636852
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_base_h19.png",
+      "sha256": "b4b35ed97f95dba5de61705b3dc2796d5f80eb00ca7516543be2da54a9701f06",
+      "bytes": 4999711
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nair_base_h19_maior.png",
+      "sha256": "37d9e02c27730c54ed6fb6fab2f7008841f7b6148d2c11a653fd86c6a819bff5",
+      "bytes": 4690820
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_alternativo_h11.png",
+      "sha256": "7e1c2a1f6fbad0ac69ad3ac17afb4b32f5559d56d32150b11216292ec7f86e85",
+      "bytes": 4543240
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_alternativo_h11_maior.png",
+      "sha256": "297a1639c3d43d45bc9de3d5b511275c23492d9fc902ee607939768858fbf520",
+      "bytes": 4293325
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_alternativo_h19.png",
+      "sha256": "4da75d8ba044959a99d00f232ac3e18319e2ec4699718ad609ec4f2db9815980",
+      "bytes": 3893061
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_alternativo_h19_maior.png",
+      "sha256": "f6d2a52ae023ff557338f975e4f9e849c84fa1cf0be8cfcab8f4e68a38436a1a",
+      "bytes": 3662334
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_base_h11.png",
+      "sha256": "77ec49a84652b34e09d0d8c05d1bc05661885191a3bffb6b09bd55f96e68f318",
+      "bytes": 4606939
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_base_h11_maior.png",
+      "sha256": "011a4bfeae5703fed34fbb8060630cd13432e37cae2db60908c5cd156bd68991",
+      "bytes": 4416491
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_base_h19.png",
+      "sha256": "e2afe87ec74e749ef59c9d1f691d45cc1a947e81c4bf7d3dedcb99886edb0f6b",
+      "bytes": 3999665
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/integracao/capturas/atual/corpo_nina_base_h19_maior.png",
+      "sha256": "2f762888fb14f276d5afe690b4fd86a0dc3f16deb247f4217774915fcad5ea3c",
+      "bytes": 3752084
+    }
+  ],
+  "shared_file_note": "Only seven cleanup tags belong to this front; Copa baseline verified after their removal."
+}

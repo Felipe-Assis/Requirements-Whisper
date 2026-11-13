@@ -1,0 +1,56 @@
+{
+  "id": "lia",
+  "variant": "explicando",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Lia of shared kitchen, young adult woman with olive complexion, dark brown wavy hair in side braid, small gold hoop earrings, exact approved face. Outfit: brick red crewneck T-shirt, cream apron tied waist, charcoal straight trousers, beige canvas sneakers. Gesture: one hand palm-up extended explaining quantity, other hand on waist, talking. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_lia/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_lia/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_jantar.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-e7632168-e6e8-4a5f-b358-bc8d326a10b3.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    25,
+    33,
+    970,
+    1507
+  ],
+  "sha256": "73e0e9ca02e6f19662bdc2f88d3db1e6263f0a270abd093ff21ad29c72739175",
+  "path": "game/images/characters/favor_lia/explicando.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/lia-explicando-exec-e7632168-e6e8-4a5f-b358-bc8d326a10b3.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1140358,
+    "pixels_alpha_1_to_8": 19019,
+    "pixels_alpha_240_to_255": 402388,
+    "bbox_alpha_128": [
+      122,
+      42,
+      827,
+      1504
+    ],
+    "footline_y_last_solid": 1503,
+    "axis_x_bbox": 474.5,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "explicando",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/05_jantar.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "6c91f612fb446bc883dcbabc9f02a6e15649b8972cea65a76fc1585b813bbe82"
+}

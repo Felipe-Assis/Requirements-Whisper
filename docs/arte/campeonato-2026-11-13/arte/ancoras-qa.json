@@ -1,0 +1,89 @@
+[
+  {
+    "file": "game/images/characters/copa_tomas/a_prancheta.png",
+    "sha256": "607d7a9283dca218e5c770fc2cef34ecb252a78da51e78e20355f1bdd1127ed8",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      63,
+      29,
+      986,
+      1524
+    ],
+    "alpha_bbox_128": [
+      246,
+      32,
+      778,
+      1520
+    ],
+    "transparent_pixels": 1101452,
+    "nonzero_alpha_pixels": 471412,
+    "clothing": "A",
+    "pose": "a_prancheta"
+  },
+  {
+    "file": "game/images/characters/copa_danilo/a_papel.png",
+    "sha256": "63aea81462576ab776b09c6816e2036d22e24c4bab03342f42c3d358b1bdf510",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      41,
+      0,
+      1008,
+      1536
+    ],
+    "alpha_bbox_128": [
+      265,
+      11,
+      792,
+      1522
+    ],
+    "transparent_pixels": 1156112,
+    "nonzero_alpha_pixels": 416752,
+    "clothing": "A",
+    "pose": "a_papel"
+  },
+  {
+    "file": "game/images/characters/copa_renato/a_notebook.png",
+    "sha256": "73a229eefdf630c123ffd544c98ccf4b5c7940948d531eb17bcc2f14b96aaa3f",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "alpha_bbox": [
+      0,
+      0,
+      1010,
+      1521
+    ],
+    "alpha_bbox_128": [
+      236,
+      8,
+      819,
+      1515
+    ],
+    "transparent_pixels": 1102696,
+    "nonzero_alpha_pixels": 470168,
+    "clothing": "A",
+    "pose": "a_notebook"
+  }
+]

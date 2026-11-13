@@ -1,0 +1,267 @@
+[
+  {
+    "tag": "copa_tomas",
+    "name": "b_reserva",
+    "prompt": "Edit THIS exact Tom\u00e1s character anchor into the approved sports-team OUTFIT B, preserving his IDENTICAL face, white Brazilian age28, copper short wavy hair, freckles, broad solid body build and clean warm canonical cel-shaded finish. Change clothes ONLY: yellow short-sleeve football team jersey with green collar and green sleeve trim, green soccer shorts with small yellow trim, white knee sports socks with green bands, gray/green low turf football trainers for amateur practice. Inspired by Brazil team colors, NO badge, logo, sponsor, text or number. Do NOT change nationality/profession or put trophy/ball. Keep same two cream old/new reservation sheets held side-by-side at upper chest, same friendly restrained conversational expression, no readable text. Full body, shoes/feet entirely visible, natural compact 6.5-head adult proportions and wide shoulders; no long legs. EXACT 1024x1536 canvas, center x512, head top around30, soles around1510, clear margins. Genuine alpha transparency, no floor, no cast shadow, no smoke/halo, no scenery, no other people. One sprite only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-df04de0b-44fa-4d32-91bf-e71de196d720.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_tomas/b_reserva.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "b_diferencas",
+    "prompt": "Edit THIS exact Danilo anchor into approved sports-team OUTFIT B, preserving IDENTICAL Black Brazilian identity age25, dark brown skin, tight short black curls low fade, long narrow face and slim compact build. Keep approved clean simple canonical cel finish, no grain or realistic gradients. Change clothing ONLY: short sleeve football team jersey broad HORIZONTAL alternating RED and BLACK stripes, solid black sports shorts with discreet red side piping, black knee football socks with thin red band, red/black low turf football trainers, SAME dark canvas crossbody messenger bag. Inspired by Flamengo colors, NO club badge, logo, sponsor, text, numbers. Do not give trophy or change fictional team. Keep left hand holding two cream version pages at upper chest, right index pointing difference between pages, animated conversational expression. No readable words. Whole full body and complete shoes, human compact ~6.5-head adult proportions, not lanky elongated fashion drawing. Maintain 1024x1536 transparent canvas, center x512, hair top around25, sole baseline around1510. Genuine alpha background outside precise silhouette and objects; no floor, cast shadow, glow, smoke, scenery, extra people. ONE sprite only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-3c7bc3a0-134a-4b2f-be95-f7ca0edfa229.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_danilo/b_diferencas.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "b_celular",
+    "prompt": "Edit THIS Renato anchor for the approved visual revision. He remains Renato Nakamura age31, BRAZILIAN man of Japanese ancestry, museum educator and talkative humorous amateur goalkeeper, warm light skin, rounded adult face, medium straight black hair gathered in a small low tie, same oval eyeglasses. His approved face needs a subtle redrawing to better communicate his Japanese ancestry within this game's clean anime-influenced illustrated style: natural horizontally almond-shaped dark brown eyes with a restrained upper-lid fold, straighter dark brows, slightly broader softly rounded cheek structure and subtle flatter bridge beneath glasses, natural small soft nose tip. Keep nuanced, warm and specific adult face, NOT caricature, no exaggerated eye slant or tiny slit eyes. Friendly lively open conversational smile, looking toward viewer. Keep age31, not a teenager, preserve medium straight black hair/low tie and oval glasses. No costume stereotype.\nOutfit B change EXACTLY to blue short-sleeve football team jersey with white collar and white sleeve trim and SMALL red side accent; white football shorts with thin blue side piping; dark navy knee football socks with red/white narrow band; charcoal/blue low turf football trainers. Inspired by Japan colors, NO flag, crest, text, sponsor, logo or numbers. No gloves needed, no ball, no uniform of a profession. Keep pose: smartphone in left hand at upper chest, right index checking screen, screen neutral abstract blocks no words.\nMaintain body's ordinary compact build, SAME natural approximately6.5-head proportions and clean warm cel shading from anchor, simplify cloth texture, defined ink outlines. Full entire body, complete shoes, 1024x1536 transparent canvas, center x512 hair top around25 soles around1510. Genuine alpha=0 outside silhouette; no floor, shadow, glow, scenery, extra characters, no sheet. ONE revised anchor only.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+    "archive_native": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/exec-4abf6265-1b75-4439-bc1d-ef27fbbfc776.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+    "reference_at_call": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png",
+    "reference_snapshot": "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/characters/copa_renato/b_celular.png",
+    "status": "approved anchor B msg_068e9d4c7c68"
+  },
+  {
+    "tag": "copa_tomas",
+    "name": "a_prancheta",
+    "anchor": "b_reserva",
+    "change": "Change to OUTFIT A athletic casual: plain lightweight faded slate-blue CREW NECK training T-shirt, sand beige athletic shorts just above knees, low white ankle socks and gray low sports trainers. No collar/buttons, no uniform stripes, no overshirt. Keep broad solid everyday body, not bulky muscles. Replace two sheets with one cream-paper clipboard held diagonally at lower chest by both hands securing corner against breeze; restrained neutral conversational smile.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Change to OUTFIT A athletic casual: plain lightweight faded slate-blue CREW NECK training T-shirt, sand beige athletic shorts just above knees, low white ankle socks and gray low sports trainers. No collar/buttons, no uniform stripes, no overshirt. Keep broad solid everyday body, not bulky muscles. Replace two sheets with one cream-paper clipboard held diagonally at lower chest by both hands securing corner against breeze; restrained neutral conversational smile. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-4a6ad7e8-02d1-486c-837c-eff3e5a82454.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_prancheta.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_tomas",
+    "name": "a_comparando",
+    "anchor": "a_prancheta",
+    "change": "Keep EXACT OUTFIT A plain slate-blue crew-neck athletic T-shirt, sand athletic shorts, ankle socks and gray trainers. Left hand holds clipboard upright upper chest, right index finger compares two abstract gray reservation lines, mildly puzzled explaining face. No readable text, no big blank prop hiding face.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT OUTFIT A plain slate-blue crew-neck athletic T-shirt, sand athletic shorts, ankle socks and gray trainers. Left hand holds clipboard upright upper chest, right index finger compares two abstract gray reservation lines, mildly puzzled explaining face. No readable text, no big blank prop hiding face. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_prancheta.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-b989531a-2f10-4213-a044-ff888eb14b16.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_comparando.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_tomas",
+    "name": "a_aberto",
+    "anchor": "a_prancheta",
+    "change": "Keep EXACT outfit A slate-blue crew-neck sports tee, sand shorts, low socks gray trainers. Remove clipboard/papers. Both forearms spread to sides with upturned open palms, small sheepish shoulder shrug, amused apologetic smile admitting conflict. Wide distinct gesture.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit A slate-blue crew-neck sports tee, sand shorts, low socks gray trainers. Remove clipboard/papers. Both forearms spread to sides with upturned open palms, small sheepish shoulder shrug, amused apologetic smile admitting conflict. Wide distinct gesture. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_prancheta.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-f39e53a3-b908-41d4-baf0-7af7cbc302bd.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/a_aberto.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_tomas",
+    "name": "b_banco",
+    "anchor": "b_reserva",
+    "change": "Keep EXACT outfit B yellow football jersey green collar/trim, green shorts yellow piping, white knee socks green bands, graygreen turf trainers. Remove ALL papers. STANDING pause: one bent forearm naturally near own hip and hand resting at hip, other arm hanging relaxed, warmly amused listening face. No leaning on invisible furniture; no bench/table/sitting.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit B yellow football jersey green collar/trim, green shorts yellow piping, white knee socks green bands, graygreen turf trainers. Remove ALL papers. STANDING pause: one bent forearm naturally near own hip and hand resting at hip, other arm hanging relaxed, warmly amused listening face. No leaning on invisible furniture; no bench/table/sitting. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-d0400a06-1048-45a2-8006-3843d10d92df.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_banco.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_tomas",
+    "name": "b_cartao",
+    "anchor": "b_reserva",
+    "change": "Keep EXACT outfit B yellowgreen jersey/green shorts/white knee socks green bands/graygreen turf trainers. Remove all large sheets. One hand offers ONE small cream FOLDED PAPER CARD forward lower chest, another palm open near waist, friendly smile. Card is paper rectangle folded once, NO spiral rings/notebook/stand/numerals/text. Card remains visibly in his hand before acceptance, no receiving hand.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit B yellowgreen jersey/green shorts/white knee socks green bands/graygreen turf trainers. Remove all large sheets. One hand offers ONE small cream FOLDED PAPER CARD forward lower chest, another palm open near waist, friendly smile. Card is paper rectangle folded once, NO spiral rings/notebook/stand/numerals/text. Card remains visibly in his hand before acceptance, no receiving hand. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-0af4cbbc-bbbc-4340-bf36-3392c041cf93.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_cartao.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "a_papel",
+    "anchor": "b_diferencas",
+    "change": "Change to OUTFIT A athletic casual: plain terracotta SLEEVELESS training top with round neckline, navy blue straight lightweight track pants, low cream/navy athletic trainers, SAME dark crossbody canvas messenger bag. No uniform stripes or collar, no shorts. Keep slim compact proportions. Hold cream sheet on clipboard at waist, other hand gently presses capped green reusable water bottle against sheet as paperweight, BOTH objects supported in hands without table. Neutral attentive face.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Change to OUTFIT A athletic casual: plain terracotta SLEEVELESS training top with round neckline, navy blue straight lightweight track pants, low cream/navy athletic trainers, SAME dark crossbody canvas messenger bag. No uniform stripes or collar, no shorts. Keep slim compact proportions. Hold cream sheet on clipboard at waist, other hand gently presses capped green reusable water bottle against sheet as paperweight, BOTH objects supported in hands without table. Neutral attentive face. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-3a4f7ae4-8de6-438f-9f56-9a777eb86532.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_papel.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "a_pendencia",
+    "anchor": "a_papel",
+    "change": "Keep EXACT outfit A terracotta sleeveless training top, navy track pants, creamnavy low trainers and SAME crossbody bag. Remove bottle. Left hand holds clipboard at upper chest, right index points pending line on cream page, assertive friendly speaking expression, no readable text.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit A terracotta sleeveless training top, navy track pants, creamnavy low trainers and SAME crossbody bag. Remove bottle. Left hand holds clipboard at upper chest, right index points pending line on cream page, assertive friendly speaking expression, no readable text. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_papel.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-ab3cc56c-e82a-4f85-8103-95c60bc15210.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_pendencia.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "a_escuta",
+    "anchor": "a_papel",
+    "change": "Keep EXACT outfit A terracotta sleeveless sports top, navy track pants, creamnavy trainers and SAME crossbody bag. Remove bottle and clipboard/papers. One hand gently withdrawn toward chest, other arm relaxed at side, attentive raised eyebrow and closed soft smile, listening to counterproposal. Distinct listening pose.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit A terracotta sleeveless sports top, navy track pants, creamnavy trainers and SAME crossbody bag. Remove bottle and clipboard/papers. One hand gently withdrawn toward chest, other arm relaxed at side, attentive raised eyebrow and closed soft smile, listening to counterproposal. Distinct listening pose. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_papel.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-f34103b4-1d0d-42c7-be6e-a0c6a6da46a2.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/a_escuta.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "b_escuta",
+    "anchor": "b_diferencas",
+    "change": "Keep EXACT outfit B horizontal redblack striped football jersey, black shorts red piping, black knee socks red band, redblack turf trainers and SAME crossbody messenger bag. Remove all pages/props. Both arms relaxed downward open hands with one palm gently outward, slightly shifted weight with same sole baseline and height, calm listening face.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit B horizontal redblack striped football jersey, black shorts red piping, black knee socks red band, redblack turf trainers and SAME crossbody messenger bag. Remove all pages/props. Both arms relaxed downward open hands with one palm gently outward, slightly shifted weight with same sole baseline and height, calm listening face. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-9e9342f1-fb00-428c-afd7-8b0da0bd2917.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_escuta.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_danilo",
+    "name": "b_copia",
+    "anchor": "b_diferencas",
+    "change": "Keep EXACT outfit B horizontal redblack football jersey, black shorts red piping, black knee socks red band, redblack turf trainers, SAME crossbody bag. Remove two pages. Hold ONLY ONE cream folded copy with both hands low at waist, friendly reflective storytelling face, not pointing or offering gift, no readable marks.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT outfit B horizontal redblack football jersey, black shorts red piping, black knee socks red band, redblack turf trainers, SAME crossbody bag. Remove two pages. Hold ONLY ONE cream folded copy with both hands low at waist, friendly reflective storytelling face, not pointing or offering gift, no readable marks. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-58e09697-e1a4-443a-8dfb-025c6aa94af8.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_copia.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "a_notebook",
+    "anchor": "b_celular",
+    "change": "Keep EXACT newly revised face, natural eye shape and oval glasses, age31 medium black hair low tie. Change to OUTFIT A athletic casual: lightweight moss-green sports raglan long sleeve top with CREAM full-length sleeves and moss torso, graphite gray cuffed jogger pants, low charcoal/cream sports trainers and low socks. No team jersey trim or shorts. Remove phone; hold compact open laptop in left hand at upper waist, right hand tips screen outward for viewer consultation, lively conversational smile; screen abstract neutral blocks no text. Physically support laptop naturally, no table.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT newly revised face, natural eye shape and oval glasses, age31 medium black hair low tie. Change to OUTFIT A athletic casual: lightweight moss-green sports raglan long sleeve top with CREAM full-length sleeves and moss torso, graphite gray cuffed jogger pants, low charcoal/cream sports trainers and low socks. No team jersey trim or shorts. Remove phone; hold compact open laptop in left hand at upper waist, right hand tips screen outward for viewer consultation, lively conversational smile; screen abstract neutral blocks no text. Physically support laptop naturally, no table. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-9324a8e4-d803-410c-993c-8af6d7fa320e.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_notebook.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "a_anotando",
+    "anchor": "a_notebook",
+    "change": "Keep EXACT revised face/eyes/glasses/hair and age31, outfit A moss torso cream full raglan sleeves, graphite joggers charcoalcream low trainers. Remove laptop. Left hand supports small stiff cream notepad at upper waist, right hand writes with dark pen, chin slightly down but entire expressive face clear, focused friendly expression. No readable words.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT revised face/eyes/glasses/hair and age31, outfit A moss torso cream full raglan sleeves, graphite joggers charcoalcream low trainers. Remove laptop. Left hand supports small stiff cream notepad at upper waist, right hand writes with dark pen, chin slightly down but entire expressive face clear, focused friendly expression. No readable words. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_notebook.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-1acd45c8-3463-478b-877b-1b7dfbf03649.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_anotando.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "a_narrando",
+    "anchor": "a_notebook",
+    "change": "Keep EXACT revised face/eyes/glasses/low hair tie age31 and outfit A moss torso cream full raglan sleeves, graphite joggers charcoalcream trainers. Remove laptop/notes. One arm theatrically extends open palm, other hand raised near chest holds TWO tiny plain bottle caps between fingers. Lively delighted open-mouth sports announcer joke, expressive eyebrows. No ball/scoreboard/scenery.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT revised face/eyes/glasses/low hair tie age31 and outfit A moss torso cream full raglan sleeves, graphite joggers charcoalcream trainers. Remove laptop/notes. One arm theatrically extends open palm, other hand raised near chest holds TWO tiny plain bottle caps between fingers. Lively delighted open-mouth sports announcer joke, expressive eyebrows. No ball/scoreboard/scenery. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_notebook.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-4b963e6a-df48-410d-8b5a-e72718cbbecb.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/a_narrando.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "b_conversa",
+    "anchor": "b_celular",
+    "change": "Keep EXACT revised face and eyes/oval glasses/black low tie age31, outfit B blue football jersey white collar/cuffs small red side accents, white shorts blue piping, navy knee socks white/red bands, charcoalblue turf trainers. Lower phone to one hand beside hip, other hand open palm at chest, eyes look outward to conversation rather than screen, warm animated smile.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT revised face and eyes/oval glasses/black low tie age31, outfit B blue football jersey white collar/cuffs small red side accents, white shorts blue piping, navy knee socks white/red bands, charcoalblue turf trainers. Lower phone to one hand beside hip, other hand open palm at chest, eyes look outward to conversation rather than screen, warm animated smile. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-5de773ff-825e-4b5e-89db-78ce53b8a745.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_conversa.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "tag": "copa_renato",
+    "name": "b_seta",
+    "anchor": "b_celular",
+    "change": "Keep EXACT revised face and eyes/oval glasses/black low tie age31, outfit B blue football jersey white collar/cuffs small red side accents, white shorts blue piping, navy knee socks white/red bands, charcoalblue turf trainers. Remove phone. Left hand holds ONE cream copy upper chest, right index finger indicates a simple gray ARROW on the page, lively storytelling smile. Gray arrow and abstract gray lines only, no readable letters/dates/versions/numerals.",
+    "prompt": "Edit image 1 into ONE new full-body character sprite. Keep the EXACT same person's face, ethnicity, age, hair, body build, proportions, clean dark ink outlines and warm simple cel-shaded finish as image 1. Change only the gesture/outfit explicitly requested here: Keep EXACT revised face and eyes/oval glasses/black low tie age31, outfit B blue football jersey white collar/cuffs small red side accents, white shorts blue piping, navy knee socks white/red bands, charcoalblue turf trainers. Remove phone. Left hand holds ONE cream copy upper chest, right index finger indicates a simple gray ARROW on the page, lively storytelling smile. Gray arrow and abstract gray lines only, no readable letters/dates/versions/numerals. Preserve the original head size, body height, center axis and foot baseline. 1024x1536 portrait, full entire shoes and hair with margins. No stretched anatomy. Clean genuine alpha background, no halo, no floor or cast shadow, no scenery, no extra hands or people, opaque subject, one pose no sheet. Exact same identity across this game's scene. Keep canvas and grounding compatible for RenPy switching poses.",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png"
+    ],
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-a15c5c1f-b421-44d5-b333-e09ccc3ed897.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_seta.png",
+    "method": "builtin image_gen",
+    "outcome": "generated; visual QA on returned image"
+  },
+  {
+    "name": "copa_aterro_revisao",
+    "prompt": "Edit image 1 the exact daytime CG to the newly APPROVED SPORTS OUTFITS and Renato revised face. Images 2,3,4 are authoritative current character/outfit anchors: 2 Tom\u00e1s, 3 Danilo, 4 Renato. Preserve image1's shelter, DRY neutral day lighting, table/chairs, camera, THREE seated figures' distinct conversational poses and eye contact, both cream reservation sheets held by Tom\u00e1s, Danilo finger pointing difference BETWEEN THOSE sheets, Renato confirming smartphone notice. ALL faces, meaningful hands, two sheets and phone remain inside TOP62% of frame; bottom36% only table and spare paper as before. No cropping or reframing.\nReplace ONLY costumes and Renato face according to anchors: Tom\u00e1s left exact yellow football jersey green collar/sleeve trim, green shorts (mostly hidden under table) from image2, SAME red wavy hair freckled white Brazilian28 face/build. Danilo middle exact HORIZONTAL red/black striped football jersey from image3, black shorts, SAME dark crossbody canvas messenger bag visible beside hip/strap, SAME slim Black Brazilian25 face/curls. Renato right exact blue football jersey WHITE collar/cuffs small red side accents, white shorts, use image4's APPROVED revised Japanese-Brazilian31 rounded face/natural almond eye shape/oval glasses/medium black hair low tie without stereotyping or additional eye modification. Keep lively talkative smile interacting with others, not facing straight at viewer.\nClean warm hand-drawn 2D canonical game illustration, expressive but natural compact anatomy, cel-shadow shapes and finished detailed fabrics/wood/concrete. No old beige/plum/lightblue civilian shirts, no logos, crests, flags, sponsor, number or readable text. No trophies, ball, sports result, scoreboard, victory celebration, rain/puddle or new person. This is organizers discussing schedule revision after publication, not a match. Exhibition boards remain off-camera, don't add/remove them. Opaque identical 16:9 frame.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-f184211b-46ff-44fd-83ba-c756db3d5d80.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/copa_aterro_revisao.png",
+    "references": [
+      "X:/dev-tmp/requirements-whisper/campeonato-13nov/arte/civis-supersedidos/game/images/cgs/copa_aterro_revisao.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_tomas/b_reserva.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_danilo/b_diferencas.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/copa_renato/b_celular.png"
+    ]
+  },
+  {
+    "name": "copa_aterro_revisao_noite",
+    "prompt": "Edit image1 sports-uniform CG into NIGHT variant. Keep EXACT three faces, Renato's revised natural facial features/oval glasses/black hair low tie, ALL outfits from image1 (Tomas yellowgreen, Danilo horizontal redblack striped same bag, Renato bluewhite red side accents), gestures, two reservation pages, phone, expressions, seated positions, chairs/table, same safe framing top62% gestures and bottom36% spare tabletop. Only change lighting/time: deep navy evening sky outside shelter, dark palms and lawn, path lamps on, sparse distant city windows lit. Image2 supplies warm recessed overhead NIGHT lighting mood only, do not copy civilian clothes or wet weather from anything. Faces clearly illuminated warm by real ceiling lamps, subtle cool ambient fill, papers cream, clothing retains team colors. PAVEMENT AND TABLE STAY DRY, no rain or puddles or wet reflections. Same detailed clean warm anime/cel game finish, no realistic gradients. No new subjects, words, logos, number, scoreboard, victory or trophy. Exhibition remains off camera as image1. Opaque identical 16:9 composition.",
+    "native": "C:/Users/Felipe/.codex/generated_images/01a1d559-ebec-70a0-bae7-e0b11faa50fe/exec-ede1a7fe-8106-4cca-a691-e2c1c3c68d4a.png",
+    "final": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/copa_aterro_revisao_noite.png",
+    "references": [
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/copa_aterro_revisao.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/favores/bg/aterro_abrigo_noite.png"
+    ]
+  }
+]

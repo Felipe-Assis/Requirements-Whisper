@@ -1,0 +1,6 @@
+{
+  "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-81382834-b295-4261-8968-8ac0f82a1bf5.png",
+  "dest": "game/images/characters/favor_nina/reacao.png",
+  "prompt": "Remove the entire speech bubble and all writing in upper right from this sprite, replace that area with fully transparent alpha. Preserve Nina unchanged: exact full body pose raised palm, hand at waist, face hair clothing proportions feet positions, same1024x1536. This is a text-free character sprite. No letters, no symbols, no speech bubbles, no graphics anywhere. True clean transparent alpha background; keep only woman silhouette, no shadow or glow.",
+  "review": "Inspecao visual: identidade, corpo inteiro, gesto e figurino coerentes; alpha e limites no manifesto."
+}

@@ -42,6 +42,8 @@ init -2 python:
     }
 
     CGS.update({
+        "copa_aterro_revisao": {"momento": "copa_encontro_remarcar"},
+        "copa_aterro_revisao_noite": {"momento": "copa_encontro_remarcar"},
         "favor_mostra": {"momento": "favor_historia_mostra"},
         "favor_cineclube": {"momento": "favor_historia_cineclube"},
         "favor_portfolio": {"momento": "favor_historia_portfolio"},
@@ -86,6 +88,9 @@ init -2 python:
                       xysize=(round(w * escala), round(h * escala)),
                       xpos=round(x * escala - corte_x), ypos=round(y * escala - corte_y)),
             xysize=(larg, alt))
+
+image cg_copa_aterro_revisao = cg_cobrir(CGS["copa_aterro_revisao"]["arquivo"])
+image cg_copa_aterro_revisao_noite = cg_cobrir(CGS["copa_aterro_revisao_noite"]["arquivo"])
 
 image cg_t1 = cg_cobrir(CGS["t1"]["arquivo"])
 image cg_s1 = cg_cobrir(CGS["s1"]["arquivo"])

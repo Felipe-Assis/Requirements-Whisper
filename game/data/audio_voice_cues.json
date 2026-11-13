@@ -130,21 +130,21 @@
     "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
     "reaction": "risadinha",
     "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
-    "source": "game/story/favores/03_concurso_joice.rpy:52"
+    "source": "game/story/favores/03_concurso_joice.rpy:59"
   },
   {
     "character": "joice",
     "text": "Passei a semana tirando excesso e vim vestida de sobra.",
     "reaction": "risada_curta",
     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
-    "source": "game/story/favores/03_concurso_joice.rpy:70"
+    "source": "game/story/favores/03_concurso_joice.rpy:77"
   },
   {
     "character": "joice",
     "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
     "reaction": "suspiro",
     "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
-    "source": "game/story/favores/03_concurso_joice.rpy:76"
+    "source": "game/story/favores/03_concurso_joice.rpy:83"
   },
   {
     "character": "favor_malu",
@@ -158,21 +158,21 @@
     "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
-    "source": "game/story/favores/12_academia.rpy:44"
+    "source": "game/story/favores/12_academia.rpy:46"
   },
   {
     "character": "favor_nara",
     "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre morar no bico da arara.",
-    "source": "game/story/favores/10_portfolio.rpy:18"
+    "source": "game/story/favores/10_portfolio.rpy:19"
   },
   {
     "character": "favor_nara",
     "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
     "reaction": "risada_curta",
     "reason": "Direção: humor da arara empregada com expediente menor.",
-    "source": "game/story/favores/10_portfolio.rpy:25"
+    "source": "game/story/favores/10_portfolio.rpy:27"
   },
   {
     "character": "favor_helena",
@@ -193,7 +193,7 @@
     "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira de não demitir o focinho.",
-    "source": "game/story/favores/14_animais.rpy:41"
+    "source": "game/story/favores/14_animais.rpy:43"
   },
   {
     "character": "joice",
@@ -361,7 +361,7 @@
     "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
-    "source": "game/story/favores/05_jantar.rpy:12"
+    "source": "game/story/favores/05_jantar.rpy:31"
   },
   {
     "character": "favor_helena",
@@ -369,20 +369,6 @@
     "reaction": "percepcao",
     "reason": "Ao ouvir o ensaio, passa a entender a utilidade do objeto, mas ainda espera ver a etiqueta.",
     "source": "game/story/favores/01_mostra.rpy:34"
-  },
-  {
-    "character": "joice",
-    "text": "Fechado. Vamos dar nome para essas nuvens. Aquela parece uma bolsa que eu teria vergonha de vender.",
-    "reaction": "concordancia_aham",
-    "reason": "Aceita a proposta de pausa sem assunto de trabalho e inicia a brincadeira com as nuvens.",
-    "source": "game/story/joice.rpy:235"
-  },
-  {
-    "character": "joice",
-    "text": "Perfeito. Minha primeira pergunta sem importância: essa cadeira é confortável ou a gente está só com medo de levantar?",
-    "reaction": "concordancia",
-    "reason": "Aceita o ramo de ficar um pouco sem discutir trabalho; a pergunta sobre a cadeira inaugura a pausa.",
-    "source": "game/story/joice.rpy:143"
   },
   {
     "character": "developer_requirements",
@@ -473,7 +459,7 @@
     "text": "Exato. Em dado clínico, rastreabilidade é requisito, não luxo.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:148"
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:151"
   },
   {
     "character": "developer_project",
@@ -634,14 +620,14 @@
     "text": "Pegou. Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:158"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:162"
   },
   {
     "character": "co_dev",
     "text": "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:169"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:173"
   },
   {
     "character": "developer_management",
@@ -676,56 +662,56 @@
     "text": "Claro. O lápis está aqui justamente para essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:116"
+    "source": "game/story/joice.rpy:125"
   },
   {
     "character": "joice",
     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:201"
+    "source": "game/story/joice.rpy:229"
   },
   {
     "character": "joice",
     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:281"
+    "source": "game/story/joice.rpy:346"
   },
   {
     "character": "favor_nina",
     "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
-    "source": "game/story/favores/03_concurso_joice.rpy:50"
+    "source": "game/story/favores/03_concurso_joice.rpy:57"
   },
   {
     "character": "favor_lia",
     "text": "Isso, por favor.",
     "reaction": "concordancia",
     "reason": "Aceita o compromisso de comer primeiro enquanto os outros assumem serviço e limpeza.",
-    "source": "game/story/favores/05_jantar.rpy:34"
+    "source": "game/story/favores/05_jantar.rpy:64"
   },
   {
     "character": "favor_iara",
     "text": "Ela ri primeiro e alisa o envelope.",
     "reaction": "risadinha",
     "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
-    "source": "game/story/favores/07_varal.rpy:15"
+    "source": "game/story/favores/07_varal.rpy:30"
   },
   {
     "character": "joice",
     "text": "Combinado. O passeio continua tendo acontecido.",
     "reaction": "concordancia_aham",
     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
-    "source": "game/story/favores/08_campus_avesso.rpy:91"
+    "source": "game/story/favores/08_campus_avesso.rpy:93"
   },
   {
     "character": "favor_nara",
     "text": "Essa frase eu quero. Pode usar.",
     "reaction": "concordancia",
     "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
-    "source": "game/story/favores/10_portfolio.rpy:38"
+    "source": "game/story/favores/10_portfolio.rpy:40"
   },
   {
     "character": "favor_sergio",
@@ -739,6 +725,6 @@
     "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
     "reaction": "concordancia",
     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
-    "source": "game/story/favores/13_voluntariado.rpy:36"
+    "source": "game/story/favores/13_voluntariado.rpy:38"
   }
 ]

@@ -36,9 +36,11 @@ class FavoresNucleoTests(unittest.TestCase):
             "im_pagar_acao": lambda op: self.pagos.append(op["valor"]),
             "im_aplicar_recompensa": lambda op: None,
             **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento", "Celina")},
+            "NOME_COPA_TOMAS": "Tomás Azevedo", "NOME_COPA_DANILO": "Danilo Moura", "NOME_COPA_RENATO": "Renato Nakamura",
             "MAPA_LUGARES": {}, "IM_ACOES": {}, "IM_ORDEM_ACOES": [], "MAPA_ICONE_ACAO": {},
             "ROUTES": {r: {"mapa": {"pois": []}} for r in ("saude", "startup", "corporativo")},
             "renpy": SimpleNamespace(
+                image=lambda *a, **k: None,
                 show_screen=lambda *a, **k: self.avisos.append((a, k)),
                 sound=SimpleNamespace(play=lambda *a, **k: self.sons.append(a)),
                 notify=lambda texto: self.notas.append(texto),
@@ -47,6 +49,7 @@ class FavoresNucleoTests(unittest.TestCase):
                 hide=lambda tag: None),
         }
         for caminho in ("game/data/favores.rpy", "game/data/favores_historias.rpy", "game/logic/favores.rpy",
+                        "game/data/campeonato.rpy", "game/logic/campeonato.rpy",
                         "game/data/favores_mundo.rpy", "game/logic/favores_mundo.rpy"):
             load_init(caminho, self.ns)
         self.f = self.ns

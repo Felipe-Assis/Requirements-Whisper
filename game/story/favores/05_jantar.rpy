@@ -1,8 +1,27 @@
+# O colega fica no vão livre do piso entre Lia (x 580) e Guto (x 1300), na mesma linha dos pés e na
+# mesma escala: nenhum dos três se cobre e ninguém parece apoiado na mesa. Sem arte nova.
+transform favor_colega_cozinha:
+    xanchor 0.5
+    xpos 930
+    yanchor 1.0
+    ypos 960
+    zoom 0.5
+
 label favor_historia_jantar(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_jantar_cena(etapa) from _favor_historia_jantar_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_jantar_cena(etapa="preparar"):
     $ set_available("all")
     if etapa == "preparar":
-        show npc_roommate neutral at left_zoom
+        show npc_roommate neutral at favor_colega_cozinha
         npc_roommate "Vai comer por aqui? A gente está fazendo uma coisa pequena."
+        show favor_guto neutral at favor_corpo_cozinha_direita(30)
+        show favor_lia neutral at favor_corpo_cozinha_esquerda
         favor_guto "Pequena com sete pessoas."
         favor_lia "Como assim sete?"
         npc_roommate "O número acabou de ser atualizado."
@@ -16,14 +35,23 @@ label favor_historia_jantar(etapa="preparar"):
             "{i}A refeição de hoje cabe no almoço. Ninguém precisa esperar uma noite extra para sentar à mesa.{/i}"
         else:
             "{i}Vocês começam a refeição no bloco de fim de tarde, com a saída combinada para dali a uma hora.{/i}"
+        show favor_lia explicando at favor_corpo_cozinha_esquerda
         favor_lia "Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho."
+        show favor_guto explicando at favor_corpo_cozinha_direita(0)
         favor_guto "Achei que cada um ia trazer alguma coisa."
+        show favor_lia reacao at favor_corpo_cozinha_esquerda
         favor_lia "Você falou isso para eles?"
         "{i}Ele tira o celular do bolso. Está falando agora.{/i}"
         call screen favor_folha(_("O que já chegou à cozinha"), [(_("Prateleira compartilhada"), _("Arroz para a refeição e legumes. O pote marcado tem dono e almoço de amanhã: fica fechado.")), (_("Salada — Mari"), _("A tigela já está sob o bilhete, escondida pelos pratos. A salada chegou antes da notícia.")), (_("Mesa extensível"), _("Aberta, bloqueia a passagem até a pia. A extensão fica recolhida.")), (_("Panela do colega"), _("Pode ser usada com consentimento. Ele precisa dela limpa; levar para devolver é outro combinado."))], origem=_("Cozinha coletiva · contribuições confirmadas"), imagem=favor_historia_asset("jantar_bilhete_tigela"))
+        hide favor_lia
+        hide favor_guto
+        hide npc_roommate
         $ cg_mostrar("favor_jantar")
         favor_lia "Quero comer com vocês. Não ficar aqui ouvindo vocês comerem."
         $ cg_retirar()
+        show favor_lia neutral at favor_corpo_cozinha_esquerda
+        show favor_guto reacao at favor_corpo_cozinha_direita(18)
+        show npc_roommate neutral at favor_colega_cozinha
         call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))
         if _return is False:
             favor_lia "Eu assumo daqui. Depois a gente conta o que conseguiu combinar."
@@ -47,6 +75,8 @@ label favor_historia_jantar(etapa="preparar"):
             "Lavar os utensílios usados no preparo":
                 $ favor_escolher("jantar", "tarefa", "lavar")
                 "{i}Você lava e guarda os utensílios do preparo. O pote privado continua fechado.{/i}"
+        hide favor_lia
+        hide favor_guto
         "{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}"
         favor_lia "Eu estava quase com raiva de alguém que nem sabia que precisava trazer pão."
         favor_guto "Pode ficar um pouco com raiva de mim. Eu fiz o convite."
@@ -69,7 +99,12 @@ label favor_historia_jantar(etapa="preparar"):
                     npc_roommate "Vamos deixar por aqui. Assim não fica uma entrega que não cabe no seu horário."
         hide npc_roommate
     elif etapa == "retorno":
+        show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
+        show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)
+        favor_lia "Pode entrar. Hoje dá para conversar sem disputar a pia."
+        favor_guto "Dessa vez vou perguntar antes de contar gente."
         if favor_historia_valor("jantar", "panela") == "emprestada":
+            show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "Opa. A sobrevivente."
             "{i}Você pergunta se ele está falando de você ou da panela.{/i}"
             npc_roommate "Dos dois."
@@ -82,17 +117,33 @@ label favor_historia_jantar(etapa="preparar"):
         if favor_historia_valor("jantar", "cardapio") == "prato":
             favor_lia "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa."
         elif favor_historia_valor("jantar", "cardapio") == "turnos":
+            show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "O segundo grupo veio depois que você saiu. Guardamos as cadeiras, como combinado."
         else:
             favor_lia "Sobrou pão. Não sobrou tudo para mim."
+        show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)
+        if favor_historia_valor("jantar", "cardapio") == "turnos":
+            favor_guto "O segundo grupo foi combinado. Quero fazer isso antes do convite da próxima vez."
+        elif favor_historia_valor("jantar", "cardapio") == "partes":
+            favor_guto "Confirmar o que cada um traz funcionou melhor que contar promessa."
+        else:
+            favor_guto "Um prato só já deu trabalho. Preciso contar também quem prepara."
+        show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda
         favor_lia "O pessoal concordou em separar uma prateleira comunitária. Podemos planejar a próxima contribuição, sem mexer nos potes particulares."
+        show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)
+        favor_guto "Combinado tem menos surpresa. Ainda pode ter conversa."
+        show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda
+        favor_lia "Planejar já ajuda. A comida a gente combina antes."
         call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))
         $ favor_retornar("jantar", "retorno")
     elif etapa == "continuidade":
+        show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
         favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Ainda bem que dá para perguntar."
         if favor_historia_valor("jantar", "panela") == "devolvida":
+            show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "A minha voltou limpa. Hoje podemos planejar com a pequena."
         elif favor_historia_valor("jantar", "panela") == "emprestada":
+            show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "Antes de outra, precisamos acertar quando a minha volta."
         call screen favor_folha(_("Prateleira comunitária"), [(_("Compartilhado"), _("Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.")), (_("Particular"), _("Nome e destino continuam valendo. Participar não libera todos os potes."))], origem=_("Planejamento; nenhuma refeição ou ingrediente criado"), imagem=favor_historia_asset("jantar_prateleira_comunitaria"))
         $ favor_retornar("jantar", "continuidade")

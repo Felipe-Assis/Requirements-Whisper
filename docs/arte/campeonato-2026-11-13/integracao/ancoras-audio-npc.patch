@@ -1,0 +1,300 @@
+diff --git a/game/data/audio_voice_cues.json b/game/data/audio_voice_cues.json
+index 7991c85..20b418d 100644
+--- a/game/data/audio_voice_cues.json
++++ b/game/data/audio_voice_cues.json
+@@ -130,21 +130,21 @@
+     "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
+     "reaction": "risadinha",
+     "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:52"
++    "source": "game/story/favores/03_concurso_joice.rpy:59"
+   },
+   {
+     "character": "joice",
+     "text": "Passei a semana tirando excesso e vim vestida de sobra.",
+     "reaction": "risada_curta",
+     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:70"
++    "source": "game/story/favores/03_concurso_joice.rpy:77"
+   },
+   {
+     "character": "joice",
+     "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
+     "reaction": "suspiro",
+     "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:76"
++    "source": "game/story/favores/03_concurso_joice.rpy:83"
+   },
+   {
+     "character": "favor_malu",
+@@ -158,21 +158,21 @@
+     "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
+     "reaction": "risada_curta",
+     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
+-    "source": "game/story/favores/12_academia.rpy:44"
++    "source": "game/story/favores/12_academia.rpy:46"
+   },
+   {
+     "character": "favor_nara",
+     "text": "Gosto da arara. Só não quero morar dentro do bico pelo resto da vida.",
+     "reaction": "risadinha",
+     "reason": "Direção: humor sobre morar no bico da arara.",
+-    "source": "game/story/favores/10_portfolio.rpy:18"
++    "source": "game/story/favores/10_portfolio.rpy:19"
+   },
+   {
+     "character": "favor_nara",
+     "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
+     "reaction": "risada_curta",
+     "reason": "Direção: humor da arara empregada com expediente menor.",
+-    "source": "game/story/favores/10_portfolio.rpy:25"
++    "source": "game/story/favores/10_portfolio.rpy:27"
+   },
+   {
+     "character": "favor_helena",
+@@ -193,7 +193,7 @@
+     "text": "Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto. Não vamos demitir o focinho, só mudar de lugar.",
+     "reaction": "risada_curta",
+     "reason": "Direção: brincadeira de não demitir o focinho.",
+-    "source": "game/story/favores/14_animais.rpy:41"
++    "source": "game/story/favores/14_animais.rpy:43"
+   },
+   {
+     "character": "joice",
+@@ -361,7 +361,7 @@
+     "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
+     "reaction": "concordancia_aham",
+     "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
+-    "source": "game/story/favores/05_jantar.rpy:12"
++    "source": "game/story/favores/05_jantar.rpy:31"
+   },
+   {
+     "character": "favor_helena",
+@@ -459,7 +459,7 @@
+     "text": "Exato. Em dado clínico, rastreabilidade é requisito, não luxo.",
+     "reaction": "concordancia",
+     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
+-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:148"
++    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:151"
+   },
+   {
+     "character": "developer_project",
+@@ -620,14 +620,14 @@
+     "text": "Pegou. Os testes passavam porque nenhum chamava a API direto.",
+     "reaction": "percepcao",
+     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
+-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:158"
++    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:162"
+   },
+   {
+     "character": "co_dev",
+     "text": "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
+-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:169"
++    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:173"
+   },
+   {
+     "character": "developer_management",
+@@ -662,56 +662,56 @@
+     "text": "Claro. O lápis está aqui justamente para essas horas.",
+     "reaction": "concordancia",
+     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
+-    "source": "game/story/joice.rpy:116"
++    "source": "game/story/joice.rpy:125"
+   },
+   {
+     "character": "joice",
+     "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
+-    "source": "game/story/joice.rpy:201"
++    "source": "game/story/joice.rpy:229"
+   },
+   {
+     "character": "joice",
+     "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
+     "reaction": "concordancia",
+     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
+-    "source": "game/story/joice.rpy:281"
++    "source": "game/story/joice.rpy:346"
+   },
+   {
+     "character": "favor_nina",
+     "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
+-    "source": "game/story/favores/03_concurso_joice.rpy:50"
++    "source": "game/story/favores/03_concurso_joice.rpy:57"
+   },
+   {
+     "character": "favor_lia",
+     "text": "Isso, por favor.",
+     "reaction": "concordancia",
+     "reason": "Aceita o compromisso de comer primeiro enquanto os outros assumem serviço e limpeza.",
+-    "source": "game/story/favores/05_jantar.rpy:34"
++    "source": "game/story/favores/05_jantar.rpy:64"
+   },
+   {
+     "character": "favor_iara",
+     "text": "Ela ri primeiro e alisa o envelope.",
+     "reaction": "risadinha",
+     "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
+-    "source": "game/story/favores/07_varal.rpy:15"
++    "source": "game/story/favores/07_varal.rpy:30"
+   },
+   {
+     "character": "joice",
+     "text": "Combinado. O passeio continua tendo acontecido.",
+     "reaction": "concordancia_aham",
+     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
+-    "source": "game/story/favores/08_campus_avesso.rpy:91"
++    "source": "game/story/favores/08_campus_avesso.rpy:93"
+   },
+   {
+     "character": "favor_nara",
+     "text": "Essa frase eu quero. Pode usar.",
+     "reaction": "concordancia",
+     "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
+-    "source": "game/story/favores/10_portfolio.rpy:38"
++    "source": "game/story/favores/10_portfolio.rpy:40"
+   },
+   {
+     "character": "favor_sergio",
+@@ -725,6 +725,6 @@
+     "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
+     "reaction": "concordancia",
+     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
+-    "source": "game/story/favores/13_voluntariado.rpy:36"
++    "source": "game/story/favores/13_voluntariado.rpy:38"
+   }
+ ]
+diff --git a/game/data/audio_sfx_cues.json b/game/data/audio_sfx_cues.json
+index 11770ac..94ea95c 100644
+--- a/game/data/audio_sfx_cues.json
++++ b/game/data/audio_sfx_cues.json
+@@ -69,7 +69,7 @@
+     "sfx": "typing_short",
+     "volume": 0.28,
+     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
+-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:171"
++    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:175"
+   },
+   {
+     "character": null,
+@@ -114,7 +114,7 @@
+     "sfx": "object_place",
+     "volume": 0.28,
+     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
+-    "source": "game/story/joice.rpy:128"
++    "source": "game/story/joice.rpy:137"
+   },
+   {
+     "character": null,
+@@ -123,7 +123,7 @@
+     "sfx": "water_drink",
+     "volume": 0.3,
+     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
+-    "source": "game/story/joice.rpy:148"
++    "source": "game/story/joice.rpy:176"
+   },
+   {
+     "character": null,
+@@ -132,7 +132,7 @@
+     "sfx": "group_laugh_soft",
+     "volume": 0.4,
+     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
+-    "source": "game/story/favores/01_mostra.rpy:76"
++    "source": "game/story/favores/01_mostra.rpy:78"
+   },
+   {
+     "character": null,
+@@ -141,7 +141,7 @@
+     "sfx": "label_handle",
+     "volume": 0.28,
+     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
+-    "source": "game/story/favores/04_feira.rpy:5"
++    "source": "game/story/favores/04_feira.rpy:13"
+   },
+   {
+     "character": null,
+@@ -150,7 +150,7 @@
+     "sfx": "object_place",
+     "volume": 0.32,
+     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
+-    "source": "game/story/favores/04_feira.rpy:70"
++    "source": "game/story/favores/04_feira.rpy:88"
+   },
+   {
+     "character": null,
+@@ -159,7 +159,7 @@
+     "sfx": "plate_place",
+     "volume": 0.32,
+     "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
+-    "source": "game/story/favores/05_jantar.rpy:44"
++    "source": "game/story/favores/05_jantar.rpy:74"
+   },
+   {
+     "character": null,
+@@ -168,7 +168,7 @@
+     "sfx": "cutlery",
+     "volume": 0.32,
+     "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
+-    "source": "game/story/favores/05_jantar.rpy:48"
++    "source": "game/story/favores/05_jantar.rpy:80"
+   },
+   {
+     "character": null,
+@@ -177,7 +177,7 @@
+     "sfx": "label_handle",
+     "volume": 0.28,
+     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
+-    "source": "game/story/favores/07_varal.rpy:5"
++    "source": "game/story/favores/07_varal.rpy:13"
+   },
+   {
+     "character": null,
+@@ -204,7 +204,7 @@
+     "sfx": "paper_handle",
+     "volume": 0.28,
+     "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
+-    "source": "game/story/favores/10_portfolio.rpy:77"
++    "source": "game/story/favores/10_portfolio.rpy:79"
+   },
+   {
+     "character": null,
+@@ -222,7 +222,7 @@
+     "sfx": "tape_peel",
+     "volume": 0.28,
+     "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
+-    "source": "game/story/favores/13_voluntariado.rpy:22"
++    "source": "game/story/favores/13_voluntariado.rpy:23"
+   },
+   {
+     "character": null,
+@@ -231,7 +231,7 @@
+     "sfx": "object_place",
+     "volume": 0.3,
+     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
+-    "source": "game/story/favores/13_voluntariado.rpy:88"
++    "source": "game/story/favores/13_voluntariado.rpy:90"
+   },
+   {
+     "character": null,
+@@ -240,7 +240,7 @@
+     "sfx": "chair_slide",
+     "volume": 0.3,
+     "reason": "Bento move a cadeira para abrir espaço; cão não late no texto.",
+-    "source": "game/story/favores/14_animais.rpy:34"
++    "source": "game/story/favores/14_animais.rpy:35"
+   },
+   {
+     "character": null,
+@@ -249,6 +249,6 @@
+     "sfx": "paws",
+     "volume": 0.3,
+     "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",
+-    "source": "game/story/favores/14_animais.rpy:91"
++    "source": "game/story/favores/14_animais.rpy:93"
+   }
+ ]

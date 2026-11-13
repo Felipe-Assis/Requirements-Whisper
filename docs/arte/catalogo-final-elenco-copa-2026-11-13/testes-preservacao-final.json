@@ -1,0 +1,13 @@
+{
+  "command": "python -B -m unittest tools.test_catalog_preservation",
+  "exit_code": 0,
+  "log": "X:\\dev-tmp\\requirements-whisper\\preservation-tests-confirmed.log",
+  "log_sha256": "4a3b93e4c6763f81c164cdd2e7a3c2a727b0f3d55e46569a339d5bda53d611bd",
+  "combined_catalog_suite": {
+    "tests": 57,
+    "result": "OK",
+    "seconds": 141.981,
+    "log": "X:/dev-tmp/requirements-whisper/preservation-tests-final.log",
+    "note": "PowerShell marked native stderr redirection as error although unittest summary is OK; preservation suite rerun with subprocess exit captured explicitly."
+  }
+}

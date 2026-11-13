@@ -1,0 +1,771 @@
+{
+  "status": "Functional delivery approved; sources frozen; no commit; HTML/audio with coordinator; explicit save cleanup exception",
+  "sdk_released_message": "msg_39c9a30d4212",
+  "cpu_tests": 82,
+  "motor_cases": 28,
+  "motor_assertions": 207,
+  "legacy_motor_cases": 3,
+  "legacy_motor_assertions": 13,
+  "files": [
+    {
+      "path": "game/data/campeonato.rpy",
+      "sha256": "dea1aecdeb14401a216360493e2ee2c06bf7a91258b087e734c0a7fcb37d02fb",
+      "bytes": 2450
+    },
+    {
+      "path": "game/logic/campeonato.rpy",
+      "sha256": "9393d18680c11edfc599655d24a570912803ded823f5c1ea322515e5ee9c292c",
+      "bytes": 15247
+    },
+    {
+      "path": "game/scripts/mechanics/campeonato.rpy",
+      "sha256": "d5231a0ccf7b71b86e3852be051f526294ad81f47e7e7cb4de9cdfcaaf5a5ab0",
+      "bytes": 15857
+    },
+    {
+      "path": "game/story/favores/16_campeonato.rpy",
+      "sha256": "92e8cc43d96cafaca63418defe97640ffe6a9aa4ffb6205eb5a9b8643f092ceb",
+      "bytes": 23720
+    },
+    {
+      "path": "game/tests/campeonato.rpy",
+      "sha256": "96aa86be649db2bef5a0c790afca445d31d7d332e970dfe4f885296561a3cbfd",
+      "bytes": 17932
+    },
+    {
+      "path": "tools/test_campeonato.py",
+      "sha256": "50ae2b32d41917313f722630ef1a5c72920fac1f4581f96c1b293c4785c6a824",
+      "bytes": 17808
+    },
+    {
+      "path": "game/gui/favores/copa_aterro.svg",
+      "sha256": "748714dfce9fd7620f0ddf44cfd21ae11511367227451af083cf2f5a93068161",
+      "bytes": 504
+    },
+    {
+      "path": "game/images/favores/objetos/copa_cartao.svg",
+      "sha256": "041baccc8aac1a3b625bd3b4feef6796b584dfd906a492279e614e878497a02a",
+      "bytes": 631
+    },
+    {
+      "path": "tools/test_favores.py",
+      "sha256": "4f0c95d664f00bc6cd5a4feb31c5cad7f808ca3220e89a4d83b326251d6e81c5",
+      "bytes": 3534
+    },
+    {
+      "path": "tools/test_favores_integracao.py",
+      "sha256": "37782c0337848bc47892bace8e70ddb52676ec586489995b1b23ddc51edbc65a",
+      "bytes": 32756
+    },
+    {
+      "path": "game/tests/favores.rpy",
+      "sha256": "130fc05cd1f2b9fe3272ae7a23acd9c51c22a3205e8d3644dba275141560658b",
+      "bytes": 5638
+    },
+    {
+      "path": "game/tests/favores_integracao.rpy",
+      "sha256": "b44ea8e20c1e85b9266269c4dc33551a8b041503b26cdd04d92ee08ad4a4d63d",
+      "bytes": 20865
+    },
+    {
+      "path": "game/tests/favores_historias.rpy",
+      "sha256": "54f0cee7cd4190f085add6d8e949c6248767c5bb58c3e484384d8890f23032cd",
+      "bytes": 12068
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/contrato-cenas.md",
+      "sha256": "b1c99c23cf0225d345878680eb548a9ea6801f1f2eebefe7785107c4ce84a72d",
+      "bytes": 9714
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/supersessao-figurinos.md",
+      "sha256": "ad725e34ef0f24c469aa4cf4c54f76d6b00a9b5fa48db89eeed49a51e6979713",
+      "bytes": 1704
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/estado-integracao.md",
+      "sha256": "c82d44160bcf149fbf3fba0346b739682e7bc43e735132aba21a2684e518f7a1",
+      "bytes": 6663
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/qa-motor.md",
+      "sha256": "4607c8f9a7283bb97579c469fdab2eb8dc7f7f4021f5bcdf6cd5dd511b4f8901",
+      "bytes": 5615
+    },
+    {
+      "path": "game/data/favores.rpy",
+      "sha256": "dac56e95b28e4522bda2c0cdc0ea1cf54edb565c28c3a3d9c0dff8a4692c71c0",
+      "bytes": 3571
+    },
+    {
+      "path": "game/data/favores_historias.rpy",
+      "sha256": "98e73d6013540c359fafc0e90d7afb5fe95965d84656a22e4f3fe0b05b667595",
+      "bytes": 19798
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "sha256": "7e8b3bb9b2c6f8f9390db04f714c6875e355e58cea283b06b92f1f954b72ca3f",
+      "bytes": 29359
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "8fff0a78cbcbf79fc4002f10a4b95de0a7035e8ced5b9a60b09c2182a587159c",
+      "bytes": 38792
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "sha256": "4d108b5bca19dd4f5c3b166d9fc52b0ec3109146983318d61b119bd04421dc4c",
+      "bytes": 59938
+    },
+    {
+      "path": "game/scripts/mechanics/hud_faixa.rpy",
+      "sha256": "b57e47fd1b2dfecadb363cdbbba918e266733ffeeef5312fb49749ce21615077",
+      "bytes": 29132
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "sha256": "c901c3046d915c73c118af1e4cbcd15dc959cbf9eeae1c1b097708f712567835",
+      "bytes": 7494
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "sha256": "bd9600aa544f4ce374d247f0d7f181a6fbebdd1e4e97a558027e1ae5a4350540",
+      "bytes": 17161
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+      "sha256": "9bf687fc1c49842bca37090709e9da03b4abb74693991665b486873253596036",
+      "bytes": 11459
+    }
+  ],
+  "art": [
+    {
+      "path": "game/images/characters/copa_tomas/b_reserva.png",
+      "sha256": "8dd4b692cd104ae86f871821d0c296cd5c7753f5973ef48baf2402aed5a42a19"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/b_diferencas.png",
+      "sha256": "3e6d219b354de096d60eef1abb551b2e6755774def6ccd50bb8a2c92742b4696"
+    },
+    {
+      "path": "game/images/characters/copa_renato/b_celular.png",
+      "sha256": "5a8c6049bac5ade5951d1a7b26385d26813c73f54cbef1ad162917d319a17880"
+    },
+    {
+      "path": "game/images/characters/copa_tomas/a_prancheta.png",
+      "sha256": "e6c82beca8a2d4db7e737047dbc98c2772de1beb0df5d8a737a14d72fe73c3eb"
+    },
+    {
+      "path": "game/images/characters/copa_tomas/a_comparando.png",
+      "sha256": "b1bc1070a6e9e5b7c87da797971ce9a137a734da8ac26d25d59912dba2603238"
+    },
+    {
+      "path": "game/images/characters/copa_tomas/a_aberto.png",
+      "sha256": "935599cdcef6b413694ba4a6874d2071943beaa645249861de3979feda9804ab"
+    },
+    {
+      "path": "game/images/characters/copa_tomas/b_banco.png",
+      "sha256": "c9a8fc6334536d3f5a62a649df9d12bfc43fcc99dfc9abb9cc9348e0dd9bb856"
+    },
+    {
+      "path": "game/images/characters/copa_tomas/b_cartao.png",
+      "sha256": "0e11538929661e7655cec7a1754e945a279d3aa9c88950f7ab3461f515776a2c"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/a_papel.png",
+      "sha256": "22a473e8fec00bf3d4c5d7306f91d77986aa831c8f1643312015192a9c1c492f"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/a_pendencia.png",
+      "sha256": "a1f98edbfc2c237503603ab560e41884befec3ca1c951329ad42ab4b36422362"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/a_escuta.png",
+      "sha256": "6819d4d45726f45ba091cd77a6748331edace5c907d3ecdc79555876d2de082f"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/b_escuta.png",
+      "sha256": "6198bb2a2e6423de9c153947744375f03de727649facf53feec1f56da79b3f2c"
+    },
+    {
+      "path": "game/images/characters/copa_danilo/b_copia.png",
+      "sha256": "48fccddf5286a863c0c52491724fceb52b11bb56dfdc2408ea7617089ffcf3c4"
+    },
+    {
+      "path": "game/images/characters/copa_renato/a_notebook.png",
+      "sha256": "55e9c588c883bc5aafe65d5e8071e760f9351d52dc03a5aefe58dfab088d5738"
+    },
+    {
+      "path": "game/images/characters/copa_renato/a_anotando.png",
+      "sha256": "164156b1c358ac567d2b8cef0ba6bd45dbba9ca957af461621c4775cb91e20c9"
+    },
+    {
+      "path": "game/images/characters/copa_renato/a_narrando.png",
+      "sha256": "2fa8a2428def532e961999eee132aee99d301ea1fbb4f12e75e48987d2d9aa63"
+    },
+    {
+      "path": "game/images/characters/copa_renato/b_conversa.png",
+      "sha256": "fb5f29ea83d273d437469939890eb8a641c77706fb60f42928d3a1c85888fadd"
+    },
+    {
+      "path": "game/images/characters/copa_renato/b_seta.png",
+      "sha256": "983f0175fa63939d9f38525f9aa41327c355ecce6eadd23fe741f1e57bb3606c"
+    },
+    {
+      "path": "game/images/cgs/copa_aterro_revisao.png",
+      "sha256": "30396b5a0c1b81ba3824786acf72b748fad62f12b22dffe162d021b4996b9fe3"
+    },
+    {
+      "path": "game/images/cgs/copa_aterro_revisao_noite.png",
+      "sha256": "a294efb9dcaf58dac82ecb148c7ebdd484a87cce73586793181e0bd13a3cd449"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/consulta_documentos.png",
+      "sha256": "60abf54a17c8e59c8942fe10c3a4feaea085c69351d58bd7f7550f32a13ab3c4",
+      "bytes": 335301
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/consulta_documentos_maior.png",
+      "sha256": "32588266d1f3c6c1ae62c1a4887baaa259eae1aef9abf310c2d79f2c4c4aae8f",
+      "bytes": 358437
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_corporativo.png",
+      "sha256": "29f016f64f03064733c9d83b458802be7be33ff29ea435896559819b5623f022",
+      "bytes": 5998430
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_corporativo_maior.png",
+      "sha256": "195ba5476fad7860cdc69a6aeb45876e80d9aef501388ed79c9d4b7e08974bce",
+      "bytes": 5947568
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_saude.png",
+      "sha256": "35f56e5542d2aad3fbbcc2958d412ffa678959ab09fb2951393e238dd8a8fb90",
+      "bytes": 6000311
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_saude_maior.png",
+      "sha256": "c65dddd59ce7603501a19d7bb202a950aa7b6cdff3e143d54b462cd1df646eb2",
+      "bytes": 5949024
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_startup.png",
+      "sha256": "d2e7ab7a1052cd644ccbe40938d1c335e9a9f5763f5a92dc4cbd0a9724fd73be",
+      "bytes": 5992565
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_a_escuta_startup_maior.png",
+      "sha256": "e7bb8530ad678f7edfd428faec7a75b02a5a6d9f3eef85bd9eb7799501fc8f57",
+      "bytes": 5934612
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_corporativo.png",
+      "sha256": "6d7bb634fedb2d90790b18ce50c4ccbe195a7516676264bb950f16b1d32683b4",
+      "bytes": 5182494
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_corporativo_maior.png",
+      "sha256": "daecb36f6a626fb034b1122c8adcd17d7336f514cea17cfa314cc22744cd51a0",
+      "bytes": 4839331
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_saude.png",
+      "sha256": "ed2fae8e763e4e355db03e9fa0f0588756b31a7d7c4c82b55d4d898b9833c8d4",
+      "bytes": 5157131
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_saude_maior.png",
+      "sha256": "50fbf3807e34c2c9272e229c8e69dee33ecd749dad8add8dcff78f3e8b98b6fa",
+      "bytes": 4861319
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_startup.png",
+      "sha256": "6c97ec546c8b15234ef6bb89c2029f5286af3ade9a937c928ebe745e2242bc59",
+      "bytes": 4444855
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/danilo_escuta_renato_conversa_startup_maior.png",
+      "sha256": "5d73d5ea63874705b24b4523189c8fc3c07008878d284edab45703457cf68764",
+      "bytes": 4117274
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_4False.png",
+      "sha256": "388c8e074e92bf24aa6b56d66d473944fb374cfa5ca9791c6ac74a15862f1e17",
+      "bytes": 746002
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_4False_maior.png",
+      "sha256": "4c0d396df6588ba739a35bee554646e3bb7ba76fb5a5d0daf8ccf973e32e77c5",
+      "bytes": 773723
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_5False.png",
+      "sha256": "526590df453c1f32aba6d8880ca3c6f069dabe759363830847f90373c0e3c978",
+      "bytes": 746241
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_5False_maior.png",
+      "sha256": "f74c51e233ea6d9aa9f879bec86070b5c19b6506a06a759a87c62a7018461de8",
+      "bytes": 773698
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_5True.png",
+      "sha256": "80b8b949cf99d284948131295afe10e78e950ff91040d4815e7228e98669859d",
+      "bytes": 746152
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_5True_maior.png",
+      "sha256": "f84f9815c3ac87f5a67a8e74f9af0f2083fb57b3f55c952cac2da71180d5da04",
+      "bytes": 773730
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_8False.png",
+      "sha256": "5a3ad602ca11b1e73e6b08ad1feed021aa0d337009df5d50519d8ee462c9369a",
+      "bytes": 746146
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_8False_maior.png",
+      "sha256": "bf381f9e436f7f595d2fbde9fda4d405867a7d7eab7bc98d36407d50ff8853e8",
+      "bytes": 773745
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_9False.png",
+      "sha256": "ae9007ea8e008bf3d98f4b10f4e52982b46eb5a7461a1ca85c26f974ac4b3405",
+      "bytes": 746084
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_9False_maior.png",
+      "sha256": "dae5f59c5bd28f670ff5b7187d564d73ff2ecc9f1ab80674088bf4d4bea5404d",
+      "bytes": 773713
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_4False.png",
+      "sha256": "012491491b592ea8350ccf7a3406abf167c323e1e89f75f880f24674b0b09a53",
+      "bytes": 695077
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_4False_maior.png",
+      "sha256": "ae67e5b343dc12a564932d699fb775a35b6ec8d604e2d4a60c27ff4da8b5e288",
+      "bytes": 735515
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_5False.png",
+      "sha256": "d10d7e7220421772c706d65ca872cbe358b07a70282977471d2c4278dbd23649",
+      "bytes": 695064
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_5False_maior.png",
+      "sha256": "ebe3e3230d19a88763eb82d7e74b872f578f0fffc0d4998fd7b8290910c88e0d",
+      "bytes": 735635
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_5True.png",
+      "sha256": "6ca177afe0ec0ea5bb9dc7956c288dd4b911349331fc518e021df851526fbedd",
+      "bytes": 694466
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_5True_maior.png",
+      "sha256": "504fb4208c321a2a6cc909b4643936fc5695f7031ddf493f0bb7879d5812d2d3",
+      "bytes": 735103
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_8False.png",
+      "sha256": "0763f037cc9090931f688e22c571c0b200391c0f3951ab1f520e1400b7ec1de1",
+      "bytes": 695181
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_8False_maior.png",
+      "sha256": "e8eaec466d3cd7e1ca27637a006fe20f81cb49c119ef59994d0964d74b5d2d61",
+      "bytes": 735608
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_9False.png",
+      "sha256": "989ff8778a5a6d0674b39ee2f45c87b1952de61d8d428564a374abce492c1b52",
+      "bytes": 695092
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/formulario_rolado_9False_maior.png",
+      "sha256": "52a999cf6d8836a521b6a8f0f2a3c6dd30f117be7a1b4eed3e840b2515f2dcee",
+      "bytes": 735593
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/mapa_abrigo_exposicao.png",
+      "sha256": "9639f426d3f0dfaf7c875da1d8213fec2a39cc7527bf7aa10ef46cca319e7233",
+      "bytes": 3192892
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/mapa_abrigo_exposicao_maior.png",
+      "sha256": "b5dd3da6d1b6e3c0c73cd859d0af86fab8512c6afe675c6f5c366f32effc5ee1",
+      "bytes": 3186613
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/mapa_mesa_exposicao.png",
+      "sha256": "94f5a89c7117c5c38cd00129205265de924375a42ca6cd72ac7fefbe3eccf024",
+      "bytes": 3249452
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/mapa_mesa_exposicao_maior.png",
+      "sha256": "c97e239d9df93f99c8a6250356d6cd5032ad8148925fc9fbcbb58ddb27a270fa",
+      "bytes": 3230246
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_corporativo.png",
+      "sha256": "8ea14bcfaf137859ef1bcb92a2886a412cf5249b0c5e2563addf88a3a8616374",
+      "bytes": 739253
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_corporativo_maior.png",
+      "sha256": "4af0cb986a6f8efd8331eefcfd68d8d781a3f560b0143cb01831b056b9a56a45",
+      "bytes": 769805
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_saude.png",
+      "sha256": "fdbaf700b02ba42c398af4da4fa58506c145761bf5dfa6cad17743328b9fea81",
+      "bytes": 740046
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_saude_maior.png",
+      "sha256": "11e3c2b4e6ac825a13d2ce55321dc5c6e600616d5551f3055977c7833f20d176",
+      "bytes": 771153
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_startup.png",
+      "sha256": "447612c13e84a8b4bf9f4620484733ec070b6aa5720f676dbfc10a79e53e8732",
+      "bytes": 615836
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_antes_rolagem_startup_maior.png",
+      "sha256": "b083b5b7bb494b5a0092d34e6aa0a4e2f380acc39d5c499fca937ee8d66cdc1d",
+      "bytes": 650012
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_corporativo.png",
+      "sha256": "aa014da7defdf1bda8c0e22640c29a53bb218055d256b14a017605925b868477",
+      "bytes": 4953530
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_corporativo_maior.png",
+      "sha256": "0ff2348749c95fecc770ea7eb320d0e9aee3ce4a8a89ad6145f409cda2175ba3",
+      "bytes": 4677235
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_saude.png",
+      "sha256": "3455d515a419f56c77e95f5a625fb6c48874390b465852d2977025a39b0b5f0b",
+      "bytes": 4955491
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_saude_maior.png",
+      "sha256": "b4a69822d1afbb91703a8024ee0f4d44da4f8a01e8e42fa8365c4544740cdded",
+      "bytes": 4679021
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_startup.png",
+      "sha256": "f8c51531be6520de25ea2f2e076bed7d9974c7dfd1f1d62d5cea95d200548bc0",
+      "bytes": 4373556
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/revisao_cg_startup_maior.png",
+      "sha256": "c6e29c48675ff7dbe561527ddc195e8f0e923b5310dc710532afbb333e979d4f",
+      "bytes": 4107359
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_corporativo.png",
+      "sha256": "e8227bec7c53a3aa0c60b6461ec3ce6bdc62bc5473e4a92672905baa82429f9e",
+      "bytes": 6046917
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_corporativo_maior.png",
+      "sha256": "01459c3bf98717c2459a37de57f8d573efbac25a88394d07c493ed79fc093456",
+      "bytes": 5985620
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_saude.png",
+      "sha256": "7feac3544356859b7f7368d59c510ac981ffb33ccd79a2adae4a55f549fbeb65",
+      "bytes": 6037353
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_saude_maior.png",
+      "sha256": "aa4b1f55b2b7a5ba9be49e30d8f44a54506d0aaad361fd91eff8a5affd02c38d",
+      "bytes": 6003962
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_startup.png",
+      "sha256": "a1dcf54052d7eb608a602dcdb6e3268969c086bbf1556be4df9378b8cce9bff7",
+      "bytes": 6055625
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_aberto_renato_narrando_startup_maior.png",
+      "sha256": "02f1d7b986be997101fbdddd3f962ab90c5f0b6ab10521a481be7aba10c38828",
+      "bytes": 6000705
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_corporativo.png",
+      "sha256": "ed6652f44788b81e9a777f721ce0277f6cb72baf94b71274a3520bef11cc9d39",
+      "bytes": 6046647
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_corporativo_maior.png",
+      "sha256": "f2c2cd54fbc3e4e65fd896b862cbc468e699ef5385addf438814a29d2224874b",
+      "bytes": 6015459
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_saude.png",
+      "sha256": "3cea7fc3b557e73203f4e99059e0ae817daacdd66fb99519c5d5dd5003c43b0a",
+      "bytes": 6033094
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_saude_maior.png",
+      "sha256": "743fcbead8a9b5e633038a43628cc01fac61310caaa67ca256d8ecfa49b704ca",
+      "bytes": 6008902
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_startup.png",
+      "sha256": "0835029c267449b7514e2b025125e850174c42b56dd273962ef569c727ab61a9",
+      "bytes": 5340417
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/tomas_b_cartao_startup_maior.png",
+      "sha256": "3a1b8f846d95c7c187a79b1074893710813660ffb229c2818ec46034c73234cc",
+      "bytes": 5318345
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_corporativo.png",
+      "sha256": "67d2b96d9f125547b832391fc8db6b7a1f0713456b0460ceb4697b14d0aebc6c",
+      "bytes": 5193290
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_corporativo_maior.png",
+      "sha256": "a398ae758235e8fd41502c9271a9b4cc4bc8b325fc2bf10dced0c05917a79b12",
+      "bytes": 4877572
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_saude.png",
+      "sha256": "68f6cf138227c44d981eec759e783dfec8c3ca1a633e95aab6c4d84059c485f2",
+      "bytes": 5194595
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_saude_maior.png",
+      "sha256": "0ee0db6c408ffe14f99a98e331a35ce38243704420be6120792a1a37059416e9",
+      "bytes": 4878210
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_startup.png",
+      "sha256": "b4f023df9fd577afb384715133ef55076d0696bc540b702e439eca0fb1425fd1",
+      "bytes": 5193028
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_conferencia_startup_maior.png",
+      "sha256": "3edb2ec3bb3dbe0609405d72baa30563610d8986bc9300915492ed412ef58975",
+      "bytes": 4877166
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_corporativo.png",
+      "sha256": "7a9c32d38d22e9da24b5f5b66e97b5bb1955d8cef478701b27df00617017993b",
+      "bytes": 5249028
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_corporativo_maior.png",
+      "sha256": "be222ec3e8fd9987e3177dd06e27e1402ba64a5c0795ec3cf2d972777faf5588",
+      "bytes": 4924576
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_saude.png",
+      "sha256": "200ef92a7e218ebdf41d5ccdc8b5118f28ba0a7e900bdcae177896c0e5a082ca",
+      "bytes": 5249753
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_saude_maior.png",
+      "sha256": "8262c7b69e1947ebe4c0f607e2a0066016be3f32067b8a2ca6fae73b52f83f18",
+      "bytes": 4925411
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_startup.png",
+      "sha256": "7a9c32d38d22e9da24b5f5b66e97b5bb1955d8cef478701b27df00617017993b",
+      "bytes": 5249028
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_a_inicial_startup_maior.png",
+      "sha256": "be222ec3e8fd9987e3177dd06e27e1402ba64a5c0795ec3cf2d972777faf5588",
+      "bytes": 4924576
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_corporativo.png",
+      "sha256": "c268a01d4ad8ee31a0b0e005e238a935fcd80498bb1360f3c967c1e590f40344",
+      "bytes": 5195642
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_corporativo_maior.png",
+      "sha256": "636468a77f188f2f4ff131fed41aee06bf8058f718d7432aa5c29083122828b1",
+      "bytes": 4866830
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_saude.png",
+      "sha256": "e3944a8128586f8cc635bc4b43d9d89c780060840a3761e05bdcd1c5ccfd659b",
+      "bytes": 5196380
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_saude_maior.png",
+      "sha256": "c207b9e773c4900cd2cc9a6338c2fd3d22aa6028d91d1d50dc4a5fc5fc95c959",
+      "bytes": 4867270
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_startup.png",
+      "sha256": "c0c031a261d8acbec25339ae8ccfe5510a723144ec224c8ed86061f3a17ee367",
+      "bytes": 4452256
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_retorno_startup_maior.png",
+      "sha256": "e491fc0d4231f7149ec047187148b6a0111e72eb36b34af2b8803040bcfe5147",
+      "bytes": 4125616
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_corporativo.png",
+      "sha256": "8c28054f206565bbcaf8a3cff04f3e6fc9715a01c69efa0dedf6a546882dd398",
+      "bytes": 5242664
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_corporativo_maior.png",
+      "sha256": "61f0ee748c3302fbf1177cc543598a43a342ed5f4b28373f1bfa6c5208113847",
+      "bytes": 4929869
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_saude.png",
+      "sha256": "3e5749519066438626f5bcd675b9d2d677240df0fbc2a289d25746a3471bde81",
+      "bytes": 5244121
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_saude_maior.png",
+      "sha256": "338d1c16f3ed223a77c95737c0ab086a9fb715c9ff445bd7155ae7b649981a40",
+      "bytes": 4931372
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_startup.png",
+      "sha256": "6daa9a4005bd0a2902b411590337f8e72f8e8cffb24064550516bff4a6245271",
+      "bytes": 4503130
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/capturas/motor/trio_b_revisao_startup_maior.png",
+      "sha256": "32b5fde78c9cafa46b078d34bb3540780a6c6081edd8145dc8f09bacbe46b1bb",
+      "bytes": 4193454
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/aguardar_recebimento_salvar_e_retomar-1.txt",
+      "sha256": "fd0d728df5f90641b91dbf9abc735c94e8a05475ef3d2b8901f0ce5f7e0281a0",
+      "bytes": 8570
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/consulta_abas_teclado_texto_maior-1.txt",
+      "sha256": "bdba334412509780a0a883148bbff7a3fa35e4c0267762c5b290ed5bd5044080",
+      "bytes": 3172
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/cpu-final.txt",
+      "sha256": "1ed3d2d7aa1941b22cc5e504fc343f89dcd2ce59daf016777705c6a1045fe3f0",
+      "bytes": 1068
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/formulario-1.txt",
+      "sha256": "d9b1a93fdf05c6a13eb033d17d975bedcbbee483b3d41a742f2a850491462a95",
+      "bytes": 2170
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/formulario-2.txt",
+      "sha256": "49183da8feac0e0f95742e4e596cd55645dae0533bf313d426d9cdf7683a457c",
+      "bytes": 7326
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/formulario-3.txt",
+      "sha256": "5b1bef522526326ac0d86e9a8c1ef71ea38b0bf7f063576a802740d28304f362",
+      "bytes": 8742
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/legado-favores.txt",
+      "sha256": "e895b88ec401a83095b48d377abec203b1f0d419874579acb3bc738e72f78d1d",
+      "bytes": 2592
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/legado-favores_historias.txt",
+      "sha256": "2adf3643a6cadd992702204bfd445e99682e1d6adfaa70db4ace7829a2d78094",
+      "bytes": 2664
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/legado-favores_integracao.txt",
+      "sha256": "9e7a06951557ae23a793426897d1ce85da91fdac138054409b846253d07ff6f8",
+      "bytes": 2724
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/lint-1.txt",
+      "sha256": "e21094486c7693d827fa99b907b1d0f8840b764c9f15ac05485402d174983c9a",
+      "bytes": 1230
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/lint-final.txt",
+      "sha256": "0e35e712676f9f65372a843af68e3752f12fe48271a29c0894db62837c32fdeb",
+      "bytes": 1230
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/log.txt",
+      "sha256": "9db84b8866063a5ae18d05b342a5ddab791ceb7c7a77882fedf8668e00735ee6",
+      "bytes": 1462
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/mapa_varal_e_consulta_publica-1.txt",
+      "sha256": "8f5f1f81dde33141401db7df317667b1b7ea38e33fbbda04a4a31fe4caff062b",
+      "bytes": 3116
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/run_sdk.py",
+      "sha256": "3a1bbde75b7cf54fe09ae611a91a7e2b923a9e286ea778944abf18c26f9c779d",
+      "bytes": 406
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-1.txt",
+      "sha256": "2ec648832677c33a76e63c2c486a5aa0da060a70b2e4e7e322d723c66e0c53bd",
+      "bytes": 27412
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-2.txt",
+      "sha256": "976126c7d09918700491463d6457b2d9dbf8b2367165d9d1a4f7696cf55565e2",
+      "bytes": 22752
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-3.txt",
+      "sha256": "b9b57a58cde70d65aca32a72fd428da902ed9fc256df794cce7939b4e7c33f16",
+      "bytes": 6736
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-4.txt",
+      "sha256": "30d3aadae205cf0c446422a2bb09fdf3d1b71154be922d707159d78db8a1119c",
+      "bytes": 8812
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-5.txt",
+      "sha256": "e64a398941469d8e90d9c9e4d772065855eac37ec9153540f840a6cf6606ee7e",
+      "bytes": 23224
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/test-final.txt",
+      "sha256": "94daf0480139b6cba6546c007ff668e9b75ba22d82847a1fe1ea2f58c3899525",
+      "bytes": 16964
+    },
+    {
+      "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/traceback.txt",
+      "sha256": "c2de195f20369faa7e33597821f550ff6e8b3fc4bde137083fba2b3122821b3e",
+      "bytes": 2066
+    }
+  ],
+  "seven_baseline": "docs/arte/corpos-favores-2026-11-13/snapshot-integracao-final.json",
+  "seven_baseline_sha256": "f064eee060ba732ade621f6f0002be106a097aaee711b875d81bac2b8f6419b3",
+  "close_authorization": "msg_c3e7fa9d12d2",
+  "cleanup_exception": {
+    "path": "X:/dev-tmp/requirements-whisper/campeonato-13nov/integracao/sdk/saves",
+    "files": 44,
+    "bytes": 6758642,
+    "reason": "Automatic approval review: blocked by policy; no additional reason",
+    "owner": "coordinator/root; triage without bypass",
+    "completed": false
+  }
+}

@@ -1,18 +1,31 @@
 label favor_historia_feira(etapa="preparar"):
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    $ fh_cena_antes = favor_cena_guardar()
+    call favor_historia_feira_cena(etapa) from _favor_historia_feira_cena
+    $ fh_cena_ok = _return
+    $ favor_cena_restaurar(fh_cena_antes)
+    return fh_cena_ok
+
+label favor_historia_feira_cena(etapa="preparar"):
     $ set_available("all")
     $ cenario_servico_mostrar()
     if etapa == "preparar":
         "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
+        show favor_nair neutral at favor_corpo_feira
         favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
+        show favor_nair explicando at favor_corpo_feira
         favor_nair "Tem uma hora para passear? Não precisa levar nada para a visita valer."
         call favor_historia_convite("feira")
         if not _return:
+            show favor_nair reacao at favor_corpo_feira
             favor_nair "Tudo bem. O rádio continua tentando escolher uma estação por nós."
             return False
         call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))
+        hide favor_nair
         $ cg_mostrar("favor_feira_noite" if time_period() == "noite" else "favor_feira")
         favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
         $ cg_retirar()
+        show favor_nair reacao at favor_corpo_feira
         $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido")
         $ fh_feira_feita = False
         while not fh_feira_feita:
@@ -61,6 +74,9 @@ label favor_historia_feira(etapa="preparar"):
         $ favor_retornar("feira", "preparar")
         $ favor_concluir("feira", "visita_e_escolha_final")
     elif etapa == "retorno":
+        show favor_nair alternativo_neutral at favor_corpo_feira
+        favor_nair "Chegou. Hoje deixei espaço na mesa para conferir as devoluções."
+        show favor_nair alternativo_explicando at favor_corpo_feira
         if favor_historia_valor("feira", "escolha") == "luminaria":
             favor_nair "Coube?"
             "{i}Você conta que iluminou um canto menor do que imaginava.{/i}"
@@ -81,5 +97,7 @@ label favor_historia_feira(etapa="preparar"):
             favor_nair "Ficou com a curva da luminária, né? Ela mesma continua por aqui."
         else:
             favor_nair "Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha."
+        show favor_nair alternativo_reacao at favor_corpo_feira
+        favor_nair "Quando quiser olhar de novo, pode chegar sem trazer nada. O que ficou combinado continua valendo."
         $ favor_retornar("feira", "retorno")
     return True

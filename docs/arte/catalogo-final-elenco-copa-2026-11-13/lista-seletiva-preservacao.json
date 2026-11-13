@@ -1,0 +1,185 @@
+{
+  "scope": "Lista documental consolidada; exclui runtime, arte, audio, testes de jogo alheios e o hash desta lista",
+  "files": [
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/atualizacao-fragmento.html.in",
+      "sha256": "53699eabaf950f0be4f17d393379ac9cda8a756d9af9ce38971d439c34e55402",
+      "bytes": 4970
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/capturas-documentais.json",
+      "sha256": "24caabd38f2629692cb56aff96638506b6aeb8dcde50093edf8c268bc96d9f81",
+      "bytes": 1482
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/check-preservacao-final.json",
+      "sha256": "4cdd1c7f406aff1e37cb4c9110f6ba68bef6b68a35b7e1f1627499cae016e4f3",
+      "bytes": 407
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/consulta_documentos.webp",
+      "sha256": "cb3e339c69d83f071e4d6e9859b83ac26f2a6413470ec869512920a6a778f80c",
+      "bytes": 18166
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/desktop-lightbox.webp",
+      "sha256": "550271f161640f8677dea523afdd916272edbcb4f827c9d10e09d02e815073c4",
+      "bytes": 19000
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/fechamento-f1-f2-varal.md",
+      "sha256": "3f8338e9cf07778c5d387dc79541b41013da6b8701b46360b4eb10ac37674096",
+      "bytes": 2481
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/formulario_rolado_5False_maior.webp",
+      "sha256": "1f2e3b9a2b5629c5e3d1254df606bae5711443fe6142e37e68530f9531b59889",
+      "bytes": 29014
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/lista-seletiva-f1-f2-varal.json",
+      "sha256": "57f90b8de4d793343248060a429ad4ae7bf9c3981ffd18f7fa4da5e4c391cdfe",
+      "bytes": 5597
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/lista-seletiva.json",
+      "sha256": "777fe4701a9fa8d651e1e8c613d5a6454df2528443042df2e7a67f6121ac8888",
+      "bytes": 4676
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.json",
+      "sha256": "4183d507356ecef918eeb06067e941d5f47f2a545fe3c3d0c7871572825349b4",
+      "bytes": 6443839
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.md",
+      "sha256": "cc58e2bc55196087810917109a57574d200c36971e9ea20022745cb89902fe70",
+      "bytes": 147531
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/mobile-lightbox.webp",
+      "sha256": "cf9972fcbfb391371953e79d11e746ff541b17b62ad19e8dc951670ef535f829",
+      "bytes": 18652
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/ocorrencias-evidencias.json",
+      "sha256": "8d325a70bac923f325caa2a9032ab69f4198b66bcc3b25822b699d7e760d93da",
+      "bytes": 240186
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/ocorrencias-f1-f2-varal.json",
+      "sha256": "11ac8ba2736ae599d433e655b978e5a4053db9480ff413667cfd10fece3cfb69",
+      "bytes": 12300
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.json",
+      "sha256": "247de60bbaccbfc1e035f1725cd0031c38a39a064a67e31f9ffd72e3224fb9f8",
+      "bytes": 38102
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+      "sha256": "fa0e6af8305e82daf17f50d23a7f724b80892ace6b56d80a4b9ae106da986cb7",
+      "bytes": 9479
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/qa-documental.md",
+      "sha256": "e4f80a39826670d784cfe4e31fdeb9cb165968d7063562230ecb28261b8b65b5",
+      "bytes": 4567
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/testes-preservacao-final.json",
+      "sha256": "4c18d51eb0f83205cac7e7c71bf92aabaf13a7f2771a6b8a0197f278da964b16",
+      "bytes": 606
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/verificacao-f1-f2-varal.json",
+      "sha256": "35b75554b09e2aa48aeab8eff90a4596d294f50630006d9ce032a6b13b2f3be9",
+      "bytes": 2859
+    },
+    {
+      "path": "docs/arte/catalogo-final-elenco-copa-2026-11-13/verificacoes.json",
+      "sha256": "ce6d1887961f0ea0dd06a818132bed09c25649d331a398ec2abbf18bed0476c5",
+      "bytes": 1785
+    },
+    {
+      "path": "docs/catalogo/integral-data.js",
+      "sha256": "688351f36c229f223dd8fb2bdc558e5b1df816d56475ee87c38a9e5e6732903d",
+      "bytes": 2934624
+    },
+    {
+      "path": "docs/catalogo/integral.html",
+      "sha256": "5769e3a3d58255acbbbfbe0684a434dc46e1136f55e710197cddc39bf2bd48ea",
+      "bytes": 9850
+    },
+    {
+      "path": "docs/catalogo/localidades-data.js",
+      "sha256": "7ab9e6db933e75af95fc68658c528a046d26df2310cb70ad6923b6f919d32e73",
+      "bytes": 4623696
+    },
+    {
+      "path": "docs/catalogo/localidades.js",
+      "sha256": "50f1537f3e18f992e064f1904c0240c614e4f0f2d063e377ff01a476ddad32a4",
+      "bytes": 7673
+    },
+    {
+      "path": "docs/catalogo/navegacao.html",
+      "sha256": "1ca20909e56329c39fdab2edf709b6a5801e39c55c51810d7d974f94a27f2e5f",
+      "bytes": 34892
+    },
+    {
+      "path": "docs/catalogo/preservation-contract.json",
+      "sha256": "d2c8669992022a8f5bb5b267b440c1848e72c3b845963f281e1f912fe5e26813",
+      "bytes": 97073
+    },
+    {
+      "path": "docs/catalogo/sidequests.html",
+      "sha256": "d150a6ca1b6519c84d8ba8648247823d2143da384e8ea9ab28cf50e4637b4b3e",
+      "bytes": 119680
+    },
+    {
+      "path": "docs/plans/2026-11-13-corpos-inteiros-favores.md",
+      "sha256": "3c15f98df4e2b6c1c6b7804917583b802b19a77420ca3930a748de057d05ff61",
+      "bytes": 8192
+    },
+    {
+      "path": "docs/plans/2026-11-13-producao-campeonato.md",
+      "sha256": "4458f092aa6e34046e23dfbd789d4e5a2c8e0a1968157376fd000b38cb7f8552",
+      "bytes": 7343
+    },
+    {
+      "path": "tools/build_full_catalog.py",
+      "sha256": "0d6d500b4288c1296c4a879210d42eb7fccaaeb3fa27168913d8ecec72709a2e",
+      "bytes": 46929
+    },
+    {
+      "path": "tools/build_locality_catalog.py",
+      "sha256": "37e2be7d2050d881d31e3612e9e53605a460815f62f9729f91bc9d8e3855e927",
+      "bytes": 22842
+    },
+    {
+      "path": "tools/catalog_occurrences.py",
+      "sha256": "77ca551a95182e1dae4868550e6b7dabab96d2155685f8a56c2243a39d514614",
+      "bytes": 5667
+    },
+    {
+      "path": "tools/check_catalog_preservation.py",
+      "sha256": "a40e799e87e962ffc5ddf618e40be8f79e952db07a8b9725ceb018233d356ca4",
+      "bytes": 16680
+    },
+    {
+      "path": "tools/check_locality_catalog.py",
+      "sha256": "34d24325c0b7638d10bfcac025e779b22a45925a28094edd0270c76e0f277de7",
+      "bytes": 6223
+    },
+    {
+      "path": "tools/test_catalog_preservation.py",
+      "sha256": "779312cf189651cbf7cf6b26689d39b184a768e142ab9a078e48b04abf04f2ce",
+      "bytes": 11372
+    },
+    {
+      "path": "tools/test_full_catalog.py",
+      "sha256": "8bca300737451dfa8cbe6fdd718e4acdfb2bc57fc7b2f58860579e3e24f22919",
+      "bytes": 41143
+    }
+  ]
+}

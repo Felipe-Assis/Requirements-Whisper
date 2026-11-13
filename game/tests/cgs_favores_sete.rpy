@@ -177,10 +177,16 @@ testsuite cgs_favores_sete:
         run FileLoad("varal", page="cgs_lote2", confirm=False)
         pause until eval cg_ativa == "favor_varal_chuva_noite"
         assert eval renpy.showing("cg_favor_varal_chuva_noite", layer="cg")
-        advance until screen "favor_folha"
+        # O roteiro expandido tem falas de Dora e Iara depois da CG: voltar a partir da folha cai numa fala
+        # sem CG. O rollback que interessa é o de dentro da CG; o de fora tem o estado verdadeiro, sem CG.
+        advance until "Mas dá para ver o dia mudando."
         run Rollback()
         pause until screen "say"
         assert eval cg_ativa == "favor_varal_chuva_noite"
+        advance until screen "favor_folha"
+        run Rollback()
+        pause until screen "say"
+        assert eval cg_ativa is None and renpy.get_say_image_tag() == "favor_iara"
         advance until screen "favor_folha"
         click id "favor_voltar"
         advance until screen "favor_folha"

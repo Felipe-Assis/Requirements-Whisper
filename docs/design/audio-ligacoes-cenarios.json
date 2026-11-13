@@ -809,5 +809,23 @@
     "runtime_integrated": false,
     "music_by_confirmed_route": {},
     "note": "`casa_noite` / `republica_porta`"
+  },
+  {
+    "alias": "bg copa_aterro_dia",
+    "music": "entrega/music/orla_parque.ogg",
+    "ambience": "entrega/ambience/orla_parque.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`orla_parque` / `orla_parque` — mesa seca da Copa, mesmo cue de bg aterro_parque_dia"
+  },
+  {
+    "alias": "bg copa_aterro_noite",
+    "music": "entrega/music/orla_parque.ogg",
+    "ambience": "entrega/ambience/orla_noite.ogg",
+    "conditional_layers": [],
+    "runtime_integrated": false,
+    "music_by_confirmed_route": {},
+    "note": "`orla_parque` / `orla_noite` — mesa seca da Copa, mesmo cue de bg aterro_parque_noite"
   }
 ]

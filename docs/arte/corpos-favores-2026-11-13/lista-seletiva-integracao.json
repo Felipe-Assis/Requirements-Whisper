@@ -1,0 +1,110 @@
+{
+  "note": "Integrator sources only; producers separate; shared logic also contains Copa delta; self excluded to avoid self-hash.",
+  "files": [
+    {
+      "path": "game/data/favores_corpos.rpy",
+      "sha256": "be153c3470d7937901468d7fc072b5c75c990e15e946c13c5b5226bf9a056462",
+      "bytes": 4551
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "sha256": "8fff0a78cbcbf79fc4002f10a4b95de0a7035e8ced5b9a60b09c2182a587159c",
+      "bytes": 38792
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "sha256": "3157aac1fd3b628ae6674930d69cc6677a5bd387456825ab8a82870c79075653",
+      "bytes": 3054
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "sha256": "e8ef75b9b302893d5947bc7e9ff493ae949baa95f59dd84b00b0b14ca95f60c1",
+      "bytes": 10855
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "sha256": "036c199d20884fc22c2014553f02c36c95fd109a15b88b8ac154af17c0a3e995",
+      "bytes": 7678
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy",
+      "sha256": "a3291b5ddfbfdddba2858f8a43e7a836c4198d1b39f3a9ad944b1d2ebdfb3d5d",
+      "bytes": 10128
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "sha256": "1846207b684581711bab20257f25b3acb9222a6e6132db7942a373a2c4f251e1",
+      "bytes": 9649
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "sha256": "d38c952c6d1f5190a0cf9bb4a5042e9ce9be7acca75995d88fd4776eb0990b3d",
+      "bytes": 8348
+    },
+    {
+      "path": "game/tests/avatares_favores.rpy",
+      "sha256": "4dbf38f9bbd5ff26b41b6cf5da085f8f68ff9f22b9f556cbefde90bd70a6b8a3",
+      "bytes": 5097
+    },
+    {
+      "path": "game/tests/corpos_favores.rpy",
+      "sha256": "aecb7ca81f6930c35c6d76de260ce44af0894a4b17d16d3370a0a12a27cbd9ff",
+      "bytes": 6905
+    },
+    {
+      "path": "game/tests/corpos_favores_isolamento.rpy",
+      "sha256": "457179fb27bcd3cf762b825b4249b74aa4e727259edbbc831f76f91752d98df9",
+      "bytes": 5091
+    },
+    {
+      "path": "tools/test_corpos_favores.py",
+      "sha256": "1827770554ea52843110c4e7a3a52faacc52b1080adecc7417f048731b31bbe7",
+      "bytes": 3984
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/contrato-cenas.md",
+      "sha256": "9b41aa8f06d06a05bf63a569e2132f806d7aba1fd7bdbf148ada9a3c51ce1d90",
+      "bytes": 13551
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/snapshot-contrato.json",
+      "sha256": "ed126e94fa5487a2e686cbb7cfe6169e10741e89b643df8d87c24b383b7685eb",
+      "bytes": 4960
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/baseline-pos-copa.json",
+      "sha256": "d4e2e08666a2fa944a29278a4f00015eb6d0d9e4556fd89e5e3884291ea5c475",
+      "bytes": 2076
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/delta-integracao-b.patch",
+      "sha256": "d4fc0964b10a33d1b5f2119061bf206b9ecfd48756dff35f2d80397ccb382b90",
+      "bytes": 20676
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/snapshot-integracao-b.json",
+      "sha256": "e9709845e727cf44ac698384fc756a93172379a05efff6dc3fb8b1cd79ceb6f5",
+      "bytes": 1246
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/qa-integracao.md",
+      "sha256": "a18bcb37d7d5e9aa35bc77d431ed5070c363a903a63f7ebe5bc2f2388e6ff5cb",
+      "bytes": 4987
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/delta-integracao-final.patch",
+      "sha256": "459188acdc7b5d2e3c912bdc33635f083a677966b85a7ef3f1134604b05456ed",
+      "bytes": 53125
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/composicoes-finais.jpg",
+      "sha256": "bcda755848f0122d68f7f7850622f3ab380a448c1fc93f0b80b590f2053871c4",
+      "bytes": 889025
+    },
+    {
+      "path": "docs/arte/corpos-favores-2026-11-13/snapshot-integracao-final.json",
+      "sha256": "f064eee060ba732ade621f6f0002be106a097aaee711b875d81bac2b8f6419b3",
+      "bytes": 44197
+    }
+  ]
+}

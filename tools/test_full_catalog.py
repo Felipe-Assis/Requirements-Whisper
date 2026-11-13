@@ -63,7 +63,7 @@ class CurrentCheckoutTests(unittest.TestCase):
     def test_all_current_characters_and_additional_outfits_are_present(self):
         import re
         ids = set()
-        for path in catalog.tracked_files(ROOT):
+        for path in catalog.tracked_files(ROOT) + catalog.checkout_sources(catalog.untracked_files(ROOT)):
             if path.startswith("game/") and path.endswith(".rpy"):
                 ids.update(re.findall(r"^define\s+(\w+)\s*=\s*Character\(", (ROOT / path).read_text(encoding="utf-8-sig"), re.M))
         self.assertEqual(ids, {c["id"] for c in self.data["characters"]})
@@ -98,13 +98,13 @@ class CurrentCheckoutTests(unittest.TestCase):
 
     def test_favor_people_get_the_sprite_folder_declared_by_runtime(self):
         # Fonte independente da resolução global: só os dois arquivos dos favores.
-        files = ("game/data/favores_historias.rpy", "game/data/favores_mundo.rpy")
+        files = ("game/data/favores_historias.rpy", "game/data/favores_mundo.rpy", "game/data/campeonato.rpy")
         alone, _ = catalog.declarations({f: (ROOT / f).read_text(encoding="utf-8-sig") for f in files})
         people = alone["FAVORES_PESSOAS"]
         self.assertTrue(people)
         by_id = {c["id"]: c for c in self.data["characters"]}
         assets = {a["id"]: a for a in self.data["assets"]}
-        favor_ids = [c for c in by_id if by_id[c]["source"]["path"] == files[0]]
+        favor_ids = [c for c in by_id if by_id[c]["source"]["path"] in (files[0], files[2])]
         self.assertTrue(set(people) <= set(favor_ids))
         for ident in favor_ids:
             character = by_id[ident]
@@ -118,6 +118,10 @@ class CurrentCheckoutTests(unittest.TestCase):
                 self.assertTrue(all(assets[a]["category"] == "sprite" for a in character["assetIds"]), ident)
                 self.assertEqual("sprite produzido", character["spriteDecision"])
                 self.assertTrue((ROOT / declared).is_file())
+            elif ident in {"favor_nina", "favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"}:
+                self.assertEqual(7, len(character["assetIds"]))
+                self.assertTrue(all(a.startswith("game/images/characters/" + ident + "/") for a in character["assetIds"]))
+                self.assertEqual("corpo local e retrato condicionado", character["spriteDecision"])
             else:
                 self.assertEqual([], character["assetIds"], ident)
                 self.assertEqual("fala sem sprite", character["spriteDecision"])
@@ -148,7 +152,11 @@ class CurrentCheckoutTests(unittest.TestCase):
             manifest_paths.add(json.loads(night.read_text(encoding="utf-8-sig"))["file"])
         in_data = {a for a in assets if a.startswith("game/images/cgs/")}
         if manifest_paths:
-            self.assertEqual(manifest_paths, in_data)
+            self.assertTrue(manifest_paths <= in_data)
+        # Novas entregas têm manifestos próprios e não reescrevem os lotes históricos.
+        copa = ROOT / "docs/arte/campeonato-2026-11-13/arte/manifesto-final.json"
+        if copa.exists():
+            self.assertTrue({a["file"] for a in json.loads(copa.read_text(encoding="utf-8"))["assets"] if "/cgs/" in a["file"]} <= in_data)
         self.assertTrue(all(not p.startswith("game/tests/") for p in checkout["uncommittedSources"]))
         self.assertIn("sourceRevisionMeaning", checkout)
 

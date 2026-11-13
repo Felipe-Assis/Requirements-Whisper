@@ -73,7 +73,7 @@ testsuite favores_integracao:
             del renpy._rw_fi_prefs
 
     testcase mapa_so_oferece_etapas_abertas_na_semana:
-        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar"}
+        assert eval {o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor"} == {"mostra:preparar", "prova:preparar", "jantar:preparar", "portfolio:preparar", "catalogo:preparar", "academia:preparar", "copa_aterro:combinar"}
         assert eval not [o for o in im_opcoes(3, todas=True) if o["acao"] == "favor" and o["alvo"] == "concurso_joice:preparar"]
         assert eval not favores_aceitos
 

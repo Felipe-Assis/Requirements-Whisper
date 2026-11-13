@@ -1,0 +1,55 @@
+{
+  "id": "iara",
+  "variant": "neutral",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Iara, young adult woman, medium brown complexion, long BLACK wavy hair, silver hoop earrings, exact approved face and proportions. Outfit: teal gathered neckline blouse with tied small bow, charcoal ankle trousers with black belt, black flat loafers with gold buckle. Gesture: arms relaxed, gentle attentive face. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_iara/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_varal_chuva.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-694842b1-bdd8-40f5-aa45-a6fdeaa47a46.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    41,
+    26,
+    940,
+    1516
+  ],
+  "sha256": "d3be65bb216b4a643112225f3683dbcf41d54caf73c161f7fb32cf61eea3bfcb",
+  "path": "game/images/characters/favor_iara/neutral.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/iara-neutral-exec-694842b1-bdd8-40f5-aa45-a6fdeaa47a46.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1136970,
+    "pixels_alpha_1_to_8": 17174,
+    "pixels_alpha_240_to_255": 407922,
+    "bbox_alpha_128": [
+      306,
+      28,
+      741,
+      1513
+    ],
+    "footline_y_last_solid": 1512,
+    "axis_x_bbox": 523.5,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "neutral",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/07_varal.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "2213080eb03bfcba85066cb11cb40972396b668bf98b1deec4b925687a6fda0a"
+}

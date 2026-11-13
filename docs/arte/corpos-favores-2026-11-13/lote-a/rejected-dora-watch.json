@@ -1,0 +1,15 @@
+{
+  "id": "dora",
+  "variant": "explicando",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Dora, mature adult woman, freckles, brown hair with silver front streak tied low bun, silver rectangular earrings, light freckled complexion. Preserve exact face and age. Outfit: olive field jacket over cream crewneck, dark brown straight trousers, brown lace-up ankle boots, wristwatch. Gesture: right arm extended with open palm inviting help, left hand resting near waist, speaking. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_varal_chuva.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f61710f9-fcda-41c5-8497-55f474c5c517.png",
+  "sha256": "b4f0638735db3fc68c82d2e411d93f207b3cd25536a84795ab1fd1321669c91d",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/rejected-dora-watch-exec-f61710f9-fcda-41c5-8497-55f474c5c517.png",
+  "reason": "Watch changed wrists relative to own neutral; rejected and corrected by image_gen"
+}

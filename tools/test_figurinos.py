@@ -23,6 +23,10 @@ NEW_IDS = set(SPRITE_NS["NPC_SPRITES_NOVOS"])
 # Colegas dos favores com sprite produzido (images/characters/<pasta>/): conjunto esperado, não um número.
 FAVOR_PASTAS = ("helena", "nara", "sergio", "malu", "aline", "bento")
 FAVOR_NPCS = {"favor_" + pasta: pasta for pasta in FAVOR_PASTAS}
+# Corpos inteiros dos sete colegas (duas roupas, três gestos) e as três pessoas da Copa (duas roupas, três gestos).
+CORPOS_PASTAS = ("dora", "iara", "lia", "guto", "nair", "ademar", "nina")
+CORPOS_ATRIBUTOS = ("neutral", "explicando", "reacao", "alternativo_neutral", "alternativo_explicando", "alternativo_reacao")
+COPA_POSES = ast.literal_eval(re.search(r"COPA_POSES = (\{.*?\n    \})", (ROOT / "game/data/campeonato.rpy").read_text(encoding="utf-8-sig"), re.S).group(1))
 
 
 
@@ -36,7 +40,16 @@ class FigurinosTests(unittest.TestCase):
         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
         # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis
         # colegas dos favores falam pelo tag favor_pessoa e têm sprites próprios, conferidos abaixo.
-        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS))
+        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS)
+                         | {"favor_" + pasta for pasta in CORPOS_PASTAS} | set(COPA_POSES))
+        for pasta in CORPOS_PASTAS:
+            for atributo in CORPOS_ATRIBUTOS:
+                self.assertIn(("favor_" + pasta, atributo), REGISTERED)
+                self.assertTrue((ROOT / "game/images/characters" / ("favor_" + pasta) / (atributo + ".png")).is_file(), (pasta, atributo))
+        for tag, poses in COPA_POSES.items():
+            self.assertEqual(6, len(poses), tag)
+            for pose in poses:
+                self.assertTrue((ROOT / "game/images/characters" / tag / (pose + ".png")).is_file(), (tag, pose))
         self.assertEqual({"favor_" + pasta for pasta in FAVOR_PASTAS} , set(FAVOR_NPCS))
         for pasta in FAVOR_PASTAS:
             for atributo in ("neutral", "positive", "thinking", "retorno_neutral", "retorno_positive", "retorno_thinking"):

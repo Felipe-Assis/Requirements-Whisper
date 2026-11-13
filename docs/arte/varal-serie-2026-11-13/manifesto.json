@@ -1,0 +1,65 @@
+{
+  "data": "2026-11-13",
+  "ferramenta": "image_gen builtin",
+  "ordem": "tarde como ?ncora, depois manh? e noite",
+  "assets": [
+    {
+      "arquivo": "game/images/favores/artefatos/varal_impressao_tarde.png",
+      "sha256": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b",
+      "original_arquivado": {
+        "arquivo": "docs/arte/varal-serie-2026-11-13/_deprecated/varal_impressao_tarde.png",
+        "sha256": "e6cf6862d6bfcfe065a4c64458c74b8a9a7b42e54d2f8f9e0bc4a0c27ea32f81"
+      },
+      "referencias": [
+        {
+          "arquivo": "docs/arte/varal-serie-2026-11-13/_deprecated/varal_impressao_tarde.png",
+          "sha256": "e6cf6862d6bfcfe065a4c64458c74b8a9a7b42e54d2f8f9e0bc4a0c27ea32f81"
+        },
+        {
+          "arquivo": "game/images/characters/favor_iara/portrait.png",
+          "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f"
+        }
+      ],
+      "prompt": "Edit image 1 as a single original artistic photographic print in the game's detailed illustration style, afternoon anchor for a three-photo series of the SAME window. Keep exactly its front-on viewpoint, proportions, white paper border, cream stucco wall, stone surround and sill, four-pane white frame and distinctive open teal wooden exterior shutters; these shutters may be open but the inner glass window MUST be visibly shut, with continuous reflective glass in all four panes, no open casements. Preserve the clothesline shadow, leaves and familiar texture. Make the afternoon shadow across the facade a clear subject; include a soft pale curtain visibly behind the shut glass. In a small portion of one pane, add a subtle yet identifiable reflection of Iara photographing with a phone held before her: long wavy black hair and teal top as in image 2, low contrast but visible when enlarged, not a large portrait or a person inside. Reference image 2 only for Iara's identity. One individual horizontal print, no text, no collage, no new building."
+    },
+    {
+      "arquivo": "game/images/favores/artefatos/varal_impressao_manha.png",
+      "sha256": "0b935ac97daa7f2a918d267515e056905b1d7313135cf9053b0df8af96fcc4ff",
+      "original_arquivado": {
+        "arquivo": "docs/arte/varal-serie-2026-11-13/_deprecated/varal_impressao_manha.png",
+        "sha256": "6cc3d9dc5a71c8638d2b69596fe3cca0a635ad1cb7385d41f1d19de36cce4b20"
+      },
+      "referencias": [
+        {
+          "arquivo": "game/images/favores/artefatos/varal_impressao_tarde.png",
+          "sha256": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b"
+        },
+        {
+          "arquivo": "game/images/characters/favor_iara/portrait.png",
+          "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f"
+        }
+      ],
+      "prompt": "Edit image 1, the afternoon anchor, into ONE morning photograph in the same artistic series. Keep precisely the same front-on framing, white paper border, cream stucco, stone sill and trim, four-pane white window, open teal wooden exterior shutters, their hardware, and geometry: it is the SAME window. All inner glass panes are visibly CLOSED, flat and reflective, never an open casement. Change light to gentle cool morning light and softer different shadows; the pale gauzy curtain behind the glass is the main visual subject, luminous and clearly visible. Retain a small subtle reflection of Iara with long wavy dark hair and teal blouse photographing with a phone in lower right pane as image 1; image 2 is her identity reference. Reflection must remain readable enlarged but not a large portrait or a person inside. Single print, no text, no collage, no new objects."
+    },
+    {
+      "arquivo": "game/images/favores/artefatos/varal_impressao_noite.png",
+      "sha256": "599d8de102bd1ce4e0baaee17780a8fee3126910c6b4a16d560d52c582348cd1",
+      "original_arquivado": {
+        "arquivo": "docs/arte/varal-serie-2026-11-13/_deprecated/varal_impressao_noite.png",
+        "sha256": "288a62e03005d3411480d9241e3b3f1d4609e845331e5b71670f605eef09b35d"
+      },
+      "referencias": [
+        {
+          "arquivo": "game/images/favores/artefatos/varal_impressao_tarde.png",
+          "sha256": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b"
+        },
+        {
+          "arquivo": "game/images/characters/favor_iara/portrait.png",
+          "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f"
+        }
+      ],
+      "prompt": "Edit image 1, the afternoon anchor, into ONE night photograph in the same artistic series. Keep precisely the same front-on framing, white paper border, cream stucco, stone sill and trim, four-pane white window, open teal wooden exterior shutters, their hardware, and geometry: it is the SAME window. All inner glass panes are visibly CLOSED, flat and reflective, never an open casement. Change to blue nighttime ambience and a gentle warm interior light behind the glass with a visible pale curtain; night reflections are the main subject. Retain a small subtle but identifiable reflection of Iara with long wavy dark hair and teal blouse photographing with a phone in lower right pane as image 1; image 2 is her identity reference. Reflection must remain readable enlarged but not a large portrait or a person inside. Single print, no text, no collage, no new objects."
+    }
+  ],
+  "qa_visual": "Mesma fachada e vidro fechado; venezianas exteriores abertas. Cortina de manh? e sombra ? tarde leg?veis. Iara e telefone identific?veis ampliados, mas pequenos na montagem e a figura pode ser lida como pessoa atr?s do vidro em vez de reflexo; confirma??o em jogo pendente."
+}

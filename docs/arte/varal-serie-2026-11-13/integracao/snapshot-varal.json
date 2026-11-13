@@ -1,0 +1,151 @@
+{
+ "data": "2026-11-13",
+ "nota": "sha256_antes = estado imediatamente anterior a este trabalho; sha256_depois = estado atual. Arquivos novos têm antes nulo. qa-motor.md é preenchido por último; seu hash vale no momento deste snapshot.",
+ "arquivos": [
+  {
+   "path": "game/scripts/mechanics/materiais_cenas.rpy",
+   "sha256_depois": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654",
+   "sha256_antes": "055c81ed755d09b72fb2f78ed5e394024fcc9971817b01d7c5fb5fc49f600395",
+   "antes_origem": "HEAD 619e2be (sem edição anterior da árvore)"
+  },
+  {
+   "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+   "sha256_depois": "3a921637d46c05d1590af34080893e0850f712de2726a8d0bb5f8c4c04dc9237",
+   "sha256_antes": "9bf687fc1c49842bca37090709e9da03b4abb74693991665b486873253596036",
+   "antes_origem": "registros-sha256.txt da Copa (delta anterior: copa_mesa na condição do varal)"
+  },
+  {
+   "path": "game/story/favores/07_varal.rpy",
+   "sha256_depois": "02a03f082dcc3441966f13a2e542a9257d35693fb84f426ed999734515a97e7e",
+   "sha256_antes": "d38c952c6d1f5190a0cf9bb4a5042e9ce9be7acca75995d88fd4776eb0990b3d",
+   "antes_origem": "lista-seletiva dos sete (corpos de Dora e Iara)"
+  },
+  {
+   "path": "game/tests/cgs_favores_sete.rpy",
+   "sha256_depois": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c",
+   "sha256_antes": "6add865900e3e2828a783a3dba29071e7854c05bd040adb2eb76afb700d6b4e8",
+   "antes_origem": "HEAD 619e2be"
+  },
+  {
+   "path": "game/tests/varal_serie.rpy",
+   "sha256_depois": "36595d540b8bd1d88ff4b0fa25e6e67fbbe07b287483a2c45799c24606234e37",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "tools/test_varal_serie.py",
+   "sha256_depois": "d387951712a93aa5ed7a2c918860592c74b27763edab8ce721d24eba8c5f082e",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "docs/arte/varal-serie-2026-11-13/integracao/medir_corda.py",
+   "sha256_depois": "208129e06991e20787c550bacfb43845743dd3a0b01bf5fd09e5a864c77ba205",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "docs/arte/varal-serie-2026-11-13/integracao/medicao-corda.json",
+   "sha256_depois": "cf60ea4b257947f97b083efec0a6c8dd77eb15ad12d341330ed82a791f9fb9c4",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "docs/arte/varal-serie-2026-11-13/integracao/contrato.md",
+   "sha256_depois": "d220a09fba776d1114953eb4116cce174eca630cd56a303ea77a6e41b889abe4",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "docs/arte/varal-serie-2026-11-13/integracao/qa-motor.md",
+   "sha256_depois": "cc5259c28106eccab5f0dd75617f504b073397607d3a815260f7565435ac9d6c",
+   "sha256_antes": null,
+   "antes_origem": "novo"
+  },
+  {
+   "path": "game/images/favores/artefatos/varal_impressao_tarde.png",
+   "sha256_depois": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b",
+   "sha256_antes": "e6cf6862d6bfcfe065a4c64458c74b8a9a7b42e54d2f8f9e0bc4a0c27ea32f81",
+   "antes_origem": "manifesto.json: original_arquivado (_deprecated)"
+  },
+  {
+   "path": "game/images/favores/artefatos/varal_impressao_manha.png",
+   "sha256_depois": "0b935ac97daa7f2a918d267515e056905b1d7313135cf9053b0df8af96fcc4ff",
+   "sha256_antes": "6cc3d9dc5a71c8638d2b69596fe3cca0a635ad1cb7385d41f1d19de36cce4b20",
+   "antes_origem": "manifesto.json: original_arquivado (_deprecated)"
+  },
+  {
+   "path": "game/images/favores/artefatos/varal_impressao_noite.png",
+   "sha256_depois": "599d8de102bd1ce4e0baaee17780a8fee3126910c6b4a16d560d52c582348cd1",
+   "sha256_antes": "288a62e03005d3411480d9241e3b3f1d4609e845331e5b71670f605eef09b35d",
+   "antes_origem": "manifesto.json: original_arquivado (_deprecated)"
+  }
+ ],
+ "fundos_medidos": {
+  "aterro_abrigo": {
+   "arquivo": "game/images/favores/bg/aterro_abrigo.png",
+   "sha256": "9635b11c8d52ee9e323fe5d41502035d33f08f29daa7fc4f300a96f93b491f92",
+   "tamanho": [
+    1536,
+    1024
+   ],
+   "corda_y_fonte_central": 469.2,
+   "colunas": 16,
+   "corda_y_1920_cena": 386.6,
+   "corda_y_1920_mapa": 586.6
+  },
+  "aterro_abrigo_exposicao": {
+   "arquivo": "game/images/favores/bg/aterro_abrigo_exposicao.png",
+   "sha256": "ae50b4418af87454a479b72ca5ed3e895d0d9d701df25e3e83a7362c2ed6fcdf",
+   "tamanho": [
+    1536,
+    1024
+   ],
+   "corda_y_fonte_central": 469.2,
+   "colunas": 16,
+   "corda_y_1920_cena": 386.6,
+   "corda_y_1920_mapa": 586.6
+  },
+  "aterro_abrigo_noite": {
+   "arquivo": "game/images/favores/bg/aterro_abrigo_noite.png",
+   "sha256": "8a7c99ed6afc097755a0cabe5483d48aa0f184006c4a44f30d00886be2705dfb",
+   "tamanho": [
+    1536,
+    1024
+   ],
+   "corda_y_fonte_central": 469.2,
+   "colunas": 16,
+   "corda_y_1920_cena": 386.5,
+   "corda_y_1920_mapa": 586.5
+  },
+  "copa_aterro_dia": {
+   "arquivo": "game/images/favores/bg/copa_aterro_dia.png",
+   "sha256": "5954aa0d1258a5809a328b81e62e358ac487bd51a621d8778953c34314d3f90e",
+   "tamanho": [
+    1536,
+    1024
+   ],
+   "corda_y_fonte_central": 469.0,
+   "colunas": 16,
+   "corda_y_1920_cena": 386.2,
+   "corda_y_1920_mapa": 586.2
+  },
+  "copa_aterro_noite": {
+   "arquivo": "game/images/favores/bg/copa_aterro_noite.png",
+   "sha256": "b09669b5bf16374e9cb181a2a4660da75826a20cc5917026e83d9ee595f3190a",
+   "tamanho": [
+    1536,
+    1024
+   ],
+   "corda_y_fonte_central": 468.5,
+   "colunas": 16,
+   "corda_y_1920_cena": 385.6,
+   "corda_y_1920_mapa": 585.6
+  }
+ },
+ "capturas_selecionadas": {
+  "captura-cena-dia.jpg": "7922602cfbe9f29f1486499b4472b86121eea7ed8c24aeb708b994803013ac7e",
+  "captura-mapa-copa-noite.jpg": "87fb429ac7e21a91039868486be7e015fc0aeeb8f2a47c8a488c9364481beb6b",
+  "captura-inspecao-ampliada.jpg": "b535e75a23215883d00accbcee3b06cd4a419ca60f6cc739bc512ed4465b4e84"
+ }
+}

@@ -9,7 +9,7 @@
   {
     "character": null,
     "text": "Contente com o progresso, você fecha o notebook, prepara tudo para o dia seguinte e se permite finalmente descansar.",
-    "source": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:50",
+    "source": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy:51",
     "event": "day_end",
     "reason": "Descanso realmente escolhido depois da revisão e da tela de contatos; o próximo trecho já é o fade de fechamento."
   },

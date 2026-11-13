@@ -1,0 +1,42 @@
+{
+    "message":  "msg_efc8fc97e345",
+    "files":  [
+                  {
+                      "sha256":  "dac56e95b28e4522bda2c0cdc0ea1cf54edb565c28c3a3d9c0dff8a4692c71c0",
+                      "path":  "game/data/favores.rpy"
+                  },
+                  {
+                      "sha256":  "98e73d6013540c359fafc0e90d7afb5fe95965d84656a22e4f3fe0b05b667595",
+                      "path":  "game/data/favores_historias.rpy"
+                  },
+                  {
+                      "sha256":  "7e8b3bb9b2c6f8f9390db04f714c6875e355e58cea283b06b92f1f954b72ca3f",
+                      "path":  "game/data/favores_mundo.rpy"
+                  },
+                  {
+                      "sha256":  "df1e25b2d729bc31092cc0e64e26d5f1cdcc866221e6a2acfc16c9f66ca1397e",
+                      "path":  "game/logic/favores_mundo.rpy"
+                  },
+                  {
+                      "sha256":  "4d108b5bca19dd4f5c3b166d9fc52b0ec3109146983318d61b119bd04421dc4c",
+                      "path":  "game/logic/intermissao.rpy"
+                  },
+                  {
+                      "sha256":  "b57e47fd1b2dfecadb363cdbbba918e266733ffeeef5312fb49749ce21615077",
+                      "path":  "game/scripts/mechanics/hud_faixa.rpy"
+                  },
+                  {
+                      "sha256":  "c901c3046d915c73c118af1e4cbcd15dc959cbf9eeae1c1b097708f712567835",
+                      "path":  "game/data/cgs.rpy"
+                  },
+                  {
+                      "sha256":  "bd9600aa544f4ce374d247f0d7f181a6fbebdd1e4e97a558027e1ae5a4350540",
+                      "path":  "game/scripts/mechanics/notebook_screen.rpy"
+                  },
+                  {
+                      "sha256":  "9bf687fc1c49842bca37090709e9da03b4abb74693991665b486873253596036",
+                      "path":  "game/scripts/mechanics/conteudos_localidades.rpy"
+                  }
+              ],
+    "stage":  "Baseline apos devolucao explicita da janela Copa; sete corpos ainda sem delta runtime"
+}

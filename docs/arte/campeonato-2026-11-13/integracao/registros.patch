@@ -1,0 +1,246 @@
+﻿diff --git a/game/data/cgs.rpy b/game/data/cgs.rpy
+index 53283f8..053426d 100644
+--- a/game/data/cgs.rpy
++++ b/game/data/cgs.rpy
+@@ -42,6 +42,8 @@ init -2 python:
+     }
+ 
+     CGS.update({
++        "copa_aterro_revisao": {"momento": "copa_encontro_remarcar"},
++        "copa_aterro_revisao_noite": {"momento": "copa_encontro_remarcar"},
+         "favor_mostra": {"momento": "favor_historia_mostra"},
+         "favor_cineclube": {"momento": "favor_historia_cineclube"},
+         "favor_portfolio": {"momento": "favor_historia_portfolio"},
+@@ -87,6 +89,9 @@ init -2 python:
+                       xpos=round(x * escala - corte_x), ypos=round(y * escala - corte_y)),
+             xysize=(larg, alt))
+ 
++image cg_copa_aterro_revisao = cg_cobrir(CGS["copa_aterro_revisao"]["arquivo"])
++image cg_copa_aterro_revisao_noite = cg_cobrir(CGS["copa_aterro_revisao_noite"]["arquivo"])
++
+ image cg_t1 = cg_cobrir(CGS["t1"]["arquivo"])
+ image cg_s1 = cg_cobrir(CGS["s1"]["arquivo"])
+ image cg_s4 = cg_cobrir(CGS["s4"]["arquivo"])
+diff --git a/game/data/favores.rpy b/game/data/favores.rpy
+index 4d2cfe2..a76e08e 100644
+--- a/game/data/favores.rpy
++++ b/game/data/favores.rpy
+@@ -1,6 +1,7 @@
+ # O catálogo identifica os roteiros; só um aceite em cena o revela na partida.
+ init -2 python:
+     FAVORES = {
++        "copa_aterro": {"titulo": _("A tabela também joga"), "icone": "gui/favores/copa_aterro.svg", "alt": _("Calendário com dois horários deslocados"), "resumo": _("Revisar inscrições, horários e avisos da copa com Tomás, Danilo e Renato.")},
+         "mostra": {"titulo": _("Mostra dos três minutos"), "icone": "gui/favores/mostra.svg", "alt": _("Três cartões sobrepostos"), "resumo": _("Preparar uma pequena apresentação com espaço para uma dúvida.")},
+         "prova": {"titulo": _("Prova de consulta"), "icone": "gui/favores/prova.svg", "alt": _("Folha dobrada com anotações a lápis"), "resumo": _("Estudar junto e participar da avaliação com consulta.")},
+         "concurso_joice": {"titulo": _("Bonita quando se move"), "icone": "gui/favores/concurso_joice.svg", "alt": _("Carretel coral com uma ponta de linha solta"), "resumo": _("Ajudar Joice a anotar os movimentos que ela quer observar na peça.")},
+diff --git a/game/data/favores_historias.rpy b/game/data/favores_historias.rpy
+index 62d35b6..c153fc5 100644
+--- a/game/data/favores_historias.rpy
++++ b/game/data/favores_historias.rpy
+@@ -32,6 +32,11 @@ define favor_iara = Character(NOME_FAVOR_IARA, color="#C6A0D7", image="favor_iar
+ init -1 python:
+     # (etapa, título, primeira semana, última semana, lugar, minutos, energia)
+     _FAVOR_ETAPAS_HISTORIAS = {
++        "copa_aterro": ("retorno", [
++            ("combinar", _("O quarto time · combinar a copa"), 3, 4, "aterro", 30, 0),
++            ("conferir", _("Duas partidas, um campo · conferir"), 4, 5, "aterro", 30, -1),
++            ("remarcar", _("O aviso que chegou pela metade"), 6, 6, "aterro", 30, 0),
++            ("retorno", _("Quem olhou antes de sair"), 7, 8, "aterro", 15, 0)]),
+         "mostra": ("evento", [
+             ("preparar", _("Preparar os três cartões"), 3, 3, "predio_projeto", 30, 0),
+             ("evento", _("Participar da mostra"), 4, 4, "aceleradora", 60, -1),
+@@ -105,6 +110,8 @@ init -1 python:
+ init python:
+     # IDs consumidos pelas narrativas; o núcleo decide posse, lugar e devolução.
+     FAVORES_HISTORIAS_ITENS = {
++        "copa_casos": {"nome": _("Casos que a tabela aprendeu"), "tipo": "documento", "asset": None},
++        "copa_cartao": {"nome": _("Cartão da Copa do Aterro"), "tipo": "proprio", "asset": "copa_cartao"},
+         "cartoes_mostra": {"nome": _("Três cartões da mostra"), "tipo": "proprio", "asset": "cartoes_mostra"},
+         "passe_colaborador": {"nome": _("Passe da edição da mostra"), "tipo": "proprio", "asset": "passe_colaborador"},
+         "folha_prova": {"nome": _("Folha corrigida da optativa"), "tipo": "documento", "asset": "folha_prova", "pasta": "artefatos"},
+@@ -226,6 +233,8 @@ init python:
+             if not escolhas.get("copia"):
+                 return _("Joice ficou com o retrato que escolheu. Você conservou a lembrança do passeio, sem uma cópia da fotografia.")
+             return _("O retrato escolhido por Joice permaneceu privado, como vocês combinaram. A fotografia não precisou virar apresentação de trabalho.")
++        if favor_id == "copa_aterro":
++            return _("A revisão da copa conservou o antes, o depois e quem conferiu cada parte. O relato não atribui um resultado esportivo a você.")
+         if favor_id == "portfolio":
+             return (_("Na galeria, a janela apresenta as histórias de Nara antes da seção de encomendas.") if escolhas.get("abertura") == "tema" else _("Na galeria, as duas impressões abrem a conversa sobre o processo de Nara. A primeira tentativa continua tendo lugar."))
+         if favor_id == "catalogo":
+diff --git a/game/data/favores_mundo.rpy b/game/data/favores_mundo.rpy
+index 3a14938..fcf9f3a 100644
+--- a/game/data/favores_mundo.rpy
++++ b/game/data/favores_mundo.rpy
+@@ -102,6 +102,8 @@ init 5 python:
+     # lugar: de onde vem o local no mapa; "reservada": só aparece quando a visita
+     # combinada está de fato aberta (reserva confirmada, pessoa presente).
+     FAVORES_SALAS = {
++        "copa_mesa": {"nome": _("Mesa da Copa do Aterro"), "lugar": "aterro",
++                      "sub": _("mesa lateral da organização · sem ocupar a exposição"), "icone": "conversando"},
+         "favor_praca": {"nome": _("Praça das Palmeiras"), "lugar": "praca_campus",
+                         "sub": _("alameda e bancos · mesas ao ar livre quando há feira"), "icone": "observando"},
+         "favor_republica_cozinha": {"nome": _("República · cozinha coletiva"), "lugar": "republica",
+@@ -154,6 +156,7 @@ init 5 python:
+     ]
+     # Fundo estático de cada sala (os que variam com a história são decididos em favor_sala_bg).
+     FAVORES_BG = {
++        "copa_mesa": "favor_aterro_abrigo",
+         "favor_praca": "favor_praca_tarde", "favor_republica_cozinha": "favor_republica_cozinha",
+         "favor_aterro": "favor_aterro_abrigo", "favor_orla": "favor_orla_tarde",
+         "favor_cafe_esquina": "cafe_esquina_tarde", "favor_mercado_atelie": "favor_mercado_atelie",
+@@ -177,6 +180,7 @@ init 5 python:
+     # Onde cada etapa acontece. O lugar do mapa vem de FAVORES_HISTORIAS (Astra);
+     # aqui só se escolhe a sala. Rotas e semanas não mudam o endereço.
+     FAVORES_ETAPA_POI = {
++        "copa_aterro": {e: "copa_mesa" for e in ("combinar", "conferir", "remarcar", "retorno")},
+         "mostra": {"preparar": "campus_sala", "evento": "cidade_oficina", "retorno": "campus_sala", "continuidade": "cidade_oficina"},
+         "prova": {"preparar": "campus_sala", "evento": "campus_sala", "retorno": "campus_sala", "continuidade": "campus_sala"},
+         "concurso_joice": {"preparar": "favor_mercado_atelie", "confirmar": "campus_sala", "evento": "favor_mercado_salao",
+@@ -223,6 +227,7 @@ init 5 python:
+     }
+ 
+     FAVORES_ITEM_FAVOR = {
++        "copa_casos": "copa_aterro", "copa_cartao": "copa_aterro",
+         "cartoes_mostra": "mostra", "passe_colaborador": "mostra", "folha_prova": "prova",
+         "amostra_tecido": "concurso_joice", "feira_luminaria": "feira", "feira_caixa_costura": "feira",
+         "feira_porta_retrato": "feira", "feira_desenho": "feira", "feira_receita": "feira",
+@@ -246,6 +251,8 @@ init 5 python:
+     _FAV_ATALHO_B = (500, 536, 440, 64)
+     FAVORES_ATALHOS = (_FAV_ATALHO_A, _FAV_ATALHO_B)
+     FAVORES_PORTAS = {
++        "favor_aterro": [("copa_mesa", _FAV_ATALHO_A, _("Mesa da copa"))],
++        "copa_mesa": [("favor_aterro", _FAV_ATALHO_A, _("Voltar ao abrigo e à exposição"))],
+         "favor_galeria_corredor": [("favor_galeria_balcao", _FAV_ATALHO_A, _("Balcão da loja de Sérgio")),
+                                    ("favor_galeria_mesa", (700, 400, 220, 200), _("Mesa de artistas"))],
+         "favor_galeria_mesa": [("favor_galeria_corredor", _FAV_ATALHO_A, _("Corredor da galeria"))],
+@@ -281,6 +288,7 @@ init 5 python:
+     }
+     # O que pode ficar à vista no quarto: objetos próprios com arte. "parede" ou "mesa".
+     FAVORES_QUARTO_TIPO = {
++        "copa_cartao": "mesa",
+         "foto_joice_moldura": "mesa", "foto_joice_bilhete": "mesa", "varal_impressao": "parede",
+         "nara_zine": "mesa", "passe_colaborador": "mesa", "amostra_tecido": "mesa",
+         "cine_cartao_programa": "mesa", "academia_cartao": "mesa", "campus_suporte_fotos": "parede",
+@@ -298,6 +306,9 @@ init 5 python:
+     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
+     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
+     FAVORES_PESSOAS = {
++        "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
++        "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro",)},
++        "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},
+         "favor_celina": {"nome": NOME_FAVOR_CELINA, "arquivo": "images/favores/personagens/celina_portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",)},
+         "favor_helena": {"nome": NOME_FAVOR_HELENA, "arquivo": "images/characters/helena/neutral.png", "favores": ("mostra", "prova")},
+         "favor_nara": {"nome": NOME_FAVOR_NARA, "arquivo": "images/characters/nara/neutral.png", "favores": ("portfolio",)},
+diff --git a/game/logic/favores_mundo.rpy b/game/logic/favores_mundo.rpy
+index ec61494..872fa6b 100644
+--- a/game/logic/favores_mundo.rpy
++++ b/game/logic/favores_mundo.rpy
+@@ -189,7 +189,7 @@ init 6 python:
+         return _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
+ 
+     def _favor_sala_bg_dia(poi_id, semana):
+-        if poi_id == "favor_aterro" and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
++        if poi_id in ("favor_aterro", "copa_mesa") and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
+             return "favor_aterro_abrigo_exposicao"
+         if poi_id == "favor_quarto":
+             return "quarto_manha"
+@@ -416,6 +416,8 @@ init 6 python:
+ 
+     def favor_item_imagem(item_id):
+         """Arquivo real do item (ou tupla de peças); None se a arte ainda não existe."""
++        if item_id == "copa_cartao":
++            return "images/favores/objetos/copa_cartao.svg"
+         pecas = FAVORES_ITEM_ARTE.get(item_id)
+         if item_id == "folha_prova" and _fe("prova", "nota_revisada") is not None:
+             pecas = [("artefatos", "folha_prova_revisada")]
+@@ -464,6 +466,8 @@ init 6 python:
+     def favor_documento_corpo(item_id):
+         registro = _favor_itens()[item_id]
+         base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
++        if item_id == "copa_casos":
++            return copa_documento()
+         if item_id == "folha_prova":
+             e = _favor_ler("prova")["escolhas"]
+             return __("{base}\n\nSua primeira resposta ficou registrada ao lado dos comentários de Helena.\nNota da primeira entrega: {a} de 10. Nota depois da revisão: {b} de 10.\n\nA nota vale só para esta optativa. Não substitui nenhuma avaliação do estágio.").format(
+@@ -586,6 +590,8 @@ init 6 python:
+         if store.im_semana_atual != semana:
+             return []
+         presentes = []
++        if poi_id == "copa_mesa" and 3 <= semana <= 8 and store.im_bloco_atual in FAVORES_BLOCOS:
++            return ["copa_tomas", "copa_danilo", "copa_renato"]
+         for alvo, poi in FAVORES_ALVOS:
+             if poi != poi_id:
+                 continue
+@@ -608,6 +614,8 @@ init 6 python:
+ 
+     def favor_retrato(cid, lado):
+         """Retrato do balão: recorte do sprite aprovado, sem arte nova."""
++        if cid in COPA_POSES:
++            return copa_retrato(cid, lado)
+         caminho = FAVORES_PESSOAS[cid]["arquivo"]
+         if not renpy.loadable(caminho):
+             raise Exception("Retrato de favor ausente: " + caminho)
+@@ -617,7 +625,7 @@ init 6 python:
+ 
+     # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
+     # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
+-    FAVORES_TAGS_CENA = ("favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
++    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
+ 
+     # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
+     # decisão (`show expression` não guarda atributos). Fica fora do save.
+diff --git a/game/logic/intermissao.rpy b/game/logic/intermissao.rpy
+index 93259a5..bc7e854 100644
+--- a/game/logic/intermissao.rpy
++++ b/game/logic/intermissao.rpy
+@@ -298,6 +298,9 @@ init python:
+         return (acao,)
+ 
+     def im_ja_feita(semana, acao, poi, alvo, rota=None):
++        # Guardar o site cobra a atividade, mas não impede retomar a mesma etapa.
++        if acao == "favor" and str(alvo).startswith("copa_aterro:"):
++            return str(alvo).split(":")[1] in _favor_ref("copa_aterro")["etapas"]
+         if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
+             reg = im_registro_bloco(semana, rota, criar=False)
+         else:
+diff --git a/game/scripts/mechanics/conteudos_localidades.rpy b/game/scripts/mechanics/conteudos_localidades.rpy
+index 4638a1a..02d3b5d 100644
+--- a/game/scripts/mechanics/conteudos_localidades.rpy
++++ b/game/scripts/mechanics/conteudos_localidades.rpy
+@@ -8,7 +8,7 @@ screen localidade_camadas_visita(sala):
+         $ etapa_cartaz = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
+         add DynamicDisplayable(foyer_cartaz_dinamico, etapa_cartaz)
+         add celina_imagem("preparo", "conferir", foyer=True)
+-    elif sala == "favor_aterro" and favor_estado("varal_chuva")["concluido"]:
++    elif sala in ("favor_aterro", "copa_mesa") and favor_estado("varal_chuva")["concluido"]:
+         add DynamicDisplayable(varal_exposicao_material)
+     elif (im_poi_bg(sala, im_semana_atual) or "").startswith("startup_coworking_"):
+         $ etapa_painel = "lancamento" if im_semana_atual == 8 else "kanban" if im_semana_atual >= 6 else "metricas"
+diff --git a/game/scripts/mechanics/hud_faixa.rpy b/game/scripts/mechanics/hud_faixa.rpy
+index 05bcda1..abd8398 100644
+--- a/game/scripts/mechanics/hud_faixa.rpy
++++ b/game/scripts/mechanics/hud_faixa.rpy
+@@ -29,6 +29,7 @@ define HUD_TEMPO = 1.0
+ 
+ # Cores dos símbolos dos favores (mesma paleta dos SVGs em gui/favores/).
+ define HUD_FAVOR_CORES = {
++    "copa_aterro": "#9A5038",
+     "mostra": "#2e6b73", "prova": "#3a5a8c", "concurso_joice": "#c8624d", "feira": "#244d53",
+     "jantar": "#713c45", "cineclube": "#34345e", "varal_chuva": "#a8743c", "campus_avesso": "#8a5a2b",
+     "foto_joice": "#4f7fa0", "portfolio": "#64418a", "catalogo": "#954a32", "academia": "#356747",
+diff --git a/game/scripts/mechanics/notebook_screen.rpy b/game/scripts/mechanics/notebook_screen.rpy
+index d30adcc..9c8723e 100644
+--- a/game/scripts/mechanics/notebook_screen.rpy
++++ b/game/scripts/mechanics/notebook_screen.rpy
+@@ -210,6 +210,11 @@ screen notebook_registros():
+                                 style "nb_botao"
+                                 id "notebook_revisitar_bancada"
+                                 action Show("sa_oficina_cadastro_tela", em_cena=False)
++                        elif documento_id == "favor_doc_copa_casos":
++                            textbutton _("Consultar site da copa"):
++                                style "nb_botao"
++                                id "notebook_consultar_copa"
++                                action Show("copa_site", etapa="consulta", em_cena=False)
+                         elif documento_id == "st_doc_oficina_gastos":
+                             textbutton _("Revisitar bancada"):
+                                 style "nb_botao"

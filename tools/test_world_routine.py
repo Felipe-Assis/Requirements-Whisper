@@ -60,6 +60,9 @@ class CampusRoutineTests(unittest.TestCase):
                    "MAPA_ICONE_ACAO": {}, "MAPA_MEIOS": {}, "ROUTES": {"saude": self.route, "startup": {"mapa": {"pois": []}}, "corporativo": {"mapa": {"pois": []}}}}
         load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/logic/intermissao.rpy", self.ns)
+        load_init("game/logic/cenarios_novos.rpy", self.ns)
+        # As ações novas (biblioteca, praia, laboratório) têm testes próprios; aqui só a rotina do campus.
+        self.ns.setdefault("CENARIOS_ACOES", {})
         load_init("game/logic/joice.rpy", self.ns)
         load_init("game/logic/mundo_rotina.rpy", self.ns)
         load_init("game/data/campus_rotina.rpy", self.ns)

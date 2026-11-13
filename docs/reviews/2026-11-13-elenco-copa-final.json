@@ -1,0 +1,141 @@
+{
+  "review": "2026-11-13-elenco-copa-final",
+  "date": "2026-11-13",
+  "head": "619e2be + working tree",
+  "scope": "7 personagens (42 sprites) + Copa do Aterro (18 sprites, 2 CGs)",
+  "mode": "read-only; no SDK, Docker, WSL, audio, web",
+  "summary": {"P1": 0, "P2": 0, "P3": 3, "P4": 7, "confirmed_bugs": 1, "preferences_or_continuity": 2, "verification_gaps": 1, "informational": 6},
+  "verified": {
+    "sete_png_hashes": "42/42 match lote-a/b manifests",
+    "copa_assets_hashes": "20/20 match manifesto-final.json (18 sprites + 2 CGs)",
+    "portraits_unchanged": true,
+    "lista_seletiva_hashes": "21/21",
+    "snapshots": "snapshot-final 46 and snapshot-integracao-final 61, no drift",
+    "registros_sha256": "8/9; game/logic/favores_mundo.rpy superseded on purpose",
+    "sources_changed_after_final_lint_13h42": "only tools/*catalog* (coordinator front)",
+    "cpu_tests": "86 OK (tools.test_campeonato, test_favores, test_favores_integracao, test_favores_portas, test_favores_avisos_sala, test_corpos_favores)",
+    "alpha": "60 sprites: only invisible alpha<16 residue, max 7174 px (copa_tomas/a_aberto)",
+    "captures_inspected": ["trio_b_revisao_saude", "tomas_aberto_renato_narrando_saude", "revisao_cg_saude", "revisao_cg_startup", "mapa_mesa_exposicao", "comparacao-elenco"]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P3",
+      "kind": "bug",
+      "confirmed": true,
+      "path": "game/story/favores/05_jantar.rpy",
+      "line": 14,
+      "title": "Colega de Republica fala fora de cena depois de hide npc_roommate",
+      "evidencia": "hide npc_roommate na linha 14; npc_roommate volta a falar em 19, 53, 57 e 75 sem show posterior e sem retrato (o retrato na caixa so existe para as 7 pessoas dos favores). Contrato dos corpos: 'alternando presenca do colega quando necessario'. Sem teste que cubra a presenca do colega nessas falas.",
+      "risco": "Falas de alguem presente sem presenca visual; so apresentacao, sem efeito em estado, custo ou recompensa.",
+      "sugestao": "Reexibir npc_roommate em posicao livre antes de 53, 57 e 75, ou virar narracao."
+    },
+    {
+      "id": "F2",
+      "severity": "P3",
+      "kind": "continuity_preference",
+      "confirmed": false,
+      "path": "game/data/favores_mundo.rpy",
+      "line": 159,
+      "title": "Mesa da Copa usa o fundo pos-chuva do Varal",
+      "evidencia": "copa_mesa -> favor_aterro_abrigo (sala descrita na linha 111 como 'abrigo do parque depois da chuva'). Capturas trio_*, tomas_aberto_* e mapa_mesa_exposicao mostram piso molhado e pingos, inclusive na semana 4; revisao_cg_saude mostra o lugar seco e ensolarado. Contrato/brief de audio: ambiente seco, nao herdar chuva do Varal.",
+      "risco": "Descontinuidade visual cena x CG e arte x audio; sem efeito de estado.",
+      "sugestao": "Decisao do coordenador: aceitar o fundo existente ou apontar copa_mesa para outro fundo do Aterro ja existente."
+    },
+    {
+      "id": "F3",
+      "severity": "P3",
+      "kind": "preference",
+      "confirmed": false,
+      "path": "game/images/cgs/copa_aterro_revisao.png",
+      "line": null,
+      "title": "Cabelo de Renato mais longo/solto na CG que no sprite",
+      "evidencia": "revisao_cg_saude e revisao_cg_startup x trio_b_revisao_saude: oculos, idade e tracos mantidos; cabelo mais comprido e ondulado na CG.",
+      "risco": "Acabamento; nao e erro de identidade."
+    },
+    {
+      "id": "F4",
+      "severity": "P4",
+      "kind": "verification_gap",
+      "confirmed": false,
+      "path": "game/images/favores/objetos/copa_cartao.svg",
+      "line": 1,
+      "title": "SVGs novos tem BOM e nunca foram vistos renderizados",
+      "evidencia": "copa_aterro.svg e copa_cartao.svg comecam com BOM UTF-8 (SVGs existentes nao). Testes so afirmam renpy.loadable/XML valido; sem captura do icone (aceite, notebook, HUD) nem do cartao (mochila, quarto, pop-up).",
+      "risco": "Provavelmente tolerado pelo SDL_image/nanosvg, mas nao observado; se falhar, icone/cartao ficam em branco.",
+      "sugestao": "Remover o BOM e capturar uma vez, sem mudar logica."
+    },
+    {
+      "id": "F5",
+      "severity": "P4",
+      "kind": "documentation",
+      "confirmed": true,
+      "path": "docs/arte/campeonato-2026-11-13/integracao/registros-sha256.txt",
+      "line": null,
+      "title": "Hash de game/logic/favores_mundo.rpy desatualizado de proposito",
+      "evidencia": "Snapshot da devolucao antecede as 7 tags dos corpos. O hash vigente esta em lista-seletiva-integracao.json e snapshot-final.json (batem com o disco).",
+      "risco": "Confusao na hora do commit seletivo; o arquivo deve ir uma vez, com os dois deltas."
+    },
+    {
+      "id": "F6",
+      "severity": "P4",
+      "kind": "hygiene",
+      "confirmed": true,
+      "path": "game/II'",
+      "line": null,
+      "title": "Arquivos soltos fora do escopo",
+      "evidencia": "Vazios: '128][', '20000])', 't' (raiz, 13/11) e game/II' (11/11, dentro de game/, seria empacotado). AGENTS.md nao rastreado e defasado do CLAUDE.md (so rota de saude, 'sem suite de testes'). Tambem fora do escopo: .codex/, PNGs/debug.log de outra sessao, .claude/, CLAUDE.md, docs/catalogo/*, tools/*catalog*.",
+      "risco": "git add amplo levaria lixo; game/II' iria em build."
+    },
+    {
+      "id": "F7",
+      "severity": "P4",
+      "kind": "process",
+      "confirmed": true,
+      "path": "docs/arte/campeonato-2026-11-13/integracao/arquivos-seletivos.txt",
+      "line": null,
+      "title": "Listas seletivas cobrem fontes, nao os binarios",
+      "evidencia": "Para o commit faltam por caminho: game/images/characters/{copa_*}/ (18), 7 diretorios favor_*/ (42 novos), game/images/cgs/copa_aterro_revisao{,_noite}.png, SVGs, game/tests/campeonato.rpy, tools/test_campeonato.py, docs/arte/{campeonato,corpos-favores}-2026-11-13/, planos. Todos existem e batem com os manifestos.",
+      "risco": "Commit parcial sem as artes quebraria imagens declaradas."
+    },
+    {
+      "id": "F8",
+      "severity": "P4",
+      "kind": "design_nuance",
+      "confirmed": false,
+      "path": "game/logic/campeonato.rpy",
+      "line": 216,
+      "title": "Pessoa repetida so gera erro se houver time confirmado com o mesmo nome",
+      "evidencia": "elenco[0]='A0' em B-E; erro apenas se A ja confirmado. O caso fixo 'repetido' sempre erra e esta coberto.",
+      "risco": "Pedido marcado como repetido pode aparecer validado antes de A confirmar; nao e defeito."
+    },
+    {
+      "id": "F9",
+      "severity": "P4",
+      "kind": "informational",
+      "confirmed": false,
+      "path": "game/story/favores/16_campeonato.rpy",
+      "line": 15,
+      "title": "Residuos de alfa invisiveis e etapa desconhecida retorna antes da limpeza",
+      "evidencia": "60 sprites: alfa 1-15 fora do corpo, maximo 7174 px (copa_tomas/a_aberto), nenhum >=16 em componente solto. Etapa desconhecida em favor_historia_copa_aterro retorna antes do hide, mas favor_alvo valida a etapa antes.",
+      "risco": "Sem efeito visivel nem caminho alcancavel hoje."
+    },
+    {
+      "id": "F10",
+      "severity": "P4",
+      "kind": "informational",
+      "confirmed": false,
+      "path": "game/story/favores/04_feira.rpy",
+      "line": 1,
+      "title": "Saves antigos no meio das historias 04-07",
+      "evidencia": "Divisao em involucro + label _cena. Saves gravados no meio com a versao anterior podem nao retomar.",
+      "risco": "Irrelevante para partidas novas; coerente com docs/restricoes-e-decisoes.md."
+    }
+  ],
+  "limits": [
+    "Sem SDK, Docker/WSL, audio, Web ou campanha completa.",
+    "Lint e suites de motor nao reexecutados; logs do implementador aceitos porque nenhuma fonte de jogo mudou depois deles.",
+    "Amostragem: 7 capturas abertas (saude e startup); demais PNGs verificados por hash, dimensao, alfa e escala.",
+    "Nenhum arquivo do projeto editado, nenhum temporario criado ou removido."
+  ]
+}

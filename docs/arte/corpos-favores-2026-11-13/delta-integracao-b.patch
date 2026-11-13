@@ -1,0 +1,295 @@
+--- a/game/data/favores_corpos.rpy
++++ b/game/data/favores_corpos.rpy
+@@ -0,0 +1,35 @@
++# Somente lotes entregues; os retratos continuam separados da presença local.
++image favor_nair neutral = "images/characters/favor_nair/neutral.png"
++image favor_nair explicando = "images/characters/favor_nair/explicando.png"
++image favor_nair reacao = "images/characters/favor_nair/reacao.png"
++image favor_nair alternativo_neutral = "images/characters/favor_nair/alternativo_neutral.png"
++image favor_nair alternativo_explicando = "images/characters/favor_nair/alternativo_explicando.png"
++image favor_nair alternativo_reacao = "images/characters/favor_nair/alternativo_reacao.png"
++image favor_ademar neutral = "images/characters/favor_ademar/neutral.png"
++image favor_ademar explicando = "images/characters/favor_ademar/explicando.png"
++image favor_ademar reacao = "images/characters/favor_ademar/reacao.png"
++image favor_ademar alternativo_neutral = "images/characters/favor_ademar/alternativo_neutral.png"
++image favor_ademar alternativo_explicando = "images/characters/favor_ademar/alternativo_explicando.png"
++image favor_ademar alternativo_reacao = "images/characters/favor_ademar/alternativo_reacao.png"
++image favor_nina neutral = "images/characters/favor_nina/neutral.png"
++image favor_nina explicando = "images/characters/favor_nina/explicando.png"
++image favor_nina reacao = "images/characters/favor_nina/reacao.png"
++image favor_nina alternativo_neutral = "images/characters/favor_nina/alternativo_neutral.png"
++image favor_nina alternativo_explicando = "images/characters/favor_nina/alternativo_explicando.png"
++image favor_nina alternativo_reacao = "images/characters/favor_nina/alternativo_reacao.png"
++
++# Apoios iniciais para canvas 1024×1536; validar superfícies na janela SDK.
++transform favor_corpo_feira:
++    xanchor 0.5 xpos 600
++    yanchor 1.0 ypos 950
++    zoom 0.52
++
++transform favor_corpo_cinema:
++    xanchor 0.5 xpos 1280
++    yanchor 1.0 ypos 1000
++    zoom 0.56
++
++transform favor_corpo_atelie:
++    xanchor 0.5 xpos 580
++    yanchor 1.0 ypos 970
++    zoom 0.54
+--- a/game/ui/styles/sprite_transforms.rpy
++++ b/game/ui/styles/sprite_transforms.rpy
+@@ -44,9 +44,12 @@
+         if getattr(store, "cg_ativa", None):
+             return None
+         falante = renpy.get_say_image_tag()
+-        # Pessoas sem sprite: o avatar pertence somente à fala atual, não ao fundo.
++        # Presença local ocupa o cenário; telefone mantém o retrato na moldura.
+         if falante in ("favor_dora", "favor_iara", "favor_lia", "favor_guto",
+                        "favor_nair", "favor_ademar", "favor_nina"):
++            if (falante in renpy.get_showing_tags("master") and
++                    retrato_remoto not in (renpy.get_at_list(falante, layer="master") or [])):
++                return None
+             return "images/characters/" + falante + "/portrait.png"
+         candidatos = []
+         for tag in renpy.get_showing_tags("master"):
+--- a/game/logic/favores_mundo.rpy
++++ b/game/logic/favores_mundo.rpy
+@@ -625,7 +625,7 @@
+ 
+     # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
+     # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
+-    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
++    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_nair", "favor_ademar", "favor_nina", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
+ 
+     # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
+     # decisão (`show expression` não guarda atributos). Fica fora do save.
+--- a/game/story/favores/03_concurso_joice.rpy
++++ b/game/story/favores/03_concurso_joice.rpy
+@@ -27,10 +27,14 @@
+             $ localidades_conteudo_limpar()
+             return False
+         "{i}No encontro combinado, a peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] prende o cabelo e olha para a prancheta.{/i}"
++        show favor_nina neutral at favor_corpo_atelie
+         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
+         joice "Por favor. Essa é justamente uma das coisas."
++        hide favor_nina
+         "{i}Ela senta, ajeita a barra e levanta, sem que ninguém toque na roupa que está vestindo.{/i}"
++        show favor_nina explicando at favor_corpo_atelie
+         favor_nina "Aqui puxa quando levanto o braço. Parada, gosto. Sentada, fico tentando fazer a roupa parar de reclamar."
++        show favor_nina neutral at favor_corpo_atelie
+         call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))
+         if _return is False:
+             hide joice
+@@ -41,12 +45,15 @@
+             menu (tipo="conversa"):
+                 "Pedir uma repetição confortável e encerrar":
+                     $ favor_escolher("concurso_joice", "observacao", "repetir")
++                    show favor_nina reacao at favor_corpo_atelie
+                     favor_nina "Uma vez, devagar. Depois quero tirar."
+                 "Parar e guardar o relato":
+                     $ favor_escolher("concurso_joice", "observacao", "relato")
++                    show favor_nina reacao at favor_corpo_atelie
+                     favor_nina "Melhor. Assim consigo apontar sem puxar minha própria roupa."
+         else:
+             $ favor_escolher("concurso_joice", "observacao", _return)
++            show favor_nina reacao at favor_corpo_atelie
+             favor_nina "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome."
+         "{i}Você entrega as anotações a [NOME_JOICE]. Ela marca a linha, sem cortar o tecido ainda.{/i}"
+         joice "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel."
+@@ -108,9 +115,15 @@
+         call favor_historia_presente("concurso_joice", "amostra_tecido", _("Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela."))
+         call favor_historia_acesso("concurso_joice", _("Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8."))
+     elif etapa == "continuidade":
++        show favor_nina alternativo_neutral at favor_corpo_atelie
++        favor_nina "Hoje vim só olhar o retalho."
+         joice "Olha como a dobra muda quando prende só uma ponta."
+         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
++        show favor_nina alternativo_explicando at favor_corpo_atelie
++        favor_nina "Dá para comparar as dobras sem vestir de novo."
+         $ localidades_conteudo_mostrar("atelie", "continuidade")
++        show favor_nina alternativo_reacao at favor_corpo_atelie
++        favor_nina "Assim eu acompanho sem virar prova outra vez."
+         joice "Foi bom terminar uma sequência dos estudos. Não virou uma coleção inteira de repente."
+         $ favor_retornar("concurso_joice", "continuidade")
+     hide joice
+--- a/game/story/favores/04_feira.rpy
++++ b/game/story/favores/04_feira.rpy
+@@ -1,18 +1,31 @@
+ label favor_historia_feira(etapa="preparar"):
++    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
++    $ fh_cena_antes = favor_cena_guardar()
++    call favor_historia_feira_cena(etapa) from _favor_historia_feira_cena
++    $ fh_cena_ok = _return
++    $ favor_cena_restaurar(fh_cena_antes)
++    return fh_cena_ok
++
++label favor_historia_feira_cena(etapa="preparar"):
+     $ set_available("all")
+     $ cenario_servico_mostrar()
+     if etapa == "preparar":
+         "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
++        show favor_nair neutral at favor_corpo_feira
+         favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
++        show favor_nair explicando at favor_corpo_feira
+         favor_nair "Tem uma hora para passear? Não precisa levar nada para a visita valer."
+         call favor_historia_convite("feira")
+         if not _return:
++            show favor_nair reacao at favor_corpo_feira
+             favor_nair "Tudo bem. O rádio continua tentando escolher uma estação por nós."
+             return False
+         call screen favor_folha(_("Mesa de trocas"), [(_("Caixa de costura"), _("Tampa riscada, divisória solta. Troca somente por item próprio aceito por Nair.")), (_("Luminária"), _("Empréstimo até a mesa de retirada da semana 8. Volta mesmo se couber no quarto.")), (_("Caderno de receitas"), _("Não sai da mesa. Pode copiar a receita, com a lacuna no tempo do forno marcada.")), (_("Rádio, bolsa e câmera"), _("Rádio remendado, sem garantia; bolsa para troca combinada; câmera com obturador emperrado, somente exposição."))], origem=_("Olhar não troca nem empresta objetos"), imagem=favor_historia_asset("feira_caixa_costura"))
++        hide favor_nair
+         $ cg_mostrar("favor_feira_noite" if time_period() == "noite" else "favor_feira")
+         favor_nair "Gostou de alguma coisa ou está só descobrindo? Pode descobrir sentado. Tem uma cadeira que ninguém quis carregar."
+         $ cg_retirar()
++        show favor_nair reacao at favor_corpo_feira
+         $ renpy.dynamic("fh_feira_feita", "fh_trocas", "fh_oferecido", "fh_recebido")
+         $ fh_feira_feita = False
+         while not fh_feira_feita:
+@@ -61,6 +74,9 @@
+         $ favor_retornar("feira", "preparar")
+         $ favor_concluir("feira", "visita_e_escolha_final")
+     elif etapa == "retorno":
++        show favor_nair alternativo_neutral at favor_corpo_feira
++        favor_nair "Chegou. Hoje deixei espaço na mesa para conferir as devoluções."
++        show favor_nair alternativo_explicando at favor_corpo_feira
+         if favor_historia_valor("feira", "escolha") == "luminaria":
+             favor_nair "Coube?"
+             "{i}Você conta que iluminou um canto menor do que imaginava.{/i}"
+@@ -81,5 +97,7 @@
+             favor_nair "Ficou com a curva da luminária, né? Ela mesma continua por aqui."
+         else:
+             favor_nair "Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha."
++        show favor_nair alternativo_reacao at favor_corpo_feira
++        favor_nair "Quando quiser olhar de novo, pode chegar sem trazer nada. O que ficou combinado continua valendo."
+         $ favor_retornar("feira", "retorno")
+     return True
+--- a/game/story/favores/06_cineclube.rpy
++++ b/game/story/favores/06_cineclube.rpy
+@@ -1,4 +1,12 @@
+ label favor_historia_cineclube(etapa="preparar"):
++    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
++    $ fh_cena_antes = favor_cena_guardar()
++    call favor_historia_cineclube_cena(etapa) from _favor_historia_cineclube_cena
++    $ fh_cena_ok = _return
++    $ favor_cena_restaurar(fh_cena_antes)
++    return fh_cena_ok
++
++label favor_historia_cineclube_cena(etapa="preparar"):
+     $ set_available("all")
+     $ localidades_conteudo_limpar()
+     if etapa.startswith("filme_"):
+@@ -25,6 +33,12 @@
+         favor_celina "Na cópia que chegou, sua conversa não aparece. Devia ter conferido antes de convidar você desse jeito."
+         favor_ademar "Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado."
+         $ cg_retirar()
++        show favor_ademar neutral at favor_corpo_cinema
++        favor_ademar "Eu fico para combinar isso."
++        show favor_ademar explicando at favor_corpo_cinema
++        favor_ademar "Se tiver conversa, prefiro saber antes."
++        show favor_ademar reacao at favor_corpo_cinema
++        favor_ademar "Assim venho sem ensaiar uma fala que ninguém pediu."
+         call screen favor_folha(_("Qual sessão podemos anunciar?"), [(_("Cópia disponível"), _("A curta é uma montagem completa de Rita. A longa não foi recebida.")), (_("Conversa de Ademar"), _("Ele aceita conversar se for combinado antes; não quer surpresa diante do público."))], [("curta", _("Exibir a curta com aviso antes da sessão"), _("Cartaz: 12 minutos. O ônibus encerra o filme. Ademar vem como espectador.")), ("comentada", _("Pedir autorização para um trecho separado"), _("Solicitação ficcional a Rita e Ademar. Até resposta, o trecho não pode ser exibido nem colado ao filme.")), ("roda", _("Fazer uma roda de relatos"), _("Roda realizada; exibição longa ainda sem data. Fotografia da rua não é final de filme."))], origem=_("Cartaz em preparação · nenhuma mensagem externa"), imagem=favor_historia_asset("cine_cartaz", "artefatos"))
+         if _return is False:
+             $ localidades_conteudo_limpar()
+@@ -37,18 +51,23 @@
+     elif etapa == "evento":
+         show bg favor_cine_sala_acesa_publico
+         $ celina_mostrar("sessao", "acolher")
++        show favor_ademar alternativo_neutral at favor_corpo_cinema
++        favor_ademar "Conferi o programa antes de sair. Agora sei para que conversa eu vim."
+         if favor_historia_valor("cineclube", "formato") == "comentada":
+             "{i}Antes da sessão, Celina mostra a resposta de Rita: os doze minutos podem ser exibidos, com o trecho separado depois e aviso de sessão comentada. Ademar confirma o uso de sua fala.{/i}"
+             $ celina_mostrar("sessao", "conferir")
+             favor_celina "Sem colar como se fosse uma montagem da Rita. O intervalo fica visível."
+             $ favor_escolher("cineclube", "trecho_autorizado", True)
+             $ rw_audio_direct("projecao")
++            hide favor_ademar
+             call cinema_curta(publico=True)
+             call screen favor_folha(_("Sessão comentada"), [(_("Filme · 12 minutos"), _("Portão, toalha, banca, ônibus. Créditos de Rita.")), (_("Depois dos créditos"), _("Trecho separado, autorizado: Ademar e outra pessoa esperam na antiga parada."))], origem=_("Exibição ficcional · duas partes identificadas"), imagem=favor_historia_asset("cine_foto_ademar", "artefatos"))
+             $ rw_audio_direct("conversa")
++            show favor_ademar alternativo_explicando at favor_corpo_cinema
+             favor_ademar "Ela chegou atrasada nesse dia. No filme, espera comigo para sempre."
+         elif favor_historia_valor("cineclube", "formato") == "roda":
+             "{i}A roda de relatos acontece entre as fileiras. A foto da rua circula, identificada como fotografia; o projetor fica desligado.{/i}"
++            show favor_ademar alternativo_explicando at favor_corpo_cinema
+             favor_ademar "Tiraram a placa para pintar o muro. Fiquei segurando. Um moço perguntou se eu era o endereço."
+             favor_celina "A roda aconteceu. A longa ainda depende da cópia e de uma data; não vou anunciar como assistida."
+             $ favor_escolher("cineclube", "longa", "pendente")
+@@ -56,9 +75,11 @@
+             $ celina_mostrar("sessao", "conferir")
+             favor_celina "Antes de apagar a luz: esta é a versão de doze minutos. Termina no ônibus; a conversa da parada não está nesta cópia."
+             $ rw_audio_direct("projecao")
++            hide favor_ademar
+             call cinema_curta(publico=True)
+             call screen favor_folha(_("Sessão de 12 minutos"), [(_("Último quadro"), _("O ônibus vazio vira a esquina. A imagem escurece, entram os créditos."))], origem=_("Quando a rua acorda · montagem de Rita"), imagem=favor_historia_asset("cine_quadros_filme", "artefatos"))
+             $ rw_audio_direct("conversa")
++            show favor_ademar alternativo_explicando at favor_corpo_cinema
+             favor_ademar "A rua ficou bonita. Mais apressada do que eu lembro."
+         $ celina_mostrar("sessao", "acolher")
+         favor_celina "Sua tarefa terminou. Obrigada por ajudar a conferir e ficar até encerrarmos."
+@@ -69,6 +90,7 @@
+                 $ favor_escolher("cineclube", "foto", "grupo_autorizado")
+             "Preferir a lembrança das cadeiras vazias":
+                 $ favor_escolher("cineclube", "foto", "cadeiras")
++        show favor_ademar alternativo_reacao at favor_corpo_cinema
+         favor_ademar "O relato pode guardar por escrito no seu caderno. Não precisa me fazer famoso."
+         menu (tipo="conversa"):
+             "Guardar a transcrição autorizada":
+--- a/tools/test_corpos_favores.py
++++ b/tools/test_corpos_favores.py
+@@ -0,0 +1,54 @@
++"""Contrato CPU do lote integrado; não substitui composição no SDK."""
++import re
++import textwrap
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++
++ROOT = Path(__file__).resolve().parents[1]
++CONSUMERS = {'nair': '04_feira', 'ademar': '06_cineclube', 'nina': '03_concurso_joice'}
++GESTURES = ('neutral', 'explicando', 'reacao', 'alternativo_neutral',
++            'alternativo_explicando', 'alternativo_reacao')
++
++class CorposTest(unittest.TestCase):
++    def test_every_delivered_pose_has_production_consumer(self):
++        definitions = (ROOT/'game/data/favores_corpos.rpy').read_text(encoding='utf8')
++        for cid, script in CONSUMERS.items():
++            source = (ROOT/('game/story/favores/'+script+'.rpy')).read_text(encoding='utf8')
++            for gesture in GESTURES:
++                with self.subTest(cid=cid, gesture=gesture):
++                    path = 'images/characters/favor_'+cid+'/'+gesture+'.png'
++                    self.assertTrue((ROOT/'game'/path).is_file())
++                    self.assertIn('image favor_'+cid+' '+gesture+' = "'+path+'"', definitions)
++                    self.assertRegex(source, r'(?m)^\s+show favor_'+cid+' '+gesture+r' at ')
++
++    def test_local_body_suppresses_portrait_but_remote_does_not(self):
++        state = SimpleNamespace(cg_ativa=None)
++        showing = []
++        renpy = SimpleNamespace(get_say_image_tag=lambda: 'favor_nair',
++                                get_showing_tags=lambda layer: showing,
++                                get_at_list=lambda tag, layer: [])
++        ns = {'store': state, 'renpy': renpy, 'retrato_remoto': object()}
++        code = (ROOT/'game/ui/styles/sprite_transforms.rpy').read_text(encoding='utf8')
++        exec(textwrap.dedent(code.split('init python:\n',1)[1].split('\n# Pé no piso',1)[0]),ns)
++        query = ns['retrato_remoto_na_fala']
++        self.assertTrue(query().endswith('favor_nair/portrait.png'))
++        showing.append('favor_nair')
++        self.assertIsNone(query())
++        renpy.get_at_list = lambda tag, layer: [ns['retrato_remoto']]
++        self.assertTrue(query().endswith('favor_nair/portrait.png'))
++        state.cg_ativa = 'favor_feira'
++        self.assertIsNone(query())
++
++    def test_cleanup_preserves_copa_and_covers_new_people(self):
++        source = (ROOT/'game/logic/favores_mundo.rpy').read_text(encoding='utf8')
++        tags = re.search(r'FAVORES_TAGS_CENA = (\([^\n]+\))',source).group(1)
++        for tag in ('copa_tomas','copa_danilo','copa_renato','favor_nair','favor_ademar','favor_nina'):
++            self.assertIn('"'+tag+'"',tags)
++        for script in CONSUMERS.values():
++            source = (ROOT/('game/story/favores/'+script+'.rpy')).read_text(encoding='utf8')
++            self.assertIn('favor_cena_guardar()',source)
++            self.assertIn('favor_cena_restaurar(fh_cena_antes)',source)
++
++if __name__ == '__main__':
++    unittest.main()

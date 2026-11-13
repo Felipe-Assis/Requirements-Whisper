@@ -173,10 +173,23 @@ def check_repository(repo):
             if not isinstance(document, str) or not document.startswith("docs/") or not _path(repo, document).is_file():
                 raise ValueError("Documento de revisão ausente.")
             reviewed_sources[relative] = review
+            if review.get("evidence"):
+                evidence_texts = []
+                for evidence in review["evidence"]:
+                    evidence_path = _path(repo, evidence["path"])
+                    if _sha(evidence_path) != evidence["sha256"]:
+                        raise ValueError("Evidência mudou desde a revisão.")
+                    evidence_texts.append(evidence_path.read_text(encoding="utf-8-sig"))
+                if not any(review["reviewed_sha256"] in text for text in evidence_texts):
+                    raise ValueError("Hash revisado ausente das evidências.")
+            if review.get("preserved_original"):
+                original = review["preserved_original"]
+                if original["sha256"] != review["original_sha256"] or _sha(_path(repo, original["path"])) != original["sha256"]:
+                    raise ValueError("Original preservado não corresponde ao contrato.")
             actual = _sha(_path(repo, relative))
             if actual not in (review["original_sha256"], review["reviewed_sha256"]):
                 finding("source.review_drift", relative, "A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.", "review")
-        except (OSError, ValueError, TypeError):
+        except (OSError, ValueError, TypeError, KeyError):
             finding("contract.review_invalid", relative, "Revisão inválida: confira a fonte, os dois hashes, a justificativa e o documento.")
 
     media_references = set().union(*(_source_file_references(text) for text in texts.values()))
@@ -242,6 +255,24 @@ def check_repository(repo):
         if hashes[relative] != expected and relative not in reviewed_sources:
             finding("asset.drift", relative, "O conteúdo mudou. Revise a documentação e o contrato; nada foi atualizado automaticamente.", "review")
 
+    # Redirecionamentos só valem para leitura histórica. Referências do código
+    # acima continuam obrigadas a existir no caminho ativo.
+    archived = {}
+    for old, move in contract.get("archived_references", {}).items():
+        checked += 1
+        try:
+            manifest = _path(repo, move["manifest"])
+            if _sha(manifest) != move["manifest_sha256"]:
+                raise ValueError("Manifesto de arquivamento alterado.")
+            entries = json.loads(manifest.read_text(encoding="utf-8"))["moves"]
+            if not any(e["from"] == old and e["to"] == move["path"] and e["sha256"] == move["sha256"] for e in entries):
+                raise ValueError("Movimento não documentado.")
+            if _sha(_path(repo, move["path"])) != move["sha256"]:
+                raise ValueError("Arquivo histórico alterado.")
+            archived[old] = move
+        except (OSError, ValueError, KeyError, TypeError):
+            finding("contract.archive_invalid", old, "Destino histórico ou proveniência inválidos.")
+
     for relative, expected in contract["documents"].items():
         checked += 1
         try:
@@ -250,10 +281,14 @@ def check_repository(repo):
                 finding("document.drift", relative, "Manifesto mudou. Revise a documentação e o contrato; não há aprovação automática.", "review")
             data = json.loads(path.read_text(encoding="utf-8-sig"))
             for ref in set(_file_references(data)):
-                if not _path(repo, ref).is_file():
+                if not _path(repo, ref).is_file() and ref not in archived:
                     finding("manifest.reference_missing", ref, "Arquivo citado no manifesto não existe.")
             for ref, digest in _manifest_references(data):
                 game_ref = "game/" + ref
+                if game_ref in archived:
+                    if archived[game_ref]["sha256"] != digest:
+                        finding("manifest.archive_drift", game_ref, "Hash histórico difere do original arquivado.")
+                    continue
                 actual = hashes.get(game_ref)
                 if actual is None:
                     actual = _sha(_path(repo, game_ref))

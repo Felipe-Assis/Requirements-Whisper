@@ -1,0 +1,56 @@
+{
+  "id": "lia",
+  "variant": "reacao",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Lia of shared kitchen, young adult woman with olive complexion, dark brown wavy hair in side braid, small gold hoop earrings, exact approved face. Outfit: brick red crewneck T-shirt, cream apron tied waist, charcoal straight trousers, beige canvas sneakers. Gesture: both hands on hips, shoulders slightly raised, skeptical raised brow asking whether guests were told. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_lia/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_lia/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_jantar.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-72f554b5-1081-47fa-a6d0-df46dfea4b59.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    37,
+    39,
+    984,
+    1508
+  ],
+  "sha256": "c99209a0ed88c4c3dadfe5091bbcce938900ac39a68caf4f25e11003e796e31d",
+  "path": "game/images/characters/favor_lia/reacao.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/lia-reacao-exec-72f554b5-1081-47fa-a6d0-df46dfea4b59.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1139235,
+    "pixels_alpha_1_to_8": 20018,
+    "pixels_alpha_240_to_255": 401989,
+    "bbox_alpha_128": [
+      227,
+      43,
+      794,
+      1502
+    ],
+    "footline_y_last_solid": 1501,
+    "axis_x_bbox": 510.5,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "reacao",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/05_jantar.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "26ceb3f5d90ab533a5c5e7882bc48edf5f2a11064e2042c105cb8f9a736dc9f4"
+}

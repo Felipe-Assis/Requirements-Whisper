@@ -1,0 +1,186 @@
+diff --git a/tools/test_audio_cenarios.py b/tools/test_audio_cenarios.py
+index 3feaf40..271df36 100644
+--- a/tools/test_audio_cenarios.py
++++ b/tools/test_audio_cenarios.py
+@@ -1,7 +1,10 @@
+ """Regressões dos contextos novos; usa o resolvedor real sem mixer."""
+ import unittest
+ from types import SimpleNamespace
+-from test_audio_music_direction import rules
++try:
++    from tools.test_audio_music_direction import rules
++except ImportError:  # executado de dentro de tools/
++    from test_audio_music_direction import rules
+ 
+ 
+ class ContextosTests(unittest.TestCase):
+diff --git a/tools/test_cgs.py b/tools/test_cgs.py
+index f1459f8..f9fa4ad 100644
+--- a/tools/test_cgs.py
++++ b/tools/test_cgs.py
+@@ -82,9 +82,13 @@ class DadosETestes(unittest.TestCase):
+     def test_ids_do_dados_batem_com_os_17(self):
+         dados = ler("data/cgs.rpy")
+         ids = set(re.findall(r'^\s{8}"(\w+)": \{', dados, re.M))
+-        self.assertEqual(set(CGS), ids)
+-        for cid in CGS:
+-            self.assertIn("image cg_%s = " % cid, dados)
++        # As 17 da onda 1 continuam todas aqui; ondas seguintes (Joice j6–j10, favores, Copa) acrescentam
++        # ids, e cada um precisa ter imagem declarada e o rótulo do momento em que aparece.
++        self.assertLessEqual(set(CGS), ids)
++        for cid in sorted(ids):
++            self.assertIn("image cg_%s = " % cid, dados, cid)
++        for cid in sorted(ids - set(CGS)):
++            self.assertRegex(dados, r'"%s": \{[^}]*"momento": "\w+"' % cid)
+ 
+     def test_helper_nao_pausa_nem_cria_conquista(self):
+         mecanica = ler("scripts/mechanics/cgs.rpy")
+@@ -116,7 +120,12 @@ class Ganchos(unittest.TestCase):
+                         for proibido in ("call ", "jump ", "scene ", "label ", "return", "menu"):
+                             self.assertNotIn(proibido, t)
+                         if "pause" in t:
+-                            self.assertIn(rel, ("story/act1_descoberta/scene_1_quarto.rpy",))
++                            if rel == "story/joice.rpy":
++                                # Revelação das CGs de Joice (commit 2e59e29; joice_cgs_figurinos): só este formato.
++                                self.assertEqual("pause 1.0", t.strip())
++                                self.assertIn("window hide", [x.strip() for x in trecho])
++                            else:
++                                self.assertIn(rel, ("story/act1_descoberta/scene_1_quarto.rpy",))
+ 
+     def test_todo_retirar_fecha_algum_mostrar(self):
+         # Ramos diferentes podem abrir a CG (J2 café/orla) e fechar no mesmo ponto.
+diff --git a/tools/test_cidade_aberta.py b/tools/test_cidade_aberta.py
+index b11c0a0..8cebc4a 100644
+--- a/tools/test_cidade_aberta.py
++++ b/tools/test_cidade_aberta.py
+@@ -2,7 +2,10 @@
+ import unittest
+ from types import SimpleNamespace
+ 
+-from test_world_routine import load_init
++try:
++    from tools.test_world_routine import load_init
++except ImportError:  # executado de dentro de tools/
++    from test_world_routine import load_init
+ 
+ 
+ class CidadeAbertaTests(unittest.TestCase):
+@@ -28,6 +31,8 @@ class CidadeAbertaTests(unittest.TestCase):
+         }
+         load_init("game/logic/state_time.rpy", self.ns)
+         load_init("game/logic/intermissao.rpy", self.ns)
++        load_init("game/logic/cenarios_novos.rpy", self.ns)
++        self.ns.setdefault("CENARIOS_ACOES", {})
+         load_init("game/logic/joice.rpy", self.ns)
+         load_init("game/data/cidade_aberta.rpy", self.ns)
+         load_init("game/logic/cidade_aberta.rpy", self.ns)
+diff --git a/tools/test_cronologia_quarto.py b/tools/test_cronologia_quarto.py
+index 98e2c21..360b9dd 100644
+--- a/tools/test_cronologia_quarto.py
++++ b/tools/test_cronologia_quarto.py
+@@ -40,7 +40,9 @@ class CronologiaQuartoTests(unittest.TestCase):
+         self.ns["set_time"](8, 11)
+         frames = self.fundos("game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+             '    play sound "audio/effects/feedback_positive.ogg"', "    $ set_available('all')")
+-        self.assertEqual([("bg escritorio_interior_tarde", 15, 17), ("bg quarto_manha", 15, 29)], frames)
++        # O que o teste protege é o relógio (15:17 no escritório, 15:29 no quarto). O escritório de tarde com
++        # gente é o fundo declarado desde cb9d801 (cenarios_novos.rpy); o nome antigo não existe mais na cena.
++        self.assertEqual([("bg escritorio_interior_tarde_ocupado", 15, 17), ("bg quarto_manha", 15, 29)], frames)
+ 
+     def test_avaliacao_nao_inventa_hora_noturna_ao_voltar(self):
+         self.ns["set_time"](14, 0)
+diff --git a/tools/test_figurinos.py b/tools/test_figurinos.py
+index f4c13d8..3397f95 100644
+--- a/tools/test_figurinos.py
++++ b/tools/test_figurinos.py
+@@ -23,6 +23,10 @@ NEW_IDS = set(SPRITE_NS["NPC_SPRITES_NOVOS"])
+ # Colegas dos favores com sprite produzido (images/characters/<pasta>/): conjunto esperado, não um número.
+ FAVOR_PASTAS = ("helena", "nara", "sergio", "malu", "aline", "bento")
+ FAVOR_NPCS = {"favor_" + pasta: pasta for pasta in FAVOR_PASTAS}
++# Corpos inteiros dos sete colegas (duas roupas, três gestos) e as três pessoas da Copa (duas roupas, três gestos).
++CORPOS_PASTAS = ("dora", "iara", "lia", "guto", "nair", "ademar", "nina")
++CORPOS_ATRIBUTOS = ("neutral", "explicando", "reacao", "alternativo_neutral", "alternativo_explicando", "alternativo_reacao")
++COPA_POSES = ast.literal_eval(re.search(r"COPA_POSES = (\{.*?\n    \})", (ROOT / "game/data/campeonato.rpy").read_text(encoding="utf-8-sig"), re.S).group(1))
+ 
+ 
+ 
+@@ -36,7 +40,16 @@ class FigurinosTests(unittest.TestCase):
+         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
+         # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis
+         # colegas dos favores falam pelo tag favor_pessoa e têm sprites próprios, conferidos abaixo.
+-        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS))
++        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice"} | set(FAVOR_NPCS)
++                         | {"favor_" + pasta for pasta in CORPOS_PASTAS} | set(COPA_POSES))
++        for pasta in CORPOS_PASTAS:
++            for atributo in CORPOS_ATRIBUTOS:
++                self.assertIn(("favor_" + pasta, atributo), REGISTERED)
++                self.assertTrue((ROOT / "game/images/characters" / ("favor_" + pasta) / (atributo + ".png")).is_file(), (pasta, atributo))
++        for tag, poses in COPA_POSES.items():
++            self.assertEqual(6, len(poses), tag)
++            for pose in poses:
++                self.assertTrue((ROOT / "game/images/characters" / tag / (pose + ".png")).is_file(), (tag, pose))
+         self.assertEqual({"favor_" + pasta for pasta in FAVOR_PASTAS} , set(FAVOR_NPCS))
+         for pasta in FAVOR_PASTAS:
+             for atributo in ("neutral", "positive", "thinking", "retorno_neutral", "retorno_positive", "retorno_thinking"):
+diff --git a/tools/test_interiores_exploracao.py b/tools/test_interiores_exploracao.py
+index 300c943..6d53d2d 100644
+--- a/tools/test_interiores_exploracao.py
++++ b/tools/test_interiores_exploracao.py
+@@ -252,6 +252,8 @@ class InteriorBackgroundTests(unittest.TestCase):
+         load_init('game/data/mapa_cidade.rpy', self.ns)
+         load_init('game/logic/state_time.rpy', self.ns)
+         load_init('game/logic/intermissao.rpy', self.ns)
++        load_init('game/logic/cenarios_novos.rpy', self.ns)
++        self.ns.setdefault('CENARIOS_ACOES', {})
+         for rota in routes:
+             load_init('game/data/intermissoes_' + rota + '.rpy', self.ns)
+         load_init('game/data/campus_rotina.rpy', self.ns)
+diff --git a/tools/test_interiores_integracao.py b/tools/test_interiores_integracao.py
+index 7523a32..5fbf6dc 100644
+--- a/tools/test_interiores_integracao.py
++++ b/tools/test_interiores_integracao.py
+@@ -8,6 +8,7 @@ from PIL import Image
+ ROOT = Path(__file__).resolve().parents[1]
+ MANIFESTO = ROOT / "docs/arte/interiores-piloto/integracao-manifesto.json"
+ CONTRATO = ROOT / "docs/catalogo/preservation-contract.json"
++SUBSTITUICOES = ROOT / "docs/arte/mainquests-progresso-2026-11-13/snapshot-qa-sete-quarto.json"
+ 
+ 
+ def sha(caminho):
+@@ -26,12 +27,20 @@ class IntegracaoInteriores(unittest.TestCase):
+             [i["id"] for i in self.itens])
+ 
+     def test_ativo_e_copia_exata_do_candidato_aprovado(self):
++        # Os dois fundos do quarto foram substituídos de propósito pela frente "sete quarto" (13/11); o
++        # snapshot dela registra o hash ativo. Qualquer outro desvio continua reprovando.
++        trocados = {a["path"]: a["sha256"] for a in json.loads(SUBSTITUICOES.read_text(encoding="utf-8-sig"))["assets"]}
+         for i in self.itens:
+             with self.subTest(i["id"]):
+                 self.assertEqual(sha(i["origem"]["caminho"]), i["origem"]["sha256"])
+-                self.assertEqual(sha(i["destino"]["caminho"]), i["destino"]["sha256_depois"])
+-                self.assertEqual(i["origem"]["sha256"], i["destino"]["sha256_depois"])
+                 self.assertTrue(i["bytes_copiados_sem_reencode"])
++                caminho = i["destino"]["caminho"]
++                if caminho in trocados and trocados[caminho] != i["destino"]["sha256_depois"]:
++                    self.assertEqual(sha(caminho), trocados[caminho])
++                    self.assertNotEqual(sha(caminho), i["destino"]["sha256_antes"])
++                    continue
++                self.assertEqual(sha(caminho), i["destino"]["sha256_depois"])
++                self.assertEqual(i["origem"]["sha256"], i["destino"]["sha256_depois"])
+ 
+     def test_original_preservado_com_hash_do_contrato(self):
+         contrato = json.loads(CONTRATO.read_text(encoding="utf-8-sig"))["assets"]
+diff --git a/tools/test_world_routine.py b/tools/test_world_routine.py
+index f90996c..45af1bc 100644
+--- a/tools/test_world_routine.py
++++ b/tools/test_world_routine.py
+@@ -60,6 +60,9 @@ class CampusRoutineTests(unittest.TestCase):
+                    "MAPA_ICONE_ACAO": {}, "MAPA_MEIOS": {}, "ROUTES": {"saude": self.route, "startup": {"mapa": {"pois": []}}, "corporativo": {"mapa": {"pois": []}}}}
+         load_init("game/logic/state_time.rpy", self.ns)
+         load_init("game/logic/intermissao.rpy", self.ns)
++        load_init("game/logic/cenarios_novos.rpy", self.ns)
++        # As ações novas (biblioteca, praia, laboratório) têm testes próprios; aqui só a rotina do campus.
++        self.ns.setdefault("CENARIOS_ACOES", {})
+         load_init("game/logic/joice.rpy", self.ns)
+         load_init("game/logic/mundo_rotina.rpy", self.ns)
+         load_init("game/data/campus_rotina.rpy", self.ns)

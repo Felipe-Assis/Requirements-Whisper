@@ -1,0 +1,67 @@
+{
+ "data": "2026-11-13",
+ "nota": "Só testes foram alterados; nenhum runtime, catálogo, áudio ou arte. sha256_head_blob = blob do HEAD 619e2be; sha256_atual = arquivo no disco.",
+ "arquivos": [
+  {
+   "path": "tools/test_world_routine.py",
+   "git_status": "M tools/test_world_routine.py",
+   "sha256_head_blob": "4b48d1208a969bb544bdb97a6820dedd29b6dd95251b0e6e94a84ca54fc6c39f",
+   "sha256_atual": "9c9ed0f49faa7b8695d5aac81faf52b477d5cdf7115216985cb170f2a2092a0e",
+   "sha256_atual_lf": "9c9ed0f49faa7b8695d5aac81faf52b477d5cdf7115216985cb170f2a2092a0e"
+  },
+  {
+   "path": "tools/test_interiores_exploracao.py",
+   "git_status": "M tools/test_interiores_exploracao.py",
+   "sha256_head_blob": "705e871d1586ef36ea99daba6d92f53204d776db7edcaed5ad48781dc1cc874a",
+   "sha256_atual": "51429109ddd76e99a98c4635ecf3d4b9f70639206443b156834b9a001ea33780",
+   "sha256_atual_lf": "51429109ddd76e99a98c4635ecf3d4b9f70639206443b156834b9a001ea33780"
+  },
+  {
+   "path": "tools/test_cidade_aberta.py",
+   "git_status": "M tools/test_cidade_aberta.py",
+   "sha256_head_blob": "9e22c4b6b1b3b6cecd69c2baaeaf956694aaaf082b39cecf6c6f8ac358e8b866",
+   "sha256_atual": "19f8c5e232945846cfc13a2e44af5cb1062ba162feebc2f362cda165ecbe995b",
+   "sha256_atual_lf": "19f8c5e232945846cfc13a2e44af5cb1062ba162feebc2f362cda165ecbe995b"
+  },
+  {
+   "path": "tools/test_audio_cenarios.py",
+   "git_status": "M tools/test_audio_cenarios.py",
+   "sha256_head_blob": "c4de96bd2ef1b3ffd44ead8cc7cccfca91b59d0268a348e5161791d14a2e83a7",
+   "sha256_atual": "b8e3356df9e8b2b8b628454c294ae8786c9c33081e0aba1c0380d7109defe367",
+   "sha256_atual_lf": "b8e3356df9e8b2b8b628454c294ae8786c9c33081e0aba1c0380d7109defe367"
+  },
+  {
+   "path": "tools/test_cgs.py",
+   "git_status": "M tools/test_cgs.py",
+   "sha256_head_blob": "74b9b183b2f4214fb946161593023fad7068a814eb44a1535eae999b7ad246df",
+   "sha256_atual": "36cd2c16dd83b2aa90f26632dc1fc8e2bfc8d4b4a5556c4bddda44f6712e3ddd",
+   "sha256_atual_lf": "36cd2c16dd83b2aa90f26632dc1fc8e2bfc8d4b4a5556c4bddda44f6712e3ddd"
+  },
+  {
+   "path": "tools/test_cronologia_quarto.py",
+   "git_status": "M tools/test_cronologia_quarto.py",
+   "sha256_head_blob": "845bc688409e3ee2873efbe8bba2b028ca855d7e184fd7687ad83ab5e26f1cc1",
+   "sha256_atual": "2d1c938d82ad6e6d5644bb155bdfe7bada7e243411385aaf9e4f172b0f397f8b",
+   "sha256_atual_lf": "2d1c938d82ad6e6d5644bb155bdfe7bada7e243411385aaf9e4f172b0f397f8b"
+  },
+  {
+   "path": "tools/test_figurinos.py",
+   "git_status": "M tools/test_figurinos.py",
+   "sha256_head_blob": "028d8ec7f36ab5a67a90c5b115296b802fbc81cf1a84713151a529592ad21b30",
+   "sha256_atual": "b7f1ec821d9e2d2dbd8d6aa453bd74b46298cd3f379d10a5f03ab71ec413fca8",
+   "sha256_atual_lf": "b7f1ec821d9e2d2dbd8d6aa453bd74b46298cd3f379d10a5f03ab71ec413fca8"
+  },
+  {
+   "path": "tools/test_interiores_integracao.py",
+   "git_status": "M tools/test_interiores_integracao.py",
+   "sha256_head_blob": "6a1503d190eca8e914d46d88c2f4621c795853c8cf9431c2810af5bfa7bfa3af",
+   "sha256_atual": "320f96269d50388793eee059b7152dda89a198bb02ea84be21a7cbb176f1c824",
+   "sha256_atual_lf": "320f96269d50388793eee059b7152dda89a198bb02ea84be21a7cbb176f1c824"
+  }
+ ],
+ "suite_cpu": {
+  "comando": "python -m unittest <todos tools/test_*.py>",
+  "antes": "38 falhas/erros (14 FAIL + 24 ERROR) em 421 testes",
+  "depois": "5 (4 FAIL catálogo + 1 ERROR áudio) em 427 testes"
+ }
+}

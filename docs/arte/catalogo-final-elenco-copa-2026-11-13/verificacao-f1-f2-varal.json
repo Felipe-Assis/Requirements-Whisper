@@ -1,0 +1,77 @@
+{
+  "scope": "Documentary validation only; no SDK/runtime/art/audio edits",
+  "catalog": {
+    "files": 858,
+    "archived": 7,
+    "pending": 108
+  },
+  "occurrences": {
+    "referencia_estatica": 738,
+    "reserva": 108,
+    "arquivada": 7,
+    "execucao_confirmada": 5
+  },
+  "unittest": {
+    "modules": [
+      "tools.test_catalog_occurrences",
+      "tools.test_full_catalog"
+    ],
+    "tests": 38,
+    "result": "passed"
+  },
+  "links": {
+    "files_hashes": 858,
+    "html_links": 2931,
+    "archived_moves": 83,
+    "result": "passed"
+  },
+  "browser": {
+    "page": "integral.html?lugar=aterro",
+    "render": "native Orca browser loaded current Aterro cards and occurrence dialog",
+    "mobile": [
+      390,
+      844
+    ],
+    "horizontal_overflow": false,
+    "escape": "closed dialog and returned focus to Varal morning card",
+    "capture": "No new screenshot; DOM/render and accessibility checks only"
+  },
+  "limits": [
+    "Iara reflection remains ambiguous",
+    "Historical execution proofs with changed sources remain superseded",
+    "No current regression captures located for bodies/Copa; no old capture promoted",
+    "No complete campaign, web, or artistic audio acceptance"
+  ],
+  "sources": [
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/snapshot-f1-f2-corrente.json",
+      "sha256": "901598e3d174f94b3661f1a1c154aad370dd94ea021f43aee38eb39e24c0939d"
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/integracao/ancoras-audio-npc.patch",
+      "sha256": "0609c7814de9f4bb0c49343539cb17c921116723d691f4bb0cc848c069bec9ba"
+    },
+    {
+      "path": "docs/arte/varal-serie-2026-11-13/integracao/snapshot-varal.json",
+      "sha256": "75a20d689b959420b569cefa13aec2312588ba82424977d4b1c70ccacdde1854"
+    },
+    {
+      "path": "docs/arte/varal-serie-2026-11-13/manifesto.json",
+      "sha256": "cd678cb161506281ef11dcf0f32b742d349bc01208559da87a4d373058869cc9"
+    },
+    {
+      "path": "docs/arte/campeonato-2026-11-13/arte/fundo-seco/manifesto.json",
+      "sha256": "5eb0e46f9467c8ce62de25e41f7937e3d1d749754e8eee6b5909db005e5b9461"
+    }
+  ],
+  "determinism": {
+    "result": "passed",
+    "hashes": {
+      "docs/catalogo/integral-data.js": "688351f36c229f223dd8fb2bdc558e5b1df816d56475ee87c38a9e5e6732903d",
+      "docs/catalogo/localidades-data.js": "7ab9e6db933e75af95fc68658c528a046d26df2310cb70ad6923b6f919d32e73",
+      "docs\\arte\\catalogo-final-elenco-copa-2026-11-13\\matriz-uso.json": "4183d507356ecef918eeb06067e941d5f47f2a545fe3c3d0c7871572825349b4",
+      "docs\\arte\\catalogo-final-elenco-copa-2026-11-13\\matriz-uso.md": "cc58e2bc55196087810917109a57574d200c36971e9ea20022745cb89902fe70"
+    },
+    "note": "Full catalog reproduced by unittest; locality generator rerun with identical outputs"
+  }
+}

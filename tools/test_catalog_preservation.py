@@ -31,6 +31,9 @@ class CatalogPreservationTests(unittest.TestCase):
         # A main fica no C: e as fixtures no X:. Copiar os assets uma vez
         # permite reutilizá-los por hardlink entre casos no mesmo volume.
         cls.media = set(cls.contract["assets"])
+        for review in cls.contract.get("reviewed_asset_changes", {}).values():
+            if review.get("preserved_original"):
+                cls.media.add(review["preserved_original"]["path"])
         for relative in cls.contract["source_files"]:
             cls.media.update(CHECKER._source_file_references((REPO / relative).read_text(encoding="utf-8-sig")))
         for relative in cls.media:
@@ -52,6 +55,9 @@ class CatalogPreservationTests(unittest.TestCase):
         paths.update(review["review_document"] for review in self.contract.get("reviewed_source_changes", {}).values())
         paths.update(review["review_document"] for review in self.contract.get("reviewed_asset_changes", {}).values())
         paths.add("docs/catalogo/preservation-contract.json")
+        for review in list(self.contract.get("reviewed_source_changes", {}).values()) + list(self.contract.get("reviewed_asset_changes", {}).values()):
+            paths.update(e["path"] for e in review.get("evidence", []))
+        paths.update(e["manifest"] for e in self.contract.get("archived_references", {}).values())
         for relative in paths:
             target = self.repo / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -134,6 +140,31 @@ class CatalogPreservationTests(unittest.TestCase):
 
     def test_baseline_passes(self):
         self.assertEqual([], self.findings())
+
+    def test_archive_mapping_must_match_preserved_manifest(self):
+        path = self.repo / "docs/catalogo/preservation-contract.json"
+        contract = json.loads(path.read_text(encoding="utf-8"))
+        next(iter(contract["archived_references"].values()))["sha256"] = "0" * 64
+        path.write_text(json.dumps(contract), encoding="utf-8")
+        self.assertIn("contract.archive_invalid", {f["code"] for f in self.findings()})
+
+    def test_changed_review_evidence_fails(self):
+        review = next(r for r in self.contract["reviewed_source_changes"].values() if r.get("evidence"))
+        path = self.repo / review["evidence"][0]["path"]
+        path.write_bytes(path.read_bytes() + b"\n")
+        self.assertIn("contract.review_invalid", {f["code"] for f in self.findings()})
+
+    def test_archive_mapping_does_not_allow_missing_runtime_media(self):
+        self.change("game/data/backgrounds.rpy", 'images/evolucao/quarto/quarto_manha_base.png', 'images/bg/quarto_manha.png')
+        self.assertIn("source.reference_missing", {f["code"] for f in self.findings()})
+
+    def test_preserved_original_bytes_are_checked(self):
+        review = next(r for r in self.contract["reviewed_asset_changes"].values() if r.get("preserved_original"))
+        target = self.repo / review["preserved_original"]["path"]
+        original = target.read_bytes()
+        target.unlink()  # Não escrever pelo hardlink compartilhado da fixture.
+        target.write_bytes(original + b"changed")
+        self.assertIn("contract.review_invalid", {f["code"] for f in self.findings()})
 
     def test_redirected_intro_fails(self):
         self.change("game/script.rpy", "call scene_1_quarto from _scene_1_quarto", "jump scene_3_reuniao_inicial")

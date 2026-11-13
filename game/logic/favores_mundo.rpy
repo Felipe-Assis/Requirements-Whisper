@@ -186,10 +186,18 @@ init 6 python:
         return bg
 
     def favor_sala_bg(poi_id, semana):
-        return _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
+        seco = _copa_mesa_bg_seco(poi_id)
+        return seco or _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
+
+    def _copa_mesa_bg_seco(poi_id):
+        """Fundo seco da mesa da Copa. Só segue o relógio: a chuva e a exposição do Varal não o trocam
+        (a exposição entra como camada, em localidade_camadas_visita)."""
+        if poi_id != "copa_mesa":
+            return None
+        return "copa_aterro_" + ("noite" if time_period() == "noite" else "dia")
 
     def _favor_sala_bg_dia(poi_id, semana):
-        if poi_id == "favor_aterro" and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
+        if poi_id in ("favor_aterro", "copa_mesa") and time_period() != "noite" and favor_estado("varal_chuva")["concluido"]:
             return "favor_aterro_abrigo_exposicao"
         if poi_id == "favor_quarto":
             return "quarto_manha"
@@ -416,6 +424,8 @@ init 6 python:
 
     def favor_item_imagem(item_id):
         """Arquivo real do item (ou tupla de peças); None se a arte ainda não existe."""
+        if item_id == "copa_cartao":
+            return "images/favores/objetos/copa_cartao.svg"
         pecas = FAVORES_ITEM_ARTE.get(item_id)
         if item_id == "folha_prova" and _fe("prova", "nota_revisada") is not None:
             pecas = [("artefatos", "folha_prova_revisada")]
@@ -464,6 +474,8 @@ init 6 python:
     def favor_documento_corpo(item_id):
         registro = _favor_itens()[item_id]
         base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        if item_id == "copa_casos":
+            return copa_documento()
         if item_id == "folha_prova":
             e = _favor_ler("prova")["escolhas"]
             return __("{base}\n\nSua primeira resposta ficou registrada ao lado dos comentários de Helena.\nNota da primeira entrega: {a} de 10. Nota depois da revisão: {b} de 10.\n\nA nota vale só para esta optativa. Não substitui nenhuma avaliação do estágio.").format(
@@ -586,6 +598,8 @@ init 6 python:
         if store.im_semana_atual != semana:
             return []
         presentes = []
+        if poi_id == "copa_mesa" and 3 <= semana <= 8 and store.im_bloco_atual in FAVORES_BLOCOS:
+            return ["copa_tomas", "copa_danilo", "copa_renato"]
         for alvo, poi in FAVORES_ALVOS:
             if poi != poi_id:
                 continue
@@ -608,6 +622,8 @@ init 6 python:
 
     def favor_retrato(cid, lado):
         """Retrato do balão: recorte do sprite aprovado, sem arte nova."""
+        if cid in COPA_POSES:
+            return copa_retrato(cid, lado)
         caminho = FAVORES_PESSOAS[cid]["arquivo"]
         if not renpy.loadable(caminho):
             raise Exception("Retrato de favor ausente: " + caminho)
@@ -617,7 +633,7 @@ init 6 python:
 
     # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
     # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
-    FAVORES_TAGS_CENA = ("favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
+    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_dora", "favor_iara", "favor_lia", "favor_guto", "favor_nair", "favor_ademar", "favor_nina", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
 
     # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
     # decisão (`show expression` não guarda atributos). Fica fora do save.

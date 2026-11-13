@@ -252,6 +252,8 @@ class InteriorBackgroundTests(unittest.TestCase):
         load_init('game/data/mapa_cidade.rpy', self.ns)
         load_init('game/logic/state_time.rpy', self.ns)
         load_init('game/logic/intermissao.rpy', self.ns)
+        load_init('game/logic/cenarios_novos.rpy', self.ns)
+        self.ns.setdefault('CENARIOS_ACOES', {})
         for rota in routes:
             load_init('game/data/intermissoes_' + rota + '.rpy', self.ns)
         load_init('game/data/campus_rotina.rpy', self.ns)

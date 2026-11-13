@@ -1945,6 +1945,18 @@
       "route_music": {},
       "layers": []
     },
+    "bg copa_aterro_dia": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg copa_aterro_noite": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
     "bg favor_cine_sala_projecao": {
       "music": null,
       "ambience": "audio/local/ambience/cineclube.ogg",

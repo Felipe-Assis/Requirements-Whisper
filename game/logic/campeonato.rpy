@@ -1,0 +1,285 @@
+# Estado do site fica no registro do favor; nenhuma mutação durante consulta.
+init python:
+    def copa_estado():
+        padrao = {"politica": None, "botao": "Garantir vaga", "casos": {}, "tentativas": [],
+                  "segundo_horario": 840, "horario_autor": None, "publica": 0, "historico": [],
+                  "revisao": False, "campo": False, "recebimentos": {}, "formato": None,
+                  "ajudas": [], "esperando": False, "credito": None, "relato": False,
+                  "pedidos": {}, "pedidos_historico": [], "sequencia": 0, "sorteio": [], "externa": None}
+        padrao.update(_favor_ler("copa_aterro")["escolhas"].get("site", {}))
+        return padrao
+
+    def copa_gravar(site):
+        return favor_escolher("copa_aterro", "site", site)
+
+    def copa_alterar(chave, valor):
+        if chave not in ("politica", "botao", "formato", "esperando", "credito", "relato"):
+            return False
+        site = copa_estado()
+        site[chave] = valor
+        return copa_gravar(site)
+
+    def copa_ajuda(quem):
+        site = copa_estado()
+        if quem not in site["ajudas"]:
+            site["ajudas"].append(quem)
+        copa_gravar(site)
+
+    def copa_validar_pedido(elenco, adultos, ativos):
+        erros = []
+        if not 5 <= len(elenco) <= 8:
+            erros.append("elenco")
+        if len(set(elenco)) != len(elenco) or set(elenco).intersection(ativos):
+            erros.append("repetido")
+        if not adultos:
+            erros.append("adultos")
+        return erros
+
+    def copa_confirmar_time(confirmados, time, valido):
+        copia = list(confirmados)
+        if time in copia:
+            return copia, "confirmado"
+        if not valido:
+            return copia, "pendente"
+        if len(copia) >= 4:
+            return copia, "espera"
+        return copia + [time], "confirmado"
+
+    def copa_validar_horarios(segundo):
+        erros = []
+        if segundo < 870 and segundo + 30 > 840:
+            erros.append("sobreposicao")
+        if segundo < 840 or segundo + 30 > 900:
+            erros.append("reserva")
+        return erros
+
+    def copa_jogos(versao):
+        jogos = []
+        for rodada, pares in enumerate((("AB", "CD"), ("AC", "BD"), ("AD", "BC")), 1):
+            for i, par in enumerate(pares):
+                jogos.append({"rodada": rodada, "semana": rodada + 4, "times": tuple(par),
+                              "inicio": (960 if versao == 2 and rodada == 2 else 840) + 30 * i})
+        return jogos
+
+    def copa_classificar(linhas):
+        ordenadas = sorted(linhas, key=lambda x: (-x["pontos"], -x["saldo"], -x["gols"]))
+        saida = []
+        for linha in ordenadas:
+            chave = tuple(linha[k] for k in ("pontos", "saldo", "gols"))
+            empatadas = sum(tuple(x[k] for k in ("pontos", "saldo", "gols")) == chave for x in linhas)
+            saida.append(dict(linha, pendente=empatadas > 1))
+        return saida
+
+    def copa_resultado_caso(caso):
+        if caso in ("cinco", "oito", "quatro", "nove", "repetido"):
+            n = {"cinco": 5, "oito": 8, "quatro": 4, "nove": 9, "repetido": 5}[caso]
+            erros = copa_validar_pedido(list(range(n)), True, [0] if caso == "repetido" else [])
+            if "repetido" in erros:
+                return _("Pendente: uma pessoa já consta em elenco ativo. Danilo precisa conferir a correção.")
+            if "elenco" in erros:
+                return _("Pendente: elenco precisa ter de 5 a 8 adultos. Não ocupa vaga.")
+            return _("Validado: elenco dentro do regulamento; Danilo ainda precisa confirmar a vaga.")
+        if caso in ("quinto", "dupla"):
+            confirmados = list("ABCD")
+            depois, estado = copa_confirmar_time(confirmados, "E" if caso == "quinto" else "A", True)
+            return (_("Espera: quatro vagas ocupadas; quinto pedido preservado.") if estado == "espera"
+                    else _("Confirmado: continuam quatro times; repetir não criou uma quinta vaga."))
+        if caso == "canais":
+            return _("Presencial: comprovante P01, recebido 13h. Digital: D01, recebido 13h05. Ambos aguardam conferência; completar o pedido ou o sorteio combinado decide a vaga, não o canal.")
+        linhas = [{"time": "A", "pontos": 3, "saldo": 2, "gols": 3},
+                  {"time": "B", "pontos": 3, "saldo": 2 if caso == "igualdade" else 1, "gols": 3}]
+        resultado = copa_classificar(linhas)
+        return (_("Posição provisória: desempate pendente. A organização deve registrar o sorteio.") if resultado[0]["pendente"]
+                else _("A antes de B: mesmos pontos; saldo +2 supera +1. Dados de teste, sem resultado esportivo real."))
+
+    def copa_testar(caso, autor="jogador"):
+        if caso not in COPA_CASOS:
+            return False
+        site = copa_estado()
+        if caso not in site["casos"]:
+            site["casos"][caso] = {"autor": autor, "resultado": copa_resultado_caso(caso)}
+            copa_gravar(site)
+        return True
+
+    def copa_ajudar_testes():
+        for caso in COPA_CASOS:
+            copa_testar(caso, "Danilo")
+        copa_ajuda("Danilo · casos restantes")
+
+    def copa_horario(minutos, autor="jogador"):
+        if minutos not in (840, 870, 900):
+            return False
+        site = copa_estado()
+        site["segundo_horario"] = minutos
+        site["horario_autor"] = autor
+        site["tentativas"].append({"horario": minutos, "erros": copa_validar_horarios(minutos), "autor": autor})
+        return copa_gravar(site)
+
+    def copa_preparar_revisao():
+        site = copa_estado()
+        if store.im_semana_atual != 6 or site["publica"] != 1 or site["revisao"]:
+            return False
+        site.update(revisao=True, campo=True, recebimentos={"A": "Renato", "B": "Renato", "C": "Renato", "D": "pendente"})
+        return copa_gravar(site)
+
+    def copa_confirmar_recebimento(time, autor):
+        site = copa_estado()
+        if store.im_semana_atual != 6 or not site["revisao"] or time not in "ABCD" or autor != "Renato":
+            return False
+        site["recebimentos"][time] = autor
+        site["esperando"] = False
+        return copa_gravar(site)
+
+    def copa_impedimentos(versao):
+        site = copa_estado()
+        if versao == 1:
+            erros = []
+            if store.im_semana_atual not in (4, 5):
+                erros.append(_("A janela para abrir as inscrições terminou."))
+            if set(site["casos"]) != set(COPA_CASOS):
+                erros.append(_("Ainda há casos sem conferência. Você pode pedir revisão a Danilo."))
+            if copa_validar_horarios(site["segundo_horario"]):
+                erros.append(_("Horários com conflito ou fora da reserva. Tomás pode revisar."))
+            if not site["politica"] or site["botao"] != "Enviar pedido":
+                erros.append(_("Falta combinar a política e corrigir a promessa do botão."))
+            return erros
+        if versao != 2 or store.im_semana_atual != 6:
+            return [_("A remarcação só acontece antes do sábado da semana 6.")]
+        erros = []
+        if site["publica"] != 1 or not site["revisao"] or not site["campo"]:
+            erros.append(_("Falta a versão anterior ou a reserva confirmada por Tomás."))
+        for time in "ABCD":
+            if site["recebimentos"].get(time, "pendente") == "pendente":
+                erros.append(_("Falta confirmação de {time}; versão pública não alterada.").format(time=__(COPA_TIMES[time])))
+        if not site["formato"]:
+            erros.append(_("Escolha como explicar o antigo e o novo horário."))
+        return erros
+
+    def copa_publicar(versao, autor):
+        site = copa_estado()
+        if site["publica"] >= versao or copa_impedimentos(versao):
+            return False
+        for item in site["historico"]:
+            item["estado"] = "substituida"
+        site["historico"].append({"versao": versao, "estado": "publica", "quando": _favor_agora(),
+                                  "autor": autor, "autoridade": "organização", "jogos": copa_jogos(versao),
+                                  "motivo": "manutenção do campo" if versao == 2 else "abertura após revisão",
+                                  "recebimentos": dict(site["recebimentos"]), "formato": site["formato"]})
+        site["publica"] = versao
+        copa_gravar(site)
+        return True
+
+    def copa_documento():
+        site = copa_estado()
+        linhas = [__(COPA_REGULAMENTO), _("Política: {p}").format(p=_("ordem dos pedidos completos") if site["politica"] == "ordem_completos" else _("janela de recebimento e sorteio registrado") if site["politica"] == "janela_sorteio" else _("a combinar")),
+                  _("Versão pública: {v}. Consulta não altera publicação.").format(v=site["publica"]),
+                  _("Casos efetivamente conferidos:")]
+        for caso, resultado in site["casos"].items():
+            linhas.append("%s — %s: %s" % (__(COPA_CASOS[caso]), resultado["autor"], __(resultado["resultado"])))
+        for registro in site["historico"]:
+            linhas.append(_("v{v} · {estado} · semana {s} · {autor} · {motivo}").format(
+                v=registro["versao"], estado=registro["estado"], s=registro["quando"]["semana"],
+                autor=registro["autor"], motivo=registro["motivo"]))
+        for tentativa in site["tentativas"]:
+            linhas.append(_("Horário de teste: {h} · {estado} · conferência: {autor}").format(
+                h="%02d:%02d" % divmod(tentativa["horario"], 60),
+                estado=_("pendente: conflito ou fora da reserva") if tentativa["erros"] else _("dentro da reserva"), autor=tentativa["autor"]))
+        for pedido in site["pedidos_historico"]:
+            linhas.append(_("Pedido de teste {time}: {n} adultos · {canal} · {estado} · {autor}").format(
+                time=__(COPA_TIMES[pedido["time"]]), n=pedido["quantidade"], canal=pedido["canal"], estado=pedido["estado"], autor=pedido["autor"]))
+        linhas.append(_("Campo da revisão: {c}.").format(c=_("confirmado por Tomás") if site["campo"] else _("não solicitado")))
+        for time, recebido in site["recebimentos"].items():
+            linhas.append(__(COPA_TIMES[time]) + ": " + (_("aguardando resposta") if recebido == "pendente" else _("ciência confirmada por Renato")))
+        linhas.append(_("Ajuda: {a}. Crédito: {c}.").format(a=", ".join(site["ajudas"]) or _("nenhuma solicitada"), c=site["credito"] or _("não autorizado")))
+        if site["externa"]:
+            linhas.append(_("Relato posterior: a organização publicou v2 fora do seu encontro. Isso não conclui sua etapa nem acrescenta testes ao seu nome."))
+        linhas.append(_("Resultados esportivos não registrados aqui. Recebimento de aviso não comprova presença na partida."))
+        return "\n\n".join(linhas)
+
+init python:
+    def copa_retrato(cid, lado):
+        arquivo = FAVORES_PESSOAS[cid]["arquivo"]
+        recortes = {"copa_tomas": (330, 5, 310, 320), "copa_danilo": (350, 0, 290, 315),
+                    "copa_renato": (310, 0, 320, 310)}
+        return Transform(arquivo, crop=recortes[cid], xysize=(lado, lado), fit="cover")
+
+init python:
+    def copa_receber_teste(time, quantidade, canal, repetido):
+        if time not in COPA_TIMES or quantidade not in range(4, 10) or canal not in ("presencial", "digital"):
+            return False
+        site = copa_estado()
+        anterior = site["pedidos"].get(time, {})
+        if anterior.get("estado") == "confirmado" or site["sorteio"]:
+            return False
+        elenco = [time + str(i) for i in range(quantidade)]
+        if repetido:
+            elenco[0] = "A1" if time == "A" else "A0"
+        site["sequencia"] += 1
+        site["pedidos"][time] = {"elenco": elenco, "canal": canal, "estado": "recebido",
+            "comprovante": anterior.get("comprovante", "TESTE-" + time), "completo": None,
+            "ordem_recebida": anterior.get("ordem_recebida", site["sequencia"]), "erros": []}
+        copa_anotar_pedido(site, time, "recebimento de teste")
+        return copa_gravar(site)
+
+    def copa_conferir_teste(time):
+        site = copa_estado()
+        pedido = site["pedidos"].get(time)
+        if not pedido or pedido["estado"] == "confirmado" or site["sorteio"]:
+            return False
+        ativos = [p for tid, dado in site["pedidos"].items() if tid != time and dado["estado"] == "confirmado" for p in dado["elenco"]]
+        pedido["erros"] = copa_validar_pedido(pedido["elenco"], True, ativos)
+        pedido["estado"] = "pendente" if pedido["erros"] else "validado"
+        if not pedido["erros"] and pedido["completo"] is None:
+            site["sequencia"] += 1
+            pedido["completo"] = site["sequencia"]
+        copa_anotar_pedido(site, time, "Danilo · conferência")
+        return copa_gravar(site)
+
+    def copa_sorteio_teste():
+        site = copa_estado()
+        if site["politica"] != "janela_sorteio" or site["sorteio"] or set(site["pedidos"]) != set(COPA_TIMES):
+            return False
+        if any(p["estado"] != "validado" for p in site["pedidos"].values()):
+            return False
+        # Fixture declarada, não sorteio real nem preferência pela ordem alfabética.
+        site["sorteio"] = ["B", "D", "A", "C", "E"]
+        return copa_gravar(site)
+
+    def copa_confirmar_teste(time):
+        site = copa_estado()
+        pedido = site["pedidos"].get(time)
+        if not pedido or pedido["estado"] not in ("validado", "confirmado", "espera"):
+            return False
+        if pedido["estado"] == "confirmado":
+            return True
+        confirmados = [t for t, p in site["pedidos"].items() if p["estado"] == "confirmado"]
+        ativos = [p for tid in confirmados for p in site["pedidos"][tid]["elenco"]]
+        if copa_validar_pedido(pedido["elenco"], True, ativos):
+            pedido["estado"] = "pendente"
+            pedido["erros"] = ["repetido"]
+        elif site["politica"] == "janela_sorteio":
+            if not site["sorteio"]:
+                return False
+            pedido["estado"] = "confirmado" if time in site["sorteio"][:4] else "espera"
+        elif site["politica"] == "ordem_completos":
+            ordem = sorted((t for t, p in site["pedidos"].items() if p["completo"] is not None), key=lambda t: site["pedidos"][t]["completo"])
+            pedido["estado"] = "confirmado" if time in ordem[:4] else "espera"
+        else:
+            return False
+        copa_anotar_pedido(site, time, "Danilo · confirmação")
+        return copa_gravar(site)
+
+    def copa_relato_publico():
+        registro = _favor_ref("copa_aterro")
+        site = copa_estado()
+        if "conferir" in registro["etapas"] and "remarcar" not in registro["etapas"] and store.im_semana_atual > 6 and site["externa"] is None:
+            site["externa"] = {"versao": 2, "quando": _favor_agora(), "autor": "organização, fora do encontro"}
+            copa_gravar(site)
+            return True
+        return False
+
+init python:
+    def copa_anotar_pedido(site, time, autor):
+        pedido = site["pedidos"][time]
+        site["pedidos_historico"].append({"time": time, "quantidade": len(pedido["elenco"]),
+            "canal": pedido["canal"], "estado": pedido["estado"], "autor": autor})

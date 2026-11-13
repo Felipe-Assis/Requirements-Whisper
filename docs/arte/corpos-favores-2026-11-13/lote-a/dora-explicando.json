@@ -1,0 +1,57 @@
+{
+  "id": "dora",
+  "variant": "explicando",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Dora, mature adult woman, freckles, brown hair with silver front streak tied low bun, silver rectangular earrings, light freckled complexion. Preserve exact face and age. Outfit: olive field jacket over cream crewneck, dark brown straight trousers, brown lace-up ankle boots, wristwatch. Gesture: right arm extended with open palm inviting help, left hand resting near waist, speaking. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.\nCORRECTION: Edit only wristwatch placement in this fullbody transparent sprite. The wristwatch must be on HER RIGHT wrist, the extended palm-up arm on image LEFT, matching the neutral identity reference2. Remove watch from hand-on-hip wrist at image RIGHT. Keep EVERYTHING else unchanged: exact fullbody camera/pose/face/clothes/boots/head scale/canvas1024x1536 and real transparent alpha. Do not add background.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_varal_chuva.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png",
+    "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f61710f9-fcda-41c5-8497-55f474c5c517.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-cbf38de1-1d48-4bf8-873e-4a8d5de52a96.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    0,
+    42,
+    1008,
+    1536
+  ],
+  "sha256": "d0811d9df0c0dce59bc18a2b3e9a39f52c65d04ae037b4641b34cd565603a202",
+  "path": "game/images/characters/favor_dora/explicando.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/dora-explicando-exec-cbf38de1-1d48-4bf8-873e-4a8d5de52a96.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1161171,
+    "pixels_alpha_1_to_8": 17755,
+    "pixels_alpha_240_to_255": 381565,
+    "bbox_alpha_128": [
+      90,
+      46,
+      793,
+      1507
+    ],
+    "footline_y_last_solid": 1506,
+    "axis_x_bbox": 441.5,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "explicando",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/07_varal.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "5426b9e5bee92866d4fb3e5913949be228d46da09ff486a533a967a3c2b41580"
+}

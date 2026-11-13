@@ -9,7 +9,7 @@ except ImportError:
     from catalog_occurrences import enrich_occurrences
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/arte/mainquests-progresso-2026-11-13"
+OUT = ROOT / "docs/arte/catalogo-final-elenco-copa-2026-11-13"
 FAMILY_PLACES = {
     "republica": ["Cozinha da República", "Quarto atual protagonista", "Entrada República"],
     "predio_projeto": ["Copa Polo", "Fachada Polo", "Festa Polo ativa", "Escritório Polo cotidiano", "Arquivo", "Reunião Polo", "Servidores", "Biblioteca", "Laboratório"],
@@ -78,7 +78,7 @@ def main():
         alias_pattern = re.compile(r"(?<![\w])(?:" + "|".join(map(re.escape, search_names)) + r")(?![\w])") if search_names else None
         family = b.get("family", "Abrigo Aterro" if file.stem == "aterro_abrigo_exposicao" else "")
         refs = []
-        key_literal = re.compile(r"[\"']" + re.escape(file.stem) + r"[\"']") if file.stem not in {"neutral", "positive", "thinking", "portrait", "serious"} else None
+        key_literal = re.compile(r"[\"']" + re.escape(file.stem) + r"[\"']") if "/characters/" not in path and file.stem not in {"neutral", "positive", "thinking", "portrait", "serious"} else None
         for source, n, line, scope in source_lines:
             if path[5:] in line or (alias_pattern and alias_pattern.search(line)) or (key_literal and key_literal.search(line)):
                 refs.append({"path": source, "line": n, "scope": scope, "text": line.strip(), "declaration": bool(re.match(r"\s*(image |define )", line))})
@@ -89,11 +89,30 @@ def main():
             if any("bg " + str(poi.get(k, "")) in aliases for k in ("bg", "bg_noite")):
                 lids.append(poi["lugar"])
         dynamic = []
+        if file.parent.name in {"copa_tomas", "copa_danilo", "copa_renato"}:
+            family = {"copa_tomas": "Tomás", "copa_danilo": "Danilo", "copa_renato": "Renato"}[file.parent.name] + " · " + file.stem.replace("_", " ")
+            alias = file.parent.name + " " + file.stem
+            aliases = sorted(set(aliases + [alias]))
+            refs += [{"path": s, "line": n, "scope": scope, "text": line.strip(), "declaration": False}
+                     for s, n, line, scope in source_lines
+                     if s.startswith("game/story/") and re.match(r"\s*show " + re.escape(alias) + r"(?:\s|$)", line)]
+            lids = ["aterro"]
+            dynamic.append({"source": "game/data/campeonato.rpy", "selector": "COPA_POSES → renpy.image", "reach": "Uniformes esportivos A/B finais; quatro encontros nas semanas 3–7, condicionados à agenda e às decisões. Não são os estudos civis superados."})
+        if file.stem == "copa_cartao" or file.stem.startswith("copa_aterro"):
+            lids = ["aterro"]
+        if file.stem in {"copa_aterro_dia", "copa_aterro_noite"}:
+            family = "Copa do Aterro · abrigo seco"
+        if file.stem.startswith("varal_impressao_"):
+            lids = ["aterro"]
+            dynamic.append({"source": "game/scripts/mechanics/materiais_cenas.rpy", "selector": "varal_periodos / varal_exposicao_layout", "reach": "Rodízio com troca confirmada: três fotos; história: tarde; segunda etapa pendente: nenhuma. Cena e mapa projetam a corda em alturas diferentes; consulta não gasta tempo/energia nem entrega item. Reflexo de Iara continua visualmente ambíguo."})
         avatars = {"favor_dora": ("Dora", "aterro"), "favor_iara": ("Iara", "aterro"),
                    "favor_lia": ("Lia", "republica"), "favor_guto": ("Guto", "republica"),
                    "favor_nair": ("Dona Nair", "praca_campus"), "favor_ademar": ("Seu Ademar", "cineclube"),
                    "favor_nina": ("Nina", "mercado")}
         avatar = avatars.get(file.parent.name) if file.name == "portrait.png" and "/characters/" in path else None
+        if file.parent.name in avatars and file.name != "portrait.png":
+            lids = [avatars[file.parent.name][1]]
+            family = avatars[file.parent.name][0] + " · " + file.stem.replace("_", " ")
         if avatar:
             speech_refs = avatar_dialogue_refs(file.parent.name, source_lines)
             refs += speech_refs
@@ -102,7 +121,7 @@ def main():
             if speech_refs:
                 dynamic.append({"source": "game/ui/styles/sprite_transforms.rpy",
                                 "selector": "retrato_remoto_na_fala → " + file.parent.name,
-                                "reach": "Avatar dentro da moldura somente durante a fala nomeada deste Character; não é sprite fullbody. Narração, outro falante e CG ativa não exibem o avatar; horário e acesso pertencem à etapa do favor."})
+                                "reach": "Retrato na moldura quando não há corpo local, inclusive apresentação remota. Corpo presente, narração, outro falante e CG ativa suprimem o retrato; horário e acesso pertencem à etapa do favor."})
         for poi in atlas["maps"]["pois"]:
             if any(poi.get(k) and "bg " + str(poi[k]) in aliases for k in ("bg", "bg_noite")):
                 dynamic.append({"source": "game/logic/intermissao.rpy", "selector": "im_poi_bg(" + poi["id"] + ")", "reach": "im_pois → im_visitar/im_executar → im_mostrar_local; POI " + poi["id"] + " em " + poi["lugar"] + "; disponibilidade/horário definidos pela agenda e estado, não acesso irrestrito"})
@@ -189,6 +208,7 @@ def main():
         if "transicao_" in file.stem: kind = "transição"
         if family.startswith("Fachada "): kind = "fachada"
         if avatar: kind = "personagem"
+        if "/characters/" in path: kind = "personagem"
         if not lids:
             for ref in refs:
                 for poi in atlas["maps"]["pois"]:

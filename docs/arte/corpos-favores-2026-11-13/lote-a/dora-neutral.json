@@ -1,0 +1,55 @@
+{
+  "id": "dora",
+  "variant": "neutral",
+  "prompt": "Use case identity-preserve. Generate ONE full-body game character sprite, portrait canvas 1024x1536, real transparent RGBA. Identity reference1 portrait: Dora, mature adult woman, freckles, brown hair with silver front streak tied low bun, silver rectangular earrings, light freckled complexion. Preserve exact face and age. Reference2 CG gives same person LEFT and clothing. Reference3 fullbody is STYLE AND PROPORTION ONLY not identity: use clean confident illustrated outlines, broad simple cel shadows, restrained texture, same normal adult head/body scale about 7 heads tall, no photographic skin/shading, no elongated legs, no large head. Outfit: olive field jacket over cream crewneck, dark brown straight trousers, brown lace-up ankle boots, wristwatch. Pose: arms relaxed beside hips, quietly attentive. Standing facing slightly three-quarter toward viewer. Both entire shoes visible, top of hair at y~65, soles at y~1460, body axis x512, transparent margin all sides. No floor shadow, scenery, text, panel, props, other people. Preserve face/hair/age/skin/accessories from portrait; do not copy reference3 face or clothes.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_dora/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_varal_chuva.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_requirements/neutral.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-f73ed374-b933-4c87-8ac4-498b19858668.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    0,
+    32,
+    988,
+    1508
+  ],
+  "sha256": "7f328d10ca31df892a5904c2a8f8d9433f3186687cb0e3a609363a48117f46da",
+  "path": "game/images/characters/favor_dora/neutral.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/dora-neutral-exec-f73ed374-b933-4c87-8ac4-498b19858668.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1185274,
+    "pixels_alpha_1_to_8": 17508,
+    "pixels_alpha_240_to_255": 356346,
+    "bbox_alpha_128": [
+      323,
+      47,
+      721,
+      1505
+    ],
+    "footline_y_last_solid": 1504,
+    "axis_x_bbox": 522.0,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "neutral",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/07_varal.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "2b0630a8c1d50796124851c4d54b79cab8a5564f8c9f8247d7bb29f632b33e29"
+}

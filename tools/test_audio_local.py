@@ -39,6 +39,25 @@ class AudioLocalSelectionTests(unittest.TestCase):
         self.assertEqual(f('bg creditos','saude','scene_epilogo_conquistas_final')[0],a['music']['menu'])
         self.assertIsNone(f('bg favor_jardim_joice_chuva','saude','favor_jardim_joice','conhecer')[2])
 
+    def test_dry_copa_backgrounds_reuse_the_dry_aterro_cues_and_leave_the_varal_alone(self):
+        ns=self.rules();f=ns['rw_audio_resolve'];a=ns['RW_AUDIO_ASSETS'];b=ns['RW_AUDIO']['bindings']
+        for periodo,bed in (('dia','orla_parque'),('noite','orla_noite')):
+            self.assertEqual(b['bg copa_aterro_'+periodo],b['bg aterro_parque_'+periodo])
+            for rota in ('saude','startup','corporativo'):
+                music,ambience,detail=f('bg copa_aterro_'+periodo,rota,'favor_historia_copa_aterro','conferir')
+                self.assertEqual(music,a['music']['orla_parque'])
+                self.assertEqual(ambience,a['ambience'][bed])
+                self.assertIsNone(detail)
+        self.assertEqual(f('bg favor_aterro_abrigo','saude','favor_historia_varal_chuva','preparar')[1],a['ambience']['after_rain_shelter'])
+        self.assertEqual(b['bg favor_aterro_abrigo_noite']['ambience'],a['ambience']['chuva_abrigo'])
+        # A fonte do gerador carrega os mesmos dois cues, para uma regeneração futura não perdê-los.
+        root=Path(__file__).resolve().parents[1]
+        fonte={x['alias']:x for x in json.loads((root/'docs/design/audio-ligacoes-cenarios.json').read_text(encoding='utf-8'))}
+        for periodo in ('dia','noite'):
+            gerado=b['bg copa_aterro_'+periodo];origem=fonte['bg copa_aterro_'+periodo]
+            self.assertEqual(a['music'][Path(origem['music']).stem],gerado['music'])
+            self.assertEqual(a['ambience'][Path(origem['ambience']).stem],gerado['ambience'])
+
     def test_all_installed_assets_have_the_recorded_hash(self):
         import hashlib
         root=Path(__file__).resolve().parents[1]

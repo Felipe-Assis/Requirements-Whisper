@@ -1,0 +1,6 @@
+{
+  "source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1d000-a03e-7212-8910-1a26e9f0da19\\exec-7accd048-c34c-4843-be08-ec5de70cfedc.png",
+  "dest": "game/images/characters/favor_nair/explicando.png",
+  "prompt": "Edit the reference fullbody sprite into Nair's explaining gesture. Preserve SAME woman identity, age, face, hair, earrings, terracotta dress, sandals, body proportions, exact 1024x1536 canvas, scale and feet baseline. Change arms clearly: one arm extends outward at elbow height with open upward palm inviting someone to browse the fair, other hand rests gently near waist; warm speaking smile. Keep head height and body position unchanged. Whole body including sandals visible. Single clean isolated game sprite on true transparent alpha; all outside silhouette fully transparent, no glow, shadow, backdrop, furniture, props or text. Restrained illustrated linework/cel shading exactly like reference.",
+  "review": "Inspecao visual: identidade, corpo inteiro, gesto e figurino coerentes; alpha e limites no manifesto."
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "path": "game/images/characters/favor_nair/alternativo_explicando.png",
+    "sha256": "abaca6a4b770b36177754a3bc4fd16f12781bc254daebe43472278edbfed9beb",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      243,
+      20,
+      966,
+      1526
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_nair/alternativo_neutral.png",
+    "sha256": "7369ae1fe3c46fa56a7f994383009b922af82c67f62e5fccd6d6c445d1c74b84",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      241,
+      22,
+      768,
+      1526
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_nair/alternativo_reacao.png",
+    "sha256": "4379a2f5e85a972783e9baba1ef3b3ff812e56921a512c7ed6a933d6f74cc054",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      240,
+      21,
+      760,
+      1526
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_nair/explicando.png",
+    "sha256": "d3a1f3b7d7510bf8d0ec1a95fb4f387241c73cdb04827b5b0830d20fc1c31017",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      242,
+      21,
+      994,
+      1525
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_nair/neutral.png",
+    "sha256": "5f36091860de678ed49e1c6998fb9ae94b4619aadb9b3f7a16a70e3cbdf87171",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      242,
+      22,
+      767,
+      1525
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_nair/reacao.png",
+    "sha256": "123adbe69077ecb89787ab114c0f16ac6f25972a6e66d8d5d6d545a0a25c09fc",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      249,
+      22,
+      829,
+      1525
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/alternativo_explicando.png",
+    "sha256": "48fad04c0e79fa341ac4d435ae2ebf19317bbce87b29abd7cfb79b4ffe5006cc",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      262,
+      19,
+      858,
+      1518
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/alternativo_neutral.png",
+    "sha256": "a1acb21549fef55c384b2baba247909dfc4054df5f864b9daba39e2594ef79ef",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      282,
+      19,
+      736,
+      1517
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/alternativo_reacao.png",
+    "sha256": "f9b80636990430c160d73a7bc770163169847c764b82a721a75e6df073799cd8",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      277,
+      24,
+      732,
+      1517
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/explicando.png",
+    "sha256": "bdcbaddc19ff0274e5c9167d04741fc0e21e2c7eec44f2c839e36bca16805bc9",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      239,
+      18,
+      957,
+      1518
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/neutral.png",
+    "sha256": "2f2b0329b0df7986150c6833eed5fd39d82581b8e738546f761ec963297ca415",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      283,
+      20,
+      735,
+      1516
+    ]
+  },
+  {
+    "path": "game/images/characters/favor_ademar/reacao.png",
+    "sha256": "d18c045185006f5527fe8a37f50fe5d18285208888194f018710ebe52c245d76",
+    "size": [
+      1024,
+      1536
+    ],
+    "bbox_alpha_gt8": [
+      242,
+      18,
+      745,
+      1516
+    ]
+  }
+]

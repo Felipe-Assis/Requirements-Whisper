@@ -82,9 +82,13 @@ class DadosETestes(unittest.TestCase):
     def test_ids_do_dados_batem_com_os_17(self):
         dados = ler("data/cgs.rpy")
         ids = set(re.findall(r'^\s{8}"(\w+)": \{', dados, re.M))
-        self.assertEqual(set(CGS), ids)
-        for cid in CGS:
-            self.assertIn("image cg_%s = " % cid, dados)
+        # As 17 da onda 1 continuam todas aqui; ondas seguintes (Joice j6–j10, favores, Copa) acrescentam
+        # ids, e cada um precisa ter imagem declarada e o rótulo do momento em que aparece.
+        self.assertLessEqual(set(CGS), ids)
+        for cid in sorted(ids):
+            self.assertIn("image cg_%s = " % cid, dados, cid)
+        for cid in sorted(ids - set(CGS)):
+            self.assertRegex(dados, r'"%s": \{[^}]*"momento": "\w+"' % cid)
 
     def test_helper_nao_pausa_nem_cria_conquista(self):
         mecanica = ler("scripts/mechanics/cgs.rpy")
@@ -116,7 +120,12 @@ class Ganchos(unittest.TestCase):
                         for proibido in ("call ", "jump ", "scene ", "label ", "return", "menu"):
                             self.assertNotIn(proibido, t)
                         if "pause" in t:
-                            self.assertIn(rel, ("story/act1_descoberta/scene_1_quarto.rpy",))
+                            if rel == "story/joice.rpy":
+                                # Revelação das CGs de Joice (commit 2e59e29; joice_cgs_figurinos): só este formato.
+                                self.assertEqual("pause 1.0", t.strip())
+                                self.assertIn("window hide", [x.strip() for x in trecho])
+                            else:
+                                self.assertIn(rel, ("story/act1_descoberta/scene_1_quarto.rpy",))
 
     def test_todo_retirar_fecha_algum_mostrar(self):
         # Ramos diferentes podem abrir a CG (J2 café/orla) e fechar no mesmo ponto.

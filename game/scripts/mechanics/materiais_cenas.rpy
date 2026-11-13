@@ -24,18 +24,76 @@ init python:
                 ((x, 745), (x+90, 738), (x+125, 840), (x+25, 850)), (1672, 941))]
         return Composite((1920, 1080), *partes)
 
-    def varal_exposicao_material(st, at):
-        # O retorno confirmado permite as três juntas; não antecipar a troca.
+    # ---- Varal de Iara: fotos e pregadores na corda do abrigo ----
+    # Medido nos 5 PNG 1536×1024 do abrigo (aterro_abrigo, _exposicao, _noite, copa_aterro_dia, _noite;
+    # docs/arte/varal-serie-2026-11-13/integracao/medicao-corda.json): corda quase reta entre os painéis,
+    # x 516–1040, y 465 nas pontas e 469,7 no meio. Os fundos entram com fit="cover" (1536×1024 → 1920×1280):
+    # na cena, `scene bg` usa o default_transform (yalign 1.0) e perde 200 px no alto; na tela do mapa o
+    # `add` fica no topo e não perde nada. Por isso a mesma corda está em y≈387 na cena e ≈587 no mapa.
+    VARAL_CORDA = (516.0, 1040.0, 465.0, 469.7)
+    VARAL_ESCALA_BG = 1920.0 / 1536
+    VARAL_DESLOC_Y = {"cena": -200.0, "mapa": 0.0}
+    VARAL_FOTO_LARGURA = 150
+    VARAL_FOTO_PASSO = 195
+    VARAL_PREGADOR = (14, 34)
+    VARAL_PERIODOS = ("manha", "tarde", "noite")
+
+    def varal_corda_y(x, contexto="cena"):
+        """y (1920×1080) da corda do abrigo no x dado; contexto: 'cena' ou 'mapa'."""
+        x0, x1, ponta, meio = VARAL_CORDA
+        t = (x / VARAL_ESCALA_BG - (x0 + x1) / 2) / ((x1 - x0) / 2)
+        return (meio - (meio - ponta) * t * t) * VARAL_ESCALA_BG + VARAL_DESLOC_Y[contexto]
+
+    def varal_periodos():
+        """O que está de fato na linha. O retorno confirmado permite as três juntas; não antecipar a troca."""
         composicao = favor_historia_valor("varal_chuva", "composicao")
         troca = favor_historia_valor("varal_chuva", "etapa_posterior") == "troca_realizada"
-        imagens = ("manha", "tarde", "noite") if composicao == "rodizio" and troca else (("tarde",) if composicao == "historia" else ())
+        if composicao == "rodizio" and troca:
+            return VARAL_PERIODOS
+        return ("tarde",) if composicao == "historia" else ()
+
+    def varal_foto_caminho(periodo):
+        return "images/favores/artefatos/varal_impressao_" + periodo + ".png"
+
+    def varal_exposicao_layout(contexto="cena", periodos=None, tamanho=None):
+        """Posições (1920×1080) de cada foto e pregador: o pregador monta sobre a corda e a foto pende dele."""
+        periodos = varal_periodos() if periodos is None else periodos
+        centro = (VARAL_CORDA[0] + VARAL_CORDA[1]) / 2 * VARAL_ESCALA_BG
+        saida = []
+        for i, periodo in enumerate(periodos):
+            xc = centro + (i - (len(periodos) - 1) / 2.0) * VARAL_FOTO_PASSO
+            y_corda = varal_corda_y(xc, contexto)
+            larg, alt = tamanho(varal_foto_caminho(periodo)) if tamanho else renpy.image_size(varal_foto_caminho(periodo))
+            h = round(VARAL_FOTO_LARGURA * alt / float(larg))
+            saida.append({"periodo": periodo, "foto": (round(xc - VARAL_FOTO_LARGURA / 2.0), round(y_corda - 2), VARAL_FOTO_LARGURA, h),
+                          "pregador": (round(xc - VARAL_PREGADOR[0] / 2.0), round(y_corda - VARAL_PREGADOR[1] * 0.4), VARAL_PREGADOR[0], VARAL_PREGADOR[1])})
+        return saida
+
+    def varal_exposicao_material(st, at, contexto="cena"):
         partes = [(0, 0), Solid("#00000000", xysize=(1920, 1080))]
-        for i, periodo in enumerate(imagens):
-            # Medido nas capturas 1920×1080 diurna/noturna: corda em y≈385.
-            # As folhas ficam entre os painéis e acima do diálogo ampliado.
-            partes += [(670 + i * 220, 390 + i * 2), Transform("images/favores/artefatos/varal_impressao_" + periodo + ".png", xysize=(175, 130), fit="contain")]
-            partes += [(750 + i * 220, 375 + i * 2), Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(12, 30))]
+        for item in varal_exposicao_layout(contexto):
+            x, y, w, h = item["foto"]
+            partes += [(x, y), Transform(varal_foto_caminho(item["periodo"]), xysize=(w, h))]
+            x, y, w, h = item["pregador"]
+            partes += [(x, y), Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(w, h))]
         return Composite((1920, 1080), *partes), None
+
+    def varal_serie_dados():
+        """Folha de inspeção da série: só o que está na linha; o resto fica com Iara."""
+        periodos = varal_periodos()
+        if not periodos:
+            return None
+        nomes = {"manha": _("manhã · a cortina"), "tarde": _("tarde · a sombra"), "noite": _("noite · o reflexo dela no vidro fechado")}
+        if len(periodos) == len(VARAL_PERIODOS):
+            periodo_texto = _("Na linha: {a}; {b}; {c}.").format(a=__(nomes["manha"]), b=__(nomes["tarde"]), c=__(nomes["noite"]))
+        else:
+            periodo_texto = _("Na linha: {a}. As outras duas janelas ficam protegidas com Iara.").format(a=__(nomes["tarde"]))
+        return {"titulo": _("Janela de Iara · três horários"),
+                "origem": _("Fotografias de Iara no varal do abrigo"),
+                "cartoes": [(_("Autoria"), _("Fotografias de Iara. Cada impressão continua sendo dela; Dora cuida da montagem e da identificação.")),
+                            (_("Períodos"), periodo_texto),
+                            (_("Como olhar"), _("A mesma janela em horários diferentes: o que muda de uma foto para a outra é a luz, não o lugar."))],
+                "imagem": tuple(varal_foto_caminho(p) for p in periodos)}
 
 image polo_pauta = polo_pauta_material()
 image saude_entrevista = saude_entrevista_material()

@@ -1,0 +1,55 @@
+{
+  "determinism": {
+    "equal": true,
+    "outputs": [
+      {
+        "Path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\catalogo\\integral-data.js",
+        "Hash": "F4CB38A6505F148F07DB6CB7B4E8AC74E7026DDEA70531300943A7BECA14C90F"
+      },
+      {
+        "Path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\catalogo\\localidades-data.js",
+        "Hash": "A30AF889E5080FCE0011FCBAC88AAB021C3B2026FFA01E7FA4A2C73AC173CAC4"
+      },
+      {
+        "Path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\catalogo-final-elenco-copa-2026-11-13\\matriz-uso.json",
+        "Hash": "3343EC7EB2C1FAECCCB3F6357FA448D2C1FFCAEE7305C3619FBD0E7103B2D417"
+      },
+      {
+        "Path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\catalogo-final-elenco-copa-2026-11-13\\matriz-uso.md",
+        "Hash": "0D2E02D27953232B584B7E3DDD8F508EFACD7D92D6CF091CF176F6C66C9D3C99"
+      }
+    ]
+  },
+  "tests": {
+    "catalog_occurrences_and_full": 38,
+    "status": "passed"
+  },
+  "links": 2925,
+  "assets": 856,
+  "historical_moves": 83,
+  "new_verified_assets": 62,
+  "browser": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "pages": [
+      "integral.html",
+      "sidequests.html",
+      "navegacao.html"
+    ],
+    "horizontal_overflow": false,
+    "keyboard": "Enter opens; close focused; Escape returns focus to card",
+    "captures": "capturas-documentais.json"
+  },
+  "limitations": [
+    "Not full campaign",
+    "No SDK run in documentary task",
+    "No audio audition",
+    "X evidence retained by integrators"
+  ]
+}

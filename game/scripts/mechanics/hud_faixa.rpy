@@ -29,6 +29,7 @@ define HUD_TEMPO = 1.0
 
 # Cores dos símbolos dos favores (mesma paleta dos SVGs em gui/favores/).
 define HUD_FAVOR_CORES = {
+    "copa_aterro": "#9A5038",
     "mostra": "#2e6b73", "prova": "#3a5a8c", "concurso_joice": "#c8624d", "feira": "#244d53",
     "jantar": "#713c45", "cineclube": "#34345e", "varal_chuva": "#a8743c", "campus_avesso": "#8a5a2b",
     "foto_joice": "#4f7fa0", "portfolio": "#64418a", "catalogo": "#954a32", "academia": "#356747",

@@ -1,0 +1,56 @@
+{
+  "id": "guto",
+  "variant": "explicando",
+  "prompt": "Use case identity-preserve. ONE FULL BODY sprite on 1024x1536 portrait canvas with genuine transparent alpha. Guto, young adult Black man medium dark brown skin, short black twists, short neat beard and mustache, single silver hoop earring, exact approved face. Outfit: mustard yellow short-sleeve T-shirt with thin dark horizontal stripes, charcoal straight chinos, brown canvas sneakers with cream soles. Gesture: both arms bent with open palms spread apart explaining his assumption, mouth speaking. First full-body reference if present locks body height/position/head size; portrait locks face, CG locks identity and base clothing, final full-body canon is STYLE/PROPORTION ONLY not identity. Clean drawn contours and simple broad cel shadows matching canon, minimal texture, NO photoreal shading, normal adult about7head proportions not big head or long legs. Full head to both complete shoes visible; body axis x512, hair top y65 and shoe soles y1460 with clear margin. Keep same leg stance/height as own neutral, change arms and expression meaningfully. Preserve exact base clothes. No scene, floor shadow, furniture, lettering, props, other people. Transparent background, never opaque background or checkerboard. Render only one character.",
+  "refs": [
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_guto/neutral.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/favor_guto/portrait.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/cgs/favor_jantar.png",
+    "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/game/images/characters/developer_ai/positive.png"
+  ],
+  "source": "C:/Users/Felipe/.codex/generated_images/01a1cfcd-0999-7a01-9e50-82c38e740767/exec-3058e69b-0140-41af-98bc-515f6c7c933c.png",
+  "size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "alpha_bbox": [
+    43,
+    12,
+    1004,
+    1521
+  ],
+  "sha256": "d52d8ed69d0baeb21dcee4c9bf506a6fd3ae0ca3ed4974e4e2f39a1a777b29c7",
+  "path": "game/images/characters/favor_guto/explicando.png",
+  "archive": "X:/dev-tmp/requirements-whisper/corpos-favores-13nov/lote-a/guto-explicando-exec-3058e69b-0140-41af-98bc-515f6c7c933c.png",
+  "visual_qa": "inspected; face/clothing/full feet/anatomy accepted; SDK pending",
+  "alpha_qa": {
+    "transparent_pixels": 1146116,
+    "pixels_alpha_1_to_8": 14333,
+    "pixels_alpha_240_to_255": 402575,
+    "bbox_alpha_128": [
+      123,
+      14,
+      802,
+      1518
+    ],
+    "footline_y_last_solid": 1517,
+    "axis_x_bbox": 462.5,
+    "canvas_center_x": 512,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "outfit": "base",
+  "gesture": "explicando",
+  "consumer_stage": "preparar",
+  "consumer_script": "game/story/favores/05_jantar.rpy",
+  "consumer_status": "contract only; integration and SDK owned by ctx_5f219fcc57c2",
+  "prompt_sha256": "081b012acb879f24b9357a21b05aafa3673674741bac4f7ff872318986344d80"
+}

@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:171"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:175"
   },
   {
     "character": null,
@@ -114,7 +114,7 @@
     "sfx": "object_place",
     "volume": 0.28,
     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
-    "source": "game/story/joice.rpy:128"
+    "source": "game/story/joice.rpy:137"
   },
   {
     "character": null,
@@ -123,7 +123,7 @@
     "sfx": "water_drink",
     "volume": 0.3,
     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
-    "source": "game/story/joice.rpy:148"
+    "source": "game/story/joice.rpy:176"
   },
   {
     "character": null,
@@ -132,7 +132,7 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:76"
+    "source": "game/story/favores/01_mostra.rpy:78"
   },
   {
     "character": null,
@@ -141,7 +141,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
-    "source": "game/story/favores/04_feira.rpy:5"
+    "source": "game/story/favores/04_feira.rpy:13"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:70"
+    "source": "game/story/favores/04_feira.rpy:88"
   },
   {
     "character": null,
@@ -159,7 +159,7 @@
     "sfx": "plate_place",
     "volume": 0.32,
     "reason": "Coloca pratos mantendo a passagem livre no ramo de pôr a mesa.",
-    "source": "game/story/favores/05_jantar.rpy:44"
+    "source": "game/story/favores/05_jantar.rpy:74"
   },
   {
     "character": null,
@@ -168,7 +168,7 @@
     "sfx": "cutlery",
     "volume": 0.32,
     "reason": "O texto diz que só se ouvem os talheres; nenhum som de preparo passado.",
-    "source": "game/story/favores/05_jantar.rpy:48"
+    "source": "game/story/favores/05_jantar.rpy:80"
   },
   {
     "character": null,
@@ -177,7 +177,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
-    "source": "game/story/favores/07_varal.rpy:5"
+    "source": "game/story/favores/07_varal.rpy:13"
   },
   {
     "character": null,
@@ -204,7 +204,7 @@
     "sfx": "paper_handle",
     "volume": 0.28,
     "reason": "Dobra física atual da folha na oficina; não sonorizar impressão torta contada no passado.",
-    "source": "game/story/favores/10_portfolio.rpy:77"
+    "source": "game/story/favores/10_portfolio.rpy:79"
   },
   {
     "character": null,
@@ -222,7 +222,7 @@
     "sfx": "tape_peel",
     "volume": 0.28,
     "reason": "Retira fita do cartão vazio para reaproveitar como rascunho.",
-    "source": "game/story/favores/13_voluntariado.rpy:22"
+    "source": "game/story/favores/13_voluntariado.rpy:23"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:88"
+    "source": "game/story/favores/13_voluntariado.rpy:90"
   },
   {
     "character": null,
@@ -240,7 +240,7 @@
     "sfx": "chair_slide",
     "volume": 0.3,
     "reason": "Bento move a cadeira para abrir espaço; cão não late no texto.",
-    "source": "game/story/favores/14_animais.rpy:34"
+    "source": "game/story/favores/14_animais.rpy:35"
   },
   {
     "character": null,
@@ -249,6 +249,6 @@
     "sfx": "paws",
     "volume": 0.3,
     "reason": "Passos atuais de Pingo até a porta; não inventar latido nem passeio concluído antes da escolha.",
-    "source": "game/story/favores/14_animais.rpy:91"
+    "source": "game/story/favores/14_animais.rpy:93"
   }
 ]

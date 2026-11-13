@@ -49,7 +49,7 @@ testsuite avatares_favores:
                 "lia": ("jantar", "favor_republica_cozinha", "Como assim sete?"),
                 "guto": ("jantar", "favor_republica_cozinha", "Pequena com sete pessoas."),
                 "nair": ("feira", "favor_praca", "Pode olhar. Só o rádio"),
-                "ademar": ("cineclube", "favor_cine_sala", "Tiraram a placa"),
+                "ademar": ("cineclube", "favor_cine_sala", "Conferi o programa antes de sair."),
                 "nina": ("concurso_joice", "favor_mercado_atelie", "Posso sentar antes"),
             }
             historia, rw_pv_poi, av_fala = dados[cid]
@@ -64,10 +64,10 @@ testsuite avatares_favores:
         advance until eval renpy.get_say_image_tag() == "favor_" + cid
         assert eval renpy.get_say_image_tag() == "favor_" + cid
         assert eval av_fala in _last_say_what
-        assert eval retrato_remoto_na_fala() == "images/characters/favor_" + cid + "/portrait.png"
-        assert eval not renpy.showing("favor_" + cid)
-        assert eval renpy.get_screen("say").scope["inicio_texto"] == 340
-        screenshot rw_insp.cap("avatar_" + cid, maior)
+        assert eval retrato_remoto_na_fala() is None
+        assert eval renpy.showing("favor_" + cid)
+        assert eval renpy.get_screen("say").scope["inicio_texto"] == 180
+        screenshot rw_insp.cap("corpo_fala_" + cid, maior)
 
     testcase save_load_rollback_e_saida:
         $ rw_pv_label, rw_pv_poi = "favor_historia_varal_chuva", "favor_aterro"
@@ -75,14 +75,14 @@ testsuite avatares_favores:
         advance until "Veio ver a mostra?"
         run FileSave("dora", page="avatares", confirm=False)
         advance until "E o meu trabalho"
-        assert eval retrato_remoto_na_fala().endswith("favor_iara/portrait.png")
+        assert eval renpy.showing("favor_iara") and retrato_remoto_na_fala() is None
         run FileLoad("dora", page="avatares", confirm=False)
         pause until screen "say"
-        assert eval retrato_remoto_na_fala().endswith("favor_dora/portrait.png")
+        assert eval renpy.showing("favor_dora") and retrato_remoto_na_fala() is None
         advance until "E o meu trabalho"
         run Rollback()
         pause until screen "say"
-        assert eval retrato_remoto_na_fala().endswith("favor_dora/portrait.png")
+        assert eval renpy.showing("favor_dora") and retrato_remoto_na_fala() is None
         advance until screen "choice"
         click "Recusar este favor"
         advance until "Fim da cena de teste."

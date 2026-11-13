@@ -39,6 +39,7 @@ CHARACTER_NOTES = {
 # Caminhos montados no runtime a partir de um dicionário declarado. O padrão
 # precisa aparecer literalmente na fonte; se o runtime mudar, nada é incluído.
 CHECKOUT_DECLARACOES = (
+    ("COPA_POSES", "images/characters/%s/%s.png", "game/data/campeonato.rpy"),
     ("CGS", "images/cgs/%s.png", "game/data/cgs.rpy"),
     ("JOICE_LOOKS_NOVOS", "images/evolucao/figurinos/joice_%s_%s.png", "game/data/joice.rpy"),
 )
@@ -415,6 +416,9 @@ def favor_info(character, pessoa, names, scenes):
     if pessoa:
         character["spriteDecision"] = "sprite produzido"
         character["description"] = where + "Tem sprite no jogo, mostrado na história do favor e no balão do mapa."
+    elif any(not p.endswith("/portrait.png") for p in character["assetIds"]):
+        character["spriteDecision"] = "corpo local e retrato condicionado"
+        character["description"] = where + "Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG."
     else:
         character["spriteDecision"] = "fala sem sprite"
         character["description"] = where + "Fala sem aparecer: FAVORES_PESSOAS só lista as pessoas com sprite produzido."
@@ -655,7 +659,7 @@ def build_data(repo):
                 if asset["path"].startswith(folder) and asset["id"] not in character["assetIds"]:
                     character["assetIds"].append(asset["id"])
                     asset["characterIds"].append(ident)
-        if character["source"]["path"] == "game/data/favores_historias.rpy":
+        if character["source"]["path"] in ("game/data/favores_historias.rpy", "game/data/campeonato.rpy"):
             favor_info(character, pessoa, names, scenes)
         character["assetIds"].sort()
         character["outfitAssetIds"] = [a for a in character["assetIds"] if is_additional_outfit(a)]
