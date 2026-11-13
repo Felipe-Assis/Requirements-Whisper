@@ -1,7 +1,7 @@
 # Mainquests visuais, progresso e ocorrências — 13/11/2026
 
 ## Coordenação
-- Em andamento (única etapa coordenadora): reconciliação documental pós-commit 2d30817, verificações do catálogo e entrega ao coordenador para commit documental.
+- Concluído: integração em `2d30817`, proposta documental em `6013fd5` e catálogo reconciliado em `96b3cd1`, todos na main local.
 
 > Integração consolidada em `2d30817`. Pendências de arte, runtime e SDK nas seções abaixo são registros históricos de cada janela; não reabrem entregas concluídas. O catálogo atual verifica cada evidência por hash e não transfere checks antigos para fontes alteradas.
 

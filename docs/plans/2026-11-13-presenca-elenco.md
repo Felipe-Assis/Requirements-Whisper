@@ -1,6 +1,6 @@
 # Presença do elenco — 13/11/2026
 
-> Supersessão em 13/11: a integração foi consolidada na main em `2d30817`. Pendências de integração/retratos e bloqueios de regeneração abaixo descrevem as respectivas janelas históricas. Os sete retratos estão integrados e testados no alcance do [QA de avatares](../arte/avatares-integracao-2026-11-13/qa.md); não são sprites fullbody. A única coordenação atual está no plano mainquests, para o commit documental.
+> Supersessão em 13/11: a integração foi consolidada na main em `2d30817`. Pendências de integração/retratos e bloqueios de regeneração abaixo descrevem as respectivas janelas históricas. Os sete retratos estão integrados e testados no alcance do [QA de avatares](../arte/avatares-integracao-2026-11-13/qa.md); não são sprites fullbody. Fechamento documental concluído na main local em `96b3cd1`.
 
 ## Acompanhamento
 
