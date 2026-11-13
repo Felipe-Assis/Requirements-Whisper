@@ -1,7 +1,9 @@
 # Mainquests visuais, progresso e ocorrências — 13/11/2026
 
 ## Coordenação
-- Em andamento (única etapa coordenadora): reconciliar contratos de arte/artefatos, integração com flags reais, catálogo com evidências e verificação antes da consolidação pelo coordenador.
+- Em andamento (única etapa coordenadora): reconciliação documental pós-commit 2d30817, verificações do catálogo e entrega ao coordenador para commit documental.
+
+> Integração consolidada em `2d30817`. Pendências de arte, runtime e SDK nas seções abaixo são registros históricos de cada janela; não reabrem entregas concluídas. O catálogo atual verifica cada evidência por hash e não transfere checks antigos para fontes alteradas.
 
 ## Entregas e ordem
 1. Primeira auditoria entregue (campos não resolvidos explícitos): preservar estado autoral/áudio e enumerar ocorrências por arquivo, alias, label/cena, rota, semana, horário e condição; explicitar campos não resolvidos.

@@ -3183,6 +3183,482 @@
           }
         ]
       }
+    ],
+    "game/images/characters/favor_dora/portrait.png": [
+      {
+        "asset_sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+        "source": "game/story/favores/07_varal.rpy",
+        "line": 6,
+        "scene": "label favor_historia_varal_chuva(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar; fala real: favor_dora \"Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje.\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_dora.png",
+            "sha256": "53690e72abe91268832375099a70f7b7228cf588020494dff2a68f4f042461a0"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_dora_maior.png",
+            "sha256": "8f6cfe638e87435881b33496d515902e5b199203e40733be869b15a37fa4c826"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_iara/portrait.png": [
+      {
+        "asset_sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+        "source": "game/story/favores/07_varal.rpy",
+        "line": 7,
+        "scene": "label favor_historia_varal_chuva(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar; fala real: favor_iara \"E o meu trabalho é a parte comprida.\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_iara.png",
+            "sha256": "aaec67ca4ddba3c043a8bc2e8073697ee7d7a7cc7072942d0161977f0dd991e9"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_iara_maior.png",
+            "sha256": "f27090abe4a80bb96421ee0418f462690de4391091ef18fe163040f6c9ed618a"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_lia/portrait.png": [
+      {
+        "asset_sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+        "source": "game/story/favores/05_jantar.rpy",
+        "line": 7,
+        "scene": "label favor_historia_jantar(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar; fala real: favor_lia \"Como assim sete?\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_lia.png",
+            "sha256": "1561eca8899d0505c3e5d285767a586bf45f3f59c4d624ce38c9d3dcfb41ba8f"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_lia_maior.png",
+            "sha256": "514e82741b9696c2c11e6478fe58e692d293c03bb1764bd2a4db63685e67c6c1"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_guto/portrait.png": [
+      {
+        "asset_sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+        "source": "game/story/favores/05_jantar.rpy",
+        "line": 6,
+        "scene": "label favor_historia_jantar(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar; fala real: favor_guto \"Pequena com sete pessoas.\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_guto.png",
+            "sha256": "3553dfe208d472d3e8366e5a1190f305cdaba0635766c1b4ff31846d006e815b"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_guto_maior.png",
+            "sha256": "75f32883532a20c892a84abb931ff5b3d289212b4cbae7913ffcef46becceb5e"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_nair/portrait.png": [
+      {
+        "asset_sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+        "source": "game/story/favores/04_feira.rpy",
+        "line": 6,
+        "scene": "label favor_historia_feira(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar; fala real: favor_nair \"Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação.\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nair.png",
+            "sha256": "dbb02f1a2872cbc2ca2165c10f4a7fb6542b6b47bcc0a72345e692c559bef361"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nair_maior.png",
+            "sha256": "50b6c890730a981c701edc3ac66367297ea68490c271afda1c7b92e481a9d9a2"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_ademar/portrait.png": [
+      {
+        "asset_sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+        "source": "game/story/favores/06_cineclube.rpy",
+        "line": 52,
+        "scene": "label favor_historia_cineclube(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Evento/roda; fala real: favor_ademar \"Tiraram a placa para pintar o muro. Fiquei segurando. Um moço perguntou se eu era o endereço.\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_ademar.png",
+            "sha256": "75f1b1967caa51efe0616b26eed1aeb1a19bf7f340dcdf3b2c9d155411161aa1"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_ademar_maior.png",
+            "sha256": "6997c8b25de1c264ab918a350e60551799216b99753c1732a5d05df3f3bf72ea"
+          }
+        ]
+      }
+    ],
+    "game/images/characters/favor_nina/portrait.png": [
+      {
+        "asset_sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+        "source": "game/story/favores/03_concurso_joice.rpy",
+        "line": 30,
+        "scene": "label favor_historia_concurso_joice_cena(etapa=\"preparar\")",
+        "route": "Saúde (fixture dirigida; não campanha)",
+        "week": "5 na fixture; acesso real depende da etapa do favor",
+        "time": "16:00 na fixture, texto normal e ampliado",
+        "condition": "Preparar após aceitar; fala real: favor_nina \"Posso sentar antes de vocês me olharem com cara de pesquisa?\"",
+        "sources": [
+          {
+            "path": "game/data/favores_historias.rpy",
+            "sha256": "29a8e32544fb407f036b397f583221a36a766ad4a493186e55418d3f2fec75c0"
+          },
+          {
+            "path": "game/ui/styles/sprite_transforms.rpy",
+            "sha256": "08b4dc575123cb0579e2132370bcdd4241a91599bd1909be429c9fcb5df53991"
+          },
+          {
+            "path": "game/tests/avatares_favores.rpy",
+            "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+          },
+          {
+            "path": "tools/test_avatares_favores.py",
+            "sha256": "29656956910df32a863a0e75c95b2fd9dc783c3c0a4b3714f93e497d885e6ff3"
+          },
+          {
+            "path": "game/story/favores/03_concurso_joice.rpy",
+            "sha256": "0e68f2119f0e9953de8d6d653284b818bfea5911744d2516a6a65c84590293d6"
+          },
+          {
+            "path": "game/story/favores/04_feira.rpy",
+            "sha256": "9767c96437379cf9a69a6e38e58b545d2f4facc2f5957e325647e9efccf98715"
+          },
+          {
+            "path": "game/story/favores/05_jantar.rpy",
+            "sha256": "79dfcdb41e161dd8115f9d1f4bb898de20a3a3e77aef4f1681c7d81966bbdcb2"
+          },
+          {
+            "path": "game/story/favores/06_cineclube.rpy",
+            "sha256": "577dcb616ff8aa44b0402c7778066b6f8feca6d44eee2fb8daa988dcd62f57b5"
+          },
+          {
+            "path": "game/story/favores/07_varal.rpy",
+            "sha256": "647e69cb31ffd3ecc017540b6588309b04bbff53354b5fd0daf5b452e58fced7"
+          },
+          {
+            "path": "game/screens.rpy",
+            "sha256": "a4bfcc3a1afff1e93e883cc4accef4e5e96a76fc72fba3c4def3fc7df4c3d3ff"
+          }
+        ],
+        "test": {
+          "path": "game/tests/avatares_favores.rpy",
+          "sha256": "35e6032a122ec8670fc7915f5760a0ab8655d9191aea6e3b6008fb7e6998dbe9"
+        },
+        "captures": [
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nina.png",
+            "sha256": "30ad86a667b125a74f0ae5e0990ef6afe98bf85e2f19ed451394b6d6a47e4030"
+          },
+          {
+            "path": "docs/arte/avatares-integracao-2026-11-13/evidencias/avatar_nina_maior.png",
+            "sha256": "2f9531a700b6a3e68956759833341b32815bb2fe5feffb7d7a5f8745badc06ee"
+          }
+        ]
+      }
     ]
   },
   "occupancy": {

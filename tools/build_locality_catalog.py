@@ -30,6 +30,18 @@ FAMILY_PLACES = {
 }
 
 
+def avatar_dialogue_refs(person, source_lines):
+    helper = "game/ui/styles/sprite_transforms.rpy"
+    if not any(s == helper and ('"' + person + '"') in line for s, _, line, _ in source_lines):
+        return []
+    if not any(s == "game/data/favores_historias.rpy" and
+               ('image="' + person + '"') in line for s, _, line, _ in source_lines):
+        return []
+    speech = re.compile(r'^\s*' + re.escape(person) + r'\s+"')
+    return [{"path": s, "line": n, "scope": scope, "text": line.strip(), "declaration": False}
+            for s, n, line, scope in source_lines if s.startswith("game/story/") and speech.match(line)]
+
+
 def main():
     raw = (ROOT / "docs/catalogo/integral-data.js").read_text(encoding="utf-8")
     atlas = json.loads(raw.split("=", 1)[1].strip().rstrip(";"))
@@ -77,6 +89,20 @@ def main():
             if any("bg " + str(poi.get(k, "")) in aliases for k in ("bg", "bg_noite")):
                 lids.append(poi["lugar"])
         dynamic = []
+        avatars = {"favor_dora": ("Dora", "aterro"), "favor_iara": ("Iara", "aterro"),
+                   "favor_lia": ("Lia", "republica"), "favor_guto": ("Guto", "republica"),
+                   "favor_nair": ("Dona Nair", "praca_campus"), "favor_ademar": ("Seu Ademar", "cineclube"),
+                   "favor_nina": ("Nina", "mercado")}
+        avatar = avatars.get(file.parent.name) if file.name == "portrait.png" and "/characters/" in path else None
+        if avatar:
+            speech_refs = avatar_dialogue_refs(file.parent.name, source_lines)
+            refs += speech_refs
+            family = "Retrato de " + avatar[0]
+            lids = [avatar[1]]
+            if speech_refs:
+                dynamic.append({"source": "game/ui/styles/sprite_transforms.rpy",
+                                "selector": "retrato_remoto_na_fala → " + file.parent.name,
+                                "reach": "Avatar dentro da moldura somente durante a fala nomeada deste Character; não é sprite fullbody. Narração, outro falante e CG ativa não exibem o avatar; horário e acesso pertencem à etapa do favor."})
         for poi in atlas["maps"]["pois"]:
             if any(poi.get(k) and "bg " + str(poi[k]) in aliases for k in ("bg", "bg_noite")):
                 dynamic.append({"source": "game/logic/intermissao.rpy", "selector": "im_poi_bg(" + poi["id"] + ")", "reach": "im_pois → im_visitar/im_executar → im_mostrar_local; POI " + poi["id"] + " em " + poi["lugar"] + "; disponibilidade/horário definidos pela agenda e estado, não acesso irrestrito"})
@@ -162,6 +188,7 @@ def main():
         if not path.startswith("game/images/"): kind = "interface"
         if "transicao_" in file.stem: kind = "transição"
         if family.startswith("Fachada "): kind = "fachada"
+        if avatar: kind = "personagem"
         if not lids:
             for ref in refs:
                 for poi in atlas["maps"]["pois"]:

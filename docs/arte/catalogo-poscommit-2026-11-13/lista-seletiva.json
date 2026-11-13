@@ -1,0 +1,129 @@
+{
+  "scope": "Documentacao e catalogo somente; sem runtime/arte/audio e sem commit do worker",
+  "integration_commit": "2d30817",
+  "observed_head": "6013fd50671f4b8a9cc323b83d3798bef4be5c1d",
+  "files": [
+    {
+      "path": "docs/arte/avatares-integracao-2026-11-13/qa.md",
+      "sha256": "47219953d62a0985bd908f7be8ab8a4eab275b2df062ff9471a29096c36a516c",
+      "bytes": 4447
+    },
+    {
+      "path": "docs/arte/catalogo-poscommit-2026-11-13/desktop.webp",
+      "sha256": "0b8b18caae19f6d86da0e769440670198f6be59e634ba11f07e43431a06f7663",
+      "bytes": 263224
+    },
+    {
+      "path": "docs/arte/catalogo-poscommit-2026-11-13/mobile.webp",
+      "sha256": "a7e2a89f25adf54bb5a827f3749e54a1570fe0e638284423b6b2b8a2dcd79217",
+      "bytes": 96984
+    },
+    {
+      "path": "docs/arte/catalogo-poscommit-2026-11-13/qa.md",
+      "sha256": "100d2ad8bfc4643de6c4ecaaae13049007262ca4c212a689899177a43b27fcd3",
+      "bytes": 4354
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/fechamento.md",
+      "sha256": "f21d5aaed534709fc8aa35c178ae3995b9938a806acd9c89feb424acf213a6ab",
+      "bytes": 7519
+    },
+    {
+      "path": "docs/arte/localidades-final-2026-11-12/matriz-uso.md",
+      "sha256": "c10dfaa512618c47a7a6e88d74344d643991cf655e960c302ad9f770c1c155cd",
+      "bytes": 131536
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.json",
+      "sha256": "8d4ee392fdc6b85cd05a0ad263fc4bbacbf9191a1452ef940cac4c0dddbe0ce2",
+      "bytes": 6392447
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/matriz-uso.md",
+      "sha256": "688848f117c8ddd3948b6d300fcaad16e756d9d0c08d1bd82ff96562a0e3a08c",
+      "bytes": 136234
+    },
+    {
+      "path": "docs/arte/mainquests-progresso-2026-11-13/ocorrencias-evidencias.json",
+      "sha256": "f1bf19d3f97aa039668084d84df377bf6fb445429de395f80f0aff510b21952e",
+      "bytes": 175471
+    },
+    {
+      "path": "docs/catalogo/integral-data.js",
+      "sha256": "df2475086658ab814a4a8e8f2ba36695a21d8799c39051da3ead6acebf9d0512",
+      "bytes": 2825492
+    },
+    {
+      "path": "docs/catalogo/integral.html",
+      "sha256": "54d612812bab79e89f07ba5a4ea9b0bad8430809cf1288588264cb0161d87d3f",
+      "bytes": 4968
+    },
+    {
+      "path": "docs/catalogo/localidades-data.js",
+      "sha256": "0f967b7435513d5627cc1fb5adb42dcd597f739626d0e8cce32fc6b71c901e20",
+      "bytes": 4576171
+    },
+    {
+      "path": "docs/catalogo/localidades.js",
+      "sha256": "19a1fc890b153b3850e4461e25423839468d4f128e54dce6ef2a71093fe89fd0",
+      "bytes": 7487
+    },
+    {
+      "path": "docs/catalogo/sidequests.html",
+      "sha256": "2a7be55f1c74d09b480e75f5c2232c91c03f3d3d9712b6ae632144aefde9c210",
+      "bytes": 113894
+    },
+    {
+      "path": "docs/plans/2026-11-13-mainquests-progresso.md",
+      "sha256": "377279c67633d000d0b65b3de2c735539588c356841dbf813f8744701fc40d40",
+      "bytes": 7474
+    },
+    {
+      "path": "docs/plans/2026-11-13-presenca-elenco.md",
+      "sha256": "ab77d58b4128a7cc1854627cefc4eec18e2bfcc223db9e40fc633356e1476e10",
+      "bytes": 8667
+    },
+    {
+      "path": "tools/build_locality_catalog.py",
+      "sha256": "ab4a18c0667ec84595fff6e13bb821247ab40b2e3767ff1cab1d4d0b1721cc76",
+      "bytes": 20896
+    },
+    {
+      "path": "tools/catalog_occurrences.py",
+      "sha256": "1cbd87a3ea3888a579c52680dc8893d0d94eebf44d38da7d4d9a0d79a34b6ce2",
+      "bytes": 5241
+    },
+    {
+      "path": "tools/test_catalog_occurrences.py",
+      "sha256": "7858c800ebb70cfdda3f8bd37e91b79911dccfb51fffc4c27f1bf120ebe0c42f",
+      "bytes": 3431
+    }
+  ],
+  "count": 19,
+  "self": "docs/arte/catalogo-poscommit-2026-11-13/lista-seletiva.json (adicionar tambem; hash externo no worker_done)",
+  "verification": {
+    "assets": 792,
+    "html_links": 2875,
+    "archive_moves": 83,
+    "occurrence_tests": 6,
+    "static_speech_avatar_refs": 69,
+    "avatar_current_proofs": 7,
+    "current_asset_proofs": 23,
+    "superseded_occurrences": 47,
+    "desktop": [
+      1440,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "sdk_run": false
+  },
+  "preserved": [
+    "autorais preexistentes",
+    "docs/catalogo/amostras-audio/previa_transicoes.ogg",
+    "game/",
+    "manifestos de evidencias anteriores"
+  ]
+}

@@ -1,5 +1,7 @@
 # Matriz de uso por localidade
 
+> Registro histórico de 12/11, preservado sem substituir suas evidências. Consolidação posterior: `2d30817`; consulte a [matriz atual de 13/11](../mainquests-progresso-2026-11-13/matriz-uso.md), incluindo os sete retratos de fala. Pendências desta janela não são a fila atual.
+
 Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos assets narrativos. Alcance estático e dinâmico discriminados, não playtest de campanha. Associação indireta por arquivo de cena não significa presença simultânea.
 
 | Arquivo | Tipo / lugares | Aliases | Alcance | Pendência |

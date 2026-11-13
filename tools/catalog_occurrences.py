@@ -45,6 +45,7 @@ def enrich_occurrences(root, rows, sources):
             occurrences.append({
                 "status": "referencia_estatica", "source": ref["path"], "line": ref["line"],
                 "scene": ref["scope"] or "Escopo não resolvido",
+                "dialogue": ref.get("text") if ref.get("text", "").startswith("favor_") else None,
                 "route": field_condition(("chosen_job", "current_route", "rota"), "Não resolvida estaticamente"),
                 "week": field_condition(("semana",), "Não resolvida estaticamente"),
                 "time": field_condition(("game_hour", "game_minute", "time_period"), "Não resolvido estaticamente"),

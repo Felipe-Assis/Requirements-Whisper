@@ -1,10 +1,12 @@
 # Integração dos sete retratos
 
-- [em andamento] Integração e verificação dirigida no SDK; consolidação pelo coordenador.
+> Atualização documental pós-commit `2d30817`: integração e sete retratos consolidados; ocorrências e falas reais incorporadas ao catálogo. Os itens abaixo preservam o estado da janela SDK original. O manifesto original continua um snapshot dessa janela, inclusive do texto deste relatório antes desta nota. Coordenação atual: plano mainquests de 13/11.
+
+- [concluído em 2d30817] Integração, verificação dirigida e consolidação.
 - [concluído] Manifesto do artista e sete hashes RGBA 1254×1254 conferidos; inspeção visual conjunta.
 - [concluído] Identidades dos Characters e consulta de retrato ligados às falas existentes.
 - [concluído] Motor 16/79, regressão do seletor 32/146, 11 testes CPU, lint 04:53 limpo e manifesto de deltas.
-- [pendente] Atualizar ocorrências do integral após consolidação das fontes pelo coordenador.
+- [concluído nesta reconciliação documental] Ocorrências do integral com hashes, falas e evidências da versão consolidada.
 
 Manifesto recebido: `../avatares-favores-2026-11-13/avatares.json`, SHA256 `7220d24574e5a3f8b5e57e86a9ca4671f7ad26c7041c92ce65269c30941e9813`. Nenhuma imagem foi modificada. O helper usa a imagem inteira, sem recorte pelo alfa, dentro da coluna já aprovada da moldura de fala.
 

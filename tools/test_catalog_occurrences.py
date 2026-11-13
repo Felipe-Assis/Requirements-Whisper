@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from tools.catalog_occurrences import verified_evidence, enrich_occurrences
+from tools.build_locality_catalog import avatar_dialogue_refs
 
 
 class OccurrenceEvidenceTests(unittest.TestCase):
@@ -47,6 +48,16 @@ class OccurrenceEvidenceTests(unittest.TestCase):
         self.assertEqual(row["occurrence_status"], "referencia_estatica")
         self.assertEqual(row["occurrences"][0]["condition"], "if flag:")
         self.assertEqual(row["occurrences"][0]["evidence"], [])
+
+    def test_avatar_requires_hook_character_and_exact_speech(self):
+        lines = [("game/ui/styles/sprite_transforms.rpy", 1, 'if falante in ("favor_guto",):', "def retrato"),
+                 ("game/data/favores_historias.rpy", 2, 'define favor_guto = Character(NOME, image="favor_guto")', ""),
+                 ("game/story/favores/05_jantar.rpy", 6, '    favor_guto "Pequena com sete pessoas."', "label jantar"),
+                 ("game/story/favores/05_jantar.rpy", 7, '    npc_roommate "Outra pessoa."', "label jantar")]
+        refs = avatar_dialogue_refs("favor_guto", lines)
+        self.assertEqual([r["line"] for r in refs], [6])
+        self.assertFalse(avatar_dialogue_refs("favor_guto", lines[1:]))
+        self.assertFalse(avatar_dialogue_refs("favor_guto", lines[:1] + lines[2:]))
 
 
 if __name__ == "__main__":

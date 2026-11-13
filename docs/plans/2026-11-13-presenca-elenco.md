@@ -1,13 +1,15 @@
 # Presença do elenco — 13/11/2026
 
+> Supersessão em 13/11: a integração foi consolidada na main em `2d30817`. Pendências de integração/retratos e bloqueios de regeneração abaixo descrevem as respectivas janelas históricas. Os sete retratos estão integrados e testados no alcance do [QA de avatares](../arte/avatares-integracao-2026-11-13/qa.md); não são sprites fullbody. A única coordenação atual está no plano mainquests, para o commit documental.
+
 ## Acompanhamento
 
-- [em andamento] Coordenação: fechar desenho, integrar conversas e retratos entregues, verificar e entregar lista seletiva ao coordenador.
+- [concluído em 2d30817] Coordenação histórica: fechar desenho, integrar conversas e retratos entregues, verificar e entregar lista seletiva ao coordenador.
 - [concluído] Leitura das nove voltas para casa das semanas 1–3, nomes, contatos, amizade e registros de intermissão.
 - [concluído] Implementar seleção por cópia de estado e quatro pontos de conversa; dez testes CPU passaram, motor ainda pendente.
-- [pendente] Integrar retratos após contrato do artista e conferir falas existentes.
+- [concluído em 2d30817] Sete retratos integrados; falas existentes e moldura verificadas.
 - [concluído] Janela SDK: 42 casos / 187 asserções, dez testes CPU, lint 04:35 limpo; SDK liberado.
-- [pendente] Relatório e lista seletiva desta etapa, separados do fechamento anterior; commit pelo coordenador.
+- [concluído em 2d30817] Relatório, lista seletiva e commit da integração.
 - [concluído] Retrato remoto dentro da moldura: fala longa, fonte normal/ampliada, janela menor, save/load e isolamento de CG conferidos; SideImage e arte preservados.
 
 ## Evidência e alcance

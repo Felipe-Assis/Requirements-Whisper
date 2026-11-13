@@ -1,5 +1,7 @@
 # Localidades finais e continuidade de Joice — 12/11/2026
 
+> Registro histórico de 12/11, preservado sem substituir suas evidências. Consolidação posterior: `2d30817`; consulte a [matriz atual de 13/11](../mainquests-progresso-2026-11-13/matriz-uso.md), incluindo os sete retratos de fala. Pendências desta janela não são a fila atual.
+
 Runtime desta frente congelado às 19h36; SDK encerrado e liberado ao coordenador. Commit ainda pendente de consolidação. [Galeria atual por localidade](../../catalogo/integral.html), [matriz completa](matriz-uso.md), [QA e hashes](qa-final.json) e [arquivamento](arquivamento.json).
 
 ## Alcance e integração
