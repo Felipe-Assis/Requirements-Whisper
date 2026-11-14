@@ -45,16 +45,52 @@ O vínculo citado é base documentada, sujeito às prioridades do resolvedor. A 
 | Animais · Bento, Jujuba e Pingo | Salas de Pontes: `pontes`; `patio_animal` está no acervo; verificar se alcançável | Violão acústico, baixo suave e percussão orgânica | Conhecer animais e retorno; sem imitar latidos ou celebrar adoção inexistente | Alta |
 | Campeonato · Tomás, Danilo e Renato | Aterro/orla conforme fundo; conferir no runtime | Samba instrumental contemporâneo com percussão leve e metais discretos | Organização coletiva e comunicação; não simular partida nem transformar problema de agenda em desastre | Alta |
 
-## Primeiro lote experimental: quatro candidatas
+## Primeiro lote experimental: quatro frentes
 
-Produção futura, sujeita a revisão após a escuta do acervo atual. Produzir uma candidata por direção, não todas as propostas acima de uma vez:
+Produção futura, sujeita a revisão após a escuta do acervo atual. A revisão Fable abaixo atualiza as hipóteses das tabelas iniciais e prioriza reutilização e seleção por história:
 
-1. **Joice:** motivo de violino e violão, testado no concurso e no retrato; candidato a variante íntima apenas se a mesma peça não atender aos dois.
-2. **Feira:** samba instrumental de pequena formação, comparado à `feira` existente no passeio e retorno.
-3. **Nara:** violão de inspiração espanhola, testado no portfólio e comparado a `galeria`.
-4. **Sérgio:** eletrônica minimalista e sintética, testada no catálogo na mesma galeria para medir contraste com Nara.
+1. **Joice:** comparar cover do raw atual com um master novo; escolher um único master para concurso, passeio e retrato, inicialmente variando apenas ganho. Corda friccionada em registro médio e contida, em resposta ao violão; variante íntima só após demonstrar necessidade.
+2. **Feira:** samba/choro em 2/4 de pequena formação, cavaquinho líder e pandeiro suave. Usar ID novo e seleção pela história, preservando o salão do concurso de Joice que também usa `feira` hoje.
+3. **Nara × Sérgio:** comparar nylon com tremolo/arpejo descendente para Nara e duas alternativas para Sérgio: eletrônica minimalista ou kalimba/caixa de música com piano abafado. São candidatas a testar, sem associação biográfica presumida.
+4. **Sem geração:** experimentar `patio_animal` na história de Bento e seleção explícita por história para o Campeonato; verificar restauração do contexto ao sair antes de produzir novos temas.
 
 Se o acervo atual já resolver algum caso, reutilizar a faixa e substituir essa candidata por outra prioridade. Depois do piloto, decidir um segundo lote entre Helena, Bento e campeonato, conforme diferenças percebidas. Nenhuma das associações é definitiva antes da audição.
+
+## Segunda revisão: Fable 5.2, após Astra
+
+Parecer recebido pelo Orca com identidade `claude-fable-5-2` confirmada pela sessão. Foi leitura de documentação e código, sem escuta nem execução do jogo. O [parecer completo](../../design/audio-trilhas-parecer-fable-5.2.md) preserva fontes, achados e alternativas. Esta seção prevalece sobre as hipóteses artísticas das tabelas iniciais onde houver diferença; todas continuam sujeitas à audição.
+
+### Ajustes por história
+
+| História | Direção após revisão | Motivo da decisão |
+| --- | --- | --- |
+| Mostra | Piano/pizzicato com três frases e final aberto; experimentar pulso ternário | Distinguir de `estudo` sem contagem regressiva; segundo lote. |
+| Prova | Mesmo arquivo escolhido para Helena, com ganho menor fora do evento | Evitar geração redundante; conservar silêncio da prova. |
+| Concurso | Master de Joice no trecho próprio da história; avaliar ganho baixo ou ambiência no salão | O vínculo do salão hoje é `feira`; composição sem regra de seleção não corrige isso. |
+| Feira | Chave nova, 2/4 com cavaquinho e pandeiro contido | Não substituir globalmente `feira`, usada também no mercado. Excluir coro, apito e voz. |
+| Jantar | Experimentar valsa brasileira/seresta em 3/4, piano e violão de sete cordas | Separar do pulso binário da Feira, mantendo pausa dos talheres. |
+| Cineclube | Reavaliar a faixa atual antes de gerar; prioridade baixa | Respeitar distinção entre preparação, roda, projeção e conversa; não impor silêncio a toda conversa por generalização. |
+| Varal | Reutilizar `varal` inicialmente | Harmônicos de violão podem repetir o acervo existente; buscar lacuna pela escuta. |
+| Campus pelo avesso | Mesmo master de Joice, sem troca por foto | Tornar a identidade reconhecível fora do ateliê. |
+| Foto de Joice | Mesmo master em ganho menor; jardim conserva sua identidade independente | Sem romance obrigatório e sem mudança de humor por descarte ou privacidade. |
+| Portfólio | Nylon, tremolo e arpejo descendente, cor frígia leve como hipótese | Sem rasgueado, palmas, castanholas ou jaleo; conferir contraste no volume real. |
+| Catálogo | Comparar candidata sintética com alternativa de kalimba/caixa de música e piano abafado | A bancada de reparos de Sérgio também oferece um vínculo acústico possível; sintetizador já existe no acervo. |
+| Academia | Reutilizar `academia`, gerar só se a comparação revelar falta | A proposta anterior se aproxima do material disponível. |
+| Voluntariado | Reutilizar `pontes` inicialmente | Marimba/violão pode duplicar a textura atual; sem som institucional de felicidade constante. |
+| Animais | Testar primeiro `patio_animal` por história | Chave instalada sem ligação ao resolvedor no código revisado; salas compartilhadas com Voluntariado precisam de seleção própria. |
+| Campeonato | Samba-rock/partido-alto com baixo líder, guitarra limpa em contratempo e tamborim esparso, sem metais | Separar da Feira e evitar fanfarra; hoje o fundo pode levar a `varal` ou `orla_parque`. |
+
+### Identidade e reprodução do motivo
+
+Texto de prompt não garante repetição de uma melodia. Começar por um master único de Joice; testar o mesmo arquivo nas três histórias com ganhos diferentes. Se houver variantes, usar cover desse master com referência e hash preservados, seguindo o mecanismo já usado em `tools/audio/music_variants.py`; o cover também não garante fidelidade nota a nota. O contorno de três notas ascendentes com última sustentada é uma hipótese composicional para o brief, inspirada nos movimentos da peça, e só será adotado se resultar musicalmente adequado.
+
+Validar reconhecimento sem títulos entre ateliê, campus e orla, sem confundir com Nara/Varal nem depender de leitura romântica. Comparar no ganho de cena, com redução durante voz e ambiência. Usar três voltas completas para testar fadiga; experimentar 85–90 segundos de loop quando a duração real da atividade justificar. Registrar negativos específicos por gênero e conferir a ausência de vocalizações na audição.
+
+### Seleção por história
+
+O resolvedor atual não oferece uma tabela geral de favor para família musical. Planejar uma tabela pequena de ID/dono da história e, se necessário, etapa para faixa, preservando donos ao atravessar helpers. Não inferir história pelo último sprite ou pelo local: Helena e Joice compartilham `campus_sala` (binding `estudo`); Nara e Sérgio compartilham galeria; Aline e Bento compartilham Pontes; Copa pode compartilhar o abrigo do Varal.
+
+A precedência futura precisa ser testada explicitamente: silêncio deliberado e projeção; override manual conforme política ainda a decidir; atividade de foco; momento dirigido; tema da história; vínculo do fundo. Antes de fixá-la, comparar com as prioridades atuais de tensão/celebração para evitar regressões. Nenhuma dessas regras está implementada por este plano.
 
 ## Revisão de identidade e contraste
 
@@ -91,6 +127,18 @@ O item não altera energia, amizade ou resultado. Se os silêncios narrativos pr
 O código atual pede dois cuidados específicos: `inventory_screen.rpy` contém cinco tiles de 200 px numa única linha e um sexto não cabe no painel, portanto planejar quebra em linhas ou seção própria com teclado e texto maior; `rw_audio_tick` atualiza a música em mudança de contexto ou ao detectar faixa legada, então limpar o override exige invalidar e recalcular o contexto atual, sem restaurar cegamente uma faixa capturada antes de uma mudança de cena. Conferir também os salvamentos e restaurações musicais de `intermissao_fluxo.rpy` e `agenda_semanal.rpy` antes da integração.
 
 ### Etapas futuras do tocador
+
+A segunda revisão acrescentou estes casos ao contrato de implementação:
+
+- Comandos `play/stop music` legados e `im_tocar_musica`/`im_restaurar_musica` passam fora do resolvedor. A seleção manual precisa ser reconciliada com o canal real nas interações, inclusive sem mudança de cenário, respeitando silêncios. Não basta invalidar o contexto ao fechar o tocador.
+- Intermissão e agenda podem capturar a faixa manual em `im_musica_antes`/`agenda_musica`; depois de voltar ao automático não devem restaurar essa captura como autoridade. Recalcular pelo contexto válido.
+- Classificar quatro caminhos antes de implementar silêncio: resultado silencioso do resolvedor, cue de fim de dia, comandos literais `stop music` e entrada no menu principal. Nem todo `stop` literal é uma pausa narrativa; levantar os trechos e sua intenção.
+- A Mochila abre por `ShowMenu`: verificar no SDK se uma seleção salva nessa mesma visita permanece ao carregar. A validação deve cobrir o contexto de menu, sem pressupor que uma simples alteração de variável baste.
+- Proposta de volume: a escolha manual continua sob ganho contextual e redução durante voz, além do mixer do usuário. Confirmar essa experiência no protótipo.
+- Coleção da partida e coleção persistente entre rotas são alternativas distintas. O replay usa `full_restart`; apresentar ao autor a opção persistente, mantendo posse e override ativos por partida. Decidir também elegibilidade de menu, músicas transitórias legadas e desbloqueios em skip; não presumir que todas as chaves do manifesto sejam colecionáveis.
+- Uma seção de objetos próprios em `favores_mochila_secao` é alternativa ao sexto tile; avaliar recusa de presente, troca e envio ao quarto, pois o tocador precisa continuar acessível sem se tornar objeto trocável por acidente.
+
+Opções ainda abertas para o autor: aquisição por recompensa em encontro cedo com oportunidade posterior equivalente; rádio de Nair na semana 7 como gancho possível, não exclusivo; duração até desativação, fim do dia ou saída do lugar; silêncio suspender e retomar, ou outra política explícita. Fable recomenda fim do dia e preservação dos silêncios; Astra prefere player aberto como alternativa de menor risco, mas isso não atende sozinho ao override durante o jogo solicitado pelo autor. São recomendações em discussão, não decisões aprovadas. Não ampliar automaticamente suspensão para tensão/celebração sem esclarecer o alcance desejado do controle manual.
 
 - [ ] Definir aquisição, duração do override e comportamento nos silêncios; fazer uma revisão separada da experiência e dos conflitos com a direção narrativa.
 - [ ] Levantar locais onde a música efetivamente começa, incluindo menu e caminhos legados; determinar explicitamente quais compõem a coleção e como provar início, sem registrar uma mera intenção ou polling prematuro.
