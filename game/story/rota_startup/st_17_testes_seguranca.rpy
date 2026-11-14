@@ -269,6 +269,7 @@ label st_17_testes_seguranca:
 
     call screen contacts_screen
 
+    $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black
     with fade

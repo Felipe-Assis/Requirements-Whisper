@@ -1,0 +1,3314 @@
+{
+  "baseline": "8db3507; pure resolver against current installed music manifest",
+  "matrix_rows": 318,
+  "stories": 15,
+  "traces": [
+    {
+      "favor": "academia",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/academia.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.853,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "academia",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/academia.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "academia",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_historia_academia",
+            "preparar",
+            null,
+            "audio/local/music/academia.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/12_academia.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_academia_recepcao_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/academia.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.938,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "animais",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "animais",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "animais",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_animais",
+            "preparar",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/14_animais.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/patio_animal.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "campus_avesso",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.597,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "campus_avesso",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.64,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "campus_avesso",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_campus_avesso",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.4,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/08_campus_avesso.rpy",
+            19
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.597,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "catalogo",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.896,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "catalogo",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.896,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "catalogo",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_historia_catalogo",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/11_catalogo.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_balcao",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.896,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "cineclube",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.938,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "cineclube",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.17,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.024,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "cineclube",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_historia_cineclube",
+            "preparar",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/06_cineclube.rpy",
+            20
+          ]
+        },
+        {
+          "context": [
+            "bg favor_cine_foyer",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/cineclube.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.938,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "concurso_joice",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "concurso_joice",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "concurso_joice",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_historia_concurso_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/03_concurso_joice.rpy",
+            21
+          ]
+        },
+        {
+          "context": [
+            "bg favor_mercado_atelie",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.768,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "copa_aterro",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.92,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "copa_aterro",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.92,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "copa_aterro",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_historia_copa_aterro",
+            "combinar",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/16_campeonato.rpy",
+            30
+          ]
+        },
+        {
+          "context": [
+            "bg copa_aterro_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/orla_parque.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.877,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "feira",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/feira.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.682,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "feira",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/feira.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.682,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "feira",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_historia_feira",
+            "preparar",
+            null,
+            "audio/local/music/feira.ogg",
+            0.5,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/04_feira.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_praca_feira_ocupada",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/feira.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.682,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "foto_joice",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.768,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "foto_joice",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "foto_joice",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_historia_foto_joice",
+            "preparar",
+            null,
+            "audio/local/music/joice.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/09_foto_joice.rpy",
+            23
+          ]
+        },
+        {
+          "context": [
+            "bg favor_orla_tarde",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/joice.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "jantar",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/republica.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.834,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "jantar",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/republica.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.792,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "jantar",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_historia_jantar",
+            "preparar",
+            null,
+            "audio/local/music/republica.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/05_jantar.rpy",
+            22
+          ]
+        },
+        {
+          "context": [
+            "bg favor_republica_cozinha",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/republica.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.792,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "mostra",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "mostra",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.213,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "mostra",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_mostra",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/01_mostra.rpy",
+            8
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.81,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "portfolio",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.938,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "portfolio",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "portfolio",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_historia_portfolio",
+            "preparar",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/10_portfolio.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg favor_galeria_corredor",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/galeria.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.938,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "prova",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.64,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "prova",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.64,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "prova",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_historia_prova",
+            "preparar",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.35,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/02_prova.rpy",
+            5
+          ]
+        },
+        {
+          "context": [
+            "bg campus_sala_dia",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/estudo.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.64,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "varal_chuva",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/varal.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.109,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "varal_chuva",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.128,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/varal.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.152,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "varal_chuva",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_historia_varal_chuva",
+            "preparar",
+            null,
+            "audio/local/music/varal.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/07_varal.rpy",
+            13
+          ]
+        },
+        {
+          "context": [
+            "bg favor_aterro_abrigo",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/varal.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.109,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "voluntariado",
+      "route": "corporativo",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/casa.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.024,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "voluntariado",
+      "route": "saude",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.55,
+            true
+          ],
+          "position": 1.024,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "favor": "voluntariado",
+      "route": "startup",
+      "hour": 15,
+      "kind": "SDK scripted first-stage path, not artistic listening",
+      "rows": [
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/menu.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.085,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            false
+          ],
+          "position": null,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_historia_voluntariado",
+            "preparar",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.45,
+            true
+          ],
+          "position": 0.042,
+          "source": [
+            "game/story/favores/13_voluntariado.rpy",
+            6
+          ]
+        },
+        {
+          "context": [
+            "bg favor_pontes_sala_janela",
+            "favor_executar",
+            "filme_cidade_orbital",
+            null,
+            "audio/local/music/pontes.ogg",
+            0.55,
+            true
+          ],
+          "position": 0.981,
+          "source": [
+            "game/tests/audio_favores.rpy",
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Percursos SDK cobrem primeira etapa nas três rotas, não campanha inteira.",
+    "Matriz inclui etapas e noite por cálculo; não prova que cada combinação foi percorrida.",
+    "Posição positiva é início do decodificador, não escuta humana.",
+    "Aceite, recusa, cancelamento, continuidade e todas as escolhas têm coberturas distintas."
+  ],
+  "runtime_source_sha256": {
+    "game/logic/audio_local.rpy": "c09ee61e895a8891f112b21abf578b83cb9353059960f20ddd2596151b02571c",
+    "game/logic/music_player.rpy": "3db435664e98ab550656e5e42a15476d1afa6940a87dd7caf49c21cdda8da75e",
+    "game/scripts/mechanics/favores_interacao.rpy": "42bc6f66555f6606142cbfa0df8eb1105fb58fc2b684bd3eb99dd74ff57cba01",
+    "game/scripts/mechanics/inventory_screen.rpy": "aab69fd3e8a17be4e270f0ee73c30e934852315663fa25313be2d2fa2cb25810",
+    "game/scripts/mechanics/music_player.rpy": "8d7079a3253bd730218b0f5420c94cceebad62d8802dd68ed0b89c24c4a98cea",
+    "game/logic/state_time.rpy": "9329e6b7023dd813f88bf9d361617a176434d47a3b27260f0c412a0282236c1d",
+    "game/logic/intermissao.rpy": "277bda1050b8673176ac0ab6b03625af3f2845f9ebed75daf9ec7acd81a711ee"
+  },
+  "sdk_checks": [
+    {
+      "suite": "audio_favores_percursos",
+      "passed": true,
+      "summary": [
+        "[rpytest] Test cases :  2320 |    45 passed |     0 xfailed |     0 failed |     0 xpassed |  2275 skipped |     0 not run",
+        "[rpytest] Assertions :   225 |   225 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 124.995 s [02:04]",
+        "[rpytest] Status: PASSED "
+      ]
+    },
+    {
+      "suite": "music_player",
+      "passed": true,
+      "summary": [
+        "[rpytest] Test cases :  2320 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2310 skipped |     0 not run",
+        "[rpytest] Assertions :    33 |    33 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 10.398 s",
+        "[rpytest] Status: PASSED "
+      ]
+    },
+    {
+      "suite": "audio_direction",
+      "passed": true,
+      "summary": [
+        "[rpytest] Test cases :  2320 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2310 skipped |     0 not run",
+        "[rpytest] Assertions :    26 |    26 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 14.311 s",
+        "[rpytest] Status: PASSED "
+      ]
+    },
+    {
+      "suite": "audio_cenarios",
+      "passed": true,
+      "summary": [
+        "[rpytest] Test cases :  2320 |    19 passed |     0 xfailed |     0 failed |     0 xpassed |  2301 skipped |     0 not run",
+        "[rpytest] Assertions :    55 |    55 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 19.686 s",
+        "[rpytest] Status: PASSED "
+      ]
+    },
+    {
+      "suite": "audio_favor_piloto",
+      "passed": true,
+      "summary": [
+        "[rpytest] Test cases :  2352 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  2346 skipped |     0 not run",
+        "[rpytest] Assertions :    36 |    36 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 7.420 s",
+        "[rpytest] Status: PASSED "
+      ]
+    }
+  ]
+}

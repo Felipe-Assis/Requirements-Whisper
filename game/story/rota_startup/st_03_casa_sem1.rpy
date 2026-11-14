@@ -75,6 +75,7 @@ label st_03_casa_sem1:
     with dissolve
     $ advance_minutes(45)
 
+    $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black
     with fade

@@ -114,7 +114,7 @@ def run(args):
         from acestep.llm_inference import LLMHandler
         from acestep.inference import GenerationParams, GenerationConfig, generate_music
         from loguru import logger
-        log = Path("X:/dev-tmp/Requirements-Whisper/audio-producao/logs/music.log")
+        log = Path(getattr(args, 'log_path', None) or "X:/dev-tmp/Requirements-Whisper/audio-producao/logs/music.log")
         log.parent.mkdir(parents=True, exist_ok=True)
         logger.remove()
         logger.add(str(log), level="INFO")
@@ -268,5 +268,6 @@ if __name__ == "__main__":
     parser.add_argument('--plan', type=Path, default=REPO / 'docs/design/audio-producao-jobs.json')
     parser.add_argument("--characters")
     parser.add_argument("--limit", type=int)
+    parser.add_argument('--log-path', type=Path, help='Log exclusivo desta execução musical.')
     parser.add_argument("--voice-batch-size", type=int, choices=[1, 2, 4, 8], default=1)
     run(parser.parse_args())

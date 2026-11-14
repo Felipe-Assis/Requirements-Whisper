@@ -21,6 +21,7 @@ class DayTransitionTests(unittest.TestCase):
               'rw_audio_allowed': lambda: True,
               'rw_audio_ui': lambda *args: calls.append(('ui', args)),
               'rw_audio_music_stop': lambda **kwargs: calls.append(('music', kwargs)),
+              'rw_player_pause': lambda **kwargs: calls.append(('day_end', kwargs)),
               'rw_audio_log': lambda *args: calls.append(('log', args))}
         exec(compile(ast.Module(body=functions, type_ignores=[]), '<day transition>', 'exec'), ns)
         return ns, calls
@@ -29,7 +30,7 @@ class DayTransitionTests(unittest.TestCase):
         ns, calls = self.runtime()
         ns['rw_audio_scene_transition'](None, 'Você apaga a luz.', 'game/story/example.rpy')
         self.assertIn(('ui', ('day_end', 2)), calls)
-        self.assertIn(('music', {'fadeout': 1.}), calls)
+        self.assertIn(('day_end', {'end_day': True}), calls)
         self.assertIn(('stop', {'channel': 'rw_ambience', 'fadeout': 1.}), calls)
         self.assertIn(('stop', {'channel': 'rw_atmosphere', 'fadeout': 1.}), calls)
 

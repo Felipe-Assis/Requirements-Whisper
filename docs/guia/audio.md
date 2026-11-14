@@ -2,6 +2,29 @@
 
 O áudio combina música de lugar e de situação, ambiência, efeitos de ações, avisos da interface e vocalizações curtas de personagens. O jogo reproduz arquivos locais; os modelos e ferramentas usados na produção não rodam durante a partida. Não há dublagem integral das falas.
 
+Os favores têm seleção por história, usando inicialmente o acervo instalado.
+As três histórias de Joice compartilham `joice`, com ganhos 0,45/0,40/0,35;
+Animais usa `patio_animal`. O jardim continua independente. A visita livre usa
+o lugar, e o dono da atividade é restaurado ao sair. A
+[matriz de etapas](audio-favores-matriz.csv) separa cálculo de percurso no SDK.
+As [seis candidatas do piloto](../catalogo/audio-favores-piloto.html) estão fora
+do manifesto e dependem de audição antes de qualquer adoção.
+
+Depois do primeiro favor concluído, a recompensa opcional é um tocador na
+mochila. Quem adiar pode recebê-lo depois pela própria mochila. Ele mostra
+somente músicas encontradas nesta partida, registradas desde antes da aquisição
+quando o canal começa de fato, inclusive com mute. Menu, previews, skip e MP3
+legados transitórios não alimentam a coleção. Save/load e rollback acompanham
+posse, coleção e escolha; reiniciar a campanha limpa tudo.
+
+A escolha manual dura até o fim do dia, com retorno imediato à trilha da
+história. Silêncios de prova, projeção e pausas dirigidas suspendem e depois
+retomam a escolha. Fim do dia a limpa; tensão e celebração não suspendem por si.
+O mixer musical, ganho da cena, crossfade e redução durante voz continuam
+valendo. Intermissão e agenda recalculam o contexto, sem restaurar a captura
+de uma faixa manual já desativada. O canal continua decodificando no mute,
+silenciosamente, para confirmar início real sem pressupor escuta.
+
 ## Camadas e gatilhos
 
 | Camada | Papel | Fonte principal |

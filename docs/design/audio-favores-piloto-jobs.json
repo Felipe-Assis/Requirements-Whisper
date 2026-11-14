@@ -1,0 +1,91 @@
+{
+  "plan": "docs/superpowers/plans/2026-11-14-evolucao-trilha-favores.md",
+  "output": "X:\\audio-local\\producao\\requirements-whisper-20261111\\favores-piloto-20261114",
+  "voices": [],
+  "jobs": [
+    {
+      "id": "music__favor_piloto_joice_cover",
+      "kind": "music",
+      "comparison": "joice",
+      "prompt": "Rearrange the supplied source motif, preserve its acoustic nylon guitar and warm electric piano identity. A short ascending three note question with last note held, answered occasionally by low register viola pizzicato and short bows. Friendly companionship while making a garment, walking around campus and choosing a private photograph. Viola is a second voice, never a lyrical solo; no romantic swell, no award crescendo. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111400,
+      "bpm": 82,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "cover",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_joice_cover.ogg",
+      "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\favores-piloto-20261114\\referencias\\joice_88s.wav",
+      "src_audio_sha256": "e3e796765c98430efe30b8060f110f505791b7a771cfd30588d6bf974d192ce2",
+      "original_reference": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__joice\\05f00665-0ddd-8601-a14e-f1aec33700fd.wav",
+      "original_reference_sha256": "5cd419d0bfd9128be2b37fa5314522504004ee4fc2ee91edf633c50bf8b0076a",
+      "audio_cover_strength": 0.46,
+      "reference_preparation": "prepare_loop; repeat; trim to 88 seconds; FLOAT WAV"
+    },
+    {
+      "id": "music__favor_piloto_joice_novo",
+      "kind": "music",
+      "comparison": "joice",
+      "prompt": "A single recurring three note ascending motif, last note held, on sparse nylon guitar answered by warm electric piano. Low viola short bow replies and pizzicato in the gaps, not a lyrical solo. Ordinary friendly companionship, curiosity and agency, no romantic swell, no melancholy imposed on a refused photo, no award crescendo. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111401,
+      "bpm": 82,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "text2music",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_joice_novo.ogg"
+    },
+    {
+      "id": "music__favor_piloto_feira",
+      "kind": "music",
+      "comparison": "feira",
+      "prompt": "Small Brazilian instrumental choro samba in two four meter. Cavaquinho carries short syncopated questions, seven string guitar answers, gentle pandeiro and quiet bass. Browsing repaired objects and sharing a recipe at a neighbourhood fair. No samba choir, no whistle, no brass, no radio effect, no festival fanfare. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111402,
+      "bpm": 94,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "text2music",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_feira.ogg"
+    },
+    {
+      "id": "music__favor_piloto_nara",
+      "kind": "music",
+      "comparison": "portfolio",
+      "prompt": "Solo foreground nylon guitar tremolo alternating with a descending arpeggio, warm low register, light Phrygian colour and gentle uneven breathing between phrases. Comparing printed pages and discussing attribution in a gallery. No rasgueado, no castanets, no handclaps, no jaleo, no flamenco singing, no romantic serenade. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111403,
+      "bpm": 76,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "text2music",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_nara.ogg"
+    },
+    {
+      "id": "music__favor_piloto_sergio_sintetico",
+      "kind": "music",
+      "comparison": "catalogo",
+      "prompt": "Warm dry analogue synthesizer short regular cells, a pattern that gradually leaves notes out, quiet steady electronic pulse, sparse low notes and ample silence. Repairing objects and checking a smaller printed catalogue on a workbench. No arpeggiator rush, no beeps, no thriller drone, no startup pitch climax. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111404,
+      "bpm": 86,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "text2music",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_sergio_sintetico.ogg"
+    },
+    {
+      "id": "music__favor_piloto_sergio_acustico",
+      "kind": "music",
+      "comparison": "catalogo",
+      "prompt": "A small low kalimba plays a regular short pattern that gradually leaves notes out, muted felt piano answers with isolated low chords, restrained wooden taps, no guitar lead. An ordinary repair workbench and a printed catalogue becoming smaller and clearer. No nursery lullaby, no cute toy sounds, no sentimental music box flourish. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+      "seed": 2026111405,
+      "bpm": 86,
+      "seconds": 88,
+      "loop": true,
+      "task_type": "text2music",
+      "target_lufs": -20,
+      "path": "entrega/music/favor_piloto_sergio_acustico.ogg"
+    }
+  ]
+}

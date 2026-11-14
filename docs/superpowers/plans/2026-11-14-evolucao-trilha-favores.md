@@ -1,6 +1,23 @@
 # Plano de evolução da trilha dos favores e personagens
 
-**Objetivo:** dar identidade musical às histórias opcionais e às relações, com instrumentais de estilos variados, sem gerar nem instalar áudio nesta etapa.
+**Objetivo:** dar identidade musical às histórias opcionais e às relações, com instrumentais de estilos variados. A execução e geração do piloto foram autorizadas em 14/11/2026; a adoção artística de novas faixas continua dependendo de audição.
+
+## Execução autorizada em 14/11/2026
+
+Registro permanente: [execução, decisões e limites](../../design/audio-favores-execucao-20261114.md).
+O coordenador fixou os defaults: tocador como recompensa opcional após primeiro
+favor concluído, com retirada posterior disponível; override até fim do dia;
+silêncio narrativo suspende e retoma, encerramento limpa; tensão/celebração não
+suspendem por si; coleção por partida com save/rollback, registrada desde antes
+da aquisição por início real inclusive em mute. Menu, previews, skip e MP3
+legados transitórios ficam excluídos. A alternativa de coleção persistent não
+foi adotada. Estas decisões substituem as opções abertas descritas adiante.
+
+O piloto revisado corresponde a seis candidatas em quatro comparações: Joice
+cover e nova, Feira, Nara, Sérgio sintético e acústico. Nenhuma candidata é
+instalada antes de decisão artística. As hipóteses e checklists históricos
+abaixo não constituem declaração de execução ou audição; o registro acima e
+suas evidências indicam a cobertura efetivamente verificada.
 
 **Abordagem:** primeiro comparar o acervo existente com os roteiros em jogo; depois experimentar um lote pequeno de temas próprios, com entrada por história ou momento narrativo. A seleção continuará usando a direção contextual, o mixer e o crossfade existentes. O repertório abaixo é proposta artística a testar, não descrição de áudio escutado nem alteração já implementada.
 

@@ -1,0 +1,451 @@
+{
+  "purpose": "Revisão artística pendente. Medidas de sinal não escolhem candidatas nem excluem vocalizações.",
+  "production": "X:\\audio-local\\producao\\requirements-whisper-20261111\\favores-piloto-20261114",
+  "packages": {
+    "numpy": "1.26.4",
+    "soundfile": "0.14.0",
+    "pyloudnorm": "0.2.0"
+  },
+  "comparisons_note": "Prévia CPU de 18s com ganho 0,45 e redução 0,44 durante reação real; não é gravação de percurso nem escuta humana.",
+  "duration_note": "88s solicitados; editor existente alinha compassos e sobrepõe uma barra: loops resultantes 82–85s. Conferir fadiga em três voltas.",
+  "files": [
+    {
+      "id": "music__favor_piloto_joice_cover",
+      "comparison": "joice",
+      "sha256": "7a88c567692d239a44c0ed6662f19eedfc5ae05522d4171d42c8974508c256d1",
+      "raw_sha256": "8318d77faacf5858993b4a5fece0f4e340305f711aa684906b53638794319f03",
+      "master_sha256": "777c47f3d5a19002a94fb19d4a9553d6746b467016a5f7c1c7a33e8d638f628d",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_joice_cover",
+        "kind": "music",
+        "comparison": "joice",
+        "prompt": "Rearrange the supplied source motif, preserve its acoustic nylon guitar and warm electric piano identity. A short ascending three note question with last note held, answered occasionally by low register viola pizzicato and short bows. Friendly companionship while making a garment, walking around campus and choosing a private photograph. Viola is a second voice, never a lyrical solo; no romantic swell, no award crescendo. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111400,
+        "bpm": 82,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "cover",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_joice_cover.ogg",
+        "src_audio": "X:\\audio-local\\producao\\requirements-whisper-20261111\\favores-piloto-20261114\\referencias\\joice_88s.wav",
+        "src_audio_sha256": "e3e796765c98430efe30b8060f110f505791b7a771cfd30588d6bf974d192ce2",
+        "original_reference": "X:\\audio-local\\producao\\requirements-whisper-20261111\\raw\\music__joice\\05f00665-0ddd-8601-a14e-f1aec33700fd.wav",
+        "original_reference_sha256": "5cd419d0bfd9128be2b37fa5314522504004ee4fc2ee91edf633c50bf8b0076a",
+        "audio_cover_strength": 0.46,
+        "reference_preparation": "prepare_loop; repeat; trim to 88 seconds; FLOAT WAV"
+      },
+      "audio": {
+        "seconds": 84.878167,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.5000128149986267,
+        "rms": 0.08355274793706743,
+        "lufs": -19.993344556935185,
+        "true_peak_dbtp": -5.909971345055839,
+        "seam_encoded_delta": 0.0062767863273620605,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_joice_cover.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_joice_cover_candidata.ogg",
+          "sha256": "4928f6a0c9ca9f79a7a2ca751a9641671889d4f917f15e824d067e8991857ee2",
+          "music_sha256": "7a88c567692d239a44c0ed6662f19eedfc5ae05522d4171d42c8974508c256d1",
+          "ambience": "audio/local/ambience/estudo.ogg",
+          "ambience_sha256": "3c28225e8fb69ca07e12e6dcc8fb263a94610a5971f2d271cef2213d6af1c3a9",
+          "voice": "audio/local/voice/st_mentora/percepcao.wav",
+          "voice_sha256": "cfcc182b32716ac51624a831349b8374e3bfa53e58e07fafc708a3a1b0576131",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_joice_cover_atual.ogg",
+          "sha256": "8eb283d80cbcd8ee1531567258c09e4d2d8fd6c2df395a74441618266808b5a1",
+          "music_sha256": "0a64ee398759cdd71075bee86e91d0efd93b142f659df8f3b0807525b643d137",
+          "ambience": "audio/local/ambience/estudo.ogg",
+          "ambience_sha256": "3c28225e8fb69ca07e12e6dcc8fb263a94610a5971f2d271cef2213d6af1c3a9",
+          "voice": "audio/local/voice/st_mentora/percepcao.wav",
+          "voice_sha256": "cfcc182b32716ac51624a831349b8374e3bfa53e58e07fafc708a3a1b0576131",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    },
+    {
+      "id": "music__favor_piloto_joice_novo",
+      "comparison": "joice",
+      "sha256": "f34ad174d0ea711e0005d20f7e0182867d6cba609f99f154dbfcee7f4c0b3094",
+      "raw_sha256": "4754884fd950a8ef8ae2ff06843743d0b37f66ccdf973a6e04eeefc777726eed",
+      "master_sha256": "66698736c6d1aab4a06c0d522890d5d8f46f1b658d34304b4bdf665a05b5534e",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_joice_novo",
+        "kind": "music",
+        "comparison": "joice",
+        "prompt": "A single recurring three note ascending motif, last note held, on sparse nylon guitar answered by warm electric piano. Low viola short bow replies and pizzicato in the gaps, not a lyrical solo. Ordinary friendly companionship, curiosity and agency, no romantic swell, no melancholy imposed on a refused photo, no award crescendo. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111401,
+        "bpm": 82,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "text2music",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_joice_novo.ogg"
+      },
+      "audio": {
+        "seconds": 84.878167,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.549749493598938,
+        "rms": 0.0771742122209059,
+        "lufs": -19.9872044905792,
+        "true_peak_dbtp": -5.190815697910654,
+        "seam_encoded_delta": 0.002564217895269394,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_joice_novo.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_joice_novo_candidata.ogg",
+          "sha256": "52f023cbd7c24b15d7ab7710de1c1d056c414c86957169b2eb7b0769aa444c6b",
+          "music_sha256": "f34ad174d0ea711e0005d20f7e0182867d6cba609f99f154dbfcee7f4c0b3094",
+          "ambience": "audio/local/ambience/estudo.ogg",
+          "ambience_sha256": "3c28225e8fb69ca07e12e6dcc8fb263a94610a5971f2d271cef2213d6af1c3a9",
+          "voice": "audio/local/voice/st_mentora/percepcao.wav",
+          "voice_sha256": "cfcc182b32716ac51624a831349b8374e3bfa53e58e07fafc708a3a1b0576131",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_joice_novo_atual.ogg",
+          "sha256": "12abbc57bed074555556b8a06970754d2757a5eac7409f9ccfb8d68af4053ec2",
+          "music_sha256": "0a64ee398759cdd71075bee86e91d0efd93b142f659df8f3b0807525b643d137",
+          "ambience": "audio/local/ambience/estudo.ogg",
+          "ambience_sha256": "3c28225e8fb69ca07e12e6dcc8fb263a94610a5971f2d271cef2213d6af1c3a9",
+          "voice": "audio/local/voice/st_mentora/percepcao.wav",
+          "voice_sha256": "cfcc182b32716ac51624a831349b8374e3bfa53e58e07fafc708a3a1b0576131",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    },
+    {
+      "id": "music__favor_piloto_feira",
+      "comparison": "feira",
+      "sha256": "f2bd9f6fec3caaecf5b1f658cca5c0b7724ecc038e0bcd84133614a053a20a60",
+      "raw_sha256": "8fb24190dd5340c815c9a310b6bc91357e04843593234e510cd5820236fbf33e",
+      "master_sha256": "32ce49654ec5c818c0ebda1826d3ebad8a2fbdf8c51f1f2ad8cda474bf0f8a66",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_feira",
+        "kind": "music",
+        "comparison": "feira",
+        "prompt": "Small Brazilian instrumental choro samba in two four meter. Cavaquinho carries short syncopated questions, seven string guitar answers, gentle pandeiro and quiet bass. Browsing repaired objects and sharing a recipe at a neighbourhood fair. No samba choir, no whistle, no brass, no radio effect, no festival fanfare. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111402,
+        "bpm": 94,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "text2music",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_feira.ogg"
+      },
+      "audio": {
+        "seconds": 84.255188,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.5678034424781799,
+        "rms": 0.0824654987290064,
+        "lufs": -19.99179294495731,
+        "true_peak_dbtp": -4.721236881470022,
+        "seam_encoded_delta": 0.009407194331288338,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_feira.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_feira_candidata.ogg",
+          "sha256": "cb755d8488fd3fcdf112cc22054f8fef910ee98d797eafb028f1fbba0fc58961",
+          "music_sha256": "f2bd9f6fec3caaecf5b1f658cca5c0b7724ecc038e0bcd84133614a053a20a60",
+          "ambience": "audio/local/ambience/feira.ogg",
+          "ambience_sha256": "78e9d82aeae6690030498c9494c41040e1709856a76b2ba96ea3b5e2533786be",
+          "voice": "audio/local/voice/favor_nair/percepcao.wav",
+          "voice_sha256": "9e21cb3475f7a232ecd06cf380e0b8a97372f034e67be15973eedd358aeb9804",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_feira_atual.ogg",
+          "sha256": "9958268bb91de46ad731c50ffdf058385d5f63c260af40eb23029e576ff623d2",
+          "music_sha256": "5e18e5065c119a2d1bc53e6d28a98cb0cbd54532173c53a0128030446560db4f",
+          "ambience": "audio/local/ambience/feira.ogg",
+          "ambience_sha256": "78e9d82aeae6690030498c9494c41040e1709856a76b2ba96ea3b5e2533786be",
+          "voice": "audio/local/voice/favor_nair/percepcao.wav",
+          "voice_sha256": "9e21cb3475f7a232ecd06cf380e0b8a97372f034e67be15973eedd358aeb9804",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    },
+    {
+      "id": "music__favor_piloto_nara",
+      "comparison": "portfolio",
+      "sha256": "d7242c6541ed3e51907a5e181253be51d7a97a7b8ff6cca2f2862231b9906cba",
+      "raw_sha256": "bbff9b07c222e7c9133e4135ea7e94f3857ba96fdf129ccc02548ed24ab96a40",
+      "master_sha256": "7a5bd6049b13a8285e9ab9a45e046a2a02c950de2485b1f1bc65963aacf2271c",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_nara",
+        "kind": "music",
+        "comparison": "portfolio",
+        "prompt": "Solo foreground nylon guitar tremolo alternating with a descending arpeggio, warm low register, light Phrygian colour and gentle uneven breathing between phrases. Comparing printed pages and discussing attribution in a gallery. No rasgueado, no castanets, no handclaps, no jaleo, no flamenco singing, no romantic serenade. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111403,
+        "bpm": 76,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "text2music",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_nara.ogg"
+      },
+      "audio": {
+        "seconds": 82.105292,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.5455988049507141,
+        "rms": 0.0735612144654062,
+        "lufs": -19.99215796549098,
+        "true_peak_dbtp": -5.257004417069354,
+        "seam_encoded_delta": 0.0007800580933690071,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_nara.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_nara_candidata.ogg",
+          "sha256": "bfa1a7cc0ce941038fc85fc5b28d19ab7ccc69795434fe85a35fb1a3f3e4abfd",
+          "music_sha256": "d7242c6541ed3e51907a5e181253be51d7a97a7b8ff6cca2f2862231b9906cba",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_nara/percepcao.wav",
+          "voice_sha256": "24557525038783ec50ff99149a7398ddd12cc2c9b22664bdd1f315c72208c069",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_nara_atual.ogg",
+          "sha256": "485958893abaf00b2309d74761e8a1882b87ed6cb721c6c7245086c5e72e3471",
+          "music_sha256": "6451b69cef3aaf7f47b36bf5ccd0fd2cfe3adae9ac67f71058b0d2bbbe801715",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_nara/percepcao.wav",
+          "voice_sha256": "24557525038783ec50ff99149a7398ddd12cc2c9b22664bdd1f315c72208c069",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    },
+    {
+      "id": "music__favor_piloto_sergio_sintetico",
+      "comparison": "catalogo",
+      "sha256": "9f73f00014c8337fb3bc371e6a78bf465fbb76399aeae1498df3890fd6d5bee0",
+      "raw_sha256": "056e52237b763290c8315f72d591c6dd388f0626a1d3b5ff876d7d9058b7cb3b",
+      "master_sha256": "9f0089d3be0628cbf62def97f19d34a8828d2f2f53133b4af58067702baa28b9",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_sergio_sintetico",
+        "kind": "music",
+        "comparison": "catalogo",
+        "prompt": "Warm dry analogue synthesizer short regular cells, a pattern that gradually leaves notes out, quiet steady electronic pulse, sparse low notes and ample silence. Repairing objects and checking a smaller printed catalogue on a workbench. No arpeggiator rush, no beeps, no thriller drone, no startup pitch climax. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111404,
+        "bpm": 86,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "text2music",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_sergio_sintetico.ogg"
+      },
+      "audio": {
+        "seconds": 83.720625,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.6418793201446533,
+        "rms": 0.07549704817639477,
+        "lufs": -19.99138261982968,
+        "true_peak_dbtp": -3.833240148789703,
+        "seam_encoded_delta": 9.730807505548e-05,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_sergio_sintetico.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_sergio_sintetico_candidata.ogg",
+          "sha256": "6740287b65ee21977d6ccfefb958106e5ed3b9bc879c3f4d693404818084c9b0",
+          "music_sha256": "9f73f00014c8337fb3bc371e6a78bf465fbb76399aeae1498df3890fd6d5bee0",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_sergio/percepcao.wav",
+          "voice_sha256": "c3c01af5c697b22fc1b3cc4c8bd1ca95c22ad8ff5b84dabefcace4e0fd08c46c",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_sergio_sintetico_atual.ogg",
+          "sha256": "a01cc99785d6066bec8cb8eccfee2783cb2f8f7f036da2e66eb33fd1253ac9cf",
+          "music_sha256": "6451b69cef3aaf7f47b36bf5ccd0fd2cfe3adae9ac67f71058b0d2bbbe801715",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_sergio/percepcao.wav",
+          "voice_sha256": "c3c01af5c697b22fc1b3cc4c8bd1ca95c22ad8ff5b84dabefcace4e0fd08c46c",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    },
+    {
+      "id": "music__favor_piloto_sergio_acustico",
+      "comparison": "catalogo",
+      "sha256": "c755ffc012a58177431c360955a7f1226b578d49754ba5db5b682cb61ae0edb7",
+      "raw_sha256": "0b6a8bc32fe28a2a46664b1482b5b0abdcfb8312c6efce5637a7ea8f03a175f6",
+      "master_sha256": "4649c8657b1d0a2ef97fb4e8f2f97441da6dc066f79bb4a979850be49790ffde",
+      "model": "ACE-Step/Ace-Step1.5/acestep-v15-turbo",
+      "model_revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "job": {
+        "id": "music__favor_piloto_sergio_acustico",
+        "kind": "music",
+        "comparison": "catalogo",
+        "prompt": "A small low kalimba plays a regular short pattern that gradually leaves notes out, muted felt piano answers with isolated low chords, restrained wooden taps, no guitar lead. An ordinary repair workbench and a printed catalogue becoming smaller and clearer. No nursery lullaby, no cute toy sounds, no sentimental music box flourish. Instrumental only, no vocals, no singing, no humming, no choir, no spoken words, no syllables, no whistles, no applause, no dramatic climax. Sparse seamless visual novel underscore with long rests and room for dialogue.",
+        "seed": 2026111405,
+        "bpm": 86,
+        "seconds": 88,
+        "loop": true,
+        "task_type": "text2music",
+        "target_lufs": -20,
+        "path": "entrega/music/favor_piloto_sergio_acustico.ogg"
+      },
+      "audio": {
+        "seconds": 83.720625,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak": 0.7280001640319824,
+        "rms": 0.05934137304669024,
+        "lufs": -19.956263043921638,
+        "true_peak_dbtp": -2.7518430816154185,
+        "seam_encoded_delta": 2.3423635866492987e-05,
+        "clipped_samples": 0
+      },
+      "loop_file": "docs/catalogo/amostras-audio/favores-piloto-20261114/favor_piloto_sergio_acustico.ogg",
+      "previews": [
+        {
+          "kind": "candidata",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_sergio_acustico_candidata.ogg",
+          "sha256": "27497333aa62ff52ee719d0b4df517ef32400f5c0f8d1cc790c712c2a433b5cb",
+          "music_sha256": "c755ffc012a58177431c360955a7f1226b578d49754ba5db5b682cb61ae0edb7",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_sergio/percepcao.wav",
+          "voice_sha256": "c3c01af5c697b22fc1b3cc4c8bd1ca95c22ad8ff5b84dabefcace4e0fd08c46c",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "kind": "atual",
+          "path": "docs/catalogo/amostras-audio/favores-piloto-20261114/music__favor_piloto_sergio_acustico_atual.ogg",
+          "sha256": "ec93e6544af368c41d4ba4062f86abb0e145743411348724bf1b9fcf765d2480",
+          "music_sha256": "6451b69cef3aaf7f47b36bf5ccd0fd2cfe3adae9ac67f71058b0d2bbbe801715",
+          "ambience": "audio/local/ambience/galeria_corredor.ogg",
+          "ambience_sha256": "742b99c4dd0219191ee2e07694479baa21605df0a3fc100073d72c4a1c9a77fa",
+          "voice": "audio/local/voice/favor_sergio/percepcao.wav",
+          "voice_sha256": "c3c01af5c697b22fc1b3cc4c8bd1ca95c22ad8ff5b84dabefcace4e0fd08c46c",
+          "music_gain": 0.45,
+          "voice_music_multiplier": 0.44,
+          "ambience_gain": [
+            0.55,
+            0.3
+          ]
+        }
+      ],
+      "artistic_decision": "pending",
+      "instrumental_listening": "pending",
+      "motif_recognition": "pending",
+      "three_loop_fatigue": "pending"
+    }
+  ]
+}

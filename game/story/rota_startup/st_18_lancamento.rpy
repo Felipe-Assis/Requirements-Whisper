@@ -354,6 +354,7 @@ label st_18_lancamento:
 
     call screen contacts_screen
 
+    $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     $ localidades_conteudo_limpar()
     scene black

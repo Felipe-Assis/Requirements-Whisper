@@ -7,17 +7,20 @@ default favores_epilogo_visto = False
 # sempre (o jogador foi até lá); o custo da etapa só entra depois do aceite, e
 # uma etapa interrompida depois de iniciada é cobrada uma vez.
 label favor_executar(op):
-    $ renpy.dynamic("fx_alvo", "fx_resultado")
+    $ renpy.dynamic("fx_alvo", "fx_resultado", "rw_audio_story", "rw_audio_label")
     $ fx_alvo = favor_op_preparar(op)
     if fx_alvo is None:
         return
     call im_deslocar(op) from _favor_deslocar
+    $ rw_audio_story = fx_alvo["label"]
     $ im_mostrar_local(op)
     $ favor_op_abrir(fx_alvo, op)
     call expression fx_alvo["label"] pass (etapa=fx_alvo["arg"]) from _favor_conteudo
     $ fx_resultado = _return
     $ localidades_conteudo_limpar()
     $ favor_op_fechar(fx_alvo, op, fx_resultado)
+    if rw_player_reward_available() and not rw_player_reward_offered:
+        call rw_player_reward_offer from _rw_player_reward_offer
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
     return
 

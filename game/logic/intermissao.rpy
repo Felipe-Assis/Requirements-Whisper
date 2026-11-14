@@ -943,16 +943,12 @@ init python:
                     celina_mostrar("preparo", "conferir")
 
     def im_tocar_musica(rota=None):
-        nome = im_mapa_dados(rota).get("musica")
-        arquivo = getattr(store, nome, None) if nome else None
-        if arquivo:
-            renpy.music.play(arquivo, fadein=1.0, if_changed=True)
+        store.rw_audio_context = None
 
     def im_restaurar_musica(antes):
-        if antes:
-            renpy.music.play(antes, fadein=1.0, if_changed=True)
-        else:
-            renpy.music.stop(fadeout=1.0)
+        # A captura pode ser uma escolha manual já desativada. O próximo
+        # statement recupera seu dono e resolve o lugar atual.
+        store.rw_audio_context = None
 
     # ---------------- registros extras ----------------
 

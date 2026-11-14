@@ -12,11 +12,15 @@ init -1:
 # Função para atualizar o horário, se preferir
 init python:
     def set_time(hour, minute):
+        if (hour, minute) < (store.game_hour, store.game_minute) and "rw_player_new_day" in globals():
+            rw_player_new_day()
         store.game_hour = hour
         store.game_minute = minute
 
     def advance_minutes(minutes):
         total = store.game_hour * 60 + store.game_minute + minutes
+        if total >= 24 * 60 and "rw_player_new_day" in globals():
+            rw_player_new_day()
         store.game_hour = (total // 60) % 24
         store.game_minute = total % 60
 

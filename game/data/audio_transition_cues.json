@@ -2,7 +2,7 @@
   {
     "character": null,
     "text": "Por agora, é hora de descansar.",
-    "source": "game/story/act1_descoberta/scene_4_retorno_casa.rpy:76",
+    "source": "game/story/act1_descoberta/scene_4_retorno_casa.rpy:77",
     "event": "day_end",
     "reason": "Já na cama e depois dos contatos; encerra a atividade antes do avanço de dez minutos e do fade para preto. Não implica ronco nem novo avanço do relógio."
   },
@@ -23,7 +23,7 @@
   {
     "character": null,
     "text": "Você apaga a luz pensando em quantas regras um sistema junta em dezesseis anos, e em quantas delas ninguém lembra.",
-    "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy:79",
+    "source": "game/story/rota_corporativo/co_03_casa_sem1.rpy:80",
     "event": "day_end",
     "reason": "Luz apagada de fato depois dos contatos e do set_time(22, 0); encerra o dia, sem usar a vibração da mensagem como encerramento."
   },

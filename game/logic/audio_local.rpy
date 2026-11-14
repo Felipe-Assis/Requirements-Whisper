@@ -14,6 +14,7 @@ default rw_audio_music_gain = .55
 default rw_audio_activity = False
 default rw_audio_activity_before = False
 default rw_audio_projection = False
+default rw_audio_story = None
 
 init 20 python:
     import json as _rw_audio_json
@@ -122,7 +123,7 @@ init 20 python:
                 continue
             if cue["event"] == "day_end":
                 rw_audio_ui("day_end", 2)
-                rw_audio_music_stop(fadeout=1.)
+                rw_player_pause(end_day=True)
                 for channel in ("rw_ambience", "rw_atmosphere"):
                     renpy.music.stop(channel=channel, fadeout=1.)
             else:
@@ -178,7 +179,18 @@ init 20 python:
             return "im_intermissao"
         if "/story/" in source and stem.startswith(("scene_", "st_", "co_")):
             return stem
-        return {"02_prova": "favor_historia_prova", "06_cineclube": "favor_historia_cineclube"}.get(stem, fallback)
+        stories = {
+            "01_mostra": "mostra", "02_prova": "prova", "03_concurso_joice": "concurso_joice",
+            "04_feira": "feira", "05_jantar": "jantar", "06_cineclube": "cineclube",
+            "07_varal": "varal_chuva", "08_campus_avesso": "campus_avesso",
+            "09_foto_joice": "foto_joice", "10_portfolio": "portfolio", "11_catalogo": "catalogo",
+            "12_academia": "academia", "13_voluntariado": "voluntariado", "14_animais": "animais",
+            "16_campeonato": "copa_aterro",
+        }
+        # O jardim é um arco próprio no mesmo arquivo da foto.
+        if stem == "09_foto_joice" and fallback.startswith("favor_jardim_"):
+            return fallback
+        return "favor_historia_" + stories[stem] if stem in stories else fallback
 
     def rw_audio_direct(moment):
         # Dono explícito permite retomar a cena depois de um helper sem vazar
@@ -224,6 +236,22 @@ init 20 python:
             return route + "_foco", .4, 1.5
         if route == "saude" and bg == "bg escritorio_medica":
             return "saude_escuta", .35, 1.5
+        # Acervo instalado como ponto de partida; candidatas novas exigem
+        # decisão de audição. A visita livre continua seguindo o lugar.
+        stories = {
+            "mostra": ("estudo", .45), "prova": ("estudo", .35),
+            "concurso_joice": ("joice", .45), "campus_avesso": ("joice", .40),
+            "foto_joice": ("joice", .35), "feira": ("feira", .50),
+            "jantar": ("republica", .45), "cineclube": ("cineclube", .45),
+            "varal_chuva": ("varal", .45), "portfolio": ("galeria", .45),
+            "catalogo": ("galeria", .45), "academia": ("academia", .45),
+            "voluntariado": ("pontes", .45), "animais": ("patio_animal", .45),
+            "copa_aterro": ("orla_parque", .45),
+        }
+        story = label.removeprefix("favor_historia_").removesuffix("_cena") if label.startswith("favor_historia_") else None
+        if story in stories:
+            family, gain = stories[story]
+            return family, gain, 1.5
         return "", .55, 1.
 
     def rw_audio_resolve(bg, route, label, stage=None, cinema=None, moment=None, activity=False, projection=None):
@@ -301,7 +329,7 @@ init 20 python:
         label = store.rw_audio_label
         # Retornar de uma subrotina não dispara label_callback no chamador.
         # O arquivo do statement restaura a fase narrativa da campanha.
-        label = rw_audio_story_label(renpy.get_filename_line()[0], label)
+        label = getattr(store, "rw_audio_story", None) or rw_audio_story_label(renpy.get_filename_line()[0], label)
         store.rw_audio_label = label
         directed = getattr(store, "rw_audio_moment", None)
         moment = directed[1] if directed and directed[0] == label else None
@@ -313,12 +341,16 @@ init 20 python:
         resolved = rw_audio_resolve(bg, route, label, stage, cinema, moment, activity, projection)
         if resolved:
             music, ambience, detail = resolved
+            music = rw_player_context_music(music, bg, label)
             changed = context != store.rw_audio_context
             playing = renpy.music.get_playing()
             legacy = playing if playing in RW_AUDIO["legacy_music"] else None
             replace_legacy = legacy is not None and legacy != store.rw_audio_legacy_seen
             store.rw_audio_legacy_seen = legacy
-            if changed or replace_legacy:
+            manual_changed = (getattr(store, "rw_player_selected", None) is not None
+                              and music is not None and renpy.music.get_loop(channel="music") != [music])
+            silence_broken = music is None and bool(renpy.music.get_loop(channel="music"))
+            if changed or replace_legacy or manual_changed or silence_broken:
                 family, gain, transition = rw_audio_direction(bg, route, label, moment, activity)
                 store.rw_audio_music_gain = gain
                 if music:

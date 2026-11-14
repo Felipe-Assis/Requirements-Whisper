@@ -285,6 +285,7 @@ label st_16_codificacao:
 
     call screen contacts_screen
 
+    $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black
     with fade

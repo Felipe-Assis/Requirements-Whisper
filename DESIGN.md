@@ -33,6 +33,13 @@ Usar nomes reais das rotas e NPCs. Não anunciar testes, integração bancária,
 
 ## Aceitação visual
 
+O tocador é uma recompensa opcional após um favor concluído. Na Mochila usa uma
+linha própria, sem um sexto tile; o corpo pode rolar e o fechamento fica fora da
+rolagem. A lista do tocador também tem rolagem própria e nomes apenas de músicas
+encontradas nesta partida. “Escolhida” aparece em texto, além do destaque visual.
+Enter escolhe, Esc volta à mochila, e o retorno à trilha da história fica sempre
+visível. Fonte maior mantém o mesmo fluxo e os estilos `nb_*`.
+
 As bancadas mantêm os controles e a evidência em áreas com rolagem própria. Saúde usa três colunas: sequência e casos, ficha fictícia e rastro do ensaio. Compasso mantém operações à esquerda e o painel SGC à direita, com seleção de chamado e alternância entre gestão e consulta pública. O rodapé de retorno fica fora dessas rolagens. A moldura `nb_*` mantém navegação e rolagem; as superfícies e os botões dos produtos têm contraste e foco próprios. A fonte maior usa 34 px no conteúdo funcional.
 
 Inspecionar capturas reais em 1920×1080 e fonte maior, além de mouse/teclado. Confirmar nomes inteiros, leitura, foco, rolagem, retorno à cena, estado após salvar/carregar e alinhamento dos objetos. O verificador de frontend HTML não valida screens Ren’Py; lint também não comprova legibilidade.

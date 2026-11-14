@@ -93,14 +93,35 @@ screen inventory_screen():
                     id "inventory_fechar"
                     action fechar_mochila
 
-            hbox:
-                spacing 18
-                for item_id in ITENS_ORDER:
-                    use inventory_tile(item_id)
+            viewport:
+                id "inventory_conteudo"
+                ymaximum (460 if tam > 24 else 520)
+                xfill True
+                mousewheel True
+                arrowkeys True
+                pagekeys True
+                scrollbars "vertical"
+                style_prefix "nb"
+                vbox:
+                    spacing 20
+                    xfill True
+                    hbox:
+                        spacing 18
+                        for item_id in ITENS_ORDER:
+                            use inventory_tile(item_id)
+                    if rw_player_owned:
+                        textbutton _("Tocador · escolher uma música encontrada"):
+                            style "nb_botao"
+                            id "inventory_tocador"
+                            action Show("music_player")
+                    elif rw_player_reward_available():
+                        textbutton _("Recompensa disponível · receber o tocador"):
+                            style "nb_botao"
+                            id "inventory_receber_tocador"
+                            action Function(rw_player_receive_action)
+                    use favores_mochila_secao
 
-            use favores_mochila_secao
-
-            if not any(getattr(store, "item_" + i) for i in ITENS_ORDER) and not favores_mochila_dados():
+            if not any(getattr(store, "item_" + i) for i in ITENS_ORDER) and not favores_mochila_dados() and not rw_player_owned and not rw_player_reward_available():
                 text _("A Mochila está vazia.") style "nb_texto" id "inventory_vazia"
             if caneta_emprestada_para:
                 text objeto_estado("caneta") style "nb_texto" size tam

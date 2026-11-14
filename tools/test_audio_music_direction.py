@@ -21,11 +21,46 @@ def rules():
         data['assets']['music'].setdefault(family, family + '.ogg')
     ns = {'RW_AUDIO': data, 'RW_AUDIO_ASSETS': data['assets']}
     functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+    player_source = (ROOT / 'game/logic/music_player.rpy').read_text(encoding='utf-8')
+    player_tree = ast.parse(textwrap.dedent(player_source.split('init 21 python:\n', 1)[1]))
+    functions += [node for node in player_tree.body if isinstance(node, ast.FunctionDef)]
     exec(compile(ast.Module(body=functions, type_ignores=[]), '<audio direction>', 'exec'), ns)
     return ns
 
 
 class MusicDirectionTests(unittest.TestCase):
+    def test_story_identity_crosses_rooms_without_changing_free_visits(self):
+        ns = rules(); f = ns['rw_audio_resolve']; m = ns['RW_AUDIO_ASSETS']['music']
+        for route in ('saude', 'startup', 'corporativo'):
+            for bg in ('bg campus_sala_dia', 'bg favor_mercado_salao', 'bg favor_orla_tarde'):
+                for story in ('concurso_joice', 'campus_avesso', 'foto_joice'):
+                    with self.subTest(route=route, bg=bg, story=story):
+                        self.assertEqual(f(bg, route, 'favor_historia_' + story)[0], m['joice'])
+            bg = 'bg favor_pontes_sala_plantao'
+            self.assertEqual(f(bg, route, 'favor_historia_animais')[0], m['patio_animal'])
+            self.assertEqual(f(bg, route, 'favor_historia_voluntariado')[0], m['pontes'])
+            self.assertEqual(f(bg, route, 'im_intermissao')[0], m['pontes'])
+
+    def test_joice_story_gain_is_contextual_and_garden_stays_independent(self):
+        ns = rules(); d = ns['rw_audio_direction']; f = ns['rw_audio_resolve']
+        self.assertGreater(d('bg campus_sala_dia', 'saude', 'favor_historia_concurso_joice')[1],
+                           d('bg campus_sala_dia', 'saude', 'favor_historia_foto_joice')[1])
+        self.assertEqual(f('bg favor_jardim_joice_chuva', 'saude', 'favor_jardim_joice')[0],
+                         ns['RW_AUDIO_ASSETS']['music']['jardim'])
+        self.assertEqual(d('bg campus_sala_dia', 'saude', 'favor_historia_animais', activity=True)[0], 'saude_foco')
+
+    def test_every_story_source_recovers_its_owner_after_shared_helpers(self):
+        ns = rules(); f = ns['rw_audio_story_label']
+        for source in (ROOT / 'game/story/favores').glob('*.rpy'):
+            if source.name == '00_comum.rpy':
+                self.assertEqual(f('game/story/favores/00_comum.rpy', 'favor_historia_animais'), 'favor_historia_animais')
+                continue
+            import re
+            match = re.search(r'^label (favor_historia_\w+)\(', source.read_text(encoding='utf-8'), re.M)
+            if match:
+                with self.subTest(source=source.name):
+                    self.assertEqual(f('game/story/favores/' + source.name, 'favor_historia_presente'), match[1])
+
     def test_focus_keeps_each_route_identity(self):
         ns = rules()
         for route, label, bg in (
