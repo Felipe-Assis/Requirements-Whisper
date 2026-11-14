@@ -1,0 +1,78 @@
+{
+  "personagem": "st_npc_italo",
+  "historico_preservado": true,
+  "assets": [
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "neutral",
+      "sha256_anterior": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/neutral.png",
+      "sha256_atual": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da55-2aa0-7412-85a4-563e426114be"
+      ]
+    },
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "positive",
+      "sha256_anterior": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/positive.png",
+      "sha256_atual": "b839b93fc41ab67fb708c27ca2c32eb6f952a0d946703458a80dd16f68ddf747",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da5d-c73b-7050-8ff5-e8a544b934eb"
+      ]
+    },
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "retorno_neutral",
+      "sha256_anterior": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/retorno_neutral.png",
+      "sha256_atual": "07ef81b9dd813e3c963dd5894c7b985d17edebcbaeeaa1eae3e1d55dd1ae5b24",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da5d-c75b-7e51-98e0-6adcea60cf92"
+      ]
+    },
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "retorno_positive",
+      "sha256_anterior": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/retorno_positive.png",
+      "sha256_atual": "aa81fde65fa28025124bbcf61c8c6481290233b6555abdb166b6b2669cd1a350",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da5f-6258-7fd3-aff9-e1a69f788a9d"
+      ]
+    },
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "retorno_thinking",
+      "sha256_anterior": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/retorno_thinking.png",
+      "sha256_atual": "b4e096d898cb380119f8c77c5925932d95713124bf17db35a3230ee4692d6e46",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da5f-9116-7fb0-b2e5-c29341252584"
+      ]
+    },
+    {
+      "manifesto_anterior": "docs/arte/rayane-italo-revisao-2026-11-10.json",
+      "variante": "thinking",
+      "sha256_anterior": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e",
+      "motivo": "Nova direcao aprovada: cachos mais curtos e laterais baixas; corpo esguio e mochila preservados.",
+      "path": "game/images/characters/st_npc_italo/thinking.png",
+      "sha256_atual": "a3f716b994ab71357df5873393cf519860642a5b64ca70a680877784a66f0a4c",
+      "qa_visual": "aprovado",
+      "sessions": [
+        "01a1da5f-a5e7-7d30-8be5-b3bda3d37610"
+      ]
+    }
+  ]
+}

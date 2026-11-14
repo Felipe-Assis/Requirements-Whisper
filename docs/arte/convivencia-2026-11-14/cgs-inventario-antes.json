@@ -1,0 +1,125 @@
+[
+  {
+    "path": "game/images/cgs/u2.png",
+    "sha256_antes": "349d8f49048d9135c933432556287b98afed5a60b4e75069239e595f91a4619b",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "st_ceo"
+    ]
+  },
+  {
+    "path": "game/images/cgs/c2.png",
+    "sha256_antes": "177d7a5baf39a79a4dac6987c2143edcea3508b6161722a5561ae78b5ab100dc",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "co_supervisora",
+      "co_qualidade"
+    ]
+  },
+  {
+    "path": "game/images/cgs/c3.png",
+    "sha256_antes": "2070d36ac7fa7d7da0a354637b89aba482557b7e8d48a6df6b9ad817881d32c0",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "co_qualidade"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_mostra.png",
+    "sha256_antes": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_helena"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_prova.png",
+    "sha256_antes": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_helena"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_feira.png",
+    "sha256_antes": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+    "size": [
+      1671,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_nair"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_feira_noite.png",
+    "sha256_antes": "5ba95f72d34a2e88b9f6bec84fb2a90a6d67b8f116b7895d39136e6a15923a7c",
+    "size": [
+      1671,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_nair"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_varal_chuva.png",
+    "sha256_antes": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_dora",
+      "favor_iara"
+    ]
+  },
+  {
+    "path": "game/images/cgs/favor_varal_chuva_noite.png",
+    "sha256_antes": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_dora",
+      "favor_iara"
+    ]
+  },
+  {
+    "path": "game/images/favores/artefatos/cine_foto_ademar.png",
+    "sha256_antes": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "identidades_confirmadas": [
+      "favor_ademar"
+    ]
+  }
+]

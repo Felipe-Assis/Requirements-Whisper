@@ -1,0 +1,223 @@
+[
+  {
+    "path": "game/images/cgs/c1.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/c2.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "co_dev": "homem ao centro-esquerda, cabelo preso, barba curta, fones e moletom oliva, Kauã",
+      "co_qualidade": "mulher à DIREITA, cabelo curto claro e camisa xadrez, Ingrid"
+    }
+  },
+  {
+    "path": "game/images/cgs/c3.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "co_qualidade": "mulher SENTADA à DIREITA, cabelo curto claro, Ingrid"
+    }
+  },
+  {
+    "path": "game/images/cgs/copa_aterro_revisao.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/copa_aterro_revisao_noite.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_academia.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_animais.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_campus_avesso.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_catalogo.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_cineclube.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_feira.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_nair": "senhora grisalha sentada à banca, Dona Nair"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_feira_noite.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_nair": "senhora grisalha sentada à banca, Dona Nair"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_jantar.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_mostra.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_helena": "mulher central de cabelo prateado e óculos, Helena"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_portfolio.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/favor_prova.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_helena": "mulher sentada de cabelo prateado e óculos, Helena"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_varal_chuva.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_dora": "mulher à ESQUERDA com jaqueta oliva e mecha grisalha, Dora",
+      "favor_iara": "mulher à DIREITA, blusa petróleo e cabelo escuro comprido, Iara"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_varal_chuva_noite.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "favor_dora": "mulher à ESQUERDA com jaqueta oliva e mecha grisalha, Dora",
+      "favor_iara": "mulher à DIREITA, blusa petróleo e cabelo escuro comprido, Iara"
+    }
+  },
+  {
+    "path": "game/images/cgs/favor_voluntariado.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j10_praia.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j1_chuva.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j1_seco.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j2_cafe.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j2_cafe_noite.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j2_orla.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j3.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j5_campus.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j5_casa.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j6_campus.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j7_casual_preto.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j8_chuva.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j9_casa.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/j9_casa_noite.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/s1.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/s4.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/s6.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/t1.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/u1.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  },
+  {
+    "path": "game/images/cgs/u2.png",
+    "afetada": true,
+    "personagens_confirmados": {
+      "st_ceo": "homem à DIREITA, colete cinza, Vinícius"
+    }
+  },
+  {
+    "path": "game/images/cgs/u5.png",
+    "afetada": false,
+    "personagens_confirmados": {}
+  }
+]

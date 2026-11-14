@@ -17,6 +17,12 @@ class RevisaoRayaneItaloTests(unittest.TestCase):
         expected = {(cid, state) for cid in IDS for state in STATES}
         self.assertEqual(expected, {(row["id"], row["variant"]) for row in manifest["assets"]})
         self.assertEqual(12, len(manifest["assets"]))
+        # A direção aprovada em 14/11 encurtou o cabelo de Ítalo. A revisão
+        # antiga continua sendo a origem verificável, não o PNG ativo final.
+        latest = json.loads((ROOT / "docs/arte/convivencia-2026-11-14/procedencia.json").read_text(encoding="utf-8"))
+        superseded = {item["path"]: item for item in latest.values()
+                      if item["path"].startswith("game/images/characters/st_npc_italo/")}
+        self.assertEqual(6, len(superseded))
         declarations = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "game/data").glob("*.rpy"))
         hashes = set()
         for row in manifest["assets"]:
@@ -24,7 +30,15 @@ class RevisaoRayaneItaloTests(unittest.TestCase):
                 current = ROOT / row["asset"]
                 previous = ROOT / row["previous_asset"]
                 digest = hashlib.sha256(current.read_bytes()).hexdigest()
-                self.assertEqual(row["sha256"], digest)
+                if row["id"] == "st_npc_italo":
+                    revision = superseded[row["asset"]]
+                    self.assertEqual(row["sha256"], revision["sha256_antes"])
+                    self.assertEqual(revision["sha256_final"], digest)
+                    self.assertEqual("aprovado", revision["qa_visual"])
+                    self.assertTrue(revision["sessions"])
+                    self.assertTrue(revision["supersede"])
+                else:
+                    self.assertEqual(row["sha256"], digest)
                 self.assertEqual(row["previous_sha256"], hashlib.sha256(previous.read_bytes()).hexdigest())
                 self.assertNotEqual(row["previous_sha256"], digest)
                 self.assertNotIn(digest, hashes)

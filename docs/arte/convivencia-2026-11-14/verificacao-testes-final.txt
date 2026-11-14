@@ -1,0 +1,37 @@
+test_manifestos_e_monitor_na_entrega_final (tools.test_cgs.Arte) ... ok
+test_monitor_de_c1_cabe_sem_deformar (tools.test_cgs.Arte) ... ok
+test_png_entregues (tools.test_cgs.Arte) ... ok
+test_helper_nao_pausa_nem_cria_conquista (tools.test_cgs.DadosETestes) ... ok
+test_ids_do_dados_batem_com_os_17 (tools.test_cgs.DadosETestes) ... ok
+test_cada_cg_tem_gancho_no_arquivo_certo (tools.test_cgs.Ganchos) ... ok
+test_janelas_fecham_com_2_a_4_falas_e_sem_pausa_nova (tools.test_cgs.Ganchos) ... ok
+test_roteiro_original_continua_la (tools.test_cgs.Ganchos) ... ok
+test_todo_retirar_fecha_algum_mostrar (tools.test_cgs.Ganchos) ... ok
+test_cleanup_preserves_copa_and_covers_new_people (tools.test_corpos_favores.CorposTest) ... ok
+test_every_delivered_pose_has_production_consumer (tools.test_corpos_favores.CorposTest) ... ok
+test_guto_foot_compensation_uses_pixel_coordinates (tools.test_corpos_favores.CorposTest) ... ok
+test_local_body_suppresses_portrait_but_remote_does_not (tools.test_corpos_favores.CorposTest) ... ok
+test_identidade_falante_e_isolamento (tools.test_avatares_favores.AvataresTest) ... ok
+test_all_new_expressions_use_real_art_in_each_outfit (tools.test_figurinos.FigurinosTests) ... ok
+test_all_visual_identities_have_a_real_playable_outfit (tools.test_figurinos.FigurinosTests) ... ok
+test_clothing_stays_consistent_inside_each_selected_encounter (tools.test_figurinos.FigurinosTests) ... ok
+test_club_staging_never_adds_a_fourth_body (tools.test_figurinos.FigurinosTests) ... ok
+test_new_art_is_distinct_and_alpha_is_usable (tools.test_figurinos.FigurinosTests) ... ok
+test_new_expression_names_are_consumed_by_actual_encounters (tools.test_figurinos.FigurinosTests) ... ok
+test_original_poses_are_still_declared_and_used_elsewhere (tools.test_figurinos.FigurinosTests) ... ok
+test_six_new_characters_are_centralized_once (tools.test_figurinos.FigurinosTests) ... ok
+test_43_variations_have_distinct_sources_alpha_and_declarations (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_eight_missing_original_states_are_generated_and_consumed (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_new_states_are_used_in_the_same_outfit_after_menus (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_original_outfits_also_have_three_distinct_states (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_previous_images_match_original_generation_record (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... ok
+test_rayane_study_is_preserved_but_not_adopted (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... ok
+test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... ok
+test_fifteen_deliverables_are_registered_and_match_provenance (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+test_original_pngs_remain_intact (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+test_scene_aliases_and_contact_portraits_use_same_identity (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 4.692s
+
+OK

@@ -1,0 +1,2375 @@
+{
+  "commit_original": "597abdb50f3e8cad8f9e8460113688692c06b4ac",
+  "tarefas": [
+    {
+      "id": "favor_iara_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\neutral.png",
+          "sha256": "d3be65bb216b4a643112225f3683dbcf41d54caf73c161f7fb32cf61eea3bfcb",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_alternativo_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\alternativo_explicando.png",
+          "sha256": "d911c60a5c8e05b74c83246c44c1a8283c8b8c9041959a43cb1559b3e36305c0",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_alternativo_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\alternativo_neutral.png",
+          "sha256": "35fe6397aad76b3e7a62c6d77f1ddbd116d2759f3ce6bf8edf80b965fdce3a56",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_alternativo_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\alternativo_reacao.png",
+          "sha256": "c8f625acbcedb9ffe4996ea19135807756b00bdbdf075535011c1243a38ffd0a",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\explicando.png",
+          "sha256": "d70b214cf178c7e6d59febe418a65ae29fd0c3cf593c2a3d373ade20a9934fee",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\reacao.png",
+          "sha256": "c80a8eab936c10e9f55559675917113e87e12ea2c2bf5f4cfea5d8a2e8a0ed26",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_iara_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_iara\\portrait.png",
+          "sha256": "80da5bfef8e2ae60f7dcc7672a67670c2ae4bb019a5cdffce1dcb7e2cf76d04f",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\neutral.png",
+          "sha256": "2f2b0329b0df7986150c6833eed5fd39d82581b8e738546f761ec963297ca415",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\alternativo_explicando.png",
+          "sha256": "48fad04c0e79fa341ac4d435ae2ebf19317bbce87b29abd7cfb79b4ffe5006cc",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\alternativo_neutral.png",
+          "sha256": "a1acb21549fef55c384b2baba247909dfc4054df5f864b9daba39e2594ef79ef",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\alternativo_reacao.png",
+          "sha256": "f9b80636990430c160d73a7bc770163169847c764b82a721a75e6df073799cd8",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\explicando.png",
+          "sha256": "bdcbaddc19ff0274e5c9167d04741fc0e21e2c7eec44f2c839e36bca16805bc9",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\reacao.png",
+          "sha256": "d18c045185006f5527fe8a37f50fe5d18285208888194f018710ebe52c245d76",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_ademar_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_ademar\\portrait.png",
+          "sha256": "e66a5ef788a9b593b3e49a06ef92bd2187fd47edc6acbadd1ae3fcd921aa7884",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\neutral.png",
+          "sha256": "5f36091860de678ed49e1c6998fb9ae94b4619aadb9b3f7a16a70e3cbdf87171",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_alternativo_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\alternativo_explicando.png",
+          "sha256": "abaca6a4b770b36177754a3bc4fd16f12781bc254daebe43472278edbfed9beb",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_alternativo_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\alternativo_neutral.png",
+          "sha256": "7369ae1fe3c46fa56a7f994383009b922af82c67f62e5fccd6d6c445d1c74b84",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_alternativo_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\alternativo_reacao.png",
+          "sha256": "4379a2f5e85a972783e9baba1ef3b3ff812e56921a512c7ed6a933d6f74cc054",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\explicando.png",
+          "sha256": "d3a1f3b7d7510bf8d0ec1a95fb4f387241c73cdb04827b5b0830d20fc1c31017",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\reacao.png",
+          "sha256": "123adbe69077ecb89787ab114c0f16ac6f25972a6e66d8d5d6d545a0a25c09fc",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nair_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nair\\portrait.png",
+          "sha256": "ec85eeaf96dea8f14ac00105f7d48eda0a391d0d9b90ac96c9a08d43c3c3259b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_supervisora\\neutral.png",
+          "sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_supervisora\\thinking.png",
+          "sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_base_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_supervisora_base_positive.png",
+          "sha256": "2416b444934fd27a76ff834d285ab32438c8dd3eaebabe69c71e5019d288aa3d",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_supervisora_retorno.png",
+          "sha256": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_supervisora_retorno_positive.png",
+          "sha256": "a54aa43a365e06b0a815d3e5979a3f7c54b2743aa8e825b980014a884c1b9b03",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_supervisora_retorno_thinking.png",
+          "sha256": "381856fbfcd8d20c7bca1f37d74e785daae9a53e8f3b28ffdd5811a8c9623356",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_supervisora_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_supervisora\\portrait.png",
+          "sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\amigo\\base.png",
+          "sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_base_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\npc_roommate_base\\out.png",
+          "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/amigo/base.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_base_positive.png",
+          "sha256": "22dc123ec766dc5ff41e72a7522531b9b8a928a84bf1c4eb856b33d08a92b33e",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_base_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\npc_roommate_base\\out.png",
+          "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/amigo/base.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_base_thinking.png",
+          "sha256": "14966258d89ea29f96f4d826f4bd521e2083db844ae9777a39340b80ad455314",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\npc_roommate_base\\out.png",
+          "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/amigo/base.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_retorno.png",
+          "sha256": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\npc_roommate_base\\out.png",
+          "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/amigo/base.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_retorno_positive.png",
+          "sha256": "c4de6be358bc7ad3ed86fadd285c8571d26b44c83ed488540f16dbcd067f3ff3",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\npc_roommate_base\\out.png",
+          "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/amigo/base.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_retorno_thinking.png",
+          "sha256": "2a182dceab232c256802cd37dff96e00cf8bdd9b42a02ba3a19d11ed349329b3",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_ceo\\neutral.png",
+          "sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_ceo\\thinking.png",
+          "sha256": "3e1390f9ce998328a8b37a2eb68b460bfe6777ea4c2a99bca5f58602267ffcbb",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_base_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\st_ceo_base_positive.png",
+          "sha256": "0e4d94ef7742e38a8359275d77207086c29e6c96e6d07f77f3950e4d109e265b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\st_ceo_retorno.png",
+          "sha256": "74c6041d459d3103a24dc3940e46b4d2d5df7439ebd2959764767de17ee5fe6f",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\st_ceo_retorno_positive.png",
+          "sha256": "490ce02d18916b47d3c1ca708ead2932ffbdfc8f917911f800fe4e64163f4384",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\st_ceo_retorno_thinking.png",
+          "sha256": "e08c6fc0518dfd9e269766f79f52fd781b6f66856b47d6cca90c80312e7cca57",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_ceo_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_ceo\\portrait.png",
+          "sha256": "9beafc61370b52f3891e94ecd0bb99b3aa218604cc7c058a6b387c1f5744c0b8",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\neutral.png",
+          "sha256": "9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_npc_italo_base\\out.png",
+          "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_npc_italo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\positive.png",
+          "sha256": "6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_npc_italo_base\\out.png",
+          "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_npc_italo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\retorno_neutral.png",
+          "sha256": "c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_npc_italo_base\\out.png",
+          "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_npc_italo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\retorno_positive.png",
+          "sha256": "9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_npc_italo_base\\out.png",
+          "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_npc_italo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\retorno_thinking.png",
+          "sha256": "efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "st_npc_italo_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_npc_italo_base\\out.png",
+          "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_npc_italo/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\thinking.png",
+          "sha256": "9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\neutral.png",
+          "sha256": "1e15a06fd53ab8277c0359be47bfd23b18805d209b81f3f13b79ccffea6e37f6",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\positive.png",
+          "sha256": "8d3113f2d2da0d1bb11c114ec4740c9ae9d69a8e824df6ea3ef3fe35cafa7655",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\retorno_neutral.png",
+          "sha256": "12db85921451d2b21434ae262cfd93c66e48d758094fe07bc74782556222fd29",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\retorno_positive.png",
+          "sha256": "0585900f01c338555f68b1e07c28121c4a6b3aca2284213296a5e9632e27a942",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\retorno_thinking.png",
+          "sha256": "ebbc49c15ec65c5c5f21e547c22d72f2ba22e30a9ded37ef25351d6dc209b29c",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_helena_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\thinking.png",
+          "sha256": "d5f639c9f18209eac2e53354a20421a2a90a61b83c13fb91a7b7dbacd45759fa",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\neutral.png",
+          "sha256": "7f328d10ca31df892a5904c2a8f8d9433f3186687cb0e3a609363a48117f46da",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\alternativo_explicando.png",
+          "sha256": "6d55993a083f09833918906a106070165d38756124c46b2b1fc9c09fb93474b9",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\alternativo_neutral.png",
+          "sha256": "486120eab20517cee5c905c4a6a8b634ffb8177fc62758a18f72e6b2b9155a55",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\alternativo_reacao.png",
+          "sha256": "282bf52934823964aa3744ab15001caae5f7a1c32855367ee710035ca90657c9",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\explicando.png",
+          "sha256": "d0811d9df0c0dce59bc18a2b3e9a39f52c65d04ae037b4641b34cd565603a202",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\reacao.png",
+          "sha256": "40ccd39893a3837bfe2903d152a66ce1e88e3e84aff9198ac0107626fc69d4b4",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_dora_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_dora\\portrait.png",
+          "sha256": "7f1d66584ac6df80ede7ac356b844404983d6f9e7d545765ea58ca2d62752802",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\neutral.png",
+          "sha256": "b26b64abf5db2d89e2b622233f7a8895b54c0efd936ae59d4759d3deefdbf7cf",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_alternativo_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_explicando.png",
+          "sha256": "3f5887ab48032ef074180091b144fe5ff58ddc1d641b8b12a333e7fbe6a1fdf6",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_alternativo_neutral",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_neutral.png",
+          "sha256": "65c62cb56061150e681bf0bf831326120cde164f709a3f38d1b16a409da7615a",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_alternativo_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_reacao.png",
+          "sha256": "6f8153a074e38a101453f13e61ddeb4a18ceda14201642dcb776056a409f39e9",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_explicando",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\explicando.png",
+          "sha256": "10b140ab5db74e61d58b05c0a0cca1367e58e530546ed038660f734988a78508",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_reacao",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\reacao.png",
+          "sha256": "ca93ea96029770ea6024861564336217a07a1f3b1c2b44d401b4e26d35826d72",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "favor_nina_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nina_base\\out.png",
+          "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nina/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\portrait.png",
+          "sha256": "f56971d64cd61ab8757fb010d7f31dceeeb78d6810f28fd03f1d23c920c35eb1",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\convivencia-2026-11-14\\referencias\\nina-cabelo-referencia-usuario.png",
+          "sha256": "15e83344a1aae8670a0fd2811ee21017d7fe3c60c46e91f149571aa46abdd407",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_base",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_qualidade\\neutral.png",
+          "sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_serious",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_qualidade\\serious.png",
+          "sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_qualidade\\thinking.png",
+          "sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_qualidade_retorno.png",
+          "sha256": "a670310a6422b696104b3ef4f295d74b2e52f28711983e5c5ce4b4c595cfdc7f",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno_positive",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_qualidade_retorno_positive.png",
+          "sha256": "69656e0da4336b83fb31774c467ef863edaaf6eaf96a6ce7a4502972cd9f0561",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno_thinking",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\co_qualidade_retorno_thinking.png",
+          "sha256": "ffda93b3e94fdb833e9a13cfa0677322b75a0ad9900d9d31fa229a16a1ea2643",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "co_qualidade_portrait",
+      "entradas_ordenadas": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\co_qualidade\\portrait.png",
+          "sha256": "fb4a2fa03b47bd0cc7be0bb20707b43eaad73357937cc4335e64932e99533796",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+          "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    },
+    {
+      "id": "cg_u2",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\u2.png",
+          "sha256": "349d8f49048d9135c933432556287b98afed5a60b4e75069239e595f91a4619b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png",
+          "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/st_ceo/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_c2",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\c2.png",
+          "sha256": "177d7a5baf39a79a4dac6987c2143edcea3508b6161722a5561ae78b5ab100dc",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+          "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_supervisora/neutral.png"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_c3",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\c3.png",
+          "sha256": "2070d36ac7fa7d7da0a354637b89aba482557b7e8d48a6df6b9ad817881d32c0",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png",
+          "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/co_qualidade/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_mostra",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_mostra.png",
+          "sha256": "3f00907e4e7d9e72cd6bd32179d67512b23e99e583e484534070281617d0363d",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_prova",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_prova.png",
+          "sha256": "4cbb5277f9452732cf29f2860e7db8d75d3a160a53cb4ba4bf7963d25b355c8d",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png",
+          "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/helena/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_feira",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_feira.png",
+          "sha256": "9c43b4251167aa212b2b20f2e482d8c30126f235f65ad2d21a11886598655b39",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_feira_noite",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_feira_noite.png",
+          "sha256": "5ba95f72d34a2e88b9f6bec84fb2a90a6d67b8f116b7895d39136e6a15923a7c",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png",
+          "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_nair/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_varal_chuva",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_varal_chuva.png",
+          "sha256": "ad4d4aa4a970a2311c3a244e3f829f7189bc219eccb7ef419b270930257d7c4b",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "cg_favor_varal_chuva_noite",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_varal_chuva_noite.png",
+          "sha256": "92bcfc8815d6ebf887b55cc66ab037d092ca12aba665eb9be8552d1fd1f49f30",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+          "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_dora/neutral.png"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png",
+          "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_iara/neutral.png"
+        }
+      ]
+    },
+    {
+      "id": "artefato_cine_foto_ademar",
+      "entradas_ordenadas": [
+        {
+          "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\favores\\artefatos\\cine_foto_ademar.png",
+          "sha256": "a894c302198418136dcc71a95eae9801b864ad6da72fd31679bc9da9fbb3c9f1",
+          "origem": "alvo no commit inicial",
+          "equivalente_atual": null
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+          "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": "game/images/characters/favor_ademar/neutral.png"
+        },
+        {
+          "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+          "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+          "origem": "referencia anexada na producao",
+          "equivalente_atual": null
+        }
+      ]
+    }
+  ]
+}

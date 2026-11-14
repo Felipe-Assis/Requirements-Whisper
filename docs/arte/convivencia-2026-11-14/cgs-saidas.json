@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cg_u2",
+    "kind": "cg",
+    "dest": "images/cgs/u2.png"
+  },
+  {
+    "id": "cg_c2",
+    "kind": "cg",
+    "dest": "images/cgs/c2.png"
+  },
+  {
+    "id": "cg_c3",
+    "kind": "cg",
+    "dest": "images/cgs/c3.png"
+  },
+  {
+    "id": "cg_favor_mostra",
+    "kind": "cg",
+    "dest": "images/cgs/favor_mostra.png"
+  },
+  {
+    "id": "cg_favor_prova",
+    "kind": "cg",
+    "dest": "images/cgs/favor_prova.png"
+  },
+  {
+    "id": "cg_favor_feira",
+    "kind": "cg",
+    "dest": "images/cgs/favor_feira.png"
+  },
+  {
+    "id": "cg_favor_feira_noite",
+    "kind": "cg",
+    "dest": "images/cgs/favor_feira_noite.png"
+  },
+  {
+    "id": "cg_favor_varal_chuva",
+    "kind": "cg",
+    "dest": "images/cgs/favor_varal_chuva.png"
+  },
+  {
+    "id": "cg_favor_varal_chuva_noite",
+    "kind": "cg",
+    "dest": "images/cgs/favor_varal_chuva_noite.png"
+  },
+  {
+    "id": "artefato_cine_foto_ademar",
+    "kind": "artefato",
+    "dest": "images/favores/artefatos/cine_foto_ademar.png"
+  }
+]

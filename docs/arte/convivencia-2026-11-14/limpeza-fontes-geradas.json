@@ -1,0 +1,613 @@
+{
+  "status": "bloqueado_pela_politica_da_ferramenta",
+  "motivo": "Copias brutas redundantes apos normalizacao, aplicacao e QA. Finais, prompts, hashes e provas preservados no repositorio.",
+  "entries": [
+    {
+      "session": "01a1da53-b457-7d31-a5ec-c6d7eb20d61b",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da53-b457-7d31-a5ec-c6d7eb20d61b",
+      "files": 1,
+      "bytes": 1364470,
+      "sha256": "4faa745420b45897a3adb046c496dff6a7ee74ae740a4e7cd44f5c2da1983d54"
+    },
+    {
+      "session": "01a1da57-f8b4-7db2-a023-e34856dd18ac",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da57-f8b4-7db2-a023-e34856dd18ac",
+      "files": 1,
+      "bytes": 1506548,
+      "sha256": "d3cfe2f1426cebb62b07d27f83d1f255c8f9b78f25812fec52c3404f1cd4f892"
+    },
+    {
+      "session": "01a1da57-f8b2-7111-b558-44c29bab0182",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da57-f8b2-7111-b558-44c29bab0182",
+      "files": 1,
+      "bytes": 1590646,
+      "sha256": "4b992103332a8f74f45796f799f610aef1602fc5773afdda20c0294522bf0a65"
+    },
+    {
+      "session": "01a1da53-b456-79b0-96de-2e9948d2bb7d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da53-b456-79b0-96de-2e9948d2bb7d",
+      "files": 1,
+      "bytes": 1344837,
+      "sha256": "bfbeef1807fc40fe87544a1d8465df02573826824da9b02109e3b9529bfe14b4"
+    },
+    {
+      "session": "01a1da55-1413-7dd2-bca3-14e06923b7a9",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da55-1413-7dd2-bca3-14e06923b7a9",
+      "files": 1,
+      "bytes": 1466464,
+      "sha256": "05b01aee3c0b176a6b015ece6a9ba37206ccd1c98081eb4b3b7d200563773c71"
+    },
+    {
+      "session": "01a1da55-1f94-7e20-9ed7-6704e964850d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da55-1f94-7e20-9ed7-6704e964850d",
+      "files": 1,
+      "bytes": 1509105,
+      "sha256": "75c0eeb42750286e203ca96871ca2327caf0055163267cff8633dcb118692c8e"
+    },
+    {
+      "session": "01a1da55-2aa0-7412-85a4-563e426114be",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da55-2aa0-7412-85a4-563e426114be",
+      "files": 1,
+      "bytes": 1597921,
+      "sha256": "047c3c652f393fccba45be580d3222efb12cf8a2f9fd3deaecd9a7c275c66187"
+    },
+    {
+      "session": "01a1da55-2dc1-76c3-9018-ea42e10fd1b3",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da55-2dc1-76c3-9018-ea42e10fd1b3",
+      "files": 1,
+      "bytes": 1713962,
+      "sha256": "deb58f4c55a4eab0a7f06f4a20bcbeebb7f519aac883c622ba430def02e5ff03"
+    },
+    {
+      "session": "01a1da56-58b8-7c53-a620-f1bf05f59158",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da56-58b8-7c53-a620-f1bf05f59158",
+      "files": 1,
+      "bytes": 1426588,
+      "sha256": "05776d3594d399073d3d466e3309466cfc6731687fe37b5887a358cc80a816ba"
+    },
+    {
+      "session": "01a1da56-660f-7903-a626-6783a0c14f05",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da56-660f-7903-a626-6783a0c14f05",
+      "files": 1,
+      "bytes": 1515132,
+      "sha256": "f49608887114b60f18c63f5ad5da0bde715a46f73cf097b3505338a754f2961e"
+    },
+    {
+      "session": "01a1da56-8c7e-73e1-8cf0-0e7feeb99332",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da56-8c7e-73e1-8cf0-0e7feeb99332",
+      "files": 1,
+      "bytes": 1567772,
+      "sha256": "d758efeabde9c1ecd1f100b9ee957206a7a10f11786d4b700fc8583a7ecd2cb3"
+    },
+    {
+      "session": "01a1da5a-3016-7101-ace4-5febc5a1a948",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5a-3016-7101-ace4-5febc5a1a948",
+      "files": 1,
+      "bytes": 2307992,
+      "sha256": "18d0a9498cabb9f487fe8de2e9a05c975834821144b37789737934bc6b94ae6c"
+    },
+    {
+      "session": "01a1da5a-2ff8-7883-a770-3198bf01fffa",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5a-2ff8-7883-a770-3198bf01fffa",
+      "files": 1,
+      "bytes": 2026127,
+      "sha256": "737974853241bf06d3c64124300605a1ff6df833adc25d0bca30ad3b5790fc9e"
+    },
+    {
+      "session": "01a1da5a-301b-78a0-99fd-51084319582a",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5a-301b-78a0-99fd-51084319582a",
+      "files": 1,
+      "bytes": 1977656,
+      "sha256": "c7ee443b7664dedc510957bc76a8e2fa3d4ad3860355470b818aa14add3b041d"
+    },
+    {
+      "session": "01a1da5a-3022-7aa3-8c47-99ce0dda68de",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5a-3022-7aa3-8c47-99ce0dda68de",
+      "files": 1,
+      "bytes": 2290354,
+      "sha256": "83370f36fd5e80b1a6fe464a6aa38ec7ad43272d8ac803c3163e0295984c1df2"
+    },
+    {
+      "session": "01a1da5b-8602-7ee1-a1c3-0213ea749fe5",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5b-8602-7ee1-a1c3-0213ea749fe5",
+      "files": 1,
+      "bytes": 2056222,
+      "sha256": "cd1537c16edb1e8d34aa37c264f4c56f9961fc20e0c48ca2c2794ff9919308eb"
+    },
+    {
+      "session": "01a1da5b-95de-7401-b798-9d95cb40f8ac",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5b-95de-7401-b798-9d95cb40f8ac",
+      "files": 1,
+      "bytes": 2403233,
+      "sha256": "16224d8eb1114bb87d8a64842af5f5a1bdc72ee245e90ea45a2e79831f4dca00"
+    },
+    {
+      "session": "01a1da5b-a202-78f2-9fda-a44879f85604",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5b-a202-78f2-9fda-a44879f85604",
+      "files": 1,
+      "bytes": 2161493,
+      "sha256": "6d3a3faf22ad08b5716543ca115d2d6b21e342162a236b4774521c230689c25d"
+    },
+    {
+      "session": "01a1da5b-d8f8-78b0-a9eb-11adc63646ec",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5b-d8f8-78b0-a9eb-11adc63646ec",
+      "files": 1,
+      "bytes": 2481955,
+      "sha256": "9a8e25539b348f36cef042281800c4c9c33942bd4d9392e8ebadbeeee066ab0f"
+    },
+    {
+      "session": "01a1da5c-ad75-7a11-b189-a6c1e2930ca8",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5c-ad75-7a11-b189-a6c1e2930ca8",
+      "files": 1,
+      "bytes": 2284509,
+      "sha256": "d81456681cd958a4f80b24f58b2ef38e4a639c94d366bb79473300dc25c5d8a0"
+    },
+    {
+      "session": "01a1da5d-1bbe-7112-b344-651582f37431",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-1bbe-7112-b344-651582f37431",
+      "files": 1,
+      "bytes": 1436837,
+      "sha256": "4fcdc6fe4e7b378564daa1e2ca70e0c2f1a36c94324cc765f57d2ab887670690"
+    },
+    {
+      "session": "01a1da5d-7a1d-7d83-86d6-8be99871a754",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-7a1d-7d83-86d6-8be99871a754",
+      "files": 1,
+      "bytes": 1353720,
+      "sha256": "fb6fe80c8ca4c79f3c365a0a142c5d425b429434ee2c94c1161a04b216b6fe8c"
+    },
+    {
+      "session": "01a1da5c-f631-7ee3-aa66-2667cdd10108",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5c-f631-7ee3-aa66-2667cdd10108",
+      "files": 1,
+      "bytes": 2901830,
+      "sha256": "265ead05aa8ecb33153dd9474565d76f1581120728cf7fad49682e4772ea129d"
+    },
+    {
+      "session": "01a1da5e-0882-7080-bd4b-234d4ed6bbdd",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5e-0882-7080-bd4b-234d4ed6bbdd",
+      "files": 1,
+      "bytes": 1395651,
+      "sha256": "9c59e589fdcfd694684183dfbc6ca844c4f2b85c900ab377b329e693053f0db3"
+    },
+    {
+      "session": "01a1da5e-ae9c-79e1-b2cc-b94a1ded68c0",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5e-ae9c-79e1-b2cc-b94a1ded68c0",
+      "files": 1,
+      "bytes": 1401250,
+      "sha256": "b243d27e6c4f19b16278023cb3a94cc701fd70af5fd1bd1cceda8db3db36d74f"
+    },
+    {
+      "session": "01a1da5e-ba5e-7513-8313-f05556e641b3",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5e-ba5e-7513-8313-f05556e641b3",
+      "files": 1,
+      "bytes": 1355731,
+      "sha256": "a39691cec4333d7a2244314aa89689a11bd1e34c89e6752420bfa00704cfc648"
+    },
+    {
+      "session": "01a1da5e-c915-7e52-b280-32f6bdc73abc",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5e-c915-7e52-b280-32f6bdc73abc",
+      "files": 1,
+      "bytes": 987733,
+      "sha256": "965efd93b036211cfd0be67db9b3b3e1506662e78a79c1fccaffd152f6765722"
+    },
+    {
+      "session": "01a1da5d-c766-7193-b8b8-41f7a787745d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-c766-7193-b8b8-41f7a787745d",
+      "files": 1,
+      "bytes": 1477149,
+      "sha256": "ef377e50fc6bc7b6f1fb4ea56e8bc7c38e90500c4879b847eb6da7e3d24ac654"
+    },
+    {
+      "session": "01a1da5d-c768-7541-9747-4e27722b1244",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-c768-7541-9747-4e27722b1244",
+      "files": 1,
+      "bytes": 1295627,
+      "sha256": "17a24f394d13c5d6345d01bba639163f56ac42002ba2dc10d73ee954f4adc9aa"
+    },
+    {
+      "session": "01a1da5d-c73b-7050-8ff5-e8a544b934eb",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-c73b-7050-8ff5-e8a544b934eb",
+      "files": 1,
+      "bytes": 1471681,
+      "sha256": "967939a6a3ba841312cb090663f02b9400dfb0a688b76b6213c24c23c0a31e6b"
+    },
+    {
+      "session": "01a1da5d-c75b-7e51-98e0-6adcea60cf92",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5d-c75b-7e51-98e0-6adcea60cf92",
+      "files": 1,
+      "bytes": 1530091,
+      "sha256": "25e59b9ff335c209c6cc64a1afd04342d73f219ad1c24303a186279a72ed06e9"
+    },
+    {
+      "session": "01a1da5f-78b9-7630-8e9b-d220bab541b0",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5f-78b9-7630-8e9b-d220bab541b0",
+      "files": 1,
+      "bytes": 1411259,
+      "sha256": "93beb92b0ec55dd96ee70cfb3b3c5f1dbfe63b65c308aa6a5d9755ca99b46f86"
+    },
+    {
+      "session": "01a1da5f-6258-7fd3-aff9-e1a69f788a9d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5f-6258-7fd3-aff9-e1a69f788a9d",
+      "files": 1,
+      "bytes": 1552607,
+      "sha256": "9c1b836d306c12d2cd5407f5f4e3f154baf2aa1b6cd41bb601646725a0ed2ca4"
+    },
+    {
+      "session": "01a1da5f-9116-7fb0-b2e5-c29341252584",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5f-9116-7fb0-b2e5-c29341252584",
+      "files": 1,
+      "bytes": 1543224,
+      "sha256": "2ffdc257266a5f20d120e5d9b42a9ff9521b2131a282cd4ce5a91e678bf19088"
+    },
+    {
+      "session": "01a1da5f-a5e7-7d30-8be5-b3bda3d37610",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5f-a5e7-7d30-8be5-b3bda3d37610",
+      "files": 1,
+      "bytes": 1481000,
+      "sha256": "487969bd286a52487b9687e89605e9cf8ee0cbe3909ec11a9eb062a2ba70b3ff"
+    },
+    {
+      "session": "01a1da5f-adcd-7543-ae5d-636b45168187",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da5f-adcd-7543-ae5d-636b45168187",
+      "files": 1,
+      "bytes": 1587351,
+      "sha256": "96d480f08526e54cf1da5f40305ae3b1ea07869709469d8276d77a09c8011dcb"
+    },
+    {
+      "session": "01a1da60-1732-71b1-9d3c-07ed42bb4943",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da60-1732-71b1-9d3c-07ed42bb4943",
+      "files": 1,
+      "bytes": 1531906,
+      "sha256": "1ddeb9ec913dc6b7ea6aedf7e3a84c6ffc67520f28477bc664d2cfa3036d3b01"
+    },
+    {
+      "session": "01a1da60-1d2c-7473-9a1a-3d003af39dd8",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da60-1d2c-7473-9a1a-3d003af39dd8",
+      "files": 1,
+      "bytes": 1426567,
+      "sha256": "a43d2e4e3a3286b4a809dec21e4065158e4245a71f6cff59db233d558dba5f84"
+    },
+    {
+      "session": "01a1da60-673b-76b2-8a15-1ca7f77001e2",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da60-673b-76b2-8a15-1ca7f77001e2",
+      "files": 1,
+      "bytes": 1462389,
+      "sha256": "b601af4668a439b498b80e09244aced1c54d1aee0cdcee0b8a70d815ff154b8f"
+    },
+    {
+      "session": "01a1da60-d24e-7421-a150-09a71c67a43d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da60-d24e-7421-a150-09a71c67a43d",
+      "files": 1,
+      "bytes": 1457637,
+      "sha256": "c599d9f2cfac8f16a611e2052030225bbbd8b1a2578f7242fe8fabffc06a75ba"
+    },
+    {
+      "session": "01a1da61-13b8-74e3-b034-59d56064ab72",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-13b8-74e3-b034-59d56064ab72",
+      "files": 1,
+      "bytes": 1633075,
+      "sha256": "687925a277520d9a5f2337b8c6179aaff9f2a37326f7366f68e6c213f49fcd0b"
+    },
+    {
+      "session": "01a1da61-5e45-7171-b1d6-ea0afb198426",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-5e45-7171-b1d6-ea0afb198426",
+      "files": 1,
+      "bytes": 1613000,
+      "sha256": "dfdcc1f94dfaab5fed5623ee1b81d6439a6f38b5ea55519314e530b4a409e36d"
+    },
+    {
+      "session": "01a1da61-634d-7792-b875-0a5262488193",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-634d-7792-b875-0a5262488193",
+      "files": 1,
+      "bytes": 1755944,
+      "sha256": "ff7017458348cbfe03feb560617b4f2f8c414b5070b3772ecdf43d1ca47b95e9"
+    },
+    {
+      "session": "01a1da61-7c9c-7a10-a15f-39e525177076",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-7c9c-7a10-a15f-39e525177076",
+      "files": 1,
+      "bytes": 1545331,
+      "sha256": "9f09f27f50e2897cadec30cc5ac76a45998c40bd6d0159a8e3c28a03b7af34e9"
+    },
+    {
+      "session": "01a1da61-d69b-7bd0-b0a7-5e60e54a7668",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-d69b-7bd0-b0a7-5e60e54a7668",
+      "files": 1,
+      "bytes": 1242594,
+      "sha256": "6bc8b37a25b15a0add5210dfe30f510cf53612a86cd0febd0ba0fa429351711b"
+    },
+    {
+      "session": "01a1da61-e9fb-7d00-9be3-55e28d64cc5f",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-e9fb-7d00-9be3-55e28d64cc5f",
+      "files": 1,
+      "bytes": 1708750,
+      "sha256": "67502826b72b3b5a40be6e703a64c8f22e0b201c411caa142d08e02f124d353d"
+    },
+    {
+      "session": "01a1da61-f634-7e52-89c5-5f1f9890d046",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da61-f634-7e52-89c5-5f1f9890d046",
+      "files": 1,
+      "bytes": 1517495,
+      "sha256": "a5184b0525d29628e2a380e856c4cd95af3e370ed276741307753380f319d3fb"
+    },
+    {
+      "session": "01a1da62-bfd8-7380-a1ae-eca4bd3e60e5",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da62-bfd8-7380-a1ae-eca4bd3e60e5",
+      "files": 1,
+      "bytes": 1478311,
+      "sha256": "731eb21475174bbd2f3e6832243c1895d04cf1cdf52c0314643cd406b458a09c"
+    },
+    {
+      "session": "01a1da62-bba3-79f2-a554-0d9fbe9da8d4",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da62-bba3-79f2-a554-0d9fbe9da8d4",
+      "files": 1,
+      "bytes": 1622215,
+      "sha256": "e5ad0cdf266528f11b701c752ef936f542316ac09683859244cd90758cd3e7a5"
+    },
+    {
+      "session": "01a1da63-8602-76c2-81bb-5c7109d06742",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da63-8602-76c2-81bb-5c7109d06742",
+      "files": 1,
+      "bytes": 1496178,
+      "sha256": "cee40493a55d1f11f6c9915e2e10b648e7e2eefb4852308c3a33ae643cfa15d4"
+    },
+    {
+      "session": "01a1da63-f3e2-76e0-a608-110ead235b89",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da63-f3e2-76e0-a608-110ead235b89",
+      "files": 1,
+      "bytes": 1694040,
+      "sha256": "664b867c638faf19bad0d207347472c6d23dbe3083a6e704ccda4d3070908203"
+    },
+    {
+      "session": "01a1da62-f82c-7540-bc9b-a0500c010690",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da62-f82c-7540-bc9b-a0500c010690",
+      "files": 1,
+      "bytes": 1446490,
+      "sha256": "667405ef86a274415b33121c5e1933dac282538616145edd1424ee7e9e0d71af"
+    },
+    {
+      "session": "01a1da63-051d-7ba3-93d0-e6d3ee60b265",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da63-051d-7ba3-93d0-e6d3ee60b265",
+      "files": 1,
+      "bytes": 1455758,
+      "sha256": "25aaa8b634ba940309758abdf9bf1fbf61ba3d81e63b58c936ad402b856ffefa"
+    },
+    {
+      "session": "01a1da63-225c-7d32-a19f-c8a5ef9eda5e",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da63-225c-7d32-a19f-c8a5ef9eda5e",
+      "files": 1,
+      "bytes": 1436809,
+      "sha256": "a3b18a0b4c5092c518cf621d35d00233b54930c6a56f798920472a66f772c48d"
+    },
+    {
+      "session": "01a1da64-58cb-7791-ad67-4e220b1fd83f",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-58cb-7791-ad67-4e220b1fd83f",
+      "files": 1,
+      "bytes": 1119173,
+      "sha256": "8563ccb8c4f6e6ec335343caeba1a23681651086d1a550378111581803d8f6bd"
+    },
+    {
+      "session": "01a1da64-0fab-72e0-812a-182762c5e1e3",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-0fab-72e0-812a-182762c5e1e3",
+      "files": 1,
+      "bytes": 1196676,
+      "sha256": "dc0fed215b01b90ae322d8c7720d5ed56024fd9283a7821067958badb0562ccd"
+    },
+    {
+      "session": "01a1da64-9ad8-7700-9c32-9ad6c4c6bc42",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-9ad8-7700-9c32-9ad6c4c6bc42",
+      "files": 1,
+      "bytes": 1336355,
+      "sha256": "9bee9cbb1933acce2f71d5574318e35f82fb56e2f19eef5dcb7f347bc7a60ee3"
+    },
+    {
+      "session": "01a1da65-6293-7751-873f-4133190d3232",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da65-6293-7751-873f-4133190d3232",
+      "files": 1,
+      "bytes": 1623524,
+      "sha256": "8d9a75c16aefa0cf9595b8473e17d1b86283b054ec6e008a506da5e3ee54ef54"
+    },
+    {
+      "session": "01a1da64-52c8-7c82-8e25-422af4e1bf11",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-52c8-7c82-8e25-422af4e1bf11",
+      "files": 1,
+      "bytes": 1393570,
+      "sha256": "0a9937993bf43f920f4f4524745f1a374319fd367f101edc543e8a137065d1d6"
+    },
+    {
+      "session": "01a1da64-80cb-7c52-a721-f9b845cad5da",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-80cb-7c52-a721-f9b845cad5da",
+      "files": 1,
+      "bytes": 1328948,
+      "sha256": "2c91470ec20533ba545fd29d105e42432e80ad9372815e4b223cf4f014a03b90"
+    },
+    {
+      "session": "01a1da64-aa75-73a1-a867-d521dcce0d1f",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da64-aa75-73a1-a867-d521dcce0d1f",
+      "files": 1,
+      "bytes": 1292894,
+      "sha256": "c9414ccb01635fa3174716b0a8dc3cbea77961b0426a103f0455773350e97730"
+    },
+    {
+      "session": "01a1da65-4c32-7071-9419-748e4a7a75dc",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da65-4c32-7071-9419-748e4a7a75dc",
+      "files": 1,
+      "bytes": 1444836,
+      "sha256": "02d5ca291e6204ed8cd8c8902988d002246ef5b0e4e272af9bd19bbd0c7c4e01"
+    },
+    {
+      "session": "01a1da65-e51a-75f2-8f3a-af96c141fea3",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da65-e51a-75f2-8f3a-af96c141fea3",
+      "files": 1,
+      "bytes": 1434504,
+      "sha256": "22aa4243f5229eb0b2a3bc62adc76e1c035b6aaabaf9e951ccdb079f5a3299e3"
+    },
+    {
+      "session": "01a1da66-5410-71e2-bc1b-bfe3147ef2d8",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da66-5410-71e2-bc1b-bfe3147ef2d8",
+      "files": 1,
+      "bytes": 1439378,
+      "sha256": "a7f22e02b73f69ca481fc3c16f4e18367ad002443fa0e473536fd99b03daaf37"
+    },
+    {
+      "session": "01a1da66-e1c2-7461-8b0f-2e0587d63f02",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da66-e1c2-7461-8b0f-2e0587d63f02",
+      "files": 1,
+      "bytes": 1390433,
+      "sha256": "8010d1b88aee42e56d6ac6c5ea082f4cc1d1956766ba2df906fa3e76da2ada28"
+    },
+    {
+      "session": "01a1da65-c987-7762-b366-25f2ca1788ae",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da65-c987-7762-b366-25f2ca1788ae",
+      "files": 1,
+      "bytes": 1409809,
+      "sha256": "7f5f435a00e4f3bd38e9f0eca1079285f66fe295cc339de48bbe85ed50f7414f"
+    },
+    {
+      "session": "01a1da66-1d58-7543-9778-a6557ac2729e",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da66-1d58-7543-9778-a6557ac2729e",
+      "files": 1,
+      "bytes": 1557077,
+      "sha256": "b70ed9fd2be870cb6f5d26e0bb34c4578dbecf047d7a9bef1864e49aa59a11d8"
+    },
+    {
+      "session": "01a1da66-7594-7b61-8b65-83292b546669",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da66-7594-7b61-8b65-83292b546669",
+      "files": 1,
+      "bytes": 1431602,
+      "sha256": "9c431eeb60c39f6f10eabe2f9e612178b613f373783ae15894359189dd8ce2d1"
+    },
+    {
+      "session": "01a1da66-a827-7880-bd5a-ddfc98c3694e",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da66-a827-7880-bd5a-ddfc98c3694e",
+      "files": 1,
+      "bytes": 1756854,
+      "sha256": "5880a1b5086893c5c421a606999dfa4f42faac01e4be5ff744e10ccf8e719f59"
+    },
+    {
+      "session": "01a1da67-0fc8-78b0-b2f4-3283bf21da88",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da67-0fc8-78b0-b2f4-3283bf21da88",
+      "files": 1,
+      "bytes": 1504369,
+      "sha256": "0027552c190dee60f16442c3cfeee54cfcc9eae48c3eb79eeeb11fe22228a6cc"
+    },
+    {
+      "session": "01a1da67-484d-7051-8164-1d57905094fa",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da67-484d-7051-8164-1d57905094fa",
+      "files": 1,
+      "bytes": 1456554,
+      "sha256": "70b39d022badf6a984bb194cdc215d954ab52be4298eda4b5b8df2684f9bf1e6"
+    },
+    {
+      "session": "01a1da67-f6f6-7e71-b7e0-314a340a0e69",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da67-f6f6-7e71-b7e0-314a340a0e69",
+      "files": 1,
+      "bytes": 1465371,
+      "sha256": "0bf3d4c2fd112c48bd7b0da9805892db3e50b066147d8cd3af09a78b890ad894"
+    },
+    {
+      "session": "01a1da68-80f4-73f2-aef7-fe5c46d0c3de",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da68-80f4-73f2-aef7-fe5c46d0c3de",
+      "files": 1,
+      "bytes": 1500894,
+      "sha256": "f290b9208379a568d23802fc7069cec44a02b012a105bf4a555499cd40fd1f10"
+    },
+    {
+      "session": "01a1da69-18cc-7c91-8b1f-8791f8db195f",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da69-18cc-7c91-8b1f-8791f8db195f",
+      "files": 1,
+      "bytes": 1415841,
+      "sha256": "478a44120dab7d727730861b6e71444229362bb1624999a7b245f32653c87a98"
+    },
+    {
+      "session": "01a1da69-4cdd-7420-9ed2-b0d5b54f201d",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da69-4cdd-7420-9ed2-b0d5b54f201d",
+      "files": 1,
+      "bytes": 1406816,
+      "sha256": "fe2c8555d00367a7f1abb1c1c367d766a2e46251d5fd1c43c141cc77e86eb7f4"
+    },
+    {
+      "session": "01a1da6a-0115-7d11-963d-79b24ef6ffd7",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da6a-0115-7d11-963d-79b24ef6ffd7",
+      "files": 1,
+      "bytes": 1510454,
+      "sha256": "0fca76f63fe69aab39853ddea7d5b77ccdd0f618c1414b8751e80a26efebbdba"
+    },
+    {
+      "session": "01a1da6a-b395-7ad0-864f-9d798de07553",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da6a-b395-7ad0-864f-9d798de07553",
+      "files": 1,
+      "bytes": 1512733,
+      "sha256": "38a2dd726833b03ee494c14598ea94a65eaaf5cb22e3f26b5c9b1dbdf327a36e"
+    },
+    {
+      "session": "01a1da6a-b677-7b63-a961-45b01182c098",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da6a-b677-7b63-a961-45b01182c098",
+      "files": 1,
+      "bytes": 1501319,
+      "sha256": "0e6d6be5d11584969aca67988c420885f8c6947b5c12a6dc8885d40711135623"
+    },
+    {
+      "session": "01a1da67-a520-72e3-91a1-d48fc980d1c6",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da67-a520-72e3-91a1-d48fc980d1c6",
+      "files": 1,
+      "bytes": 1456275,
+      "sha256": "5bdc719e9e82ee6160fd78f6265a996abb3f4a97c6395c60daca36776dbec3f1"
+    },
+    {
+      "session": "01a1da67-d5df-73a2-a2c7-4ddc844a5583",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da67-d5df-73a2-a2c7-4ddc844a5583",
+      "files": 1,
+      "bytes": 1529890,
+      "sha256": "c1e63024e92b9eb69417d2a3afdfe1228b4ba84f7b8b0c309af651d1e898b18c"
+    },
+    {
+      "session": "01a1da68-0577-7ce0-8f21-55d8819b153a",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da68-0577-7ce0-8f21-55d8819b153a",
+      "files": 1,
+      "bytes": 1547360,
+      "sha256": "d43481ff7fedcdc3bfa6aeeff79feea5a68a29abccbd2f73578cde183418f2de"
+    },
+    {
+      "session": "01a1da68-903c-7d42-9d44-8a87e4d09876",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da68-903c-7d42-9d44-8a87e4d09876",
+      "files": 1,
+      "bytes": 1656176,
+      "sha256": "772004f9e29e9fb87fc658e9c3ef252bc14bace119faf2cb5d8b63b2f1a82dc7"
+    },
+    {
+      "session": "01a1da69-4490-7350-88af-5264b4251759",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da69-4490-7350-88af-5264b4251759",
+      "files": 1,
+      "bytes": 1577008,
+      "sha256": "bce07ec9b23538fb1a6dc2e3ce1afb4d815f24a08eb782337b12e9d8edd884a9"
+    },
+    {
+      "session": "01a1da69-4c06-7811-808b-dbb3c2258e53",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da69-4c06-7811-808b-dbb3c2258e53",
+      "files": 1,
+      "bytes": 1505121,
+      "sha256": "6ce769fd98b8de4933e78b65cbdc16d98ff0610af03ba983f22ecaa204c46bcf"
+    },
+    {
+      "session": "01a1da53-b42b-7a31-a35e-4aabfc2e0cbe",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da53-b42b-7a31-a35e-4aabfc2e0cbe",
+      "files": 1,
+      "bytes": 1422891,
+      "sha256": "2a71a5925648a4c433adfcb8fb124e30fc80f9f2a882faea6e44812e19d9f64b"
+    },
+    {
+      "session": "01a1da53-b454-72f1-8f83-e5729ff2d26f",
+      "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1da53-b454-72f1-8f83-e5729ff2d26f",
+      "files": 1,
+      "bytes": 1675944,
+      "sha256": "031c1246c09800809d8f242db72d3324c758f518542249fd338cbfb5a4f09e7b"
+    }
+  ],
+  "pastas_remanescentes": 86,
+  "bytes_remanescentes": 135100865,
+  "motivo_retencao": "Exclusao validada por caminho, ausencia de links e hash; exec_command rejeitou o comando Remove-Item por politica. Nenhuma tentativa de contorno.",
+  "responsavel": "coordenacao da entrega",
+  "revisao": "2026-11-14"
+}

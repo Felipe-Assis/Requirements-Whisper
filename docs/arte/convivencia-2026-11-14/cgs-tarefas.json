@@ -1,0 +1,143 @@
+[
+  {
+    "id": "cg_u2",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de homem à DIREITA, colete cinza, Vinícius. \nModificar só a identidade solicitada nos personagens indicados: Vinícius: mudar SOMENTE a íris para CINZA; conservar corte ondulado arrumado, rosto e tamanho dos olhos.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\u2.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\st_ceo_base\\out.png"
+    ],
+    "target": "game/images/cgs/u2.png",
+    "identidades": [
+      "st_ceo"
+    ]
+  },
+  {
+    "id": "cg_c2",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher ao centro-esquerda, cabelo escuro e fones, Rosângela. Imagem 4: NOVA IDENTIDADE APROVADA de mulher à DIREITA, cabelo curto claro e camisa xadrez, Ingrid. \nModificar só a identidade solicitada nos personagens indicados: Rosângela: mudar SOMENTE a íris para VERDE; mesmo desenho e tamanho dos olhos, fisionomia, cabelo e postura. Ingrid: mudar SOMENTE a íris para AZUL; conservar cabelo curto claro, corpo, roupas, acessórios e desenho/tamanho dos olhos.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\c2.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_supervisora_base\\out.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png"
+    ],
+    "target": "game/images/cgs/c2.png",
+    "identidades": [
+      "co_qualidade"
+    ],
+    "errata_presenca": {
+      "data": "2026-11-14",
+      "personagem_centro_esquerda": "Kauã (co_dev), de cabelo preso, barba curta, fones e moletom oliva; não Rosângela (co_supervisora).",
+      "dependencia_correta": "Ingrid (co_qualidade), à direita, com olhos azuis.",
+      "observacao": "O prompt histórico executado permanece intacto. Kauã está de olhos fechados e foi preservado corretamente no PNG; a identificação errada não exige regenerar a imagem."
+    }
+  },
+  {
+    "id": "cg_c3",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher SENTADA à DIREITA, cabelo curto claro, Ingrid. \nModificar só a identidade solicitada nos personagens indicados: Ingrid: mudar SOMENTE a íris para AZUL; conservar cabelo curto claro, corpo, roupas, acessórios e desenho/tamanho dos olhos.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\c3.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\co_qualidade_base\\out.png"
+    ],
+    "target": "game/images/cgs/c3.png",
+    "identidades": [
+      "co_qualidade"
+    ]
+  },
+  {
+    "id": "cg_favor_mostra",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher central de cabelo prateado e óculos, Helena. \nModificar só a identidade solicitada nos personagens indicados: Helena Duarte: mudar SOMENTE a íris para CINZA; conservar cabelo prateado, óculos, idade e acessórios.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_mostra.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_mostra.png",
+    "identidades": [
+      "favor_helena"
+    ]
+  },
+  {
+    "id": "cg_favor_prova",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher sentada de cabelo prateado e óculos, Helena. \nModificar só a identidade solicitada nos personagens indicados: Helena Duarte: mudar SOMENTE a íris para CINZA; conservar cabelo prateado, óculos, idade e acessórios.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_prova.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_helena_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_prova.png",
+    "identidades": [
+      "favor_helena"
+    ]
+  },
+  {
+    "id": "cg_favor_feira",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de senhora grisalha sentada à banca, Dona Nair. \nModificar só a identidade solicitada nos personagens indicados: Dona Nair: senhora IDOSA de cerca de 70 ANOS de pele mais clara, olhos AZUIS e expressão meiga; conservar cabelo grisalho cacheado, corpo e roupa. Preservar velhice LEGÍVEL através de pálpebras e bochechas levemente caídas e poucas linhas gráficas de idade. Não rejuvenescer, não usar face jovem lisa nem olhos enormes.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_feira.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_feira.png",
+    "identidades": [
+      "favor_nair"
+    ]
+  },
+  {
+    "id": "cg_favor_feira_noite",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de senhora grisalha sentada à banca, Dona Nair. \nModificar só a identidade solicitada nos personagens indicados: Dona Nair: senhora IDOSA de cerca de 70 ANOS de pele mais clara, olhos AZUIS e expressão meiga; conservar cabelo grisalho cacheado, corpo e roupa. Preservar velhice LEGÍVEL através de pálpebras e bochechas levemente caídas e poucas linhas gráficas de idade. Não rejuvenescer, não usar face jovem lisa nem olhos enormes.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_feira_noite.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_nair_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_feira_noite.png",
+    "identidades": [
+      "favor_nair"
+    ]
+  },
+  {
+    "id": "cg_favor_varal_chuva",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher à ESQUERDA com jaqueta oliva e mecha grisalha, Dora. Imagem 4: NOVA IDENTIDADE APROVADA de mulher à DIREITA, blusa petróleo e cabelo escuro comprido, Iara. \nModificar só a identidade solicitada nos personagens indicados: Dora: mudar SOMENTE a íris para VERDE; preservar maturidade, mecha grisalha, cabelo, rosto e tamanho dos olhos. Iara: tornar a pele CLARA, conservar cabelo escuro, fisionomia, corpo, roupa e acessórios.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_varal_chuva.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_varal_chuva.png",
+    "identidades": [
+      "favor_dora",
+      "favor_iara"
+    ]
+  },
+  {
+    "id": "cg_favor_varal_chuva_noite",
+    "prompt": "Use case: identity-preserve. Edição pontual de CG de visual novel. Imagem 1: CG ALVO ORIGINAL. Imagem 2: Emily, somente traço. Imagem 3: NOVA IDENTIDADE APROVADA de mulher à ESQUERDA com jaqueta oliva e mecha grisalha, Dora. Imagem 4: NOVA IDENTIDADE APROVADA de mulher à DIREITA, blusa petróleo e cabelo escuro comprido, Iara. \nModificar só a identidade solicitada nos personagens indicados: Dora: mudar SOMENTE a íris para VERDE; preservar maturidade, mecha grisalha, cabelo, rosto e tamanho dos olhos. Iara: tornar a pele CLARA, conservar cabelo escuro, fisionomia, corpo, roupa e acessórios.\nPreservar EXATAMENTE composição, enquadramento horizontal 16:9, pessoas presentes, suas posições, POSES, EXPRESSÕES, direção do olhar, roupas e objetos da CG ALVO. Referências de identidade não substituem roupa nem pose da CG. Preservar cenário, luz, horário, clima, reflexos, cores de fundo, objetos e espaço inferior da caixa de diálogo. Imagem diurna permanece diurna, noturna permanece noturna. Mesmo estilo ilustrado de traço simples do alvo/Emily, sem realismo. Não incluir pessoa ausente, não acrescentar texto, não mudar olhos em tamanho/desenho. PNG opaco, horizontal 16:9, sem marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\cgs\\favor_varal_chuva_noite.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_dora_base\\out.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_iara_base\\out.png"
+    ],
+    "target": "game/images/cgs/favor_varal_chuva_noite.png",
+    "identidades": [
+      "favor_dora",
+      "favor_iara"
+    ]
+  },
+  {
+    "id": "artefato_cine_foto_ademar",
+    "prompt": "Use case: identity-preserve. Edição pontual de artefato narrativo. Imagem 1: fotografia sépia ORIGINAL ALVO, preservar tudo exceto simplificação do rosto. Imagem 2: NOVA BASE APROVADA do Seu Ademar para identidade. Imagem 3: Emily, somente referência de traço. Seu Ademar: homem IDOSO de cerca de 70 ANOS, simplificar o rosto no traço da Emily, remover micro-rugas e modelagem realista. Preservar velhice LEGÍVEL: rosto alongado envelhecido, bochechas e pálpebras levemente caídas, sobrancelhas e bigode grisalhos, poucas linhas gráficas grandes de idade. Não usar face jovem lisa, olhos enormes nem bebê de cabelo grisalho. Mesmo cabelo grisalho, corpo e postura. Manter EXATAMENTE fotografia envelhecida sépia, papel e borda gasta, textura do papel, homem de camisa clara segurando placa vazia, pose, idade idosa de 70 anos, mãos, corpo, roupa, obra, ferramentas, rua, árvores, casas e enquadramento horizontal. Apenas o rosto do homem deve ter desenho mais simples coerente com nova base, com poucas linhas gráficas de idade; conservar leitura de senhor idoso. Não trocar roupa por roupa da base. Não colorir, não modernizar, não remover textura do papel. Mesmas bordas/alpha do ALVO. Sem texto novo ou marca d'água.",
+    "refs": [
+      "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\favores\\artefatos\\cine_foto_ademar.png",
+      "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\arte\\staging\\favor_ademar_base\\out.png",
+      "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png"
+    ],
+    "target": "game/images/favores/artefatos/cine_foto_ademar.png",
+    "identidades": [
+      "favor_ademar"
+    ]
+  }
+]

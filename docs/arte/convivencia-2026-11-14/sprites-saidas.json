@@ -1,0 +1,372 @@
+[
+  {
+    "id": "favor_iara_base",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/neutral.png"
+  },
+  {
+    "id": "favor_iara_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/alternativo_explicando.png"
+  },
+  {
+    "id": "favor_iara_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/alternativo_neutral.png"
+  },
+  {
+    "id": "favor_iara_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/alternativo_reacao.png"
+  },
+  {
+    "id": "favor_iara_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/explicando.png"
+  },
+  {
+    "id": "favor_iara_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_iara/reacao.png"
+  },
+  {
+    "id": "favor_iara_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/favor_iara/portrait.png"
+  },
+  {
+    "id": "favor_ademar_base",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/neutral.png"
+  },
+  {
+    "id": "favor_ademar_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/alternativo_explicando.png"
+  },
+  {
+    "id": "favor_ademar_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/alternativo_neutral.png"
+  },
+  {
+    "id": "favor_ademar_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/alternativo_reacao.png"
+  },
+  {
+    "id": "favor_ademar_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/explicando.png"
+  },
+  {
+    "id": "favor_ademar_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_ademar/reacao.png"
+  },
+  {
+    "id": "favor_ademar_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/favor_ademar/portrait.png"
+  },
+  {
+    "id": "favor_nair_base",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/neutral.png"
+  },
+  {
+    "id": "favor_nair_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/alternativo_explicando.png"
+  },
+  {
+    "id": "favor_nair_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/alternativo_neutral.png"
+  },
+  {
+    "id": "favor_nair_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/alternativo_reacao.png"
+  },
+  {
+    "id": "favor_nair_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/explicando.png"
+  },
+  {
+    "id": "favor_nair_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nair/reacao.png"
+  },
+  {
+    "id": "favor_nair_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/favor_nair/portrait.png"
+  },
+  {
+    "id": "co_supervisora_base",
+    "kind": "sprite",
+    "dest": "images/characters/co_supervisora/neutral.png"
+  },
+  {
+    "id": "co_supervisora_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/co_supervisora/thinking.png"
+  },
+  {
+    "id": "co_supervisora_co_supervisora_base_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_supervisora_base_positive.png"
+  },
+  {
+    "id": "co_supervisora_co_supervisora_retorno",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_supervisora_retorno.png"
+  },
+  {
+    "id": "co_supervisora_co_supervisora_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_supervisora_retorno_positive.png"
+  },
+  {
+    "id": "co_supervisora_co_supervisora_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_supervisora_retorno_thinking.png"
+  },
+  {
+    "id": "co_supervisora_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/co_supervisora/portrait.png"
+  },
+  {
+    "id": "npc_roommate_base",
+    "kind": "sprite",
+    "dest": "images/characters/amigo/base.png"
+  },
+  {
+    "id": "npc_roommate_npc_roommate_base_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/npc_roommate_base_positive.png"
+  },
+  {
+    "id": "npc_roommate_npc_roommate_base_thinking",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/npc_roommate_base_thinking.png"
+  },
+  {
+    "id": "npc_roommate_npc_roommate_retorno",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/npc_roommate_retorno.png"
+  },
+  {
+    "id": "npc_roommate_npc_roommate_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/npc_roommate_retorno_positive.png"
+  },
+  {
+    "id": "npc_roommate_npc_roommate_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/npc_roommate_retorno_thinking.png"
+  },
+  {
+    "id": "st_ceo_base",
+    "kind": "sprite",
+    "dest": "images/characters/st_ceo/neutral.png"
+  },
+  {
+    "id": "st_ceo_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/st_ceo/thinking.png"
+  },
+  {
+    "id": "st_ceo_st_ceo_base_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/st_ceo_base_positive.png"
+  },
+  {
+    "id": "st_ceo_st_ceo_retorno",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/st_ceo_retorno.png"
+  },
+  {
+    "id": "st_ceo_st_ceo_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/st_ceo_retorno_positive.png"
+  },
+  {
+    "id": "st_ceo_st_ceo_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/st_ceo_retorno_thinking.png"
+  },
+  {
+    "id": "st_ceo_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/st_ceo/portrait.png"
+  },
+  {
+    "id": "st_npc_italo_base",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/neutral.png"
+  },
+  {
+    "id": "st_npc_italo_positive",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/positive.png"
+  },
+  {
+    "id": "st_npc_italo_retorno_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/retorno_neutral.png"
+  },
+  {
+    "id": "st_npc_italo_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/retorno_positive.png"
+  },
+  {
+    "id": "st_npc_italo_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/retorno_thinking.png"
+  },
+  {
+    "id": "st_npc_italo_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/st_npc_italo/thinking.png"
+  },
+  {
+    "id": "favor_helena_base",
+    "kind": "sprite",
+    "dest": "images/characters/helena/neutral.png"
+  },
+  {
+    "id": "favor_helena_positive",
+    "kind": "sprite",
+    "dest": "images/characters/helena/positive.png"
+  },
+  {
+    "id": "favor_helena_retorno_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/helena/retorno_neutral.png"
+  },
+  {
+    "id": "favor_helena_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/characters/helena/retorno_positive.png"
+  },
+  {
+    "id": "favor_helena_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/helena/retorno_thinking.png"
+  },
+  {
+    "id": "favor_helena_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/helena/thinking.png"
+  },
+  {
+    "id": "favor_dora_base",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/neutral.png"
+  },
+  {
+    "id": "favor_dora_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/alternativo_explicando.png"
+  },
+  {
+    "id": "favor_dora_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/alternativo_neutral.png"
+  },
+  {
+    "id": "favor_dora_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/alternativo_reacao.png"
+  },
+  {
+    "id": "favor_dora_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/explicando.png"
+  },
+  {
+    "id": "favor_dora_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_dora/reacao.png"
+  },
+  {
+    "id": "favor_dora_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/favor_dora/portrait.png"
+  },
+  {
+    "id": "favor_nina_base",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/neutral.png"
+  },
+  {
+    "id": "favor_nina_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/alternativo_explicando.png"
+  },
+  {
+    "id": "favor_nina_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/alternativo_neutral.png"
+  },
+  {
+    "id": "favor_nina_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/alternativo_reacao.png"
+  },
+  {
+    "id": "favor_nina_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/explicando.png"
+  },
+  {
+    "id": "favor_nina_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_nina/reacao.png"
+  },
+  {
+    "id": "favor_nina_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/favor_nina/portrait.png"
+  },
+  {
+    "id": "co_qualidade_base",
+    "kind": "sprite",
+    "dest": "images/characters/co_qualidade/neutral.png"
+  },
+  {
+    "id": "co_qualidade_serious",
+    "kind": "sprite",
+    "dest": "images/characters/co_qualidade/serious.png"
+  },
+  {
+    "id": "co_qualidade_thinking",
+    "kind": "sprite",
+    "dest": "images/characters/co_qualidade/thinking.png"
+  },
+  {
+    "id": "co_qualidade_co_qualidade_retorno",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_qualidade_retorno.png"
+  },
+  {
+    "id": "co_qualidade_co_qualidade_retorno_positive",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_qualidade_retorno_positive.png"
+  },
+  {
+    "id": "co_qualidade_co_qualidade_retorno_thinking",
+    "kind": "sprite",
+    "dest": "images/evolucao/figurinos/co_qualidade_retorno_thinking.png"
+  },
+  {
+    "id": "co_qualidade_portrait",
+    "kind": "portrait",
+    "dest": "images/characters/co_qualidade/portrait.png"
+  }
+]

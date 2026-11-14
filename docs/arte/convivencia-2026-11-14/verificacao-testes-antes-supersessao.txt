@@ -1,0 +1,102 @@
+test_manifestos_e_monitor_na_entrega_final (tools.test_cgs.Arte) ... ok
+test_monitor_de_c1_cabe_sem_deformar (tools.test_cgs.Arte) ... ok
+test_png_entregues (tools.test_cgs.Arte) ... ok
+test_helper_nao_pausa_nem_cria_conquista (tools.test_cgs.DadosETestes) ... ok
+test_ids_do_dados_batem_com_os_17 (tools.test_cgs.DadosETestes) ... ok
+test_cada_cg_tem_gancho_no_arquivo_certo (tools.test_cgs.Ganchos) ... ok
+test_janelas_fecham_com_2_a_4_falas_e_sem_pausa_nova (tools.test_cgs.Ganchos) ... ok
+test_roteiro_original_continua_la (tools.test_cgs.Ganchos) ... ok
+test_todo_retirar_fecha_algum_mostrar (tools.test_cgs.Ganchos) ... ok
+test_cleanup_preserves_copa_and_covers_new_people (tools.test_corpos_favores.CorposTest) ... ok
+test_every_delivered_pose_has_production_consumer (tools.test_corpos_favores.CorposTest) ... ok
+test_guto_foot_compensation_uses_pixel_coordinates (tools.test_corpos_favores.CorposTest) ... ok
+test_local_body_suppresses_portrait_but_remote_does_not (tools.test_corpos_favores.CorposTest) ... ok
+test_identidade_falante_e_isolamento (tools.test_avatares_favores.AvataresTest) ... ok
+test_all_new_expressions_use_real_art_in_each_outfit (tools.test_figurinos.FigurinosTests) ... ok
+test_all_visual_identities_have_a_real_playable_outfit (tools.test_figurinos.FigurinosTests) ... ok
+test_clothing_stays_consistent_inside_each_selected_encounter (tools.test_figurinos.FigurinosTests) ... ok
+test_club_staging_never_adds_a_fourth_body (tools.test_figurinos.FigurinosTests) ... ok
+test_new_art_is_distinct_and_alpha_is_usable (tools.test_figurinos.FigurinosTests) ... ok
+test_new_expression_names_are_consumed_by_actual_encounters (tools.test_figurinos.FigurinosTests) ... ok
+test_original_poses_are_still_declared_and_used_elsewhere (tools.test_figurinos.FigurinosTests) ... ok
+test_six_new_characters_are_centralized_once (tools.test_figurinos.FigurinosTests) ... ok
+test_43_variations_have_distinct_sources_alpha_and_declarations (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_eight_missing_original_states_are_generated_and_consumed (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_new_states_are_used_in_the_same_outfit_after_menus (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_original_outfits_also_have_three_distinct_states (tools.test_figurinos_expressoes.ExpressoesFigurinosTests) ... ok
+test_previous_images_match_original_generation_record (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... ok
+test_rayane_study_is_preserved_but_not_adopted (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... ok
+test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) ... test_fifteen_deliverables_are_registered_and_match_provenance (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+test_original_pngs_remain_intact (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+test_scene_aliases_and_contact_portraits_use_same_identity (tools.test_harmonizacao.HarmonizacaoTests) ... ok
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='neutral')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: '9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6' != '5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600'
+- 9a70f8a68af7507b6f4b8c06c21056f8a97b1a579791bd7fd29bae5bcdddc6b6
++ 5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600
+
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='positive')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: '6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb' != 'b839b93fc41ab67fb708c27ca2c32eb6f952a0d946703458a80dd16f68ddf747'
+- 6f2ac81aca391657151c1cabb49012a673efcc75970d22e0f7960b89531a17bb
++ b839b93fc41ab67fb708c27ca2c32eb6f952a0d946703458a80dd16f68ddf747
+
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='retorno_neutral')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: 'c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24' != '07ef81b9dd813e3c963dd5894c7b985d17edebcbaeeaa1eae3e1d55dd1ae5b24'
+- c2b97f5655d40f604905f04fab0163b1465ceae2f488aaf42376bb5bd093ea24
++ 07ef81b9dd813e3c963dd5894c7b985d17edebcbaeeaa1eae3e1d55dd1ae5b24
+
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='retorno_positive')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: '9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b' != 'aa81fde65fa28025124bbcf61c8c6481290233b6555abdb166b6b2669cd1a350'
+- 9b012173ac781fdfb315dc36f6c45df514061fa23364d66c61cb6d3bee0d947b
++ aa81fde65fa28025124bbcf61c8c6481290233b6555abdb166b6b2669cd1a350
+
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='retorno_thinking')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: 'efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83' != 'b4e096d898cb380119f8c77c5925932d95713124bf17db35a3230ee4692d6e46'
+- efcf096f885d6d6007d5ee5fb1ddd2d08130bcdec50df7d16843d0f5a9c43f83
++ b4e096d898cb380119f8c77c5925932d95713124bf17db35a3230ee4692d6e46
+
+
+======================================================================
+FAIL: test_twelve_states_have_new_art_and_preserved_references (tools.test_revisao_rayane_italo.RevisaoRayaneItaloTests) (character='st_npc_italo', state='thinking')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_revisao_rayane_italo.py", line 27, in test_twelve_states_have_new_art_and_preserved_references
+    self.assertEqual(row["sha256"], digest)
+AssertionError: '9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e' != 'a3f716b994ab71357df5873393cf519860642a5b64ca70a680877784a66f0a4c'
+- 9b32b4bd6de497f93c6f99dfdf38a9d04fc5f14380ab68c34f38024d7af15b4e
++ a3f716b994ab71357df5873393cf519860642a5b64ca70a680877784a66f0a4c
+
+
+----------------------------------------------------------------------
+Ran 32 tests in 5.102s
+
+FAILED (failures=6)

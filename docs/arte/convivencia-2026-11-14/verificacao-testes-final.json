@@ -1,0 +1,13 @@
+{
+  "command": "python -m unittest tools.test_cgs tools.test_corpos_favores tools.test_avatares_favores tools.test_figurinos tools.test_figurinos_expressoes tools.test_revisao_rayane_italo tools.test_harmonizacao -v",
+  "environment": {
+    "RW_CGS_FINAL": "1",
+    "PYTHONUTF8": "1"
+  },
+  "exit_code": 0,
+  "tests": 32,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "nota": "Coordenacao atualizou teste Italo para validar cadeia de supersessao aprovada preservando verificacoes de referencias/declaracoes/dimensoes/alpha."
+}

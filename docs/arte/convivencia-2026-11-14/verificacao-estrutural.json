@@ -1,0 +1,1401 @@
+{
+  "assets_conferidos": 84,
+  "hashes_unicos": 84,
+  "foto_original_nina_preservada": true,
+  "assets": [
+    {
+      "id": "favor_iara_base",
+      "path": "game/images/characters/favor_iara/neutral.png",
+      "sha256": "1b64de03e228956947a4365a554722bb5cd64ce6f45aaccfbd4fda9d5b325590",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7294483184814453,
+      "bbox_alpha_240": [
+        293,
+        25,
+        731,
+        1512
+      ]
+    },
+    {
+      "id": "favor_ademar_base",
+      "path": "game/images/characters/favor_ademar/neutral.png",
+      "sha256": "8a93012ddc3f4a4c1b1147e5538d29d31259ce975c4ad51bd03e6b16b4675506",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7341766357421875,
+      "bbox_alpha_240": [
+        289,
+        26,
+        736,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nair_base",
+      "path": "game/images/characters/favor_nair/neutral.png",
+      "sha256": "e6825c3d159871c9e9f4931b8142fd526235dea24704ef1101fe2c7fa7e38ced",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6730734507242838,
+      "bbox_alpha_240": [
+        253,
+        25,
+        772,
+        1513
+      ]
+    },
+    {
+      "id": "co_supervisora_base",
+      "path": "game/images/characters/co_supervisora/neutral.png",
+      "sha256": "5d54ea809b40869e337ec07ffc0204fefb853ede499e0b84bfae1d9741985423",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7177321116129557,
+      "bbox_alpha_240": [
+        232,
+        25,
+        792,
+        1513
+      ]
+    },
+    {
+      "id": "npc_roommate_base",
+      "path": "game/images/characters/amigo/base.png",
+      "sha256": "c059c44d42dbdf0729b9287624849d467ea6abd4ce7cc1dccb7b73790413492c",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7395661671956381,
+      "bbox_alpha_240": [
+        286,
+        26,
+        738,
+        1513
+      ]
+    },
+    {
+      "id": "st_ceo_base",
+      "path": "game/images/characters/st_ceo/neutral.png",
+      "sha256": "9bdb73b375acf739f4309d59030c12b023aa2addf417ec615339bf3609c23b01",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7484238942464193,
+      "bbox_alpha_240": [
+        77,
+        25,
+        948,
+        1512
+      ]
+    },
+    {
+      "id": "st_npc_italo_base",
+      "path": "game/images/characters/st_npc_italo/neutral.png",
+      "sha256": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7291622161865234,
+      "bbox_alpha_240": [
+        277,
+        25,
+        748,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_base",
+      "path": "game/images/characters/helena/neutral.png",
+      "sha256": "9ed74f1b46957c2dc6258892a037641e2f6f0c89bb77686383d7d772b6460d66",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6885280609130859,
+      "bbox_alpha_240": [
+        193,
+        25,
+        831,
+        1513
+      ]
+    },
+    {
+      "id": "favor_dora_base",
+      "path": "game/images/characters/favor_dora/neutral.png",
+      "sha256": "967a25ffa39b5862701e9db66a100a3e5ad26cebf7a999be427f3584e2451726",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7501004536946615,
+      "bbox_alpha_240": [
+        307,
+        26,
+        716,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_base",
+      "path": "game/images/characters/favor_nina/neutral.png",
+      "sha256": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7229874928792318,
+      "bbox_alpha_240": [
+        262,
+        26,
+        762,
+        1513
+      ]
+    },
+    {
+      "id": "co_qualidade_base",
+      "path": "game/images/characters/co_qualidade/neutral.png",
+      "sha256": "7a877fc84ed9b74230b466641651ff2c54bf35b991feeb4e77aebe780f1ca0a6",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6877689361572266,
+      "bbox_alpha_240": [
+        227,
+        25,
+        798,
+        1513
+      ]
+    },
+    {
+      "id": "cg_u2",
+      "path": "game/images/cgs/u2.png",
+      "sha256": "06971287dc9bf1f4e3d6596f7b6a8d285b42c99a93252fa067d66c7d829aa417",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_c3",
+      "path": "game/images/cgs/c3.png",
+      "sha256": "1bd910170401ddb3826fb1298b15ee2b95a440a9164d8b8751cb3c3aa3aad717",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_mostra",
+      "path": "game/images/cgs/favor_mostra.png",
+      "sha256": "4b1f6b1dd1674cc69899ed90d19d7b01b285ce3d67f7a0ede7ae0c51bc5652da",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_c2",
+      "path": "game/images/cgs/c2.png",
+      "sha256": "935e1e7a5ae50b810644ad2e00d361b1c449af34d53df57e2279605482d18f6f",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_prova",
+      "path": "game/images/cgs/favor_prova.png",
+      "sha256": "550a37b169d22be8fcf897e232937df109ac1d388e9394f25d1857607b00c3f1",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_feira",
+      "path": "game/images/cgs/favor_feira.png",
+      "sha256": "c381b81a4414a6e727cd707557e2054d5629f55fdcea98916f87f8ee5d9dfba9",
+      "original_preservado_no_git": true,
+      "size": [
+        1671,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_feira_noite",
+      "path": "game/images/cgs/favor_feira_noite.png",
+      "sha256": "539355e58bc9d2e73d645be17d3ce888ec6f12c5404ffaf11c748e74bdaef814",
+      "original_preservado_no_git": true,
+      "size": [
+        1671,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_varal_chuva",
+      "path": "game/images/cgs/favor_varal_chuva.png",
+      "sha256": "2336b9384d32828ac2e7f16ce503eb692e469cc25f35f21162a22744d47b76b6",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "cg_favor_varal_chuva_noite",
+      "path": "game/images/cgs/favor_varal_chuva_noite.png",
+      "sha256": "34d9b1cc559b497417362296f6b9cb1eabd115fa6fe87023d0353d445e0654d0",
+      "original_preservado_no_git": true,
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "favor_iara_alternativo_explicando",
+      "path": "game/images/characters/favor_iara/alternativo_explicando.png",
+      "sha256": "44d81c142fe7d3c0d2ee3a027ce03669f634ef6e99afac88141c1e204b1c1fd4",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6968682607014974,
+      "bbox_alpha_240": [
+        153,
+        24,
+        871,
+        1513
+      ]
+    },
+    {
+      "id": "favor_iara_alternativo_neutral",
+      "path": "game/images/characters/favor_iara/alternativo_neutral.png",
+      "sha256": "0a4d874707fbc9021bc6e5e959dcd5198584c89eb3d87f886849b46d8d20f46b",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7047532399495443,
+      "bbox_alpha_240": [
+        284,
+        25,
+        740,
+        1513
+      ]
+    },
+    {
+      "id": "artefato_cine_foto_ademar",
+      "path": "game/images/favores/artefatos/cine_foto_ademar.png",
+      "sha256": "8b5bb336e7129825825b30aa49c143482bd99724e4d024545bcc4a611c435583",
+      "original_preservado_no_git": true,
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "id": "favor_iara_alternativo_reacao",
+      "path": "game/images/characters/favor_iara/alternativo_reacao.png",
+      "sha256": "b2302b0335a327c4e8b76a7ab4f81a4cd85c79fe0cd5b3d07d9ed9744b0e6b5e",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7050209045410156,
+      "bbox_alpha_240": [
+        213,
+        25,
+        811,
+        1513
+      ]
+    },
+    {
+      "id": "favor_iara_explicando",
+      "path": "game/images/characters/favor_iara/explicando.png",
+      "sha256": "ea10d34d9aff45e214940535713cec22096cba83613b4ba1869dec62905c7af2",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7268511454264323,
+      "bbox_alpha_240": [
+        134,
+        25,
+        891,
+        1513
+      ]
+    },
+    {
+      "id": "favor_iara_reacao",
+      "path": "game/images/characters/favor_iara/reacao.png",
+      "sha256": "32ab9f02e365befe92cd08f67f4fd560d611dd066090a3fa5139708fe42d6187",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7248261769612631,
+      "bbox_alpha_240": [
+        242,
+        24,
+        782,
+        1513
+      ]
+    },
+    {
+      "id": "favor_iara_portrait",
+      "path": "game/images/characters/favor_iara/portrait.png",
+      "sha256": "7c29d5c4477618f3b02a284a2ce4559ae96e0189bae7930f9d7c605f20997fd4",
+      "original_preservado_no_git": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.5890324804326316
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno_thinking",
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno_thinking.png",
+      "sha256": "02b1222be643c9548cbfc73c7ca53b840e11384b986963e33cc39958393e5e04",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7698065439860026,
+      "bbox_alpha_240": [
+        306,
+        26,
+        717,
+        1513
+      ]
+    },
+    {
+      "id": "st_ceo_portrait",
+      "path": "game/images/characters/st_ceo/portrait.png",
+      "sha256": "cb11e74c62b929637c97df1bb518b7bb18965a23ae87457f7cb68be3ed2c7483",
+      "original_preservado_no_git": true,
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.5372674418604652
+    },
+    {
+      "id": "st_npc_italo_positive",
+      "path": "game/images/characters/st_npc_italo/positive.png",
+      "sha256": "b839b93fc41ab67fb708c27ca2c32eb6f952a0d946703458a80dd16f68ddf747",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7284126281738281,
+      "bbox_alpha_240": [
+        276,
+        25,
+        747,
+        1513
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_neutral",
+      "path": "game/images/characters/st_npc_italo/retorno_neutral.png",
+      "sha256": "07ef81b9dd813e3c963dd5894c7b985d17edebcbaeeaa1eae3e1d55dd1ae5b24",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7297833760579427,
+      "bbox_alpha_240": [
+        278,
+        25,
+        746,
+        1513
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_explicando",
+      "path": "game/images/characters/favor_ademar/alternativo_explicando.png",
+      "sha256": "f3b8c892790d79a6b8f16945161d7e6f16a9bab379bfe9345505acf1bdd1c27e",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7472852071126302,
+      "bbox_alpha_240": [
+        217,
+        24,
+        806,
+        1513
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_positive",
+      "path": "game/images/characters/st_npc_italo/retorno_positive.png",
+      "sha256": "aa81fde65fa28025124bbcf61c8c6481290233b6555abdb166b6b2669cd1a350",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7276172637939453,
+      "bbox_alpha_240": [
+        275,
+        26,
+        748,
+        1513
+      ]
+    },
+    {
+      "id": "st_npc_italo_retorno_thinking",
+      "path": "game/images/characters/st_npc_italo/retorno_thinking.png",
+      "sha256": "b4e096d898cb380119f8c77c5925932d95713124bf17db35a3230ee4692d6e46",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7279891967773438,
+      "bbox_alpha_240": [
+        277,
+        25,
+        747,
+        1513
+      ]
+    },
+    {
+      "id": "st_npc_italo_thinking",
+      "path": "game/images/characters/st_npc_italo/thinking.png",
+      "sha256": "a3f716b994ab71357df5873393cf519860642a5b64ca70a680877784a66f0a4c",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7288424173990885,
+      "bbox_alpha_240": [
+        276,
+        26,
+        747,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_positive",
+      "path": "game/images/characters/helena/positive.png",
+      "sha256": "b1cee719e6fdfea008c896e9d6013f91d36c2bd0487917eb2e900e16e86d111e",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6861553192138672,
+      "bbox_alpha_240": [
+        192,
+        26,
+        831,
+        1513
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_neutral",
+      "path": "game/images/characters/favor_ademar/alternativo_neutral.png",
+      "sha256": "6f9666f098a7c10a4201f882620d9250596c10dcc3177d905cd640ada0eb0369",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7337379455566406,
+      "bbox_alpha_240": [
+        292,
+        25,
+        731,
+        1513
+      ]
+    },
+    {
+      "id": "favor_ademar_alternativo_reacao",
+      "path": "game/images/characters/favor_ademar/alternativo_reacao.png",
+      "sha256": "e7b5269fcb8f622f07f4ffc705edad51bb88ed378d3257a58c67b759d4344798",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7471917470296224,
+      "bbox_alpha_240": [
+        289,
+        25,
+        735,
+        1512
+      ]
+    },
+    {
+      "id": "favor_ademar_explicando",
+      "path": "game/images/characters/favor_ademar/explicando.png",
+      "sha256": "142a204824203fcd956d6fd1313a03602a4dd98ec995fce7ad7bba5eefd9d337",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7273413340250651,
+      "bbox_alpha_240": [
+        156,
+        26,
+        868,
+        1512
+      ]
+    },
+    {
+      "id": "favor_ademar_reacao",
+      "path": "game/images/characters/favor_ademar/reacao.png",
+      "sha256": "470775d594d35e806242e3ce59949e4476f731c0f258a57067855ce863915473",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7381852467854818,
+      "bbox_alpha_240": [
+        252,
+        26,
+        771,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_neutral",
+      "path": "game/images/characters/helena/retorno_neutral.png",
+      "sha256": "bcabe91a7514b8a90f267d1ff4d4a3b76e88d93968031f7c3741d4b4f3193c7a",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6793562571207682,
+      "bbox_alpha_240": [
+        183,
+        26,
+        841,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_positive",
+      "path": "game/images/characters/helena/retorno_positive.png",
+      "sha256": "f66932cc9621ecbd9c3d7465ba08da0430872a803843d0a2a94f00f2b5a4bc73",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6762765248616537,
+      "bbox_alpha_240": [
+        184,
+        26,
+        841,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_retorno_thinking",
+      "path": "game/images/characters/helena/retorno_thinking.png",
+      "sha256": "afb937b2a510eec8f0d22ccda7c9296de980635918624f38e979f15337e4b770",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6864172617594401,
+      "bbox_alpha_240": [
+        239,
+        25,
+        784,
+        1513
+      ]
+    },
+    {
+      "id": "favor_helena_thinking",
+      "path": "game/images/characters/helena/thinking.png",
+      "sha256": "4bd2faa251c0cef26385e8c5559830d1af9b0f9a25af6f72ad6135a566080ba0",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6953271230061849,
+      "bbox_alpha_240": [
+        249,
+        26,
+        774,
+        1513
+      ]
+    },
+    {
+      "id": "favor_ademar_portrait",
+      "path": "game/images/characters/favor_ademar/portrait.png",
+      "sha256": "435960feb892a5b5efc3cfb6ca8ee459467dfa8a7623f8fcafe37655b3314bec",
+      "original_preservado_no_git": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.5579459922824315
+    },
+    {
+      "id": "favor_nair_alternativo_explicando",
+      "path": "game/images/characters/favor_nair/alternativo_explicando.png",
+      "sha256": "4f5f95376e8f1443f29e4e6aeaf18dcb056cb8e8952678e3d030ac92b5b2fd57",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6762383778889974,
+      "bbox_alpha_240": [
+        150,
+        26,
+        873,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nair_alternativo_neutral",
+      "path": "game/images/characters/favor_nair/alternativo_neutral.png",
+      "sha256": "3cbfb28ad922e7901e12a1393aaca6af112ba8009556c930fa2843ab521dc634",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6722704569498698,
+      "bbox_alpha_240": [
+        251,
+        26,
+        773,
+        1513
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_explicando",
+      "path": "game/images/characters/favor_dora/alternativo_explicando.png",
+      "sha256": "313a7f8fa423f765932dfedd472433c975005f6a2254524d004d52018b7648e6",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7494621276855469,
+      "bbox_alpha_240": [
+        163,
+        26,
+        861,
+        1512
+      ]
+    },
+    {
+      "id": "favor_nair_alternativo_reacao",
+      "path": "game/images/characters/favor_nair/alternativo_reacao.png",
+      "sha256": "78289ff067532442367a0786b1112c8276beaea1d88f140485b645417c977217",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6842136383056641,
+      "bbox_alpha_240": [
+        251,
+        25,
+        773,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nair_explicando",
+      "path": "game/images/characters/favor_nair/explicando.png",
+      "sha256": "3d06a66bdc1e1df1e7d2297309a4df98c628dd07c7f464bb0dd975a9ca2ecdac",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6688550313313802,
+      "bbox_alpha_240": [
+        144,
+        25,
+        880,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nair_reacao",
+      "path": "game/images/characters/favor_nair/reacao.png",
+      "sha256": "c8c178481839f929da0b7329ce8781c42d6c6d52b09645450c87cea11d393063",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6738554636637369,
+      "bbox_alpha_240": [
+        222,
+        25,
+        801,
+        1513
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_neutral",
+      "path": "game/images/characters/favor_dora/alternativo_neutral.png",
+      "sha256": "c49f4d485d36fb49f8327060820d32905ab6524feeafa9e5a6786fe1a56563ee",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7531585693359375,
+      "bbox_alpha_240": [
+        304,
+        26,
+        720,
+        1513
+      ]
+    },
+    {
+      "id": "favor_dora_alternativo_reacao",
+      "path": "game/images/characters/favor_dora/alternativo_reacao.png",
+      "sha256": "8406038895948ce0bd1f59440f3fc75a9270941d8b51a999d9a70ceba2d580f0",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7719720204671224,
+      "bbox_alpha_240": [
+        326,
+        26,
+        698,
+        1512
+      ]
+    },
+    {
+      "id": "favor_dora_explicando",
+      "path": "game/images/characters/favor_dora/explicando.png",
+      "sha256": "075faffc315a67fa33916babae0f71f4c30ac50df568d5d4ee97d5a4efd26523",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7373816172281901,
+      "bbox_alpha_240": [
+        156,
+        25,
+        868,
+        1513
+      ]
+    },
+    {
+      "id": "favor_dora_portrait",
+      "path": "game/images/characters/favor_dora/portrait.png",
+      "sha256": "e36134b6eaee95de52f680ce2a50ebd9233aec0fed2e21f2b9ac1c0a116ad902",
+      "original_preservado_no_git": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.616707238590895
+    },
+    {
+      "id": "favor_nair_portrait",
+      "path": "game/images/characters/favor_nair/portrait.png",
+      "sha256": "3f8e6595b626faaad22edd8cab55843446f014b4ed54fbd447fc366ffcd4fc59",
+      "original_preservado_no_git": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.5953764540392594
+    },
+    {
+      "id": "co_supervisora_thinking",
+      "path": "game/images/characters/co_supervisora/thinking.png",
+      "sha256": "25bc732b2af93b8fd92d388a26e6c47822bb80d1106194defc41494fee2d0bf1",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7177600860595703,
+      "bbox_alpha_240": [
+        237,
+        25,
+        786,
+        1513
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno",
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno.png",
+      "sha256": "5bfbf20415b203bf15f7577e612c9b253b7b0f4f47c4388fb70e97ea5e0ca0b1",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7175623575846354,
+      "bbox_alpha_240": [
+        231,
+        25,
+        793,
+        1512
+      ]
+    },
+    {
+      "id": "favor_dora_reacao",
+      "path": "game/images/characters/favor_dora/reacao.png",
+      "sha256": "794a281540155155a230b283e74afc4fe5ee1772810578514f417c8d0db1dc86",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7625522613525391,
+      "bbox_alpha_240": [
+        320,
+        25,
+        703,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_alternativo_explicando",
+      "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "sha256": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7302188873291016,
+      "bbox_alpha_240": [
+        241,
+        26,
+        784,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_alternativo_neutral",
+      "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "sha256": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7161439259847006,
+      "bbox_alpha_240": [
+        258,
+        25,
+        765,
+        1513
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_base_positive",
+      "path": "game/images/evolucao/figurinos/co_supervisora_base_positive.png",
+      "sha256": "123ffbf5a605e6a7060cede4563c38d8ac591509b1744aee55b759a4677e9b5e",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7223192850748698,
+      "bbox_alpha_240": [
+        221,
+        26,
+        803,
+        1513
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno_positive",
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno_positive.png",
+      "sha256": "b2accc728631070bcd5399166db062ba5b883cf00b98ca53d9e1b40532141f7f",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7161776224772135,
+      "bbox_alpha_240": [
+        205,
+        26,
+        819,
+        1512
+      ]
+    },
+    {
+      "id": "co_supervisora_co_supervisora_retorno_thinking",
+      "path": "game/images/evolucao/figurinos/co_supervisora_retorno_thinking.png",
+      "sha256": "7edffdc59fb96b9b0448ba6fdf17d83e6662c1b989db0ce0c1226bce76ce619d",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7215741475423177,
+      "bbox_alpha_240": [
+        272,
+        26,
+        751,
+        1513
+      ]
+    },
+    {
+      "id": "co_supervisora_portrait",
+      "path": "game/images/characters/co_supervisora/portrait.png",
+      "sha256": "75090aa4129730f79c36845daaaf51e33f8819775ca94d28eecd105752daff23",
+      "original_preservado_no_git": true,
+      "size": [
+        1378,
+        1141
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.4101073715033664
+    },
+    {
+      "id": "favor_nina_alternativo_reacao",
+      "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "sha256": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7313041687011719,
+      "bbox_alpha_240": [
+        257,
+        25,
+        766,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_explicando",
+      "path": "game/images/characters/favor_nina/explicando.png",
+      "sha256": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7176628112792969,
+      "bbox_alpha_240": [
+        192,
+        25,
+        832,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_reacao",
+      "path": "game/images/characters/favor_nina/reacao.png",
+      "sha256": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7273209889729818,
+      "bbox_alpha_240": [
+        247,
+        25,
+        776,
+        1513
+      ]
+    },
+    {
+      "id": "favor_nina_portrait",
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "sha256": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9",
+      "original_preservado_no_git": true,
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.37110782974545253
+    },
+    {
+      "id": "npc_roommate_npc_roommate_base_positive",
+      "path": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+      "sha256": "cbdebe648ba73c67a8a46a3b391efd15288c713160c23c4ab09685edb017778a",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7376009623209635,
+      "bbox_alpha_240": [
+        220,
+        26,
+        805,
+        1512
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_base_thinking",
+      "path": "game/images/evolucao/figurinos/npc_roommate_base_thinking.png",
+      "sha256": "ccf00b20450228435a8d32b2fdec6368e24e0dfc86e5b89febe72816467dabed",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7401758829752604,
+      "bbox_alpha_240": [
+        286,
+        25,
+        739,
+        1513
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno",
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno.png",
+      "sha256": "8f693941c3fcb151315d8d55303a05ed1fde5d4c54c682fd6efd2c4ea55b4d10",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7387955983479818,
+      "bbox_alpha_240": [
+        283,
+        26,
+        740,
+        1513
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno_positive",
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno_positive.png",
+      "sha256": "05938e66d88201f8459efbad951d130d3fafb74a669958ef25acabf402c70dd9",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7340005238850912,
+      "bbox_alpha_240": [
+        239,
+        26,
+        784,
+        1513
+      ]
+    },
+    {
+      "id": "npc_roommate_npc_roommate_retorno_thinking",
+      "path": "game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png",
+      "sha256": "d9e733175746eb16de2eebede7c880dbe706d3b5ec972da2daa46db39e8e5cfb",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7381420135498047,
+      "bbox_alpha_240": [
+        286,
+        25,
+        737,
+        1513
+      ]
+    },
+    {
+      "id": "st_ceo_thinking",
+      "path": "game/images/characters/st_ceo/thinking.png",
+      "sha256": "ea2d4c5b106417c6644e8d0ef47f93c60e314943e42b99bfe95a790b29057893",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7746334075927734,
+      "bbox_alpha_240": [
+        308,
+        25,
+        717,
+        1513
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_base_positive",
+      "path": "game/images/evolucao/figurinos/st_ceo_base_positive.png",
+      "sha256": "5d6e6001099eeead1c0a7ae302a850c37e7b8bda8f8201424a102e1edba6fa81",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7442906697591146,
+      "bbox_alpha_240": [
+        68,
+        26,
+        954,
+        1513
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno",
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno.png",
+      "sha256": "3496e23301ed73b6806a9eda7815e53dede2450cd297406dcd4b36155cb328b1",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7483329772949219,
+      "bbox_alpha_240": [
+        76,
+        27,
+        947,
+        1512
+      ]
+    },
+    {
+      "id": "st_ceo_st_ceo_retorno_positive",
+      "path": "game/images/evolucao/figurinos/st_ceo_retorno_positive.png",
+      "sha256": "4e5811d099f16947d0d1e445abff12878d0e82c258e5303cee58f40863956481",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7446212768554688,
+      "bbox_alpha_240": [
+        76,
+        26,
+        948,
+        1512
+      ]
+    },
+    {
+      "id": "co_qualidade_serious",
+      "path": "game/images/characters/co_qualidade/serious.png",
+      "sha256": "5486856b7c67c48a1c3d469bc3ac396c245192dbcb3d2198ce0ed3e5f44827aa",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7413202921549479,
+      "bbox_alpha_240": [
+        291,
+        26,
+        731,
+        1513
+      ]
+    },
+    {
+      "id": "co_qualidade_thinking",
+      "path": "game/images/characters/co_qualidade/thinking.png",
+      "sha256": "f9cc405117cec6e700bf715bf87069834faab851cace3705892beed2e6339e4b",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.7111619313557943,
+      "bbox_alpha_240": [
+        237,
+        30,
+        787,
+        1513
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno",
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno.png",
+      "sha256": "bd2b5f2f86648dc01eb74cbd8d1e56c259b4cf3feb02f8e0cca3192e09cbe82c",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6999645233154297,
+      "bbox_alpha_240": [
+        235,
+        27,
+        790,
+        1513
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno_positive",
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno_positive.png",
+      "sha256": "378cbd0060dc1b1782a527a9fae4199600dcb97545f975a1a2688cba31c00a81",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6986815134684244,
+      "bbox_alpha_240": [
+        231,
+        27,
+        793,
+        1513
+      ]
+    },
+    {
+      "id": "co_qualidade_co_qualidade_retorno_thinking",
+      "path": "game/images/evolucao/figurinos/co_qualidade_retorno_thinking.png",
+      "sha256": "0582929b72bc161f72ec96ab44e4f62f9eddc835a75cfbc48f42b2047edbed66",
+      "original_preservado_no_git": true,
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.6997337341308594,
+      "bbox_alpha_240": [
+        235,
+        26,
+        788,
+        1512
+      ]
+    },
+    {
+      "id": "co_qualidade_portrait",
+      "path": "game/images/characters/co_qualidade/portrait.png",
+      "sha256": "8340e09c17ce189ae6cf3d01ed7b973f45568c43a18ea0830e04ce504d5690bd",
+      "original_preservado_no_git": true,
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "fracao_transparente": 0.4856618962432916
+    }
+  ]
+}
