@@ -1,0 +1,155 @@
+﻿{
+    "data":  "2026-11-14",
+    "origem":  "Imagens anexadas pelo autor ao relato de playtest",
+    "base_git":  "f7246bb",
+    "preservacao":  "PNG original, sem edicao",
+    "anexos":  [
+                   {
+                       "imagem":  1,
+                       "arquivo":  "01.png",
+                       "original":  "orca-paste-1794696313344-a86c45a7-5335-4cd6-87d2-e5c5bed054b6.png",
+                       "bytes":  4207424,
+                       "sha256":  "3406e75a0d67e4424d28e9728f6f77de9eb1cc39d42e15901b57d70fc75f3aa2"
+                   },
+                   {
+                       "imagem":  2,
+                       "arquivo":  "02.png",
+                       "original":  "orca-paste-1794696403975-0f20a54a-e55e-4d4e-9acd-ad435f4b0f27.png",
+                       "bytes":  4601381,
+                       "sha256":  "658698c08163a903bf6dd5eccef831312f8a6787e9f19c71a0d6e290e91b7e14"
+                   },
+                   {
+                       "imagem":  3,
+                       "arquivo":  "03.png",
+                       "original":  "orca-paste-1794696430100-0712798d-d5cc-41c4-a38d-1e2988b190e8.png",
+                       "bytes":  118860,
+                       "sha256":  "0d54c1c3ced8d33ecdca5136509f9a033805568577fe23608b77bd5db3a7cf62"
+                   },
+                   {
+                       "imagem":  4,
+                       "arquivo":  "04.png",
+                       "original":  "orca-paste-1794696464923-e3950507-e5de-41f8-affc-c2d09c2ed111.png",
+                       "bytes":  619278,
+                       "sha256":  "162b01fd20da7d3cd054b730134ca0db9d218d1559f7cad899d94c8dc5c1ecc8"
+                   },
+                   {
+                       "imagem":  5,
+                       "arquivo":  "05.png",
+                       "original":  "orca-paste-1794696511320-87f640ff-50c5-443e-b1fe-3bb1c7211460.png",
+                       "bytes":  4594263,
+                       "sha256":  "386d9839af76d2540657fc5d9105d6f638d36fa583e8b8eb6077ae4a55e458d2"
+                   },
+                   {
+                       "imagem":  6,
+                       "arquivo":  "06.png",
+                       "original":  "orca-paste-1794696537574-d0b6404b-4875-4bd5-83a0-5bdfa7906de8.png",
+                       "bytes":  1409862,
+                       "sha256":  "a1f61a256bfe69b93ca7c47da93265f611c6a4ee86fb311bd9d1833fb32bd88c"
+                   },
+                   {
+                       "imagem":  7,
+                       "arquivo":  "07.png",
+                       "original":  "orca-paste-1794696587430-9b1a27ff-5ed7-4864-9dac-6c7dc5bda3e2.png",
+                       "bytes":  8135619,
+                       "sha256":  "85c6c9d4a0e4236078836095fed00b57c302b1a2a6c69c98cf4a73df34013c81"
+                   },
+                   {
+                       "imagem":  8,
+                       "arquivo":  "08.png",
+                       "original":  "orca-paste-1794696647156-7b065b88-d5c8-4daa-9f3f-af2c7ab39962.png",
+                       "bytes":  746009,
+                       "sha256":  "ba4e24285502b5a6954137450ed5c77c60622a03be808b90d9ce6f6e2588856b"
+                   },
+                   {
+                       "imagem":  9,
+                       "arquivo":  "09.png",
+                       "original":  "orca-paste-1794696708042-b725b44e-de26-4358-903f-d18da6f232a9.png",
+                       "bytes":  10694707,
+                       "sha256":  "5ec9ba631a89b0b63876ff0a166781fc56d7f116b7ca392555ec80aae88a1698"
+                   },
+                   {
+                       "imagem":  10,
+                       "arquivo":  "10.png",
+                       "original":  "orca-paste-1794696865620-d4c5a3df-5af4-48de-839c-cebffff382ab.png",
+                       "bytes":  10713571,
+                       "sha256":  "f808a1c224c8a87025dc893da03986f4ae7dbdb066156845ea32b0f20cf8d660"
+                   },
+                   {
+                       "imagem":  11,
+                       "arquivo":  "11.png",
+                       "original":  "orca-paste-1794696906613-29fe49a6-79f0-4a65-a5ef-3d13c2ff69d4.png",
+                       "bytes":  202174,
+                       "sha256":  "4fa3861887268e369fdbb37c33b75b3585e821e05c2aa6299145e58d6bcf0038"
+                   },
+                   {
+                       "imagem":  12,
+                       "arquivo":  "12.png",
+                       "original":  "orca-paste-1794697002348-83c395f1-4f71-40bd-aeb8-875d017ee840.png",
+                       "bytes":  195109,
+                       "sha256":  "272a501e8c68ae6ac3665c96845d7cca3865e8c6053eeb02cd359586d54afa7d"
+                   },
+                   {
+                       "imagem":  13,
+                       "arquivo":  "13.png",
+                       "original":  "orca-paste-1794697033230-82e734ff-4b2c-44e6-8b40-f82b7e8d2a0c.png",
+                       "bytes":  3781667,
+                       "sha256":  "5a2fe2dc3929bfcec5552fa69a5cb3304134be2bb19ed46baa2992934c456377"
+                   },
+                   {
+                       "imagem":  14,
+                       "arquivo":  "14.png",
+                       "original":  "orca-paste-1794697060988-1de78714-147b-4660-92da-c7fe07a9870a.png",
+                       "bytes":  4325349,
+                       "sha256":  "b29b0069534b99ce90d76c9d1ba1f604e8d735f58245b2745fd6436334e5cc7f"
+                   },
+                   {
+                       "imagem":  15,
+                       "arquivo":  "15.png",
+                       "original":  "orca-paste-1794697165767-7791339f-87b2-48e8-abe0-098482aeca97.png",
+                       "bytes":  324581,
+                       "sha256":  "9787ed6a551eb4410ab245bfa072267d59f9dcf9554bf4265c20225334c226b7"
+                   },
+                   {
+                       "imagem":  16,
+                       "arquivo":  "16.png",
+                       "original":  "orca-paste-1794697268979-f1d988de-f38b-4d11-8403-3fce912d8171.png",
+                       "bytes":  909622,
+                       "sha256":  "f0742da0776f7c8a447ea29ee98642a58ab72f183c0e8300c8935387921ef6b2"
+                   },
+                   {
+                       "imagem":  17,
+                       "arquivo":  "17.png",
+                       "original":  "orca-paste-1794697338935-c557a6bc-2c1d-4bff-b8c0-f5b69933cd4e.png",
+                       "bytes":  4829115,
+                       "sha256":  "ac78a63991352969fd9b5d6f468d0d4ba5a97cb26afaf3719cd758aedf449120"
+                   },
+                   {
+                       "imagem":  18,
+                       "arquivo":  "18.png",
+                       "original":  "orca-paste-1794697478549-f1b2340c-1bec-4126-9099-5bce53190a0f.png",
+                       "bytes":  5347079,
+                       "sha256":  "dbf7a4d98fd47ae9f3bb74dce37ca2b7686aa3e8b4b42de9144e656790ba5662"
+                   },
+                   {
+                       "imagem":  19,
+                       "arquivo":  "19.png",
+                       "original":  "orca-paste-1794697595508-69667add-2cd7-4e31-9a6a-1bbeb278759e.png",
+                       "bytes":  7459547,
+                       "sha256":  "51e3d89318a6c171bb8e9be45bfded3c506596cf169b038265450067b89c4ec7"
+                   },
+                   {
+                       "imagem":  20,
+                       "arquivo":  "20.png",
+                       "original":  "orca-paste-1794697790529-39c3c0ad-9d99-4df3-b5e6-c28f3cafbcc1.png",
+                       "bytes":  5278222,
+                       "sha256":  "a539bb1b86b8a97945561ede3755d3386a20b17c1b0bf261b4545f2440746a25"
+                   },
+                   {
+                       "imagem":  21,
+                       "arquivo":  "21.png",
+                       "original":  "orca-paste-1794697906977-c04446e3-bb2a-467a-85ee-e251cab94e69.png",
+                       "bytes":  2795314,
+                       "sha256":  "68d0bc0c3308ed711bf7ddc18575c2529fa2f658caaf6ee703d54c39c7cb66a3"
+                   }
+               ]
+}
