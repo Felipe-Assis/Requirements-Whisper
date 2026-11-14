@@ -15,7 +15,8 @@ Cada roupa terá uma base inspecionada antes das outras expressões. Nina també
 - Concluído: inventário inicial e direção dos figurinos. TodoWrite não está disponível nesta sessão; este registro acompanha a execução.
 - Concluído: sete imagens de Nina e três alternativas de Lia geradas, inspecionadas e aplicadas; presença e figurinos das CGs conferidos.
 - Concluído: revisão independente, verificações de estrutura, 32 testes de arte, lint e 16 casos no motor.
-- Em andamento: atualização do inventário geral, commits na main local e limpeza dos descartáveis próprios.
+- Concluído: inventário geral atualizado e arte integrada à main local no commit `fa4343a`, seguida do registro documental; sem push.
+- Em andamento, bloqueado pelo ambiente: excluir os descartáveis próprios, conforme inventário e motivo abaixo.
 
 ## Entrega e provas
 
@@ -39,3 +40,9 @@ No motor passaram **16 casos e 87 asserções**: [convivência — 7/33](convive
 ## Preservação e limpeza
 
 Trabalhar no checkout atual com ownership separado. Não incluir alterações preexistentes de instruções, documentos antigos, áudio ou capturas soltas. Temporários exclusivos em `X:/dev-tmp/requirements-whisper/figurinos-nina-lia-20261114/`. Antes de excluir, preservar prompts, procedência, hashes e provas úteis; confirmar caminho resolvido e ausência de links/junctions. Não apagar a fotografia original nem qualquer alvo cuja limpeza anterior foi bloqueada. Se uma exclusão desta execução for rejeitada, registrar o caminho e não repetir por outra ferramenta. Nenhum Docker, branch ou worktree é necessário; commits pertencem à coordenação.
+
+A exclusão desta revisão foi tentada uma única vez após o commit e rejeitada antes de iniciar pela política da ferramenta: `rejected: blocked by policy`, sem motivo mais específico. Nenhum alvo foi apagado ou repetido por outra ferramenta. Permanecem **89.972.692 bytes**: dez diretórios próprios de sessões em C: (**16.170.911 bytes**) e a raiz exclusiva acima no X: (**73.801.781 bytes**). O [inventário completo](limpeza.json) conserva caminhos, tamanhos e hashes; responsável: coordenação desta entrega, revisão em 14/11/2026. As fontes e o staging bloqueados da entrega anterior não foram tocados.
+
+Prompts, referências, manifestos, QA, logs aprovados e uma captura útil foram preservados no Git antes da tentativa. Os saves e backups sintéticos das duas suítes foram removidos pelo `finally` do runner; nenhum processo SDK desta revisão permaneceu ativo. O diretório sintético de preferências do lint está incluído no inventário retido, sem tocar nos saves reais.
+
+Não foram criados/removidos worktrees, branches ou recursos Docker. A conferência final mostrou apenas o checkout canônico na main. O engine Docker estava indisponível nas consultas; não foi iniciado. Espaço livre observado após o bloqueio: **C: 98,75 GiB; X: 325,36 GiB**. Alterações anteriores do usuário foram preservadas.

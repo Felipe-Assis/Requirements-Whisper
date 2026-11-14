@@ -1,0 +1,511 @@
+{
+  "data": "2026-11-14",
+  "responsavel": "coordenacao da entrega figurinos Nina/Lia",
+  "resultado": "bloqueado pela politica da ferramenta antes de iniciar",
+  "tentativas": 1,
+  "alvos": [
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-655e-76c0-bb59-1d0c744b01b8",
+      "bytes": 2891097,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-655e-76c0-bb59-1d0c744b01b8\\exec-00528e25-435d-40bd-aa85-3f9bf85da5e7.png",
+          "bytes": 1417822,
+          "sha256": "f4f16c498a854fbb68f8d7d2bf06476f4fec742869ab689f13b6b17400049282"
+        },
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-655e-76c0-bb59-1d0c744b01b8\\exec-8604e1b1-6c44-40c1-9a80-e228fa8b0c37.png",
+          "bytes": 1473275,
+          "sha256": "dc4e32eedaff0065f3d63e41e64fa87cfb45fcdc7e81575eed1872c03a9fedc2"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-73b3-a345-4d23e7136e85",
+      "bytes": 1367983,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-73b3-a345-4d23e7136e85\\exec-50d3c1bf-f872-4558-be68-56b6d54d33d0.png",
+          "bytes": 1367983,
+          "sha256": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-77c0-b729-81bb7077f376",
+      "bytes": 1365792,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-77c0-b729-81bb7077f376\\exec-bc714615-d000-472b-820b-2561a9bd439e.png",
+          "bytes": 1365792,
+          "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85a9-7193-b1da-fbcc9adce92c",
+      "bytes": 1534417,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85a9-7193-b1da-fbcc9adce92c\\exec-644cf010-38b7-4c7f-bd7d-8a1e6c0f7a83.png",
+          "bytes": 1534417,
+          "sha256": "09c458e9d7797a03d7ec59f153aa06e8838d9777985fe9dcac5884a501d77974"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85b4-7e13-bfbf-d0d4e0e5c041",
+      "bytes": 1368090,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85b4-7e13-bfbf-d0d4e0e5c041\\exec-c12581e7-f20b-4ff0-96e2-11d68ca8cd34.png",
+          "bytes": 1368090,
+          "sha256": "22525c01e2cb49fbab42c5cc93186d52090da425706dd834fe43f1636637cebe"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7ba2-a047-f83bfc4f4890",
+      "bytes": 1407545,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7ba2-a047-f83bfc4f4890\\exec-46d11f61-c4a3-4baa-98bb-9ef25ad8d283.png",
+          "bytes": 1407545,
+          "sha256": "6c90bda9fe7737dfd3043dd1dd7eea542182fcbc40f69f97c73533583411fd2b"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef",
+      "bytes": 1485166,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef\\exec-a896433a-81f9-4aa7-b3f8-a025852efabb.png",
+          "bytes": 1485166,
+          "sha256": "c58899cdeef7660a4186e3905cea5a9edcebf634d769a5733419b93ee7df845f"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-bf38-7801-a1ea-1114cd7bac5f",
+      "bytes": 1435761,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-bf38-7801-a1ea-1114cd7bac5f\\exec-72ec2d19-0b59-4352-83ea-6171c1b6b938.png",
+          "bytes": 1435761,
+          "sha256": "23d0d764359cc7fed361da482cd32643b6bb2a684d3a99df2e46e501d7a21a86"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-d29e-7193-a44d-67fb1c97582d",
+      "bytes": 1421463,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-d29e-7193-a44d-67fb1c97582d\\exec-978c9ab8-21db-42a4-87b0-25f8b3388839.png",
+          "bytes": 1421463,
+          "sha256": "0e9e8d4e9185026596021602177fb430e5e9fc452f2ab975130025bfe0685ae0"
+        }
+      ]
+    },
+    {
+      "target": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab8-ae64-7860-9dce-37e96493f20a",
+      "bytes": 1893597,
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab8-ae64-7860-9dce-37e96493f20a\\exec-422f7a17-3bb0-4b16-a93b-7d41b2c28d53.png",
+          "bytes": 1893597,
+          "sha256": "cd950796d540f54c656d203337c2b6926f592115c6ee26ac38c8bc053eb8bd58"
+        }
+      ]
+    },
+    {
+      "target": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114",
+      "bytes": 73801781,
+      "files": [
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\auditoria-cgs\\artefatos-1.jpg",
+          "bytes": 268332,
+          "sha256": "09c13fa371f9aa8bb39f2c96e079eeaa028f77fef1eacada8d47f1eea83813ee"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\auditoria-cgs\\cgs-1.jpg",
+          "bytes": 951253,
+          "sha256": "793f24e449eaa232395ba1b998ac778f5a76c2551247ebf037b1f27fcfc5bbc3"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\auditoria-cgs\\cgs-2.jpg",
+          "bytes": 969066,
+          "sha256": "950c11e924addf7fe74e3fa2d434174e648c965c2ab936c7638118baa6575c95"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\base-sobre-cinza.png",
+          "bytes": 687370,
+          "sha256": "973d67fd5c7c3ca65543191660a8541b494deb03d1e29f9dc13e0312a85cec4f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_explicando.png",
+          "bytes": 1537420,
+          "sha256": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_neutral.png",
+          "bytes": 1473796,
+          "sha256": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_reacao.png",
+          "bytes": 1429042,
+          "sha256": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_explicando.png",
+          "bytes": 840390,
+          "sha256": "1022e20803061e16550522bb80f2fd03df391862448bd483aa9feef80f9af0e1"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_neutral.png",
+          "bytes": 757305,
+          "sha256": "dd899c8f9bf776cef208728e97afc574304e890d97a509b821c0fcbb28e2cab0"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_reacao.png",
+          "bytes": 717376,
+          "sha256": "47330988b7f8be38fb292810d9f8ff6017b5081acf5cb6760c00489f0aa9f123"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\out.png",
+          "bytes": 1534417,
+          "sha256": "09c458e9d7797a03d7ec59f153aa06e8838d9777985fe9dcac5884a501d77974"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\run1.log",
+          "bytes": 24925,
+          "sha256": "f0965e608069b0c749e1de560a5dc7db14caf746593a6fe0f89e7257cf14f8fc"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\ultima.txt",
+          "bytes": 106,
+          "sha256": "900ba3c4b4e40dcdcba027589363584ddb13e76e30646e9acf616ca37c374921"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\out.png",
+          "bytes": 1417822,
+          "sha256": "f4f16c498a854fbb68f8d7d2bf06476f4fec742869ab689f13b6b17400049282"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\run1.log",
+          "bytes": 25601,
+          "sha256": "bc96b6f2d7f3fbad5cb80b9a7a083b8d130fa31e98659c58b9d1652540661b75"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\ultima.txt",
+          "bytes": 103,
+          "sha256": "3df5ad4965122f27aa7c93822cffcd029f4fa3ed3a89990ed6929f0cb7ea6433"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\out.png",
+          "bytes": 1368090,
+          "sha256": "22525c01e2cb49fbab42c5cc93186d52090da425706dd834fe43f1636637cebe"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\run1.log",
+          "bytes": 24861,
+          "sha256": "92a9b7a10f33da39320572e9b3d058c715cb17e55b349f3b1dd3e19086ad625d"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\ultima.txt",
+          "bytes": 102,
+          "sha256": "04f7d14bd9d8c0bf05efe28b158c0f03fc9cce873fb45c6f2c9bc92578102816"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lint-saves\\TheRequirementsWhisperer-1751340603\\persistent",
+          "bytes": 314594,
+          "sha256": "e59cc9098c78402106c348905260003f82961fd76f3c0265544f9b85eff31a90"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lint-saves\\TheRequirementsWhisperer-1751340603\\sync\\persistent",
+          "bytes": 314594,
+          "sha256": "e59cc9098c78402106c348905260003f82961fd76f3c0265544f9b85eff31a90"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lint-saves\\tokens\\security_keys.txt",
+          "bytes": 303,
+          "sha256": "20921ec1de1853b1e46e14ee96d7832dfe8e9b0fe68ae4e431dc0d08d0763177"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lint-saves\\tokens\\upgraded.txt",
+          "bytes": 37,
+          "sha256": "39f1881001fa7bd0750d0577829021219ac2720bb8fc1672b263d7e8cde45527"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\alternativo_explicando.png",
+          "bytes": 730028,
+          "sha256": "82548af2611702b376dfbfbb38195e7a430c0421b5b40894d4f3f70da0f9ecb1"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\alternativo_neutral.png",
+          "bytes": 712165,
+          "sha256": "96b4ac5a9a04eb19520680d161ee1024f36e2c0acfcbd2330c1b9e233564cadc"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\alternativo_reacao.png",
+          "bytes": 733575,
+          "sha256": "67069f0104d64befab186b680e5d7a4db6fc5e9180ff2dca386b5e4da0dfff72"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\explicando.png",
+          "bytes": 786479,
+          "sha256": "e22b2116920b450020cf1162bb5c42e4b201b00caa6b313ceb035812ccede72b"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\neutral.png",
+          "bytes": 721072,
+          "sha256": "83b1f715b582729ddaeb902875779bc4c307ff832e4974ac489314a9a7cb61d2"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\portrait.png",
+          "bytes": 1648841,
+          "sha256": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\revisao\\reacao.png",
+          "bytes": 726322,
+          "sha256": "5f8148e1c7fe8ad43766c86456ab98bb00775433c8ccd4daa3b432bbdef755b0"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_explicando\\out.png",
+          "bytes": 1435761,
+          "sha256": "23d0d764359cc7fed361da482cd32643b6bb2a684d3a99df2e46e501d7a21a86"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_explicando\\run1.log",
+          "bytes": 24738,
+          "sha256": "e88844564989adc6edcfa81263e199b194347cbf65caac47bfc92aae80ecf10b"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_explicando\\ultima.txt",
+          "bytes": 108,
+          "sha256": "1a89757c5bffa8c8adb0ef4ae5d60d22f634f0f6c2a9ff7055a09a4cdd92bd5b"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_reacao\\out.png",
+          "bytes": 1421463,
+          "sha256": "0e9e8d4e9185026596021602177fb430e5e9fc452f2ab975130025bfe0685ae0"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_reacao\\run1.log",
+          "bytes": 25223,
+          "sha256": "6e595dd670347ec7805081a9aa305cfea74040c238d57e9db58c9f369225332e"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_alternativo_reacao\\ultima.txt",
+          "bytes": 104,
+          "sha256": "6890fc63b7ddb0ef596845dffc78e05bc997a3eb66044ec3e0b81b340da552dd"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_casual_base\\out.png",
+          "bytes": 1367983,
+          "sha256": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_casual_base\\run1.log",
+          "bytes": 24810,
+          "sha256": "b533203d9811354daeb3d7afc90c81c110a252d51fc61d780539f9b89199f03d"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_casual_base\\ultima.txt",
+          "bytes": 97,
+          "sha256": "15213729d719944b1fb253220de9fd2c7b7ed77fa7fb1d4ab6d60f9639a41583"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_explicando\\out.png",
+          "bytes": 1485166,
+          "sha256": "c58899cdeef7660a4186e3905cea5a9edcebf634d769a5733419b93ee7df845f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_explicando\\run1.log",
+          "bytes": 24694,
+          "sha256": "7eccea9971459b183ef7756ddbcc8b3b4950ffe06e76261480a7967984576cf4"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_explicando\\ultima.txt",
+          "bytes": 96,
+          "sha256": "91c29f0db95f22a1cae42e459115540a383f99c3b71c0fa28d6f830a8ce5abdd"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_portrait\\out.png",
+          "bytes": 1893597,
+          "sha256": "cd950796d540f54c656d203337c2b6926f592115c6ee26ac38c8bc053eb8bd58"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_portrait\\run1.log",
+          "bytes": 25015,
+          "sha256": "1ca44ac25bb021590a3282824025f67f677f35514881dc2f77751e9c06f9d768"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_portrait\\ultima.txt",
+          "bytes": 94,
+          "sha256": "30adb7ea9ad42c13bae89a84ac56f8c5dca9db23e025feda08a21e66cfe1d2c1"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_reacao\\out.png",
+          "bytes": 1407545,
+          "sha256": "6c90bda9fe7737dfd3043dd1dd7eea542182fcbc40f69f97c73533583411fd2b"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_reacao\\run1.log",
+          "bytes": 24687,
+          "sha256": "767f2fe1c34f90efa421ba6ee37de7d2951019b89e49fa9599131efe139de692"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_reacao\\ultima.txt",
+          "bytes": 92,
+          "sha256": "5128f9280eb818d17bda7b3f051c207f2e1a77b1a8d71fcc7c3a2a0cd8d5163e"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\out.png",
+          "bytes": 1365792,
+          "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\run1.log",
+          "bytes": 25081,
+          "sha256": "82fbee011737cc57b35bfabe34c7c8b73739240613a361440e916efdb00a0016"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\ultima.txt",
+          "bytes": 98,
+          "sha256": "c4fb6f9effd28c0bf7cbbdd4fb3cfa7e84c229796fa5d1a92edba5ab2a399514"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_corporativo.png",
+          "bytes": 1772491,
+          "sha256": "710a21537824ebbffcbc44e1387853701cc026a426037251bb26f4469d3bcef4"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_corporativo_maior.png",
+          "bytes": 1769687,
+          "sha256": "e8aa7a6b4e11cc216271a9c9f991bff5d955b34b919204592969c5b76a1680ef"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_saude.png",
+          "bytes": 1786142,
+          "sha256": "a5f8766b81f863f199a1c39fb814ca74a0645a12cf239fa8ef752a7ecf5cbf69"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_saude_maior.png",
+          "bytes": 1782810,
+          "sha256": "4d69a72542e6aefddec2e54ab835a9773c1dfe36c96334815cc7c8a162e552dc"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_startup.png",
+          "bytes": 1771584,
+          "sha256": "620b82754ab7d626f2c2a0622044b270ba2fcfd1ca88b284e0dff1902ce5f6af"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_cidade_fim_startup_maior.png",
+          "bytes": 1768392,
+          "sha256": "fb931fd1a07c27139ad625e10481f247f4a0ff54207320275aafaee6f618e19f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_corporativo.png",
+          "bytes": 1829807,
+          "sha256": "104a06c68e2ae282a31c2ed9b63a637ead09fa4f4d207565fcaa4adc97261b37"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_corporativo_maior.png",
+          "bytes": 1850390,
+          "sha256": "fc78c5e01faee625d051fc31448cb2f69fe4376a4e950594afedf46cb473df37"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_saude.png",
+          "bytes": 1776482,
+          "sha256": "11ce5cecbbaadaa90905aac37b9e94c5cee5611105ea96dc7e5c96486e2a6169"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_saude_maior.png",
+          "bytes": 1789236,
+          "sha256": "3a99f3bfdef166a5f0a22fc3bb81c05c98dd5feaa8f0497cca0d496f073dbd7f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_startup.png",
+          "bytes": 1803878,
+          "sha256": "1ca44f8aaa8b7037da2c6ea04f99386f8d005365e7dda9a1a4dc2a3f1c6d21c8"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_completos_startup_maior.png",
+          "bytes": 1821516,
+          "sha256": "2c52b0fab52e0963970437d9e0bc6a5707c09bb1c9fcb5beee20432ee024e94f"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_fim_corporativo_maior.png",
+          "bytes": 1693640,
+          "sha256": "522e377e15b6ba740dcf5c7f2a61309a1d3d1408557f9127610642db7a580a11"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_fim_saude_maior.png",
+          "bytes": 1508989,
+          "sha256": "b7faad8ef7d3833f7548908bfed2a9fb9786b1187422c960096081949d27770c"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_fim_startup_maior.png",
+          "bytes": 1672320,
+          "sha256": "564167c7d88055277187ac2f1a15098422f0d20e0b2728e5cc7e097340ec60b5"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_so_joice_corporativo_maior.png",
+          "bytes": 2003899,
+          "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_so_joice_saude_maior.png",
+          "bytes": 2003899,
+          "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\contatos_so_joice_startup_maior.png",
+          "bytes": 2003899,
+          "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\convivencia_nina.png",
+          "bytes": 5133364,
+          "sha256": "21628ceb1ecdac7a74e000b9feea7efae9a89072f8a6d316ef878e60c1b432fb"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\capturas\\figurinos\\convivencia_nina_maior.png",
+          "bytes": 4987559,
+          "sha256": "b87fc39f334adb09e54a958052b0307835b4af04ed546719817c859aa21bca68"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\contatos_completos.log",
+          "bytes": 872,
+          "sha256": "34614896b94e53d0d097dc9ac51df284c76e0893712913ecb282026108621a3a"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\convivencia.log",
+          "bytes": 864,
+          "sha256": "234bf3ee2eeee23f87f7abc738c267c63f5e9023876e084516eb76a36943959c"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\sdk\\resultados.json",
+          "bytes": 381,
+          "sha256": "df3b2140e07b2bec9dc037683ae00ce4f9b9f858eb0fd8b0bca643121483f70b"
+        },
+        {
+          "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\verificar-sdk.py",
+          "bytes": 2049,
+          "sha256": "e719c4a81b1451c43eb0f010dcb0372be3ab7bfa554d7576dad1c9469828fafa"
+        }
+      ]
+    }
+  ],
+  "bytes_total": 89972692,
+  "preservacao": "Arte/procedencia/prompts/QA/SDK incorporados ao commit fa4343a; originais no commit-base. Nenhum alvo da entrega anterior sera tocado.",
+  "removidos": [],
+  "mensagem": "rejected: blocked by policy",
+  "contorno": false,
+  "revisar_em": "2026-11-14",
+  "alvos_verificados_preservados": true
+}
