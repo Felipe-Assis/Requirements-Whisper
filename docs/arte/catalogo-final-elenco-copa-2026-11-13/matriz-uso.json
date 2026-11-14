@@ -7055,7 +7055,7 @@
           "path": "game/story/favores/05_jantar.rpy",
           "line": 96,
           "scope": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "text": "$ fh_panela = favor_emprestar(\"jantar\", \"jantar_panela_funda\", _(\"Colega de República\"), min(im_semana_atual + 1, 8))",
+          "text": "$ fh_panela = favor_emprestar(\"jantar\", \"jantar_panela_funda\", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))",
           "declaration": false
         },
         {
@@ -135316,7 +135316,7 @@
           "time": "11h/19h, normal/ampliada",
           "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
           "line": null,
-          "status": "execucao_confirmada",
+          "status": "evidencia_superada",
           "evidence": [
             {
               "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
@@ -135336,10 +135336,10 @@
             }
           ],
           "asset_sha256": "0b935ac97daa7f2a918d267515e056905b1d7313135cf9053b0df8af96fcc4ff",
-          "note": "Execução amostrada; não cobre todas as escolhas"
+          "note": "Imagem, fonte ou evidência mudou/está ausente; não transferir o teste anterior"
         }
       ],
-      "occurrence_status": "execucao_confirmada",
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_aplicavel",
         "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
@@ -135414,7 +135414,7 @@
           "time": "11h/19h, normal/ampliada",
           "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
           "line": null,
-          "status": "execucao_confirmada",
+          "status": "evidencia_superada",
           "evidence": [
             {
               "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
@@ -135434,10 +135434,10 @@
             }
           ],
           "asset_sha256": "599d8de102bd1ce4e0baaee17780a8fee3126910c6b4a16d560d52c582348cd1",
-          "note": "Execução amostrada; não cobre todas as escolhas"
+          "note": "Imagem, fonte ou evidência mudou/está ausente; não transferir o teste anterior"
         }
       ],
-      "occurrence_status": "execucao_confirmada",
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_aplicavel",
         "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
@@ -135519,7 +135519,7 @@
           "time": "11h/19h, normal/ampliada",
           "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
           "line": null,
-          "status": "execucao_confirmada",
+          "status": "evidencia_superada",
           "evidence": [
             {
               "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
@@ -135539,10 +135539,10 @@
             }
           ],
           "asset_sha256": "e98c9bddae9a27805f16db6a7b12245aab440b8950014760ee381bdebdd5dc7b",
-          "note": "Execução amostrada; não cobre todas as escolhas"
+          "note": "Imagem, fonte ou evidência mudou/está ausente; não transferir o teste anterior"
         }
       ],
-      "occurrence_status": "execucao_confirmada",
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_aplicavel",
         "note": "Classificação de ocupação reservada a fundos/fachadas/transições; este item tem outra função visual."
@@ -137084,7 +137084,7 @@
           "time": "11h/19h, normal/ampliada",
           "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
           "line": null,
-          "status": "execucao_confirmada",
+          "status": "evidencia_superada",
           "evidence": [
             {
               "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
@@ -137104,10 +137104,10 @@
             }
           ],
           "asset_sha256": "5954aa0d1258a5809a328b81e62e358ac487bd51a621d8778953c34314d3f90e",
-          "note": "Execução amostrada; não cobre todas as escolhas"
+          "note": "Imagem, fonte ou evidência mudou/está ausente; não transferir o teste anterior"
         }
       ],
-      "occurrence_status": "execucao_confirmada",
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_classificado",
         "note": "Não inferir vazio/ocupado pelo nome; inspeção contextual ainda não registrada nesta classificação."
@@ -137166,7 +137166,7 @@
           "time": "11h/19h, normal/ampliada",
           "condition": "3/1/0 fotos conforme troca/historia/pendencia; consulta sem custo/item. Reflexo de Iara ambiguo, nao aprovado como inequivoco.",
           "line": null,
-          "status": "execucao_confirmada",
+          "status": "evidencia_superada",
           "evidence": [
             {
               "path": "docs/arte/varal-serie-2026-11-13/integracao/captura-cena-dia.jpg",
@@ -137186,10 +137186,10 @@
             }
           ],
           "asset_sha256": "b09669b5bf16374e9cb181a2a4660da75826a20cc5917026e83d9ee595f3190a",
-          "note": "Execução amostrada; não cobre todas as escolhas"
+          "note": "Imagem, fonte ou evidência mudou/está ausente; não transferir o teste anterior"
         }
       ],
-      "occurrence_status": "execucao_confirmada",
+      "occurrence_status": "referencia_estatica",
       "occupancy": {
         "state": "nao_classificado",
         "note": "Não inferir vazio/ocupado pelo nome; inspeção contextual ainda não registrada nesta classificação."
@@ -142630,7 +142630,7 @@
           "path": "game/story/favores/05_jantar.rpy",
           "line": 96,
           "scope": "label favor_historia_jantar_cena(etapa=\"preparar\")",
-          "text": "$ fh_panela = favor_emprestar(\"jantar\", \"jantar_panela_funda\", _(\"Colega de República\"), min(im_semana_atual + 1, 8))",
+          "text": "$ fh_panela = favor_emprestar(\"jantar\", \"jantar_panela_funda\", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))",
           "declaration": false
         },
         {
@@ -152104,6 +152104,20 @@
           "declaration": false
         },
         {
+          "path": "game/logic/correspondencia.rpy",
+          "line": 37,
+          "scope": "def notebook_documentos(rota=None)",
+          "text": "\"corpo\": _(\"{instituto} / ByeByeFumo\\n\\nO trabalho acompanha o sistema de apoio ao tratamento do tabagismo. A equipe clínica participa do levantamento e da validação.\\n\\nPercurso do projeto\\nElicitação, especificação, design e arquitetura, codificação, testes e implantação. Os registros da reunião continuam na aba Registros.\\n\\nPróximo passo\\nOuvir as profissionais antes de definir os detalhes do cadastro. Este documento não representa um cadastro implementado nem uma entrega aprovada.\").format(instituto=__(NOME_INSTITUTO_SAUDE)),",
+          "declaration": false
+        },
+        {
+          "path": "game/logic/oficina_saude.rpy",
+          "line": 148,
+          "scope": "def sa_cadastro_documento()",
+          "text": "linhas = [_(\"ByeByeFumo / {instituto} · ensaio de cadastro\").format(instituto=__(NOME_INSTITUTO_SAUDE)),",
+          "declaration": false
+        },
+        {
           "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
           "line": 162,
           "scope": "label scene_6_entrevista_stakeholders",
@@ -152142,6 +152156,30 @@
           "source": "game/logic/cenarios_novos.rpy",
           "line": 153,
           "scene": "def cenario_fachada(lugar)",
+          "dialogue": null,
+          "route": "Não resolvida estaticamente",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "Consultar chamadores e estado; ausência de if local não significa acesso livre",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/correspondencia.rpy",
+          "line": 37,
+          "scene": "def notebook_documentos(rota=None)",
+          "dialogue": null,
+          "route": "_notebook_recebimento(rota) / rota == \"saude\"",
+          "week": "Não resolvida estaticamente",
+          "time": "Não resolvido estaticamente",
+          "condition": "if _notebook_recebimento(rota): / if rota == \"saude\":",
+          "evidence": []
+        },
+        {
+          "status": "referencia_estatica",
+          "source": "game/logic/oficina_saude.rpy",
+          "line": 148,
+          "scene": "def sa_cadastro_documento()",
           "dialogue": null,
           "route": "Não resolvida estaticamente",
           "week": "Não resolvida estaticamente",
@@ -153964,10 +154002,9 @@
     }
   ],
   "occurrence_counts": {
-    "referencia_estatica": 738,
+    "referencia_estatica": 743,
     "reserva": 108,
-    "arquivada": 7,
-    "execucao_confirmada": 5
+    "arquivada": 7
   },
   "counts": {
     "files": 858,

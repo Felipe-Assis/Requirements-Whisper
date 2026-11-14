@@ -1,127 +1,146 @@
-# 02 — Prova de consulta: o que ficou fora do resumo
+# Prova de consulta
 
-**ROTEIRO DOCUMENTAL — NÃO JOGÁVEL.** Helena Duarte e a optativa Projeto e Sociedade são propostas. Esta avaliação não substitui as aulas, folhas de estudo nem a avaliação técnica do estágio.
+**História opcional implementada nas três rotas.** Identificador: `prova`.
 
-## Entrada, tempo e símbolo
+Uma avaliação da optativa permite consultar registros e revisar a resposta com Helena. A história distingue nota original, revisão e compreensão demonstrada, sem transformar a nota da optativa em aprovação do estágio.
 
-Estudo opcional de 30 minutos na semana 3; prova de 60 na semana 4; devolutiva de 15 na semana 5. Usar o bloco principal com convite explícito. Reservas noturnas existentes não são sobrescritas. Mostrar deslocamento e energia exigidos pelo local antes de aceitar; proposta de −1 energia apenas na prova. Se faltam minutos, oferecer outra janela, sem iniciar uma prova que não pode terminar.
+## Percurso e calendário
 
-Símbolo exclusivo: **folha dobrada com duas marcas de lápis**, papel creme, dobra azul e traços grafite, sendo um círculo aberto e um sublinhado. Rótulo “Prova de consulta”; texto alternativo “Folha com dobra no canto e duas anotações a lápis”. Nenhum verde/vermelho funciona sozinho como nota.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Estudo ou descanso antes da prova | 3 | `predio_projeto` | 30 min | +0 |
+| `evento` · Fazer a prova de consulta | 4–7 | `predio_projeto` | 60 min | -1 |
+| `retorno` · Receber a devolutiva | 5–8 | `predio_projeto` | 15 min | +0 |
+| `continuidade` · Rever um caso com Helena | 6–8 | `predio_projeto` | 30 min | +0 |
 
-## Cena 1 — Consulta a quê?
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-*Helena escreve “COM CONSULTA” no quadro. A ponta da caneta falha em “consulta”. Ela termina a palavra com outra cor.*
+## Acontecimentos, escolhas e desfecho
 
-**Helena:** Podem trazer os próprios resumos. A prova tem dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar.
+Preparar estudo ou descanso; responder as duas questões; interromper antes de entregar; receber devolutiva com a tentativa original preservada. A revisão orientada registra nota revisada 10 sem sobrescrever a original.
 
-**Você:** Tem limite de folhas?
+A conclusão exige entrega e devolutiva (`entrega_e_devolutiva`). A folha corrigida e o acompanhamento não são um certificado de domínio do projeto.
 
-**Helena:** Tem limite de mesa. E eu recomendo conseguir encontrar uma frase antes que termine a semana.
+## Elenco, encenação e recursos
 
-*Ela entrega o aviso: sessenta minutos, duas questões, revisão permitida, nota apenas da optativa.*
+**Pessoas e animais:** Helena Duarte.
 
-**Escolha — matrícula e compromisso.**
+**Salas:** campus_sala. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-- **“Quero participar.”** **Helena:** “Vou reservar seu lugar. Se surgir um conflito, me avise; temos reposição.” A agenda mostra duração e data antes da confirmação.
-- **“Preciso conferir minha semana.”** **Helena:** “Até o prazo do aviso dá para entrar. Não precisa decidir de pé na porta.” Fica pendente.
-- **“Vou ficar de fora desta optativa.”** **Helena:** “Tudo bem. As conversas abertas continuam abertas.” Sem nota zero, perda de amizade ou missão obrigatória.
+**CGs chamadas nesta história:** `favor_prova`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-O colega conhecido convida para estudar; se não há contato, Helena deixa uma mesa de revisão disponível. Não afirmar que César ou Kauã se matricularam: podem ajudar como convidados. Bia só é tratada como participante se o roteiro futuro estabelecer isso; aqui também é companhia de estudo.
+**Direção sonora:** campus / estudo. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-## Cena 2 — O resumo e a manga
+### Objetos e documentos
 
-*Joice senta ao lado, abre o caderno e para. No lugar de anotações, aparece um molde de manga.*
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `folha_prova` | Folha corrigida da optativa | registro consultável; depende do acontecimento |
 
-**Joice:** Trouxe o caderno errado. Se a prova perguntar o que fazer com um braço, eu ajudo.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-**Você:** O meu parece certo, mas “confirmar com a pessoa” está escrito seis vezes. Não escrevi o quê.
+## Fontes do roteiro
 
-**Joice:** Pelo menos você confirmou que gosta dessa frase.
+- [game/story/favores/02_prova.rpy](../../../game/story/favores/02_prova.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-*Um colega da optativa chega atrasado, ainda com a mochila no ombro.*
+<!-- story-docs:begin game/story/favores/02_prova.rpy -->
 
-**Colega da optativa:** Perdi a explicação desse exemplo. Posso olhar com vocês?
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-**Você:** Claro. Quer que a gente volte ao começo?
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Colega:** Quero. Saí tarde do trabalho ontem. Não consegui chegar.
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 43 | Entregar estas respostas | `fh_prova_entregue = True` |
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 45 | Rever as respostas | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 47 | Guardar rascunho e pedir reposição | `favor_escolher("prova", "interrompida", True)`; `return False` |
+| `favor_historia_prova` · `elif etapa == "retorno"` · linha 75 | Completar a resposta com verificação e pergunta explícita | `favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")`; `favor_escolher("prova", "nota_revisada", 10)` |
+| `favor_historia_prova` · `elif etapa == "retorno"` · linha 79 | Guardar a primeira versão para pensar depois | Resposta: favor_helena "Pode. Não precisa resolver tudo sentando aqui." |
 
-**Você:** Vamos pelo desenho, então.
+</details>
 
-Alternativa de privacidade: o colega diz apenas “Não consegui vir”, e a conversa segue igual. Nenhuma interação com mochila ou celular revela uma justificativa escondida.
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-**Escolha — como usar os trinta minutos.**
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-- **Simulado.** **Você:** “Você faz uma pergunta e eu tento responder sem olhar.” **Colega:** “Quem recebe o guarda-chuva quando a sala fecha?” *Você procura a frase e encontra seis confirmações inúteis.* **Você:** “Tá. Essa pergunta vai para o topo da folha.” Artefato: pequena lista de perguntas, sem gabarito da prova.
-- **Reconstruir um exemplo.** **Você:** “Vamos desenhar quem pega e quem devolve.” *Joice oferece o verso vazio de uma cópia do molde, não uma página do caderno.* **Joice:** “Só não entrega a manga como conclusão.” Artefato: fluxo com uma lacuna visível no fechamento da sala.
-- **Encerrar e descansar.** **Você:** “Hoje não estou entendendo nem minha letra.” **Joice:** “Fecha antes de começar a discutir com ela.” *Vocês conferem juntos o horário da prova e guardam as coisas.* Artefato: resumo original; descanso não cria erro automático nem penalidade secreta.
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 15 | `simulado` | Fazer perguntas um ao outro | Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha. |
+| 15 | `fluxo` | Reconstruir o empréstimo num desenho | Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna. |
+| 15 | `descanso` | Guardar a folha e descansar | Você conserva o resumo básico e confere o horário. Não há erro automático por descansar. |
+| 31 | `registro_verificacao` | Registrar, atualizar para três e comparar ficha e suporte | Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte. |
+| 31 | `registro` | Registrar a retirada e atualizar para três | O número acompanha a retirada. A resposta ainda não descreve uma verificação. |
+| 31 | `aparencia` | Mudar a cor do título | O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas. |
+| 37 | `ambiguidade` | Perguntar prazo e responsável antes de definir o aviso | Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações. |
+| 37 | `hipotese` | Propor fechamento da sala, explicitamente como hipótese | Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar. |
+| 37 | `regra` | Definir aviso a quem pegou emprestado, às 18h | Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário. |
 
-Quem não estudou entra na prova com a folha básica disponibilizada a todos. Não há bônus por clicar em todos os objetos.
+</details>
 
-## Cena 3 — Duas situações
 
-*A folha aparece ampliada, com cabeçalho, ilustrações e respostas selecionáveis. Textos pertencem à interface. Teclado e selecionar/destino fazem o mesmo que arrastar. Relógio divide os blocos da prova; ler devagar não consome tempo real. Rever a primeira resposta continua possível até “Entregar”.*
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Helena:** Se houver algo mal explicado, escrevam isso também. Eu não ganho ponto por conseguir confundir vocês.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Questão 1, caso comum:** “A sala empresta guarda-chuvas. Na abertura, há quatro disponíveis. Uma pessoa retira um; depois outra pessoa consulta o suporte. Mostre o que deveria ser atualizado e uma forma de verificar.” Ilustração: suporte com quatro posições, ficha e porta.
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 4 | `favor_historia_prova` | `if etapa == "preparar"` |
+| 9 | `favor_historia_prova` | `if not _return` |
+| 16 | `favor_historia_prova` | `if _return is False` |
+| 19 | `favor_historia_prova` | `if _return == "descanso"` |
+| 21 | `favor_historia_prova` | `else` |
+| 24 | `favor_historia_prova` | `elif etapa == "evento"` |
+| 30 | `favor_historia_prova` | `while not fh_prova_entregue` |
+| 32 | `favor_historia_prova` | `if _return is False` |
+| 38 | `favor_historia_prova` | `if _return is False` |
+| 55 | `favor_historia_prova` | `elif etapa == "retorno"` |
+| 56 | `favor_historia_prova` | `if biblioteca_nota` |
+| 62 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_1") == "registro_verificacao"` |
+| 64 | `favor_historia_prova` | `else` |
+| 66 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
+| 68 | `favor_historia_prova` | `elif favor_historia_valor("prova", "resposta_2") == "hipotese"` |
+| 70 | `favor_historia_prova` | `else` |
+| 85 | `favor_historia_prova` | `elif etapa == "continuidade"` |
+| 86 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
+| 88 | `favor_historia_prova` | `else` |
 
-Trechos combináveis: “Registrar a retirada”; “Atualizar disponíveis para três”; “Outra pessoa consulta a mesma informação”; “Comparar a ficha e o suporte após uma retirada”; “Trocar a cor do título”; “Perguntar se a tela está bonita”. O jogador pode adicionar desenho ou texto livre; a prosa não recebe correção automática inventada.
+</details>
 
-*Se escolhe só aparência:* **Você, pensamento:** O título ficou claro. Mas ainda pode dizer quatro quando só tem três. *Oferecer “Rever” ou “Manter para discutir”; não corrigir silenciosamente.*
 
-**Questão 2:** “Quando uma devolução for atrasada, avisar a pessoa responsável.” Ilustração: relógio sem horário marcado, dois nomes funcionais — pessoa que emprestou e pessoa da sala — e uma seta com interrogação.
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-Respostas possíveis, todas preservadas para devolutiva:
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-- **Apontar a ambiguidade:** “Atrasada depois de qual prazo? Quem é a pessoa responsável? Confirmar antes de definir o aviso.”
-- **Propor hipótese explícita:** “Vou supor devolução até o fechamento e aviso a quem cuida da sala; confirmar essas duas escolhas antes de usar.”
-- **Escolher sem explicitar:** “Enviar aviso a quem pegou emprestado às 18h.”
+| Linha | Recurso ou chamada |
+|---|---|
+| 59 | `$ cg_mostrar("favor_prova")` |
 
-**Você, ao chamar Helena:** São as seis que a sala fecha?
+</details>
 
-**Helena:** Eu não escrevi. Anote sua dúvida ou diga qual hipótese está usando. Vou considerar isso na leitura.
 
-*Ela faz um pequeno asterisco na própria cópia. Ninguém precisa descobrir um objeto oculto para receber esse esclarecimento; a nota aparece para todos.*
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-**Entrega:** “Entregar estas respostas”, “Rever” ou “Pedir reposição e interromper”. Interromper guarda rascunho, registra tentativa não concluída e leva à conversa de reagendamento. Não concede nota de conclusão.
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-## Cena 4 — A professora também recebe revisão
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 8 | `favor_historia_prova` | `call favor_historia_convite("prova")` |
+| 15 | `favor_historia_prova` | `call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"))` |
+| 31 | `favor_historia_prova` | `call screen favor_folha(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"))` |
+| 37 | `favor_historia_prova` | `call screen favor_folha(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"))` |
+| 73 | `favor_historia_prova` | `call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · não altera a avaliação do estágio.")), (_("Anotação de Helena"), _("Questão 1: retirar, atualizar e comparar. Questão 2: faltaram prazo e papel responsável no enunciado."))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))` |
+| 83 | `favor_historia_prova` | `call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))` |
+| 84 | `favor_historia_prova` | `call favor_historia_acesso("prova", _("Helena tem meia hora para rever um caso, independentemente da nota. A mesa continua pública fora da reserva acompanhada."))` |
 
-*Helena devolve a folha. No topo da questão 2, escreveu: “Faltou contexto no enunciado”.*
+</details>
 
-**Helena:** Essa observação é sobre o meu texto. Não é um erro seu.
-
-Se a primeira resposta ligou registro e verificação: **Helena:** “Consigo repetir a situação que você descreveu e comparar o resultado. É aqui que a sua resposta fica forte.”
-
-Se ficou apenas em aparência: **Helena:** “Você cuidou da leitura. Agora tira um guarda-chuva do desenho. Que número a próxima pessoa encontra?” **Você:** “Se eu não mudar nada, quatro.” **Helena:** “Pode completar aqui.”
-
-Se apontou ambiguidade: **Helena:** “Sua pergunta deixou visível o que faltava.” Se declarou hipótese: **Helena:** “Você me deu um caminho e mostrou onde precisa confirmar.” Se inventou regra silenciosamente: **Helena:** “De onde vieram as seis?” **Você:** “Da minha sala de estudo.” **Helena:** “Faz sentido como hipótese. Faltou me contar que era uma.”
-
-**Você:** Na próxima prova você vai responder às próprias perguntas primeiro?
-
-**Helena:** Vou. E, pelo jeito, pedir que alguém leia antes.
-
-*Ela risca “responsável” e escreve dois papéis distintos. O jogador pode completar a resposta agora ou levar a revisão para outra janela. A primeira versão permanece visível ao lado da revisada.*
-
-Critérios anunciados: questão 1 vale dois pontos por atualização coerente e dois por verificação; questão 2 vale três por reconhecer/explicitar informação faltante e três por propor pergunta ou ação coerente. Descanso, amizade, rota e uso de texto livre não entram na nota. Texto livre aguarda revisão de Helena, sem pontuação automática. Revisão substitui a nota da optativa com histórico, nunca a do estágio.
-
-## Rotas, falta e lembrança
-
-Saúde usa recepção fictícia: quatro pedidos aguardando, um atendido; perguntar a quem e quando avisar sobre atraso. César: “Vamos tentar o seu exemplo com um pedido que acabou de sair da fila.” Startup usa despesas da república: quatro contribuições pendentes, uma recebida; Bia: “Escreve que é um exemplo inventado, senão daqui a pouco parece minha conta.” Corporativo usa quatro pedidos de manutenção, um concluído; Kauã: “Se eu abrir a lista depois, preciso ver três. É essa parte que vou conferir.” Mesma estrutura e pontuação, sem dados ou resultados da campanha. Se contato não conhecido, só mudam ilustrações fictícias; o colega da optativa continua a revisão.
-
-Falta: **Helena, mensagem:** “Não te vi na avaliação. Se quiser continuar, tenho uma reposição; me diga quando consegue olhar a agenda.” Sem insinuação de desinteresse. Recusar reposição encerra participação sem bloquear campanha.
-
-Guardar no save convite, compromisso, preparação, materiais, respostas, rascunho/entrega, devolutiva lida, revisão e nota própria da optativa. Memória visual é a folha com marcas realmente recebidas. Se o molde foi usado: **Joice, mensagem:** “A manga passou?” **Você:** “A manga ficou no rascunho.” **Joice:** “Uma carreira acadêmica curta, mas bonita.” Sem esse ramo: “Você já recebeu a folha de volta?” Abrir a folha não repete prova nem lança uma segunda nota.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Consequências propostas, ainda não implementadas.** A conclusão exige prova entregue e devolutiva recebida; estudar, aceitar o convite ou salvar rascunho não equivale a terminar. Revisar é opcional e mantém seu estado próprio. A nota, inclusive baixa, não bloqueia campanha, amizade ou sala de estudo.
-
-Na devolutiva, a **folha corrigida** passa a ser um documento próprio persistente: resposta original e anotações ficam preservadas, com revisão posterior ao lado. **Helena:** “Pode levar. Se você mudar de ideia sobre a resposta, quero conseguir ver o caminho.” Não é consumível, certificado de aprovação nem objeto a devolver. Rascunho incompleto continua identificado como rascunho.
-
-A optativa abre uma janela de reserva acompanhada na **sala de estudo já existente**, sem criar um edifício ou tirar o acesso público anterior. Helena oferece o horário após a devolutiva, independentemente da nota: **“Tenho meia hora para rever um caso com quem quiser. Você prefere reservar ou ficar só com a folha?”** Só uma confirmação de agenda ocupa a mesa; não nasce reserva ao abrir o notebook. A marca de reserva aparece na porta e a mesa recebe a folha de quem comparecer, sem expor sua nota no mural.
-
-Na semana 6, se houve reserva e presença: **Helena:** “Você tinha escrito ‘às seis’. Trouxe aquele exemplo para conferir de onde veio o horário?” A cena usa a resposta real; quem apontou a ambiguidade ou explicitou hipótese recebe a pergunta correspondente. Sem reserva: **Joice:** “Você guardou a folha?” **Você:** “Guardei. Ainda tem uma pergunta minha nela.” Se não houve entrega, Helena oferece reposição, sem folha corrigida nem conclusão inventada.
-
-Estados propostos: `prova_entregue`, `prova_devolutiva_recebida`, `prova_folha_guardada`, `prova_reserva_confirmada`, `prova_revisao_realizada`. A folha pode aparecer na mesa do quarto, caso o jogador escolha deixá-la ali. Se a devolutiva cair na semana 8, usar encontro no bloco restante ou epílogo com a folha efetivamente recebida; não anunciar uma aula futura inexistente.
+<!-- story-docs:end -->

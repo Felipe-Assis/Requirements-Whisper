@@ -6,3 +6,28 @@
 .place-list button[aria-pressed=true] small{color:var(--white);opacity:.9}
 
 .occurrence-state{display:block;margin-top:10px;font-weight:600;color:var(--ink)}.occurrence-legend{font-size:14px;max-width:880px}.occurrence{border-top:1px solid var(--line);padding:14px 0}.occurrence h4{margin:0 0 8px}.occurrence p{margin:8px 0}
+
+/* O guia e a galeria compartilham os tokens editoriais do catálogo. */
+.guide-nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.guide-nav a{display:inline-flex;align-items:center;min-height:44px}
+.guide-section{border-bottom:1px solid var(--line);scroll-margin-top:20px;overflow-wrap:anywhere}
+.guide-section>p,.guide-section>ol,.guide-section>article>p{max-width:1000px}
+.guide-section h1{font-size:clamp(40px,5.4vw,76px);max-width:1000px}
+.guide-section h4{font-family:inherit;font-size:19px;line-height:1.45;margin:12px 0}
+.route-guide{margin:28px 0;padding:24px;border:1px solid var(--line);border-left:5px solid var(--mint);background:var(--white)}
+.route-guide h3{margin-top:0}
+.guide-cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.guide-person{min-width:0;padding:18px;border:1px solid var(--line);background:var(--white);overflow-wrap:anywhere}
+.guide-person h3{font-size:23px;margin:0 0 12px}
+.guide-person>img{width:100%;height:230px;object-fit:contain;background:var(--paper)}
+.guide-person p,.guide-person li{font-size:14px}
+.guide-person details{font-size:13px}
+.guide-person ul{padding-left:16px}
+.guide-person li{margin-bottom:8px}
+.guide-section table{min-width:650px}
+.guide-section table ul{padding-left:18px;margin:0}
+.guide-section table li{margin-bottom:8px}
+.technical-reference{margin:30px auto;max-width:1440px;padding:20px;border:1px solid var(--line);background:var(--white)}
+@media(max-width:1100px){.guide-cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.guide-cast{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-person{padding:12px}.guide-person>img{height:190px}.route-guide{padding:18px}.guide-nav{gap:4px 14px}}
+@media(max-width:480px){.guide-cast{grid-template-columns:1fr}.guide-person>img{height:240px}}

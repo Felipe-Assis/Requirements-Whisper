@@ -1,150 +1,188 @@
-# 09 — Uma foto só minha
+# Uma foto só minha
 
-**ROTEIRO DOCUMENTAL — NÃO JOGÁVEL.** Favor pessoal de Joice; não é sessão da coleção, concurso, condição de romance nem recompensa por amizade alta. O encontro do gato é um apêndice opcional, sem décima quinta missão obrigatória.
+**História opcional implementada nas três rotas.** Identificador: `foto_joice`.
 
-## Entrada, agenda e símbolo
+Joice quer um retrato pessoal, sem precisar mostrar um trabalho nas mãos. O passeio e a escolha da foto pertencem à conversa; autorização de cópia e impressão são decisões separadas. O jardim oferece um arco paralelo com um gato.
 
-Entre semanas 4–7, após dois encontros realmente concluídos com Joice. Ter o contato não basta. Convite no campus ou celular; nenhum acesso à casa é exigido. Saída de 45 minutos, alternativa curta de 30; energia neutra e trajetos separados. Retorno de 15 em outra janela. Orla de Botafogo precisa de acesso público nas três rotas para esta implementação. Café da esquina é alternativa combinada para chuva roteirizada, sem duplicar a pausa da semana 5.
+## Percurso e calendário
 
-Símbolo exclusivo: **moldura simples com um canto de fita**, moldura azul suave, fundo areia, fita mostarda no alto à esquerda. Sem coração nem troféu. Rótulo “Uma foto só minha”; texto alternativo “Moldura retangular azul com uma tira de fita no canto”. A foto interna só aparece após consentimento para guardá-la.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Passeio e escolha do retrato | 4–7 | `orla` | 45 min | +0 |
+| `retorno` · Perto do copo de lápis | 5–8 | `predio_projeto` | 15 min | +0 |
+| `continuidade` · Um canto para a lembrança | 6–8 | `predio_projeto` | 15 min | +0 |
+| `jardim_conhecer`, `jardim_tigela`, `jardim_retorno` · arco paralelo | 1–8, sujeito a convite e presença | `casa_joice` | 15 min por visita | +0 |
 
-## Cena 1 — Um pedido sem pasta de desenhos
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-*Celular: Joice envia uma imagem da própria mesa, recortada para mostrar apenas o espaço vazio entre o copo de lápis e a luminária. O pedido também pode ocorrer ao vivo, com ela indicando esse espaço num desenho simples.*
+## Acontecimentos, escolhas e desfecho
 
-**Joice:** Tenho um monte de foto dos meus trabalhos e quase nenhuma minha que eu goste. Você topa passear comigo e tirar umas? Sem transformar isso numa produção.
+Orla longa (45 min), saída curta (30 min) ou café (45 min); conversa, silêncio ou prévia; retrato rindo, tranquilo ou descarte; cópia autorizada ou não. O presente pode ser moldura, bilhete ou nenhum, sem criar fotografia apagada.
 
-**Você:** É para colocar aí?
+Exige Joice conhecida e pelo menos dois encontros. Conclui `passeio_e_destino_confirmado`. Jardim não depende de tirar retrato: conhecer, levar tigela e voltar são visitas próprias, com convite de casa, presença e semanas distintas; nome do gato é persistente e revisável.
 
-**Joice:** É. Uma foto em que eu não esteja segurando alguma coisa para provar que fiz alguma coisa.
+## Elenco, encenação e recursos
 
-**Escolha — combinar o favor.**
-
-- **“Topo ir à orla com você.”** **Joice:** “Quarenta e cinco minutos? Depois disso eu começo a reparar demais na minha cara.” Confirmar viagem e atividade antes de marcar.
-- **“Consigo uma saída curta.”** **Joice:** “Meia hora serve. Um lugar só e pronto.” Registrar versão curta: duas composições no mesmo banco/mureta, sem cobrar a saída completa.
-- **“Quero, mas preciso adiar.”** **Joice:** “Me chama quando olhar a agenda. A moldura não tem pressa.” Não agendar sem data nem gerar cobrança diária.
-- **“Prefiro não ficar responsável pelas fotos.”** **Joice:** “Tudo bem. Outra hora a gente passeia sem câmera.” Recusa completa, sem queda de amizade ou retrato produzido fora de cena.
-
-Se Joice precisar remarcar: **Joice:** “Hoje não consigo sair no horário. Posso te oferecer outra janela; não precisa reorganizar tudo por minha causa.” Jogador pode remarcar ou encerrar. A disponibilidade dela conta tanto quanto a do protagonista.
-
-## Cena 2 — Onde pôr as mãos
-
-*Orla, luz do horário real. Joice chega com uma bolsa pequena. Olha o banco, a mureta e o reflexo numa vitrine próxima. Esses são os três pontos selecionáveis; cada um oferece descrição textual e prévia.*
-
-**Joice:** Eu pensei que sem desenho para segurar ia ficar mais fácil. Agora tenho duas mãos completamente desempregadas.
-
-**Você:** Quer sentar primeiro?
-
-**Joice:** Quero. E você pode tirar uma enquanto eu estiver conversando? Se eu olhar muito tempo para a câmera, começo a fazer a cara da minha identidade.
-
-**Você:** Posso começar agora?
-
-**Joice:** Pode. Depois a gente olha junto.
-
-- **Banco:** *Joice apoia o cotovelo no encosto, mas tira a mão antes da foto.* **Joice:** “Esse braço estava parecendo emprestado.” A pose final é escolhida por ela.
-- **Mureta:** **Você:** “Ali a luz está boa.” **Joice:** “Está, mas eu prefiro ficar deste lado, com os pés no chão.” A câmera muda de posição; não a pressionar a subir.
-- **Reflexo:** *A prévia mostra outra pessoa entrando no fundo.* **Você:** “Vou esperar passar.” **Joice:** “Posso olhar as vitrines enquanto isso. É a parte que eu sei fazer.” Só fotografar com composição livre de terceiros identificáveis ou autorização específica.
-
-Na saída curta, a segunda proposta usa detalhe do mesmo lugar. Não teletransportar entre destinos para caber no tempo.
-
-**Escolha — conduzir o momento.**
-
-- **“Me conta uma coisa pequena que você viu hoje.”** **Joice:** “Um homem discutindo com um saco de pão que não abria. Eu estava torcendo pelo pão.” *Ela ri do próprio relato. Primeira foto: riso e ombros soltos.*
-- **“Quer um instante sem falar?”** *Joice olha para a água; uma mecha cai sobre a testa. Ela a deixa onde está.* **Joice:** “Assim está bom.” Segunda foto: olhar para fora do quadro, expressão tranquila.
-- **“Quer olhar a prévia antes de continuar?”** **Joice:** “Quero. Ah, gosto de onde estou, mas não dessa cara. Podemos tentar mais uma e parar?” Ela escolhe uma das duas composições seguintes; não há série infinita de tentativas.
-
-Sem pontuação de pose. Seriedade não é fracasso; riso não significa intimidade maior.
-
-### Chuva combinada
-
-*Mensagem antes de viajar:* **Joice:** “A chuva apertou. Prefere o café ou remarcar?” Café mantém a duração combinada; remarcar não cobra visita não realizada. Na janela, substituir banco/mureta por cadeira e reflexo no vidro, sem fotografar clientes ao fundo.
-
-**Joice:** A janela resolveu fazer metade do cenário.
-
-**Você:** E está cobrando caro?
-
-**Joice:** Um café. Mas eu já queria um.
-
-Sem compra obrigatória ou nova economia; pedido de café é ambientação, não cobrança oculta. Se o acesso de rota ainda não existir, o futuro jogo deve oferecer remarcação, não narrar chegada impossível.
-
-## Cena 3 — A foto que fica
-
-*Tela com duas versões, nunca uma grade de dezenas. Ampliar, voltar e descartar são ações equivalentes por teclado. Foto não foi enviada nem publicada.*
-
-**Você:** Eu gostei dessa em que você ri.
-
-**Joice:** Eu também gosto. Mas quero aquela em que estou olhando para o lado. Parece um momento em que eu estava bem sem precisar mostrar.
-
-**Você:** Então é essa.
-
-**Joice:** Você pode guardar uma cópia dessa, se quiser. Só não quero colocar em perfil nem mandar para grupo.
-
-**Escolha — destino, sempre depois da escolha dela.**
-
-- **Entregar e guardar cópia autorizada.** **Você:** “Guardo só para mim.” *Notebook recebe a versão escolhida com permissão de uso privado, sem botão fictício de publicar.*
-- **Entregar sem guardar cópia.** **Você:** “Fica com você. Eu guardo a lembrança do passeio.” **Joice:** “Combinado.” Memória do jogador mostra a moldura vazia ou descrição do passeio, sem miniatura escondida.
-- **Pedir para revisar mais uma vez.** Joice pode escolher o riso ou manter a tranquila. Confirmar a escolha dela; não transformar sugestão do protagonista em decisão final automática.
-
-Variante se ela não gosta de nenhuma: **Joice:** “Hoje nenhuma parece minha. Podemos apagar e ficar com a volta?” **Você:** “Podemos.” *As duas miniaturas somem; permanece uma lembrança textual do passeio.* **Joice:** “Ainda valeu. Eu gostei de ter pedido.” Não sugerir que persistir até ela aceitar dá final melhor. Futuro convite só se ela o fizer.
-
-## Cena 4 — Perto do copo de lápis
-
-Se há retrato aprovado, Joice mostra a moldura no campus ou manda foto recortada da mesa. Mostrar o retrato nesse retorno exige permissão específica de visualização; não concede cópia ao jogador que escolheu não guardar. Em casa, só com convite e presença já válidos.
-
-**Joice:** Pus aqui. O copo quase escondeu metade, então mudei o copo.
-
-**Você:** A foto ganhou espaço.
-
-**Joice:** Ganhou. Eu ia escolher uma que combinasse com os desenhos. Ainda bem que lembrei que era uma foto minha.
-
-Se riso escolhido: **Você:** “Você ainda lembra do pão?” **Joice:** “Eu me preocupo com ele até hoje.” Se tranquila: **Você:** “Parece aquele silêncio da água.” **Joice:** “É o pedaço de que eu gosto.” No café: substituir água pelo barulho da chuva.
-
-Se todas descartadas: **Joice:** “Deixei a moldura vazia por enquanto. Gostei mais do passeio do que das fotos.” **Você:** “A gente conseguiu a parte do passeio.” **Joice:** “Conseguiu.” Não preencher a moldura com arte aleatória como se fosse o retrato obtido.
-
-## Rotas e memória
-
-Favor igual nas três rotas. Comentário opcional só se o jogador escolher falar de experiência já vivida: Saúde — “Hoje eu queria olhar para alguma coisa sem procurar um problema”; Startup — “Passei a semana olhando uma tela. Está bom olhar para longe”; Corporativo — “Eu estava contando os minutos para conseguir sair”. **Joice:** “Então fica aqui um pouco. A foto pode esperar.” Nenhuma fala menciona equipe, entrega ou resultado ainda desconhecido; caso comum: “Eu precisava sair um pouco”.
-
-Guardar convite, encontros prévios reais, duração escolhida, local/clima da cena, consentimento para fotografar, versão escolhida por Joice, entrega, cópia privada e descarte. Foto descartada não aparece em galeria, conquista, miniatura ou mensagem futura. Consentimento para esta imagem não vale para o concurso ou outras cenas. Reabrir memória não consome tempo nem recria arquivos descartados.
-
-## Apêndice opcional — O gato do jardim
-
-**Cena proposta de convivência, NÃO JOGÁVEL.** Jardim do prédio de Joice é novo ambiente, com a fachada existente apenas como referência. Gato preto, sem nome fixo. É separado de Pingo, cão caramelo de Bento; não herda nome, vínculo ou estado do cão. Não é item, prêmio, resgate ou adoção. Joice conhece pessoas que cuidam dele.
-
-Disponível em encontro combinado diante do prédio, com 15 minutos livres e Joice presente; não exige entrar na casa nem aceitar fotografias. Chegar ao prédio não permite invadir o jardim: Joice convida para a área de convivência e permanece junto. Sem tempo, a cena pode ocorrer em outro encontro.
-
-*Um gato preto está deitado à sombra de um vaso. Uma orelha gira antes do resto do corpo. Joice reduz o passo.*
-
-**Joice:** Olha quem está aí. O pessoal do prédio cuida dele. Às vezes ele vem acompanhar a gente do outro lado do jardim.
-
-**Você:** Ele tem nome?
-
-**Joice:** Ouvi três diferentes. Nenhum combinou comigo ainda. Quer pensar num apelido nosso? Sem obrigação de ele atender.
-
-**Escolha — distância antes do nome:** observar do banco, perguntar se ele costuma se aproximar ou seguir o caminho. **Joice, se perguntar:** “Às vezes. Vamos deixar ele decidir.” Ninguém pega, alimenta ou acorda o gato. Se ele se afasta, a conversa pode continuar sem persegui-lo.
-
-**Escolha de apelido:**
-
-- **“Nori.”** **Joice:** “Nori. Curto. Cabe naquela orelha que está prestando atenção.”
-- **“Café.”** **Joice:** “Combina com ficar por aqui sem pressa. Meu café anda trabalhando mais que ele.”
-- **“Eclipse.”** **Joice:** “Um nome enorme para alguém fingindo que não ouviu nada. Gostei.”
-- **Propor nome próprio.** *Campo com confirmar, voltar e cancelar; tratar texto como texto, sem comandos ou marcação. Mostrar o nome para revisão antes de guardar.* **Joice:** “Vamos chamar assim entre a gente?” O jogador confirma ou altera; ela repete apenas o valor validado, sem análise automática do significado.
-- **“Vamos deixar para outro dia.”** **Joice:** “Pode ser. Ele continua podendo vir mesmo sem resolver a apresentação.” Nada de nome padrão atribuído em silêncio.
-
-*Depois de confirmado, Joice diz o apelido uma vez, em voz baixa. O gato pode piscar ou continuar olhando para o vaso; a reação não mede acerto.*
-
-**Você:** Acho que ele não aprovou nem rejeitou.
-
-**Joice:** Está aguardando uma proposta de trabalho melhor.
-
-Retorno com nome guardado: **Joice, mensagem:** “O {apelido escolhido} apareceu no jardim hoje. Ficou no mesmo canto do vaso.” Usar exatamente o nome deste save, escapado como texto. Sem nome: “O gato do jardim apareceu de novo. Ainda não escolhemos o apelido.” Se o jogador não participou do encontro, não enviar mensagem que pressuponha que o viu.
-
-No próximo encontro, opção “Ainda gosto desse nome”, “Podemos pensar em outro?” ou “Só ficar um pouco aqui”. Renomear exige nova confirmação de ambos e passa a valer nas mensagens posteriores; lembrança anterior registra o nome usado naquele dia. Não confundir nomeação com posse. Memória é um banco à sombra e o relato do encontro; retrato do gato só entra se houver uma cena de fotografia explicitamente aceita, sem ser requisito desta conversa.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** O favor termina quando o passeio ocorreu e Joice confirmou guardar ou descartar as imagens. Na visita seguinte, entre semanas 5–8, ela oferece uma lembrança física: **moldura pequena com cópia expressamente autorizada para impressão privada**, ou **bilhete escrito por ela**, se não houver imagem autorizada ou o jogador preferir não guardar cópia. “Obrigada pela tarde. Gostei de não precisar mostrar trabalho.” É possível recusar o presente sem desfazer o encontro. Moldura/bilhete aceito pertence ao protagonista e pode ficar na mesa do quarto; a moldura da casa de Joice continua sendo dela. Imprimir exige consentimento próprio, não deduzido da permissão de olhar uma tela.
-
-Com `foto_joice_lembranca_recebida`, na semana seguinte Joice pergunta no campus: “Achou um canto ou ficou disputando espaço com os cabos?”. A resposta escolhe mesa ou mochila e o objeto aparece ali. Sem presente, ela retoma o passeio; com favor recusado, não inventa foto, bilhete ou agradecimento. Esse retorno de 15 minutos usa uma janela até a semana 8, com deslocamento separado.
-
-O gato tem continuidade independente. Depois do encontro do jardim, uma visita combinada de 15 minutos pode levar a **tigela vazia que Joice separou a pedido de quem cuida dele**. O jogador pode ajudar a entregar: objeto temporário na mochila, transferido à pessoa responsável, depois visível no ponto de água combinado. Não é alimento consumido nem prova de posse do gato. Com `jardim_tigela_entregue` e apelido confirmado, Joice diz, em outra semana: “O {apelido escolhido} continua preferindo a sombra. A tigela ficou onde combinaram”. Sem nome, usa “o gato”; sem entrega, a tigela não aparece como contribuição do jogador. Recusar fotografias ou presentes não bloqueia o jardim, que conserva convite e presença como condições.
+**Pessoas e animais:** Joice; gato do jardim.
+
+**Salas:** favor_orla; favor_cafe_esquina; campus_sala; joice_casa / jardim. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
+
+**CGs chamadas nesta história:** `j2_cafe_noite`, `j2_cafe`, `j2_orla`, `j1_chuva`, `j1_seco`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
+
+**Direção sonora:** Joice; orla_parque; café; jardim. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
+
+### Objetos e documentos
+
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `foto_joice_moldura` | Moldura com retrato privado autorizado | presente ou produção própria; só entra ao receber |
+| `foto_joice_bilhete` | Bilhete de Joice sobre o passeio | presente ou produção própria; só entra ao receber |
+| `jardim_tigela` | Tigela para entregar no jardim | destinado à entrega; não é posse permanente |
+
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
+
+## Fontes do roteiro
+
+- [game/story/favores/09_foto_joice.rpy](../../../game/story/favores/09_foto_joice.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
+
+<!-- story-docs:begin game/story/favores/09_foto_joice.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"` · linha 47 | Pedir que conte uma coisa pequena do dia | `favor_escolher("foto_joice", "momento", "pao")` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"` · linha 50 | Oferecer um instante sem falar | `favor_escolher("foto_joice", "momento", "silencio")` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"` · linha 53 | Mostrar a prévia antes de continuar | `favor_escolher("foto_joice", "momento", "previa")` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"; if _return == "descartar"` · linha 66 | Confirmar o descarte das duas | `favor_escolher("foto_joice", "versao", "descartada")`; `favor_escolher("foto_joice", "copia", False)` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"; if _return == "descartar"` · linha 70 | Deixar a decisão para outro momento | `return False` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"; else` · linha 82 | Entregar e guardar a cópia privada autorizada | `favor_escolher("foto_joice", "copia", True)` |
+| `favor_historia_foto_joice_cena` · `if etapa == "preparar"; else` · linha 84 | Entregar sem guardar cópia | `favor_escolher("foto_joice", "copia", False)` |
+| `favor_historia_foto_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("foto_joice", "copia")` · linha 102 | Aceitar a moldura com impressão privada autorizada | `favor_escolher("foto_joice", "impressao_autorizada", True)`; `favor_entregar("foto_joice", "foto_joice_moldura")`; `favor_escolher("foto_joice", "presente", "moldura")` |
+| `favor_historia_foto_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("foto_joice", "copia")` · linha 106 | Preferir o bilhete | `favor_entregar("foto_joice", "foto_joice_bilhete")`; `favor_escolher("foto_joice", "presente", "bilhete")` |
+| `favor_historia_foto_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("foto_joice", "copia")` · linha 109 | Agradecer e recusar o presente | `favor_escolher("foto_joice", "presente", None)` |
+| `favor_historia_foto_joice_cena` · `elif etapa == "continuidade"; if favor_historia_valor("foto_joice", "presente")` · linha 119 | Quero deixar na mesa do quarto | `favor_escolher("foto_joice", "destino_presente", "quarto")` |
+| `favor_historia_foto_joice_cena` · `elif etapa == "continuidade"; if favor_historia_valor("foto_joice", "presente")` · linha 121 | Vou conservar na mochila por enquanto | `favor_escolher("foto_joice", "destino_presente", "mochila")` |
+| `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 158 | Observar do banco | Resposta: "{i}Vocês sentam a uma distância confortável. O gato continua com seu próprio horário.{/i}" |
+| `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 160 | Perguntar se ele costuma se aproximar | Resposta: joice "Às vezes. Vamos deixar ele decidir." |
+| `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 162 | Seguir o caminho sem se aproximar | `favor_escolher("foto_joice", "jardim_encontro", True)`; `return True` |
+| `favor_jardim_joice_cena` · `elif etapa == "tigela"` · linha 174 | Levar a tigela até a pessoa responsável | `fh_tigela = favor_emprestar("foto_joice", "jardim_tigela", _("Responsável pelo jardim"), im_semana_atual)`; `favor_devolver("foto_joice", "jardim_tigela")`; `favor_escolher("foto_joice", "jardim_tigela_entregue", True)` |
+| `favor_jardim_joice_cena` · `elif etapa == "tigela"` · linha 182 | Preferir só acompanhar Joice | Resposta: joice "Pode. A entrega continua comigo." |
+| `favor_jardim_joice_cena` · `else` · linha 193 | Pensar num nome ou rever o apelido | `call favor_jardim_escolher_nome` |
+| `favor_jardim_joice_cena` · `else` · linha 195 | Só ficar um pouco aqui | Resposta: "{i}O banco, a sombra e a companhia bastam por enquanto.{/i}" |
+| `favor_jardim_escolher_nome` · linha 204 | Nori | `fh_nome = "Nori"` |
+| `favor_jardim_escolher_nome` · linha 206 | Café | `fh_nome = "Café"` |
+| `favor_jardim_escolher_nome` · linha 208 | Eclipse | `fh_nome = "Eclipse"` |
+| `favor_jardim_escolher_nome` · linha 210 | Propor outro apelido | `fh_nome = favor_nome_gato_validar(renpy.input(_("Um apelido para combinar com Joice (até 24 caracteres):"), default=fh_anterior, length=24))` |
+| `favor_jardim_escolher_nome` · linha 212 | Deixar como está por enquanto | `return` |
+| `favor_jardim_escolher_nome` · linha 219 | Confirmar este apelido | `favor_escolher("foto_joice", "gato_nome_anterior", fh_anterior)`; `favor_escolher("foto_joice", "gato_nome", fh_nome)` |
+| `favor_jardim_escolher_nome` · linha 223 | Cancelar e manter o nome anterior | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+
+</details>
+
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
+
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
+
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 58 | `tranquila` | Ouvir qual Joice quer guardar | Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar. |
+| 58 | `rever` | Pedir uma última revisão em conjunto | Joice revê as duas. A escolha continua sendo dela. |
+| 58 | `descartar` | Perguntar se prefere ficar só com o passeio | Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual. |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 14 | `favor_historia_foto_joice_cena` | `if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe"` |
+| 18 | `favor_historia_foto_joice_cena` | `if etapa == "preparar"` |
+| 20 | `favor_historia_foto_joice_cena` | `else` |
+| 22 | `favor_historia_foto_joice_cena` | `if etapa == "preparar"` |
+| 26 | `favor_historia_foto_joice_cena` | `if not _return` |
+| 30 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "local") == "cafe"` |
+| 34 | `favor_historia_foto_joice_cena` | `else` |
+| 40 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "duracao", 45) == 30` |
+| 59 | `favor_historia_foto_joice_cena` | `if _return is False` |
+| 63 | `favor_historia_foto_joice_cena` | `if _return == "descartar"` |
+| 73 | `favor_historia_foto_joice_cena` | `else` |
+| 74 | `favor_historia_foto_joice_cena` | `if _return == "rever"` |
+| 77 | `favor_historia_foto_joice_cena` | `else` |
+| 90 | `favor_historia_foto_joice_cena` | `elif etapa == "retorno"` |
+| 91 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "versao") == "descartada"` |
+| 93 | `favor_historia_foto_joice_cena` | `else` |
+| 95 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "versao") == "riso"` |
+| 97 | `favor_historia_foto_joice_cena` | `else` |
+| 99 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "copia")` |
+| 111 | `favor_historia_foto_joice_cena` | `else` |
+| 115 | `favor_historia_foto_joice_cena` | `elif etapa == "continuidade"` |
+| 116 | `favor_historia_foto_joice_cena` | `if favor_historia_valor("foto_joice", "presente")` |
+| 123 | `favor_historia_foto_joice_cena` | `else` |
+| 150 | `favor_jardim_joice_cena` | `if etapa != "tigela"` |
+| 152 | `favor_jardim_joice_cena` | `if etapa == "conhecer"` |
+| 171 | `favor_jardim_joice_cena` | `elif etapa == "tigela"` |
+| 176 | `favor_jardim_joice_cena` | `if fh_tigela` |
+| 180 | `favor_jardim_joice_cena` | `else` |
+| 184 | `favor_jardim_joice_cena` | `else` |
+| 186 | `favor_jardim_joice_cena` | `if fh_nome` |
+| 188 | `favor_jardim_joice_cena` | `else` |
+| 190 | `favor_jardim_joice_cena` | `if favor_historia_valor("foto_joice", "jardim_tigela_entregue")` |
+| 214 | `favor_jardim_escolher_nome` | `if not fh_nome` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 15 | `show expression ("bg cafe_esquina_chuva_noite" if time_period() == "noite" else "bg cafe_esquina_chuva") as bg` |
+| 19 | `show expression "joice passeio_neutral" as joice at right_zoom` |
+| 21 | `show expression favor_joice_imagem("neutral") as joice at right_zoom` |
+| 32 | `$ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")` |
+| 35 | `show expression "joice passeio_thinking" as joice` |
+| 37 | `$ cg_mostrar("j2_orla")` |
+| 44 | `show expression "joice passeio_positive" as joice` |
+| 54 | `show expression "joice passeio_thinking" as joice` |
+| 148 | `show expression ("bg " + favor_bg_jardim()) as bg` |
+| 149 | `show expression favor_joice_imagem("neutral") as joice at right_zoom` |
+| 151 | `show favor_animal gato at favor_chao(640, 735, 0.13)` |
+| 153 | `$ cg_mostrar("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 7 | `favor_historia_foto_joice` | `call favor_historia_foto_joice_cena(etapa) from _favor_historia_foto_joice_cena` |
+| 25 | `favor_historia_foto_joice_cena` | `call favor_historia_convite("foto_joice")` |
+| 58 | `favor_historia_foto_joice_cena` | `call screen favor_folha(_("Duas fotografias, ainda sem destino"), [(_("Riso"), _("Ombros soltos, rosto voltado para a conversa.")), (_("Tranquila"), _("O olhar sai do quadro. Uma mecha de cabelo fica sobre a testa."))], [("tranquila", _("Ouvir qual Joice quer guardar"), _("Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar.")), ("rever", _("Pedir uma última revisão em conjunto"), _("Joice revê as duas. A escolha continua sendo dela.")), ("descartar", _("Perguntar se prefere ficar só com o passeio"), _("Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual."))], origem=_("Prévia privada · nada enviado ou publicado"), imagem=favor_historia_asset("foto_joice_versoes", "artefatos"))` |
+| 112 | `favor_historia_foto_joice_cena` | `call favor_historia_presente("foto_joice", "foto_joice_bilhete", _("Joice oferece um bilhete: ‘Obrigada pela tarde. Gostei de não precisar mostrar trabalho.’ Não há retrato anexado."))` |
+| 138 | `favor_jardim_joice` | `call favor_jardim_joice_cena(etapa) from _favor_jardim_joice_cena` |
+| 168 | `favor_jardim_joice_cena` | `call favor_jardim_escolher_nome` |
+| 194 | `favor_jardim_joice_cena` | `call favor_jardim_escolher_nome` |
+
+</details>
+
+<!-- story-docs:end -->

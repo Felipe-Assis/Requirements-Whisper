@@ -1,0 +1,2426 @@
+# Startup — GranaGo
+
+O aplicativo GranaGo ajuda universitários a acompanhar gastos. Um almoço duplicado e a impossibilidade de excluir com segurança revelam um problema de confiança no total. Ao longo de oito semanas, a equipe investiga, especifica, corrige, testa e lança uma versão antes do começo do semestre, chegando ao demo day da Aceleradora Maré.
+
+**Entrada:** escolha da vaga em `scene_1_quarto`, com `chosen_job="startup"`. A abertura comum retorna à cadeia de [game/story/rota_startup/rota_startup.rpy](../../game/story/rota_startup/rota_startup.rpy).
+
+## Elenco e relações
+
+Tainá (`st_mentora`), Otávio (`st_techlead`), Davi (`st_mobile`) e Lorena (`st_qualidade`) compõem a equipe. Vinícius (`st_ceo`) e Bia (`st_estudante`) são stakeholders. Joana, Rayane e Ítalo participam do Clube das Testers em intermissões.
+
+## Oito semanas, cena a cena
+
+| Semana | Cena / label | Acontecimento |
+|---|---|---|
+| 1 | [Chegada](#cena-1) · `st_01_chegada` | Chegada ao casarão, apresentação da equipe e da cultura de trabalho da GranaGo. |
+| 1 | [Reunião e ciclo](#cena-2) · `st_02_reuniao_ciclo` | Queixas de gasto duplicado e total sem confiança delimitam o MVP; comparação entre necessidade e funcionalidade vistosa. |
+| 1 | [Retorno ? casa ? semana 1](#cena-3) · `st_03_casa_sem1` | Em casa, o protagonista encontra o gasto duplicado e registra o problema no próprio uso. |
+| 2 | [Preparação](#cena-4) · `st_04_preparacao` | Roteiro de entrevista com perguntas abertas e exemplos para investigar o problema. |
+| 2 | [Entrevista](#cena-5) · `st_05_entrevista` | Bia e Vinícius trazem experiência de uso, metas e conflitos; escuta e perguntas mudam o feedback. |
+| 2 | [Classificação](#cena-6) · `st_06_classificacao` | Classificação de função, qualidade e ideia, com distratores e revisão orientada. |
+| 2 | [Social](#cena-7) · `st_07_social` | Conversa social e café abrem interesses pessoais e vínculo com colegas. |
+| 2 | [Retorno ? casa ? semana 2](#cena-8) · `st_08_casa_sem2` | Reflexão e registros da semana de elicitação. |
+| 3 | [Histórias e critérios](#cena-9) · `st_09_historias` | Histórias, critérios e limites concretos de exclusão e cancelamento. |
+| 3 | [Almoço](#cena-10) · `st_10_almoco` | Almoço com escolhas de companhia e conversa, separadas da avaliação técnica. |
+| 3 | [Inspeção](#cena-11) · `st_11_inspecao` | Inspeção de ambiguidades, ausências e inconsistências; escrita livre de requisito e critério. |
+| 3 | [Retorno ? casa ? semana 3](#cena-12) · `st_12_casa_sem3` | Retomada do texto e reflexão do processo de especificação. |
+| 4 | [Arquitetura](#cena-13) · `st_13_arquitetura`, `st_13_negociacao` | Duplicação por sincronização, idempotência, dinheiro e negociação do Open Finance sem prometer antes de investigar. |
+| 4 | [Comemoração](#cena-14) · `st_14_comemoracao` | Festa dos mil estudantes; contribuição e convivência não resolvem defeitos do produto. |
+| 5 | [Gestão](#cena-15) · `st_15_gestao` | Plano com capacidade limitada, riscos de lojas e métricas que retratem uso real. |
+| 6 | [Codificação](#cena-16) · `st_16_codificacao` | Escolha de abordagem, teste, PR pequeno e revisão. A oficina preserva configuração e evidência do app. |
+| 7 | [Testes e segurança](#cena-17) · `st_17_testes_seguranca` | Carga do início do semestre, token, segurança e exclusão de conta: consequências retornam no lançamento. |
+| 8 | [Lançamento](#cena-18) · `st_18_lancamento` | Liberação gradual, aprovação das lojas, pico do semestre e demo day. O histórico da oficina define resultado técnico; decisões anteriores mudam dificuldades narradas. |
+
+## Navegação, rotina e atividades comuns
+
+A campanha alterna trabalho e intermissões. As cadeias de `call` determinam a ordem das cenas; o mapa permite escolher atividades dentro de blocos finitos. Há pontos de parada ao fim das semanas 1–7, agenda de noites de terça/quinta quando declarada e tempo livre dentro de algumas cenas das semanas finais. O jogador não precisa concluir todos os favores para terminar o estágio.
+
+O relógio, energia, horário de sala e presença de pessoas limitam as ações. Viajar é separado de realizar atividade. Noites do campus e bloco principal têm agendas próprias: uma atividade diurna não passa a existir à noite apenas porque o prédio aparece no mapa. Notebook, mochila, contatos e chat consultam e registram o que já ocorreu.
+
+Os encontros opcionais, oficinas e conversas da rota estão listados por semana no apêndice. Aulas, Joice e [favores da cidade](favores/README.md) possuem registros próprios. Amizade apoia a convivência; não substitui resultado de teste na oficina.
+
+## Como o desfecho é formado
+
+A entrega publicada é avaliada por `projeto_avaliar()` sobre a cópia e a revisão efetivamente demonstradas. Quatro resultados são possíveis: **consistente** (todos os casos previstos aprovados), **pendente** (há caso não comprovado, desatualizado ou acordo pendente), **revisão** (falha crítica atual) e **não avaliado** (nenhuma entrega incorporada). Uma declaração no diálogo, um acerto de menu ou um número de amizade não comprovam um caso ainda não ensaiado.
+
+A primeira tentativa pedagógica fica em `aprendizagem`; a revisão orientada não a apaga. Requisito escrito e critério de aceitação têm autoavaliação e memória própria. As conquistas registram acontecimentos específicos. A proximidade da equipe muda despedida e acolhimento, separadamente do resultado técnico. Os nomes antigos de resultado `excelente` / `bom` / `ok` permanecem para compatibilidade e hoje derivam dos estados da entrega.
+
+O [epílogo comum](abertura-e-epilogo.md) mostra painel do projeto, resumo da rota e recordações opcionais dos favores. Replay usa `renpy.full_restart()`; começar outra campanha requer recomeçar o ciclo.
+
+## Leitura dos recursos e das ramificações
+
+O índice abaixo lista cada arquivo de campanha e de intermissão e abre os menus, condições e comandos de recursos. Opções aninhadas conservam o contexto da fonte; efeitos condicionais dentro de uma opção não são simultâneos. Os números de linha ajudam a localizar o trecho, mas não são IDs persistentes de save.
+
+O fundo mostrado pode ser substituído por chegada de prédio, variante de hora ou composição do interior. Os sprites passam pelos figurinos e expressões disponíveis. A direção sonora cruza fundo, rota, label, etapa, momento, atividade e projeção, usando `game/logic/audio_local.rpy` e `game/data/audio_local.json`: a lista de `play music` é a camada literal do roteiro, não a mixagem final completa. As fichas incluem chamadas dinâmicas em vez de inventar um único arquivo para elas.
+
+
+**Escopo desta entrega:** A oficina demonstra cancelar, confirmar e desfazer exclusão na amostra de lançamentos, com total e conservação dos dados esperados. Não comprova sincronização, segurança financeira integral ou funcionamento das lojas. Proximidade da equipe exige soma de amizade ≥15; Joice e stakeholders não entram nessa soma.
+
+## Percurso opcional da rota
+
+As cenas abaixo ficam em `game/story/intermissoes/startup/`. Elas podem não ser vistas numa campanha: a escolha de atividade, presença, semana e custo determinam acesso. Os oito arquivos semanais incluem atividades diferentes, não oito eventos obrigatórios. As condições de cada opção estão no apêndice.
+
+| Semana / apoio | Fonte | Labels oferecidos |
+|---|---|---|
+| mentoria | [game/story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) | `im_startup_mentoria_1`, `im_startup_mentoria_2`, `im_startup_mentoria_3`, `im_startup_mentoria_4`, `im_startup_mentoria_5` |
+| retornos_pessoas | [game/story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy) | `im_startup_retorno_italo` |
+| s01 | [game/story/intermissoes/startup/s01.rpy](../../game/story/intermissoes/startup/s01.rpy) | `im_startup_abertura_1`, `im_startup_descansar_cafe`, `im_startup_descansar_terraco`, `im_startup_descansar_ponto`, `im_startup_s1_conversar_st_mobile`, `im_startup_s1_ajudar_st_mobile`, `im_startup_s1_conversar_st_techlead`, `im_startup_s1_conversar_st_mentora`, `im_startup_s1_estudar_sala_vidro`, `im_startup_s1_conversar_st_qualidade`, `im_startup_s1_conversar_st_ceo` |
+| s02 | [game/story/intermissoes/startup/s02.rpy](../../game/story/intermissoes/startup/s02.rpy) | `im_startup_abertura_2`, `im_startup_s2_ajudar_st_techlead`, `im_startup_s2_conversar_st_techlead`, `im_startup_s2_conversar_st_mobile`, `im_startup_s2_conversar_st_ceo`, `im_startup_s2_estudar_sala_vidro`, `im_startup_s2_conversar_st_mentora`, `im_startup_s2_conversar_st_estudante`, `im_startup_s2_observar_bandejao`, `im_startup_s2_conversar_st_qualidade` |
+| s03 | [game/story/intermissoes/startup/s03.rpy](../../game/story/intermissoes/startup/s03.rpy) | `im_startup_abertura_3`, `im_startup_s3_conversar_st_mobile`, `im_startup_s3_conversar_st_mentora`, `im_startup_s3_conversar_st_techlead`, `im_startup_s3_estudar_sala_vidro`, `im_startup_s3_conversar_st_ceo`, `im_startup_s3_conversar_st_estudante`, `im_startup_s3_observar_bandejao`, `im_startup_s3_conversar_st_qualidade` |
+| s04 | [game/story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy) | `im_startup_abertura_4`, `im_startup_s4_conversar_st_mobile`, `im_startup_s4_conversar_st_ceo`, `im_startup_s4_conversar_st_mentora`, `im_startup_s4_estudar_sala_vidro`, `im_startup_s4_conversar_st_techlead`, `im_startup_s4_conversar_st_estudante`, `im_startup_s4_observar_bandejao`, `im_startup_s4_conversar_st_qualidade` |
+| s05 | [game/story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy) | `im_startup_abertura_5`, `im_startup_s5_ajudar_st_techlead`, `im_startup_s5_conversar_st_techlead`, `im_startup_s5_ajudar_st_mobile`, `im_startup_s5_conversar_st_mobile`, `im_startup_s5_conversar_st_mentora`, `im_startup_s5_estudar_sala_vidro`, `im_startup_s5_conversar_st_ceo`, `im_startup_s5_conversar_st_estudante`, `im_startup_s5_observar_bandejao`, `im_startup_s5_conversar_st_qualidade` |
+| s06 | [game/story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy) | `im_startup_abertura_6`, `im_startup_s6_ajudar_st_mobile`, `im_startup_s6_conversar_st_mobile`, `im_startup_s6_ajudar_st_techlead`, `im_startup_s6_conversar_st_techlead`, `im_startup_s6_estudar_sala_vidro`, `im_startup_s6_conversar_st_estudante`, `im_startup_s6_observar_cafe`, `im_startup_s6_conversar_st_mentora`, `im_startup_s6_conversar_st_qualidade`, `im_startup_s6_ajudar_st_ceo`, `im_startup_s6_conversar_st_ceo` |
+| s07 | [game/story/intermissoes/startup/s07.rpy](../../game/story/intermissoes/startup/s07.rpy) | `im_startup_abertura_7`, `im_startup_s7_conversar_st_techlead`, `im_startup_s7_ajudar_st_mobile`, `im_startup_s7_conversar_st_mobile`, `im_startup_s7_estudar_sala_vidro`, `im_startup_s7_conversar_st_mentora`, `im_startup_s7_conversar_st_estudante`, `im_startup_s7_observar_bandejao`, `im_startup_s7_conversar_st_qualidade`, `im_startup_s7_ajudar_st_ceo`, `im_startup_s7_conversar_st_ceo` |
+| s08 | [game/story/intermissoes/startup/s08.rpy](../../game/story/intermissoes/startup/s08.rpy) | `im_startup_abertura_8`, `im_startup_s8_conversar_st_mobile`, `im_startup_s8_conversar_st_techlead`, `im_startup_s8_conversar_st_mentora`, `im_startup_s8_conversar_st_estudante`, `im_startup_s8_observar_bandejao`, `im_startup_s8_conversar_st_qualidade`, `im_startup_s8_ajudar_st_ceo`, `im_startup_s8_conversar_st_ceo` |
+
+## Índice de escolhas e recursos por cena
+
+<a id="cena-1"></a>
+
+### Semana 1 · Chegada
+
+Chegada ao casarão, apresentação da equipe e da cultura de trabalho da GranaGo.
+
+Fonte: [game/story/rota_startup/st_01_chegada.rpy](../../game/story/rota_startup/st_01_chegada.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_01_chegada.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_01_chegada` · linha 137 | As avaliações dos estudantes. Quero entender o que está dando errado. | `add_friendship_point("st_mentora", 1)` |
+| `st_01_chegada` · linha 141 | O app em si. Quero ver como ele é construído. | `add_friendship_point("st_mobile", 1)` |
+| `st_01_chegada` · linha 147 | Como vocês aguentam o ritmo com tão pouca gente? | `add_friendship_point("st_techlead", 1)` |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 6 | `play music music_office_motivated fadein 1.5` |
+| 7 | `$ localidades_conteudo_limpar()` |
+| 8 | `scene bg transito_botafogo_manha` |
+| 13 | `call cenario_chegada("casarao", forcar=True) from _cn_st_chegada` |
+| 15 | `$ localidades_conteudo_limpar()` |
+| 16 | `scene expression cenario_cobrir(cenario_transicao("escada", 540, 545))` |
+| 17 | `play sound "audio/effects/steps.ogg"` |
+| 20 | `$ localidades_conteudo_limpar()` |
+| 21 | `scene bg startup_coworking_manha` |
+| 23 | `$ cg_mostrar("u1")` |
+| 29 | `show st_mentora neutral at center_zoom` |
+| 40 | `show st_mentora neutral at left_zoom` |
+| 41 | `show st_techlead neutral at right_zoom` |
+| 55 | `show st_mobile neutral at right_zoom` |
+| 68 | `show st_qualidade thinking at right_zoom` |
+| 80 | `show st_mobile thinking at right_zoom` |
+| 85 | `show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela` |
+| 95 | `show st_mobile neutral at right_zoom` |
+| 96 | `show st_qualidade serious at center_zoom` |
+| 109 | `show st_mentora thinking at left_zoom` |
+| 111 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
+| 119 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 124 | `show st_mentora serious at left_zoom` |
+| 127 | `show st_mobile neutral at right_zoom` |
+| 131 | `show st_mentora neutral at left_zoom` |
+| 143 | `show st_mobile thinking at right_zoom` |
+| 149 | `show st_techlead neutral at center_zoom` |
+| 159 | `show st_mobile neutral at right_zoom` |
+| 172 | `$ localidades_conteudo_limpar()` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 13 | `st_01_chegada` | `call cenario_chegada("casarao", forcar=True) from _cn_st_chegada` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-2"></a>
+
+### Semana 1 · Reunião e ciclo
+
+Queixas de gasto duplicado e total sem confiança delimitam o MVP; comparação entre necessidade e funcionalidade vistosa.
+
+Fonte: [game/story/rota_startup/st_02_reuniao_ciclo.rpy](../../game/story/rota_startup/st_02_reuniao_ciclo.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_02_reuniao_ciclo.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_02_reuniao_ciclo` · linha 84 | A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade. | `st_decidir("st_d02_mvp", True)` |
+| `st_02_reuniao_ciclo` · linha 88 | O app completo, só que sem acabamento, para lançar logo. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · linha 98 | Um protótipo bonito para impressionar os investidores. | `st_decidir("st_d02_mvp", False)` |
+| `st_02_reuniao_ciclo` · `if not st_d02_mvp` · linha 109 | Então o MVP precisa resolver um problema e gerar aprendizado com gente real? | Resposta: st_mentora "Exato. Pensa no total do mês." |
+| `st_02_reuniao_ciclo` · linha 123 | Fazendo junto, em par. | `add_friendship_point("st_mobile", 1)` |
+| `st_02_reuniao_ciclo` · linha 126 | Observando e anotando primeiro. | `add_friendship_point("st_mentora", 1)` |
+| `st_02_reuniao_ciclo` · linha 129 | Vendo os usuários usarem o app. | `add_friendship_point("st_qualidade", 1)` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 105 | `st_02_reuniao_ciclo` | `if not st_d02_mvp` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 6 | `play music music_office_concentrated_1 fadein 1.0` |
+| 7 | `scene bg casarao_reuniao_dia` |
+| 13 | `show st_ceo neutral at center_zoom` |
+| 18 | `play sound "audio/effects/phone_rining.ogg"` |
+| 26 | `show st_mobile neutral at right_zoom` |
+| 29 | `show st_mentora neutral at left_zoom` |
+| 34 | `show st_mentora thinking at left_zoom` |
+| 42 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
+| 56 | `show st_techlead thinking at right_zoom` |
+| 64 | `show st_mobile thinking at right_zoom` |
+| 72 | `show st_qualidade neutral at right_zoom` |
+| 79 | `show st_mentora neutral at left_zoom` |
+| 90 | `show st_qualidade neutral at center_zoom` |
+| 91 | `show st_techlead serious at right_zoom` |
+| 96 | `show st_qualidade neutral at right_zoom` |
+| 100 | `show st_qualidade serious at right_zoom` |
+| 103 | `show st_qualidade neutral at right_zoom` |
+| 119 | `show st_mobile neutral at center_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-3"></a>
+
+### Semana 1 · Retorno ? casa ? semana 1
+
+Em casa, o protagonista encontra o gasto duplicado e registra o problema no próprio uso.
+
+Fonte: [game/story/rota_startup/st_03_casa_sem1.rpy](../../game/story/rota_startup/st_03_casa_sem1.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_03_casa_sem1.rpy -->
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 6 | `play music music_streets_focused fadein 1.5` |
+| 7 | `scene bg transito_noite` |
+| 14 | `play sound "audio/effects/bus.ogg"` |
+| 26 | `play music music_home_reflecting fadein 2.0` |
+| 27 | `scene bg quarto_noite` |
+| 32 | `show item notebook_aberto as notebook at notebook_na_mesa` |
+| 44 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 45 | `show st_mentora portrait at retrato_remoto` |
+| 59 | `scene bg cozinha_noite` |
+| 63 | `show npc_roommate retorno at right_zoom` |
+| 67 | `show npc_roommate retorno_thinking` |
+| 69 | `show npc_roommate retorno_positive` |
+| 78 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 57 | `st_03_casa_sem1` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-4"></a>
+
+### Semana 2 · Preparação
+
+Roteiro de entrevista com perguntas abertas e exemplos para investigar o problema.
+
+Fonte: [game/story/rota_startup/st_04_preparacao.rpy](../../game/story/rota_startup/st_04_preparacao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_04_preparacao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_04_preparacao` · linha 46 | Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos. | `st_decidir("st_d04_roteiro", True)` |
+| `st_04_preparacao` · linha 52 | Levar o desenho da tela nova para eles aprovarem. | `st_decidir("st_d04_roteiro", False)` |
+| `st_04_preparacao` · linha 59 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver." |
+| `st_04_preparacao` · linha 63 | Um questionário de sim ou não com a lista de funcionalidades. | `st_decidir("st_d04_roteiro", False)` |
+| `st_04_preparacao` · linha 70 | Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio. | Resposta: st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido." |
+| `st_04_preparacao` · linha 83 | Ofereço um café para a [NOME_ST_MENTORA] antes da entrevista. | `add_friendship_point("st_mentora", 1)` |
+| `st_04_preparacao` · linha 88 | Pergunto à [NOME_ST_QUALIDADE] qual avaliação mais a marcou. | `add_friendship_point("st_qualidade", 1)` |
+| `st_04_preparacao` · linha 94 | Fico revisando o roteiro em silêncio. | Resposta: st_mentora "Concentração também vale. Só não esquece de beber água antes da tarde." |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `play music music_office_relaxed fadein 1.0` |
+| 9 | `scene bg startup_coworking_manha` |
+| 15 | `show st_qualidade thinking at right_zoom` |
+| 22 | `show st_mentora neutral at left_zoom` |
+| 26 | `show st_mentora serious at left_zoom` |
+| 29 | `show st_mentora thinking at left_zoom` |
+| 35 | `show st_qualidade neutral at right_zoom` |
+| 48 | `show st_mentora neutral at left_zoom` |
+| 54 | `show st_qualidade serious at right_zoom` |
+| 60 | `show st_mentora neutral at left_zoom` |
+| 65 | `show st_mentora serious at left_zoom` |
+| 71 | `show st_mentora neutral at left_zoom` |
+| 77 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 85 | `show st_mentora neutral at left_zoom` |
+| 90 | `show st_qualidade thinking at right_zoom` |
+| 95 | `show st_mentora neutral at left_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-5"></a>
+
+### Semana 2 · Entrevista
+
+Bia e Vinícius trazem experiência de uso, metas e conflitos; escuta e perguntas mudam o feedback.
+
+Fonte: [game/story/rota_startup/st_05_entrevista.rpy](../../game/story/rota_startup/st_05_entrevista.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_05_entrevista.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_05_entrevista` · linha 40 | [NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou? | `st_decidir("st_d05_episodio", True)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 45 | Qual funcionalidade você mais quer: modo escuro ou medalhas? | `st_decidir("st_d05_episodio", False)` |
+| `st_05_entrevista` · linha 52 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Ah, isso eu conto. Foi semana passada." |
+| `st_05_entrevista` · linha 55 | Você usaria mais se a tela tivesse menos botões? | `st_decidir("st_d05_episodio", False)` |
+| `st_05_entrevista` · linha 62 | [NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu? | Resposta: st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada." |
+| `st_05_entrevista` · linha 84 | Pergunto o que ela precisa conseguir fazer naquela situação. | `st_decidir("st_d05_ambiguidade", True)` |
+| `st_05_entrevista` · linha 90 | Anoto "o app deve ser fácil" e deixo o time decidir. | `st_decidir("st_d05_ambiguidade", False)` |
+| `st_05_entrevista` · linha 96 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
+| `st_05_entrevista` · linha 101 | Troco por "moderno e intuitivo", que soa mais profissional. | `st_decidir("st_d05_ambiguidade", False)` |
+| `st_05_entrevista` · linha 107 | O que precisa acontecer para o problema que você contou não se repetir? | Resposta: st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora." |
+| `st_05_entrevista` · linha 131 | Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar. | `st_decidir("st_d05_conflito", True)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 136 | Fico com o [NOME_ST_CEO]: ele decide o que vai para o demo day. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_ceo", 1)`; `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 144 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_estudante", 1)` |
+| `st_05_entrevista` · linha 147 | Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance. | `st_decidir("st_d05_conflito", False)`; `add_friendship_point("st_estudante", 1)`; `add_friendship_point("st_ceo", 1)` |
+| `st_05_entrevista` · linha 155 | Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum. | `add_friendship_point("st_ceo", 1)` |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `play music music_office_relaxed fadein 1.0` |
+| 9 | `scene bg casarao_reuniao_dia` |
+| 14 | `show st_mentora neutral at left_zoom` |
+| 19 | `play sound "audio/effects/abrindo_porta.ogg"` |
+| 20 | `show st_estudante thinking at right_zoom` |
+| 28 | `show st_ceo neutral at center_zoom` |
+| 48 | `show st_mentora serious at left_zoom` |
+| 58 | `show st_mentora serious at left_zoom` |
+| 66 | `show st_estudante neutral at right_zoom` |
+| 67 | `$ cg_mostrar("u2")` |
+| 71 | `show st_estudante thinking at right_zoom` |
+| 75 | `show st_mentora neutral at left_zoom` |
+| 87 | `show st_mentora neutral at left_zoom` |
+| 92 | `show st_mentora serious at left_zoom` |
+| 98 | `show st_mentora thinking at left_zoom` |
+| 103 | `show st_mentora serious at left_zoom` |
+| 109 | `show st_mentora thinking at left_zoom` |
+| 115 | `show st_estudante neutral at right_zoom` |
+| 118 | `show st_ceo thinking at center_zoom` |
+| 121 | `show st_estudante thinking at right_zoom` |
+| 140 | `show st_mentora serious at left_zoom` |
+| 151 | `show st_mentora serious at left_zoom` |
+| 161 | `show st_mentora neutral at left_zoom` |
+| 163 | `show st_ceo neutral at center_zoom` |
+| 165 | `show st_ceo thinking at center_zoom` |
+| 174 | `show st_estudante neutral at right_zoom` |
+| 178 | `show st_ceo neutral at center_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-6"></a>
+
+### Semana 2 · Classificação
+
+Classificação de função, qualidade e ideia, com distratores e revisão orientada.
+
+Fonte: [game/story/rota_startup/st_06_classificacao.rpy](../../game/story/rota_startup/st_06_classificacao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_06_classificacao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_06_classificacao` · linha 36 | Funcional: é um comportamento que o app executa. | `st_decidir("st_d06_funcional", True)` |
+| `st_06_classificacao` · linha 41 | Não funcional, porque é sobre a qualidade do total. | `st_decidir("st_d06_funcional", False)` |
+| `st_06_classificacao` · linha 47 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou." |
+| `st_06_classificacao` · linha 50 | Ideia a validar. | `st_decidir("st_d06_funcional", False)` |
+| `st_06_classificacao` · linha 56 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo." |
+| `st_06_classificacao` · linha 67 | Não funcional, e precisa de número: abrir em até 2 segundos em 95%% das vezes, num celular de entrada com 4G. | `st_decidir("st_d06_nao_funcional", True)` |
+| `st_06_classificacao` · linha 72 | Funcional, porque fala da lista. | `st_decidir("st_d06_nao_funcional", False)` |
+| `st_06_classificacao` · linha 78 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem número, não tem como medir." |
+| `st_06_classificacao` · linha 81 | Não funcional, e "rápido" já é suficiente. | `st_decidir("st_d06_nao_funcional", False)` |
+| `st_06_classificacao` · linha 87 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir." |
+| `st_06_classificacao` · linha 97 | Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD. | `st_decidir("st_d06_ideia", True)` |
+| `st_06_classificacao` · linha 102 | Funcional obrigatório da 1.0, porque o CEO pediu. | `st_decidir("st_d06_ideia", False)` |
+| `st_06_classificacao` · linha 108 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código." |
+| `st_06_classificacao` · linha 112 | Descartar, porque a [NOME_ST_ESTUDANTE] não quer. | `st_decidir("st_d06_ideia", False)` |
+| `st_06_classificacao` · linha 118 | Coloco o post-it na coluna que permite testar do jeito certo. | Resposta: st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro." |
+| `st_06_classificacao` · linha 147 | Me mostra como você anotaria? | `add_friendship_point("st_qualidade", 1)` |
+| `st_06_classificacao` · linha 155 | Posso mandar mensagem para a [NOME_ST_ESTUDANTE] confirmar onde foi? | `add_friendship_point("st_mentora", 1)` |
+| `st_06_classificacao` · linha 172 | É só uma anotação, depois eu lembro. | Resposta: st_qualidade "Daqui a três semanas ninguém lembra. Anotação é memória da equipe." |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 5 | `$ rw_audio_direct("social")` |
+| 9 | `play music music_office_focused fadein 1.0` |
+| 10 | `scene bg startup_coworking_manha` |
+| 15 | `show st_mentora thinking at left_zoom` |
+| 22 | `show st_qualidade neutral at right_zoom` |
+| 29 | `$ rw_audio_direct("foco")` |
+| 38 | `show st_qualidade neutral at right_zoom` |
+| 43 | `show st_qualidade serious at right_zoom` |
+| 52 | `show st_mentora serious at left_zoom` |
+| 57 | `show st_qualidade neutral at right_zoom` |
+| 69 | `show st_qualidade neutral at right_zoom` |
+| 74 | `show st_qualidade serious at right_zoom` |
+| 83 | `show st_qualidade serious at right_zoom` |
+| 99 | `show st_mentora neutral at left_zoom` |
+| 104 | `show st_mentora serious at left_zoom` |
+| 109 | `show st_qualidade neutral at right_zoom` |
+| 114 | `show st_mentora serious at left_zoom` |
+| 119 | `show st_qualidade neutral at right_zoom` |
+| 125 | `$ rw_audio_direct("social")` |
+| 131 | `play music music_office_focused fadein 1.0` |
+| 132 | `scene bg startup_coworking_tarde` |
+| 137 | `show st_qualidade thinking at right_zoom` |
+| 141 | `show st_qualidade serious at right_zoom` |
+| 149 | `show st_qualidade neutral at right_zoom` |
+| 157 | `show st_mentora neutral at left_zoom` |
+| 160 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 162 | `show st_estudante portrait at retrato_remoto` |
+| 173 | `show st_qualidade serious at right_zoom` |
+| 175 | `show st_qualidade neutral at right_zoom` |
+| 180 | `show st_mentora neutral at left_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-7"></a>
+
+### Semana 2 · Social
+
+Conversa social e café abrem interesses pessoais e vínculo com colegas.
+
+Fonte: [game/story/rota_startup/st_07_social.rpy](../../game/story/rota_startup/st_07_social.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_07_social.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_07_social` · linha 29 | Como foi seu primeiro app, [NOME_ST_MOBILE]? | `add_friendship_point("st_mobile", 1)` |
+| `st_07_social` · linha 38 | Como foi sair da sala de aula para a tecnologia, [NOME_ST_QUALIDADE]? | `add_friendship_point("st_qualidade", 1)` |
+| `st_07_social` · linha 47 | Qual app de banco mais irrita vocês? | `add_friendship_point("st_mobile", 1)` |
+| `st_07_social` · linha 81 | Topo assistir ao teste de usabilidade com os calouros. | `add_friendship_point("st_qualidade", 1)` |
+| `st_07_social` · linha 86 | Topo a partida online de sábado. | `add_friendship_point("st_mobile", 1)` |
+| `st_07_social` · linha 91 | Vou descansar no fim de semana. | Resposta: st_mobile "Justo. Descanso também entra na sprint." |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `play music music_coffee_break_energized fadein 1.0` |
+| 9 | `scene bg cafe_casarao_tarde` |
+| 14 | `show st_mobile neutral at left_zoom` |
+| 18 | `show st_qualidade neutral at right_zoom` |
+| 23 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 31 | `show st_mobile thinking at left_zoom` |
+| 34 | `show st_mobile neutral at left_zoom` |
+| 40 | `show st_qualidade thinking at right_zoom` |
+| 43 | `show st_qualidade neutral at right_zoom` |
+| 49 | `show st_mobile neutral at left_zoom` |
+| 53 | `show st_qualidade thinking at right_zoom` |
+| 58 | `show st_mobile thinking at left_zoom` |
+| 61 | `show st_mobile neutral at left_zoom` |
+| 65 | `show st_mobile thinking at left_zoom` |
+| 71 | `show st_qualidade neutral at right_zoom` |
+| 83 | `show st_qualidade neutral at right_zoom` |
+| 88 | `show st_mobile neutral at left_zoom` |
+| 92 | `show st_mobile neutral at left_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-8"></a>
+
+### Semana 2 · Retorno ? casa ? semana 2
+
+Reflexão e registros da semana de elicitação.
+
+Fonte: [game/story/rota_startup/st_08_casa_sem2.rpy](../../game/story/rota_startup/st_08_casa_sem2.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_08_casa_sem2.rpy -->
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `play music music_streets_focused fadein 1.0` |
+| 9 | `scene bg transito_noite` |
+| 12 | `play sound "audio/effects/bus.ogg"` |
+| 19 | `play music music_home_dreamy fadein 1.5` |
+| 20 | `scene bg quarto_noite` |
+| 24 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 25 | `show st_estudante portrait at retrato_remoto` |
+| 35 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 36 | `show st_techlead portrait at retrato_remoto` |
+| 60 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 51 | `st_08_casa_sem2` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-9"></a>
+
+### Semana 3 · Histórias e critérios
+
+Histórias, critérios e limites concretos de exclusão e cancelamento.
+
+Fonte: [game/story/rota_startup/st_09_historias.rpy](../../game/story/rota_startup/st_09_historias.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_09_historias.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_09_historias` · linha 45 | "Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável." | `st_decidir("st_d09_historia", True)` |
+| `st_09_historias` · linha 49 | "Como sistema, quero um botão Excluir na lista de gastos." | `st_decidir("st_d09_historia", False)` |
+| `st_09_historias` · linha 54 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 58 | "Como usuário, quero um app fácil de usar." | `st_decidir("st_d09_historia", False)` |
+| `st_09_historias` · linha 63 | Reescrevo dizendo quem é a pessoa, a ação e o benefício. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 76 | "Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80." | `st_decidir("st_d09_criterio", True)` |
+| `st_09_historias` · linha 81 | "O app deve ter um painel moderno de educação financeira." | `st_decidir("st_d09_criterio", False)` |
+| `st_09_historias` · linha 86 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 91 | "O botão Excluir deve ficar visível na lista." | `st_decidir("st_d09_criterio", False)` |
+| `st_09_historias` · linha 96 | Escrevo situação inicial, ação e resultado com valores. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 129 | O gasto permanece e o total continua R$ 100; confirmo isso com a Bia. | `st_decidir("st_d09_limite", True)` |
+| `st_09_historias` · linha 133 | O gasto some, mas o total só atualiza quando ela reabrir a tela. | `st_decidir("st_d09_limite", False)` |
+| `st_09_historias` · linha 138 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 142 | A janela fecha; não precisa conferir lista nem total. | `st_decidir("st_d09_limite", False)` |
+| `st_09_historias` · linha 147 | Registro o caso do cancelamento e o resultado esperado, e confirmo com a Bia. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 157 | Organizar a ordem do total, dos lançamentos e das ações. | `call st_oficina_interface from _st09_oficina_interface` |
+| `st_09_historias` · linha 159 | Manter a disposição atual. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_09_historias` · linha 190 | Bora! | `add_friendship_point("st_mobile", 1)` |
+| `st_09_historias` · linha 193 | Hoje prefiro revisar os critérios por conta própria, mas amanhã topo. | Resposta: st_mobile "Fechou, amanhã. Revisa mesmo, que eu vou te cobrar." |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 9 | `play music music_office_concentrated_1 fadein 1.0` |
+| 10 | `scene bg startup_coworking_manha` |
+| 16 | `show st_mentora neutral at left_zoom` |
+| 22 | `show st_mobile neutral at right_zoom` |
+| 29 | `show st_mentora thinking at left_zoom` |
+| 35 | `show st_mentora neutral at left_zoom` |
+| 40 | `show st_mentora thinking at left_zoom` |
+| 47 | `show st_mentora neutral at left_zoom` |
+| 51 | `show st_mentora serious at left_zoom` |
+| 56 | `show st_mentora neutral at left_zoom` |
+| 60 | `show st_mentora serious at left_zoom` |
+| 65 | `show st_mentora neutral at left_zoom` |
+| 71 | `show st_mobile thinking at right_zoom` |
+| 78 | `show st_mobile neutral at right_zoom` |
+| 83 | `show st_mobile serious at right_zoom` |
+| 88 | `show st_mobile neutral at right_zoom` |
+| 93 | `show st_mobile serious at right_zoom` |
+| 98 | `show st_mobile neutral at right_zoom` |
+| 103 | `show st_mobile neutral at right_zoom` |
+| 106 | `show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela` |
+| 116 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 117 | `show st_estudante portrait at retrato_remoto` |
+| 123 | `show st_mentora thinking at left_zoom` |
+| 131 | `show st_mentora neutral at left_zoom` |
+| 135 | `show st_mentora serious at left_zoom` |
+| 140 | `show st_mentora neutral at left_zoom` |
+| 144 | `show st_mobile serious at right_zoom` |
+| 149 | `show st_mentora neutral at left_zoom` |
+| 164 | `show st_mobile thinking at right_zoom` |
+| 166 | `show st_mentora thinking at left_zoom` |
+| 175 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 176 | `show st_estudante portrait at retrato_remoto` |
+| 185 | `show st_mobile neutral at right_zoom` |
+| 196 | `show st_mentora neutral at left_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 34 | `st_09_historias` | `call amb_atividade("st_amb_total") from _amb_st09` |
+| 125 | `st_09_historias` | `call pista_lembrar("st_p_cancelar") from _pl_st09_limite` |
+| 158 | `st_09_historias` | `call st_oficina_interface from _st09_oficina_interface` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-10"></a>
+
+### Semana 3 · Almoço
+
+Almoço com escolhas de companhia e conversa, separadas da avaliação técnica.
+
+Fonte: [game/story/rota_startup/st_10_almoco.rpy](../../game/story/rota_startup/st_10_almoco.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_10_almoco.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_10_almoco` · linha 30 | Com Otávio e Davi. | `add_friendship_point("st_techlead", 1)`; `add_friendship_point("st_mobile", 1)` |
+| `st_10_almoco` · linha 48 | Como vocês resolviam a mensagem duplicada? | `add_friendship_point("st_techlead", 1)` |
+| `st_10_almoco` · linha 52 | Davi, você usaria SMS banking hoje? | `add_friendship_point("st_mobile", 1)` |
+| `st_10_almoco` · linha 67 | Com Tainá e Lorena. | `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_qualidade", 1)` |
+| `st_10_almoco` · linha 83 | O que você aprendeu no atendimento do banco? | `add_friendship_point("st_mentora", 1)` |
+| `st_10_almoco` · linha 87 | Como é um teste de usabilidade na prática? | `add_friendship_point("st_qualidade", 1)` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 57 | `st_10_almoco` | `if get_friendship_point("st_techlead") >= 4` |
+| 60 | `st_10_almoco` | `if get_friendship_point("st_mobile") >= 4` |
+| 93 | `st_10_almoco` | `if get_friendship_point("st_mentora") >= 4` |
+| 96 | `st_10_almoco` | `if get_friendship_point("st_qualidade") >= 4` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 9 | `play music music_coffee_break_friendly fadein 1.0` |
+| 10 | `scene bg copa_casarao_almoco` |
+| 16 | `show st_mentora neutral at left_zoom` |
+| 19 | `show st_mobile neutral at right_zoom` |
+| 34 | `show st_techlead neutral at left_zoom` |
+| 35 | `show st_mobile neutral at right_zoom` |
+| 42 | `show st_techlead thinking at left_zoom` |
+| 58 | `show st_techlead neutral at left_zoom` |
+| 71 | `show st_mentora neutral at left_zoom` |
+| 72 | `show st_qualidade neutral at right_zoom` |
+| 77 | `show st_mentora thinking at left_zoom` |
+| 89 | `show st_qualidade thinking at right_zoom` |
+| 94 | `show st_mentora neutral at left_zoom` |
+| 97 | `show st_qualidade neutral at right_zoom` |
+| 106 | `show st_ceo neutral at center_zoom` |
+| 115 | `show bg copa_casarao_almoco at Transform(zoom=2.0, xalign=1.0, yalign=0.5)` |
+| 119 | `show st_qualidade thinking at left_zoom` |
+| 120 | `show st_techlead neutral at right_zoom` |
+| 124 | `show st_qualidade neutral at left_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-11"></a>
+
+### Semana 3 · Inspeção
+
+Inspeção de ambiguidades, ausências e inconsistências; escrita livre de requisito e critério.
+
+Fonte: [game/story/rota_startup/st_11_inspecao.rpy](../../game/story/rota_startup/st_11_inspecao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_11_inspecao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_11_inspecao` · linha 34 | Ambíguo: "muito" precisa de referência, por exemplo, ao atingir 80%% do orçamento do mês. | `st_decidir("st_d11_ambiguo", True)` |
+| `st_11_inspecao` · linha 38 | Inconsistente com outro requisito. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 43 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 47 | Está bom, o dev escolhe o limite. | `st_decidir("st_d11_ambiguo", False)` |
+| `st_11_inspecao` · linha 52 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 66 | Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia. | `st_decidir("st_d11_ausente", True)` |
+| `st_11_inspecao` · linha 70 | Redundante com o RF04, que fala de editar gasto. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 75 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 79 | Está completo e dá para testar. | `st_decidir("st_d11_ausente", False)` |
+| `st_11_inspecao` · linha 84 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 98 | Inconsistentes: o RF08 contradiz o RNF02. Precisamos decidir finalidade e prazo com o Otávio. | `st_decidir("st_d11_inconsistente", True)` |
+| `st_11_inspecao` · linha 102 | O RF08 é só ambíguo; falta dizer onde guarda. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 107 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 111 | Não é problema, métrica é importante para o demo day. | `st_decidir("st_d11_inconsistente", False)` |
+| `st_11_inspecao` · linha 116 | Releio com a pergunta do checklist que encaixa e corrijo a frase. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_11_inspecao` · linha 181 | Agradeço à Lorena pelo checklist. | `add_friendship_point("st_qualidade", 1)` |
+| `st_11_inspecao` · linha 184 | Comento que é cansativo, mas útil. | Resposta: st_qualidade "Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 134 | `st_11_inspecao` | `if st_inspecao_acertos >= 2` |
+| 136 | `st_11_inspecao` | `else` |
+| 161 | `st_11_inspecao` | `if st_escrita_concluida` |
+| 164 | `st_11_inspecao` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 7 | `$ rw_audio_direct("social")` |
+| 11 | `play music music_office_focused_2 fadein 1.0` |
+| 12 | `scene bg startup_coworking_tarde` |
+| 17 | `show st_mentora neutral at left_zoom` |
+| 22 | `show st_qualidade thinking at right_zoom` |
+| 24 | `$ rw_audio_direct("foco")` |
+| 36 | `show st_qualidade neutral at right_zoom` |
+| 40 | `show st_qualidade serious at right_zoom` |
+| 45 | `show st_qualidade neutral at right_zoom` |
+| 49 | `show st_mentora serious at left_zoom` |
+| 54 | `show st_qualidade neutral at right_zoom` |
+| 61 | `show st_mentora thinking at left_zoom` |
+| 68 | `show st_mentora neutral at left_zoom` |
+| 72 | `show st_qualidade serious at right_zoom` |
+| 77 | `show st_qualidade neutral at right_zoom` |
+| 81 | `show st_qualidade serious at right_zoom` |
+| 86 | `show st_qualidade neutral at right_zoom` |
+| 100 | `show st_qualidade neutral at right_zoom` |
+| 104 | `show st_qualidade serious at right_zoom` |
+| 109 | `show st_qualidade neutral at right_zoom` |
+| 113 | `show st_mentora serious at left_zoom` |
+| 118 | `show st_qualidade neutral at right_zoom` |
+| 121 | `show st_mentora neutral at left_zoom` |
+| 124 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 125 | `show st_techlead portrait at retrato_remoto` |
+| 138 | `$ rw_audio_direct("social")` |
+| 141 | `show st_mentora thinking at left_zoom` |
+| 159 | `show st_mentora neutral at left_zoom` |
+| 168 | `scene bg startup_coworking_noite` |
+| 175 | `show st_qualidade neutral at right_zoom` |
+| 185 | `show st_qualidade serious at right_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 90 | `st_11_inspecao` | `call vn_reacao_startup from _vn_startup_cancelamento` |
+| 155 | `st_11_inspecao` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_11_exercicio_escrita` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-12"></a>
+
+### Semana 3 · Retorno ? casa ? semana 3
+
+Retomada do texto e reflexão do processo de especificação.
+
+Fonte: [game/story/rota_startup/st_12_casa_sem3.rpy](../../game/story/rota_startup/st_12_casa_sem3.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_12_casa_sem3.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_12_casa_sem3` · `else` · linha 40 | Retomar o rascunho agora | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita`; `st_sincronizar_escrita()` |
+| `st_12_casa_sem3` · `else` · linha 48 | Deixar para depois | Resposta: "{i}Hoje não. O pedido continua guardado no notebook, e a semana foi longa.{/i}" |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 28 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 36 | `st_12_casa_sem3` | `else` |
+| 43 | `st_12_casa_sem3` | `if st_escrita_concluida` |
+| 46 | `st_12_casa_sem3` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 9 | `play music music_streets_focused fadein 1.0` |
+| 10 | `scene bg transito_noite` |
+| 19 | `play music music_home_reflecting fadein 1.5` |
+| 20 | `scene bg quarto_noite` |
+| 54 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 55 | `show st_qualidade portrait at retrato_remoto` |
+| 69 | `play music music_home_dreamy fadein 1.0` |
+| 70 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 41 | `st_12_casa_sem3` | `call exercicio_escrita(ST_ESCRITA_ID, ST_ESCRITA_PEDIDO) from _st_12_exercicio_escrita` |
+| 66 | `st_12_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_startup_s3` |
+| 67 | `st_12_casa_sem3` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-13"></a>
+
+### Semana 4 · Arquitetura
+
+Duplicação por sincronização, idempotência, dinheiro e negociação do Open Finance sem prometer antes de investigar.
+
+Fonte: [game/story/rota_startup/st_13_arquitetura.rpy](../../game/story/rota_startup/st_13_arquitetura.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_13_arquitetura.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_13_arquitetura` · linha 71 | Bloquear lançamentos quando o celular estiver sem internet. | `st_decidir("st_d13_idempotencia", False)` |
+| `st_13_arquitetura` · linha 77 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
+| `st_13_arquitetura` · linha 80 | O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id. | `st_decidir("st_d13_idempotencia", True)` |
+| `st_13_arquitetura` · linha 85 | O servidor apaga gastos com o mesmo valor e a mesma data. | `st_decidir("st_d13_idempotencia", False)` |
+| `st_13_arquitetura` · linha 91 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido." |
+| `st_13_arquitetura` · linha 111 | Texto, do jeito que aparece na tela: “R$ 20,00”. | `st_decidir("st_d13_valor", False)` |
+| `st_13_arquitetura` · linha 116 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. O banco guarda número; a tela mostra o “R$”." |
+| `st_13_arquitetura` · linha 119 | Número decimal de ponto flutuante, que já aceita os centavos. | `st_decidir("st_d13_valor", False)` |
+| `st_13_arquitetura` · linha 124 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. Conta com inteiro não tem sobra." |
+| `st_13_arquitetura` · linha 127 | Número inteiro em centavos: R$ 20,00 vira 2000. | `st_decidir("st_d13_valor", True)` |
+| `st_13_negociacao` · linha 175 | Incluir a importação e manter o prazo, sem falar de capacidade. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 185 | Recusar o pedido, porque a especificação já está fechada. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 193 | Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação. | `jump st_13_negociacao`; `st_confirmar_acordo("base_primeiro")` |
+| `st_13_negociacao` · linha 200 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 202 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("base_primeiro")` |
+| `st_13_negociacao` · linha 205 | Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada. | `jump st_13_negociacao`; `st_confirmar_acordo("investigar_agora")` |
+| `st_13_negociacao` · linha 212 | Rever o acordo antes de confirmar. | `jump st_13_negociacao` |
+| `st_13_negociacao` · linha 214 | Confirmar o acordo com Vinícius, Davi e Tainá. | `st_confirmar_acordo("investigar_agora")` |
+| `st_13_negociacao` · linha 251 | Agradeço ao Otávio pela paciência em reproduzir o bug. | `add_friendship_point("st_techlead", 1)` |
+| `st_13_negociacao` · linha 257 | Pergunto ao Davi como ele vai montar a fila de sincronização. | `add_friendship_point("st_mobile", 1)` |
+| `st_13_negociacao` · linha 263 | Vou direto registrar a decisão no documento. | Resposta: st_mentora "Registro de decisão é ouro daqui a seis meses." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 54 | `st_13_arquitetura` | `if st_viu_duplicado` |
+| 56 | `st_13_arquitetura` | `else` |
+| 97 | `st_13_arquitetura` | `if not st_d13_idempotencia` |
+| 225 | `st_13_negociacao` | `if st_acordo_opcao == "base_primeiro"` |
+| 227 | `st_13_negociacao` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 10 | `play music music_office_concentrated_2 fadein 1.0` |
+| 11 | `scene bg startup_coworking_manha` |
+| 17 | `show st_techlead neutral at center_zoom` |
+| 21 | `show st_mobile neutral at right_zoom` |
+| 25 | `show st_mentora neutral at left_zoom` |
+| 34 | `show expression "images/artifacts/st_diagrama_arquitetura.png" as st_diagrama at artefato_tela` |
+| 49 | `show st_techlead serious at center_zoom` |
+| 50 | `show st_mobile thinking at right_zoom` |
+| 73 | `show st_mobile serious at right_zoom` |
+| 82 | `show st_techlead neutral at center_zoom` |
+| 87 | `show st_techlead thinking at center_zoom` |
+| 94 | `show st_techlead neutral at center_zoom` |
+| 95 | `show st_mobile neutral at right_zoom` |
+| 104 | `show st_techlead thinking at center_zoom` |
+| 113 | `show st_mobile serious at right_zoom` |
+| 129 | `show st_techlead neutral at center_zoom` |
+| 133 | `show st_techlead serious at center_zoom` |
+| 149 | `scene bg startup_coworking_tarde` |
+| 154 | `show st_ceo neutral at right_zoom` |
+| 159 | `show st_mentora thinking at left_zoom` |
+| 160 | `show st_mobile thinking at center_zoom` |
+| 177 | `show st_mobile serious at center_zoom` |
+| 179 | `show st_ceo thinking at right_zoom` |
+| 181 | `show st_mentora serious at left_zoom` |
+| 187 | `show st_ceo thinking at right_zoom` |
+| 189 | `show st_mentora serious at left_zoom` |
+| 195 | `show st_ceo thinking at right_zoom` |
+| 197 | `show st_mobile neutral at center_zoom` |
+| 207 | `show st_mobile neutral at center_zoom` |
+| 209 | `show st_ceo thinking at right_zoom` |
+| 219 | `show st_mentora neutral at left_zoom` |
+| 220 | `show st_mobile neutral at center_zoom` |
+| 221 | `show st_ceo neutral at right_zoom` |
+| 244 | `show st_techlead neutral at center_zoom` |
+| 245 | `show st_mobile neutral at right_zoom` |
+| 259 | `show st_mobile thinking at right_zoom` |
+| 264 | `show st_mentora neutral at left_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 66 | `st_13_arquitetura` | `call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-14"></a>
+
+### Semana 4 · Comemoração
+
+Festa dos mil estudantes; contribuição e convivência não resolvem defeitos do produto.
+
+Fonte: [game/story/rota_startup/st_14_comemoracao.rpy](../../game/story/rota_startup/st_14_comemoracao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_14_comemoracao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_14_comemoracao` · linha 31 | Monto a playlist com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_14_comemoracao` · linha 36 | Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo. | `add_friendship_point("st_qualidade", 1)` |
+| `st_14_comemoracao` · linha 46 | Preparo o guaraná com gelo e os copos para todo mundo. | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 81 | “Aos mil, e aos que vão continuar usando.” | `add_friendship_point("st_techlead", 1)` |
+| `st_14_comemoracao` · linha 88 | “Ao time que me recebeu tão bem.” | `add_friendship_point("st_mentora", 1)` |
+| `st_14_comemoracao` · linha 95 | “Ao próximo bug que a gente vai achar antes do usuário.” | `add_friendship_point("st_qualidade", 1)` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 119 | `st_14_comemoracao` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 9 | `play music music_coffee_break_energized fadein 1.0` |
+| 10 | `scene bg startup_terraco_noite` |
+| 17 | `show st_ceo neutral at center_zoom` |
+| 22 | `show st_mobile neutral at right_zoom` |
+| 23 | `show st_mentora neutral at left_zoom` |
+| 39 | `show st_qualidade neutral at right_zoom` |
+| 60 | `show st_qualidade thinking at left_zoom` |
+| 61 | `show st_techlead neutral at right_zoom` |
+| 73 | `show st_ceo neutral at center_zoom` |
+| 83 | `show st_techlead neutral at right_zoom` |
+| 90 | `show st_mentora neutral at left_zoom` |
+| 97 | `show st_qualidade neutral at left_zoom` |
+| 111 | `$ rw_audio_direct("conversa")` |
+| 114 | `show st_techlead thinking at center_zoom` |
+| 129 | `play music music_home_dreamy fadein 1.5` |
+| 130 | `scene bg quarto_noite` |
+| 134 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 135 | `show st_estudante portrait at retrato_remoto` |
+| 144 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 142 | `st_14_comemoracao` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-15"></a>
+
+### Semana 5 · Gestão
+
+Plano com capacidade limitada, riscos de lojas e métricas que retratem uso real.
+
+Fonte: [game/story/rota_startup/st_15_gestao.rpy](../../game/story/rota_startup/st_15_gestao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_15_gestao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_15_gestao` · `else` · linha 86 | Refaço o plano com os dois itens que a Bia confirmou como necessidade. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `st_15_gestao` · linha 105 | Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade. | `st_decidir("st_d15_riscos", True)` |
+| `st_15_gestao` · linha 109 | Resolver os riscos quando aparecerem; somos rápidos. | `st_decidir("st_d15_riscos", False)` |
+| `st_15_gestao` · linha 115 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
+| `st_15_gestao` · linha 118 | Fazer uma planilha com todos os riscos possíveis, sem dono. | `st_decidir("st_d15_riscos", False)` |
+| `st_15_gestao` · linha 126 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, cada um com alguém cuidando." |
+| `st_15_gestao` · linha 164 | Total de downloads. | `st_decidir("st_d15_metrica", False)` |
+| `st_15_gestao` · linha 170 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
+| `st_15_gestao` · linha 174 | Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido. | `st_decidir("st_d15_metrica", True)` |
+| `st_15_gestao` · linha 179 | Número de funcionalidades entregues. | `st_decidir("st_d15_metrica", False)` |
+| `st_15_gestao` · linha 187 | Escolho um número que mostre se o estudante voltou e confiou no total. | Resposta: st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz." |
+| `st_15_gestao` · linha 235 | “Com honestidade: a ansiedade aparece, mas o plano ajudou.” | `add_friendship_point("st_mentora", 1)` |
+| `st_15_gestao` · linha 241 | “Tudo tranquilo!” | Resposta: st_mentora "Que bom. Se mudar, me fala." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 34 | `st_15_gestao` | `if st_acordo_opcao == "investigar_agora"` |
+| 36 | `st_15_gestao` | `else` |
+| 61 | `st_15_gestao` | `if st_plano_cobertura == len(ST_PLANO_NECESSARIOS)` |
+| 71 | `st_15_gestao` | `else` |
+| 76 | `st_15_gestao` | `if st_plano_cobertura == 0` |
+| 78 | `st_15_gestao` | `elif 0 not in st_plano_selecionados` |
+| 80 | `st_15_gestao` | `else` |
+| 203 | `st_15_gestao` | `if mentoria_passos.get("startup", 0) >= 3` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 10 | `play music music_office_focused fadein 1.0` |
+| 11 | `$ localidades_conteudo_limpar()` |
+| 12 | `scene bg casarao_reuniao_dia` |
+| 17 | `show st_mentora neutral at left_zoom` |
+| 18 | `show st_techlead neutral at center_zoom` |
+| 19 | `show st_mobile neutral at right_zoom` |
+| 29 | `show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela` |
+| 43 | `show st_mentora thinking at left_zoom` |
+| 44 | `show st_qualidade neutral at right_zoom` |
+| 62 | `show st_mentora neutral at left_zoom` |
+| 66 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 67 | `show st_estudante portrait at retrato_remoto` |
+| 74 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 75 | `show st_estudante portrait at retrato_remoto` |
+| 83 | `show st_mentora serious at left_zoom` |
+| 95 | `show st_mentora neutral at left_zoom` |
+| 96 | `show st_mobile thinking at right_zoom` |
+| 111 | `show st_mobile serious at right_zoom` |
+| 120 | `show st_qualidade serious at center_zoom` |
+| 129 | `show st_mobile neutral at right_zoom` |
+| 143 | `show st_ceo neutral at right_zoom` |
+| 149 | `show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela` |
+| 155 | `show st_ceo thinking at right_zoom` |
+| 156 | `show st_qualidade thinking at left_zoom` |
+| 166 | `show st_qualidade serious at left_zoom` |
+| 171 | `show st_ceo neutral at right_zoom` |
+| 176 | `show st_ceo neutral at right_zoom` |
+| 181 | `show st_techlead serious at center_zoom` |
+| 188 | `show st_ceo neutral at right_zoom` |
+| 191 | `show st_qualidade neutral at left_zoom` |
+| 198 | `show st_mentora neutral at center_zoom` |
+| 217 | `$ localidades_conteudo_limpar()` |
+| 218 | `scene bg startup_coworking_tarde` |
+| 223 | `$ localidades_conteudo_mostrar("coworking", "kanban")` |
+| 226 | `show st_mentora thinking at center_zoom` |
+| 237 | `show st_mentora neutral at center_zoom` |
+| 242 | `show st_mentora neutral at center_zoom` |
+| 257 | `play music music_home_reflecting fadein 1.5` |
+| 258 | `$ localidades_conteudo_limpar()` |
+| 259 | `scene bg quarto_noite` |
+| 268 | `play music music_home_dreamy fadein 1.0` |
+| 269 | `$ localidades_conteudo_limpar()` |
+| 270 | `scene black` |
+| 278 | `$ localidades_conteudo_limpar()` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 52 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_primeiro` |
+| 88 | `st_15_gestao` | `call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_revisao` |
+| 159 | `st_15_gestao` | `call pista_lembrar("st_p_bolsa") from _pl_st15_metrica` |
+| 208 | `st_15_gestao` | `call screen av_documento_tela(av_documentos_didaticos("startup")[0])` |
+| 222 | `st_15_gestao` | `call screen artefatos_vivos_tela(rota="startup", em_cena=True)` |
+| 252 | `st_15_gestao` | `call im_intermissao(5) from _im_startup_s5` |
+| 266 | `st_15_gestao` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-16"></a>
+
+### Semana 6 · Codificação
+
+Escolha de abordagem, teste, PR pequeno e revisão. A oficina preserva configuração e evidência do app.
+
+Fonte: [game/story/rota_startup/st_16_codificacao.rpy](../../game/story/rota_startup/st_16_codificacao.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_16_codificacao.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_16_codificacao` · linha 45 | Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno. | `st_escolher_abordagem("teste_pr")` |
+| `st_16_codificacao` · linha 51 | Codifico rápido e testo depois no celular do Davi. | `st_escolher_abordagem("rapida")` |
+| `st_16_codificacao` · linha 57 | Aproveito para reescrever a tela de gastos com uma biblioteca nova de animações. | `st_escolher_abordagem("reescrever")` |
+| `st_16_codificacao` · `if st_abordagem != "teste_pr"` · linha 71 | Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão. | `st_escolher_abordagem("teste_pr")` |
+| `st_16_codificacao` · linha 132 | O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes. | `st_decidir("st_d16_review", True)` |
+| `st_16_codificacao` · linha 140 | Aprovo: o CI passou e o Davi tem mais experiência. | `st_decidir("st_d16_review", False)` |
+| `st_16_codificacao` · linha 146 | Comento "isso está estranho, refaz". | `st_decidir("st_d16_review", False)` |
+| `st_16_codificacao` · `if not st_d16_review` · linha 160 | Aponto a linha, explico o risco e sugiro a correção. | Resposta: "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}" |
+| `st_16_codificacao` · linha 178 | "Valeu, ajustei o nome." | `add_friendship_point("st_mobile", 1)` |
+| `st_16_codificacao` · linha 183 | Explico por que escolhi o nome e pergunto o que ele acha. | `add_friendship_point("st_mobile", 1)` |
+| `st_16_codificacao` · linha 189 | Ajusto sem responder. | Resposta: st_mobile "Tudo certo, mas um \"ok\" ajuda a fechar a conversa." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 22 | `st_16_codificacao` | `if energia_cansaco()` |
+| 63 | `st_16_codificacao` | `if st_abordagem != "teste_pr"` |
+| 97 | `st_16_codificacao` | `if _return == "concluido"` |
+| 99 | `st_16_codificacao` | `else` |
+| 152 | `st_16_codificacao` | `if not st_d16_review` |
+| 214 | `st_16_codificacao` | `if rast_lacuna_achada("st_rast_exclusao")` |
+| 216 | `st_16_codificacao` | `else` |
+| 233 | `st_16_codificacao` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
+| 235 | `st_16_codificacao` | `else` |
+| 251 | `st_16_codificacao` | `if "st_p_leitor" in pistas_usadas` |
+| 254 | `st_16_codificacao` | `else` |
+| 257 | `st_16_codificacao` | `if st_abordagem_primeira == "teste_pr"` |
+| 259 | `st_16_codificacao` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 10 | `play music music_office_concentrated_1 fadein 1.0` |
+| 11 | `scene bg startup_coworking_manha` |
+| 17 | `show st_mobile neutral at left_zoom` |
+| 18 | `show st_techlead neutral at right_zoom` |
+| 29 | `show expression "images/artifacts/st_app_gastos.png" as tela_app at artefato_tela` |
+| 36 | `show st_mobile neutral at left_zoom` |
+| 37 | `show st_techlead thinking at right_zoom` |
+| 47 | `show st_techlead neutral at right_zoom` |
+| 53 | `show st_techlead serious at right_zoom` |
+| 59 | `show st_mobile serious at left_zoom` |
+| 64 | `show st_techlead neutral at right_zoom` |
+| 86 | `show st_mobile neutral at left_zoom` |
+| 96 | `show st_mobile neutral at left_zoom` |
+| 109 | `scene bg startup_coworking_tarde` |
+| 115 | `show st_mobile neutral at left_zoom` |
+| 116 | `show st_techlead neutral at right_zoom` |
+| 126 | `show st_techlead thinking at right_zoom` |
+| 134 | `show st_mobile serious at left_zoom` |
+| 137 | `show st_techlead neutral at right_zoom` |
+| 142 | `show st_techlead serious at right_zoom` |
+| 148 | `show st_mobile serious at left_zoom` |
+| 153 | `show st_techlead neutral at right_zoom` |
+| 162 | `show st_mobile neutral at left_zoom` |
+| 165 | `show st_techlead neutral at right_zoom` |
+| 171 | `show st_mobile thinking at left_zoom` |
+| 180 | `show st_mobile neutral at left_zoom` |
+| 186 | `show st_mobile neutral at left_zoom` |
+| 190 | `show st_mobile neutral at left_zoom` |
+| 196 | `show st_mobile thinking at left_zoom` |
+| 207 | `show st_techlead thinking at center_zoom` |
+| 213 | `show st_techlead neutral at center_zoom` |
+| 225 | `show st_qualidade neutral at center_zoom` |
+| 231 | `show st_qualidade thinking at center_zoom` |
+| 238 | `scene bg startup_coworking_noite` |
+| 244 | `show st_mobile neutral at left_zoom` |
+| 245 | `show st_qualidade neutral at center_zoom` |
+| 246 | `show st_techlead neutral at right_zoom` |
+| 275 | `play music music_home_reflecting fadein 1.5` |
+| 277 | `scene bg quarto_noite` |
+| 289 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 94 | `st_16_codificacao` | `call st_oficina_exclusao from _st16_oficina_exclusao` |
+| 212 | `st_16_codificacao` | `call rast_atividade("st_rast_exclusao") from _rast_st16` |
+| 272 | `st_16_codificacao` | `call im_intermissao(6) from _im_startup_s6` |
+| 286 | `st_16_codificacao` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-17"></a>
+
+### Semana 7 · Testes e segurança
+
+Carga do início do semestre, token, segurança e exclusão de conta: consequências retornam no lançamento.
+
+Fonte: [game/story/rota_startup/st_17_testes_seguranca.rpy](../../game/story/rota_startup/st_17_testes_seguranca.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_17_testes_seguranca.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_17_testes_seguranca` · linha 43 | Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos. | `st_decidir("st_d17_carga", True)` |
+| `st_17_testes_seguranca` · linha 49 | Pedir para cinco colegas abrirem o app ao mesmo tempo. | `st_decidir("st_d17_carga", False)` |
+| `st_17_testes_seguranca` · linha 55 | Não precisa: serverless escala sozinho. | `st_decidir("st_d17_carga", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_carga` · linha 69 | Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos. | Resposta: st_qualidade "Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes." |
+| `st_17_testes_seguranca` · linha 97 | No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco. | `st_decidir("st_d17_token", True)` |
+| `st_17_testes_seguranca` · linha 101 | No armazenamento comum do app, para facilitar. | `st_decidir("st_d17_token", False)` |
+| `st_17_testes_seguranca` · linha 107 | Pedir a senha do banco e guardá-la criptografada no servidor. | `st_decidir("st_d17_token", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_token` · linha 120 | Uso o cofre do sistema e o consentimento da instituição, sem senha. | Resposta: st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos." |
+| `st_17_testes_seguranca` · linha 140 | Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela. | `st_decidir("st_d17_exclusao", True)` |
+| `st_17_testes_seguranca` · linha 145 | Desativar a conta, mas manter os gastos para métricas. | `st_decidir("st_d17_exclusao", False)` |
+| `st_17_testes_seguranca` · linha 151 | Apagar só do celular dela. | `st_decidir("st_d17_exclusao", False)` |
+| `st_17_testes_seguranca` · `if not st_d17_exclusao` · linha 164 | Apago nos dois lugares, revogo o consentimento e confirmo para a Bia. | Resposta: st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito." |
+| `st_17_testes_seguranca` · linha 206 | Peço à Lorena para reproduzirmos juntos. | `add_friendship_point("st_qualidade", 1)` |
+| `st_17_testes_seguranca` · linha 215 | Peço ao Otávio para olhar os logs da sincronização comigo. | `add_friendship_point("st_techlead", 1)` |
+| `st_17_testes_seguranca` · linha 225 | Tento resolver por conta própria até tarde. | `energia_gastar(2, _("ficou até tarde sozinho"))`; `im_hora_extra_somar(60)` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 22 | `st_17_testes_seguranca` | `if st_oficina_gastos` |
+| 23 | `st_17_testes_seguranca` | `if st_oficina_gastos.get("concluido") and st_gastos_pronto()` |
+| 25 | `st_17_testes_seguranca` | `else` |
+| 27 | `st_17_testes_seguranca` | `if energia_cansaco()` |
+| 35 | `st_17_testes_seguranca` | `if rast_lacuna_achada("st_rast_exclusao")` |
+| 61 | `st_17_testes_seguranca` | `if not st_d17_carga` |
+| 73 | `st_17_testes_seguranca` | `if st_d17_carga` |
+| 79 | `st_17_testes_seguranca` | `else` |
+| 85 | `st_17_testes_seguranca` | `if st_acordo_opcao == "investigar_agora"` |
+| 87 | `st_17_testes_seguranca` | `else` |
+| 113 | `st_17_testes_seguranca` | `if not st_d17_token` |
+| 157 | `st_17_testes_seguranca` | `if not st_d17_exclusao` |
+| 200 | `st_17_testes_seguranca` | `if not rast_lacuna_achada("st_rast_exclusao")` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 10 | `play music music_office_concentrated_2 fadein 1.0` |
+| 11 | `scene bg startup_coworking_manha` |
+| 17 | `show st_qualidade neutral at left_zoom` |
+| 18 | `show st_techlead neutral at right_zoom` |
+| 29 | `show st_qualidade thinking at left_zoom` |
+| 45 | `show st_qualidade neutral at left_zoom` |
+| 51 | `show st_qualidade serious at left_zoom` |
+| 57 | `show st_techlead serious at right_zoom` |
+| 62 | `show st_qualidade thinking at left_zoom` |
+| 70 | `show st_qualidade neutral at left_zoom` |
+| 76 | `show st_techlead thinking at right_zoom` |
+| 82 | `show st_techlead neutral at right_zoom` |
+| 103 | `show st_techlead serious at right_zoom` |
+| 109 | `show st_techlead serious at right_zoom` |
+| 114 | `show st_techlead thinking at right_zoom` |
+| 121 | `show st_techlead neutral at right_zoom` |
+| 125 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 128 | `show st_estudante portrait at retrato_remoto` |
+| 134 | `show st_qualidade neutral at left_zoom` |
+| 147 | `show st_techlead serious at right_zoom` |
+| 153 | `show st_qualidade serious at left_zoom` |
+| 158 | `show st_techlead thinking at right_zoom` |
+| 165 | `show st_techlead neutral at right_zoom` |
+| 170 | `show st_estudante portrait at retrato_remoto` |
+| 188 | `scene bg startup_coworking_tarde` |
+| 196 | `show st_qualidade serious at left_zoom` |
+| 208 | `show st_qualidade neutral at left_zoom` |
+| 217 | `show st_techlead neutral at right_zoom` |
+| 227 | `scene bg startup_coworking_noite` |
+| 233 | `show st_qualidade portrait at retrato_remoto` |
+| 250 | `show st_techlead neutral at right_zoom` |
+| 260 | `play music music_home_reflecting fadein 1.5` |
+| 261 | `scene bg quarto_noite` |
+| 273 | `scene black` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 38 | `st_17_testes_seguranca` | `call pista_lembrar("st_p_conexoes") from _pl_st17_carga` |
+| 186 | `st_17_testes_seguranca` | `call im_intermissao(7) from _im_startup_s7` |
+| 270 | `st_17_testes_seguranca` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+<a id="cena-18"></a>
+
+### Semana 8 · Lançamento
+
+Liberação gradual, aprovação das lojas, pico do semestre e demo day. O histórico da oficina define resultado técnico; decisões anteriores mudam dificuldades narradas.
+
+Fonte: [game/story/rota_startup/st_18_lancamento.rpy](../../game/story/rota_startup/st_18_lancamento.rpy).
+
+<!-- story-docs:begin game/story/rota_startup/st_18_lancamento.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `st_18_lancamento` · linha 34 | Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista. | `st_decidir("st_d18_rollout", True)` |
+| `st_18_lancamento` · linha 40 | Liberar para 100%% hoje à noite, de uma vez, para os números subirem antes do demo day. | `st_decidir("st_d18_rollout", False)` |
+| `st_18_lancamento` · linha 46 | Esperar o demo day passar para lançar com calma. | `st_decidir("st_d18_rollout", False)` |
+| `st_18_lancamento` · `if not st_d18_rollout` · linha 60 | Libero em etapas, com a novidade desligável e o painel aberto. | Resposta: st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar." |
+| `st_18_lancamento` · linha 172 | Ensaio a fala da Bia com a Tainá. | `add_friendship_point("st_mentora", 1)` |
+| `st_18_lancamento` · linha 180 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
+| `st_18_lancamento` · linha 187 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
+| `st_18_lancamento` · linha 194 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 24 | `st_18_lancamento` | `if energia_cansaco()` |
+| 52 | `st_18_lancamento` | `if not st_d18_rollout` |
+| 77 | `st_18_lancamento` | `if st_d17_exclusao` |
+| 81 | `st_18_lancamento` | `else` |
+| 113 | `st_18_lancamento` | `if st_d17_carga` |
+| 118 | `st_18_lancamento` | `else` |
+| 235 | `st_18_lancamento` | `if "st_p_retencao" in pistas_usadas` |
+| 240 | `st_18_lancamento` | `if st_acordo_opcao == "investigar_agora"` |
+| 242 | `st_18_lancamento` | `else` |
+| 266 | `st_18_lancamento` | `if _st_entrega` |
+| 267 | `st_18_lancamento` | `if projeto_avaliar("startup")["status"] == "consistente"` |
+| 269 | `st_18_lancamento` | `else` |
+| 271 | `st_18_lancamento` | `if mentoria_conq_startup` |
+| 288 | `st_18_lancamento` | `if _st_status == "consistente"` |
+| 290 | `st_18_lancamento` | `elif _st_status == "revisao"` |
+| 292 | `st_18_lancamento` | `elif _st_status == "pendente"` |
+| 294 | `st_18_lancamento` | `else` |
+| 301 | `st_18_lancamento` | `if get_friendship_point("st_mentora") >= 6` |
+| 308 | `st_18_lancamento` | `if get_friendship_point("st_techlead") >= 6` |
+| 315 | `st_18_lancamento` | `if get_friendship_point("st_mobile") >= 6` |
+| 322 | `st_18_lancamento` | `if get_friendship_point("st_qualidade") >= 6` |
+| 329 | `st_18_lancamento` | `if st_conq_equipe` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 10 | `play music music_office_motivated fadein 1.0` |
+| 11 | `$ localidades_conteudo_limpar()` |
+| 12 | `scene bg startup_coworking_manha` |
+| 18 | `show st_mentora neutral at left_zoom` |
+| 19 | `show st_mobile neutral at center_zoom` |
+| 20 | `show st_techlead neutral at right_zoom` |
+| 36 | `show st_techlead neutral at right_zoom` |
+| 42 | `show st_techlead serious at right_zoom` |
+| 48 | `show st_mentora serious at left_zoom` |
+| 53 | `show st_mobile thinking at center_zoom` |
+| 61 | `show st_mentora neutral at left_zoom` |
+| 64 | `show st_mobile neutral at center_zoom` |
+| 74 | `show st_qualidade neutral at left_zoom` |
+| 94 | `play music music_office_concentrated_2 fadein 1.0` |
+| 95 | `$ localidades_conteudo_limpar()` |
+| 96 | `scene bg startup_coworking_manha` |
+| 102 | `show expression "images/artifacts/st_painel_metricas.png" as tela_painel at artefato_tela` |
+| 107 | `$ localidades_conteudo_mostrar("coworking", "metricas")` |
+| 109 | `show st_qualidade thinking at left_zoom` |
+| 110 | `show st_techlead thinking at right_zoom` |
+| 119 | `$ rw_audio_direct("problema")` |
+| 122 | `show st_mobile serious at center_zoom` |
+| 128 | `$ rw_audio_direct("recuperacao")` |
+| 143 | `$ localidades_conteudo_limpar()` |
+| 144 | `scene bg transito_manha` |
+| 151 | `$ localidades_conteudo_limpar()` |
+| 152 | `scene bg demo_day_auditorio` |
+| 158 | `show st_ceo neutral at left_zoom` |
+| 159 | `show st_estudante neutral at right_zoom` |
+| 174 | `show st_mentora neutral at left_zoom` |
+| 175 | `show st_estudante neutral at right_zoom` |
+| 182 | `show st_techlead neutral at right_zoom` |
+| 189 | `show st_mobile neutral at center_zoom` |
+| 196 | `show st_qualidade thinking at left_zoom` |
+| 205 | `show st_mentora neutral at left_zoom` |
+| 206 | `show st_ceo thinking at right_zoom` |
+| 222 | `show st_ceo neutral at center_zoom` |
+| 248 | `show st_estudante neutral at center_zoom` |
+| 251 | `$ cg_mostrar("u5")` |
+| 284 | `show st_mentora neutral at center_zoom` |
+| 286 | `$ rw_audio_direct("resultado")` |
+| 302 | `show st_mentora neutral at left_zoom` |
+| 309 | `show st_techlead neutral at right_zoom` |
+| 316 | `show st_mobile neutral at left_zoom` |
+| 323 | `show st_qualidade neutral at right_zoom` |
+| 330 | `show st_mentora neutral at left_zoom` |
+| 331 | `show st_mobile neutral at center_zoom` |
+| 332 | `show st_techlead neutral at right_zoom` |
+| 343 | `play music music_home_reflecting fadein 1.5` |
+| 345 | `$ localidades_conteudo_limpar()` |
+| 346 | `scene bg quarto_noite` |
+| 358 | `$ localidades_conteudo_limpar()` |
+| 359 | `scene black` |
+| 367 | `$ localidades_conteudo_limpar()` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 29 | `st_18_lancamento` | `call pista_lembrar("st_p_loja") from _pl_st18_rollout` |
+| 139 | `st_18_lancamento` | `call im_intermissao(8) from _im_startup_s8` |
+| 231 | `st_18_lancamento` | `call screen av_documento_tela(notebook_documento("st_doc_coorte"))` |
+| 258 | `st_18_lancamento` | `call screen projeto_painel("startup", em_cena=True, publicar=True)` |
+| 264 | `st_18_lancamento` | `call screen st_produto_previa` |
+| 355 | `st_18_lancamento` | `call screen contacts_screen` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · mentoria
+
+Fonte: [game/story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/mentoria.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_mentoria_2` · linha 93 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
+| `im_startup_mentoria_2` · linha 97 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 15 | `im_startup_mentoria_1` | `if im_op["poi"] == "terraco"` |
+| 17 | `im_startup_mentoria_1` | `else` |
+| 59 | `im_startup_mentoria_1` | `if energia_cansaco()` |
+| 73 | `im_startup_mentoria_2` | `if im_op["poi"] == "terraco"` |
+| 75 | `im_startup_mentoria_2` | `else` |
+| 84 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 86 | `im_startup_mentoria_2` | `else` |
+| 111 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 113 | `im_startup_mentoria_2` | `else` |
+| 132 | `im_startup_mentoria_3` | `if im_op["poi"] == "terraco"` |
+| 134 | `im_startup_mentoria_3` | `else` |
+| 147 | `im_startup_mentoria_3` | `if im_semana_atual <= 5` |
+| 155 | `im_startup_mentoria_3` | `if im_semana_atual <= 4` |
+| 157 | `im_startup_mentoria_3` | `else` |
+| 159 | `im_startup_mentoria_3` | `else` |
+| 175 | `im_startup_mentoria_3` | `if energia_cansaco()` |
+| 186 | `im_startup_mentoria_4` | `if im_op["poi"] == "terraco"` |
+| 188 | `im_startup_mentoria_4` | `else` |
+| 217 | `im_startup_mentoria_4` | `if im_semana_atual >= 8` |
+| 221 | `im_startup_mentoria_4` | `else` |
+| 248 | `im_startup_mentoria_5` | `if im_op["poi"] == "terraco"` |
+| 250 | `im_startup_mentoria_5` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 19 | `show st_qualidade neutral at left_zoom` |
+| 20 | `show st_estudante neutral at right_zoom` |
+| 24 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 26 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 30 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 36 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 39 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
+| 42 | `show st_qualidade thinking` |
+| 47 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
+| 50 | `show st_estudante thinking` |
+| 53 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 56 | `show st_qualidade neutral` |
+| 57 | `show st_estudante neutral` |
+| 77 | `show st_qualidade neutral at left_zoom` |
+| 90 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
+| 94 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 98 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
+| 100 | `show st_qualidade serious` |
+| 103 | `show st_qualidade neutral` |
+| 107 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
+| 109 | `show st_qualidade thinking` |
+| 115 | `show st_qualidade neutral` |
+| 119 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
+| 136 | `show st_qualidade neutral at left_zoom` |
+| 139 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 142 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 145 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 150 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 152 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 154 | `show st_qualidade thinking` |
+| 162 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 164 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 166 | `show st_qualidade thinking` |
+| 171 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 173 | `show st_qualidade neutral` |
+| 190 | `show st_qualidade neutral at left_zoom` |
+| 191 | `show st_estudante neutral at right_zoom` |
+| 194 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 198 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
+| 202 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo` |
+| 205 | `show expression npc_sprite("st_npc_italo", "thinking") as st_npc_italo` |
+| 208 | `show st_qualidade thinking` |
+| 213 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 216 | `show st_estudante thinking` |
+| 219 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 223 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 226 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
+| 228 | `show st_qualidade neutral` |
+| 231 | `show st_estudante neutral` |
+| 232 | `show expression npc_sprite("st_npc_italo", "positive") as st_npc_italo` |
+| 235 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 252 | `show st_qualidade neutral at left_zoom` |
+| 253 | `show st_estudante neutral at right_zoom` |
+| 256 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 259 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 261 | `show st_qualidade thinking` |
+| 266 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 269 | `show st_qualidade neutral` |
+| 274 | `show st_mobile portrait at retrato_remoto` |
+| 279 | `show st_estudante neutral at right_zoom` |
+| 281 | `show st_qualidade neutral` |
+| 283 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 287 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at center_zoom` |
+| 291 | `show st_estudante thinking` |
+| 294 | `show st_estudante neutral` |
+| 297 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · retornos_pessoas
+
+Fonte: [game/story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/retornos_pessoas.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_retorno_italo` · linha 15 | Anotar a diferença entre lembrar e entender na primeira vez | Resposta: st_npc_italo "Então não coloca que todo mundo entende só porque eu consegui agora. Eu treinei." |
+| `im_startup_retorno_italo` · linha 17 | Pedir que ele explique a tarefa com as próprias palavras | Resposta: st_npc_italo "Eu comprei o almoço. Quero guardar quanto foi e conferir quanto já saiu neste mês. Sem adivinhar o nome de cada botão." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 2 | `im_startup_retorno_italo` | `if not npc_retorno_disponivel("st_npc_italo")` |
+| 24 | `im_startup_retorno_italo` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 4 | `show st_npc_italo retorno_neutral at center_zoom` |
+| 8 | `show st_npc_italo retorno_positive` |
+| 12 | `show st_npc_italo retorno_thinking` |
+| 18 | `show st_npc_italo retorno_neutral` |
+| 20 | `show st_npc_italo retorno_neutral` |
+| 26 | `show st_npc_italo retorno_positive` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s01
+
+Fonte: [game/story/intermissoes/startup/s01.rpy](../../game/story/intermissoes/startup/s01.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s01.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_s1_conversar_st_mentora` · linha 164 | Por que tanta gente desinstala o app. | Resposta: st_mentora "Essa é das boas. Ninguém aqui sabe responder ainda, só tem palpite." |
+| `im_startup_s1_conversar_st_mentora` · linha 166 | Se o total errado acontece sempre ou só às vezes. | Resposta: st_mentora "Ótima. A gente só tem as reclamações. Ninguém viu acontecer ainda." |
+| `im_startup_s1_conversar_st_mentora` · linha 168 | Como saber o que o estudante precisa, e não o que a gente acha. | Resposta: st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo." |
+| `im_startup_s1_conversar_st_ceo` · linha 222 | "Um milhão de estudantes." | Resposta: st_ceo "Ótimo! Número redondo gruda. Era essa a ideia!" |
+| `im_startup_s1_conversar_st_ceo` · linha 225 | "Que é um app de dinheiro. Não sei bem para quê." | Resposta: st_ceo "Ai. Justo. Muito justo. Eu falo de mercado antes de falar de quem usa." |
+| `im_startup_s1_conversar_st_ceo` · linha 228 | "A parte em que você contava moeda no fim do mês." | Resposta: st_ceo "Sério? Essa parte dura quinze segundos! Talvez devesse durar mais." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 36 | `im_startup_descansar_cafe` | `if energia_cansaco()` |
+| 41 | `im_startup_descansar_cafe` | `else` |
+| 49 | `im_startup_descansar_terraco` | `if im_semana_atual == 6` |
+| 50 | `im_startup_descansar_terraco` | `if game_hour < 19` |
+| 52 | `im_startup_descansar_terraco` | `else` |
+| 54 | `im_startup_descansar_terraco` | `if energia_cansaco()` |
+| 57 | `im_startup_descansar_terraco` | `else` |
+| 65 | `im_startup_descansar_ponto` | `if energia_cansaco()` |
+| 69 | `im_startup_descansar_ponto` | `elif im_semana_atual == 1` |
+| 73 | `im_startup_descansar_ponto` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 11 | `scene bg startup_coworking_tarde` |
+| 13 | `show st_mentora neutral at center_zoom` |
+| 16 | `show st_mentora thinking at center_zoom` |
+| 20 | `show st_mentora neutral at center_zoom` |
+| 34 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 85 | `show st_mobile neutral at left_zoom` |
+| 90 | `show st_mobile thinking at left_zoom` |
+| 93 | `show st_mobile neutral at left_zoom` |
+| 105 | `show st_mobile neutral at left_zoom` |
+| 108 | `play sound "audio/effects/teclado.ogg"` |
+| 111 | `show st_mobile thinking at left_zoom` |
+| 118 | `show st_mobile neutral at left_zoom` |
+| 124 | `show st_mobile thinking at left_zoom` |
+| 128 | `show st_mobile neutral at left_zoom` |
+| 135 | `show st_techlead neutral at right_zoom` |
+| 139 | `show st_techlead thinking at right_zoom` |
+| 142 | `show st_techlead neutral at right_zoom` |
+| 155 | `show st_mentora neutral at left_zoom` |
+| 160 | `show st_mentora thinking at left_zoom` |
+| 170 | `show st_mentora neutral at left_zoom` |
+| 184 | `show st_mentora neutral at left_zoom` |
+| 195 | `show st_qualidade neutral at right_zoom` |
+| 200 | `show st_qualidade thinking at right_zoom` |
+| 206 | `show st_qualidade neutral at right_zoom` |
+| 215 | `show st_ceo neutral at center_zoom` |
+| 226 | `show st_ceo thinking at center_zoom` |
+| 230 | `show st_ceo thinking at center_zoom` |
+| 233 | `show st_ceo base_positive at center_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 171 | `im_startup_s1_conversar_st_mentora` | `call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup` |
+| 175 | `im_startup_s1_conversar_st_mentora` | `call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s02
+
+Fonte: [game/story/intermissoes/startup/s02.rpy](../../game/story/intermissoes/startup/s02.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s02.rpy -->
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 12 | `im_startup_abertura_2` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `scene bg startup_coworking_tarde` |
+| 17 | `show st_techlead neutral at right_zoom` |
+| 21 | `show st_techlead thinking at right_zoom` |
+| 34 | `show st_techlead serious at right_zoom` |
+| 38 | `show st_mobile neutral at left_zoom` |
+| 43 | `show st_techlead neutral at right_zoom` |
+| 54 | `show st_techlead neutral at right_zoom` |
+| 59 | `show st_techlead thinking at right_zoom` |
+| 64 | `show st_techlead neutral at right_zoom` |
+| 73 | `show st_mobile neutral at left_zoom` |
+| 77 | `show st_mobile thinking at left_zoom` |
+| 81 | `show st_mobile neutral at left_zoom` |
+| 91 | `show st_ceo neutral at center_zoom` |
+| 95 | `show st_ceo thinking at center_zoom` |
+| 101 | `show st_ceo neutral at center_zoom` |
+| 121 | `show st_mentora neutral at left_zoom` |
+| 126 | `show st_mentora thinking at left_zoom` |
+| 130 | `show st_mentora neutral at left_zoom` |
+| 139 | `show st_estudante neutral at right_zoom` |
+| 144 | `show st_estudante thinking at right_zoom` |
+| 148 | `show st_estudante base_positive at right_zoom` |
+| 157 | `show st_qualidade neutral at left_zoom` |
+| 161 | `show st_qualidade thinking at left_zoom` |
+| 166 | `show st_estudante neutral at right_zoom` |
+| 174 | `show st_qualidade neutral at left_zoom` |
+| 179 | `show st_estudante thinking at right_zoom` |
+| 183 | `show st_qualidade thinking at left_zoom` |
+| 193 | `show st_qualidade neutral at left_zoom` |
+| 198 | `show st_qualidade thinking at left_zoom` |
+| 202 | `show st_qualidade neutral at left_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 117 | `im_startup_s2_estudar_sala_vidro` | `call interior_examinar("trocado_roteiro") from _interior_trocado_roteiro` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s03
+
+Fonte: [game/story/intermissoes/startup/s03.rpy](../../game/story/intermissoes/startup/s03.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s03.rpy -->
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 12 | `im_startup_abertura_3` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `scene bg startup_coworking_tarde` |
+| 17 | `show st_mobile neutral at left_zoom` |
+| 21 | `show st_mobile thinking at left_zoom` |
+| 24 | `show st_mobile neutral at left_zoom` |
+| 35 | `show st_mentora neutral at left_zoom` |
+| 39 | `show st_mentora thinking at left_zoom` |
+| 45 | `show st_mentora neutral at left_zoom` |
+| 53 | `show st_techlead thinking at right_zoom` |
+| 61 | `show st_techlead neutral at right_zoom` |
+| 82 | `show st_ceo neutral at center_zoom` |
+| 86 | `show st_ceo thinking at center_zoom` |
+| 92 | `show st_ceo neutral at center_zoom` |
+| 100 | `show st_estudante neutral at right_zoom` |
+| 106 | `show st_estudante thinking at right_zoom` |
+| 110 | `show st_estudante neutral at right_zoom` |
+| 118 | `show st_qualidade neutral at left_zoom` |
+| 124 | `show st_estudante neutral at right_zoom` |
+| 133 | `show st_estudante thinking at right_zoom` |
+| 138 | `show st_qualidade thinking at left_zoom` |
+| 150 | `show st_qualidade neutral at left_zoom` |
+| 154 | `show st_qualidade thinking at left_zoom` |
+| 158 | `show st_qualidade neutral at left_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s04
+
+Fonte: [game/story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s04.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_s4_conversar_st_ceo` · linha 54 | Ajudo a deixar o texto mais simples. | Resposta: "{i}Você troca “confiam na GranaGo para cuidar do dinheiro” por “mil estudantes já entraram na GranaGo”. Entrar é fato; confiar ainda precisa de número.{/i}" |
+| `im_startup_s4_conversar_st_ceo` · linha 57 | Pergunto quantos desses mil voltam a usar. | Resposta: st_ceo "Mil! ..." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 12 | `im_startup_abertura_4` | `if energia_cansaco()` |
+| 47 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
+| 50 | `im_startup_s4_conversar_st_ceo` | `else` |
+| 63 | `im_startup_s4_conversar_st_ceo` | `if game_hour < 15` |
+| 66 | `im_startup_s4_conversar_st_ceo` | `else` |
+| 82 | `im_startup_s4_conversar_st_mentora` | `if st_acordo_opcao == "investigar_agora"` |
+| 85 | `im_startup_s4_conversar_st_mentora` | `else` |
+| 101 | `im_startup_s4_estudar_sala_vidro` | `if energia_cansaco()` |
+| 103 | `im_startup_s4_estudar_sala_vidro` | `else` |
+| 121 | `im_startup_s4_conversar_st_techlead` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 8 | `scene bg startup_coworking_tarde` |
+| 21 | `show st_mobile retorno at left_zoom` |
+| 28 | `show st_mobile retorno_thinking at left_zoom` |
+| 32 | `show st_mobile retorno_positive at left_zoom` |
+| 43 | `show st_ceo retorno at right_zoom` |
+| 58 | `show st_ceo retorno_thinking at right_zoom` |
+| 62 | `show st_ceo retorno_positive at right_zoom` |
+| 75 | `show st_mentora retorno at left_zoom` |
+| 81 | `show st_mentora retorno_thinking at left_zoom` |
+| 88 | `show st_mentora retorno_positive at left_zoom` |
+| 113 | `show st_techlead retorno at right_zoom` |
+| 119 | `show st_techlead retorno_thinking at right_zoom` |
+| 123 | `show st_techlead retorno_positive at right_zoom` |
+| 134 | `show st_estudante retorno at left_zoom` |
+| 139 | `show st_estudante retorno_thinking at left_zoom` |
+| 142 | `show st_estudante retorno_positive at left_zoom` |
+| 152 | `show st_estudante neutral at left_zoom` |
+| 162 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
+| 165 | `show st_estudante thinking at left_zoom` |
+| 170 | `show st_qualidade thinking at right_zoom` |
+| 182 | `show st_qualidade neutral at right_zoom` |
+| 187 | `show st_qualidade thinking at right_zoom` |
+| 190 | `show st_qualidade neutral at right_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s05
+
+Fonte: [game/story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s05.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_s5_conversar_st_mobile` · linha 91 | Rio junto: o pão de queijo dourado é bom demais. | Resposta: st_mobile "Né? Levei uma tarde nesse pão de queijo. Tem até brilho." |
+| `im_startup_s5_conversar_st_mobile` · linha 94 | Lembro que as medalhas não morreram, só foram para depois. | Resposta: st_mobile "Depois da 1.0. Eu sei, eu sei. Eu tava na sala." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 10 | `im_startup_abertura_5` | `if energia_cansaco()` |
+| 119 | `im_startup_s5_conversar_st_mentora` | `if energia_cansaco()` |
+| 132 | `im_startup_s5_estudar_sala_vidro` | `if energia_cansaco()` |
+| 216 | `im_startup_s5_conversar_st_qualidade` | `if mentoria_feitos() >= 3` |
+| 219 | `im_startup_s5_conversar_st_qualidade` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 19 | `show st_techlead neutral at right_zoom` |
+| 24 | `show st_techlead thinking at right_zoom` |
+| 31 | `show st_techlead serious at right_zoom` |
+| 34 | `show st_techlead neutral at right_zoom` |
+| 44 | `show st_techlead neutral at right_zoom` |
+| 48 | `show st_techlead thinking at right_zoom` |
+| 51 | `show st_techlead neutral at right_zoom` |
+| 59 | `show st_mobile serious at left_zoom` |
+| 65 | `show st_mobile thinking at left_zoom` |
+| 71 | `show st_mobile serious at left_zoom` |
+| 75 | `show st_mobile neutral at left_zoom` |
+| 85 | `show st_mobile serious at left_zoom` |
+| 92 | `show st_mobile neutral at left_zoom` |
+| 95 | `show st_mobile thinking at left_zoom` |
+| 97 | `show st_mobile neutral at left_zoom` |
+| 109 | `show st_mentora neutral at left_zoom` |
+| 113 | `show st_mentora thinking at left_zoom` |
+| 117 | `show st_mentora neutral at left_zoom` |
+| 142 | `show st_ceo neutral at right_zoom` |
+| 147 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 149 | `show st_ceo thinking at right_zoom` |
+| 154 | `show st_ceo neutral at right_zoom` |
+| 165 | `show st_estudante thinking at left_zoom` |
+| 171 | `show st_estudante neutral at left_zoom` |
+| 182 | `show st_estudante neutral at left_zoom` |
+| 186 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 190 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 192 | `show st_estudante thinking at left_zoom` |
+| 194 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane` |
+| 198 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 210 | `show st_qualidade neutral at right_zoom` |
+| 213 | `show st_qualidade thinking at right_zoom` |
+| 217 | `show st_qualidade neutral at right_zoom` |
+| 221 | `show st_qualidade neutral at right_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s06
+
+Fonte: [game/story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s06.rpy -->
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 10 | `im_startup_abertura_6` | `if energia_cansaco()` |
+| 50 | `im_startup_s6_conversar_st_mobile` | `if energia_cansaco()` |
+| 65 | `im_startup_s6_ajudar_st_techlead` | `if pista_tem("st_p_conexoes")` |
+| 67 | `im_startup_s6_ajudar_st_techlead` | `else` |
+| 109 | `im_startup_s6_estudar_sala_vidro` | `if energia_cansaco()` |
+| 121 | `im_startup_s6_conversar_st_estudante` | `if mentoria_feitos() >= 1` |
+| 123 | `im_startup_s6_conversar_st_estudante` | `else` |
+| 149 | `im_startup_s6_observar_cafe` | `if mentoria_feitos() < 1` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 19 | `show st_mobile neutral at left_zoom` |
+| 25 | `show st_mobile thinking at left_zoom` |
+| 30 | `show st_mobile serious at left_zoom` |
+| 34 | `show st_mobile neutral at left_zoom` |
+| 43 | `show st_mobile neutral at left_zoom` |
+| 48 | `show st_mobile thinking at left_zoom` |
+| 52 | `show st_mobile neutral at left_zoom` |
+| 60 | `show st_techlead neutral at right_zoom` |
+| 69 | `show st_techlead thinking at right_zoom` |
+| 76 | `show st_techlead serious at right_zoom` |
+| 78 | `show st_techlead neutral at right_zoom` |
+| 87 | `show st_techlead neutral at right_zoom` |
+| 91 | `show st_techlead thinking at right_zoom` |
+| 94 | `show st_techlead neutral at right_zoom` |
+| 119 | `show st_estudante neutral at left_zoom` |
+| 126 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 129 | `show st_estudante thinking at left_zoom` |
+| 133 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 135 | `show st_estudante neutral at left_zoom` |
+| 147 | `show st_estudante neutral at left_zoom` |
+| 155 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 157 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 163 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 165 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 167 | `show st_estudante thinking at left_zoom` |
+| 170 | `show st_estudante neutral at left_zoom` |
+| 184 | `show st_mentora neutral at left_zoom` |
+| 188 | `show st_mentora thinking at left_zoom` |
+| 191 | `show st_mentora neutral at left_zoom` |
+| 200 | `show st_qualidade neutral at right_zoom` |
+| 204 | `show st_qualidade thinking at right_zoom` |
+| 208 | `show st_qualidade neutral at right_zoom` |
+| 220 | `show st_ceo neutral at right_zoom` |
+| 228 | `show st_ceo thinking at right_zoom` |
+| 236 | `show st_ceo neutral at right_zoom` |
+| 246 | `show st_ceo neutral at right_zoom` |
+| 249 | `show st_ceo thinking at right_zoom` |
+| 252 | `show st_ceo neutral at right_zoom` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s07
+
+Fonte: [game/story/intermissoes/startup/s07.rpy](../../game/story/intermissoes/startup/s07.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s07.rpy -->
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 11 | `im_startup_abertura_7` | `if energia_cansaco()` |
+| 33 | `im_startup_s7_conversar_st_techlead` | `if energia_cansaco()` |
+| 57 | `im_startup_s7_ajudar_st_mobile` | `if pista_tem("st_p_loja")` |
+| 60 | `im_startup_s7_ajudar_st_mobile` | `else` |
+| 69 | `im_startup_s7_ajudar_st_mobile` | `if energia_cansaco()` |
+| 122 | `im_startup_s7_conversar_st_mentora` | `if energia_cansaco()` |
+| 156 | `im_startup_s7_observar_bandejao` | `if st_d17_carga` |
+| 158 | `im_startup_s7_observar_bandejao` | `else` |
+| 200 | `im_startup_s7_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
+| 202 | `im_startup_s7_ajudar_st_ceo` | `else` |
+| 221 | `im_startup_s7_ajudar_st_ceo` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 20 | `show st_techlead neutral at center_zoom` |
+| 24 | `show st_techlead thinking` |
+| 29 | `show st_techlead neutral` |
+| 45 | `show st_mobile neutral at center_zoom` |
+| 50 | `show st_mobile thinking` |
+| 55 | `show st_mobile neutral` |
+| 77 | `show st_mobile thinking at center_zoom` |
+| 83 | `show st_mobile neutral` |
+| 97 | `show st_mobile neutral at right_zoom` |
+| 111 | `show st_mentora thinking at center_zoom` |
+| 116 | `show st_mentora neutral` |
+| 133 | `show st_estudante neutral at center_zoom` |
+| 138 | `show st_estudante thinking` |
+| 141 | `show st_estudante neutral` |
+| 151 | `show st_estudante neutral at right_zoom` |
+| 160 | `show st_estudante thinking` |
+| 166 | `show st_estudante neutral` |
+| 175 | `show st_qualidade pesquisa_neutral at center_zoom` |
+| 179 | `show st_qualidade pesquisa_thinking` |
+| 184 | `show st_qualidade pesquisa_positive` |
+| 196 | `show st_ceo neutral at center_zoom` |
+| 209 | `show st_ceo thinking at center_zoom` |
+| 216 | `show st_ceo serious` |
+| 218 | `show st_ceo neutral` |
+| 229 | `show st_ceo neutral at center_zoom` |
+| 233 | `show st_ceo thinking` |
+| 237 | `show st_ceo neutral` |
+
+</details>
+
+<!-- story-docs:end -->
+### Atividades opcionais · s08
+
+Fonte: [game/story/intermissoes/startup/s08.rpy](../../game/story/intermissoes/startup/s08.rpy).
+
+<!-- story-docs:begin game/story/intermissoes/startup/s08.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `im_startup_s8_conversar_st_mentora` · linha 70 | Pediria ajuda mais cedo, em vez de tentar tudo por conta própria primeiro. | Resposta: st_mentora "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite." |
+| `im_startup_s8_conversar_st_mentora` · linha 74 | Ia mais vezes ao bandejão ver a Bia usando o app. | Resposta: st_mentora "Também acho. Toda vez que alguém foi lá, voltou com alguma coisa que a entrevista não pegou." |
+| `im_startup_s8_conversar_st_mentora` · linha 78 | Testaria o pico com mais folga, antes de tudo ficar apertado. | Resposta: st_mentora "Isso. O teste veio, mas veio colado no lançamento. Folga também é requisito." |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 9 | `im_startup_abertura_8` | `if st_d17_carga` |
+| 11 | `im_startup_abertura_8` | `else` |
+| 14 | `im_startup_abertura_8` | `if energia_cansaco()` |
+| 27 | `im_startup_s8_conversar_st_mobile` | `if not st_d17_carga` |
+| 43 | `im_startup_s8_conversar_st_techlead` | `if st_d17_carga` |
+| 47 | `im_startup_s8_conversar_st_techlead` | `else` |
+| 85 | `im_startup_s8_conversar_st_mentora` | `if energia_cansaco()` |
+| 136 | `im_startup_s8_observar_bandejao` | `if mentoria_feitos() >= 4` |
+| 138 | `im_startup_s8_observar_bandejao` | `else` |
+| 154 | `im_startup_s8_conversar_st_qualidade` | `if not st_d17_carga` |
+| 156 | `im_startup_s8_conversar_st_qualidade` | `else` |
+| 187 | `im_startup_s8_ajudar_st_ceo` | `if pista_tem("st_p_retencao")` |
+| 191 | `im_startup_s8_ajudar_st_ceo` | `else` |
+| 200 | `im_startup_s8_ajudar_st_ceo` | `if energia_cansaco()` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 23 | `show st_mobile neutral at center_zoom` |
+| 28 | `show st_mobile thinking` |
+| 30 | `show st_mobile neutral` |
+| 41 | `show st_techlead neutral at center_zoom` |
+| 48 | `show st_techlead thinking` |
+| 52 | `show st_techlead neutral` |
+| 65 | `show st_mentora neutral at center_zoom` |
+| 71 | `show st_mentora thinking` |
+| 75 | `show st_mentora thinking` |
+| 79 | `show st_mentora thinking` |
+| 82 | `show st_mentora neutral` |
+| 96 | `show st_estudante thinking at center_zoom` |
+| 100 | `show st_estudante neutral` |
+| 112 | `show st_qualidade neutral at left_zoom` |
+| 113 | `show st_estudante neutral at right_zoom` |
+| 123 | `show st_estudante thinking at right_zoom` |
+| 134 | `show st_qualidade thinking at left_zoom` |
+| 148 | `show st_qualidade neutral at center_zoom` |
+| 152 | `show st_qualidade thinking` |
+| 158 | `show st_qualidade neutral` |
+| 170 | `show st_ceo neutral at center_zoom` |
+| 179 | `show st_ceo serious at center_zoom` |
+| 183 | `show st_ceo neutral` |
+| 192 | `show st_ceo thinking` |
+| 197 | `show st_ceo neutral` |
+| 209 | `show st_ceo thinking at center_zoom` |
+| 213 | `show st_ceo neutral` |
+| 216 | `show st_ceo thinking` |
+| 219 | `show st_ceo neutral` |
+
+</details>
+
+<!-- story-docs:end -->
+## Fontes complementares
+
+- [game/data/routes.rpy](../../game/data/routes.rpy) · produto, equipe, registros e conquistas.
+- [game/data/intermissoes_startup.rpy](../../game/data/intermissoes_startup.rpy) · ações semanais e agenda.
+- [game/logic/entrega_projeto.rpy](../../game/logic/entrega_projeto.rpy) e [game/logic/avaliacao_projeto.rpy](../../game/logic/avaliacao_projeto.rpy) · publicação e resultado do projeto.
+- [game/data/audio_local.json](../../game/data/audio_local.json) e [game/logic/audio_local.rpy](../../game/logic/audio_local.rpy) · direção sonora contextual.
+- [game/data/figurinos_integracao.rpy](../../game/data/figurinos_integracao.rpy) e [game/data/figurinos_expressoes.rpy](../../game/data/figurinos_expressoes.rpy) · composição de personagens.
+- [Arco comum de Joice](joice.md) · [Favores](favores/README.md) · [Abertura e epílogo](abertura-e-epilogo.md)

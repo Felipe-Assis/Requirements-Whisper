@@ -47,7 +47,9 @@ Os estilos em `game/scripts/mechanics/notebook_screen.rpy` são a fonte de papel
 
 ## Catálogo HTML por localidade
 
-O atlas é uma ferramenta de consulta, em português, organizada pelos lugares do mapa. A navegação por lugar e a imagem individual são o elemento principal; comparações antigas ficam em `_deprecated`. Não traduzir contagem de arquivos em aprovação de campanha.
+O atlas é um guia expositivo, em português, da história, das rotas, das pessoas e das mecânicas. A galeria por lugares do mapa permite consultar os recursos do mundo descrito no guia; comparações antigas ficam em `_deprecated`. Os capítulos temáticos devem ser acessíveis diretamente sem redirecionamento para a versão histórica. Não traduzir contagem de arquivos em aprovação de campanha.
+
+A linha do tempo organiza oito semanas por rota e liga decisões à cena que as contém. Marcos opcionais mostram janela, custo e condição, com links às fichas; não devem parecer uma agenda em que todos os eventos já aconteceram. A rota usa botões com estado textual, e as camadas de Joice, favores e recursos podem ser ocultadas. Em tela estreita, campanha e oportunidades ficam empilhadas. Os tokens são os mesmos do atlas; `timeline.css` não cria outro tema.
 
 Os tokens canônicos permanecem em `docs/catalogo/integral.css`: tinta `--ink` #102a36, papel `--paper` #f1f5f1, destaque `--mint` #7dc7b5, âmbar `--amber` #edbe6b e foco `--focus` #954c00. `localidades.css` consome esses tokens; títulos editoriais e corpo Segoe UI preservam o atlas existente. Sem novo sistema de tema.
 

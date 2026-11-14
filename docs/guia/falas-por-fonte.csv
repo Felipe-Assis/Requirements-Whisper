@@ -1,0 +1,960 @@
+﻿falante;tipo;fonte;label;blocos_say_estaticos;linhas
+anonimo:Atendente;nome_literal;game/story/intermissoes/startup/s01.rpy;im_startup_descansar_cafe;1;39
+anonimo:Colega da optativa;nome_literal;game/story/favores/02_prova.rpy;favor_historia_prova;3;13, 20, 22
+anonimo:Neusa;nome_literal;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_observar_central;7;82, 84, 86, 88, 89, 91, 96
+anonimo:Paciente;nome_literal;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;2;82, 85
+anonimo:Paciente;nome_literal;game/story/intermissoes/saude/s03.rpy;im_saude_s3_observar_ambulatorio;1;86
+anonimo:Paciente;nome_literal;game/story/intermissoes/saude/s05.rpy;im_saude_s5_observar_ambulatorio;1;142
+anonimo:Pessoa no corredor;nome_literal;game/story/favores/08_campus_avesso.rpy;favor_historia_campus_avesso_cena;1;32
+anonimo:Pessoa no fundo;nome_literal;game/story/favores/01_mostra.rpy;favor_historia_mostra;1;53
+anonimo:Supervisor da noite;nome_literal;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_observar_central;6;81, 82, 85, 86, 87, 89
+anonimo:Visitante;nome_literal;game/story/favores/01_mostra.rpy;favor_historia_mostra;2;67, 77
+anonimo:Visitante;nome_literal;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;3;87, 92, 94
+anonimo:Visitante;nome_literal;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;1;52
+co_dev;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_resolucao;3;234, 236, 238
+co_dev;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_ajudar_co_dev;11;54, 56, 58, 61, 63, 66, 68, 69, 72, 74, 75
+co_dev;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_dev;7;36, 37, 39, 41, 42, 44, 46
+co_dev;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_dev;5;34, 36, 38, 39, 41
+co_dev;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_dev;5;135, 138, 139, 140, 143
+co_dev;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_dev;6;144, 147, 149, 150, 153, 154
+co_dev;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_dev;7;37, 38, 39, 40, 43, 44, 45
+co_dev;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_ajudar_co_dev;10;56, 57, 58, 62, 64, 65, 69, 72, 74, 76
+co_dev;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_dev;8;36, 37, 40, 41, 43, 44, 46, 47
+co_dev;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_dev;9;36, 37, 40, 41, 44, 46, 48, 50, 52
+co_dev;Character;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_dev;7;36, 37, 40, 41, 42, 45, 47
+co_dev;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;4;62, 65, 67, 68
+co_dev;Character;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;5;48, 93, 126, 127, 128
+co_dev;Character;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;5;46, 54, 88, 118, 138
+co_dev;Character;game/story/rota_corporativo/co_07_cafe.rpy;co_07_cafe;12;20, 22, 26, 40, 42, 51, 56, 62, 71, 72, 83, 87
+co_dev;Character;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;3;36, 38, 45
+co_dev;Character;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;13;36, 44, 46, 48, 55, 59, 90, 135, 140, 150, 157, 163, 166
+co_dev;Character;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;3;62, 74, 76
+co_dev;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;11;20, 21, 68, 70, 125, 132, 133, 139, 159, 160, 161
+co_dev;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura.negociar;5;172, 180, 184, 191, 205
+co_dev;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;3;22, 32, 108
+co_dev;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;3;29, 35, 163
+co_dev;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;26;25, 26, 55, 56, 77, 78, 79, 85, 102, 104, 111, 116, 117, 121, 124, 132, 155, 156, 162, 163, 168, 173, 176, 202, 226, 228
+co_dev;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;10;25, 65, 82, 96, 107, 137, 142, 181, 189, 257
+co_dev;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;10;58, 61, 66, 127, 137, 138, 228, 231, 233, 271
+co_legado;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_resolucao;1;229
+co_legado;Character;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_1;19;19, 21, 22, 23, 24, 25, 26, 28, 30, 31, 32, 34, 37, 38, 39, 40, 42, 45, 47
+co_legado;Character;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_2;18;60, 62, 64, 65, 66, 67, 68, 71, 72, 73, 74, 77, 78, 79, 81, 82, 84, 86
+co_legado;Character;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_3;20;99, 100, 101, 102, 103, 106, 107, 108, 109, 112, 113, 114, 116, 120, 121, 122, 124, 125, 126, 128
+co_legado;Character;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_4;18;141, 143, 144, 145, 147, 148, 150, 153, 155, 157, 159, 161, 162, 165, 167, 168, 169, 171
+co_legado;Character;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_5;21;184, 185, 187, 188, 189, 190, 191, 194, 195, 196, 197, 200, 201, 202, 203, 204, 206, 207, 209, 210, 212
+co_legado;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_legado;5;192, 193, 196, 198, 199
+co_legado;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_legado;6;198, 200, 201, 202, 204, 205
+co_legado;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_legado;9;209, 212, 213, 214, 217, 222, 224, 226, 227
+co_legado;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_legado;6;35, 36, 37, 40, 41, 44
+co_legado;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_legado;8;144, 146, 148, 149, 152, 153, 154, 157
+co_legado;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_legado;8;174, 175, 177, 181, 183, 184, 186, 188
+co_legado;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_legado;11;176, 177, 178, 179, 181, 182, 183, 184, 185, 187, 188
+co_legado;Character;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_legado;9;132, 135, 136, 138, 139, 141, 142, 144, 145
+co_legado;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;3;70, 71, 72
+co_legado;Character;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;6;41, 89, 94, 116, 117, 118
+co_legado;Character;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;12;51, 52, 53, 55, 67, 68, 89, 100, 101, 117, 133, 134
+co_legado;Character;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;15;37, 49, 50, 57, 62, 63, 105, 108, 118, 119, 120, 130, 131, 132, 151
+co_legado;Character;game/story/rota_corporativo/co_07_cafe.rpy;co_07_cafe;17;24, 25, 34, 35, 47, 48, 49, 50, 52, 58, 59, 60, 63, 77, 78, 82, 88
+co_legado;Character;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;3;53, 54, 55
+co_legado;Character;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;6;34, 36, 50, 52, 95, 98
+co_legado;Character;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;4;41, 42, 48, 49
+co_legado;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;11;25, 26, 27, 50, 55, 56, 64, 96, 97, 136, 137
+co_legado;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;10;57, 64, 65, 75, 78, 87, 88, 92, 98, 103
+co_legado;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;9;95, 96, 105, 106, 110, 114, 115, 123, 142
+co_legado;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;23;21, 22, 24, 32, 41, 42, 48, 49, 61, 68, 69, 94, 95, 181, 182, 183, 186, 187, 198, 207, 208, 229, 230
+co_legado;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;2;163, 164
+co_legado;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;10;40, 43, 64, 69, 117, 169, 249, 250, 253, 261
+co_mentora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_abertura_1;7;15, 16, 18, 19, 21, 22, 23
+co_mentora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_mentora;6;145, 148, 150, 152, 155, 156
+co_mentora;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_abertura_2;2;15, 21
+co_mentora;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_mentora;5;155, 156, 160, 161, 163
+co_mentora;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_abertura_3;2;14, 20
+co_mentora;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_mentora;9;35, 37, 39, 40, 43, 44, 46, 47, 48
+co_mentora;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_abertura_4;2;18, 24
+co_mentora;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_mentora;8;102, 103, 105, 106, 107, 110, 111, 113
+co_mentora;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_abertura_5;2;19, 25
+co_mentora;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_mentora;7;120, 123, 124, 127, 129, 131, 132
+co_mentora;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_abertura_6;2;18, 24
+co_mentora;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_mentora;6;86, 87, 90, 91, 92, 94
+co_mentora;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_abertura_7;2;19, 25
+co_mentora;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_mentora;9;109, 110, 111, 112, 114, 115, 116, 119, 121
+co_mentora;Character;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_abertura_8;2;19, 25
+co_mentora;Character;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_mentora;9;100, 101, 102, 104, 105, 106, 107, 110, 112
+co_mentora;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;2;74, 75
+co_mentora;Character;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;11;23, 24, 25, 40, 56, 71, 73, 76, 83, 84, 85
+co_mentora;Character;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;15;18, 19, 23, 26, 27, 28, 31, 59, 72, 73, 81, 86, 112, 113, 142
+co_mentora;Character;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;3;56, 65, 68
+co_mentora;Character;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;14;18, 31, 32, 33, 41, 55, 67, 72, 74, 92, 115, 137, 147, 149
+co_mentora;Character;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;20;18, 24, 31, 41, 47, 53, 56, 61, 81, 86, 95, 103, 109, 132, 137, 141, 161, 171, 204, 205
+co_mentora;Character;game/story/rota_corporativo/co_06_avaliacao.rpy;co_06_avaliacao;10;19, 22, 24, 27, 29, 32, 34, 112, 131, 132
+co_mentora;Character;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;34;19, 20, 24, 28, 31, 37, 45, 47, 49, 53, 56, 61, 65, 71, 74, 78, 81, 86, 87, 91, 100, 104, 107, 110, 115, 118, 119, 121, 144, 145, 161, 162, 168, 169
+co_mentora;Character;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;7;61, 68, 69, 70, 75, 78, 79
+co_mentora;Character;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;11;22, 47, 72, 103, 110, 135, 140, 141, 155, 157, 178
+co_mentora;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;6;32, 33, 51, 59, 65, 69
+co_mentora;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;7;18, 19, 37, 74, 93, 99, 104
+co_mentora;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;15;19, 20, 28, 30, 34, 38, 39, 47, 48, 52, 54, 56, 57, 81, 118
+co_mentora;Character;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;1;149
+co_mentora;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;10;24, 29, 92, 104, 111, 112, 144, 185, 213, 270
+co_qualidade;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_perfis;3;246, 252, 254
+co_qualidade;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_qualidade;5;50, 53, 54, 57, 58
+co_qualidade;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_qualidade;5;165, 167, 170, 171, 173
+co_qualidade;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_qualidade;6;123, 124, 127, 128, 130, 131
+co_qualidade;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_ajudar_co_qualidade;10;198, 199, 202, 204, 209, 213, 214, 217, 219, 220
+co_qualidade;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_qualidade;7;180, 181, 184, 185, 186, 188, 189
+co_qualidade;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_ajudar_co_qualidade;16;227, 228, 233, 235, 237, 239, 242, 247, 249, 252, 254, 255, 257, 259, 261, 263
+co_qualidade;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_qualidade;4;210, 214, 216, 218
+co_qualidade;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_ajudar_co_qualidade;14;229, 230, 231, 232, 234, 239, 240, 241, 245, 247, 249, 251, 253, 255
+co_qualidade;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_qualidade;6;210, 212, 213, 215, 216, 220
+co_qualidade;Character;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_qualidade;7;56, 57, 59, 61, 62, 64, 68
+co_qualidade;Character;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;5;55, 57, 136, 137, 138
+co_qualidade;Character;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;11;36, 37, 38, 39, 40, 77, 78, 106, 107, 108, 149
+co_qualidade;Character;game/story/rota_corporativo/co_06_avaliacao.rpy;co_06_avaliacao;23;39, 41, 46, 55, 56, 61, 66, 69, 74, 78, 87, 92, 97, 100, 105, 109, 110, 113, 115, 116, 118, 126, 136
+co_qualidade;Character;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;9;35, 37, 44, 45, 46, 54, 55, 103, 105
+co_qualidade;Character;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;25;19, 26, 29, 38, 41, 44, 52, 55, 62, 65, 69, 77, 81, 85, 93, 97, 100, 108, 126, 132, 134, 136, 168, 174, 180
+co_qualidade;Character;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;1;55
+co_qualidade;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;13;42, 43, 86, 87, 88, 100, 101, 104, 105, 108, 112, 113, 115
+co_qualidade;Character;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;4;25, 42, 71, 89
+co_qualidade;Character;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;17;23, 49, 61, 67, 68, 72, 73, 77, 78, 86, 87, 111, 124, 126, 128, 138, 144
+co_qualidade;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;40;21, 22, 23, 24, 26, 36, 50, 51, 57, 58, 64, 70, 77, 90, 93, 95, 98, 113, 114, 120, 125, 132, 145, 155, 170, 180, 183, 184, 185, 187, 188, 190, 213, 233, 251, 252, 254, 255, 258, 260
+co_qualidade;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;11;26, 27, 28, 31, 73, 74, 84, 85, 116, 168, 272
+co_solicitante;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_reabertura;2;262, 267
+co_solicitante;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_solicitante;5;124, 126, 127, 129, 132
+co_solicitante;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_solicitante;6;79, 81, 82, 85, 86, 87
+co_solicitante;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_observar_central;5;98, 108, 109, 113, 116
+co_solicitante;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_solicitante;7;74, 75, 78, 80, 82, 84, 86
+co_solicitante;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_solicitante;7;149, 153, 155, 157, 159, 161, 162
+co_solicitante;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_solicitante;9;142, 143, 146, 147, 148, 149, 151, 152, 155
+co_solicitante;Character;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;19;29, 64, 65, 66, 67, 73, 91, 92, 100, 112, 125, 147, 156, 159, 165, 170, 176, 189, 193
+co_solicitante;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;3;154, 155, 163
+co_solicitante;Character;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura.negociar;5;173, 179, 183, 190, 203
+co_solicitante;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;5;191, 192, 199, 229, 232
+co_supervisora;Character;game/scripts/mechanics/oficina_farol.rpy;co_oficina_reabertura;2;268, 270
+co_supervisora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_supervisora;5;88, 89, 91, 92, 94
+co_supervisora;Character;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_observar_central;3;104, 105, 127
+co_supervisora;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_supervisora;6;71, 72, 73, 75, 78, 79
+co_supervisora;Character;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_observar_central;8;87, 88, 98, 99, 100, 103, 104, 107
+co_supervisora;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_supervisora;6;61, 62, 64, 65, 66, 68
+co_supervisora;Character;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_observar_central;5;97, 104, 110, 115, 117
+co_supervisora;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_supervisora;6;57, 59, 61, 63, 64, 66
+co_supervisora;Character;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_observar_central;6;76, 79, 81, 85, 86, 87
+co_supervisora;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_supervisora;5;57, 58, 61, 62, 65
+co_supervisora;Character;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_observar_central;6;96, 98, 100, 105, 106, 108
+co_supervisora;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_supervisora;4;106, 108, 110, 112
+co_supervisora;Character;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_observar_central;6;122, 126, 128, 132, 133, 136
+co_supervisora;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_supervisora;8;63, 64, 65, 68, 69, 70, 71, 73
+co_supervisora;Character;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_observar_central;2;95, 97
+co_supervisora;Character;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;16;23, 107, 108, 110, 113, 124, 146, 151, 154, 158, 166, 167, 168, 174, 184, 192
+co_supervisora;Character;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;2;118, 119
+co_supervisora;Character;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;5;212, 220, 228, 229, 232
+co_supervisora;Character;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;7;98, 189, 190, 212, 215, 217, 219
+copa_danilo;Character;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;11;34, 37, 41, 48, 57, 59, 66, 71, 76, 79, 85
+copa_danilo;Character;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;12;99, 102, 104, 114, 121, 128, 145, 150, 153, 170, 180, 183
+copa_danilo;Character;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;6;198, 204, 213, 235, 247, 254
+copa_danilo;Character;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;7;268, 270, 272, 282, 286, 313, 315
+copa_danilo;Character;game/story/favores/16_campeonato.rpy;copa_visita_publica;3;338, 343, 347
+copa_renato;Character;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;7;32, 39, 45, 61, 68, 73, 88
+copa_renato;Character;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;12;100, 106, 111, 113, 117, 119, 154, 164, 168, 175, 184, 186
+copa_renato;Character;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;10;200, 202, 210, 215, 224, 233, 241, 244, 249, 253
+copa_renato;Character;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;6;264, 266, 274, 276, 284, 289
+copa_renato;Character;game/story/favores/16_campeonato.rpy;copa_visita_publica;2;340, 345
+copa_tomas;Character;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;8;31, 33, 38, 52, 54, 56, 72, 87
+copa_tomas;Character;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;8;105, 108, 112, 160, 162, 172, 182, 187
+copa_tomas;Character;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;4;197, 206, 211, 252
+copa_tomas;Character;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;4;267, 279, 296, 312
+copa_tomas;Character;game/story/favores/16_campeonato.rpy;copa_visita_publica;1;336
+developer_ai;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;85
+developer_ai;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;2;20, 90
+developer_ai;Character;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;1;84
+developer_ai;Character;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;1;60
+developer_ai;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;7;64, 97, 116, 119, 126, 175, 201
+developer_ai;Character;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;1;212
+developer_ai;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;5;48, 63, 83, 92, 133
+developer_ai;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;4;17, 34, 89, 122
+developer_ai;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;2;61, 78
+developer_ai;Character;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;2;118, 119
+developer_ai;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;3;53, 54, 145
+developer_ai;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;63, 155
+developer_ai;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;2;113, 227
+developer_ai;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;89, 112, 127, 167, 206
+developer_ai;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;3;41, 42, 43
+developer_ai;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_1;7;149, 151, 155, 158, 160, 161, 163
+developer_ai;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_2;7;171, 172, 174, 178, 181, 183, 184
+developer_ai;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_3;6;191, 192, 196, 199, 201, 202
+developer_coding;Character;game/scripts/mechanics/oficina_saude.rpy;sa_oficina_cadastro;1;19
+developer_coding;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;47
+developer_coding;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;3;72, 91, 104
+developer_coding;Character;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;8;16, 26, 34, 39, 45, 53, 68, 77
+developer_coding;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;6;34, 36, 43, 69, 72, 110
+developer_coding;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;15;24, 43, 56, 66, 76, 90, 100, 129, 150, 151, 162, 170, 176, 188, 198
+developer_coding;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;2;63, 92
+developer_coding;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;2;56, 77
+developer_coding;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;4;14, 35, 85, 93
+developer_coding;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;6;16, 43, 53, 70, 80, 101
+developer_coding;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;1;223
+developer_coding;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;4;109, 119, 160, 184
+developer_coding;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;2;129, 131
+developer_coding;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;6;22, 25, 27, 28, 30, 31
+developer_coding;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_coding_1;7;214, 215, 219, 222, 224, 225, 227
+developer_coding;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_coding_2;7;235, 236, 238, 239, 243, 246, 248
+developer_coding;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_coding_3;7;255, 256, 257, 261, 264, 265, 267
+developer_coding;Character;game/story/intermissoes/saude/s02.rpy;im_saude_s2_ajudar_developer_coding;13;22, 23, 25, 29, 30, 31, 35, 38, 42, 45, 47, 48, 50
+developer_coding;Character;game/story/intermissoes/saude/s05.rpy;im_saude_ajudar_developer_coding;14;27, 29, 31, 32, 36, 39, 41, 43, 44, 47, 48, 50, 52, 54
+developer_coding;Character;game/story/intermissoes/saude/s05.rpy;im_saude_ajudar_developer_coding.revisao;5;60, 61, 65, 67, 70
+developer_management;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;56
+developer_management;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;1;56
+developer_management;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;24;16, 18, 24, 26, 30, 37, 42, 47, 51, 58, 63, 68, 88, 94, 100, 107, 109, 118, 122, 126, 139, 145, 151, 166
+developer_management;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;3;15, 17, 203
+developer_management;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;3;16, 18, 142
+developer_management;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_1;7;278, 279, 280, 284, 287, 288, 290
+developer_management;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_2;5;299, 303, 306, 307, 309
+developer_management;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_3;6;317, 318, 322, 325, 326, 327
+developer_management;Character;game/story/intermissoes/saude/s01.rpy;im_saude_s1_estudar_sala_reunioes;6;28, 31, 33, 34, 37, 38
+developer_management;Character;game/story/intermissoes/saude/s03.rpy;im_saude_s3_ajudar_developer_management;13;21, 22, 24, 27, 29, 30, 37, 39, 40, 42, 45, 46, 47
+developer_management;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_estudar_sala_reunioes;5;85, 87, 91, 94, 95
+developer_management;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_estudar_sala_reunioes;4;92, 94, 97, 99
+developer_management;Character;game/story/intermissoes/saude/s08.rpy;im_saude_abertura_8;2;11, 13
+developer_project;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;66
+developer_project;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;1;63
+developer_project;Character;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;1;52
+developer_project;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;5;47, 50, 59, 62, 122
+developer_project;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;7;20, 41, 54, 74, 88, 106, 137
+developer_project;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;1;42
+developer_project;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;64, 68, 76, 110, 123, 168
+developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_1;5;408, 411, 412, 414, 416
+developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_2;6;424, 428, 431, 433, 434, 435
+developer_project;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_3;5;446, 449, 450, 452, 453
+developer_project;Character;game/story/intermissoes/saude/s02.rpy;im_saude_s2_estudar_sala_reunioes;4;60, 62, 65, 67
+developer_project;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_estudar_sala_reunioes;3;86, 89, 92
+developer_project;Character;game/story/intermissoes/saude/s06.rpy;im_saude_s6_estudar_sala_reunioes;3;35, 37, 39
+developer_project;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_estudar_sala_reunioes;2;93, 96
+developer_quality;Character;game/scripts/mechanics/universidade.rpy;universidade_aula_aberta;1;5
+developer_quality;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;76
+developer_quality;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;5;34, 46, 51, 80, 118
+developer_quality;Character;game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy;scene_7_avaliacao_requisitos;11;22, 40, 46, 50, 56, 92, 96, 100, 106, 136, 145
+developer_quality;Character;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;1;99
+developer_quality;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;9;53, 146, 148, 157, 160, 180, 183, 214, 216
+developer_quality;Character;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;5;177, 182, 196, 199, 202
+developer_quality;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;1;123
+developer_quality;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;4;27, 57, 91, 117
+developer_quality;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;1;172
+developer_quality;Character;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;2;111, 112
+developer_quality;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;2;47, 142
+developer_quality;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;65, 152
+developer_quality;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;7;19, 23, 25, 77, 100, 187, 190
+developer_quality;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;20, 38, 42, 91, 175, 204
+developer_quality;Character;game/story/interiores/cidade_aberta.rpy;cidade_oficina;6;24, 26, 28, 34, 39, 41
+developer_quality;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_1;7;338, 339, 343, 346, 348, 350, 351
+developer_quality;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_2;8;359, 360, 362, 364, 368, 371, 372, 374
+developer_quality;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_3;6;381, 382, 384, 388, 391, 392
+developer_requirements;Character;game/scripts/mechanics/oficina_saude.rpy;sa_oficina_cadastro;2;15, 17
+developer_requirements;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;12;20, 24, 27, 36, 45, 54, 64, 74, 83, 92, 101, 102
+developer_requirements;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;15;18, 19, 25, 26, 27, 28, 29, 30, 31, 44, 52, 57, 64, 98, 108
+developer_requirements;Character;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;1;44
+developer_requirements;Character;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;9;41, 45, 48, 50, 59, 70, 71, 72, 73
+developer_requirements;Character;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;11;21, 36, 43, 61, 63, 78, 86, 107, 111, 124, 147
+developer_requirements;Character;game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy;scene_7_avaliacao_requisitos;20;21, 29, 31, 33, 35, 37, 48, 54, 55, 67, 71, 75, 81, 115, 119, 123, 129, 133, 142, 150
+developer_requirements;Character;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;16;17, 21, 24, 30, 31, 38, 44, 54, 62, 70, 80, 83, 86, 90, 91, 101
+developer_requirements;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;4;74, 186, 197, 199
+developer_requirements;Character;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;31;13, 24, 35, 43, 51, 55, 60, 68, 77, 85, 89, 93, 101, 110, 117, 121, 126, 134, 136, 145, 152, 157, 161, 169, 179, 205, 222, 224, 225, 232, 234
+developer_requirements;Character;game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy;scene_13_retorno_casa_sem3;1;50
+developer_requirements;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;2;15, 68
+developer_requirements;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;15;19, 35, 40, 45, 89, 95, 101, 108, 117, 121, 125, 140, 146, 152, 165
+developer_requirements;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;1;77
+developer_requirements;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;1;141
+developer_requirements;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;5;25, 27, 29, 55, 124
+developer_requirements;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;2;45, 46
+developer_requirements;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_1;6;83, 85, 86, 90, 93, 95
+developer_requirements;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_2;7;104, 106, 108, 109, 113, 116, 118
+developer_requirements;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_3;6;126, 127, 129, 133, 136, 138
+developer_requirements;Character;game/story/intermissoes/saude/s01.rpy;im_saude_abertura_1;6;11, 12, 14, 15, 17, 19
+developer_requirements;Character;game/story/intermissoes/saude/s03.rpy;im_saude_s3_estudar_sala_reunioes;4;56, 57, 65, 66
+developer_requirements;Character;game/story/intermissoes/saude/s05.rpy;im_saude_s5_estudar_sala_reunioes;6;80, 81, 86, 88, 91, 92
+developer_requirements;Character;game/story/intermissoes/saude/s08.rpy;im_saude_s8_conversar_developer_requirements;12;23, 24, 28, 29, 32, 33, 36, 37, 39, 42, 43, 45
+developer_security;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;94
+developer_security;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;5;81, 125, 130, 133, 135
+developer_security;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;5;150, 169, 172, 207, 209
+developer_security;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;3;80, 101, 112
+developer_security;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;21;20, 84, 86, 93, 106, 130, 131, 140, 143, 145, 151, 154, 156, 162, 164, 167, 194, 212, 235, 237, 238
+developer_security;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;1;73
+developer_security;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_security_1;7;466, 467, 469, 470, 474, 477, 478
+developer_security;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_security_2;6;487, 488, 492, 495, 496, 498
+developer_security;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_security_3;7;505, 506, 508, 509, 513, 516, 517
+developer_security;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_conversar_developer_security;8;27, 28, 31, 36, 37, 38, 39, 42
+developer_security;Character;game/story/intermissoes/saude/s05.rpy;im_saude_s5_ajudar_developer_security;16;103, 104, 106, 107, 109, 111, 114, 115, 116, 119, 121, 122, 125, 126, 128, 130
+developer_security;Character;game/story/intermissoes/saude/s06.rpy;im_saude_ajudar_developer_security;11;82, 85, 88, 89, 91, 92, 95, 96, 98, 100, 102
+developer_security;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_ajudar_developer_security;12;60, 62, 63, 65, 67, 70, 72, 73, 76, 77, 79, 80
+developer_test;Character;game/scripts/mechanics/oficina_saude.rpy;sa_oficina_cadastro;3;24, 26, 28
+developer_test;Character;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;1;38
+developer_test;Character;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;2;71, 112
+developer_test;Character;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;8;17, 28, 32, 41, 47, 51, 61, 72
+developer_test;Character;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;1;68
+developer_test;Character;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;6;93, 95, 104, 107, 128, 163
+developer_test;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;7;27, 30, 46, 58, 81, 103, 206
+developer_test;Character;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;2;52, 90
+developer_test;Character;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;1;66
+developer_test;Character;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;4;127, 128, 132, 134
+developer_test;Character;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;4;16, 41, 87, 98
+developer_test;Character;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;7;19, 46, 56, 73, 83, 105, 109
+developer_test;Character;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;8;34, 36, 38, 70, 119, 207, 213, 214
+developer_test;Character;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;6;51, 55, 93, 153, 186, 205
+developer_test;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;2;134, 136
+developer_test;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;4;33, 36, 38, 39
+developer_test;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_test_1;6;528, 532, 535, 537, 538, 540
+developer_test;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_test_2;7;547, 548, 550, 554, 557, 558, 560
+developer_test;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_test_3;6;568, 569, 573, 576, 578, 579
+developer_test;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_ajudar_developer_test;11;107, 108, 112, 113, 116, 117, 119, 122, 123, 125, 127
+developer_test;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_ajudar_developer_test;14;25, 26, 28, 31, 32, 34, 35, 36, 38, 40, 42, 43, 46, 47
+doutora_1;Character;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;13;24, 55, 56, 71, 75, 89, 94, 122, 132, 136, 142, 144, 151
+doutora_1;Character;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;8;148, 149, 152, 164, 168, 174, 186, 199
+doutora_1;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;11;83, 86, 89, 92, 97, 99, 102, 109, 115, 120, 122
+doutora_1;Character;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;9;116, 117, 119, 120, 123, 125, 126, 127, 129
+doutora_1;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_conversar_doutora_1;12;54, 55, 57, 59, 61, 63, 64, 67, 68, 70, 71, 73
+doutora_1;Character;game/story/intermissoes/saude/s04.rpy;im_saude_s4_observar_ambulatorio;7;143, 144, 148, 150, 153, 154, 156
+doutora_1;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_conversar_doutora_1;10;140, 141, 142, 144, 147, 149, 151, 152, 153, 154
+doutora_1;Character;game/story/intermissoes/saude/s07.rpy;im_saude_s7_observar_ambulatorio;8;112, 114, 118, 122, 124, 125, 127, 129
+doutora_2;Character;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;15;25, 51, 53, 68, 69, 76, 90, 93, 100, 121, 133, 135, 141, 143, 153
+doutora_2;Character;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;1;219
+doutora_2;Character;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;9;84, 87, 90, 93, 104, 106, 108, 112, 114
+doutora_2;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_1;7;590, 591, 593, 596, 598, 600, 601
+doutora_2;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_2;6;609, 610, 613, 615, 617, 618
+doutora_2;Character;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_3;7;626, 628, 629, 632, 634, 635, 637
+doutora_2;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_1;10;17, 18, 19, 22, 28, 30, 32, 33, 35, 37
+doutora_2;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;12;47, 54, 58, 59, 63, 66, 68, 69, 71, 72, 75, 76
+doutora_2;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;8;88, 100, 102, 115, 121, 122, 125, 127
+doutora_2;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;11;139, 140, 141, 149, 152, 153, 155, 156, 157, 160, 163
+doutora_2;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;8;174, 177, 179, 180, 208, 209, 212, 213
+doutora_2;Character;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;3;99, 101, 102
+doutora_2;Character;game/story/intermissoes/saude/s03.rpy;im_saude_s3_observar_ambulatorio;6;76, 85, 87, 95, 96, 99
+doutora_2;Character;game/story/intermissoes/saude/s05.rpy;im_saude_s5_observar_ambulatorio;6;149, 152, 153, 159, 160, 162
+doutora_2;Character;game/story/intermissoes/saude/s06.rpy;im_saude_s6_observar_ambulatorio;9;52, 54, 58, 60, 61, 64, 65, 67, 69
+doutora_2;Character;game/story/intermissoes/saude/s08.rpy;im_saude_s8_observar_ambulatorio;7;56, 59, 63, 67, 70, 72, 73
+favor_ademar;Character;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;10;32, 34, 37, 39, 41, 55, 67, 71, 83, 94
+favor_aline;Character;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;18;8, 11, 14, 20, 30, 32, 38, 43, 50, 53, 58, 60, 62, 66, 74, 78, 83, 93
+favor_bento;Character;game/story/favores/14_animais.rpy;favor_historia_animais_cena;20;23, 26, 28, 31, 36, 43, 45, 55, 59, 62, 64, 73, 75, 77, 80, 82, 85, 92, 102, 111
+favor_celina;Character;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;14;20, 23, 30, 33, 49, 59, 72, 76, 85, 105, 107, 112, 113, 118
+favor_dora;Character;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;11;16, 19, 34, 42, 49, 56, 64, 69, 74, 78, 88
+favor_guto;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;12;25, 41, 62, 66, 69, 82, 84, 105, 126, 128, 130, 134
+favor_helena;Character;game/story/favores/01_mostra.rpy;favor_historia_mostra;25;10, 12, 15, 22, 25, 28, 34, 36, 38, 40, 48, 54, 59, 68, 71, 75, 79, 87, 91, 94, 98, 100, 102, 108, 115
+favor_helena;Character;game/story/favores/02_prova.rpy;favor_historia_prova;19;6, 7, 10, 26, 33, 48, 54, 57, 60, 63, 65, 67, 69, 71, 78, 80, 87, 89, 91
+favor_iara;Character;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;16;17, 23, 29, 31, 36, 38, 48, 51, 55, 65, 72, 76, 79, 86, 94, 101
+favor_lia;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;16;26, 28, 39, 43, 50, 57, 64, 70, 81, 83, 104, 118, 123, 132, 136, 141
+favor_malu;Character;game/story/favores/12_academia.rpy;favor_historia_academia;15;8, 11, 14, 19, 27, 29, 38, 46, 49, 51, 53, 55, 57, 62, 70
+favor_nair;Character;game/story/favores/04_feira.rpy;favor_historia_feira_cena;20;15, 17, 21, 26, 34, 40, 44, 52, 55, 67, 72, 78, 81, 83, 91, 93, 95, 97, 99, 101
+favor_nara;Character;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;23;7, 11, 15, 19, 23, 27, 29, 33, 36, 40, 43, 46, 51, 55, 57, 60, 62, 64, 71, 76, 85, 88, 92
+favor_nina;Character;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;8;31, 36, 49, 53, 57, 119, 123, 126
+favor_sergio;Character;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;18;8, 12, 14, 17, 20, 26, 28, 34, 41, 46, 49, 51, 53, 55, 59, 67, 74, 81
+joice;Character;game/scripts/mechanics/interiores_exploracao.rpy;interior_explorar_sala;1;97
+joice;Character;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;22;21, 22, 25, 32, 44, 59, 63, 71, 77, 81, 83, 86, 88, 93, 95, 100, 106, 108, 110, 112, 120, 127
+joice;Character;game/story/favores/08_campus_avesso.rpy;favor_historia_campus_avesso_cena;21;20, 21, 24, 37, 40, 46, 48, 58, 65, 69, 71, 82, 85, 88, 93, 98, 100, 102, 104, 119, 122
+joice;Character;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;24;23, 24, 27, 31, 36, 39, 42, 48, 51, 55, 60, 64, 69, 75, 78, 80, 86, 92, 94, 96, 98, 100, 117, 124
+joice;Character;game/story/favores/09_foto_joice.rpy;favor_jardim_escolher_nome;3;215, 217, 222
+joice;Character;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;11;154, 161, 163, 167, 170, 172, 181, 183, 187, 189, 191
+joice;Character;game/story/joice.rpy;joice_apresentacao;2;13, 14
+joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;9;395, 397, 399, 406, 413, 415, 417, 419, 422
+joice;Character;game/story/joice.rpy;joice_encontro;6;42, 43, 50, 70, 74, 77
+joice;Character;game/story/joice.rpy;joice_semana_1;9;87, 96, 98, 105, 109, 114, 117, 122, 125
+joice;Character;game/story/joice.rpy;joice_semana_2;9;133, 135, 138, 146, 148, 161, 163, 167, 169
+joice;Character;game/story/joice.rpy;joice_semana_3;8;183, 186, 188, 193, 194, 200, 201, 203
+joice;Character;game/story/joice.rpy;joice_semana_4;9;210, 212, 214, 222, 229, 232, 234, 237, 239
+joice;Character;game/story/joice.rpy;joice_semana_5;8;246, 249, 251, 255, 269, 271, 275, 277
+joice;Character;game/story/joice.rpy;joice_semana_6;9;285, 287, 290, 301, 303, 307, 309, 315, 317
+joice;Character;game/story/joice.rpy;joice_semana_7;7;326, 333, 334, 337, 342, 346, 350
+joice;Character;game/story/joice.rpy;joice_semana_8;5;361, 363, 367, 374, 377
+narracao;narracao;game/script.rpy;start;2;27, 55
+narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_noite;3;156, 158, 166
+narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_planejar_proxima;1;127
+narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;campus_descansar;1;199
+narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;2;162, 165
+narracao;narracao;game/scripts/mechanics/cinema_projecao.rpy;cinema_curta;1;123
+narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;im_generico_abertura;3;201, 202, 204
+narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;pista_lembrar;1;189
+narracao;narracao;game/scripts/mechanics/learning_activities.rpy;exercicio_escrita;2;123, 125
+narracao;narracao;game/scripts/mechanics/learning_activities.rpy;exercicio_escrita.redigir;2;142, 144
+narracao;narracao;game/scripts/mechanics/mundo_rotina.rpy;campus_grupo;4;25, 32, 37, 44
+narracao;narracao;game/scripts/mechanics/objetos_uso.rpy;objeto_devolver_caneta;2;83, 85
+narracao;narracao;game/scripts/mechanics/objetos_uso.rpy;objeto_emprestimo_caneta;3;69, 73, 76
+narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_corporativo;2;69, 72
+narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;2;38, 41
+narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_startup;2;54, 57
+narracao;narracao;game/scripts/mechanics/universidade.rpy;universidade_aula_aberta;4;3, 7, 11, 13
+narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;38;13, 17, 25, 28, 35, 38, 45, 47, 53, 62, 66, 92, 95, 107, 115, 116, 117, 118, 121, 122, 123, 126, 127, 128, 131, 135, 138, 140, 141, 142, 143, 144, 145, 151, 160, 161, 165, 169
+narracao;narracao;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;5;11, 17, 30, 106, 107
+narracao;narracao;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;4;11, 12, 119, 143
+narracao;narracao;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;18;12, 13, 24, 29, 34, 38, 45, 50, 55, 60, 64, 70, 71, 72, 75, 76, 82, 89
+narracao;narracao;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;10;19, 21, 28, 29, 53, 58, 61, 63, 76, 84
+narracao;narracao;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;12;12, 13, 28, 64, 66, 74, 99, 127, 140, 150, 165, 167
+narracao;narracao;game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy;scene_7_avaliacao_requisitos;7;16, 25, 61, 86, 109, 139, 155
+narracao;narracao;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;6;9, 11, 19, 57, 87, 96
+narracao;narracao;game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy;scene_9_retorno_casa_sem2;12;14, 18, 19, 27, 31, 33, 35, 38, 39, 49, 51, 61
+narracao;narracao;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;11;12, 13, 27, 35, 41, 48, 49, 74, 92, 110, 111
+narracao;narracao;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;6;13, 14, 15, 222, 223, 229
+narracao;narracao;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;15;10, 15, 21, 23, 30, 32, 42, 75, 108, 143, 172, 183, 189, 242, 243
+narracao;narracao;game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy;scene_13_retorno_casa_sem3;13;12, 13, 20, 24, 29, 31, 36, 38, 43, 45, 47, 53, 67
+narracao;narracao;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;12;14, 33, 96, 118, 144, 153, 165, 171, 177, 189, 211, 217
+narracao;narracao;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;16;10, 11, 12, 19, 46, 75, 82, 105, 125, 133, 137, 138, 139, 145, 146, 154
+narracao;narracao;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;5;11, 21, 161, 175, 180
+narracao;narracao;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;31;12, 16, 22, 23, 24, 27, 35, 37, 39, 45, 47, 49, 51, 61, 63, 65, 71, 73, 75, 77, 78, 85, 95, 96, 99, 103, 105, 124, 138, 147, 153
+narracao;narracao;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;25;9, 21, 22, 60, 62, 64, 66, 68, 70, 72, 108, 113, 115, 117, 123, 126, 129, 132, 136, 137, 154, 155, 164, 165, 171
+narracao;narracao;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;24;10, 11, 23, 28, 89, 92, 95, 113, 131, 138, 140, 145, 158, 161, 162, 163, 165, 173, 181, 182, 188, 189, 195, 196
+narracao;narracao;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;21;14, 42, 47, 48, 49, 50, 51, 52, 53, 54, 55, 126, 171, 201, 230, 239, 253, 257, 261, 267, 273
+narracao;narracao;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;25;12, 27, 28, 29, 45, 58, 74, 82, 98, 105, 132, 138, 144, 151, 162, 171, 177, 178, 187, 190, 194, 217, 218, 219, 225
+narracao;narracao;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;15;13, 20, 41, 47, 60, 73, 76, 79, 118, 147, 150, 154, 160, 161, 162
+narracao;narracao;game/story/epilogue/scene_epilogo_conquistas_final.rpy;creditos_finais;4;99, 100, 101, 102
+narracao;narracao;game/story/epilogue/scene_epilogo_conquistas_final.rpy;scene_epilogo_conquistas_final;4;5, 81, 83, 85
+narracao;narracao;game/story/favores/00_comum.rpy;favor_historia_acesso;2;156, 160
+narracao;narracao;game/story/favores/00_comum.rpy;favor_historia_convite;2;137, 141
+narracao;narracao;game/story/favores/00_comum.rpy;favor_historia_presente;2;145, 152
+narracao;narracao;game/story/favores/01_mostra.rpy;favor_historia_mostra;11;8, 42, 52, 55, 66, 70, 74, 78, 109, 112, 114
+narracao;narracao;game/story/favores/02_prova.rpy;favor_historia_prova;4;5, 12, 14, 90
+narracao;narracao;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;10;29, 34, 58, 72, 78, 82, 89, 101, 111, 121
+narracao;narracao;game/story/favores/04_feira.rpy;favor_historia_feira_cena;5;13, 38, 73, 82, 88
+narracao;narracao;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;7;35, 37, 44, 74, 77, 80, 109
+narracao;narracao;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;4;31, 57, 69, 116
+narracao;narracao;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;6;13, 30, 53, 58, 71, 75
+narracao;narracao;game/story/favores/08_campus_avesso.rpy;favor_historia_campus_avesso_cena;10;19, 33, 41, 45, 47, 50, 53, 56, 70, 126
+narracao;narracao;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;4;33, 38, 41, 57
+narracao;narracao;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;4;155, 159, 177, 196
+narracao;narracao;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;3;5, 9, 79
+narracao;narracao;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;6;6, 10, 37, 44, 57, 75
+narracao;narracao;game/story/favores/12_academia.rpy;favor_historia_academia;5;6, 10, 44, 65, 68
+narracao;narracao;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;7;6, 10, 23, 31, 48, 82, 90
+narracao;narracao;game/story/favores/14_animais.rpy;favor_historia_animais_cena;6;21, 35, 83, 93, 96, 99
+narracao;narracao;game/story/favores/15_epilogo.rpy;favores_historias_epilogo;4;13, 18, 20, 22
+narracao;narracao;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;8;30, 35, 36, 55, 60, 67, 82, 91
+narracao;narracao;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;5;98, 110, 120, 122, 188
+narracao;narracao;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;4;196, 209, 225, 240
+narracao;narracao;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;6;263, 265, 278, 281, 309, 314
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_companhia;2;90, 93
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_consultar;4;63, 64, 69, 72
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_ler;2;57, 58
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_biblioteca_revisitar;2;77, 83
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_laboratorio_amostra;4;114, 117, 119, 123
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_praia_curta;2;98, 99
+narracao;narracao;game/story/interiores/cenarios_novos.rpy;cenario_praia_descanso;2;103, 104
+narracao;narracao;game/story/interiores/cidade_aberta.rpy;cidade_oficina;3;22, 33, 38
+narracao;narracao;game/story/interiores/cidade_aberta.rpy;cidade_visita_cidade_casarao;3;8, 9, 10
+narracao;narracao;game/story/interiores/cidade_aberta.rpy;cidade_visita_cidade_instituto;3;2, 3, 4
+narracao;narracao;game/story/interiores/cidade_aberta.rpy;cidade_visita_cidade_torre;3;14, 15, 16
+narracao;narracao;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_1;8;14, 16, 20, 29, 33, 35, 41, 43
+narracao;narracao;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_2;7;55, 57, 61, 63, 69, 75, 85
+narracao;narracao;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_3;6;94, 96, 104, 110, 115, 119
+narracao;narracao;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_4;11;136, 138, 151, 152, 154, 156, 158, 160, 163, 166, 170
+narracao;narracao;game/story/intermissoes/corporativo/mentoria.rpy;im_corporativo_mentoria_5;7;179, 181, 186, 192, 198, 205, 208
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_ajudar_co_dev;8;55, 57, 60, 62, 64, 65, 71, 73
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_dev;3;35, 38, 45
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_legado;3;191, 194, 197
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_mentora;4;144, 146, 149, 154
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_conversar_co_supervisora;2;87, 95
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_descansar_cafe;4;163, 164, 166, 168
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_descansar_refeitorio;4;176, 177, 179, 181
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_estudar_arquivo;8;205, 206, 207, 208, 209, 211, 212, 213
+narracao;narracao;game/story/intermissoes/corporativo/s01.rpy;im_corporativo_s1_observar_central;20;103, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 126, 129, 131
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_abertura_2;1;11
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_dev;2;33, 35
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_legado;1;197
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_mentora;3;154, 157, 159
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_qualidade;3;49, 51, 56
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_solicitante;3;123, 130, 133
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_conversar_co_supervisora;2;70, 76
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_descansar_aterro;4;182, 183, 185, 187
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_descansar_cafe;4;139, 140, 142, 144
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_descansar_refeitorio;4;169, 170, 172, 174
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_estudar_arquivo;8;211, 212, 213, 214, 215, 216, 218, 219
+narracao;narracao;game/story/intermissoes/corporativo/s02.rpy;im_corporativo_s2_observar_central;12;89, 90, 91, 92, 93, 94, 95, 97, 101, 105, 109, 111
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_abertura_3;1;24
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_dev;3;134, 136, 141
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_legado;5;208, 210, 215, 221, 223
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_mentora;1;34
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_qualidade;3;164, 166, 169
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_solicitante;3;76, 78, 83
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_conversar_co_supervisora;2;60, 69
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_descansar_aterro;4;192, 193, 195, 197
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_descansar_cafe;4;149, 150, 152, 154
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_descansar_refeitorio;4;179, 180, 182, 184
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_estudar_arquivo;8;233, 234, 235, 236, 238, 239, 240, 241
+narracao;narracao;game/story/intermissoes/corporativo/s03.rpy;im_corporativo_s3_observar_central;10;96, 99, 100, 101, 102, 106, 107, 111, 119, 121
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_abertura_4;1;14
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_dev;4;140, 142, 146, 151
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_legado;3;32, 38, 42
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_mentora;3;97, 99, 108
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_qualidade;3;119, 121, 125
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_conversar_co_supervisora;4;53, 55, 58, 60
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_descansar_aterro;3;194, 196, 198
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_descansar_cafe;4;176, 177, 179, 181
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_descansar_refeitorio;4;185, 186, 188, 190
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_estudar_arquivo;7;163, 164, 165, 166, 167, 168, 169
+narracao;narracao;game/story/intermissoes/corporativo/s04.rpy;im_corporativo_s4_observar_central;8;72, 73, 77, 78, 80, 82, 83, 90
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_abertura_5;2;14, 15
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_ajudar_co_qualidade;10;195, 200, 201, 203, 205, 206, 207, 210, 211, 215
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_dev;2;33, 41
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_legado;2;141, 155
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_mentora;3;117, 121, 128
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_qualidade;2;177, 182
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_solicitante;3;71, 79, 83
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_conversar_co_supervisora;3;54, 59, 63
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_descansar_aterro;3;247, 249, 251
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_descansar_cafe;4;229, 230, 232, 234
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_descansar_refeitorio;4;238, 239, 241, 243
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_estudar_arquivo;8;163, 164, 165, 166, 167, 168, 169, 170
+narracao;narracao;game/story/intermissoes/corporativo/s05.rpy;im_corporativo_s5_observar_central;8;92, 93, 97, 99, 101, 102, 103, 107
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_abertura_6;1;14
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_ajudar_co_dev;10;53, 59, 60, 61, 63, 66, 67, 70, 71, 77
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_ajudar_co_qualidade;10;224, 229, 240, 243, 244, 245, 248, 250, 253, 258
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_dev;1;33
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_legado;1;171
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_mentora;2;83, 88
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_qualidade;4;207, 211, 212, 215
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_solicitante;4;146, 150, 154, 158
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_conversar_co_supervisora;2;103, 109
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_descansar_aterro;3;289, 291, 293
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_descansar_cafe;4;272, 273, 275, 277
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_descansar_refeitorio;3;281, 283, 285
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_estudar_arquivo;7;194, 195, 196, 197, 198, 199, 200
+narracao;narracao;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_observar_central;10;118, 119, 123, 124, 125, 127, 129, 130, 134, 139
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_abertura_7;2;14, 15
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_ajudar_co_qualidade;10;228, 233, 235, 236, 237, 242, 243, 244, 248, 250
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_dev;2;35, 38
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_legado;1;174
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_mentora;1;108
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_qualidade;3;209, 211, 217
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_solicitante;3;141, 145, 153
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_conversar_co_supervisora;2;62, 66
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_descansar_aterro;3;263, 265, 267
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_descansar_cafe;4;127, 128, 130, 132
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_descansar_refeitorio;4;161, 162, 164, 166
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_estudar_arquivo;8;194, 195, 196, 197, 198, 199, 200, 201
+narracao;narracao;game/story/intermissoes/corporativo/s07.rpy;im_corporativo_s7_observar_central;9;79, 80, 81, 83, 85, 87, 90, 92, 100
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_abertura_8;2;14, 15
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_dev;2;35, 38
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_legado;2;131, 134
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_mentora;1;99
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_conversar_co_qualidade;4;55, 58, 60, 65
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_descansar_aterro;3;153, 155, 157
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_descansar_cafe;4;118, 119, 121, 123
+narracao;narracao;game/story/intermissoes/corporativo/s08.rpy;im_corporativo_s8_observar_central;10;76, 77, 78, 79, 80, 83, 84, 88, 90, 91
+narracao;narracao;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;3;7, 12, 18
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_descansar_cafe;5;646, 648, 649, 651, 652
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_descansar_praca;5;656, 658, 659, 661, 662
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_1;1;150
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_2;1;170
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_ai_3;1;203
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_coding_2;1;234
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_2;2;297, 298
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_management_3;1;316
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_1;4;403, 404, 413, 415
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_2;2;423, 436
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_project_3;2;443, 454
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_quality_2;2;358, 361
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_1;2;81, 96
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_2;1;105
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_requirements_3;1;125
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_security_1;1;465
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_security_2;2;485, 486
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_developer_test_3;1;567
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_2;1;608
+narracao;narracao;game/story/intermissoes/saude/comum.rpy;im_saude_fio_doutora_2_3;1;625
+narracao;narracao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_1;11;14, 20, 21, 23, 24, 25, 26, 27, 29, 34, 36
+narracao;narracao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;10;48, 52, 53, 57, 60, 65, 67, 70, 73, 77
+narracao;narracao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;13;92, 93, 95, 96, 99, 101, 106, 107, 108, 120, 123, 124, 126
+narracao;narracao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;12;142, 143, 144, 145, 146, 147, 148, 150, 154, 158, 159, 161
+narracao;narracao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;12;175, 178, 181, 184, 188, 191, 192, 195, 198, 201, 205, 210
+narracao;narracao;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;5;39, 41, 44, 54, 60
+narracao;narracao;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;4;7, 10, 21, 27
+narracao;narracao;game/story/intermissoes/saude/s01.rpy;im_saude_s1_estudar_sala_reunioes;5;27, 29, 32, 35, 40
+narracao;narracao;game/story/intermissoes/saude/s02.rpy;im_saude_abertura_2;3;11, 12, 14
+narracao;narracao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_ajudar_developer_coding;9;21, 26, 27, 34, 37, 39, 40, 43, 46
+narracao;narracao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;1;128
+narracao;narracao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_estudar_sala_reunioes;6;57, 59, 61, 64, 66, 69
+narracao;narracao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;12;75, 76, 80, 81, 86, 89, 90, 96, 98, 103, 105, 106
+narracao;narracao;game/story/intermissoes/saude/s03.rpy;im_saude_abertura_3;2;11, 13
+narracao;narracao;game/story/intermissoes/saude/s03.rpy;im_saude_s3_ajudar_developer_management;6;20, 31, 33, 35, 41, 43
+narracao;narracao;game/story/intermissoes/saude/s03.rpy;im_saude_s3_estudar_sala_reunioes;6;55, 59, 60, 62, 63, 68
+narracao;narracao;game/story/intermissoes/saude/s03.rpy;im_saude_s3_observar_ambulatorio;13;75, 78, 79, 80, 81, 82, 84, 88, 91, 93, 94, 97, 98
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_abertura_4;2;16, 18
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_s4_ajudar_developer_test;8;104, 109, 110, 114, 118, 120, 126, 128
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_s4_conversar_developer_security;6;24, 29, 33, 34, 40, 41
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_s4_conversar_doutora_1;2;50, 52
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_s4_estudar_sala_reunioes;3;84, 88, 93
+narracao;narracao;game/story/intermissoes/saude/s04.rpy;im_saude_s4_observar_ambulatorio;12;137, 140, 141, 142, 145, 146, 147, 149, 151, 155, 158, 160
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_abertura_5;2;12, 14
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_ajudar_developer_coding;7;22, 33, 34, 37, 38, 40, 51
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_ajudar_developer_coding.revisao;4;62, 63, 66, 68
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_s5_ajudar_developer_security;7;100, 105, 108, 110, 112, 124, 129
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_s5_estudar_sala_reunioes;5;82, 83, 84, 87, 89
+narracao;narracao;game/story/intermissoes/saude/s05.rpy;im_saude_s5_observar_ambulatorio;11;138, 139, 140, 141, 146, 150, 154, 156, 158, 161, 163
+narracao;narracao;game/story/intermissoes/saude/s06.rpy;im_saude_abertura_6;3;15, 17, 19
+narracao;narracao;game/story/intermissoes/saude/s06.rpy;im_saude_ajudar_developer_security;7;79, 83, 84, 86, 90, 99, 101
+narracao;narracao;game/story/intermissoes/saude/s06.rpy;im_saude_s6_estudar_sala_reunioes;9;25, 28, 29, 30, 31, 32, 33, 36, 38
+narracao;narracao;game/story/intermissoes/saude/s06.rpy;im_saude_s6_observar_ambulatorio;8;47, 50, 51, 53, 55, 56, 59, 68
+narracao;narracao;game/story/intermissoes/saude/s07.rpy;im_saude_abertura_7;3;11, 14, 16
+narracao;narracao;game/story/intermissoes/saude/s07.rpy;im_saude_s7_ajudar_developer_security;7;56, 61, 66, 68, 71, 74, 78
+narracao;narracao;game/story/intermissoes/saude/s07.rpy;im_saude_s7_ajudar_developer_test;5;24, 27, 29, 33, 39
+narracao;narracao;game/story/intermissoes/saude/s07.rpy;im_saude_s7_estudar_sala_reunioes;3;91, 95, 98
+narracao;narracao;game/story/intermissoes/saude/s07.rpy;im_saude_s7_observar_ambulatorio;10;109, 113, 115, 116, 117, 119, 120, 121, 126, 130
+narracao;narracao;game/story/intermissoes/saude/s08.rpy;im_saude_s8_conversar_developer_requirements;3;22, 40, 41
+narracao;narracao;game/story/intermissoes/saude/s08.rpy;im_saude_s8_observar_ambulatorio;12;53, 57, 58, 60, 61, 62, 64, 65, 66, 68, 69, 71
+narracao;narracao;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;4;16, 18, 41, 61
+narracao;narracao;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;11;74, 76, 81, 82, 83, 85, 87, 88, 104, 112, 114
+narracao;narracao;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;9;133, 135, 141, 144, 148, 149, 160, 161, 176
+narracao;narracao;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;6;187, 189, 201, 204, 207, 210
+narracao;narracao;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;7;249, 251, 263, 265, 271, 289, 299
+narracao;narracao;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;5;6, 9, 11, 21, 23
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_descansar_cafe;7;35, 37, 38, 40, 42, 43, 44
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_descansar_ponto;10;64, 66, 67, 68, 70, 71, 72, 74, 75, 76
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_descansar_terraco;8;48, 51, 53, 55, 56, 58, 59, 60
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_ajudar_st_mobile;6;109, 110, 115, 120, 121, 123
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_ceo;3;217, 224, 235
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mentora;3;157, 159, 172
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mobile;3;87, 95, 99
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_qualidade;4;197, 204, 205, 209
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_techlead;5;137, 138, 144, 145, 149
+narracao;narracao;game/story/intermissoes/startup/s01.rpy;im_startup_s1_estudar_sala_vidro;5;181, 182, 183, 190, 191
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_abertura_2;3;10, 11, 13
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_ajudar_st_techlead;8;20, 25, 28, 29, 32, 33, 36, 46
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_ceo;3;93, 98, 104
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_estudante;3;141, 143, 149
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_mentora;3;123, 125, 132
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_mobile;2;75, 84
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_qualidade;2;197, 204
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_techlead;4;57, 58, 61, 66
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_estudar_sala_vidro;7;110, 111, 112, 113, 114, 115, 116
+narracao;narracao;game/story/intermissoes/startup/s02.rpy;im_startup_s2_observar_bandejao;10;165, 168, 169, 170, 171, 172, 173, 178, 184, 186
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_abertura_3;3;10, 11, 13
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;2;84, 90
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;3;102, 105, 112
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mentora;2;37, 42
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mobile;2;19, 28
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;2;152, 161
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_techlead;4;55, 56, 58, 65
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_estudar_sala_vidro;7;72, 73, 74, 75, 76, 77, 78
+narracao;narracao;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;11;123, 126, 128, 129, 130, 131, 132, 135, 136, 137, 143
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_abertura_4;3;10, 11, 13
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_ceo;4;44, 55, 64, 67
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_estudante;2;135, 141
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mentora;2;76, 80
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mobile;3;22, 25, 31
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_qualidade;1;185
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_techlead;2;114, 116
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_estudar_sala_vidro;7;97, 98, 99, 100, 102, 104, 105
+narracao;narracao;game/story/intermissoes/startup/s04.rpy;im_startup_s4_observar_bandejao;8;150, 151, 154, 158, 159, 160, 164, 176
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_abertura_5;3;8, 9, 11
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_ajudar_st_mobile;7;63, 64, 68, 69, 70, 74, 77
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_ajudar_st_techlead;6;23, 26, 27, 28, 33, 37
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_ceo;3;145, 148, 152
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_estudante;1;169
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_mentora;1;111
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_mobile;1;88
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_estudar_sala_vidro;6;128, 129, 130, 131, 133, 134
+narracao;narracao;game/story/intermissoes/startup/s05.rpy;im_startup_s5_observar_bandejao;8;180, 181, 188, 189, 197, 202, 203, 204
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_abertura_6;3;8, 9, 11
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_ceo;10;224, 225, 226, 227, 230, 231, 232, 234, 235, 239
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_mobile;6;23, 24, 27, 28, 29, 33
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_techlead;5;64, 71, 72, 73, 80
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_mentora;1;186
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_mobile;1;45
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_qualidade;1;203
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_techlead;1;90
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_estudar_sala_vidro;6;105, 106, 107, 108, 110, 111
+narracao;narracao;game/story/intermissoes/startup/s06.rpy;im_startup_s6_observar_cafe;9;145, 146, 152, 153, 159, 160, 168, 171, 174
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_abertura_7;3;9, 10, 12
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_ajudar_st_ceo;8;195, 206, 207, 208, 212, 213, 215, 222
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_ajudar_st_mobile;9;44, 49, 52, 54, 58, 61, 63, 66, 70
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_estudante;2;132, 142
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_mentora;3;110, 115, 119
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_mobile;2;81, 86
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_qualidade;2;174, 182
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_techlead;3;19, 28, 35
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_estudar_sala_vidro;4;94, 95, 96, 103
+narracao;narracao;game/story/intermissoes/startup/s07.rpy;im_startup_s7_observar_bandejao;8;150, 154, 155, 157, 159, 163, 165, 168
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_abertura_8;4;10, 12, 13, 15
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_ajudar_st_ceo;11;169, 176, 177, 178, 184, 185, 186, 189, 194, 196, 201
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_ceo;3;208, 215, 218
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_estudante;2;95, 104
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_mentora;1;64
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_mobile;2;22, 32
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_qualidade;1;147
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_techlead;2;40, 54
+narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_observar_bandejao;11;111, 120, 121, 122, 126, 129, 130, 131, 132, 133, 143
+narracao;narracao;game/story/joice.rpy;joice_apresentacao;3;8, 15, 19
+narracao;narracao;game/story/joice.rpy;joice_compartilhar_projeto;3;407, 409, 420
+narracao;narracao;game/story/joice.rpy;joice_convite_legado;1;28
+narracao;narracao;game/story/joice.rpy;joice_encontro;2;45, 51
+narracao;narracao;game/story/joice.rpy;joice_semana_1;6;86, 90, 97, 104, 110, 127
+narracao;narracao;game/story/joice.rpy;joice_semana_2;8;137, 147, 153, 155, 162, 173, 174, 176
+narracao;narracao;game/story/joice.rpy;joice_semana_3;4;182, 185, 196, 204
+narracao;narracao;game/story/joice.rpy;joice_semana_4;1;226
+narracao;narracao;game/story/joice.rpy;joice_semana_5;6;245, 248, 256, 263, 270, 279
+narracao;narracao;game/story/joice.rpy;joice_semana_6;4;289, 295, 302, 310
+narracao;narracao;game/story/joice.rpy;joice_semana_7;4;323, 325, 327, 352
+narracao;narracao;game/story/joice.rpy;joice_semana_8;3;358, 360, 378
+narracao;narracao;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;13;12, 13, 17, 18, 35, 65, 70, 72, 75, 99, 106, 107, 143
+narracao;narracao;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;11;14, 20, 21, 22, 29, 30, 92, 128, 129, 143, 156
+narracao;narracao;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;14;14, 15, 16, 27, 30, 40, 44, 45, 46, 53, 71, 74, 79, 89
+narracao;narracao;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;19;14, 21, 25, 26, 38, 84, 85, 86, 87, 88, 100, 106, 107, 111, 112, 122, 138, 141, 154
+narracao;narracao;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;14;14, 22, 28, 32, 40, 46, 52, 69, 114, 130, 150, 153, 164, 195
+narracao;narracao;game/story/rota_corporativo/co_06_avaliacao.rpy;co_06_avaliacao;7;15, 38, 40, 47, 79, 143, 144
+narracao;narracao;game/story/rota_corporativo/co_07_cafe.rpy;co_07_cafe;3;14, 21, 86
+narracao;narracao;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;14;15, 16, 17, 24, 28, 29, 37, 52, 59, 65, 66, 74, 75, 85
+narracao;narracao;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;11;14, 15, 29, 30, 39, 40, 41, 132, 139, 158, 175
+narracao;narracao;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;6;15, 16, 17, 51, 90, 96
+narracao;narracao;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;12;15, 27, 28, 31, 56, 86, 87, 111, 133, 142, 167, 189
+narracao;narracao;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;13;14, 17, 20, 22, 23, 25, 32, 33, 34, 35, 57, 63, 75
+narracao;narracao;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;7;15, 16, 79, 80, 121, 151, 164
+narracao;narracao;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura.negociar;6;174, 185, 193, 194, 213, 214
+narracao;narracao;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;15;14, 33, 38, 43, 55, 60, 61, 68, 97, 102, 124, 125, 126, 127, 137
+narracao;narracao;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;10;15, 89, 155, 158, 173, 175, 176, 177, 178, 189
+narracao;narracao;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;17;14, 15, 28, 76, 82, 83, 101, 103, 106, 122, 136, 137, 175, 189, 215, 219, 245
+narracao;narracao;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;17;15, 30, 80, 81, 89, 92, 94, 138, 139, 141, 205, 206, 215, 216, 224, 244, 278
+narracao;narracao;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;24;18, 19, 37, 49, 52, 97, 118, 128, 145, 146, 151, 157, 160, 162, 178, 187, 188, 196, 221, 244, 251, 278, 279, 287
+narracao;narracao;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;16;11, 12, 14, 25, 26, 43, 54, 67, 87, 102, 116, 145, 151, 161, 162, 170
+narracao;narracao;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;6;10, 11, 25, 35, 141, 142
+narracao;narracao;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;22;10, 11, 13, 15, 16, 18, 19, 20, 21, 23, 31, 36, 37, 38, 48, 55, 62, 64, 68, 71, 72, 84
+narracao;narracao;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;8;12, 13, 33, 37, 41, 74, 78, 104
+narracao;narracao;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;11;12, 22, 30, 35, 77, 113, 114, 126, 169, 170, 191
+narracao;narracao;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;19;13, 18, 19, 30, 31, 61, 62, 91, 92, 124, 135, 151, 152, 161, 167, 168, 177, 182, 191
+narracao;narracao;game/story/rota_startup/st_07_social.rpy;st_07_social;6;12, 24, 52, 97, 106, 107
+narracao;narracao;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;13;13, 14, 15, 16, 23, 28, 32, 40, 47, 48, 49, 58, 67
+narracao;narracao;game/story/rota_startup/st_09_historias.rpy;st_09_historias;10;13, 14, 31, 69, 108, 109, 152, 173, 182, 205
+narracao;narracao;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;9;13, 14, 26, 44, 110, 117, 127, 129, 135
+narracao;narracao;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;10;15, 30, 57, 60, 89, 93, 94, 172, 173, 194
+narracao;narracao;game/story/rota_startup/st_12_casa_sem3.rpy;st_12_casa_sem3;20;13, 14, 15, 16, 24, 25, 26, 29, 30, 32, 34, 35, 37, 44, 45, 47, 49, 63, 64, 77
+narracao;narracao;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;9;14, 15, 41, 55, 57, 61, 103, 145, 152
+narracao;narracao;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;5;194, 206, 235, 242, 276
+narracao;narracao;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;19;13, 14, 15, 34, 41, 43, 49, 58, 63, 76, 86, 93, 100, 112, 121, 133, 139, 140, 150
+narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;1;15
+narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;12;130, 131, 132, 133, 141, 151, 221, 224, 262, 263, 264, 276
+narracao;narracao;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;24;14, 15, 32, 81, 82, 83, 84, 105, 106, 107, 113, 122, 123, 124, 161, 169, 185, 230, 242, 281, 282, 283, 284, 292
+narracao;narracao;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;24;14, 15, 30, 75, 126, 168, 192, 194, 210, 211, 220, 221, 226, 232, 238, 242, 243, 252, 253, 256, 266, 267, 268, 276
+narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;28;15, 16, 69, 71, 80, 84, 86, 100, 104, 117, 121, 126, 148, 149, 156, 185, 220, 233, 236, 238, 274, 282, 297, 350, 351, 352, 353, 362
+npc_roommate;Character;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;1;62
+npc_roommate;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;14;22, 27, 31, 63, 67, 85, 93, 99, 108, 110, 116, 121, 144, 147
+npc_roommate;Character;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;3;26, 29, 32
+npc_roommate;Character;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;2;66, 70
+pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;2;77, 112
+pergunta_menu;interface;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;3;41, 100, 127
+pergunta_menu;interface;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;2;43, 55
+pergunta_menu;interface;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;6;32, 47, 81, 103, 117, 130
+pergunta_menu;interface;game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy;scene_7_avaliacao_requisitos;7;43, 63, 79, 88, 104, 111, 127
+pergunta_menu;interface;game/story/act2_levantamento/scene_8_cafe_informal.rpy;scene_8_cafe_informal;2;22, 64
+pergunta_menu;interface;game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy;scene_10_criacao_casos_uso;1;77
+pergunta_menu;interface;game/story/act3_especificacao/scene_11_almoco_equipe.rpy;scene_11_almoco_equipe;4;18, 39, 99, 152
+pergunta_menu;interface;game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy;scene_12_especificacao_requisitos;9;47, 64, 80, 97, 113, 130, 148, 165, 192
+pergunta_menu;interface;game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy;scene_14_discussao_arquitetura;4;70, 158, 179, 191
+pergunta_menu;interface;game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy;scene_15_aniversario_surpresa;3;21, 48, 108
+pergunta_menu;interface;game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy;scene_16_reuniao_gerenciamento;4;32, 53, 83, 134
+pergunta_menu;interface;game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy;scene_17_tarde_estudos_tecnicos;6;32, 42, 54, 58, 68, 108
+pergunta_menu;interface;game/story/act5_implementacao/scene_18_2_codificacao_final.rpy;scene_18_2_codificacao_final;2;30, 82
+pergunta_menu;interface;game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy;scene_18_codificacao_implementacao;2;36, 133
+pergunta_menu;interface;game/story/act5_implementacao/scene_19_testes_seguranca.rpy;scene_19_testes_seguranca;5;65, 137, 148, 159, 220
+pergunta_menu;interface;game/story/act5_implementacao/scene_20_deploy_final.rpy;scene_20_deploy_final;5;35, 48, 61, 116, 157
+pergunta_menu;interface;game/story/epilogue/scene_epilogo_conquistas_final.rpy;scene_epilogo_conquistas_final;1;88
+pergunta_menu;interface;game/story/intermissoes/corporativo/s06.rpy;im_corporativo_s6_ajudar_co_qualidade;1;231
+pergunta_menu;interface;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;1;110
+pergunta_menu;interface;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;3;63, 83, 95
+pergunta_menu;interface;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;1;61
+pergunta_menu;interface;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;3;44, 69, 125
+pergunta_menu;interface;game/story/rota_corporativo/co_05_entrevista.rpy;co_05_entrevista;7;35, 58, 76, 97, 120, 143, 179
+pergunta_menu;interface;game/story/rota_corporativo/co_06_avaliacao.rpy;co_06_avaliacao;5;50, 71, 82, 102, 121
+pergunta_menu;interface;game/story/rota_corporativo/co_07_cafe.rpy;co_07_cafe;2;29, 66
+pergunta_menu;interface;game/story/rota_corporativo/co_08_casa_sem2.rpy;co_08_casa_sem2;1;41
+pergunta_menu;interface;game/story/rota_corporativo/co_09_historias.rpy;co_09_historias;5;68, 83, 97, 112, 153
+pergunta_menu;interface;game/story/rota_corporativo/co_10_almoco.rpy;co_10_almoco;3;20, 40, 65
+pergunta_menu;interface;game/story/rota_corporativo/co_11_inspecao.rpy;co_11_inspecao;7;34, 49, 59, 74, 90, 105, 171
+pergunta_menu;interface;game/story/rota_corporativo/co_12_casa_sem3.rpy;co_12_casa_sem3;1;45
+pergunta_menu;interface;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura;5;36, 61, 91, 110, 128
+pergunta_menu;interface;game/story/rota_corporativo/co_13_arquitetura.rpy;co_13_arquitetura.negociar;2;169, 197
+pergunta_menu;interface;game/story/rota_corporativo/co_14_comemoracao.rpy;co_14_comemoracao;2;28, 81
+pergunta_menu;interface;game/story/rota_corporativo/co_15_gestao.rpy;co_15_gestao;5;64, 83, 102, 120, 133
+pergunta_menu;interface;game/story/rota_corporativo/co_16_codificacao.rpy;co_16_codificacao;5;35, 63, 142, 170, 192
+pergunta_menu;interface;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_testes_seguranca;5;44, 72, 101, 127, 148
+pergunta_menu;interface;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;3;80, 106, 131
+pergunta_menu;interface;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;4;44, 58, 69, 81
+pergunta_menu;interface;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;9;38, 51, 61, 82, 95, 106, 129, 143, 154
+pergunta_menu;interface;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;10;34, 46, 55, 65, 77, 86, 95, 107, 117, 145
+pergunta_menu;interface;game/story/rota_startup/st_07_social.rpy;st_07_social;2;27, 79
+pergunta_menu;interface;game/story/rota_startup/st_09_historias.rpy;st_09_historias;4;44, 75, 128, 189
+pergunta_menu;interface;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;3;29, 47, 82
+pergunta_menu;interface;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;4;33, 65, 97, 180
+pergunta_menu;interface;game/story/rota_startup/st_12_casa_sem3.rpy;st_12_casa_sem3;1;39
+pergunta_menu;interface;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;2;69, 109
+pergunta_menu;interface;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;2;173, 249
+pergunta_menu;interface;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;2;29, 79
+pergunta_menu;interface;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;3;103, 162, 233
+pergunta_menu;interface;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;5;43, 69, 130, 158, 176
+pergunta_menu;interface;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;7;41, 67, 95, 118, 138, 162, 204
+pergunta_menu;interface;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;3;32, 58, 170
+saude_npc_celia;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;6;187, 190, 194, 197, 200, 203
+saude_npc_celia;Character;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;8;40, 43, 45, 49, 52, 55, 57, 59
+saude_npc_ivo;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;3;51, 56, 62
+saude_npc_ivo;Character;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;8;8, 11, 15, 18, 20, 22, 24, 26
+saude_npc_recepcao;Character;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;2;111, 113
+saude_npc_recepcao;Character;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;5;79, 84, 88, 94, 108
+saude_npc_recepcao;Character;game/story/intermissoes/saude/s05.rpy;im_saude_s5_observar_ambulatorio;2;145, 166
+st_ceo;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_ceo;9;218, 219, 221, 223, 227, 229, 231, 232, 234
+st_ceo;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_ceo;7;94, 96, 97, 99, 100, 102, 103
+st_ceo;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_ceo;7;85, 87, 88, 89, 91, 93, 94
+st_ceo;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_ceo;10;48, 49, 51, 52, 56, 59, 60, 61, 65, 68
+st_ceo;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_ceo;6;144, 146, 150, 151, 153, 155
+st_ceo;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_ceo;6;222, 223, 229, 233, 237, 238
+st_ceo;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_ceo;5;248, 250, 251, 253, 254
+st_ceo;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_ajudar_st_ceo;10;198, 199, 201, 203, 211, 214, 217, 219, 220, 223
+st_ceo;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_ceo;7;231, 232, 234, 235, 236, 238, 239
+st_ceo;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_ajudar_st_ceo;11;172, 173, 181, 182, 188, 190, 193, 195, 198, 199, 202
+st_ceo;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_ceo;8;211, 212, 214, 217, 220, 221, 222, 223
+st_ceo;Character;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;4;15, 16, 17, 19
+st_ceo;Character;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;10;31, 32, 119, 120, 124, 150, 160, 164, 166, 179
+st_ceo;Character;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;2;108, 109
+st_ceo;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;3;156, 157, 166
+st_ceo;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;7;180, 188, 196, 210, 226, 228, 229
+st_ceo;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;4;19, 20, 75, 102
+st_ceo;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;6;145, 158, 172, 177, 189, 193
+st_ceo;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;9;162, 209, 225, 226, 229, 237, 241, 243, 245
+st_estudante;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;3;22, 51, 55
+st_estudante;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;2;218, 222
+st_estudante;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;3;268, 292, 295
+st_estudante;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_estudante;6;142, 145, 146, 147, 150, 151
+st_estudante;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_observar_bandejao;4;176, 180, 181, 182
+st_estudante;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_estudante;6;103, 104, 107, 108, 109, 111
+st_estudante;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;4;127, 134, 141, 142
+st_estudante;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_estudante;4;137, 138, 140, 143
+st_estudante;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_observar_bandejao;2;155, 167
+st_estudante;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_estudante;5;167, 168, 170, 172, 173
+st_estudante;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_observar_bandejao;3;184, 193, 196
+st_estudante;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_estudante;5;122, 124, 128, 130, 136
+st_estudante;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_observar_cafe;3;150, 151, 169
+st_estudante;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_estudante;7;135, 136, 137, 139, 140, 143, 144
+st_estudante;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_observar_bandejao;5;153, 161, 162, 164, 167
+st_estudante;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_estudante;6;98, 99, 101, 102, 103, 105
+st_estudante;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_observar_bandejao;2;116, 125
+st_estudante;Character;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;23;23, 25, 43, 47, 53, 57, 63, 68, 69, 70, 73, 79, 86, 97, 108, 116, 122, 123, 139, 159, 167, 175, 176
+st_estudante;Character;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;1;164
+st_estudante;Character;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;2;27, 29
+st_estudante;Character;game/story/rota_startup/st_09_historias.rpy;st_09_historias;2;119, 178
+st_estudante;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;1;136
+st_estudante;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;4;68, 77, 79, 81
+st_estudante;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;2;130, 172
+st_estudante;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;10;163, 178, 252, 253, 254, 255, 262, 268, 270, 272
+st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_abertura_1;6;15, 17, 18, 19, 21, 22
+st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mentora;8;158, 161, 163, 165, 167, 169, 173, 174
+st_mentora;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_estudar_sala_vidro;2;186, 187
+st_mentora;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_mentora;6;124, 127, 128, 129, 131, 133
+st_mentora;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mentora;7;38, 40, 41, 43, 44, 46, 47
+st_mentora;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mentora;8;78, 79, 83, 84, 86, 87, 89, 90
+st_mentora;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_mentora;7;112, 114, 115, 116, 118, 120, 121
+st_mentora;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_mentora;5;187, 189, 190, 192, 193
+st_mentora;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_mentora;7;113, 114, 117, 118, 120, 121, 123
+st_mentora;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_mentora;11;67, 68, 72, 73, 76, 77, 80, 81, 83, 84, 86
+st_mentora;Character;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;22;31, 34, 35, 36, 44, 57, 70, 82, 90, 110, 113, 114, 115, 117, 125, 126, 132, 136, 139, 140, 163, 164
+st_mentora;Character;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;20;31, 36, 37, 38, 44, 45, 49, 50, 80, 83, 86, 87, 108, 110, 111, 112, 114, 122, 128, 137
+st_mentora;Character;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;2;47, 49
+st_mentora;Character;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;14;24, 25, 27, 30, 38, 49, 50, 61, 66, 67, 72, 86, 96, 99
+st_mentora;Character;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;16;16, 24, 26, 49, 59, 76, 88, 93, 99, 104, 110, 141, 152, 162, 171, 187
+st_mentora;Character;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;9;17, 20, 53, 100, 105, 115, 159, 183, 185
+st_mentora;Character;game/story/rota_startup/st_09_historias.rpy;st_09_historias;28;18, 19, 20, 25, 30, 33, 36, 41, 48, 52, 57, 61, 66, 80, 89, 99, 113, 124, 132, 136, 141, 150, 162, 167, 168, 171, 172, 197
+st_mentora;Character;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;7;18, 75, 76, 78, 85, 86, 95
+st_mentora;Character;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;17;19, 20, 50, 62, 69, 114, 122, 142, 143, 144, 145, 146, 148, 162, 163, 165, 166
+st_mentora;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;2;27, 167
+st_mentora;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;4;182, 190, 224, 266
+st_mentora;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;3;26, 48, 92
+st_mentora;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;7;22, 32, 33, 35, 37, 38, 47
+st_mentora;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;16;63, 64, 70, 72, 84, 98, 100, 107, 116, 127, 205, 229, 230, 238, 239, 243
+st_mentora;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;15;23, 25, 26, 49, 50, 55, 62, 177, 208, 289, 291, 293, 295, 304, 334
+st_mobile;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;4;48, 51, 53, 54
+st_mobile;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;2;276, 277
+st_mobile;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_ajudar_st_mobile;12;107, 112, 113, 114, 116, 117, 119, 122, 125, 126, 127, 129
+st_mobile;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_mobile;8;88, 89, 91, 92, 94, 96, 97, 98
+st_mobile;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_ajudar_st_techlead;1;40
+st_mobile;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_mobile;7;76, 78, 79, 80, 82, 83, 85
+st_mobile;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_mobile;7;20, 22, 23, 25, 26, 27, 29
+st_mobile;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_mobile;6;24, 26, 27, 29, 30, 33
+st_mobile;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_ajudar_st_mobile;8;61, 62, 66, 67, 72, 73, 76, 78
+st_mobile;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_mobile;6;87, 89, 93, 96, 98, 99
+st_mobile;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_mobile;7;21, 22, 26, 31, 32, 35, 36
+st_mobile;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_mobile;5;46, 47, 49, 51, 53
+st_mobile;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_ajudar_st_mobile;12;47, 48, 51, 53, 56, 59, 62, 64, 65, 67, 68, 71
+st_mobile;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_mobile;7;79, 80, 82, 84, 85, 87, 88
+st_mobile;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_estudar_sala_vidro;2;99, 100
+st_mobile;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_mobile;6;25, 26, 29, 31, 33, 34
+st_mobile;Character;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;11;58, 61, 62, 83, 88, 89, 129, 130, 144, 146, 160
+st_mobile;Character;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;6;28, 46, 66, 67, 68, 125
+st_mobile;Character;game/story/rota_startup/st_07_social.rpy;st_07_social;16;16, 32, 33, 35, 45, 50, 55, 59, 62, 66, 67, 73, 76, 89, 93, 98
+st_mobile;Character;game/story/rota_startup/st_09_historias.rpy;st_09_historias;16;24, 32, 37, 72, 79, 84, 90, 94, 100, 104, 145, 155, 165, 186, 192, 194
+st_mobile;Character;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;6;21, 38, 41, 54, 55, 61
+st_mobile;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;13;23, 59, 60, 64, 74, 89, 99, 114, 131, 137, 163, 164, 165
+st_mobile;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;5;178, 198, 208, 260, 261
+st_mobile;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;2;25, 33
+st_mobile;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;4;99, 112, 113, 134
+st_mobile;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;27;21, 23, 25, 33, 49, 60, 61, 88, 89, 90, 98, 100, 119, 120, 135, 136, 149, 150, 163, 172, 173, 181, 187, 191, 197, 198, 258
+st_mobile;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;11;27, 38, 54, 65, 66, 83, 124, 191, 192, 318, 335
+st_npc_italo;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;5;199, 203, 206, 227, 233
+st_npc_italo;Character;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;8;7, 10, 13, 16, 19, 22, 25, 27
+st_npc_joana;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;3;25, 27, 48
+st_npc_joana;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;1;108
+st_npc_joana;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;8;140, 143, 146, 151, 153, 163, 165, 172
+st_npc_joana;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;1;288
+st_npc_joana;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_estudante;1;127
+st_npc_joana;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_observar_cafe;2;156, 158
+st_npc_rayane;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;4;31, 37, 40, 54
+st_npc_rayane;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;4;91, 95, 99, 120
+st_npc_rayane;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;5;195, 214, 220, 224, 236
+st_npc_rayane;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;5;257, 260, 267, 284, 298
+st_npc_rayane;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_observar_bandejao;1;163
+st_npc_rayane;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_observar_bandejao;4;187, 191, 195, 199
+st_npc_rayane;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_estudante;1;134
+st_npc_rayane;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_observar_cafe;2;164, 166
+st_qualidade;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;2;59, 60
+st_qualidade;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;11;32, 33, 34, 35, 38, 43, 44, 45, 49, 58, 60
+st_qualidade;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;9;79, 80, 96, 101, 102, 110, 116, 117, 121
+st_qualidade;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;7;156, 158, 167, 168, 169, 170, 174
+st_qualidade;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;6;200, 209, 211, 215, 229, 230
+st_qualidade;Character;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;7;258, 262, 264, 270, 282, 290, 293
+st_qualidade;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_qualidade;7;198, 199, 201, 202, 203, 207, 208
+st_qualidade;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_qualidade;6;195, 196, 199, 200, 201, 203
+st_qualidade;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_observar_bandejao;5;159, 160, 162, 177, 185
+st_qualidade;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_qualidade;7;153, 155, 156, 157, 159, 160, 162
+st_qualidade;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_observar_bandejao;2;120, 140
+st_qualidade;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_qualidade;5;184, 186, 188, 189, 191
+st_qualidade;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_observar_bandejao;2;172, 173
+st_qualidade;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_qualidade;6;212, 214, 215, 218, 220, 222
+st_qualidade;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_qualidade;6;202, 205, 206, 207, 209, 210
+st_qualidade;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_qualidade;7;177, 178, 180, 181, 183, 185, 186
+st_qualidade;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_qualidade;7;150, 151, 153, 155, 157, 159, 160
+st_qualidade;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_observar_bandejao;4;115, 137, 139, 140
+st_qualidade;Character;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;6;71, 74, 98, 99, 100, 101
+st_qualidade;Character;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;5;74, 75, 101, 102, 131
+st_qualidade;Character;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;9;17, 18, 19, 31, 36, 55, 56, 91, 92
+st_qualidade;Character;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;22;24, 25, 26, 39, 44, 48, 58, 70, 75, 79, 84, 88, 110, 120, 139, 140, 142, 150, 153, 174, 176, 184
+st_qualidade;Character;game/story/rota_startup/st_07_social.rpy;st_07_social;16;20, 36, 41, 42, 44, 51, 54, 60, 63, 68, 72, 74, 75, 84, 94, 99
+st_qualidade;Character;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;7;74, 79, 90, 91, 98, 122, 125
+st_qualidade;Character;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;21;25, 26, 27, 37, 41, 46, 55, 73, 78, 82, 87, 101, 105, 110, 119, 135, 137, 147, 177, 183, 186
+st_qualidade;Character;game/story/rota_startup/st_12_casa_sem3.rpy;st_12_casa_sem3;2;57, 58
+st_qualidade;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;5;42, 44, 64, 65, 99
+st_qualidade;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;1;46
+st_qualidade;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;9;122, 167, 168, 192, 200, 201, 202, 204, 209
+st_qualidade;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;9;228, 229, 232, 234, 236, 249, 250, 252, 255
+st_qualidade;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;28;21, 24, 26, 28, 31, 32, 33, 34, 36, 37, 46, 47, 52, 53, 63, 64, 71, 135, 143, 154, 155, 198, 199, 201, 209, 212, 235, 244
+st_qualidade;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;6;78, 115, 129, 198, 199, 325
+st_techlead;Character;game/story/intermissoes/presenca_elenco.rpy;presenca_elenco_conversa;2;56, 57
+st_techlead;Character;game/story/intermissoes/startup/s01.rpy;im_startup_s1_conversar_st_techlead;6;140, 141, 143, 146, 147, 148
+st_techlead;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_ajudar_st_techlead;14;19, 22, 23, 24, 26, 27, 30, 31, 35, 37, 44, 45, 47, 48
+st_techlead;Character;game/story/intermissoes/startup/s02.rpy;im_startup_s2_conversar_st_techlead;6;56, 60, 62, 63, 65, 67
+st_techlead;Character;game/story/intermissoes/startup/s03.rpy;im_startup_s3_conversar_st_techlead;7;57, 59, 60, 62, 63, 64, 66
+st_techlead;Character;game/story/intermissoes/startup/s04.rpy;im_startup_s4_conversar_st_techlead;5;117, 118, 120, 122, 124
+st_techlead;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_ajudar_st_techlead;8;21, 22, 25, 29, 30, 32, 35, 36
+st_techlead;Character;game/story/intermissoes/startup/s05.rpy;im_startup_s5_conversar_st_techlead;5;46, 47, 49, 50, 52
+st_techlead;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_ajudar_st_techlead;9;62, 63, 66, 68, 70, 74, 75, 77, 79
+st_techlead;Character;game/story/intermissoes/startup/s06.rpy;im_startup_s6_conversar_st_techlead;4;89, 92, 93, 95
+st_techlead;Character;game/story/intermissoes/startup/s07.rpy;im_startup_s7_conversar_st_techlead;9;22, 23, 25, 26, 27, 30, 31, 32, 34
+st_techlead;Character;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_techlead;8;44, 45, 46, 49, 50, 51, 53, 55
+st_techlead;Character;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;5;45, 48, 49, 152, 153
+st_techlead;Character;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;5;58, 59, 60, 93, 94
+st_techlead;Character;game/story/rota_startup/st_08_casa_sem2.rpy;st_08_casa_sem2;3;38, 39, 41
+st_techlead;Character;game/story/rota_startup/st_10_almoco.rpy;st_10_almoco;10;37, 39, 40, 43, 50, 51, 59, 123, 126, 128
+st_techlead;Character;game/story/rota_startup/st_11_inspecao.rpy;st_11_inspecao;1;127
+st_techlead;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_arquitetura;30;19, 37, 38, 39, 40, 42, 53, 58, 62, 63, 65, 75, 78, 83, 88, 92, 96, 98, 105, 106, 117, 121, 122, 125, 130, 134, 135, 136, 138, 139
+st_techlead;Character;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao;3;253, 254, 255
+st_techlead;Character;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;6;66, 85, 116, 117, 118, 120
+st_techlead;Character;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;1;183
+st_techlead;Character;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;22;24, 40, 48, 54, 55, 65, 66, 73, 74, 127, 138, 143, 144, 154, 155, 166, 209, 210, 215, 217, 260, 262
+st_techlead;Character;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;27;58, 59, 77, 78, 83, 86, 88, 90, 91, 92, 99, 104, 105, 110, 111, 115, 122, 142, 148, 149, 159, 166, 179, 219, 222, 254, 255
+st_techlead;Character;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;12;28, 37, 43, 44, 79, 82, 114, 125, 130, 184, 311, 336

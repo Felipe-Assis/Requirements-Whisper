@@ -1,122 +1,149 @@
-# 14. Conhecer antes de levar
+# Conhecer antes de levar
 
-**Roteiro proposto, não implementado nem jogável.** Bento cuida de animais e participa da ONG fictícia Pátio Animal. Seu plantão ocupa o Centro Comunitário Pontes em horário distinto do Janela Aberta. A nova localização proposta é ao pé do morro, perto das casas e da circulação da comunidade, com acesso pela rua/rampa a detalhar; não na área industrial isolada do Caju. A sala é ponto de conversa, não abrigo com animais expostos.
+**História opcional implementada nas três rotas.** Identificador: `animais`.
 
-## Entrada e agenda
+Bento revê a apresentação de Jujuba para convidar ao conhecimento responsável. Pingo é o cão caramelo já acolhido por Bento, não um prêmio de adoção.
 
-Convite a partir da semana 4, quando Bento está no plantão. Primeira visita: 45 minutos e −1 energia; retorno: 15 minutos, energia neutra. O acesso deve existir nas três rotas, sem depender da missão de Aline. Exibir a viagem separada conforme origem e POI revisado; mesmo bairro mantém 10 minutos, outro bairro depende da tabela válida após realocação. Não herdar o destino Caju nem confirmar viagem de custo indefinido. Sem tempo/energia, guardar o convite para outra presença real de Bento.
+## Percurso e calendário
 
-Pingo, vira-lata caramelo de Bento, **já foi acolhido por ele**. É companhia opcional, nunca o animal da página nem recompensa. O gato preto do jardim de Joice pertence a outra cena e não aparece aqui.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Revisar a apresentação de Jujuba | 4–7 | `pontes` | 45 min | -1 |
+| `retorno` · Ouvir a pergunta que chegou | 5–8 | `pontes` | 15 min | +0 |
+| `continuidade` · Passeio acompanhado com Pingo | 6–8 | `pontes` | 20 min | -1 |
 
-## Cena 1 — o focinho na fotografia
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-*Bento encosta três folhetos na mesa e endireita a tigela de água ao lado de sua cadeira. Pingo está deitado perto dele, fora da passagem. Um rangido de cadeira faz uma orelha levantar; a outra continua dormindo.*
+## Acontecimentos, escolhas e desfecho
 
-**Bento:** Ele trabalha meio período. Uma orelha por vez.
+Escolher formato e legenda sobre bola ou rotina; observar descanso, oferecer água ou pedir foto autorizada de Pingo. Na continuidade, caminhar, fazer trajeto curto ou sentar no banco.
 
-**Você:** É ele na foto?
+Conclui após apresentação e devolutiva (`apresentacao_e_devolutiva`). O passeio é acompanhado, respeita o ritmo de Pingo e pode terminar em anotação no caderno.
 
-**Bento:** Não, esse aqui já mora comigo e acha que o sofá também. Na foto é a Jujuba, que está com uma pessoa da nossa equipe enquanto procuramos um próximo lar.
+## Elenco, encenação e recursos
 
-*Na tela, uma cadela de pelo claro aparece com o focinho perto demais da câmera. O texto começa com cinco avisos seguidos.*
+**Pessoas e animais:** Bento; Jujuba no conteúdo da apresentação; Pingo em cena.
 
-**Você:** A foto parece que vai lamber a tela. O texto parece que vai me dar bronca.
+**Salas:** favor_pontes_sala; favor_pontes_entrada. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-**Bento:** Eu fui acrescentando tudo que achei importante. No fim, a Jujuba desapareceu atrás das minhas preocupações.
+**CGs chamadas nesta história:** `favor_animais`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-*Ele apoia os cotovelos na mesa, olhando de novo.*
+**Direção sonora:** patio_animal / pontes; passeio. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-**Bento:** Você me ajuda a montar uma apresentação? Uns quarenta e cinco minutos. Queria que desse vontade de conhecer e também de perguntar.
+### Objetos e documentos
 
-**Convite:**
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `bento_caderno_campo` | Caderno de campo do Pátio Animal | presente ou produção própria; só entra ao receber |
 
-- **Aceitar:** “Vamos começar pelo que ela faz num dia comum.” **Bento:** “Ótimo. A parte do focinho já está bem documentada.”
-- **Adiar:** “Hoje não tenho esse tempo.” **Bento:** “Guardo as notas. Quando você voltar, conferimos o que continua atual.” Registrar adiado; não congelar condições do animal.
-- **Recusar:** “Não consigo pegar a página.” **Bento:** “Tudo bem. Obrigado por olhar com cuidado.” Encerrar sem perda de amizade nem competência.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-## Cena 2 — Jujuba fora da pose
+## Fontes do roteiro
 
-*Três elementos podem ser abertos livremente: foto autorizada, notas revisadas pela equipe e cartão de contato. Voltar à conversa sempre fica disponível.*
+- [game/story/favores/14_animais.rpy](../../../game/story/favores/14_animais.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-**Foto:** Jujuba junto de uma porta, olhando uma bola, além do retrato de focinho. **Bento:** “Aqui dá para ver mais dela. A bola não veio junto com a pose; ela estava esperando alguém pegar.”
+<!-- story-docs:begin game/story/favores/14_animais.rpy -->
 
-**Notas da equipe:** gosta de buscar a bola em alguns momentos; demora a se aproximar de pessoas novas; convivência com outros animais ainda precisa ser conversada e avaliada pela equipe. São observações de Jujuba nesse contexto, não garantias sobre qualquer casa.
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-**Você:** Na primeira foto ela parece conhecer todo mundo.
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Bento:** Ela conhece quem estava segurando a câmera. Tem uma diferença grande aí.
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 47 | Jujuba espera a bola com uma pessoa conhecida | `favor_escolher("animais", "legenda", "bola")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 49 | Um momento no acolhimento; conheça também sua rotina | `favor_escolher("animais", "legenda", "rotina")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 57 | Deixar Pingo descansar | `favor_escolher("animais", "pingo", "descanso")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 60 | Perguntar se a tigela deve ficar mais perto | `favor_escolher("animais", "pingo", "agua")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 63 | Pedir uma foto, sem chamar ou mover Pingo | `favor_escolher("animais", "pingo", "foto_autorizada")`; `favor_escolher("animais", "pingo", "descanso")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 66 | Guardar a foto consentida enquanto ele continua deitado | `favor_escolher("animais", "pingo", "foto_autorizada")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 68 | Desistir da foto e só observar | `favor_escolher("animais", "pingo", "descanso")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 95 | Caminhar junto, deixando Bento segurar a guia | `favor_escolher("animais", "passeio", "caminhar")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 98 | Observar um pequeno trecho e voltar mais cedo | `favor_escolher("animais", "passeio", "curto")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 101 | Preferir conversar no banco | `favor_escolher("animais", "passeio", "banco")` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 114 | Anotar o pequeno percurso no caderno recebido | `favor_escolher("animais", "anotacao_passeio", True)` |
+| `favor_historia_animais_cena` · `elif etapa == "continuidade"; if favor_historia_valor("animais", "passeio") != "banco"; if favor_historia_valor("animais", "presente_bento_caderno_campo")` · linha 116 | Guardar só a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 
-**Cartão “Como conhecer”:** conversar com Bento no plantão, depois combinar com a equipe um encontro acompanhado. Não exibir endereço de acolhimento, contatos privados ou informações de interessados.
+</details>
 
-**Bento:** Algumas pessoas chegam querendo escolher no minuto. Outras acham que precisam saber tudo antes de perguntar. Eu queria um meio do caminho.
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-*Pingo suspira e estica uma pata. Bento recua a cadeira alguns centímetros, interrompendo a frase para deixar espaço. Só então continua.*
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Bento:** Tem coisa que aparece quando a gente fica um pouco, né?
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 38 | `rotina` | Começar por um pouco do dia de Jujuba | Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois. |
+| 38 | `encontro` | Começar pelo convite a um encontro acompanhado | Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais. |
+| 51 | `aprovado` | Conferir os três blocos com Bento | Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele. |
 
-## Cena 3 — apresentar sem apertar o passo
+</details>
 
-**Artefato operável:** página local com abertura, duas informações observadas, pergunta ainda aberta e ação de contato. Selecionar cartão e posição ou arrastar; “Ver como visitante”, “Voltar”, “Desfazer” e “Revisar com Bento”. Teclado e fonte maior mantêm estado, legenda e ação legíveis. Não há envio externo, doação, cobrança ou adoção executada pela tela.
 
-**Escolha persistente:**
+<details>
+<summary>Condições que abrem variantes</summary>
 
-- **Começar pela rotina.** Foto junto da bola, título “Um pouco do dia da Jujuba”; observações antes do convite. A aproximação gradual e a dúvida sobre outros animais permanecem visíveis. **Bento:** “Gosto. Ela está fazendo alguma coisa, não esperando alguém decidir a vida inteira pela foto.” **Você:** “E o focinho?” **Bento:** “Segunda foto. Não vamos demitir o focinho.”
-- **Começar pelo encontro acompanhado.** Retrato autorizado com título “Venha conversar sobre conhecer a Jujuba”; logo abaixo, informações e perguntas para a equipe. **Bento:** “Aqui a pessoa sabe que pode chegar com dúvida.” **Você:** “E não precisa prometer que vai levar.” **Bento:** “Isso. A primeira conversa já é uma coisa inteira.”
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Escolha de legenda:** “Jujuba espera a bola com uma pessoa conhecida” ou “Um momento da Jujuba no acolhimento; conheça também sua rotina”. Ambas descrevem o contexto sem anunciar comportamento garantido. A ação fica “Combinar uma conversa com a equipe”.
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 16 | `favor_historia_animais_cena` | `if etapa in ("preparar", "retorno")` |
+| 18 | `favor_historia_animais_cena` | `elif etapa == "continuidade"` |
+| 20 | `favor_historia_animais_cena` | `if etapa == "preparar"` |
+| 30 | `favor_historia_animais_cena` | `if not _return` |
+| 39 | `favor_historia_animais_cena` | `if _return is False` |
+| 42 | `favor_historia_animais_cena` | `if _return == "rotina"` |
+| 44 | `favor_historia_animais_cena` | `else` |
+| 52 | `favor_historia_animais_cena` | `if _return is False` |
+| 71 | `favor_historia_animais_cena` | `elif etapa == "retorno"` |
+| 72 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "formato") == "rotina"` |
+| 74 | `favor_historia_animais_cena` | `else` |
+| 79 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "pingo") == "foto_autorizada"` |
+| 81 | `favor_historia_animais_cena` | `else` |
+| 91 | `favor_historia_animais_cena` | `elif etapa == "continuidade"` |
+| 106 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
+| 108 | `favor_historia_animais_cena` | `else` |
+| 110 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "passeio") != "banco"` |
+| 112 | `favor_historia_animais_cena` | `if favor_historia_valor("animais", "presente_bento_caderno_campo")` |
 
-*Na prévia, o jogador precisa conseguir localizar a informação de aproximação e a pergunta sobre convivência. Se a ordem escolhida as empurra para baixo, Bento pede para aproximar os blocos; o jogador aplica e revê. Não há resposta escondida ou nota.*
+</details>
 
-**Bento:** Agora eu reconheço a cadela e reconheço a conversa que vamos ter.
 
-*A aprovação guarda página e cartaz revisados. Sair antes deixa rascunho. Bento não anuncia interessados, adoções ou resultados que ainda não aconteceram.*
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-## Cena 4 — um intervalo do tamanho de Pingo
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-*Com a página concluída, Bento começa a guardar os folhetos. Pingo ergue a cabeça, olha a porta e deita novamente.*
+| Linha | Recurso ou chamada |
+|---|---|
+| 17 | `show favor_animal pingo_deitado at favor_chao(480, 700, 0.20)` |
+| 19 | `show favor_animal pingo_sentado at favor_chao(790, 688, 0.12)` |
+| 34 | `$ cg_mostrar("favor_animais")` |
+| 107 | `show favor_animal pingo_guia at favor_chao(790, 688, 0.15)` |
+| 109 | `show favor_animal pingo_deitado at favor_chao(790, 688, 0.13)` |
 
-**Bento:** Achou que era passeio. Ainda faltam três papéis, chefe.
+</details>
 
-**Escolha independente, incluída nos 45 minutos:**
 
-- **Deixar Pingo descansar.** Você recolhe o papel mais distante e evita passar junto dele. **Bento**, baixo: “Ele agradece com esse silêncio enorme.” Registrar pausa, sem foto.
-- **Perguntar sobre a água.** **Você:** “Quer que eu aproxime a tigela?” **Bento:** “Pode deixar onde está. Ele conhece o caminho.” Você mantém o espaço livre. Registrar cuidado com a passagem, sem inventar tratamento ou contato físico.
-- **Perguntar se pode fotografar.** **Bento:** “Daqui, sem chamar. Se ele levantar, deixa para outro dia.” Se Pingo continua deitado, oferecer **guardar a foto consentida** ou **desistir e observar**. Se estiver inquieto na variante de encenação, Bento prefere outro momento; guardar somente a lembrança da pausa. Não mover o animal para compor imagem.
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-## Cena 5 — uma pergunta melhor
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-*No retorno, o cartaz conserva a abertura e a legenda escolhidas. Pingo pode não estar presente; sua ausência não bloqueia a conversa. Bento está dobrando um folheto que insiste em abrir.*
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 7 | `favor_historia_animais` | `call favor_historia_animais_cena(etapa) from _favor_historia_animais_cena` |
+| 29 | `favor_historia_animais_cena` | `call favor_historia_convite("animais")` |
+| 33 | `favor_historia_animais_cena` | `call screen favor_folha(_("Jujuba fora da pose"), [(_("Uma observação"), _("Gosta de buscar a bola em alguns momentos com pessoas conhecidas.")), (_("Aproximação"), _("Demora a se aproximar de pessoas novas. A foto foi feita por alguém que ela já conhece.")), (_("Pergunta aberta"), _("Convivência com outros animais ainda precisa ser conversada e avaliada pela equipe.")), (_("Como conhecer"), _("Conversar com Bento no plantão e combinar um encontro acompanhado. Endereço de acolhimento e dados de interessados não aparecem."))], origem=_("Notas revisadas pela equipe · não são garantia para qualquer casa"), imagem=favor_historia_asset("jujuba_fotos", "artefatos"))` |
+| 38 | `favor_historia_animais_cena` | `call screen favor_folha(_("Apresentar sem apertar o passo"), [(_("Informações que permanecem visíveis"), _("Aproximação gradual; convivência ainda a conversar; primeiro encontro acompanhado."))], [("rotina", _("Começar por um pouco do dia de Jujuba"), _("Foto junto da bola → observações → pergunta aberta → combinar conversa com a equipe. O retrato de focinho fica depois.")), ("encontro", _("Começar pelo convite a um encontro acompanhado"), _("Venha conversar sobre conhecer Jujuba → rotina → aproximação gradual → pergunta sobre outros animais."))], origem=_("Página local · sem envio, cobrança ou adoção"), imagem=favor_historia_asset("bento_folhetos", "artefatos"))` |
+| 51 | `favor_historia_animais_cena` | `call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os três blocos com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))` |
+| 89 | `favor_historia_animais_cena` | `call favor_historia_presente("animais", "bento_caderno_campo", _("Bento oferece um caderno de campo com orientações de primeiro contato e folhas em branco. Não contém dados privados nem fotos recusadas."))` |
+| 90 | `favor_historia_animais_cena` | `call favor_historia_acesso("animais", _("Ele pode combinar um passeio de vinte minutos com Pingo. Bento segura a guia; o cão precisa querer sair. É independente de conhecer Jujuba."))` |
 
-Se **rotina**: **Bento:** “Uma pessoa perguntou como a Jujuba costuma começar uma brincadeira. Deu para conversar sobre o tempo dela antes de falar em visita.”
+</details>
 
-Se **encontro**: **Bento:** “Uma pessoa veio perguntar como funciona conhecer a Jujuba. Ainda está pensando no horário. Ficou combinado conversar de novo, não uma chegada surpresa.”
-
-**Você:** A pergunta sobre outros animais continua?
-
-**Bento:** Continua. Estamos conversando sobre isso na equipe. Não vou preencher o espaço só para o cartaz parecer pronto.
-
-Se **foto guardada de Pingo**: “Aquela foto ficou a cara da nossa despedida. Ele dormiu até eu acabar os folhetos.” Se **sem foto**: “Pingo dormiu enquanto eu guardava tudo. A pausa venceu.”
-
-**Você:** E hoje?
-
-**Bento:** Hoje quem precisava aprender a sentar um pouco era eu.
-
-*Ele deixa os folhetos e puxa uma cadeira. O jogador pode registrar a pergunta respondida e manter a dúvida aberta. Sem visita, mensagem equivalente registra somente o relato, sem inventar encontro com Jujuba, adoção ou nova foto.*
-
-## Memória, rotas e arte
-
-Guardar formato, legenda, aprovação, pergunta aberta, escolha sobre Pingo, consentimento e existência da foto, retorno. Notebook: “Apresentação revisada com Bento”; depois, pergunta realmente relatada. Uma conversa não vira adoção. Não dar animal como item nem bônus por se aproximar. Reabrir página/foto não cobra tempo ou concede recompensa.
-
-Falas opcionais somente após vivência correspondente: Saúde, “Já precisei ouvir antes de supor o que uma pessoa precisava”; Startup, “Já percebi que uma imagem bonita não conta o uso inteiro”; Corporativo, “Já tive que deixar uma pergunta aberta até alguém responsável responder”. Alternativa comum: “A foto do focinho me fez achar que eu já conhecia a Jujuba”. **Bento:** “É um começo bom. Só um começo.” Nada revela equipe ou resultado futuro.
-
-**Símbolo exclusivo:** tigela baixa com borda elíptica e pequena onda de água, ameixa `#713F67` sobre pêssego `#FFE1CE`, contorno escuro; sem coração de adoção. Rótulo alternativo: “Tigela — Conhecer antes de levar”. Arte: sala com cartaz e circulação, duas fotos autorizadas fictícias de Jujuba, Pingo caramelo deitado; Bento atento, concentrado e relaxado. Estados são texto, não só cor; foto de Pingo nunca substitui a de Jujuba na página.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** A apresentação aprovada e a devolutiva de Bento encerram o favor mesmo com dúvidas abertas sobre Jujuba. O cartaz conserva rotina/encontro e legenda escolhidos; no retorno, a pergunta respondida ganha uma nota, enquanto a questão ainda desconhecida permanece escrita. Não surge anúncio de adoção por concluir a tarefa.
-
-Bento oferece um **caderno de campo do Pátio Animal**, exemplar físico com orientações sobre o primeiro contato e folhas livres para observações. “Tem espaço em branco de propósito. Eu também não sei tudo antes de chegar.” Aceito, pertence ao protagonista e pode ser consultado ou deixado no quarto. Não contém dados privados, receitas de tratamento ou fotos cuja cópia foi recusada.
-
-Com `bento_apresentacao_revisada` e devolutiva recebida, a semana seguinte, até a 8, oferece um **passeio acompanhado com Pingo**, se Bento confirmar e o cão estiver disposto. Dura 20 minutos, −1 energia, mais deslocamento até o centro; o pequeno percurso começa na rua de acesso e está incluído na atividade. Bento segura a guia. Escolher observar, caminhar junto ou voltar mais cedo não transforma o cão em item ou prêmio. Se Pingo preferir descansar, combinar outra ocasião ou conversar no banco mantém a escolha válida.
-
-Depois de `pingo_passeio_realizado`, Bento comenta numa visita posterior: “Ele parou naquele mesmo canto. Acho que o passeio dele tem capítulos”. Só acrescentar uma anotação ao caderno se ele foi recebido e o jogador escolher escrever. Sem passeio, retomar a pausa de fato vivida; favor recusado não produz presente, passeio ou crédito. Pingo continua vivendo com Bento, e conhecer Jujuba depende de outro acordo com a equipe. A campanha não exige nenhuma dessas atividades.
+<!-- story-docs:end -->

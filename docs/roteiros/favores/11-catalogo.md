@@ -1,116 +1,131 @@
-# 11. O catálogo que ficou grande demais
+# O catálogo que ficou grande demais
 
-**Roteiro proposto, não implementado nem jogável.** Sérgio é um novo personagem. O balcão da loja de presentes e reparos ocupa a Galeria Estação, no Centro; compartilha o cenário de circulação com Nara, sem exigir conhecê-la.
+**História opcional implementada nas três rotas.** Identificador: `catalogo`.
 
-## Entrada e agenda
+Sérgio precisa de uma apresentação menor que consiga manter depois. O catálogo não pode esconder riscos nem continuar exibindo produto desatualizado como disponível.
 
-Convite público a partir da semana 3, em presença real de Sérgio. Reservar 45 minutos e −1 energia; retorno de 15 minutos, energia neutra, em outra janela livre. Somar o trajeto antes da confirmação: campus → Centro, atualmente 30 minutos, dá 75 no primeiro encontro; mesmo bairro, 10; circular dentro da galeria não cobra outra viagem. Sem saldo de tempo ou energia, oferecer guardar o convite. Não ocupar noite indisponível nem encadear automaticamente o favor de Nara.
+## Percurso e calendário
 
-## Cena 1 — uma luminária muito requisitada
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Revisar o catálogo com Sérgio | 3–7 | `galeria` | 45 min | -1 |
+| `retorno` · Conferir a atualização de Sérgio | 4–8 | `galeria` | 15 min | +0 |
+| `continuidade` · Usar a bancada acompanhada | 5–8 | `galeria` | 30 min | -1 |
 
-*O telefone toca. Sérgio tenta pegá-lo com uma mão e segurar uma luminária com a outra. A haste vai cedendo devagar. Você aponta; ele apoia a base antes de atender.*
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-**Sérgio:** A verde? Está reservada. Isso. A foto é dela mesmo. Não, não tenho uma igualzinha escondida.
+## Acontecimentos, escolhas e desfecho
 
-*Ele desliga e olha para a luminária, ofendido em nome dela.*
+Escolher formato e manutenção por lista ou cartão; confirmar revisão e tratar risco visível ou detalhe pendente; no retorno, conferir a atualização feita por Sérgio. A bancada permite comparar peças ou anotar.
 
-**Sérgio:** “Igualzinha.” Ela passou vinte anos numa sala, ganhou um fio novo e agora querem irmã gêmea.
+Conclui só após revisão e primeira atualização (`revisao_e_primeira_atualizacao`). A folha anotada é documento; o acesso à bancada requer visita acompanhada.
 
-**Você:** A página diz que tem.
+## Elenco, encenação e recursos
 
-**Sérgio:** A página diz muita coisa. Eu fui acrescentando. Ela era pequena quando chegou.
+**Pessoas e animais:** Sérgio.
 
-*Ele mostra a tela. Há uma luminária, uma caixa de costura, um vaso e três linhas de explicação sob cada foto.*
+**Salas:** favor_galeria_balcao; favor_galeria_bancada. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-**Sérgio:** Você entende dessas páginas? Eu precisava de ajuda por uns quarenta e cinco minutos. Quero que a pessoa encontre as coisas sem precisar me ligar para descobrir que já foram embora.
+**CGs chamadas nesta história:** `favor_catalogo`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-**Convite:**
+**Direção sonora:** galeria / trabalho manual. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-- **Aceitar:** “Vamos começar pelas três que você mais precisa explicar.” **Sérgio:** “Excelente. O vaso nem fala comigo, mas exige introdução.”
-- **Adiar:** “Hoje não cabe, posso voltar no seu próximo horário?” **Sérgio:** “Pode. Vou deixar a lista aqui. Não vou guardar o balcão vazio esperando.” Registrar adiado; encerrar.
-- **Recusar:** “Não consigo pegar esse favor.” **Sérgio:** “Obrigado por falar. Se aparecer procurando presente, a loja segue aberta.” Registrar recusado; encerrar, sem penalidade.
+### Objetos e documentos
 
-## Cena 2 — olhar de perto
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `sergio_folha_catalogo` | Catálogo anotado de Sérgio | registro consultável; depende do acontecimento |
 
-*Três cartões selecionáveis ficam ao lado dos objetos. Abrir um mostra foto, condição, disponibilidade e ação; fechar devolve ao balcão. Inspeções são livres, sem ordem certa.*
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-**Luminária verde:** foto com bilhete “Reservada até sexta”. A reserva é uma anotação ficcional da loja, sem dados de comprador.
+## Fontes do roteiro
 
-**Sérgio:** O fio foi trocado pela Rosa. A cúpula ficou como veio. A marquinha aqui não é sujeira.
+- [game/story/favores/11_catalogo.rpy](../../../game/story/favores/11_catalogo.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-**Você:** É história?
+<!-- story-docs:begin game/story/favores/11_catalogo.rpy -->
 
-**Sérgio:** Também. Mas, se a pessoa queria uma sem marca, é informação.
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-**Caixa de costura:** disponível; fecho reparado e risco na tampa.
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Sérgio:** Eu quase fotografei pelo outro lado.
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 30 | Conferir uma lista curta no começo do expediente | `favor_escolher("catalogo", "manutencao", "lista")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 32 | Atualizar o cartão quando a peça mudar de estado | `favor_escolher("catalogo", "manutencao", "cartao")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 36 | Conferir estados e entregar a revisão a Sérgio | `favor_escolher("catalogo", "aprovado", True)`; `favor_retornar("catalogo", "preparar")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 40 | Guardar apenas o rascunho | `return False` |
+| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 63 | Usar Risco visível na tampa; ver foto | `favor_escolher("catalogo", "risco", "visivel")` |
+| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 65 | Pedir foto mais próxima antes de mudar | `favor_escolher("catalogo", "risco", "detalhe_pendente")` |
+| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 77 | Comparar a abertura antes e depois | `favor_escolher("catalogo", "bancada", "comparacao")` |
+| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 79 | Anotar o que precisou ser alinhado | `favor_escolher("catalogo", "bancada", "anotacao")` |
 
-**Você:** Para esconder o risco?
+</details>
 
-**Sérgio:** Para pegar a flor. Aí percebi que as duas coisas estavam acontecendo.
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-**Vaso azul:** exemplo de peça já entregue; a foto permanece porque mostra o trabalho de reparo.
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Sérgio:** Esse me dá orgulho. Não queria apagar como se nunca tivesse passado aqui.
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 21 | `catalogo` | Abrir pelo que pode ser consultado agora | Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra. |
+| 21 | `vitrine` | Manter peças e histórias com estados ao lado | Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue. |
 
-*O jogador pode comparar o bilhete da luminária com o cartão. O cartão ainda diz “Comprar”. Sérgio põe o telefone virado para baixo.*
+</details>
 
-**Sérgio:** Pronto. Temos uma mentira de cinco letras. Ninguém compra por essa página; sempre combina comigo.
 
-## Cena 3 — duas maneiras de abrir a loja
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Artefato operável:** três cartões em prévia local. Selecionar item, alterar estado com texto e escolher seu lugar; arrastar é opcional. Há “Ver como visitante”, “Desfazer”, “Voltar” e “Revisar com Sérgio”. Texto ampliado não corta condição ou ação. Sem checkout, estoque externo ou publicação.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Escolha persistente:**
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 5 | `favor_historia_catalogo` | `if etapa == "preparar"` |
+| 16 | `favor_historia_catalogo` | `if not _return` |
+| 22 | `favor_historia_catalogo` | `if _return is False` |
+| 25 | `favor_historia_catalogo` | `if _return == "catalogo"` |
+| 27 | `favor_historia_catalogo` | `else` |
+| 43 | `favor_historia_catalogo` | `elif etapa == "retorno"` |
+| 48 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "formato") == "catalogo"` |
+| 50 | `favor_historia_catalogo` | `else` |
+| 52 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "manutencao") == "lista"` |
+| 54 | `favor_historia_catalogo` | `else` |
+| 73 | `favor_historia_catalogo` | `elif etapa == "continuidade"` |
 
-- **Catálogo do que pode ser consultado agora.** Caixa abre a página; luminária fica em “Reservados”, sem convite de compra; vaso sai da lista principal e fica no cartão separado “Reparos que já fizemos”. **Sérgio:** “Ficou menor.” *Silêncio curto.* “Eu consigo sentir falta de três fotografias ao mesmo tempo.” **Você:** “O vaso está ali.” **Sérgio:** “Ah. Então falta só o hábito.”
-- **Vitrine de peças e histórias.** Todos permanecem, com estados completos: “Disponível para consulta”, “Reservada até sexta” e “Exemplo já entregue”. O cabeçalho informa “Peças únicas; consulte Sérgio sobre disponibilidade”. **Sérgio:** “Assim eu conto de onde vieram.” **Você:** “E a pessoa vê quais ainda estão aqui.” **Sérgio:** “O que evita uma história triste com passagem de ônibus.”
+</details>
 
-*Nos dois caminhos, o botão da caixa vira “Perguntar sobre esta peça”. A luminária permite “Perguntar sobre a reserva”, explicando que a consulta não guarda lugar. O vaso tem “Conhecer o reparo”. Sérgio lê cada ação como se atendesse ao telefone.*
 
-**Sérgio:** Isso eu consigo responder. Esse “comprar” me colocava numa loja que eu não tenho.
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-**Escolha de manutenção:** usar **lista curta no começo do expediente**, com três linhas para conferir, ou **cartão do item ao mudar de estado**, com campo de atualização. Sérgio testa ambos, então aceita a opção escolhida: “Esse eu consigo manter. Se eu precisar de você para trocar uma palavra, a página vai envelhecer no balcão.”
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-*Para concluir, o jogador marca a luminária como reservada, mantém o risco descrito na caixa e confere o vaso entregue. Sérgio aprova. Sair antes salva rascunho; só a aprovação registra a revisão entregue.*
+| Linha | Recurso ou chamada |
+|---|---|
+| 56 | `$ cg_mostrar("favor_catalogo")` |
 
-## Cena 4 — a loja sem você por cinco minutos
+</details>
 
-*No retorno, a luminária já não está no balcão. O fio deixou uma espiral de poeira que Sérgio limpa com a manga, percebe e busca um pano.*
 
-**Sérgio:** Foi embora. E olha aqui: eu troquei sozinho.
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-Se **catálogo**, a luminária aparece no arquivo “Peças que passaram por aqui”; a caixa permanece na abertura. Se **vitrine**, o cartão conserva a foto com “Já entregue”.
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-Se manutenção por **lista**, Sérgio aponta a linha riscada no começo do expediente: “Fiz antes de abrir. O telefone ainda tentou me vencer.” Se por **cartão**, mostra a alteração: “Guardei o recibo, troquei o estado. Na mesma viagem até a mesa.”
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 15 | `favor_historia_catalogo` | `call favor_historia_convite("catalogo")` |
+| 19 | `favor_historia_catalogo` | `call screen favor_folha(_("Três objetos, três condições"), [(_("Luminária verde"), _("Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.")), (_("Caixa de costura"), _("Disponível para consulta. Fecho reparado e risco visível na tampa.")), (_("Vaso azul"), _("Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque."))], origem=_("Informações confirmadas por Sérgio"), imagem=favor_historia_asset("sergio_cartoes", "artefatos"))` |
+| 21 | `favor_historia_catalogo` | `call screen favor_folha(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))` |
+| 71 | `favor_historia_catalogo` | `call favor_historia_presente("catalogo", "sergio_folha_catalogo", _("Sérgio oferece uma folha dobrada com esta versão e notas de reparo. O papel conserva a data da revisão; não se atualiza sozinho."))` |
+| 72 | `favor_historia_catalogo` | `call favor_historia_acesso("catalogo", _("Ele oferece trinta minutos na bancada de pequenos reparos, com ferramentas do local e acompanhamento dele."))` |
 
-**Você:** Sentiu falta dela?
+</details>
 
-**Sérgio:** Da luz, um pouco. Do telefonema perguntando se tem duas, nada.
-
-*Ele mostra uma descrição nova da caixa: “Risco pequeno”.*
-
-**Você:** Pequeno quanto?
-
-**Sérgio:** Boa. Fui eu que escrevi com saudade da propaganda.
-
-O jogador pode escolher “Risco visível na tampa; ver foto” ou pedir uma foto mais próxima antes de mudar. Sérgio aplica a primeira ou deixa “Foto de detalhe pendente”; esta pendência fica na memória. Sem visita, a mensagem informa que a luminária saiu, sem fingir que o jogador conferiu a alteração.
-
-## Memória, rotas e arte
-
-Registrar convite, catálogo/vitrine, manutenção escolhida, estados aprovados e retorno observado. Notebook guarda a prévia revisada e o fato “Sérgio atualizou a luminária”; somente se essa cena ocorreu. Não inventar faturamento. A consulta posterior é leitura gratuita, sem repetir energia ou conclusão.
-
-Falas opcionais condicionadas a fatos vividos: Saúde, “Já encontrei uma palavra que cada pessoa entendia de um jeito”; Startup, “Já vi como um botão muda o que alguém espera acontecer”; Corporativo, “Já precisei separar pedido feito de pedido atendido”. Alternativa comum: “A foto me fez achar que eu podia levar a luminária hoje”. Sérgio responde em qualquer rota: “Então vamos acertar essa primeira impressão.” Não revelar nomes ou casos do estágio ainda não conhecidos.
-
-**Símbolo exclusivo:** etiqueta com furo circular e um curto cordão, terracota `#954A32` e papel `#FFF3DE`, contorno escuro; não usar cifrão. Rótulo alternativo: “Etiqueta — O catálogo que ficou grande demais”. Estados escritos ao lado, sem depender da cor. Arte: três objetos, etiquetas separadas, balcão com/sem luminária; Sérgio entretido, preocupado e satisfeito. O registro marca a revisão desta loja, sem equivaler a venda ou certificação.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** A revisão aprovada por Sérgio e a primeira atualização feita por ele no retorno encerram o favor. A loja ganha um **expositor de consulta**: no caminho catálogo, separa disponíveis e arquivo; no caminho vitrine, conserva as histórias e mostra os estados ao lado. O jogador volta e encontra a composição realmente escolhida, inclusive espaço vazio da luminária entregue.
-
-Sérgio entrega uma **folha dobrada com o catálogo final e suas anotações de reparo**, que pode ser aceita como objeto próprio. “Aqui tem minha letra. Na página eu me comportei.” Ela serve para comparar descrições e consultar o estado daquela revisão, sem fingir atualização automática do papel.
-
-Ele também oferece um horário na **bancada de pequenos reparos**, atrás do mesmo balcão: 30 minutos, −1 energia, mais viagem até a galeria; nenhuma segunda viagem interna. Com Sérgio presente, o jogador pode reforçar a capa do próprio bloco ou experimentar uma dobradiça numa peça de demonstração. Ferramentas ficam na bancada; materiais usados são consumidos nessa sessão, não geram estoque infinito. O bloco reforçado mantém sua identidade e ganha aparência diferente. A disponibilidade exige reserva; não concede desconto, renda nem conserto de qualquer objeto.
-
-Com `catalogo_atualizado_por_sergio`, o convite chega na semana seguinte, até a 8. Depois de `sergio_bancada_usada`, ele comenta numa visita posterior: “A capa aguentou a mochila?”. Sem sessão, pergunta pela folha; sem presente, apenas mostra o expositor. Recusar o favor deixa a loja acessível e suas mudanças sob responsabilidade de Sérgio, sem crédito, objeto ou reserva retroativos. Nenhuma dessas condições bloqueia o estágio.
+<!-- story-docs:end -->

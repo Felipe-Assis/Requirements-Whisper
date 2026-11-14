@@ -1,47 +1,41 @@
 # O jogo atual
 
-Pasta principal: `C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper`. Versão do último pacote: **1.7.0-cenas** (código até o commit `6abab77`; ZIP em `X:/dev-tmp/requirements-whisper/entregas/1.7.0-cenas/TheRequirementsWhisperer-1.7.0-cenas-win.zip`, SHA-256 `8b1842744fc2903bf989439de3ce50327681f667bc32772fdad2bc027c956b73`; o ZIP extraído confere com o checkout, 2.172 arquivos). Pacote anterior: 1.6.0-cidade (`62d115d`). A preparação visual, as 17 CGs, os 4 fundos do piloto e os looks novos de Joice estão no 1.7.0-cenas. Consulte o [atlas integral](catalogo/integral.html) e o [catálogo dos favores](catalogo/sidequests.html): ambos distinguem implementação, evidência no motor e propostas futuras.
+The Requirements Whisperer é uma visual novel educacional em português brasileiro. O protagonista é universitário e começa no quarto, prepara a mochila e escolhe um estágio. A campanha acompanha oito semanas de trabalho, aprendizagem e convivência no Rio de Janeiro. A versão declarada no código é **1.8.0-trilhas**.
 
-## Campanha e rotina
+## As três histórias
 
-O protagonista universitário começa no quarto, prepara a mochila e escolhe um estágio. As três rotas acompanham oito semanas: ByeByeFumo, aplicativo clínico; GranaGo, aplicativo financeiro estudantil; Compasso, módulo de chamados do Grupo Vértice que convive com o legado SGC.
+| Vaga | Projeto e conflito | Percurso |
+| --- | --- | --- |
+| Saúde | ByeByeFumo, sistema clínico do Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG): compreender atendimento, requisitos, privacidade e segurança antes de entregar | Abertura, entrevistas, especificação, arquitetura, gestão, implementação, testes e avaliação |
+| Startup | GranaGo, aplicativo financeiro universitário: escolher e testar um recorte viável para o demo day | Pesquisa com estudantes, histórias, inspeção, negociação de escopo, implementação e lançamento |
+| Corporativo | Compasso, módulo de chamados do Grupo Vértice junto ao legado SGC: melhorar a operação com rastreabilidade | Entrevistas, regras do legado, inspeção, arquitetura, mudança, segurança e implantação |
 
-O mapa mostra destinos, pessoas e atividades disponíveis. O relógio, energia, trajetos e agenda limitam as atividades. Dentro de um prédio, “Outras salas” troca diretamente entre salas abertas sem nova viagem. Sete ambientes têm exploração de objetos configurada; os demais não permitem clicar em todo móvel desenhado.
+As rotas compartilham a abertura e o epílogo. Cada campanha tem cenas próprias e decisões com consequências no projeto, nas relações e nos registros. Os identificadores antigos `trocado` e `farol` continuam no código para preservar referências; os nomes apresentados são GranaGo e Compasso.
 
-## Trabalho, aprendizagem e companhia
+## Cidade, convivência e tempo
 
-O notebook reúne registros e documentos. Oficinas simulam cadastro clínico, exclusão/organização de gastos e chamados; artefatos vivos refletem os estados experimentados e distinguem evidência de intenção. As decisões da campanha afetam projeto, relações e desfechos. Aulas e estudo oferecem situações para aplicar conceitos ao estágio.
+Os intervalos abrem o mapa. Lugar e sala são níveis diferentes: viajar leva a um destino; dentro dele, **Outras salas** permite consultar ambientes abertos. Agenda, semana, horário, energia, acesso e escolhas determinam quais atividades aparecem. Um objeto desenhado no cenário só é interativo quando o motor oferece uma ação correspondente.
 
-Joice acompanha as três rotas, com agenda, figurinos, conversas e memória de marcos explicitamente compartilhados. Os looks casual preto (café da semana 2) e praia (praça da semana 7) foram ativados com três gestos cada, o chiclete entre eles, e passaram nas suítes de Joice (relato do auditor). Com isso o jogo tem 77 pares (pessoa, roupa), e o auditor detectou no motor os arquivos de 3 gestos de todos os 77 em jornada natural. A detecção não prova que cada gesto ficou visível; para Joice · passeio, uma captura conferida pelo coordenador mostra o gesto depois da CG. Os animais (o gato do jardim e Pingo) entraram nas cenas pela preparação visual descrita abaixo.
+Rafa é o colega da república. Joice acompanha as três rotas com conversas, visitas, criação e memória dos marcos compartilhados. Quinze favores oferecem histórias de campus e cidade: mostra, prova, concurso, feira, jantar, cinema, varal, campus pelo avesso, foto, portfólio, catálogo, academia, voluntariado, animais e campeonato. O jardim de Joice tem continuidade própria. Aceitar um convite, concluir uma etapa e viver o retorno são estados distintos.
 
-## Direção de arte e fechamento concluído
+## Aprendizagem e mecânicas
 
-A [revisão do elenco](catalogo/estilo-elenco.html) usa Emily, César, Lucas, Daiana, Tainá, Otávio, Bia, Kauã, Ingrid e Joice como referências de desenho. O [plano de fechamento](plans/2026-11-10-fechamento-arte.md) registra a correção concluída dos 18 sprites de Joice e das sete identidades com diferenças de acabamento, incluindo roupas alternativas e expressões. Originais e procedência ficam preservados; Rayane e Ítalo mantêm suas proporções aprovadas.
+A mochila reúne itens, celular e notebook. O notebook guarda registros, documentos, favores, conquistas e evidências do projeto. As oficinas permitem experimentar o cadastro clínico, a interface financeira e o fluxo de chamados. Alterar uma solução invalida a evidência anterior; consultar um documento não executa um teste nem publica uma entrega.
 
-## Favores integrados
+A avaliação técnica deriva dos ensaios e da entrega registrada. Amizade é uma dimensão separada. Não fazer atividades opcionais não impede o fim da campanha principal. Há respostas locais no chat; a integração remota dos colegas da Saúde depende de serviço externo. O conteúdo remoto e a qualidade das respostas desse serviço não estão certificados pelo guia.
 
-Os [14 roteiros completos](roteiros/favores/README.md) foram integrados ao mapa, à agenda, à mochila e ao notebook. Há aceite, recusa, adiamento, etapas, escolhas persistentes, posse e devolução de empréstimos, recompensas e retornos. Cinco lugares e 17 salas principais dos favores foram acrescentados, com acessos reservados adicionais. A aba **Conquistas** consulta desbloqueios reais; **Favores** mostra as histórias aceitas. Ambas ficam em Mochila → notebook. O aceite não equivale a conclusão.
+## Arte e som
 
-A [direção de áudio](design/audio-direcao.md) descreve música, ambiência, efeitos de objetos e feedbacks de HUD/menus. O [inventário por roteiro](design/audio-cenas.csv) lista 94 arquivos atuais e separa comandos existentes de propostas para regeneração futura.
+O jogo combina cenários ilustrados, sprites com expressões e figurinos, retratos, objetos e CGs de momentos específicos. O mapa usa fachadas; as cenas e salas usam fundos internos e variantes de luz. Uma CG representa um momento e não torna todos os objetos nela clicáveis. Arquivos preservados e propostas não são automaticamente recursos jogáveis.
 
-As histórias cobrem campus, mostra, prova, feira, cinema, fotografia, arte, loja, academia, voluntariado e cuidado animal. Helena, Nara, Sérgio, Malu, Aline e Bento participam das cenas e dos balões do mapa nas condições da agenda. Pingo é o cão caramelo de Bento. O jardim ligado a Joice tem três visitas e nome do gato persistente. **Preparação visual (commit `6b3ded6`, pacote 1.7.0-cenas):** o jardim usa o fundo próprio e o gato deitado (chuva e noite são o mesmo fundo escurecido pelo motor); Pingo aparece deitado, sentado e na guia; os passeios usam os fundos de praça e campus; no concurso, Joice usa a roupa de passeio com a peça simplificada no manequim. As cenas restauram o fundo de quem as chamou. Testes relatados pelo dono: 37 casos visuais, 13 de histórias, 31 de integração, 126 percursos de fluxo, 48 unitários e 511 de preservação, com lint limpo. Revisão do coordenador: o gato no jardim (proporcional ao banco) e Pingo deitado no plantão foram aprovados; o passeio de Pingo, rejeitado por posição, foi corrigido pelo dono (patamar diante da porta, novas escalas; lint e suítes de preparação, histórias, integração e fluxo aprovadas, capturas em X:/dev-tmp/requirements-whisper/preparacao-visual-cgs/atual/pingo_corrigido.png). O coordenador aprovou a escala e o chão de Pingo no passeio e deitado. Ressalva: a captura atual mostra a faixa do HUD com "Casa de Joice" sobre o Centro Pontes, o dono confirmou que vinha da preparação do teste (o teste não definia o local, como o mapa real faz) e corrigiu o teste, sem mudar o jogo. A captura final (X:/dev-tmp/requirements-whisper/preparacao-visual-cgs/pingo_local_coerente.png), com o HUD "Centro Pontes · entrada / sala comunitária", foi aprovada em fonte normal e maior; lint limpo e 36 casos de preparação visual aprovados. Limite: a captura simula a chegada; o caminho real pelo mapa é coberto pela suíte favores_integracao.
+A trilha depende de rota, lugar e situação. Ambiências, efeitos de objetos e reações vocais curtas complementam o texto; o acervo vocal não significa dublagem integral. As preferências de som e acessibilidade afetam a apresentação.
 
-A [matriz de validação](validacao/favores-matriz.md) registra todas as etapas dos 14 favores e do jardim nas três rotas em campanhas automatizadas, com save/load, rollback e limites explícitos. Não houve uma partida humana completa. As demonstrações do HTML são simulações locais e não alteram o save. O [mapa de memórias proposto](design/conquistas-cidade-proposta.md) não deve ser confundido com a biblioteca de conquistas que já existe no motor.
+## Consultar e expandir
 
-## Como avaliar
+- [Guia e blueprint](guia/README.md): regras, estados, recursos e pontos de extensão.
+- [Roteiros](roteiros/README.md): fichas por história, etapas, decisões e recursos.
+- [Atlas HTML](catalogo/integral.html): apresentação e inventário visual por localidade.
+- [Validação](validacao/revisao-integral-2026-11-14.md): evidências, cobertura e questões de consistência.
+- [Restrições técnicas](restricoes-e-decisoes.md): persistência, nomes de estado, init e compilação.
 
-### Recompensas e mundo que muda — revisão de roteiro
-
-A [matriz de consequências](design/recompensas-favores.md) descreve a intenção narrativa; a [matriz de validação](validacao/favores-matriz.md) registra o que foi comprovado. O núcleo mantém aceite, etapas, conclusão, itens e escolhas. Abrir o notebook não entrega objetos nem concede acessos.
-
-Direção de implementação: cada encerramento precisa de um resultado visível e de um retorno posterior. Um presente é posse do jogador; um empréstimo mantém dono e devolução; um consumível pode acabar; uma fotografia não aparece se foi apagada ou não houve autorização. A conclusão pode abrir atividades de convivência, salas com horário combinado ou oportunidades de feedback para o projeto, sem aprovar automaticamente requisitos ou bloquear a campanha principal para quem não fizer favores.
-
-O final pode mostrar uma montagem do mundo conforme os encontros vividos: mural com a exposição real, sala preparada ou ainda fechada, objetos presentes no quarto e mensagens que usam o nome do gato escolhido. Nenhuma história não jogada aparece como concluída; um favor feito na semana8 tem retorno no mesmo encerramento ou epílogo, sem depender de uma semana9 inexistente.
-
-Compare os sprites em fundo claro/escuro e junto do elenco no motor. Consulte o relatório do pacote mais recente antes de testar: uma mudança apenas documental não atualiza um executável já extraído. Não há medição final de duração com jogadores nem validação externa recente do serviço remoto de chat.
-
-## HUD, capa e direção de CGs
-
-A HUD fixa contém mochila com hover, local quando declarado, conjunto notebook/celular com selo vermelho, energia compacta e relógio. Itens, amizade, favores e conquistas usam fila de avisos temporários; o coração é verde. No mapa, a fila usa o rodapé e mostra um aviso por vez. Avisos aguardam durante escolhas e consulta do notebook, sem conceder recompensas por serem exibidos.
-
-A capa atual é conceitual, sem personagens; as duas versões anteriores continuam preservadas. O título tem base escura para contraste. O [plano ampliado de CGs](design/cgs-cenas-importantes.md) reúne 47 candidatos auditados, com primeira onda de 14 bases: três por rota, quatro de Joice e uma transversal. As [fichas de produção](design/cgs-producao-onda1.md) e as [decisões](design/cgs-decisoes-producao.md) fecham 17 PNGs (duas imagens para J1, J2 e J5; C2 sem camadas). Em 11/11 os 17 PNGs estão no repositório, cada um com hash igual ao do manifesto (`docs/arte/cgs-gerados/`) e com QA do artista sobre a caixa de diálogo real. Recebido não é concluído: nenhum está integrado (`integrado: false`), e a aprovação artística do coordenador só vem depois da etapa dos fundos. Os 14 ganchos estão no roteiro e, com os arquivos atuais, passam `cgs` 10/10, `cgs_ganchos` 25/25, `cgs_final` 3/3, `cgs_capturas` 38/38 e `favores_historias` 13/13 (relato do dono); as diferenças de captura restantes vêm de outras frentes, sem falha de lógica. A revisão artística refez 13 imagens e preservou 4 (U5, J1 seco, J2 orla e J2 café); nenhuma CG está aprovada em tela. Os novos fundos do consultório e do quarto já estão no jogo, com os originais preservados. A rodada final no SDK, com esses fundos e as 17 CGs atuais, passou (relato do worker). O coordenador aprovou as folhas de captura dos 4 fundos para os casos testados. Os fundos entraram no commit `6b3ded6` e no pacote 1.7.0-cenas. A ordem agora é: escolher e acabar os fundos dos interiores, revisar só as CGs que mostram esses fundos, e só então fazer o QA final e a integração. Não há galeria no jogo. O atlas mostra a lista com o estado de cada uma.
+Os planos e relatórios de produção preservam decisões e evidências históricas. Para saber o que uma partida faz, as fontes são o código atual e as fichas acima. Um pacote já exportado pode conter uma versão anterior ao checkout; a versão do código não comprova a existência de um novo ZIP.

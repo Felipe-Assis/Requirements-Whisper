@@ -1,0 +1,366 @@
+{
+ "budgets": {
+  "saude": {
+   "3": 210,
+   "4": 210,
+   "5": 210,
+   "6": 210,
+   "7": 210,
+   "8": 210
+  },
+  "startup": {
+   "3": 210,
+   "4": 210,
+   "5": 210,
+   "6": 180,
+   "7": 180,
+   "8": 210
+  },
+  "corporativo": {
+   "3": 180,
+   "4": 180,
+   "5": 180,
+   "6": 180,
+   "7": 180,
+   "8": 180
+  }
+ },
+ "sums": {
+  "saude": 1260,
+  "startup": 1200,
+  "corporativo": 1080
+ },
+ "lower_activity": 1050,
+ "joice_week6": 30,
+ "travel_bounds": {
+  "saude": 185,
+  "startup": 160,
+  "corporativo": ">0"
+ },
+ "route_inequalities": {
+  "saude": [
+   {
+    "subset": [
+     "aterro"
+    ],
+    "min_route": 35,
+    "bound": 35
+   },
+   {
+    "subset": [
+     "republica"
+    ],
+    "min_route": 40,
+    "bound": 15
+   },
+   {
+    "subset": [
+     "mercado"
+    ],
+    "min_route": 30,
+    "bound": 10
+   },
+   {
+    "subset": [
+     "aceleradora"
+    ],
+    "min_route": 25,
+    "bound": 10
+   },
+   {
+    "subset": [
+     "praca_campus"
+    ],
+    "min_route": 10,
+    "bound": 10
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica"
+    ],
+    "min_route": 50,
+    "bound": 50
+   },
+   {
+    "subset": [
+     "aterro",
+     "mercado"
+    ],
+    "min_route": 45,
+    "bound": 45
+   },
+   {
+    "subset": [
+     "aterro",
+     "aceleradora"
+    ],
+    "min_route": 45,
+    "bound": 45
+   },
+   {
+    "subset": [
+     "aterro",
+     "praca_campus"
+    ],
+    "min_route": 45,
+    "bound": 45
+   },
+   {
+    "subset": [
+     "republica",
+     "mercado"
+    ],
+    "min_route": 45,
+    "bound": 25
+   },
+   {
+    "subset": [
+     "republica",
+     "aceleradora"
+    ],
+    "min_route": 50,
+    "bound": 25
+   },
+   {
+    "subset": [
+     "republica",
+     "praca_campus"
+    ],
+    "min_route": 50,
+    "bound": 25
+   },
+   {
+    "subset": [
+     "mercado",
+     "aceleradora"
+    ],
+    "min_route": 50,
+    "bound": 20
+   },
+   {
+    "subset": [
+     "mercado",
+     "praca_campus"
+    ],
+    "min_route": 40,
+    "bound": 20
+   },
+   {
+    "subset": [
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 35,
+    "bound": 20
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "mercado"
+    ],
+    "min_route": 60,
+    "bound": 60
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "aceleradora"
+    ],
+    "min_route": 60,
+    "bound": 60
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "praca_campus"
+    ],
+    "min_route": 60,
+    "bound": 60
+   },
+   {
+    "subset": [
+     "aterro",
+     "mercado",
+     "aceleradora"
+    ],
+    "min_route": 60,
+    "bound": 55
+   },
+   {
+    "subset": [
+     "aterro",
+     "mercado",
+     "praca_campus"
+    ],
+    "min_route": 55,
+    "bound": 55
+   },
+   {
+    "subset": [
+     "aterro",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 55,
+    "bound": 55
+   },
+   {
+    "subset": [
+     "republica",
+     "mercado",
+     "aceleradora"
+    ],
+    "min_route": 65,
+    "bound": 35
+   },
+   {
+    "subset": [
+     "republica",
+     "mercado",
+     "praca_campus"
+    ],
+    "min_route": 55,
+    "bound": 35
+   },
+   {
+    "subset": [
+     "republica",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 60,
+    "bound": 35
+   },
+   {
+    "subset": [
+     "mercado",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 60,
+    "bound": 30
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "mercado",
+     "aceleradora"
+    ],
+    "min_route": 75,
+    "bound": 70
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "mercado",
+     "praca_campus"
+    ],
+    "min_route": 70,
+    "bound": 70
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 70,
+    "bound": 70
+   },
+   {
+    "subset": [
+     "aterro",
+     "mercado",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 70,
+    "bound": 65
+   },
+   {
+    "subset": [
+     "republica",
+     "mercado",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 75,
+    "bound": 45
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica",
+     "mercado",
+     "aceleradora",
+     "praca_campus"
+    ],
+    "min_route": 85,
+    "bound": 80
+   }
+  ],
+  "startup": [
+   {
+    "subset": [
+     "aterro"
+    ],
+    "min_route": 15,
+    "bound": 15
+   },
+   {
+    "subset": [
+     "campus"
+    ],
+    "min_route": 30,
+    "bound": 30
+   },
+   {
+    "subset": [
+     "republica"
+    ],
+    "min_route": 15,
+    "bound": 10
+   },
+   {
+    "subset": [
+     "aterro",
+     "campus"
+    ],
+    "min_route": 50,
+    "bound": 45
+   },
+   {
+    "subset": [
+     "aterro",
+     "republica"
+    ],
+    "min_route": 30,
+    "bound": 25
+   },
+   {
+    "subset": [
+     "campus",
+     "republica"
+    ],
+    "min_route": 55,
+    "bound": 40
+   },
+   {
+    "subset": [
+     "aterro",
+     "campus",
+     "republica"
+    ],
+    "min_route": 65,
+    "bound": 55
+   }
+  ]
+ }
+}

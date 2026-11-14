@@ -1,0 +1,862 @@
+{
+  "escopo": "Percursos automatizados observados; nao sao politicas de gasto maximo nem partidas humanas. Somente os arquivos nomeados, sem importar historico/ ou somar reexecucoes.",
+  "fontes_campos": "relatorio.energia e snapshot energia_fim por semana; relatorio.acoes_intermissao; blocos; energia_eventos quando presentes.",
+  "limites": "Ausencia de energia_eventos/blocos torna minimos durante percurso e descontos nao medidos. Eventos de ganho so existem quando o valor muda; saturacao pode omitir bonus solicitado. Semana 0 nos eventos indica cena fora de intermissao; bloco pode conservar etiqueta anterior.",
+  "percursos": [
+    {
+      "fonte": "saude-A.json",
+      "sha256_original": "4f2510ce998f8cd3b91cb914a767a48a96943578cfc166fabb64f064dec3ffa2",
+      "rota": "saude",
+      "grupo": "A",
+      "politica_observada": "Favores mostra, prova e jantar; demais oportunidades nao escolhidas.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 4,
+      "acoes_registradas": 11,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": true,
+      "instrumentacao_blocos": true,
+      "minimo_eventos": 8,
+      "maximo_eventos": 10,
+      "ultimo_valor_evento": 10,
+      "ganhos_reais": 9,
+      "gastos_reais": 7,
+      "eventos_por_motivo": {
+        "fim de semana": {
+          "alteracoes": 5,
+          "ganho_real": 9,
+          "gasto_real": 0
+        },
+        "especificação até a noite": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "Favor opcional": {
+          "alteracoes": 3,
+          "ganho_real": 0,
+          "gasto_real": 3
+        },
+        "dia inteiro caçando bugs": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "dia de deploy": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 2
+        }
+      },
+      "blocos_medidos": 12,
+      "entrada_minima": 8,
+      "entrada_maxima": 10,
+      "entradas_cansaco": 0,
+      "entradas_exaustao": 0,
+      "minutos_consumidos": 650,
+      "minutos_trajetos": 300,
+      "saidas_cedo_marcadas": 1,
+      "principais_pulados": 4,
+      "descontos_aplicados": [],
+      "entradas_blocos": [
+        {
+          "semana": 1,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 120,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "quinta",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 160,
+          "trajeto_min": 40
+        },
+        {
+          "semana": 4,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "quinta",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 210,
+          "trajeto_min": 90
+        },
+        {
+          "semana": 5,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 125,
+          "trajeto_min": 80
+        },
+        {
+          "semana": 6,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 155,
+          "trajeto_min": 90
+        },
+        {
+          "semana": 7,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 8,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        }
+      ]
+    },
+    {
+      "fonte": "startup-B.json",
+      "sha256_original": "22ad09ea2cc45cfa8279223d8cc9568e2dd85975ef02394d85d4fdcbfcfadcf2",
+      "rota": "startup",
+      "grupo": "B",
+      "politica_observada": "Portfolio, catalogo, academia, varal e feira.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 9,
+      "acoes_registradas": 14,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 9,
+        "4": 10,
+        "5": 9,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": true,
+      "instrumentacao_blocos": true,
+      "minimo_eventos": 6,
+      "maximo_eventos": 10,
+      "ultimo_valor_evento": 10,
+      "ganhos_reais": 10,
+      "gastos_reais": 8,
+      "eventos_por_motivo": {
+        "fim de semana": {
+          "alteracoes": 3,
+          "ganho_real": 8,
+          "gasto_real": 0
+        },
+        "inspeção até 19h30": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "Favor opcional": {
+          "alteracoes": 7,
+          "ganho_real": 0,
+          "gasto_real": 7
+        },
+        "foi para casa mais cedo": {
+          "alteracoes": 2,
+          "ganho_real": 2,
+          "gasto_real": 0
+        }
+      },
+      "blocos_medidos": 14,
+      "entrada_minima": 8,
+      "entrada_maxima": 10,
+      "entradas_cansaco": 0,
+      "entradas_exaustao": 0,
+      "minutos_consumidos": 670,
+      "minutos_trajetos": 250,
+      "saidas_cedo_marcadas": 3,
+      "principais_pulados": 2,
+      "descontos_aplicados": [],
+      "entradas_blocos": [
+        {
+          "semana": 1,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 120,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "quinta",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "quinta",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 210,
+          "consumo_min": 185,
+          "trajeto_min": 50
+        },
+        {
+          "semana": 4,
+          "bloco": "terca",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "quinta",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 85,
+          "trajeto_min": 40
+        },
+        {
+          "semana": 5,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 9,
+          "orcamento_min": 210,
+          "consumo_min": 185,
+          "trajeto_min": 50
+        },
+        {
+          "semana": 6,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 30,
+          "trajeto_min": 15
+        },
+        {
+          "semana": 7,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 140,
+          "trajeto_min": 65
+        },
+        {
+          "semana": 8,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 45,
+          "trajeto_min": 30
+        }
+      ]
+    },
+    {
+      "fonte": "corporativo-C.json",
+      "sha256_original": "2c86984afc5a7e6db9be30bcf3ba102313f850075f830f5c9867aa02b534e0ca",
+      "rota": "corporativo",
+      "grupo": "C",
+      "politica_observada": "Voluntariado, animais e cineclube; escolhas da campanha incluem hora extra e janela de madrugada.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 7,
+      "acoes_registradas": 10,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": true,
+      "instrumentacao_blocos": true,
+      "minimo_eventos": 7,
+      "maximo_eventos": 10,
+      "ultimo_valor_evento": 7,
+      "ganhos_reais": 9,
+      "gastos_reais": 10,
+      "eventos_por_motivo": {
+        "fim de semana": {
+          "alteracoes": 5,
+          "ganho_real": 8,
+          "gasto_real": 0
+        },
+        "inspeção até 18h30": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "Favor opcional": {
+          "alteracoes": 4,
+          "ganho_real": 0,
+          "gasto_real": 4
+        },
+        "foi para casa mais cedo": {
+          "alteracoes": 1,
+          "ganho_real": 1,
+          "gasto_real": 0
+        },
+        "ensaio de quarta até tarde": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 2
+        },
+        "janela de madrugada": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 3
+        }
+      },
+      "blocos_medidos": 14,
+      "entrada_minima": 8,
+      "entrada_maxima": 10,
+      "entradas_cansaco": 0,
+      "entradas_exaustao": 0,
+      "minutos_consumidos": 450,
+      "minutos_trajetos": 110,
+      "saidas_cedo_marcadas": 3,
+      "principais_pulados": 3,
+      "descontos_aplicados": [
+        {
+          "semana": 5,
+          "bloco": "principal",
+          "motivo": "hora extra",
+          "minutos": 30
+        }
+      ],
+      "entradas_blocos": [
+        {
+          "semana": 1,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 120,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "quinta",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "quinta",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "quinta",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 110,
+          "trajeto_min": 20
+        },
+        {
+          "semana": 5,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 150,
+          "consumo_min": 130,
+          "trajeto_min": 40
+        },
+        {
+          "semana": 6,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 155,
+          "trajeto_min": 30
+        },
+        {
+          "semana": 7,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 25,
+          "trajeto_min": 10
+        },
+        {
+          "semana": 8,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 180,
+          "consumo_min": 30,
+          "trajeto_min": 10
+        }
+      ]
+    },
+    {
+      "fonte": "saude-D.json",
+      "sha256_original": "35f9e20c53a30a06bfe04685ac5406eaa26ea35c301b69cc82c6fd8d00e72c41",
+      "rota": "saude",
+      "grupo": "D",
+      "politica_observada": "Encontros de Joice, jardim, concurso e campus pelo avesso.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 8,
+      "acoes_registradas": 19,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": true,
+      "instrumentacao_blocos": true,
+      "minimo_eventos": 7,
+      "maximo_eventos": 10,
+      "ultimo_valor_evento": 10,
+      "ganhos_reais": 9,
+      "gastos_reais": 7,
+      "eventos_por_motivo": {
+        "foi para casa mais cedo": {
+          "alteracoes": 2,
+          "ganho_real": 2,
+          "gasto_real": 0
+        },
+        "fim de semana": {
+          "alteracoes": 4,
+          "ganho_real": 7,
+          "gasto_real": 0
+        },
+        "especificação até a noite": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "Favor opcional": {
+          "alteracoes": 3,
+          "ganho_real": 0,
+          "gasto_real": 3
+        },
+        "dia inteiro caçando bugs": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 1
+        },
+        "dia de deploy": {
+          "alteracoes": 1,
+          "ganho_real": 0,
+          "gasto_real": 2
+        }
+      },
+      "blocos_medidos": 12,
+      "entrada_minima": 8,
+      "entrada_maxima": 10,
+      "entradas_cansaco": 0,
+      "entradas_exaustao": 0,
+      "minutos_consumidos": 970,
+      "minutos_trajetos": 445,
+      "saidas_cedo_marcadas": 4,
+      "principais_pulados": 0,
+      "descontos_aplicados": [],
+      "entradas_blocos": [
+        {
+          "semana": 1,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 120,
+          "consumo_min": 30,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 2,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 60,
+          "trajeto_min": 30
+        },
+        {
+          "semana": 3,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "quinta",
+          "energia_inicio": 9,
+          "energia_fim": 9,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 3,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 85,
+          "trajeto_min": 40
+        },
+        {
+          "semana": 4,
+          "bloco": "terca",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "quinta",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 90,
+          "consumo_min": 0,
+          "trajeto_min": 0
+        },
+        {
+          "semana": 4,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 165,
+          "trajeto_min": 60
+        },
+        {
+          "semana": 5,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 85,
+          "trajeto_min": 40
+        },
+        {
+          "semana": 6,
+          "bloco": "principal",
+          "energia_inicio": 10,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 170,
+          "trajeto_min": 80
+        },
+        {
+          "semana": 7,
+          "bloco": "principal",
+          "energia_inicio": 9,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 175,
+          "trajeto_min": 70
+        },
+        {
+          "semana": 8,
+          "bloco": "principal",
+          "energia_inicio": 8,
+          "energia_fim": 10,
+          "orcamento_min": 210,
+          "consumo_min": 200,
+          "trajeto_min": 125
+        }
+      ]
+    },
+    {
+      "fonte": "saude-visitas.json",
+      "sha256_original": "93c11966853d676a799fff3c57fc29de4b31e034138f02afa5631411b1222c1e",
+      "rota": "saude",
+      "grupo": "visitas",
+      "politica_observada": "Tour de lugares e salas; sem acoes de intermissao registradas.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 33,
+      "acoes_registradas": 0,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": false,
+      "instrumentacao_blocos": false,
+      "minimo_eventos": null,
+      "maximo_eventos": null,
+      "ultimo_valor_evento": null,
+      "ganhos_reais": null,
+      "gastos_reais": null,
+      "blocos_medidos": null,
+      "entrada_minima": null,
+      "entrada_maxima": null,
+      "entradas_cansaco": null,
+      "entradas_exaustao": null,
+      "minutos_consumidos": null,
+      "minutos_trajetos": null,
+      "saidas_cedo_marcadas": null,
+      "principais_pulados": null,
+      "descontos_aplicados": null
+    },
+    {
+      "fonte": "startup-visitas.json",
+      "sha256_original": "f290af31435ef05c6b6f2c17745b92aec04d332c0028d2bb4108c8056342a0dd",
+      "rota": "startup",
+      "grupo": "visitas",
+      "politica_observada": "Tour de lugares e salas; sem acoes de intermissao registradas.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 33,
+      "acoes_registradas": 0,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": false,
+      "instrumentacao_blocos": false,
+      "minimo_eventos": null,
+      "maximo_eventos": null,
+      "ultimo_valor_evento": null,
+      "ganhos_reais": null,
+      "gastos_reais": null,
+      "blocos_medidos": null,
+      "entrada_minima": null,
+      "entrada_maxima": null,
+      "entradas_cansaco": null,
+      "entradas_exaustao": null,
+      "minutos_consumidos": null,
+      "minutos_trajetos": null,
+      "saidas_cedo_marcadas": null,
+      "principais_pulados": null,
+      "descontos_aplicados": null
+    },
+    {
+      "fonte": "corporativo-visitas.json",
+      "sha256_original": "ec4c2e60a73dd6b643c527079c9afcf5c90f424820468a528a078f9906df5293",
+      "rota": "corporativo",
+      "grupo": "visitas",
+      "politica_observada": "Tour de lugares e salas; sem acoes de intermissao registradas.",
+      "chegou_epilogo": true,
+      "pois_distintos_anotados": 34,
+      "acoes_registradas": 0,
+      "energia_fim_por_semana": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "instrumentacao_eventos": false,
+      "instrumentacao_blocos": false,
+      "minimo_eventos": null,
+      "maximo_eventos": null,
+      "ultimo_valor_evento": null,
+      "ganhos_reais": null,
+      "gastos_reais": null,
+      "blocos_medidos": null,
+      "entrada_minima": null,
+      "entrada_maxima": null,
+      "entradas_cansaco": null,
+      "entradas_exaustao": null,
+      "minutos_consumidos": null,
+      "minutos_trajetos": null,
+      "saidas_cedo_marcadas": null,
+      "principais_pulados": null,
+      "descontos_aplicados": null
+    }
+  ]
+}

@@ -4,9 +4,9 @@ O jogo completo e a entrega local ficam em:
 
 `C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper`
 
-Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A edição atual mostra **1.4-campus**, com Joice e aulas. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
+Abra **Jogar.cmd** nessa pasta. O lançador informa a revisão e o SDK utilizados e recusa abrir outra cópia. A versão declarada em `game/options.rpy` é **1.8.0-trilhas**. Feche uma instância antiga antes de abrir a atualização: um jogo já aberto continua com o código carregado anteriormente.
 
-A apresentação está em **docs/catalogo/integral.html**; pode ser aberta diretamente no Firefox. Inclui personagens, sprites, roupas, cenários, mapas, documentos, mecânicas, fontes e capturas do motor.
+A apresentação está em **docs/catalogo/integral.html**; pode ser aberta diretamente no Firefox. O [guia do jogo](docs/guia/README.md) e os [roteiros](docs/roteiros/README.md) explicam história, escolhas, navegação, recursos e regras para criar variações. Resultados técnicos ficam no [relatório de validação](docs/validacao/revisao-integral-2026-11-14.md), separados do guia expositivo.
 
 `Documents\GitHub\Requirements-Whisper` e `X:\dev-tmp\requirements-whisper\campanha-completa\worktree` são referências de outra evolução. O segundo tem mudanças não commitadas que não estão todas no pacote antigo. Não usar como destino nem apagar por presumir que tudo foi integrado.
 

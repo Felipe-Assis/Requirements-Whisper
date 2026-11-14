@@ -1,0 +1,27 @@
+﻿id;nome;tipo;asset_id;pasta;fonte
+copa_casos;Casos que a tabela aprendeu;documento;;;game/data/favores_historias.rpy
+copa_cartao;Cartão da Copa do Aterro;proprio;copa_cartao;;game/data/favores_historias.rpy
+cartoes_mostra;Três cartões da mostra;proprio;cartoes_mostra;;game/data/favores_historias.rpy
+passe_colaborador;Passe da edição da mostra;proprio;passe_colaborador;;game/data/favores_historias.rpy
+folha_prova;Folha corrigida da optativa;documento;folha_prova;artefatos;game/data/favores_historias.rpy
+amostra_tecido;Amostra da peça de Joice;proprio;amostra_tecido;;game/data/favores_historias.rpy
+feira_luminaria;Luminária de Nair;emprestimo;feira_luminaria;;game/data/favores_historias.rpy
+feira_caixa_costura;Caixa de costura trocada na feira;proprio;feira_caixa_costura;;game/data/favores_historias.rpy
+feira_porta_retrato;Porta-retrato restaurado;proprio;feira_porta_retrato;;game/data/favores_historias.rpy
+feira_desenho;Desenho da curva da luminária;documento;;;game/data/favores_historias.rpy
+feira_receita;Receita de Nair, com lacuna anotada;documento;;;game/data/favores_historias.rpy
+jantar_receita;Receita da refeição compartilhada;documento;jantar_receita;artefatos;game/data/favores_historias.rpy
+jantar_panela_funda;Panela do colega;emprestimo;jantar_panela_funda;;game/data/favores_historias.rpy
+cine_cartao_programa;Cartão e programa da sessão;proprio;cine_cartao_programa;;game/data/favores_historias.rpy
+varal_impressao;Impressão da janela da tarde · Iara;proprio;varal_impressoes;artefatos;game/data/favores_historias.rpy
+campus_suporte_fotos;Suporte de papel para três imagens;proprio;campus_suporte_fotos;;game/data/favores_historias.rpy
+campus_camera;Câmera da oficina do campus;emprestimo;campus_camera;;game/data/favores_historias.rpy
+foto_joice_moldura;Moldura com retrato privado autorizado;proprio;foto_joice_moldura;;game/data/favores_historias.rpy
+foto_joice_bilhete;Bilhete de Joice sobre o passeio;proprio;foto_joice_bilhete;;game/data/favores_historias.rpy
+jardim_tigela;Tigela para entregar no jardim;transferencia;jardim_tigela;;game/data/favores_historias.rpy
+nara_zine;As casas acordadas · exemplar de Nara;proprio;nara_zine;;game/data/favores_historias.rpy
+sergio_folha_catalogo;Catálogo anotado de Sérgio;documento;sergio_folha_catalogo;artefatos;game/data/favores_historias.rpy
+academia_cartao;Cartão do grupo Passo Livre;proprio;academia_cartao;;game/data/favores_historias.rpy
+pontes_chave;Chave da sessão na sala de fazer;emprestimo;pontes_chave_gancho;;game/data/favores_historias.rpy
+pontes_caderno;Caderno feito no Centro Pontes;proprio;pontes_caderno_amarelo;;game/data/favores_historias.rpy
+bento_caderno_campo;Caderno de campo do Pátio Animal;proprio;bento_caderno_campo;;game/data/favores_historias.rpy

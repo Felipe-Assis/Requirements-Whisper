@@ -1,126 +1,150 @@
-# 08 — Campus pelo avesso
+# Campus pelo avesso
 
-**ROTEIRO DOCUMENTAL — NÃO JOGÁVEL.** Crônica fotográfica opcional, proposta como alternativa ao concurso de moda para não concentrar duas competições grandes na mesma partida.
+**História opcional implementada nas três rotas.** Identificador: `campus_avesso`.
 
-## Convite, duração e símbolo
+Dois passeios geram uma série de três imagens. O que se olha, a ordem e o destino compõem a história, respeitando pessoas que atravessam o enquadramento.
 
-Dois passeios de 30 minutos em semanas diferentes, a partir da 4; seleção de 15 minutos depois do segundo; retorno de 15 na semana seguinte. Energia neutra, viagens separadas. Janela editorial sugerida: semanas 4, 6 e 7, desde que caiba no bloco e na presença combinada de Joice. Não ocupar a pausa da semana 5 nem substituir automaticamente a conversa da 7. Se o calendário disponível não comporta, oferecer a versão de álbum pessoal sem prazo de concurso. Nenhuma entrada residencial necessária.
+## Percurso e calendário
 
-Símbolo exclusivo: **três fotografias presas em leque por um clipe**, margens brancas, imagens em verde-palmeira e azul-noite, clipe cobre. Rótulo “Campus pelo avesso”; texto alternativo “Três fotografias com bordas brancas presas por um clipe”. O número três também aparece no texto.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Primeiro passeio de fotografias | 4–5 | `predio_projeto` | 30 min | +0 |
+| `evento` · Segundo passeio de fotografias | 6 | `predio_projeto` | 30 min | +0 |
+| `selecionar` · Montar e destinar a série | 6 | `predio_projeto` | 15 min | +0 |
+| `retorno` · Três lugares ocupados | 7–8 | `predio_projeto` | 15 min | +0 |
+| `continuidade` · Oficina de enquadramento | 8 | `predio_projeto` | 30 min | -1 |
 
-## Cena 1 — O cartaz mais reto do campus
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-*Perto da sala de estudo, Joice tenta alinhar um cartaz com a quina do mural. Dá um passo para trás e desiste.*
+## Acontecimentos, escolhas e desfecho
 
-**Joice:** Agora o cartaz está reto e o prédio parece torto.
+Escolher direção; esperar um terceiro sair ou mudar ângulo; formar quadros de banco/corrimão/sala, silêncio/cadeiras/cartaz ou janelas/sombra/reflexo; ordenar; enviar ao concurso, expor no mural, guardar privado ou descartar.
 
-**Você:** Talvez seja o tema.
+Exige conhecer Joice. O segundo passeio e a seleção ocorrem na semana 6, podendo selecionar sem esperar nova semana. Conclui em `dois_passeios_e_destino`; descarte zera quadros e ordem. A câmera da oficina é empréstimo devolvido na mesma ocasião.
 
-**Joice:** É quase. “Conte o campus em três imagens.” Pode entrar no concurso ou só deixar a série no mural. Eu queria fotografar as coisas pelas quais a gente passa sem olhar.
+## Elenco, encenação e recursos
 
-*O aviso informa prazo, autorização para exposição só dentro do campus e ausência de obrigação de retratar pessoas. Inscrição e circulação da imagem são escolhas distintas.*
+**Pessoas e animais:** Joice e participantes do campus.
 
-**Joice:** Você topa um passeio de meia hora? Outro dia a gente volta e escolhe três. Sem sair correndo atrás de foto.
+**Salas:** campus_sala; passeios no campus. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-- **Aceitar.** **Você:** “Quero ver o prédio torto.” **Joice:** “Eu vou defender a reputação do cartaz.” Mostrar tempo total e marcar encontro.
-- **Adiar.** **Você:** “Quero, mas hoje não cabe.” **Joice:** “A gente pode fazer um álbum depois do prazo também.” Guardar convite pendente.
-- **Recusar.** **Você:** “Prefiro passear sem tarefa hoje.” **Joice:** “Tudo bem. O campus aguenta ficar sem nosso ensaio.” Encerra favor sem penalidade; não dá álbum de passeio que não aconteceu.
+**CGs chamadas nesta história:** `favor_campus_avesso`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-## Cena 2 — O que entra na borda
+**Direção sonora:** campus / estudo. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-*A primeira parada é uma área já conhecida do campus: banco, corredor e bebedouro. Os enquadramentos são prévias; nenhuma foto é tirada antes da confirmação. Não há minijogo de reflexo nem precisão de mouse.*
+### Objetos e documentos
 
-**Você:** A gente fotografa o quê?
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `campus_suporte_fotos` | Suporte de papel para três imagens | presente ou produção própria; só entra ao receber |
+| `campus_camera` | Câmera da oficina do campus | tem dono e devolução; não é presente |
 
-**Joice:** Escolhe uma coisa que te faça parar. Depois vemos se ela conversa com as outras.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-**Escolha de direção, revisável até a seleção final:**
+## Fontes do roteiro
 
-- **Um lugar esquecido.** *Prévia do banco visto pela fresta entre duas plantas; um remendo aparece no assento.* **Você:** “Nunca tinha reparado no remendo.” **Joice:** “Alguém reparou antes de você. Ainda bem, senão a gente sentava no buraco.” Imagem inicial: banco reparado.
-- **Uma série engraçada.** *Uma placa “Silêncio” ocupa quase todo o quadro; no reflexo, vê-se a silhueta do carrinho de limpeza carregando um balde, sem pessoa identificável.* **Você:** “Dá para ouvir essa foto.” **Joice:** “A legenda não precisa gritar junto.” Imagem inicial: placa e carrinho.
-- **Uma composição mais polida.** *A repetição de janelas cria linhas; uma persiana está pela metade.* **Você:** “Se eu cortar essa, fica tudo igual.” **Joice:** “Fica. Mas eu gostei da que está acordando mais tarde.” Imagem inicial: janelas, com corte escolhido pelo jogador.
+- [game/story/favores/08_campus_avesso.rpy](../../../game/story/favores/08_campus_avesso.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-*Na segunda prévia, alguém entra no fundo e nota o celular levantado.*
+<!-- story-docs:begin game/story/favores/08_campus_avesso.rpy -->
 
-**Pessoa:** Oi. Eu não quero aparecer na foto.
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-**Você:** Claro. Ainda não tirei.
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Escolha:** esperar a pessoa passar ou mudar o ângulo. Esperar mantém a composição e consome parte dos mesmos trinta minutos, reduzindo a exploração desta visita. Mudar o ângulo revela uma sombra na parede, mas perde o fundo inicialmente escolhido. Não existe opção de fotografar escondido nem exigir uma explicação.
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 35 | Esperar a pessoa passar | `favor_escolher("campus_avesso", "terceiro", "esperar")` |
+| `favor_historia_campus_avesso_cena` · `if etapa == "preparar"` · linha 38 | Mudar o ângulo antes de fotografar | `favor_escolher("campus_avesso", "terceiro", "angulo")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 80 | Concurso e exposição dentro do campus | `favor_escolher("campus_avesso", "destino", "concurso")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 83 | Mural do campus, sem concurso | `favor_escolher("campus_avesso", "destino", "mural")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 86 | Álbum privado, sem exposição | `favor_escolher("campus_avesso", "destino", "privado")` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "selecionar"` · linha 89 | Descartar as imagens e guardar só a lembrança | `favor_escolher("campus_avesso", "destino", "descartado")`; `favor_escolher("campus_avesso", "quadros", ())`; `favor_escolher("campus_avesso", "ordem", ())` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 107 | Manter a série exposta até o fim da mostra | `favor_escolher("campus_avesso", "exposta", True)` |
+| `favor_historia_campus_avesso_cena` · `elif etapa == "retorno"; if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` · linha 109 | Retirar e conservar só o álbum privado autorizado | `favor_escolher("campus_avesso", "exposta", False)`; `favor_escolher("campus_avesso", "destino", "privado")` |
 
-**Joice, se esperou:** “A sombra mudou enquanto a gente esperava. Quer manter ou tentar outra no próximo passeio?”
+</details>
 
-**Joice, se mudou:** “Olha esse pedaço. Não estava aparecendo antes.”
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-*O visor mostra a confirmação do novo enquadramento sem a pessoa. Guardar só a foto efetivamente tirada.*
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-## Cena 3 — O mesmo lugar, outra hora
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 27 | `lugar` | O banco visto entre as plantas | Um remendo aparece no assento. Alguém cuidou dele antes de você reparar. |
+| 27 | `engracado` | A placa de silêncio e o carrinho | Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho. |
+| 27 | `linhas` | As janelas e a persiana pela metade | Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar. |
+| 123 | `respiro` | Comparar pelo espaço vazio | Você aponta quanto lugar sobra ao redor da cadeira. |
+| 123 | `borda` | Comparar pelo corte | Você aponta o que passa a ficar fora da imagem. |
 
-*No segundo encontro, a luz é a do horário agendado. Não mudar para pôr do sol por conveniência do roteiro. Joice compara a primeira imagem com o lugar; uma folha caiu sobre o banco.*
+</details>
 
-**Joice:** Ele recebeu decoração.
 
-**Você:** A folha precisa autorizar?
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Joice:** Se começar a falar, a gente para de fotografar e escuta.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-O jogador completa a série com duas imagens, usando três bases de cenário e recortes planejados:
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 15 | `favor_historia_campus_avesso_cena` | `if etapa == "evento"` |
+| 18 | `favor_historia_campus_avesso_cena` | `if etapa == "preparar"` |
+| 23 | `favor_historia_campus_avesso_cena` | `if not _return` |
+| 28 | `favor_historia_campus_avesso_cena` | `if _return is False` |
+| 44 | `favor_historia_campus_avesso_cena` | `elif etapa == "evento"` |
+| 49 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "direcao") == "lugar"` |
+| 52 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "direcao") == "engracado"` |
+| 55 | `favor_historia_campus_avesso_cena` | `else` |
+| 61 | `favor_historia_campus_avesso_cena` | `elif etapa == "selecionar"` |
+| 64 | `favor_historia_campus_avesso_cena` | `if len(fh_quadros) != 3` |
+| 75 | `favor_historia_campus_avesso_cena` | `if _return is False` |
+| 96 | `favor_historia_campus_avesso_cena` | `elif etapa == "retorno"` |
+| 97 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") == "concurso"` |
+| 99 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "mural"` |
+| 101 | `favor_historia_campus_avesso_cena` | `elif favor_historia_valor("campus_avesso", "destino") == "privado"` |
+| 103 | `favor_historia_campus_avesso_cena` | `else` |
+| 105 | `favor_historia_campus_avesso_cena` | `if favor_historia_valor("campus_avesso", "destino") in ("concurso", "mural")` |
+| 115 | `favor_historia_campus_avesso_cena` | `elif etapa == "continuidade"` |
+| 118 | `favor_historia_campus_avesso_cena` | `if not fh_camera` |
+| 124 | `favor_historia_campus_avesso_cena` | `if _return is not False` |
 
-- **Esquecido:** banco reparado; marca de mãos no corrimão; luz acesa da sala no fim do bloco. A última só existe se o horário permitir; de dia usar a porta aberta e a cadeira disponível. Ideia: lugares mantidos por uso, sem inventar abandono.
-- **Engraçado:** placa “Silêncio” e carrinho; fila de cadeiras viradas para uma parede vazia; cartaz torto cercado por linhas retas. Evitar ridicularizar pessoa identificável ou transformar trabalhador em piada.
-- **Polido:** janelas; sombra de palmeira na parede; reflexo do corredor. A fotografia confirma visualmente que não há pessoa identificável sem autorização no reflexo.
+</details>
 
-**Você:** Posso misturar as três ideias?
 
-**Joice:** Pode. Eu só quero entender o que você viu entre uma foto e outra.
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-Mistura permitida: três imagens distintas do conjunto fotografado, sem exigir repetir passeios. O jogador pode voltar, substituir ou manter um quadro imperfeito.
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-## Cena 4 — Uma legenda quase estraga tudo
+| Linha | Recurso ou chamada |
+|---|---|
+| 16 | `show expression ("bg " + favor_bg_externo("favor_praca")) as bg` |
+| 17 | `show expression favor_joice_imagem("neutral") as joice at campus_enquadramento()` |
+| 68 | `$ cg_mostrar("favor_campus_avesso")` |
 
-*Mesa do campus. Três espaços numerados, fotos disponíveis abaixo, títulos editáveis por opções e campo livre opcional. Ordem por arrastar ou selecionar/destino; prévia de mural com fonte ampliável.*
+</details>
 
-**Você lê a legenda provisória:** “O campus que ninguém vê.”
 
-**Joice:** Ninguém? Tem alguém que consertou esse banco.
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-**Você:** “O campus que eu passei sem ver.”
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-**Joice:** Agora parece você falando.
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 7 | `favor_historia_campus_avesso` | `call favor_historia_campus_avesso_cena(etapa) from _favor_historia_campus_avesso_cena` |
+| 22 | `favor_historia_campus_avesso_cena` | `call favor_historia_convite("campus_avesso")` |
+| 27 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("A primeira borda"), [(_("Prévia, ainda sem foto"), _("Banco reparado, placa de silêncio e janelas do corredor. Escolha o que fez você parar."))], [("lugar", _("O banco visto entre as plantas"), _("Um remendo aparece no assento. Alguém cuidou dele antes de você reparar.")), ("engracado", _("A placa de silêncio e o carrinho"), _("Placa enorme, carrinho refletido, nenhuma pessoa identificável. Parece uma fotografia que faz barulho.")), ("linhas", _("As janelas e a persiana pela metade"), _("Uma persiana interrompe a repetição. Mantê-la conta outra coisa sobre o lugar."))], origem=_("Primeiro passeio · não fotografar antes de confirmar"), imagem=favor_historia_asset("campus_fotos_serie", "artefatos"))` |
+| 74 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("Três lugares na série"), [(FAVOR_CAMPUS_QUADROS[q][0], FAVOR_CAMPUS_QUADROS[q][1]) for q in fh_quadros], fh_opcoes_ordem, origem=_("Escolha a ordem das fotografias realmente feitas"), imagem=favor_historia_asset("campus_fotos_serie", "artefatos"))` |
+| 112 | `favor_historia_campus_avesso_cena` | `call favor_historia_presente("campus_avesso", "campus_suporte_fotos", _("A organização oferece um suporte de papel para três imagens. Se as fotos foram descartadas, ele fica vazio, para desenhos seus."))` |
+| 113 | `favor_historia_campus_avesso_cena` | `call favor_historia_acesso("campus_avesso", _("Há uma oficina de enquadramento na semana 8: trinta minutos, uma câmera emprestada durante o encontro e devolvida antes de sair."))` |
+| 123 | `favor_historia_campus_avesso_cena` | `call screen favor_folha(_("Uma cadeira, dois enquadramentos"), [(_("Com respiro"), _("A cadeira cabe inteira, cercada por espaço.")), (_("Na borda"), _("O encosto chega perto do limite. O lugar parece continuar fora da imagem."))], [("respiro", _("Comparar pelo espaço vazio"), _("Você aponta quanto lugar sobra ao redor da cadeira.")), ("borda", _("Comparar pelo corte"), _("Você aponta o que passa a ficar fora da imagem."))], origem=_("Câmera do campus · uso durante a oficina"))` |
 
-**Escolha de série final e fala de apresentação:**
+</details>
 
-- **“Ainda tem lugar.”** Banco → corrimão → sala. **Você:** “Fotografei três coisas que continuam recebendo gente.” *No mural, as três imagens ganham respiro e legendas breves.*
-- **“Pequenos desencontros.”** Silêncio → cadeiras → cartaz. **Você:** “Não mudei nada de lugar. O campus já estava fazendo isso sozinho.” *Joice ri antes da terceira imagem, depois pede para rever a segunda.*
-- **“Quase em ordem.”** Janelas → sombra → reflexo. **Você:** “Comecei procurando linhas retas. A luz não colaborou.” **Joice:** “Ainda bem.”
-- **Mistura pessoal.** **Você:** “A ligação que eu encontrei foi esta…” *Texto livre é legenda do jogador, sem correção automática nem juízo oculto; Joice responde “Quero olhar nessa ordem”, sem fingir interpretar semanticamente o texto.*
-
-**Destino:** concurso, mural sem concurso, álbum privado ou descartar. Joice confirma antes de expor imagens das quais seja coautora. **Joice:** “Essas podem ir para o mural. A gente assina as partes que fez.” Descartar não apaga a lembrança textual do passeio; não guarda cópias escondidas.
-
-## Cena 5 — Três lugares ocupados
-
-*Uma semana depois. Só quem autorizou exposição vê a série no mural. Concurso encerra sem prêmio para esta série; o aviso traz o resultado sem fazer da derrota um sermão.*
-
-**Joice:** Eu olhei a lista duas vezes. Na segunda, nossos nomes continuaram sem aparecer.
-
-**Você:** Quer tirar as fotos?
-
-**Joice:** Eu quero deixar até o fim da mostra. Ainda gosto delas. Você quer?
-
-Pode manter ou retirar. Retirar muda o mural e preserva o álbum apenas se autorizado. Na participação sem concurso, cortar a fala da lista; **Joice:** “Vi alguém voltar para olhar a última.” No privado, retorno acontece no celular, sem público fictício. Se descartou, **Joice:** “Passei pelo banco de novo. O remendo continua lá.”
-
-Colega conhecido comenta quadro realmente escolhido: César — “A cadeira virada para a parede parece a que eu escolho sem perceber”; Bia — “Eu sento nesse banco. Nunca vi ele desse ângulo”; Kauã — “A persiana quebrando a linha foi a primeira coisa que eu vi”. Cada fala só aparece se sua imagem pertence à série; caso contrário o colega pergunta “Qual você quer me mostrar?” e o protagonista aponta a selecionada. Não exigir amizade nem inventar eventos de rota. Sem contato conhecido, a cena funciona apenas com Joice.
-
-## Memória e consequência
-
-Guardar convite, encontros realizados, quadros fotografados, exclusão da pessoa, ordem, legendas, autoria, permissões, destino e retirada eventual. Consentimento de um retrato nunca é herdado de outro favor. O artefato visual são as três fotos ordenadas; a consequência é mural/álbum/lembrança textual coerente com a escolha. Após prazo perdido, álbum privado ou exposição futura, sem participação retroativa. Save/load preserva a série; abrir a memória não fotografa de novo. Nada desbloqueia uma entrega técnica do estágio.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** Concluir exige os dois passeios e confirmar o destino da série, inclusive álbum privado ou descarte; ganhar o concurso não é condição. Na devolutiva da semana 7, a organização oferece um **suporte de papel para três fotos**, que passa a pertencer ao protagonista se aceito. No mural, sustenta a composição autorizada até a retirada combinada; depois pode decorar o quarto. No álbum privado, fica no quarto desde o início. Se houve descarte, o suporte permanece vazio, disponível para desenhos próprios; nenhuma imagem reaparece.
-
-**Joice**, testando a dobra: “Fica em pé. Já está mais organizado que a gente na primeira foto.”
-
-A conclusão também rende convite para uma **oficina de enquadramento na sala de estudo**, na semana 8: 30 minutos, −1 energia e viagem separada. Reserva confirmada permite usar uma câmera do campus durante a oficina, escolhendo enquadramento e comparando duas imagens. A câmera é empréstimo registrado na entrada, devolvido antes da saída; não vira presente. Recusar ou perder esse encontro não retira a série nem o suporte.
-
-Na semana 8, `campus_serie_exposta` permite Joice apontar a montagem real: “Agora eu reconheço a nossa ordem de longe”. Com `campus_serie_privada`, ela pede para rever no celular; com `campus_serie_descartada`, comenta o banco, sem imagem. `campus_suporte_recebido` e `campus_camera_emprestada` são fatos distintos, sem duplicação ao reler. Se o favor foi recusado, o mural traz outras séries e nenhuma fala atribui autoria ao jogador. A campanha segue sem oficina; conclusão tardia deixa o convite pendente até uma janela válida.
+<!-- story-docs:end -->

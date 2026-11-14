@@ -1,8 +1,10 @@
-# Catálogo visual e preservação
+# Consulta do jogo e preservação
 
-Abra `index.html` diretamente em um navegador. Não precisa de servidor, instalação ou conexão. Mantenha esta pasta dentro do repositório: as imagens usam caminhos relativos para `game/images/`. O catálogo não envia mensagens ao backend do jogo nem altera saves.
+Para conhecer o jogo atual, abra [integral.html](integral.html). O [guia de consulta](INTEGRAL-LEIA-ME.md) apresenta os capítulos e a manutenção.
 
-## Fonte correta
+As seções abaixo descrevem o contrato de preservação do catálogo original. Abra `index.html` para consultar essa referência histórica. Não precisa de servidor, instalação ou conexão. Mantenha esta pasta dentro do repositório: as imagens usam caminhos relativos para `game/images/`. O catálogo não envia mensagens ao backend do jogo nem altera saves.
+
+## Fonte da referência histórica
 
 Esta apresentação documenta o jogo completo em `GitHub/Renpy Projects/Requirements-Whisper`, baseline `d6b9403` de 2 de novembro de 2026. O autor confirmou essa cópia como base de evolução em 9 de novembro.
 
@@ -18,9 +20,9 @@ O catálogo distingue artes existentes, comportamento localizado no código, dem
 - `map-manifest.json`: retrato histórico dos lugares, bairros, trajetos, custos, agendas e sublocais por rota/semana do original.
 - `data.js`: os mesmos dois manifestos carregáveis por `file://`, sem `fetch`.
 - `preservation-contract.json`: sentinelas estáticas e pares explícitos de fontes originais/revisadas em `reviewed_source_changes`.
-- `evolucao.html`, `evolucao.css`, `evolucao.js`: apresentação separada da integração atual, com capturas e arquivos novos; não substitui os manifestos do original.
+- `evolucao.html`, `evolucao.css`, `evolucao.js`: apresentação da integração que documenta, com capturas e arquivos novos; não substitui os manifestos do original.
 - [Comparação das fontes](../recuperacao/RECUPERACAO-FONTES.md), [mapa e intermissões](../recuperacao/RECUPERACAO-MAPA.md) e [mecânicas, histórias e elenco](../recuperacao/RECUPERACAO-MECANICAS.md): auditoria detalhada.
-- [Plano das três rotas](../plans/2026-11-09-integracao-tres-rotas.md) e [plano de arte e mundo](../plans/2026-11-09-integracao-arte-mundo.md): próximos trabalhos, sem confundir proposta com implementação.
+- [Plano das três rotas](../plans/2026-11-09-integracao-tres-rotas.md) e [plano de arte e mundo](../plans/2026-11-09-integracao-arte-mundo.md): registros de planejamento; o estado atual está no guia e no código.
 - [Verificação desta entrega](VERIFICACAO.md): resultados, correções e limites da revisão.
 
 ## Atualização sem apagar a referência

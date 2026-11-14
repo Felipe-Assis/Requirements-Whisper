@@ -1,133 +1,162 @@
-# 05 — Jantar para sete, panelas para três
+# Jantar para sete, panelas para três
 
-Roteiro proposto para adaptação futura; nenhum evento, item ou interior novo está implementado por este documento.
+**História opcional implementada nas três rotas.** Identificador: `jantar`.
 
-## Entrada, espaço e tempo
+A refeição coletiva precisa caber nas panelas e no trabalho de quem cozinha. Dividir tarefa permite que Lia também sente à mesa.
 
-República das Amendoeiras e Colega de República já existem. A **cozinha coletiva** é interior novo. **Lia**, moradora que cozinha, e **Guto**, morador que ampliou o convite, são personagens propostos; não renomear o Colega existente. Janela sugerida: bloco principal nas semanas 3–4, refeição de fim de tarde, 60 minutos e −1 energia; retorno de 15 em bloco posterior. Mostrar horários e trajetos reais. Se o bloco da rota for de almoço, chamar a refeição de almoço na fala e registrar esse horário; o título é apenas o nome do favor. Não inventar noite, deslocar aula ou atrasar compromisso principal. Joice participa somente mediante convite aceito e disponibilidade; o jantar funciona sem ela.
+## Percurso e calendário
 
-**Símbolo exclusivo:** panela baixa com duas alças e tampa levantada; contorno vinho `#713C45`, corpo terracota `#D87557`, vapor creme `#FFF1D8`. Rótulo/descrição: “Jantar — panela com duas alças”. A silhueta e o texto distinguem o favor.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Preparar e dividir a refeição | 3–4 | `republica` | 60 min | -1 |
+| `retorno` · Voltar à cozinha | 4–8 | `republica` | 15 min | +0 |
+| `continuidade` · Planejar a prateleira compartilhada | 5–8 | `republica` | 15 min | +0 |
 
-## Cena 1 — Cabe mais um?
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-[Porta da República. Colega de República segura três pratos. Um quarto fica preso debaixo do braço.]
+## Acontecimentos, escolhas e desfecho
 
-**Colega:** “E aí! Você vai comer por aqui? A gente está fazendo uma coisa pequena.”
+Escolher cardápio e dividir mesa ou louça; terminar a tarefa; aceitar receita e decidir se a panela fica ou é emprestada. O retorno pode devolver a panela.
 
-[Guto aparece atrás, contando nos dedos.]
+Conclui com refeição e tarefa encerrada (`refeicao_e_tarefa`). A panela emprestada vence na semana seguinte, limitada à 8; continuidade trata da prateleira compartilhada.
 
-**Guto:** “Pequena com sete pessoas.”
+## Elenco, encenação e recursos
 
-**Lia, de dentro:** “Como assim sete?”
+**Pessoas e animais:** Lia, Guto e colegas da República.
 
-**Colega:** “O número acabou de ser atualizado.”
+**Salas:** favor_republica_cozinha. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-**Aceitar — “Tenho uma hora. Posso ajudar e comer.”**
+**CGs chamadas nesta história:** `favor_jantar`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-**Lia:** “Uma hora serve. Mas me diz o que você topa fazer antes de eu te entregar uma faca.”
+**Direção sonora:** república / convivência. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-**Adiar — “Agora não consigo. Posso passar depois?”**
+### Objetos e documentos
 
-**Colega:** “Pra devolver as coisas e conversar, sim. Não vou deixar prato pronto como se você tivesse confirmado.”
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `jantar_receita` | Receita da refeição compartilhada | registro consultável; depende do acontecimento |
+| `jantar_panela_funda` | Panela do colega | tem dono e devolução; não é presente |
 
-Exibir retorno de 15 minutos, se houver janela; adiar não conta como ter participado da refeição.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-**Recusar — “Hoje preciso do meu canto.”**
+## Fontes do roteiro
 
-**Colega:** “Fechado. Se o barulho subir demais, bate na parede. Uma vez já basta.”
+- [game/story/favores/05_jantar.rpy](../../../game/story/favores/05_jantar.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-Se tempo ou energia não comportar 60 minutos e o custo mostrado, oferecer recusa ou combinar o retorno. **Você:** “Acho que hoje eu vou acabar virando a oitava coisa que vocês precisam cuidar.” **Lia:** “Então vai descansar. Com fome, pelo menos pega o que já é seu na geladeira.” Não criar comida ou recuperação de energia como prêmio automático.
+<!-- story-docs:begin game/story/favores/05_jantar.rpy -->
 
-## Cena 2 — O bilhete
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-[Cozinha. Uma panela pequena, uma tábua, uma mesa recolhida. Lia desliga uma boca do fogão para ouvir.]
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Lia:** “Eu combinei macarrão pra três. O molho está aqui. Pra sete, vai ser macarrão com lembrança de molho.”
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 72 | Pôr a mesa mantendo a passagem livre | `favor_escolher("jantar", "tarefa", "mesa")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 75 | Lavar os utensílios usados no preparo | `favor_escolher("jantar", "tarefa", "lavar")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 91 | Deixar a panela lavada na cozinha | `favor_escolher("jantar", "panela", "ficou")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 94 | Assumir a devolução da panela, se houver prazo possível | `fh_panela = favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))`; `favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")` |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 112 | Devolver a panela limpa | `favor_devolver("jantar", "jantar_panela_funda")`; `favor_escolher("jantar", "panela", "devolvida")` |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 115 | Manter a devolução pendente | Resposta: npc_roommate "Então vamos acertar isso antes da próxima refeição." |
 
-**Guto:** “Eu achei que cada um ia trazer alguma coisa.”
+</details>
 
-**Lia:** “Você falou isso pra eles?”
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-[Pausa. Guto tira o celular do bolso.]
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Guto:** “Estou falando agora.”
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 55 | `prato` | Arroz com legumes e a salada | Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem. |
+| 55 | `turnos` | Dois momentos, depois de consultar os convidados | Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo. |
+| 55 | `partes` | Reunir somente contribuições confirmadas | Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta. |
 
-**Você:** “Antes de mudar tudo, o que já tem?”
+</details>
 
-[Quatro pontos clicáveis, também alcançáveis por Tab e Enter; Esc retorna. A descrição acessível informa texto, posição e estado. Abrir todos não dá bônus.]
 
-**Geladeira, só prateleira compartilhada:** arroz cozido identificado para a refeição, legumes e um pote marcado “não mexer”. **Lia:** “Esse último tem dono e almoço de amanhã.” Não permitir usar o pote privado.
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Bilhete na mesa:** “Salada — Mari”. Uma tigela coberta está sob o bilhete. **Colega:** “Ela deixou antes de sair. Eu pus os pratos na frente.” **Você:** “A salada já tinha chegado. A notícia é que demorou.” Mari é convidada proposta, pode aparecer somente por mensagem.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Mesa extensível:** a extensão abre, mas ocupa a passagem até a pia. **Guto:** “Cabem sete.” **Lia:** “E ninguém levanta.” Mostrar marca de passagem; uma composição bloqueada não pode ser confirmada, com explicação textual e liberdade para desfazer.
-
-**Panela funda:** guardada na prateleira do Colega. **Colega:** “É minha. Podem usar. Amanhã cedo eu preciso dela limpa.” O jogador só aceita transportá-la se puder cumprir ou combinar outra entrega. O empréstimo aparece na mochila durante sua responsabilidade; não transformar toda louça em inventário.
-
-## Cena 3 — Uma refeição possível
-
-**Lia:** “Eu quero comer com vocês. Não quero ficar aqui dentro ouvindo vocês comerem.”
-
-**Você:** “Vamos escolher o que cabe na nossa hora.”
-
-**A. “Um prato só. Arroz com legumes e a salada.”**
-
-**Guto:** “Eu corto os legumes. Se alguém me mostrar o tamanho.”
-
-**Lia:** “Mostro. E depois eu sento.”
-
-Você escolhe pôr a mesa ou lavar utensílios; ambas têm o mesmo custo. Lia guarda o molho para outro dia com autorização de quem contribuiu. A mesa permanece recolhida, com cadeiras distribuídas sem bloquear saída. Não há macarrão: na fala final, alguém lamenta o prato desejado sem invalidar a noite.
-
-**B. “Dois momentos, com horário combinado.”**
-
-Guto consulta os convidados; só confirmar se todos aceitarem. **Guto:** “Dois chegam mais tarde mesmo. Mas a Lia come no primeiro grupo.” **Lia:** “Isso, por favor.”
-
-O protagonista ajuda e come no primeiro turno, encerrando dentro de 60 minutos. Colega e Guto assumem servir e limpar o segundo, com concordância falada. Você não presencia o segundo por montagem implícita; a continuação chega depois por mensagem. Se alguém não aceitar esperar, voltar às outras opções sem perder tempo adicional.
-
-**C. “Cada pessoa traz uma parte, depois de confirmar.”**
-
-**Guto, lendo respostas:** “Pão confirmado. Fruta confirmada. Um ‘vejo o que consigo’.”
-
-**Você:** “Esse último ainda não é comida.”
-
-**Colega:** “É o prato mais comum daqui.”
-
-Exibir somente contribuições confirmadas, incluindo a salada de Mari. Se a soma não bastar no horário, Lia oferece A; não inventar entrega instantânea. Confirmada a refeição colaborativa, o molho vira uma porção menor para compartilhar; a mesa reúne travessas diferentes. Quem não pôde trazer nada come junto, sem marcador de dívida.
-
-## Cena 4 — Sentar também conta
-
-[Lia se senta. Silêncio curto, talheres.]
-
-**Lia:** “Eu estava quase com raiva de uma pessoa que nem sabia que precisava trazer pão.”
-
-**Guto:** “Pode ficar um pouco com raiva de mim. Eu fiz o convite.”
-
-**Lia:** “Posso pedir que você lave a tábua?”
-
-**Guto:** “Muito mais concreto.”
-
-O bilhete ganha “salada da Mari”; se ela não esteve presente, uma mensagem de agradecimento dentro da ficção só é enviada pela ação explícita “Agradecer a salada”. O jogador pode sair no horário: **Colega:** “Uma hora, você falou. Pode ir.” Joice, se presente, permanece ou sai segundo o combinado próprio: **Joice:** “Gostei da mesa. Principalmente da parte em que quem cozinhou também sentou.”
-
-**Variações das rotas**, em conversa opcional no retorno, se o colega da rota já for conhecido: César diz “Sete pessoas e nenhum prato igual. Parece almoço de domingo”; Bia diz “Salada feita antes de sair é carinho com horário apertado”; Kauã diz “Eu toparia o primeiro turno. Depois que sento com fome, meu planejamento acaba”. Não convocar colegas automaticamente nem citar futuras entregas.
-
-## Retorno e memória
-
-[Quinze minutos. A panela limpa está com você apenas se o empréstimo foi aceito.]
-
-**Colega:** “Opa. A sobrevivente.” **Você:** “A panela ou eu?” **Colega:** “Vocês dois.” A devolução remove o item uma vez. Se não usada ou não assumida, não inventar dívida. Se o prazo ficou inviável, mensagem permite combinar entrega; até confirmação e entrega, registrar pendente.
-
-Lia agora come uma fruta à mesa. Em A: **Lia:** “O macarrão ficou pra outro dia. Hoje eu não perdi a conversa.” Em B: **Colega:** “O segundo grupo veio. A gente guardou as cadeiras depois.” Só afirmar isso após o evento ficcional realmente ocorrer. Em C: **Lia:** “Sobrou pão. Não sobrou tudo pra mim.”
-
-Memória proposta guarda cardápio/turnos/contribuições confirmadas, presença real, tarefa aceita, saída no combinado e estado da panela. O bilhete e a disposição da mesa reaparecem. Sem participação, o retorno reconhece “você passou depois”; sem retorno, não marcar devolução. Não atribuir nota técnica, amizade punitiva ou produtividade a quem ficou mais tempo.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Continuação proposta, não implementada.** A participação fica concluída quando a refeição combinada acontece e a tarefa assumida é cumprida ou entregue a alguém que aceite continuar. Sair no horário combinado é válido. Panela levada para devolver mantém pendência própria até a entrega; comer junto não transfere sua propriedade.
-
-Lia oferece escrever a **receita do prato realmente servido**, com quantidade e substituições que funcionaram: **“Quer copiar? Anota que a salada já estava pronta, senão parece que fiz tudo em quinze minutos.”** A cópia aceita é documento próprio persistente, sem consumo ao ler. A receita não gera ingredientes nem comida. A comida da refeição é consumida na cena e não reaparece como item na mochila; não há recuperação de energia adicional ou porção infinita. Não tratar a panela do Colega como prêmio.
-
-No retorno, o bilhete registra as contribuições confirmadas, e Lia aparece sentada enquanto Guto guarda a tábua. Após o grupo concordar, o jogador pode aceitar participar da **prateleira comunitária da cozinha**, com nomes dos alimentos compartilhados e um espaço para sua próxima contribuição. Esse acordo abre a interação de planejar uma refeição naquele espaço já conhecido; não torna todos os potes utilizáveis, concede despensa infinita ou exige comida como taxa de amizade. Recusar mantém acesso residencial e conversas normais.
-
-No próximo bloco semanal disponível: **Lia:** “Você trouxe a receita? Eu escrevi ‘uma panela’ e esqueci de dizer qual tamanho.” **Colega:** “A minha voltou limpa. Hoje podemos usar a pequena.” A última fala só aparece após devolução real; se pendente: **“Antes de combinar outra, vamos acertar quando a minha volta?”** Quem veio só depois ou recusou o jantar pode ser convidado para outra refeição, sem receber crédito por esta.
-
-Estados propostos: `jantar_refeicao_realizada`, `jantar_tarefa_encerrada`, `jantar_receita_recebida`, `jantar_prateleira_acordo`, `jantar_panela_estado`. Na montagem final, receita no notebook, bilhete e cozinha refletem o que aconteceu. Compromisso tardio usa o bloco restante da semana 8 ou permanece explicitamente pendente no epílogo; não cria jantar noturno ou semana extra.
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 20 | `favor_historia_jantar_cena` | `if etapa == "preparar"` |
+| 30 | `favor_historia_jantar_cena` | `if not _return` |
+| 34 | `favor_historia_jantar_cena` | `if game_hour < 15` |
+| 36 | `favor_historia_jantar_cena` | `else` |
+| 56 | `favor_historia_jantar_cena` | `if _return is False` |
+| 61 | `favor_historia_jantar_cena` | `if _return == "turnos"` |
+| 65 | `favor_historia_jantar_cena` | `elif _return == "partes"` |
+| 68 | `favor_historia_jantar_cena` | `else` |
+| 98 | `favor_historia_jantar_cena` | `if not fh_panela` |
+| 101 | `favor_historia_jantar_cena` | `elif etapa == "retorno"` |
+| 106 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "emprestada"` |
+| 117 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "prato"` |
+| 119 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "turnos"` |
+| 122 | `favor_historia_jantar_cena` | `else` |
+| 125 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "turnos"` |
+| 127 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "partes"` |
+| 129 | `favor_historia_jantar_cena` | `else` |
+| 139 | `favor_historia_jantar_cena` | `elif etapa == "continuidade"` |
+| 142 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "devolvida"` |
+| 145 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "panela") == "emprestada"` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 21 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 23 | `show favor_guto neutral at favor_corpo_cozinha_direita(30)` |
+| 24 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
+| 38 | `show favor_lia explicando at favor_corpo_cozinha_esquerda` |
+| 40 | `show favor_guto explicando at favor_corpo_cozinha_direita(0)` |
+| 42 | `show favor_lia reacao at favor_corpo_cozinha_esquerda` |
+| 49 | `$ cg_mostrar("favor_jantar")` |
+| 52 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
+| 53 | `show favor_guto reacao at favor_corpo_cozinha_direita(18)` |
+| 54 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 102 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
+| 103 | `show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)` |
+| 107 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 120 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 124 | `show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)` |
+| 131 | `show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda` |
+| 133 | `show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)` |
+| 135 | `show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda` |
+| 140 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
+| 143 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 146 | `show npc_roommate neutral at favor_colega_cozinha` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 13 | `favor_historia_jantar` | `call favor_historia_jantar_cena(etapa) from _favor_historia_jantar_cena` |
+| 29 | `favor_historia_jantar_cena` | `call favor_historia_convite("jantar")` |
+| 45 | `favor_historia_jantar_cena` | `call screen favor_folha(_("O que já chegou à cozinha"), [(_("Prateleira compartilhada"), _("Arroz para a refeição e legumes. O pote marcado tem dono e almoço de amanhã: fica fechado.")), (_("Salada — Mari"), _("A tigela já está sob o bilhete, escondida pelos pratos. A salada chegou antes da notícia.")), (_("Mesa extensível"), _("Aberta, bloqueia a passagem até a pia. A extensão fica recolhida.")), (_("Panela do colega"), _("Pode ser usada com consentimento. Ele precisa dela limpa; levar para devolver é outro combinado."))], origem=_("Cozinha coletiva · contribuições confirmadas"), imagem=favor_historia_asset("jantar_bilhete_tigela"))` |
+| 55 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))` |
+| 89 | `favor_historia_jantar_cena` | `call favor_historia_presente("jantar", "jantar_receita", _("Lia oferece a receita do que foi servido, com quantidades e a salada já pronta anotada. A receita não produz ingredientes."))` |
+| 137 | `favor_historia_jantar_cena` | `call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))` |
+| 148 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Prateleira comunitária"), [(_("Compartilhado"), _("Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.")), (_("Particular"), _("Nome e destino continuam valendo. Participar não libera todos os potes."))], origem=_("Planejamento; nenhuma refeição ou ingrediente criado"), imagem=favor_historia_asset("jantar_prateleira_comunitaria"))` |
+
+</details>
+
+<!-- story-docs:end -->

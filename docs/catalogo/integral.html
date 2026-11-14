@@ -1,30 +1,3480 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lugares — The Requirements Whisperer</title><meta name="description" content="Acervo atual por localidade: ambientes, fachadas, objetos, personagens e transições do jogo.">
-<link rel="icon" href="../../game/gui/window_icon.png"><link rel="stylesheet" href="integral.css"><link rel="stylesheet" href="localidades.css">
-<script defer src="localidades-data.js?v=13nov-corpos-copa"></script><script defer src="localidades.js?v=13nov-corpos-copa"></script></head>
-<body class="locality-atlas"><section id="elenco-copa-atual" class="notice" style="max-width:1200px;margin:24px auto;padding:24px;overflow-wrap:anywhere">
-<details><summary>15 favores jogáveis · elenco e Copa do Aterro</summary>
-<p>Sete personagens receberam 42 sprites de corpo inteiro: duas roupas e três gestos por roupa, usados em encontros reais. Dora e Iara no Aterro; Lia e Guto na República; Dona Nair na praça; Seu Ademar no cineclube; Nina no Mercado. Os retratos continuam disponíveis quando não há corpo local e ficam ocultos durante CGs.</p>
-<p><strong>A tabela também joga</strong> é o 15º favor, já integrado. Tomás, Danilo e Renato usam 18 sprites esportivos A/B finais; duas CGs acompanham a revisão diurna/noturna. O Aterro oferece encontros condicionados nas semanas 3–7, viagem e custos preservados, sem transformar consulta em obrigação ou vitória esportiva. O site ficcional tem formulário, tabela, avisos e estados operáveis no jogo; não é só uma imagem nem um serviço online.</p>
-<p><a href="integral.html?lugar=aterro&amp;busca=copa">Abrir Copa no atlas do Aterro</a> · <a href="integral.html?lugar=republica&amp;busca=favor_">Corpos na República</a> · <a href="../arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.md">Matriz atual</a> · <a href="../arte/catalogo-final-elenco-copa-2026-11-13/qa-documental.md">Evidências e limites</a></p>
-<p><a href="../arte/corpos-favores-2026-11-13/qa-integracao.md">Sete corpos: 121 casos / 569 asserções</a> · <a href="../arte/campeonato-2026-11-13/integracao/qa-motor.md">Copa: 28 casos / 207 asserções e três checks legados / 13 asserções</a>. Checks por imagem exigem hashes atuais da arte, fonte, teste e captura. Evidências originais no X são retidas para revisão; o navegador pode restringir a abertura de caminhos locais.</p>
-<p>Esta atualização supersede os avisos de “sem fullbody” e “campeonato em proposta” das versões anteriores. A campanha histórica dos 14 favores continua histórica; não foi convertida em teste de campanha dos 15. Checkout sobre <code>619e2be</code>, consolidação e commit desta rodada pelo coordenador ainda pendentes. Sem alegação de campanha inteira, Web ou audição: testes com áudio dummy. <a href="../design/favor-campeonato-futebol.md">Concepção aprovada</a> · <a href="../roteiros/favores/15-campeonato-proposta.md">Roteiro de concepção, nome histórico preservado</a>.</p>
-<p><a href="../../game/scripts/mechanics/campeonato.rpy">Fonte das abas e formulário</a> · <a href="../../game/logic/campeonato.rpy">Estados: recebido, conferido e publicação versionada</a> · <a href="../../game/gui/favores/copa_aterro.svg">Ícone da Copa</a> · <a href="../../game/images/favores/objetos/copa_cartao.svg">Cartão opcional</a>.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px"><figure style="flex:1 1 280px;margin:0"><a href="../arte/catalogo-final-elenco-copa-2026-11-13/consulta_documentos.webp"><img style="width:100%;height:auto" loading="lazy" src="../arte/catalogo-final-elenco-copa-2026-11-13/consulta_documentos.webp" alt="Consulta do site ficcional da Copa pelo notebook no motor"></a><figcaption>Consulta posterior, sem nova cobrança.</figcaption></figure><figure style="flex:1 1 280px;margin:0"><a href="../arte/catalogo-final-elenco-copa-2026-11-13/formulario_rolado_5False_maior.webp"><img style="width:100%;height:auto" loading="lazy" src="../arte/catalogo-final-elenco-copa-2026-11-13/formulario_rolado_5False_maior.webp" alt="Formulário real da Copa com texto ampliado e rolagem"></a><figcaption>Pedido de cinco pessoas: recebido não significa confirmado.</figcaption></figure></div>
-<p>Prévias reduzidas das capturas do motor; <a href="../arte/catalogo-final-elenco-copa-2026-11-13/capturas-documentais.json">originais e derivados identificados por hash</a>.</p>
-<h3>Após F1/F2 e a série da janela</h3><p>O colega da República voltou às falas presenciais do jantar, distinto de Guto. A Copa usa fundos secos próprios, diurno e noturno. No Varal, três fotos ficam na corda após a troca confirmada; a história mostra só a tarde, e a etapa pendente não antecipa exposição. A consulta no mapa não cobra tempo nem entrega item.</p><p><strong>O reflexo de Iara permanece ambíguo.</strong> A leitura pode ser de uma pessoa atrás do vidro; a legenda não é prova de que a arte resolveu essa ambiguidade. <a href="../arte/varal-serie-2026-11-13/integracao/qa-motor.md">QA Varal: 44 casos/196 asserções e regressões</a> · <a href="../arte/catalogo-final-elenco-copa-2026-11-13/fechamento-f1-f2-varal.md">Fontes atuais, checks e limites</a>.</p><p>As fontes anteriores mudaram: seus checks aparecem como evidência superada. Regressões aprovadas sem captura nova correspondente não reutilizam automaticamente capturas antigas. Cinco provas específicas cobrem as três fotos e os dois fundos secos. Sem nova execução SDK nesta atualização documental.</p>
-</details></section>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia do jogo — The Requirements Whisperer</title>
+<meta name="description" content="História, rotas, escolhas, personagens, mapa, mecânicas e recursos do jogo. Guia e blueprint com galeria por localidade.">
+<link rel="icon" href="../../game/gui/window_icon.png">
+<link rel="stylesheet" href="integral.css">
+<link rel="stylesheet" href="localidades.css">
+<link rel="stylesheet" href="timeline.css">
+<script defer src="localidades-data.js">
+</script>
+<script defer src="localidades.js">
+</script>
+<script defer src="timeline-data.js"></script>
+<script defer src="timeline.js"></script>
+</head>
+<body class="locality-atlas">
+<a class="skip" href="#historia">Pular para o guia</a>
+<header class="masthead">
+<a href="integral.html" class="wordmark">
+<img class="brand-icon" src="../../game/gui/window_icon.png" width="54" height="54" alt="">
+<span>THE REQUIREMENTS<br>
+<strong>WHISPERER</strong>
+</span>
+</a>
+<nav aria-label="Outros guias">
+<a href="sidequests.html">Histórias da cidade</a>
+<a href="navegacao.html">Navegação</a>
+<a href="audio.html">Audioteca</a>
+<a href="../guia/README.md">Guia em Markdown</a>
+</nav>
+</header>
+<main class="locality-main">
+<nav class="guide-nav" aria-label="Capítulos do guia">
+<a href="#historia">História</a>
+<a href="#linha-do-tempo">Linha do tempo</a>
+<a href="#rotas">Três rotas</a>
+<a href="#cidade">Mapa e navegação</a>
+<a href="#elenco">Personagens</a>
+<a href="#mecanicas">Mecânicas</a>
+<a href="#favores">15 favores</a>
+<a href="#arte">Direção de arte</a>
+<a href="#audio-producao">Música e som</a>
+<a href="#blueprint">Blueprint</a>
+<a href="#lugares">Galeria por lugar</a>
+</nav>
+<section id="historia" class="guide-section">
+<p class="eyebrow">Guia do jogo · 1.8.0-trilhas</p>
+<h1>O estágio, as pessoas<br>e a cidade.</h1>
+<p class="lead">Oito semanas para descobrir o que um software precisa fazer — e aprender a trabalhar com quem vai usá-lo.</p>
+<p>The Requirements Whisperer é uma visual novel educacional em português. Você é estudante universitário e escolhe um estágio: um sistema clínico, um app financeiro ou um módulo corporativo. O trabalho passa por entrevistas, requisitos, especificação, arquitetura, planejamento, código, testes e entrega. As escolhas mudam o que fica registrado, o que foi demonstrado e os vínculos com as pessoas.</p>
+<p>No quarto da República das Amendoeiras, recolha notebook e celular, prepare o kit e preencha o currículo. O nome é opcional; Alex é usado quando fica vazio. A vaga define a história profissional. O mapa abre nos intervalos, e o notebook conserva o percurso. Cada partida percorre uma rota até seu encerramento e o epílogo compartilhado.</p>
+<p>
+<strong>Como consultar:</strong> comece pelas rotas e mecânicas; abra uma ficha para o percurso cena a cena. Use a galeria por lugar para ampliar fundos, objetos e personagens. As referências de fonte permitem conferir regras e recursos. Este HTML é um guia offline: suas demonstrações não executam o jogo nem alteram saves.</p>
+<div class="source-links">
+<a href="../guia/README.md">Guia em Markdown</a>
+<a href="../roteiros/README.md">Roteiros por história</a>
+<a href="../../game/script.rpy">Fluxo da campanha</a>
+<a href="../README.md">Índice da documentação</a>
+</div>
+</section>
+<section id="linha-do-tempo" class="guide-section">
+<p class="eyebrow">Campanha e possibilidades paralelas</p>
+<h2>Oito semanas, caminhos diferentes.</h2>
+<p>Escolha uma rota para acompanhar as cenas e os pontos de decisão. A linha contínua é a campanha; os quadros laterais mostram Joice, atividades, artefatos e etapas de favor com janela naquela semana. Eles não são uma lista de tarefas obrigatórias nem uma agenda que caiba inteira no bloco. Os favores começam na semana 3; a posição do intervalo dentro de cada semana está indicada no orçamento.</p>
+<div class="timeline-opening"><h3>Quarto → candidatura → uma vaga</h3><p>Nome e gênero, notebook e celular, kit na mochila e escolha do estágio. Escolher Saúde, Startup ou Corporativo abre uma campanha e exclui as outras duas daquela partida. Recomeçar permite escolher outra vaga.</p><p><a href="../roteiros/abertura-e-epilogo.md">Abertura, itens e epílogo</a> · <a href="../../game/script.rpy">Encadeamento das rotas</a></p></div>
+<div class="timeline-controls"><div class="timeline-routes" role="group" aria-label="Campanha da linha do tempo"><button type="button" data-timeline-route="saude" aria-pressed="true">Saúde · ByeByeFumo</button><button type="button" data-timeline-route="startup" aria-pressed="false">Startup · GranaGo</button><button type="button" data-timeline-route="corporativo" aria-pressed="false">Corporativo · Compasso</button></div><fieldset class="timeline-layers"><legend>Mostrar ao lado da campanha</legend><label><input id="timeline-joice" type="checkbox" checked>Joice</label><label><input id="timeline-favors" type="checkbox" checked>Favores</label><label><input id="timeline-resources" type="checkbox" checked>Atividades, itens e artefatos</label></fieldset></div>
+<p id="timeline-status" role="status" aria-live="polite">Carregando os percursos…</p>
+<div class="timeline-legend" aria-label="Legenda"><span>Campanha em ordem narrativa</span><span class="optional">Opcional e condicionado</span><span class="deadline">Janela limitada</span></div>
+<h3 id="timeline-route-name">Saúde · ByeByeFumo</h3>
+<nav class="timeline-jump" aria-label="Ir à semana"><a href="#timeline-week-1" aria-label="Ir à semana 1">1</a><a href="#timeline-week-2" aria-label="Ir à semana 2">2</a><a href="#timeline-week-3" aria-label="Ir à semana 3">3</a><a href="#timeline-week-4" aria-label="Ir à semana 4">4</a><a href="#timeline-week-5" aria-label="Ir à semana 5">5</a><a href="#timeline-week-6" aria-label="Ir à semana 6">6</a><a href="#timeline-week-7" aria-label="Ir à semana 7">7</a><a href="#timeline-week-8" aria-label="Ir à semana 8">8</a></nav>
+<ol id="timeline-weeks" class="timeline-weeks" aria-label="Percurso de oito semanas"></ol>
+<noscript><p>Ative JavaScript para escolher a rota e abrir os marcadores. Os <a href="../roteiros/README.md">roteiros em Markdown</a> e os percursos abaixo continuam disponíveis sem JavaScript.</p></noscript>
+<div class="timeline-ending"><h3>Entrega → avaliação → epílogo</h3><p>A campanha reconverge no encerramento, conservando suas consequências. A entrega pode estar consistente, com pendências, exigir revisão ou ainda não ter avaliação. Aprendizagem e relações são dimensões separadas. O epílogo recupera somente o que aconteceu e oferece recomeçar, créditos ou sair.</p></div>
+<article id="timeline-capacity" class="timeline-capacity"><h3>O que pode ficar de fora de uma partida</h3><p><strong>Uma partida não mostra todas as alternativas.</strong> A vaga exclui duas campanhas; a mesa escolhida exclui as outras conversas daquele almoço; preferir encontros fora da casa de Joice conserva esse limite; recusar um favor bloqueia suas próximas etapas. Nas bancadas, muitas configurações podem ser revistas, mas a primeira tentativa e a versão publicada não são apagadas por isso.</p><p><strong>As janelas também excluem.</strong> Preparar a Mostra e a Prova exige semana 3; o evento da Mostra acontece na 4. Segundo passeio e seleção de Campus pelo avesso e remarcação da Copa exigem a 6. Feira só na 7. Adiar não estende uma janela além da semana 8. As noites de terça e quinta não oferecem os favores do bloco principal.</p><div id="timeline-feasibility"><p><strong>Não é possível concluir os quinze favores na mesma campanha.</strong> O limite vem do calendário, mesmo antes de procurar uma sequência perfeita: as atividades mínimas até as quinze conclusões somam <strong>1.050 minutos</strong>, já usando o retrato curto e o relato do concurso no lugar do evento. Confirmar o concurso também exige o encontro de Joice na semana 6, mais <strong>30 minutos</strong>. Os deslocamentos necessários fazem essa base de 1.080 minutos ultrapassar os blocos disponíveis.</p><div class="table-wrap"><table class="source-table"><caption>Limite superior do tempo disponível e limite inferior do tempo necessário · semanas 3–8</caption><thead><tr><th scope="col">Rota</th><th scope="col">Máximo disponível</th><th scope="col">Mínimo necessário</th><th scope="col">Resultado</th></tr></thead><tbody><tr><th scope="row">Saúde</th><td>1.260 min</td><td>1.080 + pelo menos 185 de viagem = 1.265 min</td><td>Excede em pelo menos 5 min</td></tr><tr><th scope="row">Startup</th><td>1.200 min</td><td>1.080 + pelo menos 160 de viagem = 1.240 min</td><td>Excede em pelo menos 40 min</td></tr><tr><th scope="row">Corporativo</th><td>1.080 min</td><td>1.080 min de atividade e encontro, mais deslocamentos obrigatórios</td><td>Não sobra tempo para viajar</td></tr></tbody></table></div><p>São limites favoráveis ao jogador: não são agendas realizáveis. Energia baixa, hora extra, espera entre semanas e outros encontros só acrescentam restrições. As noites de terça e quinta não oferecem favores e não ampliam esse teto. Concluir um favor também não significa ter visto todos os seus retornos, presentes, sessões ou escolhas.</p><p><strong>Aceitar ou iniciar quinze histórias é uma pergunta diferente.</strong> Esta conta prova a impossibilidade das quinze conclusões na mesma campanha; não define o máximo de aceites nem uma combinação ideal. A <a href="../roteiros/alcance-e-ramificacoes.md">matriz de alcance e ramificações</a> detalha a prova e as exclusões. Para planejar um recorte, consulte o <a href="../roteiros/favores/README.md">calendário e os pré-requisitos dos favores</a>.</p></div><p>Para expansão, registre cada novo marcador com entrada, janela, custo, escolha, consequência e retorno. Um requisito “pode acontecer na semana 6” só é alcançável se a agenda permitir chegar e realizar a ação naquela semana.</p></article>
+<div class="source-links"><a href="../roteiros/README.md">Todos os roteiros e ramos</a><a href="../guia/balanceamento.md">Densidade e limites das contagens</a><a href="../guia/cidade.md">Viagens, salas e relógio</a></div>
+</section>
+<section id="rotas" class="guide-section">
+<p class="eyebrow">Uma vaga, um projeto</p>
+<h2>Três histórias completas.</h2>
+<p>As rotas compartilham a abertura, a cidade, Joice e o epílogo. Cada uma tem equipe, problemas de uso, decisões e oficinas próprias. Para conhecer os três projetos, inicie três partidas.</p>
+<article id="rota-saude" class="route-guide">
+<h3>Saúde · ByeByeFumo</h3>
+<p>Parceiro clínico: <strong>Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG)</strong>.</p>
+<p>Um sistema web de apoio ao tratamento do tabagismo precisa acompanhar a rotina clínica sem transformar atendimento em preenchimento de tela. Emily apresenta uma equipe de oito especialistas; as doutoras Michelle e Nathalia trazem histórias, escalas, relatórios e notificações. A rota acompanha o projeto da primeira reunião à apresentação no Instituto, com recuperação de formulário, cadastro sem CPF, privacidade e segurança como questões concretas.</p>
+<details>
+<summary>Ler o percurso cena a cena — Saúde</summary>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · scene_1_quarto — a candidatura</h4>
+<p>A abertura compartilhada apresenta o quarto, os objetos e o currículo. A vaga de sistema web em parceria com a universidade escolhe a Saúde. A promessa de impacto social inicia a jornada, mas detalhes do cadastro e das integrações ainda terão de ser levantados.</p>
+<p class="source-links">
+<a href="../../game/story/act1_descoberta/scene_1_quarto.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · scene_2_escritorio — conhecer a equipe</h4>
+<p>Depois do ônibus, Emily recebe o protagonista no prédio do projeto. O escritório, os colegas e o ByeByeFumo dão rosto ao estágio. Os contatos entram no celular conforme a apresentação; estar no mesmo ambiente explica por que uma pessoa pode aparecer indisponível para mensagens.</p>
+<p class="source-links">
+<a href="../../game/story/act1_descoberta/scene_2_escritorio.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · scene_3_reuniao_inicial — o ciclo completo</h4>
+<p>A reunião apresenta elicitação, especificação, arquitetura, codificação, testes e implantação. O jogador pode perguntar por que cada etapa importa, como uma falha se propaga e como a equipe organiza o processo. Segurança aparece desde o começo, junto do primeiro registro no notebook.</p>
+<p class="source-links">
+<a href="../../game/story/act1_descoberta/scene_3_reuniao_inicial.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · scene_4_retorno_casa — levar perguntas para casa</h4>
+<p>O retorno à república permite organizar a primeira semana, abrir os contatos e preparar a próxima conversa. O bloco de tempo livre e o ponto de parada encerram a descoberta sem exigir explorar todos os lugares. A partir daqui a agenda distribui pessoas e atividades pela cidade.</p>
+<p class="source-links">
+<a href="../../game/story/act1_descoberta/scene_4_retorno_casa.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · scene_5_preparacao_entrevista — preparar a escuta</h4>
+<p>O trajeto e o café situam a preparação com Emily. O roteiro serve para descobrir situações de uso, não só pedir aprovação de uma solução desenhada. A forma de lidar com o atraso e de oferecer café constrói relação; o estudo de elicitação prepara a entrevista clínica.</p>
+<p class="source-links">
+<a href="../../game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · scene_6_entrevista_stakeholders — ouvir as médicas</h4>
+<p>Michelle e Nathalia descrevem o trabalho e disputam prioridade entre relatórios e notificações. Pedir um episódio recente ajuda a sair da lista abstrata de funcionalidades. A palavra “prático” precisa virar tarefa observável. Histórico de saúde, comorbidades, psiquiatria, álcool e tabagismo ampliam o levantamento.</p>
+<p class="source-links">
+<a href="../../game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · scene_7_avaliacao_requisitos — classificar e revisar</h4>
+<p>A equipe devolve feedback da entrevista. Três itens exigem distinguir requisito funcional, não funcional e desejo ainda não confirmado. O jogador recebe explicação e revisão orientada depois de uma resposta inadequada; a primeira tentativa continua registrada para o resumo de aprendizagem.</p>
+<p class="source-links">
+<a href="../../game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · scene_8_cafe_informal — aprender com colegas</h4>
+<p>No café, projetos antigos, hobbies, tarefas e perrengues abrem conversas diferentes. A revisão de código é discutida como prática de colaboração, com espaço para revisão própria e por pares. O conteúdo social aproxima a equipe antes da especificação, sem funcionar como entrevista com os stakeholders.</p>
+<p class="source-links">
+<a href="../../game/story/act2_levantamento/scene_8_cafe_informal.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · scene_9_retorno_casa_sem2 — consolidar o levantamento</h4>
+<p>A volta para casa fecha a semana de entrevistas e classificação. Notebook e contatos permitem reler o que foi registrado e conversar com quem está disponível. A próxima semana transforma situações clínicas em fluxos e critérios, em vez de tratar a primeira anotação como especificação pronta.</p>
+<p class="source-links">
+<a href="../../game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · scene_10_criacao_casos_uso — cadastro e exceções</h4>
+<p>Emily trabalha o UC1: Cadastro de Paciente, incluindo fluxos alternativos e palavras vagas. Quem observou o paciente sem CPF pode trazer essa pista: a alternativa provisória exige nome, data de nascimento e nome da mãe. É preciso confirmar essa regra; a oficina posterior mantém a pendência se ela não foi discutida.</p>
+<p class="source-links">
+<a href="../../game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · scene_11_almoco_equipe — escolher com quem sentar</h4>
+<p>Três mesas aproximam o jogador de Joseph e Heitor, César e Lucas, ou Daiana e Mateus. As conversas misturam trabalho e vida pessoal. A escolha distribui oportunidades de amizade e prepara o tom das cenas de código, qualidade e do aniversário; não muda qual projeto está sendo construído.</p>
+<p class="source-links">
+<a href="../../game/story/act3_especificacao/scene_11_almoco_equipe.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · scene_12_especificacao_requisitos — inspecionar antes de codar</h4>
+<p>Quatro inspeções encontram lacunas na escala HAD, na lista de substâncias, nas fronteiras da pontuação e na medição de desempenho. A escrita pede requisito e critério para avisar no mesmo dia a profissional quando um paciente faltar ao retorno. O feedback mostra por que informação ausente pode produzir implementações diferentes.</p>
+<p class="source-links">
+<a href="../../game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · scene_13_retorno_casa_sem3 — reler o documento</h4>
+<p>Em casa, a semana de casos de uso e inspeção vira material de estudo. O registro conserva o aprendizado e a escrita livre conserva o que foi redigido, mesmo quando ficou pendente. O fechamento dá lugar à arquitetura e à conversa sobre o que cabe na primeira entrega.</p>
+<p class="source-links">
+<a href="../../game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · scene_14_discussao_arquitetura — decisão e acordo</h4>
+<p>Monolito, microsserviços e modularização progressiva recebem argumentos concretos. Michelle pede integração com o Adeus Cigarro; a equipe mostra o impacto sobre autosave e escalas. O jogador negocia entregar a base primeiro ou investigar agora com nova data. Prometer tudo ou recusar sem conversa leva à revisão, não a uma integração entregue.</p>
+<p class="source-links">
+<a href="../../game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · scene_15_aniversario_surpresa — celebrar Mateus</h4>
+<p>Bolo, vaquinha, cartões, playlist, enfeites e slides oferecem formas de participar do aniversário de Mateus. Quem acompanhou o almoço reconhece melhor um detalhe da vida dele. A festa dá continuidade às relações do escritório antes de a cobrança do cronograma voltar ao centro.</p>
+<p class="source-links">
+<a href="../../game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 5 · Ato 4 · scene_16_reuniao_gerenciamento — priorizar o trabalho</h4>
+<p>A equipe avalia ritmo, prazo e retrabalho. Cabem dois itens: autosave do histórico e cálculo HAD com aviso de resposta incompleta cobrem a necessidade; gráficos 3D e integração do Adeus Cigarro disputam a mesma capacidade. A conversa de riscos e organização do time procura sustentar a entrega combinada.</p>
+<p class="source-links">
+<a href="../../game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 5 · Ato 4 · scene_17_tarde_estudos_tecnicos — estudar com retorno</h4>
+<p>Perguntas sobre critério de aceitação e code review conectam teoria e trabalho. É possível aprofundar o estudo ou seguir; qualidade e inteligência artificial abrem outros assuntos. Acertar todas as perguntas da tarde libera a Medalha de Estudo, enquanto os demais resultados recebem incentivo para continuar aprendendo.</p>
+<p class="source-links">
+<a href="../../game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 6 · Ato 5 · scene_18_codificacao_implementacao — construir e ensaiar</h4>
+<p>Rapidez, boas práticas, pair programming e inovação arriscada alteram o desenvolvimento. A bancada de cadastro permite ordenar validação, duplicidade e gravação e observar fichas recusadas que foram gravadas cedo demais. Terminar à noite abre a escolha entre virar a madrugada ou descansar e revisar pela manhã. A imagem final de interface não apaga pendências do ensaio.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 6 · Ato 5 · scene_18_2_codificacao_final — revisão da manhã</h4>
+<p>Cena auxiliar chamada quando o jogador deixa o trabalho da noite para a manhã seguinte. Reabre o ensaio e apresenta o diff de função, validação e documentação. Revisar função e validação pode conceder Código Limpo e Código sem Bugs; a entrega pode ser uma demo, um PR explicado ou um aviso direto ao grupo.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_18_2_codificacao_final.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 7 · Ato 5 · scene_19_testes_seguranca — testar e proteger</h4>
+<p>Testes e segurança colocam dados clínicos em foco: anonimizar exportações, registrar quem alterou um campo e responder a incidentes. A pista da senha emprestada pode trazer a recepção para a discussão de papéis. Bugs e vulnerabilidades encontrados geram conquista; a autoavaliação de maturidade pode chegar a Excelente e liberar Privacidade Levada a Sério.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_19_testes_seguranca.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 8 · Ato 5 · scene_20_deploy_final — conferir antes de publicar</h4>
+<p>A documentação, os testes e o backup entram no checklist. O jogador escolhe servidor próprio, nuvem ou Docker com CI/CD. Um bug crítico exige corrigir vazamento de memória, dividir a investigação ou fazer rollback. As pistas do backup nunca restaurado e do servidor que reinicia permitem questionar evidências que pareciam suficientes.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_20_deploy_final.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 8 · Ato 5 · scene_21_avaliacao_final — mostrar o que foi construído</h4>
+<p>A equipe demonstra o sistema às médicas e recupera o acordo sobre a integração, os casos do cadastro e a mentoria. A avaliação separa evidências da entrega, percurso de aprendizagem e relações; o protagonista volta ao quarto antes do epílogo compartilhado.</p>
+<p class="source-links">
+<a href="../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+</details>
+<details>
+<summary>Escolhas e consequências — Saúde</summary>
+<ul>
+<li>Entrevista: pedir uma situação recente e esclarecer “prático” produz informação verificável; escolher tela ou função antes de entender a rotina recebe revisão.</li>
+<li>UC1 e pista do CPF: só usar a pista observada na conversa confirma a alternativa provisória. Ter observado algo e tê-lo levado à decisão são estados distintos.</li>
+<li>Escopo: base_primeiro preserva autosave e escalas e adia a investigação do Adeus Cigarro; investigar_agora adia a entrega até entender a integração. O final retoma o acordo escolhido.</li>
+<li>Arquitetura: monolito, microsserviços e híbrido alteram argumentos e falas; a flag arquitetural não é requisito direto do final excelente.</li>
+<li>Código: a abordagem muda tempo e bugs. Virar a noite custa energia e uma hora do próximo bloco; descansar abre scene_18_2 e permite revisar o diff.</li>
+<li>Deploy: Docker concede Visão DevOps; investigar o vazamento concede Bug Crítico Resolvido; dividir o problema concede Trabalho em Equipe; rollback concede Resiliência. São consequências específicas, não quatro caminhos obrigatórios.</li>
+<li>Laços sociais: mesas de almoço, conversas, festa, ajuda e chat disponível podem aumentar amizade. As médicas são interlocutoras importantes, mas não entram na soma dos oito developers usada para as relações com a equipe.</li>
+</ul>
+</details>
+<details>
+<summary>Pessoas e aprendizados — Saúde</summary>
+<ul>
+<li>Emily · requisitos e guia do estágio; a roupa de campo aparece em encontro de tempo livre.</li>
+<li>Joseph · codificação e revisão; César · testes; Robert · gestão; Lucas · inteligência artificial; Daiana · qualidade; Heitor · projeto; Mateus · segurança e aniversariante.</li>
+<li>Dra. Michelle e Dra. Nathalia · profissionais do Instituto, fontes do levantamento e da validação; Nathalia conduz a mentoria Um dia de ambulatório.</li>
+<li>Dona Célia · paciente no arco de mentoria, que testa o protótipo; colegas e equipe da recepção dão contexto às observações do ambulatório.</li>
+<li>Joice · amiga do campus nas três rotas. Moda, design, rascunhos e companhia; não integra a equipe avaliada no estágio. A casa exige convite e a rotina depende da semana.</li>
+</ul>
+<ul>
+<li>Oito registros centrais: ciclo de vida, entrevista, classificação, casos de uso, inspeção, arquitetura, testes e segurança, implantação.</li>
+<li>Atividades: caça à ambiguidade, requisito e critério por escrito, planejamento com capacidade, rastreabilidade até testes e oficina de cadastro.</li>
+<li>Mentoria opcional Um dia de ambulatório: triagem e escala no papel; retorno de paciente; quem vê o quê; consulta de 15 minutos; paciente no protótipo. Cinco encontros concluem Olhar de Ambulatório.</li>
+<li>Pistas: paciente sem CPF, escala pela metade, formulário perdido, senha emprestada, servidor que reinicia e backup nunca restaurado. Cada uma tem janela e uso próprio; o estado e os resumos distinguem encontrar de usar.</li>
+<li>Aulas abertas: hierarquia e feedback, critério observável e capacidade. Guardar a ideia conserva a primeira experiência; aplicar exige uma operação real no instrumento da rota. A nota sozinha não altera o produto nem certifica competência.</li>
+</ul>
+</details>
+</article>
+<article id="rota-startup" class="route-guide">
+<h3>Startup · GranaGo</h3>
+<p>No segundo andar de um casarão em Botafogo, a GranaGo prepara a versão 1.0 antes da chegada dos calouros e do demo day da Aceleradora Maré. O beta tem cerca de 800 estudantes, nota 3,4 e retenção de 30 dias caindo de 40% para 22%. Bia precisa confiar no total do mês; Vinícius quer tração e importação bancária. Um almoço duplicado liga a rotina de quem usa a decisões de produto, sincronização, privacidade e escopo.</p>
+<details>
+<summary>Ler o percurso cena a cena — Startup</summary>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · st_01_chegada — o beta tem um problema</h4>
+<p>Tainá apresenta Otávio, Davi e Lorena, o aplicativo de gastos e o painel de métricas. As avaliações repetem total errado e impossibilidade de apagar um lançamento. O prazo de oito semanas une versão 1.0 e demo day; o jogador escolhe por onde começar a conhecer o trabalho e recebe os contatos da equipe.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_01_chegada.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · st_02_reuniao_ciclo — mínimo no escopo</h4>
+<p>Vinícius abre a reunião e sai para falar com investidores. Tainá mostra Kanban e um ciclo curto que conserva descoberta, construção, testes e medição. A pergunta sobre MVP distingue resolver um problema real de entregar um app inteiro sem acabamento ou um protótipo só para o pitch.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_02_reuniao_ciclo.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · st_03_casa_sem1 — sentir o duplicado</h4>
+<p>No ônibus, o jogador lança um lanche de R$ 7. O túnel derruba a conexão, um novo toque em Salvar e o reenvio fazem o total subir R$ 14. Em casa, o defeito deixa de ser só avaliação da loja: horário, lugar e passos viram perguntas para a entrevista.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_03_casa_sem1.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · st_04_preparacao — dados para perguntar melhor</h4>
+<p>Lorena agrupa avaliações e suporte; Tainá prepara a entrevista com Bia e Vinícius. O roteiro adequado combina episódios recentes e dados já existentes, sem levar a tela pronta para aprovação. O estudo na sala de vidro também permite examinar a pasta da entrevista e guardar a diferença entre episódio e opinião.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_04_preparacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · st_05_entrevista — Bia e Vinícius</h4>
+<p>Pedir a última situação em que o app atrapalhou revela o gasto duplicado. “Fácil” precisa virar algo que Bia consiga fazer; a divergência com o CEO deve voltar ao objetivo comum de confiar no total e continuar usando. As duas pessoas viram contatos; o Open Finance permanece uma ideia a investigar.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_05_entrevista.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · st_06_classificacao — separar regra e hipótese</h4>
+<p>Excluir um gasto é comportamento funcional; abrir a lista com desempenho mensurável é não funcional. Importação bancária exige evidência e restrições como consentimento e parceiro autorizado. O feedback impede transformar pedido do CEO automaticamente em obrigação da versão 1.0 e incentiva anotar contexto suficiente para confirmar depois.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_06_classificacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · st_07_social — conhecer Davi e Lorena</h4>
+<p>O primeiro app, a mudança da sala de aula para tecnologia e aplicativos bancários irritantes abrem histórias pessoais. Assistir a testes com calouros, jogar no sábado ou descansar dão respostas sociais diferentes. Lorena também poderá conduzir o Clube das Testers nas intermissões.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_07_social.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · st_08_casa_sem2 — voltar ao contexto do defeito</h4>
+<p>Em casa, as anotações da entrevista e a conversa por mensagem aproximam o relato do ônibus da investigação técnica. A semana fecha a fase de levantamento. O jogador conserva o que aprendeu e prepara a passagem de queixa para história de usuário, critério e exceção.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_08_casa_sem2.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · st_09_historias — R$ 100, R$ 80 ou cancelar</h4>
+<p>A história pede exclusão com confirmação para recuperar a confiança no total. O critério usa R$ 100 com um gasto de R$ 20: confirmar deixa R$ 80; cancelar mantém R$ 100. Há caça à ambiguidade e opção de organizar total, lançamentos e ações na prévia por seleção e troca de posições.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_09_historias.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · st_10_almoco — vínculos no casarão</h4>
+<p>Sentar com Otávio e Davi ou com Tainá e Lorena abre conversas e laços diferentes. A equipe pequena ganha história fora das reuniões. O almoço funciona como pausa antes da inspeção: uma oportunidade de conhecer colegas, não um atalho para acertar todos os requisitos.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_10_almoco.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · st_11_inspecao — três defeitos e uma escrita</h4>
+<p>O RF03 deixa “muito” sem medida; o RF05 omite confirmação, cancelamento e recálculo; RF08 e RNF02 entram em conflito sobre dados. Depois de inspecionar, o jogador redige requisito e critério para corrigir o valor de um gasto maior que zero e refletir a alteração na lista e no total.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_11_inspecao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · st_12_casa_sem3 — revisar o próprio rascunho</h4>
+<p>O texto escrito reaparece como foi guardado, ou como pendência se o exercício não foi confirmado. Surge outra pergunta: o que acontece ao corrigir um gasto de um mês já fechado? A escrita é retomável; a dúvida vai para Bia em vez de ser resolvida por suposição.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_12_casa_sem3.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · st_13_arquitetura — um identificador e um acordo</h4>
+<p>O celular gera um identificador por lançamento e o servidor ignora repetições desse mesmo ID; valores ficam em centavos inteiros. Vinícius pede Open Finance. O jogador confirma entregar exclusão e duplicado primeiro ou investigar a parceria agora e renegociar a data. O acordo preserva qualidade e explicita que investigação não entrega integração.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_13_arquitetura.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · st_14_comemoracao — mil estudantes</h4>
+<p>A equipe celebra o marco de cadastros com playlist, nomes de beta testers e guaraná. Os brindes podem valorizar retenção, acolhimento ou o próximo bug encontrado antes do usuário. A festa não resolve a métrica de produto: cadastro é um marco; voltar a usar continua sendo o desafio.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_14_comemoracao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 5 · Ato 4 · st_15_gestao — fazer caber</h4>
+<p>O plano escolhe dois de quatro itens: confirmação com cancelamento e lista/total após excluir ou sincronizar são necessários; medalhas e redes sociais ficam de fora. Riscos precisam de dono, gatilho e plano. Retenção e total conferido são mais úteis que downloads ou número de funcionalidades no demo day.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_15_gestao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 6 · Ato 5 · st_16_codificacao — reproduzir, corrigir e revisar</h4>
+<p>Testes do critério e do cancelamento precedem um PR pequeno. Na oficina, abrir a confirmação já apaga AL-18 na versão defeituosa: comparar antes/depois, trocar para excluir ao confirmar e testar cancelar, confirmar e desfazer produz evidência local. O review também questiona dados pessoais nos logs e a repetição do mesmo ID.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_16_codificacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 7 · Ato 5 · st_17_testes_seguranca — pico e dados financeiros</h4>
+<p>O teste de carga simula o almoço dos calouros, em vez de confiar que a infraestrutura escalará sozinha. Tokens exigem armazenamento seguro; excluir conta precisa tratar dados e consentimentos. Pistas sobre conexões e e-mail nos logs ampliam a investigação. Resolver um bug sozinho até tarde reduz energia e tempo livre seguinte.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_17_testes_seguranca.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 8 · Ato 5 · st_18_lancamento — lojas, calouros e demo day</h4>
+<p>A versão passa pelas lojas e deve chegar a 10%, 50% e 100% com acompanhamento e feature flag. O teste prévio de carga muda a passagem pelo pico: tranquila ou com correção após lentidão. Na Maré, o jogador ajuda a preparar o pitch, vê a prévia com o layout salvo e recebe a avaliação de Bia e Vinícius.</p>
+<p class="source-links">
+<a href="../../game/story/rota_startup/st_18_lancamento.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+</details>
+<details>
+<summary>Escolhas e consequências — Startup</summary>
+<ul>
+<li>A primeira resposta adequada conta em 24 decisões centrais; corrigir depois permite seguir, mas não converte a primeira tentativa em acerto sem apoio.</li>
+<li>Negociação: base_primeiro mantém exclusão segura e correção do duplicado na 1.0; investigar_agora reserva uma semana de Otávio e exige renegociar a data. São dois acordos válidos.</li>
+<li>Planejamento: a primeira cobertura dos dois itens necessários importa para Foco no MVP. A escrita confirmada libera Primeiro rascunho após autoavaliação; não há correção semântica automática do texto.</li>
+<li>Implementação: começar por testes e PR pequeno, revisar os logs e testar idempotência pode liberar Revisão que protege. Refazer a tela por animação ou programar rápido recebe consequência e revisão.</li>
+<li>A oficina não apaga todas as compras do mesmo valor: AL-17 e AL-18 apontam para o mesmo recibo C-071; TR-09 também vale R$ 20, mas representa outra compra.</li>
+<li>Rollout, teste de carga, revisão de loja, acessibilidade, logs e retenção deixam retornos narrativos no lançamento. A amizade participa da despedida; a avaliação técnica vem da entrega demonstrada.</li>
+</ul>
+</details>
+<details>
+<summary>Pessoas e aprendizados — Startup</summary>
+<ul>
+<li>Tainá Duarte · produto, requisitos e mentoria do estágio; Otávio Ramos · CTO, arquitetura e dados.</li>
+<li>Davi Matsuda · desenvolvimento mobile e pair programming; Lorena Bezerra · qualidade, pesquisa, acessibilidade e Clube das Testers.</li>
+<li>Vinícius Prado · CEO e pressão por tração e demo day; Beatriz Tavares, Bia · estudante, bolsista e usuária do beta que precisa confiar no orçamento.</li>
+<li>Joana, Rayane e Ítalo · participantes do arco de testes; suas experiências trazem leitor de tela, primeiro uso e relato de bug reproduzível.</li>
+<li>Joice · amiga do campus nas três rotas. Moda, design, rascunhos e companhia; não integra a equipe avaliada no estágio. A casa exige convite e a rotina depende da semana.</li>
+</ul>
+<ul>
+<li>Oito registros: MVP e ciclo curto; da queixa ao requisito; tipos; história, critério e limite; inspeção; negociação de mudança; capacidade, riscos e métricas; LGPD e Open Finance.</li>
+<li>Oito conquistas pedagógicas: Ouvido de produto, Dado/quando/então, Lupa de requisitos, Primeiro rascunho, Acordo possível, Foco no MVP, Revisão que protege e Guardião dos dados.</li>
+<li>Mentoria opcional Clube das Testers, com Lorena: apresentar o beta, cinco tarefas cronometradas, leitor de tela de Joana, calouros e pico, primeiro relato de bug. Cinco encontros concluem a conquista extra do arco.</li>
+<li>Pistas: desistir no meio, salvar duas vezes no subsolo, só no dia da bolsa, lixeira sem nome, conexões no limite, e-mail no relatório, dois dias na fila da loja e pergunta sobre retenção.</li>
+<li>Aulas abertas: hierarquia e feedback, critério observável e capacidade. Guardar a ideia conserva a primeira experiência; aplicar exige uma operação real no instrumento da rota. A nota sozinha não altera o produto nem certifica competência.</li>
+</ul>
+</details>
+</article>
+<article id="rota-corporativo" class="route-guide">
+<h3>Corporativo · Compasso</h3>
+<p>Uma distribuidora de energia mantém o SGC desde 2008. O chamado 48213 aparece Resolvido, mas sem solução descrita, e Edson ainda precisa telefonar para saber do equipamento. O Compasso nasce ao lado do legado para mostrar o acompanhamento e registrar mudanças sem interromper o atendimento. A rota une entrevistas, regras antigas, memória de Jorge, transição gradual e uma janela de implantação que precisa saber parar e voltar.</p>
+<details>
+<summary>Ler o percurso cena a cena — Corporativo</summary>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · co_01_chegada — o chamado 48213</h4>
+<p>Valéria apresenta Jorge, Kauã e Ingrid na torre do Grupo Vértice. O SGC antigo continua em operação; o Compasso não recebe uma folha em branco. A tela com chamado resolvido e solução vazia estabelece o problema. Conversar com o legado, desenvolvimento ou qualidade oferece primeiros vínculos e perguntas.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_01_chegada.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · co_02_ciclo_legado — entender antes de trocar</h4>
+<p>A mudança evolutiva deve preservar o que já funciona. A opção adequada combina compreender o comportamento atual e testes de regressão; reescrever tudo ou alterar diretamente a tela ignora dependências. RFC, CAB, janela e rollback entram no ciclo. Na central, o tempo livre pode revelar três ligações de acompanhamento em vinte minutos.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_02_ciclo_legado.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 1 · Ato 1 · co_03_casa_sem1 — acesso é responsabilidade</h4>
+<p>Valéria envia referências para começar a leitura e o jogador decide como responder. O notebook conserva as orientações e o primeiro registro. Dados e chamados pertencem ao ambiente da empresa: receber acesso não autoriza retirar informações nem aprovar sozinho uma mudança em produção.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_03_casa_sem1.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · co_04_preparacao — arqueologia do SGC</h4>
+<p>Chamados reais, código, rotinas do banco e pessoas devem ser cruzados; o manual de 2011 não prova o que roda agora. Jorge explica a regra das 72 horas e sua história. Registrar motivo e data no wiki transforma memória individual em referência que outra pessoa pode revisar.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_04_preparacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · co_05_entrevista — central e campo</h4>
+<p>Rosângela e Edson contam a última dificuldade com um chamado. O jogador precisa esclarecer “fácil” e buscar o que cada um quer evitar, com um dado aceitável para ambos. As ligações da central e o retorno de campo ajudam a encontrar um problema comum sem escolher um vencedor pela hierarquia.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_05_entrevista.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · co_06_avaliacao — desempenho e restrição</h4>
+<p>O requisito de tempo recebe número, carga e ponto de medição. A regra de não interromper o SGC limita a solução e exige gestão de mudanças. A classificação separa comportamento, qualidade e restrições do ambiente. Valéria devolve feedback e deixa espaço para conversar sobre o primeiro requisito mal escrito.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_06_avaliacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · co_07_cafe — o legado tem história</h4>
+<p>Jorge e Kauã conversam sobre programar em 2008, trabalhar com legado e códigos estranhos. Perguntar o que vale trocar ou o que nunca pode mudar sem teste expõe perspectivas complementares. A conversa aproxima gerações sem transformar o sistema antigo ou quem o criou em vilão.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_07_cafe.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 2 · Ato 2 · co_08_casa_sem2 — histórias além do expediente</h4>
+<p>A troca de mensagens continua o humor sobre o SGC e pode levar uma história a Jorge. O fechamento guarda a semana de fontes cruzadas, entrevistas e avaliação. Na etapa seguinte, o foco deixa de ser só saber que a consulta falha: será preciso definir exatamente o que deve aparecer para o solicitante.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_08_casa_sem2.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · co_09_historias — estado e solução juntos</h4>
+<p>O critério liga a ação do suporte à consulta pública: Resolvido e o texto da solução aparecem juntos. Sem descrição, o chamado deve continuar Em atendimento e orientar o preenchimento. A ambiguidade é trabalhada antes do código. A prévia do Compasso mostra o fluxo proposto, ainda sem equivaler a implantação.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_09_historias.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · co_10_almoco — memória e equipe</h4>
+<p>Sentar com Jorge e Ingrid ou com Valéria e Kauã aproxima pessoas e assuntos diferentes. A caneca e os causos do SGC reforçam a história do trabalho. Esses encontros preparam tanto a colaboração técnica quanto a homenagem de Jorge, sem substituir o registro das regras de negócio.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_10_almoco.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · co_11_inspecao — reabrir não é só um botão</h4>
+<p>O RF-05 omite quem reabre, até quando, motivo e preservação da solução anterior. O RNF-01 exige medição; o fechamento com solução entra em conflito com a RN-07. A dona da regra participa da resolução. O jogador escreve requisito e critério de reabertura e o guarda com autoavaliação.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_11_inspecao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 3 · Ato 3 · co_12_casa_sem3 — reler e perguntar</h4>
+<p>O rascunho reaparece no celular ou continua registrado como pendência. O jogador pensa em quem reabre, por quê e o que fica visível. Uma foto enviada por Jorge convida a perguntar pelas pessoas e a guardar a memória no wiki, em vez de deixar tudo preso à conversa daquele dia.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_12_casa_sem3.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · co_13_arquitetura — conviver e negociar</h4>
+<p>O Compasso cresce ao lado do SGC por uma camada de tradução e assume funções aos poucos. A trilha guarda inclusões com quem, perfil, quando e valores antes/depois. O pedido de WhatsApp pode ficar para investigação posterior ou ser investigado agora com data renegociada; o acordo precisa ser lido e confirmado com ambos.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_13_arquitetura.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 4 · Ato 4 · co_14_comemoracao — o conhecimento de Jorge</h4>
+<p>Bolo, caneca e cartão coletivo preparam a homenagem. Propor o wiki Causos do SGC pode gerar a conquista Memória Viva quando Jorge aceita gravar; um brinde ou piada seguem outros retornos. A celebração reconhece o legado humano antes da preparação da mudança técnica.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_14_comemoracao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 5 · Ato 4 · co_15_gestao — uma janela com plano de volta</h4>
+<p>Cabem dois itens: consulta com estado/atendente/solução e bloqueio de resolução sem descrição cobrem a necessidade; tema de cores e PDF ficam de fora. A RFC normal precisa de impacto, regressão e rollback. Ensaiar a carga em cópia define a parada; ficar até 22h30 custa energia e trinta minutos da intermissão.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_15_gestao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 6 · Ato 5 · co_16_codificacao — regra no servidor</h4>
+<p>Testes de caracterização incluem a rotina das 72 horas antes de uma mudança pequena. Na oficina, o jogador compara bloqueio só na tela, atualização atômica do chamado e alteração de todos os chamados; só a segunda protege a operação correta. O PR precisa recusar descrição vazia na API, inclusive quando contém apenas espaços.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_16_codificacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 7 · Ato 5 · co_17_testes_seguranca — tentar o acesso proibido</h4>
+<p>O quadro de rastreabilidade e a oficina de perfis verificam solicitante em chamado alheio, atendente em outro setor e atendente na trilha. A recusa deve acontecer na operação e deixar registro. Regressão cobre o SGC atingido pelo Compasso, incluindo RN-07 e relatório mensal. A senha no repositório deve ser relatada sem expor ou culpar colegas.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_17_testes_seguranca.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+<article class="scene-row">
+<h4>Semana 8 · Ato 5 · co_18_implantacao_avaliacao — voltar uma parte e continuar</h4>
+<p>Na janela de sábado, a carga de histórico falha. A decisão adequada reverte só esse passo, mantém a base conferida, registra o problema e agenda nova carga. O acordo muda piloto ou liberação ampla. Edson reabre a amostra com motivo e solução anterior preservada. A avaliação retorna às necessidades da central e do campo; Jorge e a equipe fecham os arcos sociais.</p>
+<p class="source-links">
+<a href="../../game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy">Abrir roteiro-fonte</a>
+</p>
+</article>
+</details>
+<details>
+<summary>Escolhas e consequências — Corporativo</summary>
+<ul>
+<li>A rota registra 21 decisões pedagógicas centrais e permite revisão orientada. O desempenho aparece junto de relações e conquistas, sem reduzir a história a uma pergunta final.</li>
+<li>Fontes: cruzar chamado, código, banco e usuários evita tomar o manual ou a memória de uma pessoa como verdade completa.</li>
+<li>Negociação: base_primeiro entrega consulta e bloqueio e investiga WhatsApp depois; investigar_agora renegocia a data e mantém um piloto. O parecer e a liberação completa continuam sendo próximos passos, não integração já entregue.</li>
+<li>Oficina: resolver só na tela deixa estado interno e público divergentes; aplicar a todos altera chamados indevidos. A alteração atômica valida e publica somente o chamado escolhido, incluindo tratamento explícito da RN-07.</li>
+<li>Segurança: esconder botão não bloqueia URL. Os testes tentam operações por perfil e setor e registram recusas. A nota interna da central não vira solução pública.</li>
+<li>Implantação: critério de parada leva a rollback parcial do histórico, sem improvisar correção manual em produção. A reabertura registra retorno de uso; não prova que a VPN já foi reparada.</li>
+<li>Homenagem e mentoria: gravar Causos do SGC pode gerar Memória Viva e a entrega da caneca de 2008. Esse arco social não entra no total de conquistas pedagógicas do final.</li>
+</ul>
+</details>
+<details>
+<summary>Pessoas e aprendizados — Corporativo</summary>
+<ul>
+<li>Valéria Nogueira · mentora e coordenação do trabalho; Jorge Takeda · memória do SGC, dependências e mentor de Causos do SGC.</li>
+<li>Kauã Ferreira · desenvolvimento e parceiro de código; Ingrid Batista · qualidade, testes e gestão de mudança.</li>
+<li>Rosângela Arruda · supervisora da central e dona das regras do atendimento; Edson Moura · solicitante da equipe de campo, que precisa acompanhar e reabrir demandas.</li>
+<li>A central e a equipe de campo mostram as consequências de uma informação incompleta. Wellington aparece no contexto do chamado 48213; a oficina usa amostras locais, não chamados de produção.</li>
+<li>Joice · amiga do campus nas três rotas. Moda, design, rascunhos e companhia; não integra a equipe avaliada no estágio. A casa exige convite e a rotina depende da semana.</li>
+</ul>
+<ul>
+<li>Oito registros: manutenção e mudança controlada, leitura do legado, elicitação, classificação, critério e limite, inspeção, transição e auditoria, verificação de segurança e regressão.</li>
+<li>Oito conquistas pedagógicas: Arqueologia do Legado, Escuta que Pergunta, Inspeção em Dia, Acordo Registrado, Troca com o Avião Voando, Rede de Regressão, Guardião da Trilha e Janela Cumprida. Memória Viva é a nona e é social; as conquistas são mostradas no percurso de aprendizagem, separadas da avaliação técnica.</li>
+<li>Mentoria opcional Causos do SGC: caneca de 2008 e Tia Neide, codificação de 2014, fuso do Norte, primeiro causo no wiki, mapa dos causos. Cinco encontros concluem a conquista extra Causos Registrados.</li>
+<li>Pistas: três ligações em vinte minutos, três espaços na solução, codificação antiga, hora do Norte, botão que só sumiu, linha provisória no build e tempo para voltar. O fuso do Norte permanece fora da mudança da bancada.</li>
+<li>Aulas abertas: hierarquia e feedback, critério observável e capacidade. Guardar a ideia conserva a primeira experiência; aplicar exige uma operação real no instrumento da rota. A nota sozinha não altera o produto nem certifica competência.</li>
+</ul>
+</details>
+</article>
+<article id="finais">
+<h3>O que o encerramento avalia</h3>
+<p>A entrega tem quatro estados: <strong>Entrega consistente</strong>, <strong>Com pendências</strong>, <strong>Requer revisão</strong> ou <strong>Ainda sem avaliação</strong>. O resultado vem dos casos executados na revisão incorporada, dos acordos e da atualidade das evidências. Caso ausente permanece não observado; uma falha crítica demonstrada exige revisão. Na Saúde, confira os cinco casos do cadastro. Na GranaGo, cancelar, confirmar e desfazer precisam preservar lançamentos e total. No Compasso, resolução, RN-07 e permissões precisam concordar.</p>
+<p>Aprendizagem conserva a primeira tentativa e a revisão orientada. A escrita livre tem autoavaliação, sem correção semântica automática. Relações mudam a convivência e a despedida. Amizade e conquistas não substituem a demonstração técnica. O epílogo oferece recomeçar, créditos ou sair.</p>
+<div class="source-links">
+<a href="../../game/logic/entrega_projeto.rpy">Regras da entrega</a>
+<a href="../roteiros/README.md">Ramos, condições e recursos por roteiro</a>
+</div>
+</article>
+</section>
+<section id="cidade" class="guide-section">
+<p class="eyebrow">Lugares, horários e pessoas</p>
+<h2>Uma cidade entre as semanas.</h2>
+<p id="mundo">A cidade é ficcional e inspirada no Rio de Janeiro. Os marcadores representam endereços; os pontos de interesse são salas e atividades dentro deles. O painel do mapa mostra quem está presente, o que está aberto e as ações disponíveis naquele bloco. Existe uma alternativa em lista.</p>
+<ol>
+<li>Escolha um endereço e confira a previsão de chegada. O trajeto cobra minutos conforme os bairros e o meio.</li>
+<li>No lugar, escolha a sala ou atividade disponível. A agenda depende de rota, semana, horário, convite e decisões.</li>
+<li>Use <strong>Outras salas</strong> para trocar entre salas abertas do mesmo prédio: não há nova viagem nem custo de deslocamento.</li>
+<li>Converse, observe, estude, descanse ou aceite um favor. A própria ação pode consumir minutos e energia.</li>
+<li>Volte à República para encerrar o tempo livre e continuar a campanha.</li>
+</ol>
+<p>O relógio determina manhã, tarde e noite. A luz e as transições acompanham o contexto de chegada. Ônibus, metrô, calçada, campus, escada e elevador têm apresentações próprias. Portas e móveis desenhados não são automaticamente interativos; salas reservadas exigem o acesso correspondente.</p>
+<p>A República é a moradia nas três rotas. Polo de Tecnologia e Instituto concentram a Saúde; Casarão e Aceleradora pertencem ao cotidiano da GranaGo; Torre Vértice e Subestação Caju ao Compasso. Há entradas públicas nas outras rotas, sem acesso automático ao trabalho privado. Casa de Joice exige convite. Praça, cafés, orla e os endereços dos favores ampliam a convivência.</p>
+<div class="source-links">
+<a href="navegacao.html">Guia de navegação interna</a>
+<a href="#lugares">Todos os lugares e imagens</a>
+<a href="../../game/data/mapa_cidade.rpy">Lugares e trajetos</a>
+<a href="../../game/logic/intermissao.rpy">Tempo livre e agenda</a>
+</div>
+</section>
+<section id="elenco" class="guide-section">
+<p class="eyebrow">Trabalho e convivência</p>
+<h2>Quem participa da história.</h2>
+<p>Os papéis abaixo são os personagens declarados no jogo. Uma pessoa pode participar de uma cena sem ser contato do telefone; conhecer alguém também não garante disponibilidade para conversar. Abra os arquivos de cada ficha para consultar retratos, roupas e expressões.</p>
+<p class="count-method"><strong>Como ler as contagens:</strong> são statements literais de fala sob labels dos arquivos de produção, incluindo alternativas mutuamente exclusivas e helpers. Não são falas vistas numa partida nem medida de importância narrativa. Texto de telas, opções de menu, chat, narração e prompts ficam fora dos números de cada personagem. O <a href="../guia/personagens.md">inventário de personagens</a> explica o método; <a href="../guia/falas-por-fonte.csv">falas por fonte</a> localiza labels e linhas; <a href="../guia/aparicoes-visuais.csv">aparições visuais</a> inclui referências de presença silenciosa, sem tratá-las como execução.</p>
+<div class="guide-cast">
+<article class="guide-person">
+<h3>Tomás Azevedo</h3>
+<!-- npc-counts:copa_tomas:begin -->
+<p class="character-count"><strong>25 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tomás Azevedo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:copa_tomas:end -->
+<img loading="lazy" src="../../game/images/characters/copa_tomas/a_aberto.png" alt="Tomás Azevedo">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Tomás Azevedo</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/copa_tomas/a_aberto.png">a_aberto.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_tomas/a_comparando.png">a_comparando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_tomas/a_prancheta.png">a_prancheta.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_tomas/b_banco.png">b_banco.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_tomas/b_cartao.png">b_cartao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_tomas/b_reserva.png">b_reserva.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Danilo Moura</h3>
+<!-- npc-counts:copa_danilo:begin -->
+<p class="character-count"><strong>39 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Danilo Moura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:copa_danilo:end -->
+<img loading="lazy" src="../../game/images/characters/copa_danilo/a_escuta.png" alt="Danilo Moura">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Danilo Moura</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/copa_danilo/a_escuta.png">a_escuta.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_danilo/a_papel.png">a_papel.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_danilo/a_pendencia.png">a_pendencia.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_danilo/b_copia.png">b_copia.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_danilo/b_diferencas.png">b_diferencas.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_danilo/b_escuta.png">b_escuta.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Renato Nakamura</h3>
+<!-- npc-counts:copa_renato:begin -->
+<p class="character-count"><strong>37 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Renato Nakamura</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:copa_renato:end -->
+<img loading="lazy" src="../../game/images/characters/copa_renato/a_anotando.png" alt="Renato Nakamura">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Renato Nakamura</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/copa_renato/a_anotando.png">a_anotando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_renato/a_narrando.png">a_narrando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_renato/a_notebook.png">a_notebook.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_renato/b_celular.png">b_celular.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_renato/b_conversa.png">b_conversa.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/copa_renato/b_seta.png">b_seta.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>César</h3>
+<!-- npc-counts:developer_test:begin -->
+<p class="character-count"><strong>110 falas estáticas</strong> · 19 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de César</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_test:end -->
+<img loading="lazy" src="../../game/images/characters/developer_test/portrait.png" alt="César">
+<p>equipe</p>
+<p>Jovem prodígio dos testes, faz tudo com eficiência.</p>
+<details>
+<summary>Arquivos de César</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_test/confident.png">confident.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_test/enthusiastic.png">enthusiastic.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_test/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_test/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_test/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_test_retorno.png">developer_test_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_test_retorno_positive.png">developer_test_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_test_retorno_thinking.png">developer_test_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Joseph</h3>
+<!-- npc-counts:developer_coding:begin -->
+<p class="character-count"><strong>114 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joseph</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_coding:end -->
+<img loading="lazy" src="../../game/images/characters/developer_coding/portrait.png" alt="Joseph">
+<p>equipe</p>
+<p>Desenvolvedor sênior, crítico e experiente, já liderou vários projetos.</p>
+<details>
+<summary>Arquivos de Joseph</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_coding/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_coding/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_coding/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_coding/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_coding_retorno.png">developer_coding_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_coding_retorno_positive.png">developer_coding_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_coding_retorno_thinking.png">developer_coding_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Robert</h3>
+<!-- npc-counts:developer_management:begin -->
+<p class="character-count"><strong>80 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Robert</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_management:end -->
+<img loading="lazy" src="../../game/images/characters/developer_management/portrait.png" alt="Robert">
+<p>equipe</p>
+<p>Gerente jovem, organizado, querido pela equipe.</p>
+<details>
+<summary>Arquivos de Robert</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_management/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_management/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_management/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_management_base_positive.png">developer_management_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_management_retorno.png">developer_management_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_management_retorno_positive.png">developer_management_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_management_retorno_thinking.png">developer_management_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Emily</h3>
+<!-- npc-counts:developer_requirements:begin -->
+<p class="character-count"><strong>195 falas estáticas</strong> · 22 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Emily</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_requirements:end -->
+<img loading="lazy" src="../../game/images/characters/developer_requirements/portrait.png" alt="Emily">
+<p>equipe</p>
+<p>Especialista em requisitos, comunicativa, detalhista e proativa.</p>
+<details>
+<summary>Arquivos de Emily</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_requirements/enthusiastic.png">enthusiastic.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_requirements/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_requirements/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_requirements/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_requirements/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/emily_campo_neutral.png">emily_campo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/emily_campo_positive.png">emily_campo_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/emily_campo_thinking.png">emily_campo_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Lucas</h3>
+<!-- npc-counts:developer_ai:begin -->
+<p class="character-count"><strong>61 falas estáticas</strong> · 16 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lucas</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_ai:end -->
+<img loading="lazy" src="../../game/images/characters/developer_ai/portrait.png" alt="Lucas">
+<p>equipe</p>
+<p>Especialista em IA e ML. Animado, detalhista, sempre com ideias inovadoras.</p>
+<details>
+<summary>Arquivos de Lucas</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_ai/concentrated.png">concentrated.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_ai/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_ai/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_ai/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_ai_retorno.png">developer_ai_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_ai_retorno_positive.png">developer_ai_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_ai_retorno_thinking.png">developer_ai_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Daiana</h3>
+<!-- npc-counts:developer_quality:begin -->
+<p class="character-count"><strong>85 falas estáticas</strong> · 17 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Daiana</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_quality:end -->
+<img loading="lazy" src="../../game/images/characters/developer_quality/portrait.png" alt="Daiana">
+<p>equipe</p>
+<p>Apaixonada por ensinar e qualidade de software.</p>
+<details>
+<summary>Arquivos de Daiana</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_quality/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_quality/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_quality/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_quality/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_quality_retorno.png">developer_quality_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_quality_retorno_positive.png">developer_quality_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_quality_retorno_thinking.png">developer_quality_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Heitor</h3>
+<!-- npc-counts:developer_project:begin -->
+<p class="character-count"><strong>50 falas estáticas</strong> · 12 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Heitor</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_project:end -->
+<img loading="lazy" src="../../game/images/characters/developer_project/portrait.png" alt="Heitor">
+<p>equipe</p>
+<p>Arquiteto de software e bancos, fala pouco, mas certeiro.</p>
+<details>
+<summary>Arquivos de Heitor</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_project/confident.png">confident.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_project/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_project/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_project/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_project_retorno.png">developer_project_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_project_retorno_positive.png">developer_project_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_project_retorno_thinking.png">developer_project_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Mateus</h3>
+<!-- npc-counts:developer_security:begin -->
+<p class="character-count"><strong>103 falas estáticas</strong> · 11 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Mateus</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:developer_security:end -->
+<img loading="lazy" src="../../game/images/characters/developer_security/portrait.png" alt="Mateus">
+<p>equipe</p>
+<p>Senior, fala devagar e preza segurança dos sistemas.</p>
+<details>
+<summary>Arquivos de Mateus</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/developer_security/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_security/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/developer_security/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_security_base_positive.png">developer_security_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_security_retorno.png">developer_security_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_security_retorno_positive.png">developer_security_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/developer_security_retorno_thinking.png">developer_security_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Rafa</h3>
+<!-- npc-counts:npc_roommate:begin -->
+<p class="character-count"><strong>20 falas estáticas</strong> · 4 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rafa</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:npc_roommate:end -->
+<img loading="lazy" src="../../game/images/characters/amigo/base.png" alt="Rafa">
+<p>NPC</p>
+<p>
+</p>
+<details>
+<summary>Arquivos de Rafa</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/amigo/base.png">base.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/npc_roommate_base_positive.png">npc_roommate_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/npc_roommate_base_thinking.png">npc_roommate_base_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/npc_roommate_retorno.png">npc_roommate_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/npc_roommate_retorno_positive.png">npc_roommate_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png">npc_roommate_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Dra. Michelle</h3>
+<!-- npc-counts:doutora_1:begin -->
+<p class="character-count"><strong>78 falas estáticas</strong> · 6 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dra. Michelle</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:doutora_1:end -->
+<img loading="lazy" src="../../game/images/characters/doutora_1/portrait.png" alt="Dra. Michelle">
+<p>stakeholder</p>
+<p>Experiente médica.</p>
+<details>
+<summary>Arquivos de Dra. Michelle</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/doutora_1/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_1/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_1/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_1/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_1/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_1_retorno.png">doutora_1_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_1_retorno_positive.png">doutora_1_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_1_retorno_thinking.png">doutora_1_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Dra. Nathalia</h3>
+<!-- npc-counts:doutora_2:begin -->
+<p class="character-count"><strong>125 falas estáticas</strong> · 10 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dra. Nathalia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:doutora_2:end -->
+<img loading="lazy" src="../../game/images/characters/doutora_2/portrait.png" alt="Dra. Nathalia">
+<p>stakeholder</p>
+<p>Jovem médica.</p>
+<details>
+<summary>Arquivos de Dra. Nathalia</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/doutora_2/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_2/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_2/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_2/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/doutora_2/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_2_retorno.png">doutora_2_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_2_retorno_positive.png">doutora_2_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/doutora_2_retorno_thinking.png">doutora_2_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Tainá</h3>
+<!-- npc-counts:st_mentora:begin -->
+<p class="character-count"><strong>249 falas estáticas</strong> · 21 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Tainá</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_mentora:end -->
+<img loading="lazy" src="../../game/images/characters/st_mentora/portrait.png" alt="Tainá">
+<p>equipe</p>
+<p>Head de produto. Te ajuda a transformar queixa em requisito.</p>
+<details>
+<summary>Arquivos de Tainá</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_mentora/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mentora/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mentora/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mentora/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mentora_retorno.png">st_mentora_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mentora_retorno_positive.png">st_mentora_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mentora_retorno_thinking.png">st_mentora_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Otávio</h3>
+<!-- npc-counts:st_techlead:begin -->
+<p class="character-count"><strong>208 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Otávio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_techlead:end -->
+<img loading="lazy" src="../../game/images/characters/st_techlead/portrait.png" alt="Otávio">
+<p>equipe</p>
+<p>CTO e cofundador. Arquitetura, dados e segurança.</p>
+<details>
+<summary>Arquivos de Otávio</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_techlead/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_techlead/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_techlead/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_techlead/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_techlead_retorno.png">st_techlead_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_techlead_retorno_positive.png">st_techlead_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_techlead_retorno_thinking.png">st_techlead_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Davi</h3>
+<!-- npc-counts:st_mobile:begin -->
+<p class="character-count"><strong>217 falas estáticas</strong> · 20 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Davi</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_mobile:end -->
+<img loading="lazy" src="../../game/images/characters/st_mobile/portrait.png" alt="Davi">
+<p>equipe</p>
+<p>Dev mobile. Topa um pair programming a qualquer hora.</p>
+<details>
+<summary>Arquivos de Davi</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_mobile/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mobile/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mobile/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_mobile/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mobile_retorno.png">st_mobile_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mobile_retorno_positive.png">st_mobile_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_mobile_retorno_thinking.png">st_mobile_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Lorena</h3>
+<!-- npc-counts:st_qualidade:begin -->
+<p class="character-count"><strong>252 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lorena</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_qualidade:end -->
+<img loading="lazy" src="../../game/images/evolucao/harmonizacao/lorena_portrait.png" alt="Lorena">
+<p>equipe</p>
+<p>Qualidade e pesquisa com usuários. Lê todas as avaliações da loja.</p>
+<details>
+<summary>Arquivos de Lorena</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_qualidade/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_qualidade/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_qualidade/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_qualidade/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/lorena_pesquisa_neutral.png">lorena_pesquisa_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/lorena_pesquisa_positive.png">lorena_pesquisa_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/lorena_pesquisa_thinking.png">lorena_pesquisa_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_original_neutral.png">lorena_original_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_original_positive.png">lorena_original_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_original_serious.png">lorena_original_serious.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_original_thinking.png">lorena_original_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png">lorena_pesquisa_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png">lorena_pesquisa_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png">lorena_pesquisa_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/lorena_portrait.png">lorena_portrait.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Vinícius</h3>
+<!-- npc-counts:st_ceo:begin -->
+<p class="character-count"><strong>131 falas estáticas</strong> · 15 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Vinícius</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_ceo:end -->
+<img loading="lazy" src="../../game/images/characters/st_ceo/portrait.png" alt="Vinícius">
+<p>stakeholder</p>
+<p>CEO da GranaGo. Sempre com um investidor na outra linha.</p>
+<details>
+<summary>Arquivos de Vinícius</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_ceo/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_ceo/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_ceo/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_ceo_base_positive.png">st_ceo_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_ceo_retorno.png">st_ceo_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_ceo_retorno_positive.png">st_ceo_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_ceo_retorno_thinking.png">st_ceo_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Bia</h3>
+<!-- npc-counts:st_estudante:begin -->
+<p class="character-count"><strong>115 falas estáticas</strong> · 16 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_estudante:end -->
+<img loading="lazy" src="../../game/images/evolucao/harmonizacao/bia_portrait.png" alt="Bia">
+<p>stakeholder</p>
+<p>Estudante e beta tester. Anota tudo, até o cafezinho.</p>
+<details>
+<summary>Arquivos de Bia</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_estudante/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_estudante/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_estudante/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_estudante_base_positive.png">st_estudante_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_estudante_retorno.png">st_estudante_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_estudante_retorno_positive.png">st_estudante_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/st_estudante_retorno_thinking.png">st_estudante_retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_base_neutral.png">bia_base_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_base_positive.png">bia_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_base_thinking.png">bia_base_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_portrait.png">bia_portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_retorno_neutral.png">bia_retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_retorno_positive.png">bia_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/harmonizacao/bia_retorno_thinking.png">bia_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Valéria</h3>
+<!-- npc-counts:co_mentora:begin -->
+<p class="character-count"><strong>246 falas estáticas</strong> · 23 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Valéria</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_mentora:end -->
+<img loading="lazy" src="../../game/images/characters/co_mentora/portrait.png" alt="Valéria">
+<p>equipe</p>
+<p>Analista sênior de requisitos. Sua mentora no Projeto Compasso. Começou atendendo telefone na central.</p>
+<details>
+<summary>Arquivos de Valéria</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_mentora/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_mentora/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_mentora/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_mentora/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_mentora_retorno.png">co_mentora_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_mentora_retorno_positive.png">co_mentora_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_mentora_retorno_thinking.png">co_mentora_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Jorge</h3>
+<!-- npc-counts:co_legado:begin -->
+<p class="character-count"><strong>290 falas estáticas</strong> · 24 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Jorge</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_legado:end -->
+<img loading="lazy" src="../../game/images/characters/co_legado/portrait.png" alt="Jorge">
+<p>equipe</p>
+<p>Desenvolvedor do SGC desde 2008. Sabe onde cada regra nasceu. Caneca de 2008 inclusa.</p>
+<details>
+<summary>Arquivos de Jorge</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_legado/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_legado/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_legado/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_legado/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/jorge_arquivo_neutral.png">jorge_arquivo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/jorge_arquivo_positive.png">jorge_arquivo_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/jorge_arquivo_thinking.png">jorge_arquivo_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Kauã</h3>
+<!-- npc-counts:co_dev:begin -->
+<p class="character-count"><strong>191 falas estáticas</strong> · 22 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Kauã</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_dev:end -->
+<img loading="lazy" src="../../game/images/characters/co_dev/portrait.png" alt="Kauã">
+<p>equipe</p>
+<p>Dev do módulo Compasso. Fã de código novo, aprendendo a respeitar o velho. Topa pair a qualquer hora.</p>
+<details>
+<summary>Arquivos de Kauã</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_dev/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_dev/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_dev/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_dev/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_dev_retorno.png">co_dev_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_dev_retorno_positive.png">co_dev_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_dev_retorno_thinking.png">co_dev_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Ingrid</h3>
+<!-- npc-counts:co_qualidade:begin -->
+<p class="character-count"><strong>242 falas estáticas</strong> · 19 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ingrid</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_qualidade:end -->
+<img loading="lazy" src="../../game/images/characters/co_qualidade/portrait.png" alt="Ingrid">
+<p>equipe</p>
+<p>Qualidade, testes e gestão de mudanças. Se não está registrado, não aconteceu.</p>
+<details>
+<summary>Arquivos de Ingrid</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_qualidade/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_qualidade/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_qualidade/serious.png">serious.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_qualidade/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_qualidade_retorno.png">co_qualidade_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_qualidade_retorno_positive.png">co_qualidade_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_qualidade_retorno_thinking.png">co_qualidade_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Rosângela</h3>
+<!-- npc-counts:co_supervisora:begin -->
+<p class="character-count"><strong>108 falas estáticas</strong> · 12 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rosângela</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_supervisora:end -->
+<img loading="lazy" src="../../game/images/characters/co_supervisora/portrait.png" alt="Rosângela">
+<p>stakeholder</p>
+<p>Supervisora da central de atendimento. Conhece cada fila do SGC e cada número do SLA.</p>
+<details>
+<summary>Arquivos de Rosângela</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_supervisora/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_supervisora/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_supervisora/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_supervisora_base_positive.png">co_supervisora_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_supervisora_retorno.png">co_supervisora_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_supervisora_retorno_positive.png">co_supervisora_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_supervisora_retorno_thinking.png">co_supervisora_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Edson</h3>
+<!-- npc-counts:co_solicitante:begin -->
+<p class="character-count"><strong>73 falas estáticas</strong> · 9 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Edson</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:co_solicitante:end -->
+<img loading="lazy" src="../../game/images/characters/co_solicitante/portrait.png" alt="Edson">
+<p>stakeholder</p>
+<p>Coordenador de manutenção de campo. Abre chamado toda semana e quer saber o que foi feito.</p>
+<details>
+<summary>Arquivos de Edson</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/co_solicitante/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_solicitante/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/co_solicitante/thinking.png">thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_solicitante_base_positive.png">co_solicitante_base_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_solicitante_retorno.png">co_solicitante_retorno.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_solicitante_retorno_positive.png">co_solicitante_retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png">co_solicitante_retorno_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Sônia</h3>
+<!-- npc-counts:saude_npc_recepcao:begin -->
+<p class="character-count"><strong>9 falas estáticas</strong> · 3 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sônia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:saude_npc_recepcao:end -->
+<img loading="lazy" src="../../game/images/characters/saude_npc_recepcao/neutral.png" alt="Sônia">
+<p>recepção do ambulatório</p>
+<p>Sônia conhece a rotina da recepção e participa da conversa sobre acesso e recuperação do atendimento.</p>
+<details>
+<summary>Arquivos de Sônia</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_recepcao/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Seu Ivo</h3>
+<!-- npc-counts:saude_npc_ivo:begin -->
+<p class="character-count"><strong>11 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Seu Ivo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:saude_npc_ivo:end -->
+<img loading="lazy" src="../../game/images/characters/saude_npc_ivo/neutral.png" alt="Seu Ivo">
+<p>participante do atendimento</p>
+<p>Seu Ivo traz a experiência de quem responde às perguntas no ambulatório e volta para conferir o atendimento.</p>
+<details>
+<summary>Arquivos de Seu Ivo</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_ivo/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Dona Célia</h3>
+<!-- npc-counts:saude_npc_celia:begin -->
+<p class="character-count"><strong>14 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dona Célia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:saude_npc_celia:end -->
+<img loading="lazy" src="../../game/images/characters/saude_npc_celia/neutral.png" alt="Dona Célia">
+<p>participante da revisão clínica</p>
+<p>Dona Célia experimenta o preenchimento e ajuda a equipe a perceber dúvidas e barreiras de uso.</p>
+<details>
+<summary>Arquivos de Dona Célia</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/saude_npc_celia/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Joana</h3>
+<!-- npc-counts:st_npc_joana:begin -->
+<p class="character-count"><strong>16 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joana</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_npc_joana:end -->
+<img loading="lazy" src="../../game/images/characters/st_npc_joana/neutral.png" alt="Joana">
+<p>participante do Clube das Testers</p>
+<p>Joana usa leitor de tela e ajuda a equipe a observar acessibilidade no app GranaGo.</p>
+<details>
+<summary>Arquivos de Joana</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_npc_joana/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_joana/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_joana/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_joana/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_joana/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_joana/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Rayane</h3>
+<!-- npc-counts:st_npc_rayane:begin -->
+<p class="character-count"><strong>26 falas estáticas</strong> · 4 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Rayane</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_npc_rayane:end -->
+<img loading="lazy" src="../../game/images/characters/st_npc_rayane/neutral.png" alt="Rayane">
+<p>participante do Clube das Testers</p>
+<p>Rayane traz o primeiro uso do app no celular e as condições reais da rotina de estudante.</p>
+<details>
+<summary>Arquivos de Rayane</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_rayane/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Ítalo</h3>
+<!-- npc-counts:st_npc_italo:begin -->
+<p class="character-count"><strong>13 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Ítalo</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:st_npc_italo:end -->
+<img loading="lazy" src="../../game/images/characters/st_npc_italo/neutral.png" alt="Ítalo">
+<p>participante do Clube das Testers</p>
+<p>Ítalo participa das tarefas do beta e volta com um relato de bug que a equipe pode reproduzir.</p>
+<details>
+<summary>Arquivos de Ítalo</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/st_npc_italo/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_italo/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_italo/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_italo/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_italo/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/st_npc_italo/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Helena Duarte</h3>
+<!-- npc-counts:favor_helena:begin -->
+<p class="character-count"><strong>44 falas estáticas</strong> · 2 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Helena Duarte</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_helena:end -->
+<img loading="lazy" src="../../game/images/characters/helena/neutral.png" alt="Helena Duarte">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Mostra dos três minutos”, “Prova de consulta”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Helena Duarte</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/helena/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/helena/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/helena/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/helena/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/helena/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/helena/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Nara</h3>
+<!-- npc-counts:favor_nara:begin -->
+<p class="character-count"><strong>23 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Nara</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_nara:end -->
+<img loading="lazy" src="../../game/images/characters/nara/neutral.png" alt="Nara">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Uma vitrine, duas histórias”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Nara</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/nara/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/nara/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/nara/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/nara/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/nara/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/nara/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Sérgio</h3>
+<!-- npc-counts:favor_sergio:begin -->
+<p class="character-count"><strong>18 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Sérgio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_sergio:end -->
+<img loading="lazy" src="../../game/images/characters/sergio/neutral.png" alt="Sérgio">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “O catálogo que ficou grande demais”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Sérgio</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/sergio/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/sergio/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/sergio/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/sergio/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/sergio/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/sergio/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Antônio</h3>
+<!-- npc-counts:favor_malu:begin -->
+<p class="character-count"><strong>15 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Antônio</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_malu:end -->
+<img loading="lazy" src="../../game/images/characters/malu/neutral.png" alt="Antônio">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Tem lugar para mim nessa aula?”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Antônio</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/malu/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/malu/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/malu/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/malu/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/malu/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/malu/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Aline</h3>
+<!-- npc-counts:favor_aline:begin -->
+<p class="character-count"><strong>18 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Aline</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_aline:end -->
+<img loading="lazy" src="../../game/images/characters/aline/neutral.png" alt="Aline">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Sábado não tem gente infinita”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Aline</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/aline/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/aline/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/aline/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/aline/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/aline/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/aline/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Bento</h3>
+<!-- npc-counts:favor_bento:begin -->
+<p class="character-count"><strong>20 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Bento</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_bento:end -->
+<img loading="lazy" src="../../game/images/characters/bento/neutral.png" alt="Bento">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Conhecer antes de levar”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Bento</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/bento/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/bento/positive.png">positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/bento/retorno_neutral.png">retorno_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/bento/retorno_positive.png">retorno_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/bento/retorno_thinking.png">retorno_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/bento/thinking.png">thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Nina</h3>
+<!-- npc-counts:favor_nina:begin -->
+<p class="character-count"><strong>8 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Nina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_nina:end -->
+<img loading="lazy" src="../../game/images/characters/favor_nina/alternativo_explicando.png" alt="Nina">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Bonita quando se move”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Nina</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_nina/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nina/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Dona Nair</h3>
+<!-- npc-counts:favor_nair:begin -->
+<p class="character-count"><strong>20 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dona Nair</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_nair:end -->
+<img loading="lazy" src="../../game/images/characters/favor_nair/alternativo_explicando.png" alt="Dona Nair">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Feira das coisas que ainda servem”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Dona Nair</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_nair/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_nair/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Lia</h3>
+<!-- npc-counts:favor_lia:begin -->
+<p class="character-count"><strong>16 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Lia</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_lia:end -->
+<img loading="lazy" src="../../game/images/characters/favor_lia/alternativo_explicando.png" alt="Lia">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Lia</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_lia/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_lia/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Guto</h3>
+<!-- npc-counts:favor_guto:begin -->
+<p class="character-count"><strong>12 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Guto</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_guto:end -->
+<img loading="lazy" src="../../game/images/characters/favor_guto/alternativo_explicando.png" alt="Guto">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Guto</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_guto/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_guto/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Celina</h3>
+<!-- npc-counts:favor_celina:begin -->
+<p class="character-count"><strong>14 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Celina</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_celina:end -->
+<img loading="lazy" src="../../game/images/favores/personagens/celina_portrait.png" alt="Celina">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “O filme que termina antes da hora”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.</p>
+<details>
+<summary>Arquivos de Celina</summary>
+<ul>
+<li>
+<a href="../../game/images/favores/personagens/celina_portrait.png">celina_portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_preparo_acolher.png">celina_preparo_acolher.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_preparo_conferir.png">celina_preparo_conferir.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_preparo_explicar.png">celina_preparo_explicar.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_sessao_acolher.png">celina_sessao_acolher.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_sessao_conferir.png">celina_sessao_conferir.png</a>
+</li>
+<li>
+<a href="../../game/images/favores/personagens/celina_sessao_explicar.png">celina_sessao_explicar.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Seu Ademar</h3>
+<!-- npc-counts:favor_ademar:begin -->
+<p class="character-count"><strong>10 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Seu Ademar</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_ademar:end -->
+<img loading="lazy" src="../../game/images/characters/favor_ademar/alternativo_explicando.png" alt="Seu Ademar">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “O filme que termina antes da hora”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Seu Ademar</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_ademar/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_ademar/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Dora</h3>
+<!-- npc-counts:favor_dora:begin -->
+<p class="character-count"><strong>11 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Dora</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_dora:end -->
+<img loading="lazy" src="../../game/images/characters/favor_dora/alternativo_explicando.png" alt="Dora">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “O varal depois da chuva”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Dora</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_dora/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_dora/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Iara</h3>
+<!-- npc-counts:favor_iara:begin -->
+<p class="character-count"><strong>16 falas estáticas</strong> · 1 arquivo com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Iara</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:favor_iara:end -->
+<img loading="lazy" src="../../game/images/characters/favor_iara/alternativo_explicando.png" alt="Iara">
+<p>pessoa das histórias de favor</p>
+<p>Aparece em “O varal depois da chuva”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.</p>
+<details>
+<summary>Arquivos de Iara</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/favor_iara/alternativo_explicando.png">alternativo_explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/alternativo_neutral.png">alternativo_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/alternativo_reacao.png">alternativo_reacao.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/explicando.png">explicando.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/neutral.png">neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/favor_iara/reacao.png">reacao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article class="guide-person">
+<h3>Joice</h3>
+<!-- npc-counts:joice:begin -->
+<p class="character-count"><strong>163 falas estáticas</strong> · 5 arquivos com fala.<br><a href="../guia/personagens.md">Ficha e fontes de Joice</a> · <a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>
+<!-- npc-counts:joice:end -->
+<img loading="lazy" src="../../game/images/characters/joice/portrait.png" alt="Joice">
+<p>amiga do campus</p>
+<p>Sua amiga do campus. Moda, design, estudo e conversas sem pressa.</p>
+<details>
+<summary>Arquivos de Joice</summary>
+<ul>
+<li>
+<a href="../../game/images/characters/joice/campus_caring.png">campus_caring.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/campus_laugh.png">campus_laugh.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/campus_neutral.png">campus_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/campus_positive.png">campus_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/campus_thinking.png">campus_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/casa_neutral.png">casa_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/casa_positive.png">casa_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/casa_thinking.png">casa_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/celebracao_neutral.png">celebracao_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/celebracao_positive.png">celebracao_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/celebracao_thinking.png">celebracao_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/chuva_neutral.png">chuva_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/chuva_positive.png">chuva_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/chuva_thinking.png">chuva_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/passeio_neutral.png">passeio_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/passeio_positive.png">passeio_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/passeio_thinking.png">passeio_thinking.png</a>
+</li>
+<li>
+<a href="../../game/images/characters/joice/portrait.png">portrait.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_casual_preto_chiclete.png">joice_casual_preto_chiclete.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_casual_preto_neutral.png">joice_casual_preto_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_casual_preto_positive.png">joice_casual_preto_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_praia_neutral.png">joice_praia_neutral.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_praia_positive.png">joice_praia_positive.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/figurinos/joice_praia_thinking.png">joice_praia_thinking.png</a>
+</li>
+</ul>
+</details>
+</article>
+</div>
+<!-- npc-counts:episodic:begin -->
+<details id="falantes-episodicos"><summary>Oito falantes episódicos, além dos 47 personagens declarados</summary><p>São nomes literais usados no diálogo. Não acrescentam objetos Character ao inventário. O mesmo rótulo pode representar aparições em fontes diferentes; isso não demonstra identidade única entre todos os encontros.</p><div class="table-wrap"><table class="source-table"><caption>Participações episódicas no roteiro</caption><thead><tr><th scope="col">Falante</th><th scope="col">Falas estáticas</th><th scope="col">Arquivos com fala</th></tr></thead><tbody><tr><th scope="row">Atendente</th><td>1</td><td>1</td></tr><tr><th scope="row">Colega da optativa</th><td>3</td><td>1</td></tr><tr><th scope="row">Neusa</th><td>7</td><td>1</td></tr><tr><th scope="row">Paciente</th><td>4</td><td>3</td></tr><tr><th scope="row">Pessoa no corredor</th><td>1</td><td>1</td></tr><tr><th scope="row">Pessoa no fundo</th><td>1</td><td>1</td></tr><tr><th scope="row">Supervisor da noite</th><td>6</td><td>1</td></tr><tr><th scope="row">Visitante</th><td>6</td><td>3</td></tr></tbody></table></div><p><a href="../guia/falas-por-falante.csv">Contagens e caminhos das fontes</a> · <a href="../guia/personagens.md">Método e fichas do elenco</a></p></details>
+<!-- npc-counts:episodic:end -->
+<article id="joice-companhia">
+<h3>Joice: uma amizade transversal</h3>
+<p>Joice estuda moda e design e acompanha as três rotas com encontros, criação e memória dos marcos compartilhados. O campus, o café, o jardim, a orla, sua casa e as histórias opcionais mostram lados diferentes da amizade. Visitas exigem convite e horário; a ocasião de chuva faz parte do roteiro. Mostrar uma cópia da interface exige confirmação e conserva a versão vista. Ouvir uma opinião não aprova o produto nem publica o projeto.</p>
+<p>As roupas acompanham ocasiões narrativas: campus, casa, passeio, chuva, celebração, casual preto e praia. Expressão, pose e roupa são dimensões diferentes; um alias do mesmo arquivo não é outro desenho.</p>
+</article>
+</section>
+<section id="mecanicas" class="guide-section">
+<p class="eyebrow">Decidir, experimentar e lembrar</p>
+<h2>Como se joga.</h2>
+<div class="source-links"><a href="../guia/minigames.md">Minigames e percursos completos</a><a href="../guia/produtos-e-artefatos.md">Produtos, documentos e artefatos</a><a href="../guia/personagens.md">Fichas e falas dos personagens</a></div>
+<p>A interação usa diálogos, menus, seleção e botões. A revisão orientada permite continuar depois de uma resposta inadequada e conserva o que aconteceu na primeira tentativa. As oficinas trabalham com exemplos fictícios.</p>
+<article id="abertura" class="mechanic">
+<h3>Quarto e coleta inicial</h3>
+<p>O novo quarto usa fundo e objetos separados. Notebook e celular ficam sobre os móveis e respondem a clique, botão ou Enter no momento em que a cena pede a coleta. O objeto some do ambiente quando a posse é registrada; os demais itens entram no kit pelo roteiro.</p>
+<ul>
+<li>Pegue o notebook na escrivaninha e o celular no criado-mudo.</li>
+<li>Informe nome opcional e gênero, leia as vagas e escolha o projeto.</li>
+<li>Abra a mochila pelo botão do canto para consultar o kit.</li>
+</ul>
+<p>O que fica na partida: As flags item_* guardam posse; o save conserva a escolha da vaga e a identidade do protagonista.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Quarto de manhã e à noite, com objetos próprios apoiados nos móveis. Não há caminhada livre pelo quarto.</p>
+<ul>
+<li>
+<a href="../../game/story/act1_descoberta/scene_1_quarto.rpy">game/story/act1_descoberta/scene_1_quarto.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/quarto_objetos.rpy">game/scripts/mechanics/quarto_objetos.rpy</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/quarto/quarto_manha_base.png">game/images/evolucao/quarto/quarto_manha_base.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/quarto/quarto_noite_base.png">game/images/evolucao/quarto/quarto_noite_base.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/quarto/notebook_fechado_manha.png">game/images/evolucao/quarto/notebook_fechado_manha.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/quarto/celular_manha.png">game/images/evolucao/quarto/celular_manha.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="mapa" class="mechanic">
+<h3>Cidade, agenda e deslocamento</h3>
+<p>Uma cidade fictícia inspirada no Rio reúne treze lugares em sete bairros. As agendas abrem sublocais e mostram pessoas em atividades. A nova ação Entrar leva ao interior; dali o jogador visita outras salas abertas do mesmo prédio sem gastar minutos. Executar a ação continua cobrando seu tempo e energia, e deslocamentos externos continuam no orçamento. A luz do mapa segue a hora corrente: manhã, tarde ou noite. A Casa de Joice é um ponto residencial ficcional em Laranjeiras; a agenda do atlas é potencial, sem presumir convite ou presença numa partida.</p>
+<ul>
+<li>Consulte pessoas e ações da semana; use Entrar para ver o interior e as salas abertas.</li>
+<li>Mude entre salas do mesmo prédio sem custo; confira tempo e energia antes de executar uma ação.</li>
+<li>Use a alternativa em lista ou volte ao mapa por Esc. Encerrar o tempo livre conserva a saída para casa.</li>
+</ul>
+<p>O que fica na partida: im_feitas guarda ações e minutos por semana; im_local e im_minutos representam o bloco atual. A preferência de mapa em lista fica fora do save.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Laranjeiras, Botafogo, Aterro, Centro, Cais da Maré, Cidade Universitária e Caju. Lugares: república, prédio do projeto, praça, Instituto, bandejão, casarão GranaGo, café, orla, parque, torre Vértice, aceleradora e subestação. A base da manhã conserva o traçado original; tarde e noite usam artes próprias. A suíte de mundo verificou circulação, saldo zero, teclado, fonte maior e save/load. A inspeção de arte registrou manhã, tarde e noite, além do campus normal e maior.</p>
+<ul>
+<li>
+<a href="../../game/data/mapa_cidade.rpy">game/data/mapa_cidade.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/intermissao.rpy">game/logic/intermissao.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/mapa_screen.rpy">game/scripts/mechanics/mapa_screen.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_saude.rpy">game/data/intermissoes_saude.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_startup.rpy">game/data/intermissoes_startup.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_corporativo.rpy">game/data/intermissoes_corporativo.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/mundo_rotina.rpy">game/logic/mundo_rotina.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/mundo_rotina.rpy">game/scripts/mechanics/mundo_rotina.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/mundo-rotina-relogio.md">docs/validacao/mundo-rotina-relogio.md</a>
+</li>
+<li>
+<a href="../../game/images/mapa/cidade_base.png">game/images/mapa/cidade_base.png</a>
+</li>
+<li>
+<a href="../../game/images/mapa/cidade_tarde.png">game/images/mapa/cidade_tarde.png</a>
+</li>
+<li>
+<a href="../../game/images/mapa/cidade_noite.png">game/images/mapa/cidade_noite.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="tempo-energia" class="mechanic">
+<h3>Tempo livre e energia semanal</h3>
+<p>Conversar custa 30 minutos; estudar e descansar, 60; observar, ajudar e mentoria, 90, antes dos trajetos. Estudar e observar gastam um ponto de energia, ajudar gasta dois, mentoria gasta um e descansar recupera dois. Os blocos são limitados: o jogo não exige fazer tudo.</p>
+<ul>
+<li>Leia tempo restante e energia no HUD.</li>
+<li>Com energia 2–3, o próximo bloco perde 30 minutos; com 0–1 perde 60. Falas de cansaço começam em 3.</li>
+<li>Horas extras das cenas também encurtam o próximo bloco. É possível pular tempo livre nas preferências sem remover atividades do caminho principal.</li>
+</ul>
+<p>O que fica na partida: Energia semanal inteira entre 0 e 10, inicialmente 8; hora extra pendente e ações ficam no save. Energia não causa game over nem entra diretamente na fórmula dos finais.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Relógio e texto Alta, Boa, Cansaço ou Exaustão acompanham o número. A luz do ambiente segue o horário previsto pelo jogo.</p>
+<ul>
+<li>
+<a href="../../game/logic/energia.rpy">game/logic/energia.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/intermissao.rpy">game/logic/intermissao.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/state_time.rpy">game/logic/state_time.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/intermissao_fluxo.rpy">game/scripts/mechanics/intermissao_fluxo.rpy</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="amizade" class="mechanic">
+<h3>Pessoas, amizade e mentoria</h3>
+<p>Escolhas sociais, ajuda e conversas constroem relação com personagens. Cada contato tem amizade entre 0 e 10. Tempo livre oferece ganhos limitados por pessoa e por bloco; os finais usam a equipe própria da rota. As três mentorias têm cinco encontros sequenciais, com semana mínima, pequenas histórias e conquistas extras.</p>
+<ul>
+<li>Escolha pessoas na agenda, converse ou ajude quando a ação estiver disponível.</li>
+<li>Saúde: acompanhe Nathalia em Um dia de ambulatório.</li>
+<li>Startup: acompanhe Lorena no Clube das Testers. Corporativo: ouça Jorge em Causos do SGC.</li>
+</ul>
+<p>O que fica na partida: Amizade e mentoria ficam no save. A equipe própria da rota participa das relações e da despedida, sem substituir a evidência técnica do produto.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Contatos mostram retrato, nome, disponibilidade e valor de amizade. A agenda diferencia presença física de disponibilidade para mensagem.</p>
+<ul>
+<li>
+<a href="../../game/logic/friendship.rpy">game/logic/friendship.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/intermissao.rpy">game/logic/intermissao.rpy</a>
+</li>
+<li>
+<a href="../../game/data/routes.rpy">game/data/routes.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_saude.rpy">game/data/intermissoes_saude.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_startup.rpy">game/data/intermissoes_startup.rpy</a>
+</li>
+<li>
+<a href="../../game/data/intermissoes_corporativo.rpy">game/data/intermissoes_corporativo.rpy</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="celular" class="mechanic">
+<h3>Celular e fatos conhecidos por cada contato</h3>
+<p>Histórico por contato e resposta local usam 24 marcos explícitos. Rota, apresentação e participação filtram o fato; semana estimada não libera conhecimento futuro.</p>
+<ul>
+<li>Voltar ao contato conserva a conversa. Um colega ausente não recebe automaticamente o conteúdo do seu caderno.</li>
+<li>Só a mentoria retoma a cópia do acordo confirmado. Reservas alteradas precisam de conversa.</li>
+<li>Usar resposta local durante a espera cancela o token; callbacks antigos são ignorados.</li>
+</ul>
+<p>O que fica na partida: Conversas são salvas. Fila e requisições são transitórias; fechar, trocar contato ou carregar invalida callbacks. Texto de resposta não altera progresso ou agenda.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>A lista usa três ou cinco colunas conforme a quantidade conhecida e uma área de rolagem para as listas maiores. Fechar e descrição ficam fora dela. Nome, disponibilidade, amizade e instruções de teclado acompanham os retratos. O modo local e a mesma fonte factual aparecem no chat; tags e interpolações são texto literal.</p>
+<ul>
+<li>
+<a href="../../game/logic/chat_contexto.rpy">game/logic/chat_contexto.rpy</a>
+</li>
+<li>
+<a href="../../game/data/chat_fatos.rpy">game/data/chat_fatos.rpy</a>
+</li>
+<li>
+<a href="../../game/tests/chat_contextual.rpy">game/tests/chat_contextual.rpy</a>
+</li>
+<li>
+<a href="../../docs/design/contrato-chat-contextual.md">docs/design/contrato-chat-contextual.md</a>
+</li>
+<li>
+<a href="../../docs/validacao/chat-contextual.md">docs/validacao/chat-contextual.md</a>
+</li>
+<li>
+<a href="../../game/tests/contatos_completos.rpy">game/tests/contatos_completos.rpy</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="notebook" class="mechanic">
+<h3>Notebook: memória da partida</h3>
+<p>Antes de escolher a vaga, o notebook apresenta o contexto pessoal e mantém a Agenda de estágio indisponível. Depois da escolha, consulta o projeto correto, preservando os saves Saúde antigos com evidência legítima. O notebook tem três abas: Registros lista os oito conteúdos centrais; Documentos e Mensagens leem acontecimentos que já ocorreram, como orientação inicial, UC1, acordos, rascunhos, ensaios e notas dos interiores. Pistas, estudo extra e mentoria também têm estado e resumos nas telas do tempo livre; não há uma aba de pistas neste notebook. Abrir mensagem não cria aprendizagem nem melhora amizade. A apresentação desta fase trata escrita, planejamento e rastreabilidade como instrumentos de trabalho com áreas próprias e rolagem, preservando o conteúdo e o estado.</p>
+<ul>
+<li>Na mochila, abra o notebook e escolha a aba.</li>
+<li>Leia mensagens e abra o anexo correspondente.</li>
+<li>Nos documentos das oficinas, volte à bancada para revisar o ensaio disponível. A leitura preserva pendências e resultados, sem completar casos sozinha.</li>
+</ul>
+<p>O que fica na partida: Registros, escritas, planejamentos, notas e oficinas ficam no save. notebook_mensagens_lidas marca o que foi lido; mensagens e anexos são derivados dos marcos e da revisão atual.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Cartões escuros de navegação abrem folhas claras com título, origem, estado e corpo; conteúdo longo tem rolagem e tamanho maior.</p>
+<ul>
+<li>
+<a href="../../game/scripts/mechanics/notebook_screen.rpy">game/scripts/mechanics/notebook_screen.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/learning.rpy">game/logic/learning.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/correspondencia.rpy">game/logic/correspondencia.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/mapa_screen.rpy">game/scripts/mechanics/mapa_screen.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/evolucao-documentos.md">docs/validacao/evolucao-documentos.md</a>
+</li>
+<li>
+<a href="../../docs/validacao/revisao-notebook-inicial.md">docs/validacao/revisao-notebook-inicial.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="ambiguidade" class="mechanic">
+<h3>Caça à ambiguidade</h3>
+<p>O jogador marca termos vagos em um requisito e distingue palavras que parecem suspeitas mas não são vagas. Depois escolhe reescritas verificáveis. A atividade mostra a consequência de cada distrator e conserva o resultado da primeira tentativa.</p>
+<ul>
+<li>Marque termos por clique ou foco e Enter.</li>
+<li>Confira a seleção; se faltar algo, revise. Na segunda conferência o apoio explicita as vagas restantes.</li>
+<li>Escolha uma reescrita por termo e leia o requisito reconstruído.</li>
+</ul>
+<p>O que fica na partida: amb_resultados guarda marcações iniciais, iscas, apoio recebido e reescritas; amb_atual permite retomar a atividade no save.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Texto com palavras selecionáveis, sublinhado e colchetes, acompanhado de explicação escrita. Não depende somente de cor. Nesta fase, a inspeção recebe folha clara e avisos em tinta escura; o resultado da primeira tentativa continua separado da revisão.</p>
+<ul>
+<li>
+<a href="../../game/scripts/mechanics/ambiguidade.rpy">game/scripts/mechanics/ambiguidade.rpy</a>
+</li>
+<li>
+<a href="../../game/data/ambiguidade_dados.rpy">game/data/ambiguidade_dados.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/evolucao-documentos.md">docs/validacao/evolucao-documentos.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="escrita-plano" class="mechanic">
+<h3>Escrita livre e planejamento com capacidade</h3>
+<p>A escrita pede requisito e critério de aceitação e quatro marcas de autoavaliação. O jogador pode confirmar a revisão ou guardar pendente; não há avaliador automático do significado do texto. O planejamento limita quantos itens cabem e compara a cobertura com necessidades do projeto.</p>
+<ul>
+<li>Escreva o requisito e o critério; confira as quatro perguntas de revisão.</li>
+<li>Confirme apenas com ambos os textos e as quatro marcas, ou conserve o rascunho.</li>
+<li>No planejamento, selecione dentro da capacidade e examine o que deixou descoberto.</li>
+</ul>
+<p>O que fica na partida: escritas guarda os textos, marcas e status; planejamentos guarda seleção, cobertura e primeira cobertura. Reabrir não perde o rascunho.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Editor em folha clara com pedido de origem, campo de texto, contador e checklist na margem; revisão em áreas separadas. O plano mostra candidatos e vagas numeradas, com capacidade e conferência. O foco, o texto maior e a rolagem fazem parte da interação; rascunhos e planos permanecem no save.</p>
+<ul>
+<li>
+<a href="../../game/scripts/mechanics/learning_activities.rpy">game/scripts/mechanics/learning_activities.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/learning.rpy">game/logic/learning.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_startup/estado_startup.rpy">game/story/rota_startup/estado_startup.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_corporativo/estado_corporativo.rpy">game/story/rota_corporativo/estado_corporativo.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/documento_styles.rpy">game/scripts/mechanics/documento_styles.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/evolucao-documentos.md">docs/validacao/evolucao-documentos.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="rastreabilidade" class="mechanic">
+<h3>Quadro de requisito → critério → teste</h3>
+<p>Cada critério precisa apontar para o requisito de origem e um teste que o cobre. Existe uma lacuna real: nem todo critério tem teste. A primeira conferência apenas pergunta pela cobertura; a atividade evita anunciar automaticamente a resposta que o jogador precisa descobrir.</p>
+<ul>
+<li>Escolha o requisito e o teste por seletores de cada linha.</li>
+<li>Use Nenhum teste cobre quando não houver evidência.</li>
+<li>Confira e revise. A lacuna identificada pode voltar como opção de investigação na semana de testes.</li>
+</ul>
+<p>O que fica na partida: rast_quadros guarda ligações, conferências, primeira tentativa, lacuna e lembrança posterior; a atividade em curso também é salva.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Matriz em papel claro, com requisito, critério e teste/cobertura por linha. Setas mudam célula ou valor, Enter abre lista e Alt + cima/baixo rola referências. Alterar um vínculo invalida a conferência daquela linha.</p>
+<ul>
+<li>
+<a href="../../game/scripts/mechanics/rastreabilidade.rpy">game/scripts/mechanics/rastreabilidade.rpy</a>
+</li>
+<li>
+<a href="../../game/data/rastreabilidade_dados.rpy">game/data/rastreabilidade_dados.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/documento_styles.rpy">game/scripts/mechanics/documento_styles.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/evolucao-documentos.md">docs/validacao/evolucao-documentos.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="oficina-saude" class="mechanic">
+<h3>Oficina Saúde: quando gravar a ficha</h3>
+<p>Três passos começam na ordem defeituosa Gravar ficha → Conferir obrigatórios → Conferir documento duplicado. O jogador troca posições e executa cópias para enxergar que recusar depois não desfaz uma gravação prematura. A alternativa sem CPF depende da regra confirmada no levantamento.</p>
+<ul>
+<li>Selecione um passo e a posição desejada; os dois passos trocam de lugar.</li>
+<li>Execute nome em branco, documento repetido, cadastro completo, CPF pendente com dados completos e provisório sem nome da mãe.</li>
+<li>Compare fichas antes/depois, resultado esperado e rastro. Se mudar a ordem ou confirmar a alternativa clínica depois, repita os casos da revisão atual.</li>
+</ul>
+<p>O que fica na partida: Ordem, seleção, revisão e relatórios ficam no save e participam de rollback. Documento e mensagem de César refletem o ensaio; pendências podem ser guardadas sem impedir seguir.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Ficha e rastro legíveis, com dados DEMO fictícios. Sem CPF real ou prontuário de paciente.</p>
+<ul>
+<li>
+<a href="../../game/logic/oficina_saude.rpy">game/logic/oficina_saude.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/oficina_saude.rpy">game/scripts/mechanics/oficina_saude.rpy</a>
+</li>
+<li>
+<a href="../../game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy">game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/correspondencia.rpy">game/logic/correspondencia.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/integracao-oficinas.md">docs/validacao/integracao-oficinas.md</a>
+</li>
+<li>
+<a href="../../game/images/artifacts/cadastro_screen.png">game/images/artifacts/cadastro_screen.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="oficina-trocado" class="mechanic">
+<h3>Oficina GranaGo: excluir só ao confirmar</h3>
+<p>Uma amostra de quatro lançamentos soma R$ 100. AL-17 e AL-18 apontam ao mesmo recibo; TR-09 custa o mesmo mas é outra compra. O patch inicial remove AL-18 ao abrir a pergunta. O jogador observa a falha no cancelamento, muda o momento da exclusão e testa a nova revisão.</p>
+<ul>
+<li>Rode os casos da versão anterior e leia o rastro do cancelamento.</li>
+<li>Abra, cancele, confirme, desfaça ou edite uma linha; só o ID escolhido pode mudar.</li>
+<li>Troque para excluir ao confirmar, reponha a amostra se necessário e execute cancelar, confirmar e desfazer.</li>
+<li>Organize total, lançamentos e ações por botões; o layout salvo reaparece na prévia do demo day.</li>
+</ul>
+<p>O que fica na partida: Estado dos gastos, antes/depois, testes, patch e ordem de módulos sobrevivem no save. Alterações invalidam evidência anterior. Relatório e mensagem de Lorena conservam revisão e pendências.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>App de gastos operável, relatório comparativo e organizador de três módulos. A prévia do produto é separada da versão das lojas.</p>
+<ul>
+<li>
+<a href="../../game/logic/oficina_trocado.rpy">game/logic/oficina_trocado.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/oficina_trocado.rpy">game/scripts/mechanics/oficina_trocado.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_startup/st_09_historias.rpy">game/story/rota_startup/st_09_historias.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_startup/st_16_codificacao.rpy">game/story/rota_startup/st_16_codificacao.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_startup/st_18_lancamento.rpy">game/story/rota_startup/st_18_lancamento.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/integracao-oficinas.md">docs/validacao/integracao-oficinas.md</a>
+</li>
+<li>
+<a href="../../game/images/artifacts/st_app_gastos.png">game/images/artifacts/st_app_gastos.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="oficina-farol" class="mechanic">
+<h3>Oficina Compasso: resolução, perfil e reabertura</h3>
+<p>A bancada acompanha o chamado 48213 e dois controles. Resolver precisa publicar estado e solução juntos, preservar outros chamados e cobrir a RN-07 das 72 horas. A etapa de perfis tenta acessos indevidos; a reabertura exige motivo e mantém solução anterior, histórico e nota interna.</p>
+<ul>
+<li>Compare o legado com bloqueio na tela, atualização atômica ou alteração em todos os chamados.</li>
+<li>Execute descrição válida, espaços, preservação de outro chamado e RN-07.</li>
+<li>Tente Edson em chamado alheio, atendente em outro setor pela URL e atendente na trilha.</li>
+<li>Na última etapa, escreva o motivo e reabra a amostra Resolvida. Compare a visão pública com a interna.</li>
+</ul>
+<p>O que fica na partida: Patch, registros, testes, amostra, auditoria, motivo e reabertura ficam no save. Trocar patch invalida testes. Anexo e mensagem de Ingrid leem a evidência atual.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Chamados com estados público e interno, solução, nota restrita e trilha das tentativas. O ensaio não altera o SGC de produção.</p>
+<ul>
+<li>
+<a href="../../game/logic/oficina_farol.rpy">game/logic/oficina_farol.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/oficina_farol.rpy">game/scripts/mechanics/oficina_farol.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_corporativo/co_16_codificacao.rpy">game/story/rota_corporativo/co_16_codificacao.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_corporativo/co_17_testes_seguranca.rpy">game/story/rota_corporativo/co_17_testes_seguranca.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy">game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/integracao-oficinas.md">docs/validacao/integracao-oficinas.md</a>
+</li>
+<li>
+<a href="../../game/images/artifacts/co_farol_consulta.png">game/images/artifacts/co_farol_consulta.png</a>
+</li>
+<li>
+<a href="../../game/images/artifacts/co_farol_auditoria.png">game/images/artifacts/co_farol_auditoria.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="interiores" class="mechanic">
+<h3>Interiores e três evidências examináveis</h3>
+<p>Consultório, sala de entrevista e central receberam pares dia/noite e objetos separados. No ambulatório da semana 4, a prancheta conta a perda de um formulário; na sala de vidro da Startup, semana 2, a pasta compara perguntas; na central corporativa, semana 1, o terminal registra as três ligações. Examinar abre a folha antes de guardar a nota.</p>
+<ul>
+<li>Execute a observação ou estudo do sublocal na semana correspondente.</li>
+<li>Examine o objeto por clique ou Enter; leia a folha.</li>
+<li>Guarde a anotação no notebook ou siga sem anotar. Esc fecha uma camada de cada vez.</li>
+</ul>
+<p>O que fica na partida: interior_inspecoes guarda as notas sem duplicar. Os documentos filtram por rota. A inspeção não cobra um segundo custo além da ação original.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Superfícies livres recebem prancheta, pasta ou terminal; dia e noite preservam móveis e perspectiva. A troca dia/noite acompanha o relógio, não um sistema meteorológico.</p>
+<ul>
+<li>
+<a href="../../game/logic/interiores_integracao.rpy">game/logic/interiores_integracao.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/interiores_integracao.rpy">game/scripts/mechanics/interiores_integracao.rpy</a>
+</li>
+<li>
+<a href="../../game/story/intermissoes/saude/s04.rpy">game/story/intermissoes/saude/s04.rpy</a>
+</li>
+<li>
+<a href="../../game/story/intermissoes/startup/s02.rpy">game/story/intermissoes/startup/s02.rpy</a>
+</li>
+<li>
+<a href="../../game/story/intermissoes/corporativo/s01.rpy">game/story/intermissoes/corporativo/s01.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/integracao-interiores.md">docs/validacao/integracao-interiores.md</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/saude_consultorio_dia.png">game/images/evolucao/interiores/saude_consultorio_dia.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/saude_consultorio_noite.png">game/images/evolucao/interiores/saude_consultorio_noite.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/saude_prancheta.png">game/images/evolucao/interiores/saude_prancheta.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/trocado_entrevista_dia.png">game/images/evolucao/interiores/trocado_entrevista_dia.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/trocado_entrevista_noite.png">game/images/evolucao/interiores/trocado_entrevista_noite.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/trocado_pasta_recibo.png">game/images/evolucao/interiores/trocado_pasta_recibo.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/farol_central_dia.png">game/images/evolucao/interiores/farol_central_dia.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/farol_central_noite.png">game/images/evolucao/interiores/farol_central_noite.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/interiores/farol_terminal.png">game/images/evolucao/interiores/farol_terminal.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="objetos" class="mechanic">
+<h3>Água e caneta emprestada</h3>
+<p>Beber esvazia a garrafa sem retirar sua posse. Reabastecer depende de estar no café ou copa disponível durante o tempo livre. A caneta pode ser emprestada em encontros específicos com Emily, Tainá ou Valéria e devolvida no próprio contexto. São gestos do cotidiano, sem pontos de aprendizagem, amizade ou recompensa por beber.</p>
+<ul>
+<li>Use Beber água na mochila quando a garrafa estiver cheia.</li>
+<li>Visite o café/copa aberto para reabastecer a garrafa vazia.</li>
+<li>No encontro escrito, empreste a caneta. A mochila informa com quem ficou até a devolução; não é possível emprestá-la de novo enquanto está fora.</li>
+</ul>
+<p>O que fica na partida: garrafinha_cheia, caneta_emprestada_para e caneta_gestos ficam no save e rollback, separados das flags de posse.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Estados Cheia/Vazia e Na mochila/Emprestada aparecem por escrito. O empréstimo não é liberado só porque alguém está online.</p>
+<ul>
+<li>
+<a href="../../game/logic/objetos_uso.rpy">game/logic/objetos_uso.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/objetos_uso.rpy">game/scripts/mechanics/objetos_uso.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/inventory_screen.rpy">game/scripts/mechanics/inventory_screen.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/integracao-oficinas.md">docs/validacao/integracao-oficinas.md</a>
+</li>
+<li>
+<a href="../../game/images/items/garrafinha.png">game/images/items/garrafinha.png</a>
+</li>
+<li>
+<a href="../../game/images/items/caneta.png">game/images/items/caneta.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="campus" class="mechanic">
+<h3>Aula aberta: experimentar e levar uma ideia ao projeto</h3>
+<p>Três folhas didáticas permitem debater, experimentar ou ver um exemplo. Hierarquia organiza uma tela de lembretes; critério compara lista antes e depois; capacidade seleciona cartões de 45, 30 e 30 minutos numa amostra de 90. Os exemplos são fictícios.</p>
+<ul>
+<li>A aula usa os 60 minutos já cobrados pela intermissão; não nasce outro relógio.</li>
+<li>Escolha uma forma de participação, interaja com a folha e selecione uma ideia para registrar. É possível adiar.</li>
+<li>Guardar e levar ao projeto prepara um apoio. A aplicação só é registrada depois de uma operação real; ler a nota não resolve um defeito.</li>
+</ul>
+<p>O que fica na partida: A primeira ocorrência conserva método, semana, ideia e cópia da experiência. A nota é filtrada pela rota; repetir não sobrescreve a primeira experiência nem duplica o registro.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Folhas com lista, cartões e feedback usam controles Ren’Py e rolagem. A capacidade tem linha de tempo de 90 minutos e cartões com título/custo/estado. Os exemplos distinguem 75 minutos de um plano de 105 minutos, que excede em 15 o combinado. Não são imagens rasterizadas nem uma segunda bancada de produção.</p>
+<ul>
+<li>
+<a href="../../game/data/universidade.rpy">game/data/universidade.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/universidade.rpy">game/logic/universidade.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/universidade.rpy">game/scripts/mechanics/universidade.rpy</a>
+</li>
+<li>
+<a href="../../docs/design/aulas-universidade.md">docs/design/aulas-universidade.md</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/campus/campus_mesa.png">game/images/evolucao/campus/campus_mesa.png</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/campus/campus_noite_mesa.png">game/images/evolucao/campus/campus_noite_mesa.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="reacoes-visuais" class="mechanic">
+<h3>Reação, pensamento e documento em cena</h3>
+<p>Três momentos de inspeção mostram o trecho discutido depois da resposta e do feedback: entrada/resultado do cálculo clínico, confirmação/cancelamento da exclusão e exceção da RN-07 decidida por Rosângela. Expressões canônicas e um pensamento curto do protagonista ligam o argumento ao documento; não acrescentam uma entrega ou consequência nova.</p>
+<ul>
+<li>Saúde: na avaliação da semana 2, conclua a classificação do primeiro item.</li>
+<li>Startup: na inspeção da semana 3, leia a versão corrigida do RF05.</li>
+<li>Corporativo: acompanhe a resposta de Rosângela sobre a regra herdada. A folha sai antes da próxima pergunta.</li>
+</ul>
+<p>O que fica na partida: Os três calls cuidam somente da encenação. Hora, energia, amizade, aprendizagem e inventário permanecem com os mesmos comandos originais; a suíte de motor confere essa preservação.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Folha central legível com os estilos dos documentos, sem texto rasterizado em PNG. As reações usam poses originais e dissolve curto, respeitando a preferência de transições. Não há flash, tremor ou sequência obrigatória de emotes.</p>
+<ul>
+<li>
+<a href="../../game/scripts/mechanics/reacoes_visuais.rpy">game/scripts/mechanics/reacoes_visuais.rpy</a>
+</li>
+<li>
+<a href="../../game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy">game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_startup/st_11_inspecao.rpy">game/story/rota_startup/st_11_inspecao.rpy</a>
+</li>
+<li>
+<a href="../../game/story/rota_corporativo/co_11_inspecao.rpy">game/story/rota_corporativo/co_11_inspecao.rpy</a>
+</li>
+<li>
+<a href="../../game/tests/reacoes_visuais.rpy">game/tests/reacoes_visuais.rpy</a>
+</li>
+<li>
+<a href="../../docs/validacao/revisao-visual-novel.md">docs/validacao/revisao-visual-novel.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="agenda-semanal" class="mechanic">
+<h3>Agenda: reservar, combinar e realizar</h3>
+<p>O calendário distingue reserva, último acordo e presença. Mudar a reserva conserva o acordo anterior e pede nova conversa. Terça e quinta são blocos distintos nas semanas elegíveis.</p>
+<ul>
+<li>Escolha uma atividade por noite e confirme com a mentoria.</li>
+<li>Estudo começa na terça; quinta para estudo depende de renegociação. Curso acontece na quinta.</li>
+<li>Noite realizada ou encerrada não pode ser editada. Saves antigos não recebem noites no passado.</li>
+</ul>
+<p>O que fica na partida: Histórico por rota, semana e bloco conserva terça ao executar quinta. O agregado semanal permanece. Reservar e confirmar não mudam o relógio.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Calendário, acordo anterior, mudança pendente e realização usam texto, sem depender apenas de cor.</p>
+<ul>
+<li>
+<a href="../../game/logic/agenda_semanal.rpy">game/logic/agenda_semanal.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/agenda_semanal.rpy">game/scripts/mechanics/agenda_semanal.rpy</a>
+</li>
+<li>
+<a href="../../docs/design/cronologia-semanal.md">docs/design/cronologia-semanal.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="joice" class="mechanic">
+<h3>Joice: uma amizade com rotina e memória</h3>
+<p>Joice estuda moda e design. As oito semanas alternam rascunhos no campus, café, casa por convite, chuva, passeio e celebração. Conhecê-la não implica presença em toda aula ou local. Quando existe uma prévia disponível, o jogador pode mostrá-la explicitamente e ouvir uma observação visual. Essa conversa conserva a versão vista, sem transformar Joice em avaliadora técnica.</p>
+<ul>
+<li>Acompanhe a rotina no mapa e respeite o convite para casa. Uma ocasião só oferece um encontro por semana.</li>
+<li>Converse, olhe o caderno, ofereça companhia ou escute seu projeto. É possível dizer que hoje não dá.</li>
+<li>Fatos do estágio só chegam ao chat de Joice quando o jogador decide compartilhar um marco já conhecido.</li>
+</ul>
+<p>O que fica na partida: Apresentação, convite, encontros e fatos compartilhados são guardados. A amizade não altera a avaliação técnica. Save antigo não ganha lembranças ou visitas no passado.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Roupas de campus, casa, passeio, chuva, celebração, casual preto e praia, com estados próprios. A casa tem variantes de luz e há um caderno de criação. Fotos pessoais de referência não fazem parte do guia.</p>
+<ul>
+<li>
+<a href="../../game/data/joice.rpy">game/data/joice.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/joice.rpy">game/logic/joice.rpy</a>
+</li>
+<li>
+<a href="../../game/story/joice.rpy">game/story/joice.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/joice.rpy">game/scripts/mechanics/joice.rpy</a>
+</li>
+<li>
+<a href="../../docs/arte/joice-proveniencia.json">docs/arte/joice-proveniencia.json</a>
+</li>
+<li>
+<a href="../../game/images/evolucao/joice/caderno_colecao.png">game/images/evolucao/joice/caderno_colecao.png</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="joice-previa" class="mechanic">
+<h3>Mostrar a interface a Joice e guardar a versão vista</h3>
+<p>Uma escolha opcional nos encontros abre um recorte da bancada disponível ou da cópia demonstrada. Origem e revisão ficam visíveis. Só o clique Mostrar a Joice compartilha; abrir, rolar, salvar ou cancelar não compartilha nada.</p>
+<ul>
+<li>A prévia só existe quando há bancada iniciada e disponível ou entrega incorporada. A conversa não inicializa uma oficina.</li>
+<li>Saúde mostra sequência e presença dos campos de um caso já registrado. GranaGo reutiliza a composição real com ordem e valores atuais. Compasso mostra estados públicos, presença de descrição e contagem de eventos.</li>
+<li>Nomes, valores de campos pessoais, notas internas e textos livres ficam fora do recorte. Não há ações de editar, executar, publicar ou corrigir nessa tela.</li>
+<li>Depois de Mostrar, Joice comenta a leitura do que viu. O notebook e o telefone retomam a revisão e o comentário daquela conversa, sem acompanhar alterações posteriores automaticamente.</li>
+</ul>
+<p>O que fica na partida: A memória guarda semana, rota, origem, revisão, recorte e comentário. Repetir a mesma confirmação é idempotente; uma nova confirmação explícita na mesma semana pode substituir aquela lembrança. O estado técnico e as recompensas não mudam.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Papel do notebook, leitura com fonte ampliada e o mesmo protótipo da GranaGo. Saúde e Compasso usam recortes pequenos de leitura para não expor campos privados ou controles de oficina. Esc fecha sem compartilhar.</p>
+<ul>
+<li>
+<a href="../../game/logic/joice_previa.rpy">game/logic/joice_previa.rpy</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/joice_previa.rpy">game/scripts/mechanics/joice_previa.rpy</a>
+</li>
+<li>
+<a href="../../game/story/joice.rpy">game/story/joice.rpy</a>
+</li>
+<li>
+<a href="../../docs/design/joice-previa-projeto.md">docs/design/joice-previa-projeto.md</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="cidade-publica" class="mechanic">
+<h3>Visitas públicas e oficina do bairro</h3>
+<p>A escolha do emprego define o projeto, mas não impede conhecer espaços públicos da cidade. O mapa conserva o relógio, trajetos, energia e ações semanais.</p>
+<ul>
+<li>Visite a entrada pública do Instituto, a mesa do Casarão ou o café da Torre: 15 minutos mais o trajeto.</li>
+<li>Na semana 2 ou depois, reserve 45 minutos e 1 energia para a oficina da Aceleradora no bloco principal.</li>
+<li>Escolha ouvir uma dúvida ou experimentar dois cartazes. Daiana é facilitadora convidada, sem novo contato liberado em outra rota.</li>
+</ul>
+<p>O que fica na partida: A memória guarda a escolha por rota e semana; o controle semanal existente impede repetir a recompensa. A atividade não ocupa as noites já reservadas.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Os três espaços reaproveitam cenários existentes com texto e ações próprios. A oficina coloca Daiana no auditório; não cria uma professora permanente.</p>
+<ul>
+<li>
+<a href="../../docs/design/cidade-aberta-nov10.md">docs/design/cidade-aberta-nov10.md</a>
+</li>
+<li>
+<a href="../../game/data/cidade_aberta.rpy">game/data/cidade_aberta.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/cidade_aberta.rpy">game/logic/cidade_aberta.rpy</a>
+</li>
+<li>
+<a href="../../game/story/interiores/cidade_aberta.rpy">game/story/interiores/cidade_aberta.rpy</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="artefatos-vivos" class="mechanic">
+<h3>Consultar os artefatos que acompanham as escolhas</h3>
+<p>Documentos do notebook abrem uma consulta visual do estado atual, separada da cópia incorporada à entrega. O Kanban reaparece também na cena do quadro atualizado.</p>
+<ul>
+<li>Na GranaGo, compare os cartões escolhidos e adiados, a capacidade e os casos da revisão/amostra atuais.</li>
+<li>Na Saúde, confira o fluxo e as fichas antes/depois de uma tentativa já executada.</li>
+<li>No Compasso, compare o caso cuja evidência corresponde à mudança atual; a divergência entre SGC e portal continua visível.</li>
+</ul>
+<p>O que fica na partida: A consulta deriva do estado existente. Não cria novas decisões, não executa casos e não publica a revisão. Alterar fluxo, patch ou amostra invalida a evidência anterior.</p>
+<details>
+<summary>Fontes e recursos</summary>
+<p>Screens reutilizam os estilos do notebook e os componentes reais do GranaGo e do Compasso. Texto é renderizado pelo jogo, sem gravar estados dinâmicos em PNG.</p>
+<ul>
+<li>
+<a href="../../docs/validacao/artefatos-vivos-nov10.md">docs/validacao/artefatos-vivos-nov10.md</a>
+</li>
+<li>
+<a href="../../game/scripts/mechanics/artefatos_vivos.rpy">game/scripts/mechanics/artefatos_vivos.rpy</a>
+</li>
+<li>
+<a href="../../game/logic/artefatos_vivos.rpy">game/logic/artefatos_vivos.rpy</a>
+</li>
+</ul>
+</details>
+</article>
+<article id="hud" class="mechanic">
+<h3>HUD, mochila e avisos</h3>
+<p>A HUD apresenta mochila, local declarado, notebook/celular, energia e relógio. A mochila reúne itens; o notebook abre registros, documentos, mensagens, favores e conquistas. A fila de avisos mostra aquisição, amizade e marcos sem conceder recompensas pela consulta. Água, empréstimo e devolução respeitam posse: examinar um objeto não o duplica. Salvar e carregar conservam o estado da partida; recomeçar pelo epílogo reinicia os estados.</p>
+</article>
+</section>
+<section id="favores" class="guide-section">
+<p class="eyebrow">Histórias opcionais</p>
+<h2>Quinze favores na cidade.</h2>
+<p id="favores-conquistas">Cada favor tem aceite, recusa ou adiamento e etapas condicionadas por semana. Concluir não é o mesmo que aceitar; devoluções, autorizações, consumíveis e retornos têm estado próprio. Os favores não são obrigatórios para terminar o estágio. O jardim e o gato de Joice são um arco de convivência adicional, separado dos quinze registros de favor.</p>
+<div class="table-wrap">
+<table class="source-table">
+<caption>Histórias, janelas e ações</caption>
+<thead>
+<tr>
+<th scope="col">História</th>
+<th scope="col">Proposta narrativa</th>
+<th scope="col">Etapas no jogo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/01-mostra.md">Mostra dos três minutos</a>
+</th>
+<td>Preparar uma pequena apresentação com espaço para uma dúvida.</td>
+<td>
+<ul>
+<li>Semana 3: Preparar os três cartões · 30 min</li>
+<li>Semana 4: Participar da mostra · 60 min</li>
+<li>Semana 5–8: A pergunta que sobrou · 15 min</li>
+<li>Semana 6–8: Visita de montagem com Helena · 20 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/02-prova.md">Prova de consulta</a>
+</th>
+<td>Estudar junto e participar da avaliação com consulta.</td>
+<td>
+<ul>
+<li>Semana 3: Estudo ou descanso antes da prova · 30 min</li>
+<li>Semana 4–7: Fazer a prova de consulta · 60 min</li>
+<li>Semana 5–8: Receber a devolutiva · 15 min</li>
+<li>Semana 6–8: Rever um caso com Helena · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/03-concurso-joice.md">Bonita quando se move</a>
+</th>
+<td>Ajudar Joice a anotar os movimentos que ela quer observar na peça.</td>
+<td>
+<ul>
+<li>Semana 4–5: Observar a peça em movimento · 45 min</li>
+<li>Semana 6: Combinar a apresentação após a revisão · 15 min</li>
+<li>Semana 7: Acompanhar a apresentação de Joice · 60 min</li>
+<li>Semana 8: O que fica na pasta · 15 min</li>
+<li>Semana 8: Experimentar um retalho com Joice · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/04-feira.md">Feira das coisas que ainda servem</a>
+</th>
+<td>Passear entre objetos e histórias na Praça das Palmeiras.</td>
+<td>
+<ul>
+<li>Semana 7: Passear entre as mesas da feira · 60 min</li>
+<li>Semana 8: Voltar à mesa de retirada · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/05-jantar.md">Jantar para sete, panelas para três</a>
+</th>
+<td>Combinar uma refeição que também deixe quem cozinha sentar.</td>
+<td>
+<ul>
+<li>Semana 3–4: Preparar e dividir a refeição · 60 min</li>
+<li>Semana 4–8: Voltar à cozinha · 15 min</li>
+<li>Semana 5–8: Planejar a prateleira compartilhada · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/06-cineclube.md">O filme que termina antes da hora</a>
+</th>
+<td>Acompanhar a preparação de uma sessão de bairro.</td>
+<td>
+<ul>
+<li>Semana 5–6: Conferir a cópia que chegou · 45 min</li>
+<li>Semana 6–7: Participar da sessão combinada · 60 min</li>
+<li>Semana 7–8: Rever o programa no foyer · 15 min</li>
+<li>Semana 7–8: Conhecer a cabine com Celina · 20 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/07-varal-chuva.md">O varal depois da chuva</a>
+</th>
+<td>Ajudar a reorganizar a exposição no abrigo do parque.</td>
+<td>
+<ul>
+<li>Semana 5–6: Montar a exposição coberta · 45 min</li>
+<li>Semana 6–8: Ver o abrigo depois da montagem · 15 min</li>
+<li>Semana 7–8: Conversar sobre a impressão · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/08-campus-avesso.md">Campus pelo avesso</a>
+</th>
+<td>Contar um passeio pelo campus em três imagens.</td>
+<td>
+<ul>
+<li>Semana 4–5: Primeiro passeio de fotografias · 30 min</li>
+<li>Semana 6: Segundo passeio de fotografias · 30 min</li>
+<li>Semana 6: Montar e destinar a série · 15 min</li>
+<li>Semana 7–8: Três lugares ocupados · 15 min</li>
+<li>Semana 8: Oficina de enquadramento · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/09-foto-joice.md">Uma foto só minha</a>
+</th>
+<td>Passear com Joice e ajudá-la a escolher uma lembrança sua.</td>
+<td>
+<ul>
+<li>Semana 4–7: Passeio e escolha do retrato · 45 min</li>
+<li>Semana 5–8: Perto do copo de lápis · 15 min</li>
+<li>Semana 6–8: Um canto para a lembrança · 15 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/10-portfolio.md">Uma vitrine, duas histórias</a>
+</th>
+<td>Revisar com Nara a apresentação dos seus trabalhos.</td>
+<td>
+<ul>
+<li>Semana 3–7: Montar a abertura com Nara · 45 min</li>
+<li>Semana 4–8: Rever a placa da exposição · 15 min</li>
+<li>Semana 5–8: Uma dobra na mesa de artistas · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/11-catalogo.md">O catálogo que ficou grande demais</a>
+</th>
+<td>Experimentar com Sérgio uma apresentação menor da loja.</td>
+<td>
+<ul>
+<li>Semana 3–7: Revisar o catálogo com Sérgio · 45 min</li>
+<li>Semana 4–8: Conferir a atualização de Sérgio · 15 min</li>
+<li>Semana 5–8: Usar a bancada acompanhada · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/12-academia.md">Tem lugar para mim nessa aula?</a>
+</th>
+<td>Revisar com Antônio as informações para escolher uma aula.</td>
+<td>
+<ul>
+<li>Semana 3–7: Revisar a chegada com Antônio · 45 min</li>
+<li>Semana 4–8: Conferir o quadro na recepção · 15 min</li>
+<li>Semana 5–8: Conhecer o grupo no estúdio · 30 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/13-voluntariado.md">Sábado não tem gente infinita</a>
+</th>
+<td>Ajudar Aline a combinar uma atividade com quem pode participar.</td>
+<td>
+<ul>
+<li>Semana 4–7: Combinar a manhã de oficinas · 45 min</li>
+<li>Semana 5–8: Ouvir o que aconteceu no sábado · 30 min</li>
+<li>Semana 6–8: Fazer um caderno com Aline · 45 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/14-animais.md">Conhecer antes de levar</a>
+</th>
+<td>Revisar com Bento uma apresentação para conhecer Jujuba.</td>
+<td>
+<ul>
+<li>Semana 4–7: Revisar a apresentação de Jujuba · 45 min</li>
+<li>Semana 5–8: Ouvir a pergunta que chegou · 15 min</li>
+<li>Semana 6–8: Passeio acompanhado com Pingo · 20 min</li>
+</ul>
+</td>
+</tr>
+<tr>
+<th scope="row">
+<a href="../roteiros/favores/15-campeonato-proposta.md">A tabela também joga</a>
+</th>
+<td>Revisar inscrições, horários e avisos da copa com Tomás, Danilo e Renato.</td>
+<td>
+<ul>
+<li>Semana 3–4: O quarto time · combinar a copa · 30 min</li>
+<li>Semana 4–5: Duas partidas, um campo · conferir · 30 min</li>
+<li>Semana 6: O aviso que chegou pela metade · 30 min</li>
+<li>Semana 7–8: Quem olhou antes de sair · 15 min</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+<strong>A tabela também joga</strong> integra a Copa do Aterro: combinar a copa, conferir a tabela, remarcar e acompanhar o retorno. Tomás, Danilo e Renato trazem perspectivas de organização, inscrição e comunicação. O site ficcional operável tem formulário, tabela e avisos: pedido recebido, conferência e publicação versionada são estados diferentes. A consulta posterior no notebook não cobra de novo nem confirma inscrição. O favor não exige ganhar uma partida esportiva.</p>
+<p>No Varal, a série de três fotos aparece após a troca confirmada; pendência não antecipa exposição. No cuidado animal, conhecer e combinar responsabilidade precedem qualquer decisão de levar. Fotografias e empréstimos seguem as escolhas efetivamente confirmadas.</p>
+<div class="source-links">
+<a href="sidequests.html">Caderno dos favores</a>
+<a href="../roteiros/favores/README.md">Uma ficha por favor</a>
+<a href="../../game/data/favores_historias.rpy">Agenda e custos das etapas</a>
+<a href="../../game/logic/favores.rpy">Progressão, posse e conclusão</a>
+</div>
+</section>
+<section id="arte" class="guide-section">
+<p class="eyebrow">Pessoa, lugar e ocasião</p>
+<h2>Direção de arte.</h2>
+<p>A cidade combina cenários ilustrados, sprites de personagens, objetos separados, ícones, interfaces fictícias e CGs que destacam momentos. O fundo situa lugar e horário; o figurino situa a ocasião; a expressão e o gesto apoiam a fala. Retratos ajudam a identificar a pessoa quando não há corpo local. Durante CGs, o enquadramento controla o que continua em cena.</p>
+<p id="gestos">
+<strong>Personagens:</strong> preserve rosto, cabelo, tom de pele, proporção e materiais entre roupas. Corpo inteiro, retrato e gesto precisam pertencer à mesma identidade. O conjunto esportivo da Copa distingue Tomás, Danilo e Renato. Nos favores, Dora, Iara, Lia, Guto, Dona Nair, Seu Ademar e Nina têm roupas e gestos próprios. Poses alternativas não criam uma pessoa nova.</p>
+<p>
+<strong>Cenários:</strong> endereço, sala, função e luz precisam concordar. Copa interna, café público térreo e Café da esquina são locais diferentes. Manhã, tarde, noite e chuva são variantes de uso explícito; o jogo não oferece clima global. A República permanece a mesma moradia. Fachadas identificam a chegada e não criam acesso a todas as portas desenhadas.</p>
+<p id="cgs">
+<strong>Objetos e CGs:</strong> o objeto apoiado no móvel, seu ícone na mochila e a ilustração de uma história têm funções distintas. A composição precisa preservar mãos, escala, apoio no chão, campo da caixa de diálogo e local indicado na HUD. O gato do jardim, Pingo e Jujuba pertencem a contextos narrativos próprios. As imagens dos produtos acompanham os exemplos e os estados da partida; não são aplicações de produção.</p>
+<div class="source-links">
+<a href="#lugares">Ampliar o acervo atual por lugar</a>
+<a href="#elenco">Arquivos por personagem</a>
+<a href="estilo-elenco.html">Comparador de referências artísticas</a>
+<a href="cenarios-direcao-arte.html">Referências e comparações de cenários</a>
+<a href="../../game/data/figurinos_expressoes.rpy">Figurinos e expressões</a>
+<a href="../../game/data/cgs.rpy">CGs e ganchos</a>
+</div>
+</section>
+<section id="audio-producao" class="guide-section">
+<p class="eyebrow">Voz, lugar e ação</p>
+<h2>A paisagem sonora.</h2>
+<p>A música distingue trabalho, casa, convivência, foco, tensão e celebração. A direção atual reúne 44 trilhas e combina o contexto do lugar com a atividade e o ramo da cena. Entrar numa oficina pode assumir o foco e devolver o contexto anterior ao sair. O anúncio de aposentadoria de Jorge interrompe a música; a conversa tardia no terraço reduz sua presença. O projetor para antes da conversa depois do filme.</p>
+<p>Ambiência, detalhes, deslocamento, efeitos de objetos, avisos e voz ocupam camadas próprias. Transições usam fades e mesclagem; a música e a ambiência baixam durante a voz. As vocalizações são interjeições e gestos dirigidos, não dublagem integral. O banco de alternativas preservado na audioteca é maior que o conjunto de tomadas efetivamente chamadas pelo jogo.</p>
+<p>Confira a trilha junto de diálogo e ambiência: reproduzir um arquivo isolado não demonstra o volume final da cena. O áudio só começa por ação nos players deste guia. As amostras locais funcionam sem serviço externo.</p>
+<div class="source-links">
+<a href="audio.html">Ouvir músicas, ambientes, vozes e efeitos</a>
+<a href="../../game/data/audio_local.json">Banco e vínculos instalados</a>
+<a href="../../game/logic/audio_local.rpy">Direção contextual e mixagem</a>
+<a href="../../game/logic/audio_crossfade.rpy">Mesclagem musical</a>
+<a href="../guia/README.md">Matriz de recursos e balanceamento</a>
+</div>
+</section>
+<section id="blueprint" class="guide-section">
+<p class="eyebrow">Consultar para criar e expandir</p>
+<h2>Como as peças se conectam.</h2>
+<div class="table-wrap">
+<table class="source-table">
+<caption>Estrutura atual que orienta uma variação</caption>
+<thead>
+<tr>
+<th scope="col">Camada</th>
+<th scope="col">O que define</th>
+<th scope="col">Fontes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Campanha</th>
+<td>Abertura → rota escolhida → cenas e intervalos → avaliação → epílogo</td>
+<td>
+<a href="../../game/script.rpy">script.rpy</a>, <a href="../../game/story">story/</a>
+</td>
+</tr>
+<tr>
+<th scope="row">Mundo</th>
+<td>Endereço → sala → semana/horário → pessoa/atividade → custo e consequência</td>
+<td>
+<a href="../../game/data/mapa_cidade.rpy">mapa_cidade</a>, <a href="../../game/logic/intermissao.rpy">intermissao</a>
+</td>
+</tr>
+<tr>
+<th scope="row">Memória</th>
+<td>Posse, contato, disponibilidade, amizade, registros, decisões, acordos e casos demonstrados</td>
+<td>
+<a href="../../game/logic">logic/</a>, <a href="../../game/data">data/</a>
+</td>
+</tr>
+<tr>
+<th scope="row">Apresentação</th>
+<td>Fundo e luz → corpo/roupa/expressão → objeto ou CG → HUD/diálogo → música e camadas</td>
+<td>
+<a href="../../game/data/characters.rpy">characters</a>, <a href="../../game/data/cenarios_novos.rpy">cenarios_novos</a>, <a href="../../game/logic/audio_local.rpy">audio_local</a>
+</td>
+</tr>
+<tr>
+<th scope="row">História opcional</th>
+<td>Oferta → aceite/adiamento/recusa → etapas → conclusão → retorno e continuidade</td>
+<td>
+<a href="../roteiros/favores/README.md">Roteiros dos favores</a>, <a href="../../game/logic/favores.rpy">favores</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Uma ficha útil para expandir a história descreve objetivo dramático, entrada, escolhas, condições de saída, estado persistente, consequências posteriores, personagens, sala/luz, sprites, objetos, CGs, música, efeitos e casos de validação. A mesma ficha permite comparar trechos ricos em conversa, atividades ou arte com trechos curtos. Quantidade de arquivos e linhas não mede duração ou qualidade.</p>
+<p>Os <a href="../roteiros/README.md">roteiros por história</a> e o <a href="../guia/README.md">guia de sistemas e recursos</a> dão o detalhamento em Markdown. As fontes Ren’Py definem o comportamento. Referência estática de um recurso, execução automatizada e avaliação humana são evidências diferentes.</p>
+<details id="fontes">
+<summary>Fontes, manutenção e limites da consulta</summary>
+<p>A galeria abaixo usa o inventário local de arquivos e ocorrências. O selo de execução refere-se à ocorrência indicada, com suas condições e evidências; não certifica todos os ramos. Os relatórios técnicos ficam fora do percurso de leitura do jogo.</p>
+<div class="source-links">
+<a href="INTEGRAL-LEIA-ME.md">Como manter este guia</a>
+<a href="INTEGRAL-VERIFICACAO.md">Verificação técnica do catálogo</a>
+<a href="../validacao/">Relatórios de validação</a>
+<a href="_deprecated/integral-antes-localidades-2026-11-12.html">Catálogo anterior e proveniência</a>
+</div>
+</details>
+</section>
+<section id="lugares" class="guide-section">
+<div class="locality-intro">
+<p class="eyebrow">Recursos visuais do jogo</p>
+<h2>Galeria por lugar.</h2>
+<p>Escolha o endereço, filtre os recursos e abra uma imagem para ver seu uso e arquivo original. Compartilhados reúne recursos sem vínculo exclusivo com um endereço.</p>
+</div>
+<nav id="place-list" aria-label="Lugares do mapa" class="place-list">
+</nav>
+<section id="place-detail" aria-labelledby="place-title">
+<div class="place-heading">
+<div>
+<p id="place-district" class="eyebrow">
+</p>
+<h2 id="place-title">Carregando lugares…</h2>
+</div>
+<a href="#blueprint">Voltar ao blueprint</a>
+</div>
+<form id="locality-filters" class="toolbar" role="search" novalidate>
+<label>Buscar nesta localidade<input id="locality-search" type="search" placeholder="Ambiente, objeto ou personagem" autocomplete="off">
+</label>
+<label>Tipo<select id="locality-kind">
+<option value="">Todos os tipos</option>
+</select>
+</label>
+<label>Variante de luz<select id="locality-time">
+<option value="">Todos os horários</option>
+<option value="manha">Manhã / dia</option>
+<option value="tarde">Tarde</option>
+<option value="noite">Noite</option>
+</select>
+</label>
+<label>Estado<select id="locality-status">
+<option value="">Todos os estados</option>
+<option value="execucao_confirmada">✓ Execução amostrada</option>
+<option value="referencia_estatica">Referência estática</option>
+<option value="reserva">Reserva</option>
+<option value="proposta">Proposta</option>
+<option value="arquivada">Arquivada (histórico)</option>
+</select>
+</label>
+<button type="button" id="locality-clear">Limpar filtros</button>
+</form>
+<p id="locality-count" role="status" aria-live="polite">
+</p>
+<div id="locality-grid" class="locality-grid">
+</div>
+<button id="locality-more" type="button" hidden>Mostrar mais imagens</button>
+<noscript>Ative JavaScript para usar os filtros. A <a href="../arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.md">matriz de uso</a> também pode ser consultada sem JavaScript.</noscript>
+</section>
 
-
-<a class="skip" href="#lugares">Pular para os lugares</a>
-<header class="masthead"><a href="integral.html" class="wordmark"><img class="brand-icon" src="../../game/gui/window_icon.png" width="54" height="54" alt=""><span>THE REQUIREMENTS<br><strong>WHISPERER</strong></span></a><nav aria-label="Outros catálogos"><a href="sidequests.html">Histórias da cidade</a><a href="navegacao.html">Navegação</a><a href="_deprecated/integral-antes-localidades-2026-11-12.html">Histórico e proveniência</a></nav></header>
-<main id="lugares" class="locality-main"><div class="locality-intro"><p class="eyebrow">O acervo atual, lugar por lugar</p><h1>Entre pela cidade.</h1><p>Escolha um lugar para ver seus ambientes, fachadas, objetos e personagens. Abra uma imagem para ampliar ou consultar o arquivo original.</p></div>
-<nav id="place-list" aria-label="Lugares do mapa" class="place-list"></nav>
-<section id="place-detail" aria-labelledby="place-title"><div class="place-heading"><div><p id="place-district" class="eyebrow"></p><h2 id="place-title">Carregando lugares…</h2></div><a href="../arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.md">Matriz de uso</a></div>
-<form id="locality-filters" class="toolbar" role="search" novalidate><label>Buscar nesta localidade<input id="locality-search" type="search" placeholder="Ambiente, objeto ou personagem" autocomplete="off"></label><label>Tipo<select id="locality-kind"><option value="">Todos os tipos</option></select></label><label>Variante de luz<select id="locality-time"><option value="">Todos os horários</option><option value="manha">Manhã / dia</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label><label>Estado<select id="locality-status"><option value="">Todos os estados</option><option value="execucao_confirmada">✓ Execução amostrada</option><option value="referencia_estatica">Referência estática</option><option value="reserva">Reserva</option><option value="proposta">Proposta</option><option value="arquivada">Arquivada (histórico)</option></select></label><button type="button" id="locality-clear">Limpar filtros</button></form>
-<p class="occurrence-legend">✓ indica uma ocorrência executada com imagem, fontes, teste e captura conferidos por hash. Ausência de check não significa falha. Referência no código não comprova execução; os detalhes mostram rota, semana e condições.</p><p class="occurrence-legend"><a href="../arte/mainquests-progresso-2026-11-13/qa-cgs-favores-final.md">14 favores: CGs dedicadas e reusos com evidências por versão</a>. 146 casos/679 asserções na janela histórica registrada; alcance por imagem, sem afirmar campanha inteira.</p><p class="occurrence-legend">Histórico: o commit <code>2d30817</code> integrou sete retratos. A entrega atual acrescenta corpos locais, com retrato suprimido quando o corpo está presente; veja o estado e as evidências acima.</p><p id="locality-count" role="status" aria-live="polite"></p><div id="locality-grid" class="locality-grid"></div><button id="locality-more" type="button" hidden>Mostrar mais imagens</button>
-<noscript>Ative JavaScript para usar os filtros. A <a href="../arte/catalogo-final-elenco-copa-2026-11-13/matriz-uso.md">matriz de uso</a> também pode ser consultada sem JavaScript.</noscript></section>
-<footer><p>Variantes vazias e horários necessários permanecem no acervo. Versões superadas ficam no histórico; uma associação por cena não implica presença simultânea.</p><a href="../arte/mainquests-progresso-2026-11-13/auditoria-inicial.md">Uso e validação desta rodada</a> · <a href="cenarios-direcao-arte.html">Direção de arte e comparações históricas</a> · <a href="fundos-conteudo-auditoria.html">Auditoria de conteúdo</a></footer></main>
-<dialog id="locality-lightbox" aria-labelledby="lightbox-title"><div class="dialog-bar"><h2 id="lightbox-title"></h2><button id="lightbox-close" type="button" aria-label="Fechar imagem">Fechar</button></div><div class="lightbox-content"><img id="lightbox-image" alt=""><p><a id="lightbox-original" target="_blank" rel="noopener">Abrir arquivo original em tamanho completo ↗</a></p><div id="lightbox-info"></div></div></dialog>
-</body></html>
+</section>
+<footer>
+<p>Guia de consulta offline. Os exemplos HTML não executam Ren’Py nem alteram a partida.</p>
+<a href="../roteiros/README.md">Roteiros</a> · <a href="../guia/README.md">Sistemas e recursos</a> · <a href="#historia">Voltar ao início</a>
+</footer>
+</main>
+<dialog id="locality-lightbox" aria-labelledby="lightbox-title">
+<div class="dialog-bar">
+<h2 id="lightbox-title">
+</h2>
+<button id="lightbox-close" type="button" aria-label="Fechar imagem">Fechar</button>
+</div>
+<div class="lightbox-content">
+<img id="lightbox-image" alt="">
+<p>
+<a id="lightbox-original" target="_blank" rel="noopener">Abrir arquivo original em tamanho completo ↗</a>
+</p>
+<div id="lightbox-info">
+</div>
+</div>
+</dialog>
+</body>
+</html>

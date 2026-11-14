@@ -1,0 +1,499 @@
+{
+  "escopo": "Resultados das execuções, incluindo tentativas com falha e repetições. Logs descartáveis resumidos antes da limpeza; nenhum resultado global completo foi inferido.",
+  "execucoes": [
+    {
+      "log": "agenda_semanal.log",
+      "sha256": "277e60a738b37d464ab9f50747f0886ed63ebec56dedd3f055395769a0574d1d",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |  2202 skipped |     0 not run",
+        "[rpytest] Assertions :    20 |    20 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 3.690 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/colega_jantar.log",
+      "sha256": "e7c4cc631484639ad49a1244b2d507b1f28d8e02d4a4222b035341e7575ef500",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |    12 passed |     0 xfailed |     0 failed |     0 xpassed |  2214 skipped |     0 not run",
+        "[rpytest] Assertions :    70 |    70 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 29.867 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/complementares-final.log",
+      "sha256": "003061229b92fe5aca7d40c2edec11d86e74764dd908e792a97964a4765b68fc",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2224 skipped |     0 not run",
+        "[rpytest] Assertions :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 138.957 s [02:18]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/correspondencia.log",
+      "sha256": "6c97026c9446e521909e7e179fd9c293424cccf98879d3bcbf6c798cd75a8320",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |    18 passed |     0 xfailed |     0 failed |     0 xpassed |  2208 skipped |     0 not run",
+        "[rpytest] Assertions :    93 |    93 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 6.864 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/diagnostico-jantar.log",
+      "sha256": "1ea90de1b1b50f6eb7ecfd6e7a52f1ea5b06ae469713e80a7996ede8ec5469aa",
+      "resumo": [
+        "[rpytest] Test cases :  2214 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2213 skipped |     0 not run",
+        "[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 54.512 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/favores_campanha-jantar_da_campanha_ao_retorno.log",
+      "sha256": "2954726c403a637983e873d873b77e56e2445274edc52f68c12ad70789c86a23",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  2223 skipped |     0 not run",
+        "[rpytest] Assertions :    48 |    48 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 103.112 s [01:43]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/guard-predicao-negativo.log",
+      "sha256": "a76ee908c65af341e83d59089d37bd134bb5e6f18fbe193b900bc8eb7db909b3",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2225 skipped |     0 not run",
+        "[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 1.731 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/historias-seis-grupos-pilha.log",
+      "sha256": "8f2ecbd8236f94eafc2b11ce0858ba21dac0843355fec5f63ec4a29a746a2f91",
+      "resumo": [
+        "[rpytest] Test cases :  2220 |     5 passed |     0 xfailed |     1 failed |     0 xpassed |  2214 skipped |     0 not run",
+        "[rpytest] Assertions :    31 |    30 passed |     0 xfailed |     1 failed |     0 xpassed | ",
+        "[rpytest] Time: 432.708 s [07:12]",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/historias-seis-grupos.log",
+      "sha256": "8635da3cceaa59763ca18e8a916d0b519b457d813ad2160797648ed8ece38db4",
+      "resumo": [
+        "[rpytest] Test cases :  2220 |     1 passed |     0 xfailed |     1 failed |     0 xpassed |  2211 skipped |     7 not run",
+        "[rpytest] Assertions :     9 |     8 passed |     0 xfailed |     1 failed |     0 xpassed | ",
+        "[rpytest] Time: 150.522 s [02:30]",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/localidades_finais-corrigido.log",
+      "sha256": "04dfee926a04d517bd41b2ca52e80ad3203ec9a2f8c1cf3179e7fe7c1e390f59",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |  2215 skipped |     0 not run",
+        "[rpytest] Assertions :    56 |    56 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 52.324 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/localidades_finais.log",
+      "sha256": "bd3ff4f8ae5b2d3c54d0ac005dbe021df1feffc2d913488f1be92699f30e4287",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     5 passed |     0 xfailed |     6 failed |     0 xpassed |  2215 skipped |     0 not run",
+        "[rpytest] Assertions :    20 |    20 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 175.141 s [02:55]",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/notebook.log",
+      "sha256": "6bebcd214ededeae1e9c74a24651f5b3bfc2118effc9a2dc9b0272139b27ae83",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |  2217 skipped |     0 not run",
+        "[rpytest] Assertions :    44 |    44 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 5.832 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/oficina_saude.log",
+      "sha256": "ab572ed9fb25a21e8c3300af7f2f04c4d78581ca13a5ffaf7a023f3680a1e325",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |  2218 skipped |     0 not run",
+        "[rpytest] Assertions :    32 |    32 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 2.994 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/percurso-grupos.log",
+      "sha256": "6495b5a2ee34c84a9857872c840c7ca01b824d0559ba9f58defdebe45298d80e",
+      "resumo": [
+        "[rpytest] Test cases :  2214 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |  2210 skipped |     0 not run",
+        "[rpytest] Assertions :    17 |    17 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 247.412 s [04:07]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/preferencia-antes.log",
+      "sha256": "f132bca194800e94dde1501074faa81091bb53322df54b3db68d0f6212d11f5c",
+      "resumo": [
+        "[rpytest] Test cases :  2220 |     0 passed |     0 xfailed |     1 failed |     0 xpassed |  2219 skipped |     0 not run",
+        "[rpytest] Assertions :     1 |     0 passed |     0 xfailed |     1 failed |     0 xpassed | ",
+        "[rpytest] Time: 1.351 s",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/preferencia-depois.log",
+      "sha256": "68ca139f58d9d4a06fd7ba70f9d6cd8e72fade7633fb0003af2158cab281c709",
+      "resumo": [
+        "[rpytest] Test cases :  2220 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2219 skipped |     0 not run",
+        "[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 1.267 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/revisao_percursos-cabecalho_oficina_saude.log",
+      "sha256": "3bc8cf382fd4ef45d02b72e101fcc20f249dadc36d3e3c80e0f5131ee6d79fab",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2224 skipped |     0 not run",
+        "[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 2.591 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/revisao_percursos-cobertura_consolidada.log",
+      "sha256": "57d6e5fce742ea00cd8a0ea17a3a18ce42cb4aea302bd69983dd73bad719a229",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2225 skipped |     0 not run",
+        "[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 1.279 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "alcance/varal_serie.log",
+      "sha256": "60bff034db4b6e0cfc0d5e20381ef7cfa6d9900f0723cae8808f96dcf2938319",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |    44 passed |     0 xfailed |     0 failed |     0 xpassed |  2182 skipped |     0 not run",
+        "[rpytest] Assertions :   196 |   196 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 134.735 s [02:14]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "audio-testes-ambiente.log",
+      "sha256": "dfe5a584907c8f1ba017a59d28f371fb1b03bec1ee6c49d21405da3e81d8cdfc",
+      "resumo": [
+        "FAIL: test_every_declared_scenario_has_existing_production_paths ",
+        "Ran 39 tests in 2.178s",
+        "FAILED (failures=1)"
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "audio-testes.log",
+      "sha256": "dce07a76f73ae642b9ba0102d76bcb80e1909bd3e11767658716357dfa792059",
+      "resumo": [
+        "ERROR: test_audio_edit (unittest.loader._FailedTest)",
+        "ERROR: test_audio_export (unittest.loader._FailedTest)",
+        "ERROR: test_catalog (unittest.loader._FailedTest)",
+        "ERROR: test_clone_batch (unittest.loader._FailedTest)",
+        "ERROR: test_master_resume (unittest.loader._FailedTest)",
+        "ERROR: test_mastering (unittest.loader._FailedTest)",
+        "ERROR: test_resume (unittest.loader._FailedTest)",
+        "ERROR: test_review_mix (unittest.loader._FailedTest)",
+        "ERROR: test_revision_jobs (unittest.loader._FailedTest)",
+        "FAIL: test_every_declared_scenario_has_existing_production_paths (test_bindings.BindingTests)",
+        "Ran 20 tests in 0.024s",
+        "FAILED (failures=1, errors=9)"
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "avaliacao_projeto.log",
+      "sha256": "e02c9ef0b0425549a40ed6a431605c3d4e85141eaf9f688a86a276d138d99b60",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |  2199 skipped |     0 not run",
+        "[rpytest] Assertions :    30 |    30 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 3.762 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "campeonato.log",
+      "sha256": "1830d2850732eec7dc54aaaebeacd946dbeb839119de5a9758bed3b2c19fb3d1",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    28 passed |     0 xfailed |     0 failed |     0 xpassed |  2182 skipped |     0 not run",
+        "[rpytest] Assertions :   207 |   207 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 118.419 s [01:58]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "chat_contextual.log",
+      "sha256": "d12f2cd05dc5fc7110cd53d183a145ff41164770c06fcd05deba6e52e4d92564",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |  2203 skipped |     0 not run",
+        "[rpytest] Assertions :    37 |    37 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 5.737 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "e2e.log",
+      "sha256": "3c5e5c777a0ada5f754b63c2df4858628268526c01af40a42eb0224fb525521c",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |  2202 skipped |     0 not run",
+        "[rpytest] Assertions :    58 |    58 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 289.401 s [04:49]",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "favores_historias.log",
+      "sha256": "ef31b5d5a01c60995ce8827ecb89dba0670c1da5f460c0fbb6ec49bf7145c9b3",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |  2197 skipped |     0 not run",
+        "[rpytest] Assertions :    34 |    34 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 7.594 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "favores_integracao.log",
+      "sha256": "ebb494e898320b0cbf461b0eb23bb959160f2f60fa816d652d4578ddf3253232",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    31 passed |     0 xfailed |     0 failed |     0 xpassed |  2179 skipped |     0 not run",
+        "[rpytest] Assertions :   107 |   107 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 46.227 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "interiores_integracao.log",
+      "sha256": "f7860e51a4f95bc387d08541ec3ce23d753f5cb3f882028d052ba3368b921672",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    36 passed |     0 xfailed |     0 failed |     0 xpassed |  2174 skipped |     0 not run",
+        "[rpytest] Assertions :   111 |   111 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 11.150 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "joice_percurso.log",
+      "sha256": "70dd9ea3c9cb545dc11c7843446a9c113f8299d2de51717fa33a3b8adf988a70",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  2204 skipped |     0 not run",
+        "[rpytest] Assertions :    63 |    63 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 35.615 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "lint-final.log",
+      "sha256": "2e38ebc55eb0c6604378f73d85f22c1aecf51f1965dd80318e83084d6060e8a8",
+      "resumo": [],
+      "estatisticas_lint": "Ren'Py 8.5.3.26051504 lint report, generated at: Sat Nov 14 08:13:20 2026\r\n\r\n\r\nStatistics:\r\n\r\nThe game contains 6,354 dialogue blocks, containing 102,962 words and 594,624\r\ncharacters, for an average of 16.2 words and 94 characters per block.\r\n\r\nThe english translation contains 554 dialogue blocks, containing 8,531 words\r\nand 54,652 characters, for an average of 15.4 words and 99 characters per\r\nblock.\r\n\r\nThe game contains 384 menus, 565 images, and 135 screens.\r\n\r\n\r\nLint is not a substitute for thorough testing. Remember to update Ren'Py\r\nbefore releasing. New releases fix bugs and improve compatibility.\r\n"
+    },
+    {
+      "log": "lint-nomes.log",
+      "sha256": "be69082a8a894f3f92d089903afb5462ca7a1a0fbe556fda8f19916c3a0a2663",
+      "resumo": [],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "lint.log",
+      "sha256": "9f101d5afd36b460b58be5182cd361c4726759e495f4055b2a1d36a50b0589c6",
+      "resumo": [],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "localidades_finais.log",
+      "sha256": "bfd8c434e23c7752d69d029ff9fb8c41cb3fb6ff23cebf9f966365729dac3bc0",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     1 passed |     0 xfailed |    10 failed |     0 xpassed |  2199 skipped |     0 not run",
+        "[rpytest] Assertions :    16 |    16 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 13.884 s",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "presenca_elenco.log",
+      "sha256": "33ba7e0872e7e5e6c2607b3682cf9411c1b2fb4d6ee777bb54de574d503b35bb",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    32 passed |     0 xfailed |     0 failed |     0 xpassed |  2178 skipped |     0 not run",
+        "[rpytest] Assertions :   146 |   146 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 51.830 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "unitarios-final.log",
+      "sha256": "ab54668b19a46f6f2139a257dde1b53ccfd29025302f2e05b082d67e46f32783",
+      "resumo": [
+        "ERROR: test_real_route_contract_keeps_joice_out_of_managed_contacts_and_team (test_joice.JoiceRouteIntegrationTests)",
+        "FAIL: test_placeholders_narrativos_ainda_correspondem_ao_roteiro (test_localizacao.LocalizacaoTests)",
+        "Ran 434 tests in 74.195s",
+        "FAILED (failures=1, errors=1, skipped=1)"
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "unitarios-nomes.log",
+      "sha256": "c53fc571c88dad1b9fe9abdb3f35fa564bf208eda6756670e8ca8512dae3ffa8",
+      "resumo": [
+        "Ran 28 tests in 0.171s",
+        "OK"
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "unitarios.log",
+      "sha256": "382fa32efb40ecf5ec15cc24d7fe21c2970f8381e31b6ab277862ea12623b740",
+      "resumo": [
+        "Ran 431 tests in 82.237s",
+        "OK (skipped=1)"
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "universidade.log",
+      "sha256": "07f8af1df2e4f6ca338237a0297cafa5c3a979ef16bb7d5143a0c1e14a9ee14b",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  2204 skipped |     0 not run",
+        "[rpytest] Assertions :    21 |    21 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 3.480 s",
+        "[rpytest] Status: PASSED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "varal_serie.log",
+      "sha256": "d44c1f9a40d3d7b9247e2cb016f2f3265f70f727f672390a62757430fa93e18d",
+      "resumo": [
+        "[rpytest] Test cases :  2210 |    36 passed |     0 xfailed |     8 failed |     0 xpassed |  2166 skipped |     0 not run",
+        "[rpytest] Assertions :   196 |   196 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 135.177 s [02:15]",
+        "[rpytest] Status: FAILED "
+      ],
+      "estatisticas_lint": null
+    },
+    {
+      "log": "unitarios-final-corrigido.log",
+      "sha256": "4e791fd0e7fe417c1b614ac648bc6821d894b72fe239044eb904508cb734c4ba",
+      "resumo": [
+        "Ran 434 tests in 74.288s",
+        "OK (skipped=1)"
+      ]
+    },
+    {
+      "log": "prioridade-final.log",
+      "sha256": "b4822af39f060d1955a8499274fd05e83bec76db89d4f874337bb4f9eb5decac",
+      "resumo": [
+        "[rpytest] Test cases :  2226 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  2225 skipped |     0 not run",
+        "[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+        "[rpytest] Time: 1.380 s",
+        "[rpytest] Status: PASSED "
+      ]
+    }
+  ],
+  "conferencias_finais": {
+    "python": {
+      "executados": 434,
+      "resultado": "OK",
+      "ignorados": 1,
+      "segundos": 74.288
+    },
+    "lint": {
+      "erros": 0,
+      "avisos": 0,
+      "blocos": 6354,
+      "palavras": 102962,
+      "menus": 384,
+      "imagens": 565,
+      "screens": 135
+    },
+    "guia": {
+      "documentos": 51,
+      "links_locais": 2970,
+      "erros": 0
+    },
+    "preservacao": {
+      "verificacoes": 543,
+      "falhas": 0
+    },
+    "atlas": {
+      "arquivos": 858,
+      "links": 3702,
+      "movimentos": 83,
+      "regressoes": 4
+    },
+    "javascript": "node --check aprovado para timeline.js, timeline-data.js e localidades.js",
+    "extrator_de_falas": {
+      "teste": "test_translation_id_does_not_hide_narration",
+      "antes": "FAILED; a fala com id explícito estava ausente",
+      "depois": "OK; um caso dirigido",
+      "falas_sintaticas": 6355
+    }
+  },
+  "limpeza": {
+    "resultado": "exclusão de temporários bloqueada pela política da ferramenta; sem contorno",
+    "pasta_exclusiva": "X:/dev-tmp/requirements-whisper/revisao-documental-20261114-01",
+    "arquivos": 2099,
+    "bytes": 1160848956,
+    "capturas_orca_preservadas": {
+      "X:/dev-tmp/_sys/orca-browser-screenshots/": [
+        "09d80d2b-06a9-41c4-9bbb-54208d4a6217-screenshot.png",
+        "9d51896d-93d7-43da-ab98-7f7c82420a2c-screenshot.png",
+        "cc4b4015-ee30-4fd4-b0b3-e9fa74ea1bce-screenshot.png",
+        "993099dd-d5a4-48e4-b1ce-a415de56570f-screenshot.png",
+        "bf32e809-2306-4d48-b725-1d850fc60869-screenshot.png"
+      ],
+      "X:/dev-tmp/_sys/orca-computer-use/": [
+        "a2b2f2f0-9985-41ea-98ad-4dadbc2f5996-screenshot.png",
+        "650cd0ef-a51c-4a12-967c-7ec0eca4a19e-screenshot.png",
+        "405b625e-96c4-4715-8725-e903a87f7f7b-screenshot.png"
+      ]
+    }
+  }
+}

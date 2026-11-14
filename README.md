@@ -7,19 +7,28 @@ Você é estagiário e passa 8 semanas vivendo o ciclo de vida de um software: r
 arquitetura, codificação, testes e implantação. As escolhas mexem nas amizades, nos registros do
 notebook, nas conquistas e no final.
 
-A edição **1.4-campus** acrescenta Joice, amiga do protagonista nas três histórias,
-com cinco figurinos, residência e encontros opcionais. A faculdade oferece três aulas
-interativas; suas anotações podem acompanhar decisões reais no projeto. O jogador pode
-mostrar uma cópia da interface a Joice e retomar essa conversa depois. Abertura no quarto,
-mochila, viagens e exploração pelo mapa continuam sendo parte da jornada.
+A versão declarada no código é **1.8.0-trilhas**. Joice acompanha as três histórias,
+com residência, agenda, figurinos e encontros opcionais. O campus oferece aulas
+interativas; suas anotações podem acompanhar decisões reais no projeto. Cidade,
+favores, oficinas dos produtos e notebook fazem parte da jornada.
+
+## Guia do jogo e blueprint
+
+- [Guia de leitura](docs/guia/README.md): mecânicas, mundo, direção de arte, áudio e expansão.
+- [Roteiros](docs/roteiros/README.md): campanhas, Joice e favores, com escolhas e consequências.
+- [Atlas HTML](docs/catalogo/integral.html): apresentação do jogo e consulta visual por localidade.
+- [Linha do tempo com ramificações](docs/catalogo/integral.html#linha-do-tempo): cenas, janelas, escolhas e eventos das oito semanas.
+- [Personagens e falas](docs/guia/personagens.md), [minigames](docs/guia/minigames.md) e [energia](docs/guia/energia.md): consultas para expansão e balanceamento.
+- [Validação e consistência](docs/validacao/revisao-integral-2026-11-14.md): testes executados, cobertura e limites.
+- [Índice documental](docs/README.md): fontes atuais e referências de produção.
 
 ## Três rotas
 
 A vaga escolhida no início define a empresa, a equipe e a história:
 
 - **Saúde**: sistema web clínico ByeByeFumo, em parceria com uma universidade (22 cenas).
-- **Startup**: Trocado, app de controle de gastos para universitários, até o demo day (18 cenas).
-- **Corporativo**: Grupo Vértice, manutenção do sistema legado de chamados SGC e o novo módulo Farol (18 cenas).
+- **Startup**: GranaGo, app de controle de gastos para universitários, até o demo day (18 cenas da rota).
+- **Corporativo**: Grupo Vértice, manutenção do sistema legado de chamados SGC e o novo módulo Compasso (18 cenas da rota).
 
 Em todas as rotas há decisões com feedback e revisão orientada (errar não é punido), planejamento
 de entrega, negociação de mudança de escopo, escrita livre de requisito e critério de aceitação com
@@ -45,4 +54,5 @@ Joice, Startup e Corporativo usam respostas roteirizadas, sem rede.
 - Partidas automáticas das três rotas: `powershell -File game/tests/autopiloto.ps1`
 - Pacote Windows: `./tools/build-windows.ps1 -SdkPath '<sdk>' -OutputDirectory 'X:\dev-tmp\requirements-whisper\entregas\1.4-campus'` (ZIP e SHA256).
 
-Detalhes de arquitetura em `CLAUDE.md`; planos e bíblias das rotas em `docs/`.
+O [guia técnico](docs/guia/README.md) descreve o estado atual. As convenções de manutenção estão em
+`CLAUDE.md` e `docs/restricoes-e-decisoes.md`; os planos concluídos registram a produção histórica.

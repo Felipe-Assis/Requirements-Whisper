@@ -1,106 +1,130 @@
-# 12. Tem lugar para mim nessa aula?
+# Tem lugar para mim nessa aula?
 
-**Roteiro proposto, não implementado nem jogável.** Academia Passo Livre: novo destino em Laranjeiras, com recepção, entrada visível e quadro de horários. Antônio é um homem branco, instrutor; usar ele/dele. Ele gosta de adaptar suas aulas conversando com as pessoas e tem uma vida fora do trabalho.
+**História opcional implementada nas três rotas.** Identificador: `academia`.
 
-## Entrada e agenda
+Antônio revê as informações da Passo Livre para que uma pessoa possa escolher a aula e chegar ao espaço sem depender de adivinhação.
 
-Convite a partir da semana 3 em janela livre na qual Antônio esteja disponível. Primeira visita: 45 minutos e −1 energia; retorno opcional: 15 minutos, energia neutra. Mostrar trajeto separado; sair de outro lugar em Laranjeiras custa os 10 minutos atuais de deslocamento no mesmo bairro, total de 55 no exemplo. Origem em outro bairro usa o custo real do mapa. Sem tempo/energia, guardar convite; não cortar a aula em curso para encaixar o jogador.
+## Percurso e calendário
 
-## Cena 1 — o banco e a pergunta
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Revisar a chegada com Antônio | 3–7 | `academia` | 45 min | -1 |
+| `retorno` · Conferir o quadro na recepção | 4–8 | `academia` | 15 min | +0 |
+| `continuidade` · Conhecer o grupo no estúdio | 5–8 | `academia` | 30 min | -1 |
 
-*Antônio termina de prender uma folha no mural. Dá dois passos para trás, inclina a cabeça e muda uma tachinha de lugar. A folha fica ainda mais torta.*
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-**Antônio:** Está acompanhando a curvatura da Terra.
+## Acontecimentos, escolhas e desfecho
 
-*Ele vê você olhando e desiste da tachinha. Um banco de apoio fica perto da recepção, fora da passagem.*
+Escolher formato das informações; orientar pelo caminho ou pelas perguntas; conferir página e quadro; depois observar o grupo ou conversar na visita. Cartão e carimbo dependem da escolha de recebê-los.
 
-**Você:** Posso sentar?
+Conclui `pagina_e_quadro_conferidos`. Uma visita ao estúdio requer acompanhamento e agenda; possuir cartão não libera qualquer horário. O nome visível é Antônio, embora arquivos e IDs usem malu.
 
-**Antônio:** Por favor. Foi comprado para isso. Até agora serviu muito de prateleira para mochila.
+## Elenco, encenação e recursos
 
-*No quadro: “Quarta, 16h — turma aberta”. Na mesa, outro cartão diz “Conversar com Antônio para confirmar”.*
+**Pessoas e animais:** Antônio, instrutor da Academia Passo Livre (`favor_malu`, ID preservado).
 
-**Você:** Turma aberta é só chegar?
+**Salas:** favor_academia_recepcao; favor_academia_estudio. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-**Antônio:** Era para dizer que recebe gente nova. Mas já entendi o problema.
+**CGs chamadas nesta história:** `favor_academia`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-*Ele passa a mão no rosto, soltando o ar.*
+**Direção sonora:** academia / acolhimento. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-**Antônio:** Hoje apareceu uma pessoa achando que a vaga estava certa. Eu precisei pedir que esperasse. Queria organizar uma página curta com horários e o jeito de combinar a primeira visita. Você teria quarenta e cinco minutos?
+### Objetos e documentos
 
-**Convite:**
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `academia_cartao` | Cartão do grupo Passo Livre | presente ou produção própria; só entra ao receber |
 
-- **Aceitar:** “Tenho. Vamos olhar como alguém chega aqui.” **Antônio:** “Ótimo. Eu tento esquecer que sei onde fica tudo.”
-- **Adiar:** “Agora não cabe.” **Antônio:** “Sem corrida. Meu próximo horário de recepção fica no convite.” Registrar adiado; só oferecer presença real.
-- **Recusar:** “Não vou conseguir ajudar com a página.” **Antônio:** “Combinado. E o banco continua disponível.” Encerrar, sem perda de amizade ou competência.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-## Cena 2 — entrar sem adivinhar
+## Fontes do roteiro
 
-*O jogador pode observar três pontos e voltar à conversa sem precisar clicar em todos.*
+- [game/story/favores/12_academia.rpy](../../../game/story/favores/12_academia.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-**Quadro:** horários impressos em três linhas; uma delas coberta por uma nota de alteração. **Antônio:** “A troca foi só nesta semana. A folha grande faz parecer que é para sempre.” A versão proposta distingue horário regular e alteração datada.
+<!-- story-docs:begin game/story/favores/12_academia.rpy -->
 
-**Entrada:** o caminho observado até a recepção, o banco e a porta interna. **Você:** “Da entrada eu não vejo esse cartão.” **Antônio:** “Eu vejo porque passo por ele vinte vezes. Vamos trazer a informação para a frente.” Descrever apenas o percurso efetivamente visto; medidas e condições não verificadas ficam como pergunta, sem selo de acesso universal.
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-**Cartão de confirmação:** “Recebido” rabiscado e depois “Confirmado” ao lado. **Antônio:** “Aqui eu respondi que li. A pessoa entendeu que eu tinha reservado.” **Você:** “As duas palavras ficaram grudadas.” **Antônio:** “E eu fiquei grudado no telefone explicando.”
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-*Antônio tira a última mochila do banco e a coloca no gancho.*
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_academia` · `if etapa == "preparar"` · linha 31 | Destacar o caminho até a recepção | `favor_escolher("academia", "orientacao", "caminho")` |
+| `favor_historia_academia` · `if etapa == "preparar"` · linha 33 | Destacar o que perguntar antes de vir | `favor_escolher("academia", "orientacao", "perguntas")` |
+| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 64 | Observar como organizam o espaço | `favor_escolher("academia", "visita", "observar")` |
+| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 67 | Participar da conversa de apresentação | `favor_escolher("academia", "visita", "conversa")` |
 
-**Antônio:** Eu também prometo demais quando quero receber bem. “A gente adapta” é fácil de falar antes de ouvir o que a pessoa precisa combinar.
+</details>
 
-## Cena 3 — horários ou pedido
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-**Artefato operável:** uma página local com três horários fictícios, orientação de chegada e uma ação. O jogador escolhe um horário, inspeciona seu estado e percorre a página por teclado; fonte maior é uma opção visível. Há “Voltar”, “Desfazer”, “Testar chegada” e “Revisar com Antônio”. Não coletar dados de saúde. Testes usam uma pessoa fictícia identificada como demonstração, sem enviar formulário real.
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Escolha persistente:**
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 22 | `horarios` | Mostrar horários e contato | Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas. |
+| 22 | `pedido` | Permitir pedido com confirmação posterior | Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários. |
+| 35 | `conferido` | Conferir a página com o quadro | Os dois mostram a mesma condição. Antônio aprova a revisão. |
 
-- **Mostrar horários e contato.** A ação fica “Conversar sobre a primeira visita”; texto: “Horário da aula; entrada de novas pessoas combinada com Antônio”. Não exibir contador de vagas. **Antônio:** “Eu respondo antes de a pessoa sair de casa.” **Você:** “Você vai receber mais perguntas.” **Antônio:** “Sim. Prefiro perguntas que eu consigo responder a uma promessa que não fiz.”
-- **Permitir pedido de vaga, com confirmação posterior.** A ação fica “Pedir uma vaga”. A simulação termina em “Pedido registrado — aguardando resposta de Antônio”, com opção de voltar aos horários. **Antônio:** “Isso me ajuda a organizar quem perguntou.” **Você:** “Mas ainda precisa responder.” **Antônio:** “Essa parte não pode ficar escondida dentro de uma tela bonita.”
+</details>
 
-*Ao aumentar a fonte, o cartão de quarta cresce; a ação desce. O jogador navega até ela. Se sair da ordem de leitura, a prévia mostra o ajuste proposto, que pode ser aplicado e testado novamente, sem nota ou punição.*
 
-**Antônio:** Eu estava procurando o botão onde ele ficava antes.
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Você:** Agora ele vem depois da explicação inteira.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Antônio:** Melhor para quem lê. Meu dedo que abandone o hábito.
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 5 | `favor_historia_academia` | `if etapa == "preparar"` |
+| 13 | `favor_historia_academia` | `if not _return` |
+| 23 | `favor_historia_academia` | `if _return is False` |
+| 26 | `favor_historia_academia` | `if _return == "pedido"` |
+| 28 | `favor_historia_academia` | `else` |
+| 36 | `favor_historia_academia` | `if _return is False` |
+| 43 | `favor_historia_academia` | `elif etapa == "retorno"` |
+| 48 | `favor_historia_academia` | `if favor_historia_valor("academia", "formato") == "pedido"` |
+| 50 | `favor_historia_academia` | `else` |
+| 52 | `favor_historia_academia` | `if favor_historia_valor("academia", "orientacao") == "caminho"` |
+| 54 | `favor_historia_academia` | `else` |
+| 61 | `favor_historia_academia` | `elif etapa == "continuidade"` |
 
-**Escolha de orientação:** destacar **o caminho até a recepção** ou **o que perguntar antes de vir**. Ambas conservam horário e estado da vaga. A segunda inclui a frase de Antônio: “Podemos conversar sobre sua chegada e sobre o que você precisa combinar para participar”. Perguntas concretas ainda sem resposta permanecem visíveis para revisão posterior.
+</details>
 
-*Antônio substitui “turma aberta” no mural por “Recebe novas pessoas mediante confirmação”. Ao aprovar a prévia, o estado do mural e da página fica igual. Sair antes guarda rascunho.*
 
-## Cena 4 — um lugar para esperar
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-*No retorno, Antônio está sentado no banco com um pote de comida e uma colher pequena demais. Ele levanta o pote como cumprimento.*
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-**Antônio:** Hoje consegui sentar aqui antes de guardar mochila em cima. Estou evoluindo.
+| Linha | Recurso ou chamada |
+|---|---|
+| 18 | `$ cg_mostrar("favor_academia")` |
 
-Se **horários e contato**: “Uma pessoa perguntou da quarta. Vimos juntos que o melhor seria conversar na recepção na semana que vem. Ela ainda não veio; pelo menos a viagem ficou combinada.”
+</details>
 
-Se **pedido**: “Chegou um pedido. Eu respondi que ainda precisava confirmar a quarta. O cartão continua pendente.” *Ele mostra a resposta ficcional, sem dados pessoais.* “Desta vez o ‘recebi’ não vestiu fantasia de ‘pode vir’.”
 
-Se orientação de **caminho**: “A pessoa soube onde me encontrar. A foto da recepção ajudou.” Se de **perguntas**: “Ela perguntou antes sobre o horário de chegada. Eu costumava explicar isso quando a pessoa já estava aqui.”
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-**Você:** Vai trocar a colher também?
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-**Antônio:** Essa foi escolha minha. Confundi a gaveta. Nem toda falha precisa de uma página.
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 12 | `favor_historia_academia` | `call favor_historia_convite("academia")` |
+| 16 | `favor_historia_academia` | `call screen favor_folha(_("Entrar sem adivinhar"), [(_("Quadro"), _("Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.")), (_("Caminho observado"), _("Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.")), (_("Cartão de resposta"), _("Recebido significa lido. Confirmado significa que Antônio combinou a visita. Uma palavra não substitui a outra."))], origem=_("Passo Livre · recepção"), imagem=favor_historia_asset("academia_folha_mural", "artefatos"))` |
+| 22 | `favor_historia_academia` | `call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))` |
+| 35 | `favor_historia_academia` | `call screen favor_folha(_("Conferência de chegada"), [(_("Quadro e página"), _("Recebe novas pessoas mediante confirmação.")), (_("Leitura ampliada"), _("Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.")), (_("Estado da demonstração"), _("Pedido registrado não vira vaga. Nenhum participante real foi inscrito."))], [("conferido", _("Conferir a página com o quadro"), _("Os dois mostram a mesma condição. Antônio aprova a revisão."))], origem=_("Demonstração sem inscrição real"))` |
+| 42 | `favor_historia_academia` | `call favor_historia_presente("academia", "academia_cartao", _("Antônio oferece o cartão do grupo, ainda sem carimbo. Possuir o papel não confirma vaga nem presença."))` |
+| 59 | `favor_historia_academia` | `call favor_historia_acesso("academia", _("Antônio oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício."))` |
 
-*Ele ri e oferece mostrar o quadro corrigido. Ver confirma o retorno; sair preserva somente a conversa. Nenhuma variante transforma o pedido em vaga confirmada. Se uma futura cena trouxer confirmação explícita, ela será um acontecimento separado. Mensagem sem visita pode relatar a resposta, mas não registrar teste presencial.*
+</details>
 
-## Memória, rotas e arte
-
-Guardar formato escolhido, orientação, teste efetivamente realizado, revisão aprovada e retorno; distinguir pedido simulado, relato de pedido e confirmação. Notebook: “Página e quadro revisados com Antônio”, com “Pedido pendente” quando aplicável. Abrir de novo não repete teste nem cobra energia.
-
-Memória opcional por experiência já vivida: Saúde, “Já reparei que a chegada pode gerar dúvida antes da conversa”; Startup, “Já tive que separar apertar um botão do que acontece depois”; Corporativo, “Já vi dois estados parecidos confundirem um pedido”. Sem essa experiência: “Eu teria entendido ‘aberta’ como ‘é só entrar’”. Antônio responde: “Ainda bem que você perguntou enquanto a gente podia trocar a folha.” Não antecipar conteúdos ou pessoas das rotas.
-
-**Símbolo exclusivo:** banco de apoio visto de frente, assento largo, duas pernas e pequeno encosto, verde-folha `#356747` e areia `#F3E4BD`. Rótulo alternativo: “Banco de apoio — Tem lugar para mim nessa aula?”. Estados por escrito, sem semáforo de cores. Arte: recepção com passagem livre, quadro em duas versões e cartão; Antônio atento, pensativo e rindo. O encontro registra uma revisão específica, sem certificar acessibilidade completa, prescrever exercício ou alterar avaliação técnica.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** O favor termina depois da aprovação de Antônio e da conferência conjunta de que quadro e página mostram a mesma condição. O pedido de outra pessoa pode continuar pendente. Na recepção ficam o quadro corrigido, a indicação de chegada escolhida e o banco livre; esse arranjo permanece nas visitas seguintes.
-
-Antônio oferece um **cartão de participação do grupo comunitário**, com espaço para carimbos e um encontro de apresentação oferecido pela academia. O cartão aceito pertence ao protagonista, mas começa sem carimbo de presença. “Trouxe um cartão que não precisa fingir que você já veio.” Cada marca depende de comparecimento real; possuir o papel não confirma vaga.
-
-Na semana seguinte à conclusão, até a 8, `academia_fluxo_conferido` permite **pedir um horário no estúdio** para conhecer o grupo. Antônio confirma uma janela específica; só `malu_visita_confirmada` abre a entrada nessa ocasião. Encontro de 30 minutos e −1 energia, deslocamento separado. Pode-se observar a montagem do espaço ou participar da conversa de apresentação, sem prescrição de exercício. Recusa, falta ou remarcação deixam o cartão sem carimbo; não há energia gratuita nem vantagem física permanente.
-
-No retorno posterior, `malu_grupo_visitado` muda a fala: “Hoje o banco já estava esperando você. A mochila ficou no gancho”. Uma pessoa do grupo reconhece o protagonista pela visita, sem inventar amizade instantânea. Sem visita, Antônio pergunta se ainda quer combinar; favor recusado mantém a recepção pública e as condições normais da academia, sem cartão ou vaga prometidos. A participação no grupo não é exigência da campanha.
+<!-- story-docs:end -->

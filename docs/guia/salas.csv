@@ -1,0 +1,71 @@
+﻿rota;poi;nome;lugar;sublocal;abre_semana;fundo_base;fundo_noite;fundos_por_semana;acoes_basicas;fonte
+saude;mesa;Mesa da equipe;predio_projeto;3º piso · mesa da equipe (térreo = piso 1);1;escritorio_interior_tarde;;{};;game/data/intermissoes_saude.rpy
+saude;sala_reunioes;Sala de reuniões;predio_projeto;3º piso · sala de reuniões (térreo = piso 1);1;sala_reunioes_tarde;;{};estudar;game/data/intermissoes_saude.rpy
+saude;cafe;Café;predio_projeto;2º andar · copa;1;empresa_cafe_tarde;;{};descansar;game/data/intermissoes_saude.rpy
+saude;refeitorio;Refeitório;predio_projeto;térreo · refeitório;1;refeitorio_tarde;;{};;game/data/intermissoes_saude.rpy
+saude;praca;Praça em frente;praca_campus;praça em frente ao prédio;1;empresa_exterior_manha;;{};descansar;game/data/intermissoes_saude.rpy
+saude;ambulatorio;Ambulatório do Instituto;instituto;ambulatório;2;escritorio_medica;saude_consultorio_noite;{};observar;game/data/intermissoes_saude.rpy
+saude;servidores;Sala de servidores;predio_projeto;subsolo · sala de servidores;6;sala_servidores;;{};;game/data/intermissoes_saude.rpy
+saude;cidade_instituto;Instituto · entrada pública;instituto;entrada · informações de atendimento, sem acesso aos consultórios;1;fachada_instituto_tarde;;{};visita_publica;game/data/cidade_aberta.rpy
+saude;cidade_casarao;Casarão · mesa aberta do café;casarao;térreo · troca de ideias aberta ao bairro;1;cafe_casarao_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+saude;cidade_torre;Torre Vértice · café público;torre_vertice;térreo · café e informações para visitantes;1;cafe_torre_terreo_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+saude;cidade_oficina;Aceleradora · oficina aberta;aceleradora;auditório · oficina opcional para qualquer estudante;2;demo_day_auditorio;;{};oficina;game/data/cidade_aberta.rpy
+saude;joice_campus;Mesa de Joice no campus;predio_projeto;térreo · mesa de criação e estudo;1;campus_sala_dia;campus_sala_noite;{};;game/data/joice.rpy
+saude;joice_cafe;Mesa de Joice no café;cafe_esquina;mesa da janela · encontro combinado;1;cafe_esquina_tarde;;{};;game/data/joice.rpy
+saude;joice_casa;Casa de Joice;casa_joice;sala de estudo e criação · visita com convite;1;joice_casa_tarde;;{};;game/data/joice.rpy
+saude;joice_passeio;Passeio com Joice;praca_campus;praça das palmeiras · caminhada curta;1;favor_praca_tarde;;{};;game/data/joice.rpy
+saude;campus_sala;Sala de estudo da faculdade;predio_projeto;térreo · sala aberta do campus;1;campus_sala_dia;campus_sala_noite;{};aula | grupo;game/data/campus_rotina.rpy
+startup;mesa;Mesa da equipe;casarao;2º andar · mesa da equipe;1;startup_coworking_tarde;;"{""6"": ""startup_coworking_noite""}";;game/data/intermissoes_startup.rpy
+startup;sala_vidro;Sala de vidro;casarao;2º andar · sala de vidro;1;startup_sala_vidro_dia;startup_sala_vidro_noite;{};estudar;game/data/intermissoes_startup.rpy
+startup;cafe;Café da esquina;cafe_esquina;térreo, na esquina;1;cafe_esquina_tarde;;{};descansar;game/data/intermissoes_startup.rpy
+startup;terraco;Terraço;casarao;terraço;1;startup_terraco_noite;;{};descansar;game/data/intermissoes_startup.rpy
+startup;ponto;Ponto de ônibus;orla;calçadão junto ao ponto;1;favor_orla_tarde;;{};descansar;game/data/intermissoes_startup.rpy
+startup;bandejao;Bandejão da universidade;bandejao;salão do bandejão;2;bandejao_universitario_tarde;;{};observar;game/data/intermissoes_startup.rpy
+startup;aceleradora;Aceleradora Maré;aceleradora;auditório do galpão;6;demo_day_auditorio;;{};;game/data/intermissoes_startup.rpy
+startup;cidade_instituto;Instituto · entrada pública;instituto;entrada · informações de atendimento, sem acesso aos consultórios;1;fachada_instituto_tarde;;{};visita_publica;game/data/cidade_aberta.rpy
+startup;cidade_casarao;Casarão · mesa aberta do café;casarao;térreo · troca de ideias aberta ao bairro;1;cafe_casarao_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+startup;cidade_torre;Torre Vértice · café público;torre_vertice;térreo · café e informações para visitantes;1;cafe_torre_terreo_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+startup;cidade_oficina;Aceleradora · oficina aberta;aceleradora;auditório · oficina opcional para qualquer estudante;2;demo_day_auditorio;;{};oficina;game/data/cidade_aberta.rpy
+startup;joice_campus;Mesa de Joice no campus;predio_projeto;térreo · mesa de criação e estudo;1;campus_sala_dia;campus_sala_noite;{};;game/data/joice.rpy
+startup;joice_cafe;Mesa de Joice no café;cafe_esquina;mesa da janela · encontro combinado;1;cafe_esquina_tarde;;{};;game/data/joice.rpy
+startup;joice_casa;Casa de Joice;casa_joice;sala de estudo e criação · visita com convite;1;joice_casa_tarde;;{};;game/data/joice.rpy
+startup;joice_passeio;Passeio com Joice;praca_campus;praça das palmeiras · caminhada curta;1;favor_praca_tarde;;{};;game/data/joice.rpy
+startup;campus_sala;Sala de estudo da faculdade;predio_projeto;térreo · sala aberta do campus;1;campus_sala_dia;campus_sala_noite;{};aula | grupo;game/data/campus_rotina.rpy
+corporativo;baia;Baia do Compasso;torre_vertice;12º andar · baia do Compasso;1;compasso_escritorio_tarde;;"{""8"": ""compasso_escritorio_noite""}";;game/data/intermissoes_corporativo.rpy
+corporativo;central;Central de atendimento;torre_vertice;3º andar · central de atendimento;1;central_atendimento_tarde;central_atendimento_noite;{};observar;game/data/intermissoes_corporativo.rpy
+corporativo;cafe;Café do térreo;torre_vertice;térreo · café;1;cafe_torre_terreo_dia;;{};descansar;game/data/intermissoes_corporativo.rpy
+corporativo;refeitorio;Refeitório;torre_vertice;2º andar · refeitório;1;refeitorio_torre_tarde;;{};descansar;game/data/intermissoes_corporativo.rpy
+corporativo;arquivo;Sala do arquivo;torre_vertice;subsolo · arquivo;1;sala_arquivo_tarde;;{};estudar;game/data/intermissoes_corporativo.rpy
+corporativo;sala_cab;Sala do CAB;torre_vertice;15º andar · sala do CAB;5;torre_cab_dia;torre_cab_noite;{};;game/data/intermissoes_corporativo.rpy
+corporativo;servidores;Sala de servidores;torre_vertice;subsolo · servidores;7;sala_servidores;;{};;game/data/intermissoes_corporativo.rpy
+corporativo;aterro;Parque do Aterro;aterro;beira da baía;2;aterro_parque_dia;;{};descansar;game/data/intermissoes_corporativo.rpy
+corporativo;cidade_instituto;Instituto · entrada pública;instituto;entrada · informações de atendimento, sem acesso aos consultórios;1;fachada_instituto_tarde;;{};visita_publica;game/data/cidade_aberta.rpy
+corporativo;cidade_casarao;Casarão · mesa aberta do café;casarao;térreo · troca de ideias aberta ao bairro;1;cafe_casarao_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+corporativo;cidade_torre;Torre Vértice · café público;torre_vertice;térreo · café e informações para visitantes;1;cafe_torre_terreo_dia;;{};visita_publica;game/data/cidade_aberta.rpy
+corporativo;cidade_oficina;Aceleradora · oficina aberta;aceleradora;auditório · oficina opcional para qualquer estudante;2;demo_day_auditorio;;{};oficina;game/data/cidade_aberta.rpy
+corporativo;joice_campus;Mesa de Joice no campus;predio_projeto;térreo · mesa de criação e estudo;1;campus_sala_dia;campus_sala_noite;{};;game/data/joice.rpy
+corporativo;joice_cafe;Mesa de Joice no café;cafe_esquina;mesa da janela · encontro combinado;1;cafe_esquina_tarde;;{};;game/data/joice.rpy
+corporativo;joice_casa;Casa de Joice;casa_joice;sala de estudo e criação · visita com convite;1;joice_casa_tarde;;{};;game/data/joice.rpy
+corporativo;joice_passeio;Passeio com Joice;praca_campus;praça das palmeiras · caminhada curta;1;favor_praca_tarde;;{};;game/data/joice.rpy
+corporativo;campus_sala;Sala de estudo da faculdade;predio_projeto;térreo · sala aberta do campus;1;campus_sala_dia;campus_sala_noite;{};aula | grupo;game/data/campus_rotina.rpy
+compartilhada;copa_mesa;Mesa da Copa do Aterro;aterro;mesa lateral da organização · sem ocupar a exposição;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_praca;Praça das Palmeiras;praca_campus;alameda e bancos · mesas ao ar livre quando há feira;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_republica_cozinha;República · cozinha coletiva;republica;cozinha e prateleira compartilhada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_aterro;Aterro · abrigo coberto;aterro;abrigo do parque depois da chuva;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_orla;Orla de Botafogo · mureta;orla;calçadão, bancos e a vitrine ao lado;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_cafe_esquina;Café da esquina · mesa da janela;cafe_esquina;mesa combinada para dias de chuva;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_mercado_atelie;Mercado das Oficinas · ateliê;mercado;banca compartilhada, manequim e araras;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_mercado_salao;Mercado das Oficinas · salão da mostra;mercado;praticável baixo e painéis de exposição;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_cine_foyer;Cineclube · foyer;cineclube;bilheteria fechada e porta da sala;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_cine_sala;Cineclube · sala de projeção;cineclube;plateia e tela da sessão;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_cine_cabine;Cineclube · cabine de projeção;cineclube;só na visita combinada com Celina;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_galeria_corredor;Galeria Estação · corredor;galeria;exposição de gravuras e mural;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_galeria_balcao;Galeria Estação · balcão da loja;galeria;prateleiras, telefone e tampo do balcão;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_galeria_mesa;Galeria Estação · mesa de artistas;galeria;mesa dobrável no corredor · só na oficina combinada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_galeria_bancada;Galeria Estação · bancada de reparos;galeria;sala dos fundos · só com visita combinada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_academia_recepcao;Academia Passo Livre · recepção;academia;balcão, mural e banco de apoio;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_academia_estudio;Academia Passo Livre · estúdio do grupo;academia;só com visita confirmada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_pontes_entrada;Centro Pontes · entrada;pontes;rampa, mural de avisos e rua da ladeira;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_pontes_sala;Centro Pontes · sala comunitária;pontes;mesa grande e mural;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_pontes_fazer;Centro Pontes · sala de fazer;pontes;só na sessão reservada;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy
+compartilhada;favor_quarto;Seu quarto · mesa, parede e criado-mudo;republica;o que você escolheu deixar à vista;condicional;favor_sala_bg();favor_sala_bg();{};favores / acesso condicionado;game/data/favores_mundo.rpy

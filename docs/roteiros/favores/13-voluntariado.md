@@ -1,112 +1,139 @@
-# 13. Sábado não tem gente infinita
+# Sábado não tem gente infinita
 
-**Roteiro proposto, não implementado nem jogável.** Aline coordena o projeto social Janela Aberta. A localização revista do Centro Comunitário Pontes é **ao pé do morro, junto às residências e à circulação cotidiana da comunidade**, com entrada pela rua e acesso por rampa a detalhar na arte. Substitui a proposta anterior de um centro isolado na área industrial do Caju. Bairro, posição do POI e condições do acesso exigem revisão do mapa; a ilustração sozinha não comprova acessibilidade.
+**História opcional implementada nas três rotas.** Identificador: `voluntariado`.
 
-## Entrada, rotina e agenda
+Aline precisa combinar oficinas com o número real de pessoas disponíveis. O calendário de sábado deve distinguir atividade confirmada de tarde ainda sem equipe.
 
-O centro funciona com oficinas e encontros próprios; moradores passam para consultar o mural, devolver material e conversar mesmo quando o protagonista não ajuda. Janela Aberta ocupa a sala num horário diferente do plantão do Pátio Animal. Não misturar as duas equipes numa única recepção permanente.
+## Percurso e calendário
 
-Convite a partir da semana 4 em janela livre de Aline. Preparação: 45 minutos, −1 energia. Retorno: 30 minutos, energia neutra, em outra janela livre depois da oficina prevista. A oficina de sábado acontece na cronologia narrada; o roteiro não cria silenciosamente um sábado jogável. O retorno mostra a sala e o relato de Aline, sem registrar que o jogador esteve na oficina.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Combinar a manhã de oficinas | 4–7 | `pontes` | 45 min | -1 |
+| `retorno` · Ouvir o que aconteceu no sábado | 5–8 | `pontes` | 30 min | +0 |
+| `continuidade` · Fazer um caderno com Aline | 6–8 | `pontes` | 45 min | -1 |
 
-Somar deslocamento à atividade conforme a origem e o futuro POI validado. Mesmo bairro mantém os 10 minutos atuais; outro bairro usa a tabela do mapa após realocação. O custo antigo para Caju não pode ser herdado. Prévia de implementação deve bloquear a confirmação enquanto esse custo não estiver definido, em vez de inventar gratuidade. Não iniciar sem tempo/energia suficiente; adiar preserva o convite.
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-## Cena 1 — três fitas, duas mãos
+## Acontecimentos, escolhas e desfecho
 
-*Pela janela da sala, vê-se o começo da ladeira e roupa no varal de uma casa. Uma pessoa devolve uma caixa de lápis, agradece e segue caminho. Aline segura uma faixa com o cotovelo, procura fita e pede que você alcance o rolo perto da porta.*
+Escolher plano e mesa comprida ou duas mesas; marcar tarde adiada ou não programada conforme plano; no retorno guardar foto de mesa ou relato. Na sessão reservada, reforçar caderno ou desenhar uma marca.
 
-**Aline:** Obrigada. Eu tinha uma terceira mão até semana passada. Deve estar na gaveta de barbante.
+Conclui `calendario_e_devolutiva`, após ouvir o que ocorreu. A chave da sala é empréstimo devolvido ao fim da sessão; o caderno produzido é objeto próprio.
 
-*A faixa anuncia uma oficina de cadernos e uma de carimbos no sábado. Abaixo, dois horários se sobrepõem.*
+## Elenco, encenação e recursos
 
-**Você:** Vai acontecer tudo junto?
+**Pessoas e animais:** Aline e participantes do Centro Comunitário Pontes.
 
-**Aline:** No cartaz, perfeitamente. Na sala, estou investigando.
+**Salas:** favor_pontes_sala; favor_pontes_fazer. O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-*Ela solta a faixa sobre a mesa e alisa uma dobra.*
+**CGs chamadas nesta história:** `favor_voluntariado`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-**Aline:** Prometi duas oficinas. Contei duas pessoas no mesmo horário e uma delas só vem depois do almoço. Você me ajuda a montar uma agenda que caiba em gente de verdade? Quarenta e cinco minutos. Não estou te recrutando escondido para sábado.
+**Direção sonora:** pontes / atividade comunitária. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-**Convite:**
+### Objetos e documentos
 
-- **Aceitar:** “Vamos ver quem confirmou.” **Aline:** “Isso. Antes que eu desenhe outra mão.”
-- **Adiar:** “Hoje não cabe.” **Aline:** “Então vou acertar o que for urgente com o pessoal. Se você voltar, partimos do que já estiver decidido.” Registrar adiado; reabrir com dados atuais, sem congelar os moradores.
-- **Recusar:** “Não consigo assumir.” **Aline:** “Obrigada por dizer. Pode vir conhecer uma oficina quando quiser, sem escala de serviço.” Encerrar sem penalidade.
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `pontes_chave` | Chave da sessão na sala de fazer | tem dono e devolução; não é presente |
+| `pontes_caderno` | Caderno feito no Centro Pontes | presente ou produção própria; só entra ao receber |
 
-## Cena 2 — quem cabe no papel
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-*Na mesa há três cartões fictícios de disponibilidade, sem telefone ou dados de participantes. O jogador pode abrir, comparar e fechar cada um.*
+## Fontes do roteiro
 
-**Aline:** manhã, organização e oficina de cadernos; precisa sair às 12h. **Aline:** “Eu também preciso de cartão. Senão viro aquela pessoa que está em todos os quadradinhos.”
+- [game/story/favores/13_voluntariado.rpy](../../../game/story/favores/13_voluntariado.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-**Rosa:** mensagem confirmada: “Posso ajudar de 10h a 12h, montando e recolhendo material”. **Aline:** “Ela não disse que daria a oficina. Eu li ‘ajudar’ e completei o resto na minha cabeça.”
+<!-- story-docs:begin game/story/favores/13_voluntariado.rpy -->
 
-**Davi:** mensagem recebida: “Consigo chegar às 14h; confirmo amanhã se fico até as 16h”. **Você:** “Ele ainda não confirmou o turno.” **Aline:** “E eu já tinha distribuído carimbo para uma versão imaginária dele.”
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-*Um quarto cartão, “pessoa extra”, está em branco. O jogador pode selecioná-lo; Aline retira a fita que o prendia.*
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-**Aline:** Esse é meu famoso “a gente dá um jeito”. Vamos guardar como papel de rascunho.
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 34 | Uma mesa comprida, ferramentas no centro | `favor_escolher("voluntariado", "mesa", "comprida")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 36 | Duas mesas menores, materiais divididos | `favor_escolher("voluntariado", "mesa", "duas")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 40 | Entregar o calendário revisado a Aline | `favor_escolher("voluntariado", "calendario_aprovado", True)`; `favor_retornar("voluntariado", "preparar")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 44 | Deixar como rascunho, sem substituir o aviso | `localidades_conteudo_limpar()`; `return False` |
+| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 65 | Guardar foto consentida da mesa vazia e do caderno | `favor_escolher("voluntariado", "lembranca", "foto_mesa")` |
+| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 68 | Guardar só uma anotação do relato | `favor_escolher("voluntariado", "lembranca", "relato")` |
+| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 85 | Reforçar a dobra antes de encerrar | `favor_escolher("voluntariado", "caderno", "reforcado")` |
+| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 87 | Manter a marca e terminar o caderno | `favor_escolher("voluntariado", "caderno", "marca")` |
 
-**Você:** O que você quer preservar?
+</details>
 
-**Aline:** Uma mesa em que dê para terminar alguma coisa sem todo mundo sair correndo. E que a Rosa não passe o sábado inteiro guardando bagunça que eu prometi.
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-## Cena 3 — arrumar a mesa possível
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Artefato operável:** calendário local de sábado com blocos de manhã e tarde, cartões de atividades e disponibilidades. Selecionar cartão e destino ou arrastar; “Voltar”, “Desfazer”, “Conferir com Aline”. Cada associação mostra nome, função, horário e “confirmado” ou “aguardando resposta”; cor é secundária. Não enviar convites nem inscrever pessoas automaticamente.
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 25 | `turnos` | Manhã confirmada e tarde explicitamente pendente | Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado. |
+| 25 | `menor` | Uma oficina menor pela manhã | Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário. |
 
-**Escolha persistente:**
+</details>
 
-- **Dois turnos, com a tarde ainda pendente.** Manhã: cadernos com Aline e apoio de Rosa, 10h–12h. Tarde: carimbos, 14h–16h, “A confirmar com Davi”; não anunciar a tarde como certa. **Você:** “Se ele não confirmar?” **Aline:** “A gente avisa que os carimbos ficam para outra data. Sem puxar Rosa para cobrir.” *Ela escreve o prazo do aviso no cartaz provisório.*
-- **Uma oficina menor, de manhã.** Cadernos, 10h–12h; carimbos passam para “Próxima data a combinar”. **Aline:** “Vai dar pena de tirar metade da faixa.” **Você:** “Quer guardar essa metade?” **Aline:** “Quero. Ela vira o cartaz da próxima. Finalmente um reaproveitamento que não envolve reaproveitar a Rosa.”
 
-*Aline relê o papel de Rosa e envia, fora da interação do jogador, uma mensagem ficcional confirmando a função exatamente como ela ofereceu. A resposta chega na cena: “Isso, apoio de montagem e recolhimento. Combinado”. Só então o calendário marca a combinação revisada como confirmada.*
+<details>
+<summary>Condições que abrem variantes</summary>
 
-**Aline:** Agora o quadradinho tem uma conversa dentro.
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Escolha da mesa:** **uma mesa comprida compartilhada** ou **duas mesas menores lado a lado**, mantendo circulação livre. Na primeira, ferramentas ficam no centro; na segunda, um conjunto em cada mesa reduz a necessidade de alcançar longe, mas divide os materiais disponíveis. Aline aprova ambas depois de conferir o que há na caixa. Guardar a composição para a volta.
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 5 | `favor_historia_voluntariado` | `if etapa == "preparar"` |
+| 13 | `favor_historia_voluntariado` | `if not _return` |
+| 26 | `favor_historia_voluntariado` | `if _return is False` |
+| 47 | `favor_historia_voluntariado` | `elif etapa == "retorno"` |
+| 49 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "plano") == "turnos"` |
+| 52 | `favor_historia_voluntariado` | `else` |
+| 57 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "mesa") == "comprida"` |
+| 59 | `favor_historia_voluntariado` | `else` |
+| 73 | `favor_historia_voluntariado` | `elif etapa == "continuidade"` |
+| 77 | `favor_historia_voluntariado` | `if not fh_chave` |
 
-*Concluir registra calendário revisado, não oficina realizada. Sair antes conserva rascunho. Aline prende o cartaz baixo o bastante para ler da cadeira e se senta pela primeira vez.*
+</details>
 
-**Aline:** Pronto. Agora consigo olhar para sábado sem fazer conta com o ombro.
 
-## Cena 4 — marcas de uma manhã
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-*Retorno em janela livre após sábado. A sala conserva a disposição escolhida. Há aparas de papel numa caixa e um caderno de capa amarela sobre a mesa. Aline está consertando uma dobra.*
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-Se **dois turnos**, o cartaz da tarde está marcado “Adiado; próxima data em conversa”. **Aline:** “Davi confirmou que não conseguiria ficar. Avisei antes do sábado. De manhã teve caderno; à tarde não houve a oficina extra. Não pedi para a Rosa esticar o dia.”
+| Linha | Recurso ou chamada |
+|---|---|
+| 15 | `$ localidades_conteudo_limpar()` |
+| 17 | `$ localidades_conteudo_mostrar("pontes", "preparar")` |
+| 22 | `$ cg_mostrar("favor_voluntariado")` |
+| 27 | `$ localidades_conteudo_limpar()` |
+| 45 | `$ localidades_conteudo_limpar()` |
+| 55 | `$ localidades_conteudo_mostrar("pontes", "retorno")` |
+| 79 | `$ localidades_conteudo_limpar()` |
+| 81 | `$ localidades_conteudo_mostrar("pontes", "continuidade")` |
+| 91 | `$ localidades_conteudo_limpar()` |
+| 97 | `$ localidades_conteudo_limpar()` |
 
-Se **oficina menor**, o cartaz mostra somente a manhã. **Aline:** “Deu tempo de terminar os cadernos e guardar a mesa com a Rosa. Os carimbos ficaram na caixa. Duas pessoas perguntaram da próxima data; eu disse que ainda vamos combinar.”
+</details>
 
-Se **mesa comprida**: “Teve um momento em que três pessoas procuraram a mesma tesoura. A solução foi pedir. Revolucionário.” Se **duas mesas**: “Faltou cola de um lado. Fomos alternando os potes. Para a próxima, já sei o que separar.”
 
-**Você:** E a terceira mão?
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-**Aline:** Continua desaparecida. Mas a Rosa sentou para fazer um caderno também. Isso foi melhor.
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-*Ela mostra a capa amarela: é seu próprio caderno, cheio de marcas de dedo.*
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 12 | `favor_historia_voluntariado` | `call favor_historia_convite("voluntariado")` |
+| 18 | `favor_historia_voluntariado` | `call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))` |
+| 25 | `favor_historia_voluntariado` | `call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))` |
+| 72 | `favor_historia_voluntariado` | `call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))` |
 
-**Aline:** Fiz no fim. Ficou torto. Não vou abrir uma oficina de capas perfeitas, pode ficar tranquilo.
+</details>
 
-O jogador escolhe guardar **foto consentida da mesa vazia e do caderno**, sem rostos, ou **anotação do relato**. Aline responde: “Essa lembrança pode levar.” Sem retorno, uma mensagem conta apenas o que ocorreu; não criar foto nem presença na oficina.
-
-## Memória, rotas e arte
-
-Registrar plano, confirmações recebidas, composição, adiamento da tarde quando aplicável e retorno. Notebook distingue “Calendário revisado”, “Oficina relatada por Aline” e “Retorno ao centro”; não inventa participação presencial no sábado. Foto só existe se escolhida. Leitura não repete custo, e recusa não diminui competência.
-
-Comentários opcionais condicionados a experiência vivida: Saúde, “Já descobri que combinar continuidade exige saber quem pode estar”; Startup, “Já vi uma lista crescer mais depressa que o tempo disponível”; Corporativo, “Já precisei perguntar quem realmente assume uma tarefa”. Sem evidência: “Eu também já disse ‘a gente faz’ antes de descobrir quem era a gente”. **Aline:** “Hoje a gente ganhou nome e horário.” Sem revelar equipes ou resultados futuros.
-
-**Símbolo exclusivo:** mesa comunitária vista levemente de cima, tampo com duas pequenas marcas de uso e três assentos desencontrados; cobalto `#2857A2` e amarelo quente `#FFD568`. Rótulo alternativo: “Mesa comunitária — Sábado não tem gente infinita”. Estado textual separado. Arte: centro junto às moradias, acesso pela rua/rampa, mural, dois arranjos de mesa; Aline atarefada, pensativa e relaxada. O espaço tem atividade própria e moradores com escolhas, sem tratar a comunidade como cenário de carência ou prêmio de voluntariado.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Proposta, ainda não implementada.** Calendário aprovado e devolutiva efetivamente recebida encerram o favor, inclusive quando a tarde foi adiada. Aline mantém no mural os turnos reais e o arranjo das mesas; não apaga o adiamento para oferecer uma recompensa.
-
-**Aline:** “Você ajudou a caber no sábado. Agora dá para combinar a próxima coisa sem começar pelo susto.”
-
-Ela apresenta a **sala de fazer**, ambiente de trabalho compartilhado junto à sala comunitária. Após `voluntariado_devolutiva_recebida`, na semana seguinte, até a 8, pode-se reservar 45 minutos e −1 energia, mais viagem, para montar um pequeno caderno ou organizar uma sessão de feedback. Aline confirma participantes e horário antes de abrir a reserva. O centro mantém sua programação, e o pedido pode receber outra data.
-
-A **chave com etiqueta** entra na mochila apenas na retirada presencial para a sessão confirmada. É empréstimo: abre aquela sala enquanto Aline está no centro e volta ao balcão antes da saída. Não autoriza visitas fora do horário, outras portas ou entrada na casa de moradores. `pontes_chave_retirada` e `pontes_chave_devolvida` mudam o gancho visível; cancelar antes da visita não cria chave.
-
-Na oficina, o caderno produzido pode pertencer ao protagonista; papel e cola separados para ele são consumidos uma vez. Na sessão de feedback, moradores voluntários experimentam uma interface já disponível, com dados fictícios e consentimento próprio. O jogador anota o que observou e decide posteriormente, na bancada do estágio, se fará alguma alteração; a sessão não aprova o projeto.
-
-Com `pontes_sessao_realizada`, Aline retoma na visita seguinte: “Hoje consegui preparar a sala sabendo o que vinha”. Sem sessão, a reserva continua pendente ou cancelada; favor recusado não impede atividades públicas, mas não inventa chave, caderno ou colaboração. Nada condiciona o progresso da campanha a esse acesso.
+<!-- story-docs:end -->

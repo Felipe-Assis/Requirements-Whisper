@@ -1,5 +1,7 @@
 # Inventário de áudio — lugares, HUD, mapa, objetos e favores
 
+> Plano de produção preservado. Para os vínculos efetivos do jogo, consulte o [guia de áudio](../guia/audio.md), a [matriz atual por fundo](../guia/audio-por-fundo.csv) e `game/data/audio_local.json`. As tabelas abaixo alimentam `tools/audio/build_bindings.py` e ainda não cobrem todos os aliases de cenários atuais; não são uma lista completa dos gatilhos do runtime. Essa divergência aparece no teste de cobertura do plano, registrado no [relatório de validação](../validacao/revisao-integral-2026-11-14.md).
+
 11/11/2026. Plano de produção ligado à [direção geral](audio-direcao.md) e ao [elenco vocal](audio-personagens.md). IDs novos são **IDs de produção propostos**, não novos defaults, canais ou eventos implementados no Ren'Py. Nenhum arquivo listado aqui ganha estado “gerado” só por ter nome e descrição.
 
 Ferramentas: **M** = ACE-Step 1.5 2B Turbo, música instrumental; **A** = Stable Audio 3 Small-SFX, ambiente/foley/animais; **E** = editor reproduzível em Python para síntese, cortes, volume e loop, com Audacity opcional para ajustes manuais; **V** = pipeline individual de voz definido no elenco. Toda geração passa por E antes de entrar no jogo. Reutilizar a mesma família para ações equivalentes; não gerar um arquivo para cada botão ou nova imagem de iluminação.

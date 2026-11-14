@@ -1,21 +1,54 @@
-# Documentação — Requirements Whisper
+# Documentação — The Requirements Whisperer
 
-Análises técnicas do jogo (migração de engine, arquitetura e bugs críticos), geradas em 2026-06-06.
+## Ler o jogo
 
-## Índice
+O guia descreve a versão **1.8.0-trilhas**, declarada em `game/options.rpy`. As histórias e os recursos são apresentados como funcionam no jogo, com fontes para consulta. Resultados de testes e decisões de produção ficam separados.
 
-- [plans/2026-11-02-integracao-rotas.md](plans/2026-11-02-integracao-rotas.md) — integração da demo curta e rotas longas **Startup** e **Corporativo** (decisões, fases, resultado). **← trabalho mais recente.**
-- [rotas/startup.md](rotas/startup.md) e [rotas/corporativo.md](rotas/corporativo.md) — bíblias das rotas novas (elenco, arco de 8 semanas, cena a cena, registros, conquistas, final); `rotas/*-assets.json` descreve a arte gerada.
+| Quero entender… | Onde começar |
+| --- | --- |
+| Premissa, três rotas e experiência do jogador | [O jogo atual](jogo-atual.md) |
+| História completa, ramificações e favores | [Roteiros por história](roteiros/README.md) |
+| Linha do tempo, exclusões e eventos de cada semana | [Mapa narrativo visual](catalogo/integral.html#linha-do-tempo) e [alcance das histórias](roteiros/alcance-e-ramificacoes.md) |
+| Personagens, aparições e quantidade de falas | [Fichas do elenco](guia/personagens.md) |
+| Perguntas, respostas, bancadas e artefatos dos produtos | [Minigames](guia/minigames.md) e [identidade dos projetos](guia/produtos-e-artefatos.md) |
+| Relevância da energia e regras para balancear | [Diagnóstico de energia](guia/energia.md) |
+| Mecânicas, mapa, itens, estado e notebook | [Guia e blueprint](guia/README.md) |
+| Personagens, figurinos, cenários e recursos visuais | [Atlas HTML](catalogo/integral.html) e [guia de recursos](guia/README.md) |
+| Música, ambiência e reações | [Guia de áudio](guia/README.md) e [audioteca](catalogo/audio.html) |
+| O que foi validado e o que precisa de playtest | [Validação integral](validacao/revisao-integral-2026-11-14.md) |
+| Qual cópia abrir | [Base do projeto](../BASE-DO-PROJETO.md) |
 
-- [migracao-renpy-8.5.3.md](migracao-renpy-8.5.3.md) — migração Ren'Py **8.3.7 → 8.5.3**: esforço, o que muda, passo a passo (o que baixar/modificar), vantagens e desvantagens.
-- [reestruturacao-projeto.md](reestruturacao-projeto.md) — avaliação de **reestruturação/reorganização** (o que vale a pena, o que é over-engineering, restrições do modelo Ren'Py).
-- [pontos-criticos.md](pontos-criticos.md) — **pontos que podem quebrar o jogo** (P1–P7) e ações de correção, com verificação adversarial (inclui evidência do lint 8.5.3).
-- [plans/2026-06-06-refatoracao-manutenibilidade.md](plans/2026-06-06-refatoracao-manutenibilidade.md) — **plano de refatoração** (manutenibilidade + i18n), 6 fases. **← prioridade atual.**
-- [plans/2026-06-06-migracao-e-reestruturacao.md](plans/2026-06-06-migracao-e-reestruturacao.md) — plano de **migração** 8.3.7→8.5.3 + correções (executar **depois** da refatoração).
+## Usar como blueprint
 
-## Por onde começar
+As fichas dos roteiros identificam entrada, condições, escolhas, consequências e recursos. O guia descreve os sistemas que conectam esses elementos. O atlas permite conferir o material visual e suas referências. Use os três juntos: o desenho de uma porta não comprova acesso; a existência de um arquivo não comprova uso; um relatório de teste não substitui leitura e avaliação de ritmo.
 
-**(1) Refatoração — CONCLUÍDA** na branch `refatoracao` (Fases 0–6; lint 100% limpo; pontos críticos
-P1–P7 corrigidos pelo caminho). **(2) Migração 8.5.3 — próxima:** `plans/...-migracao-e-reestruturacao.md`
-(revisado para o código já refatorado; só resta a migração de engine — recompilar sob Python 3.12,
-threading do chat, replay/full_restart, flags de render). Referências: `pontos-criticos.md` e `migracao-renpy-8.5.3.md`.
+Para expansões, preserve os identificadores de labels e variáveis salvas. Acrescente conteúdo aos registros existentes de lugares, agenda, contatos, favores e arte; mantenha as consequências no estado da partida. Confira [restrições e decisões](restricoes-e-decisoes.md) antes de alterar o modelo.
+
+## Fontes e manutenção
+
+- [game/script.rpy](../game/script.rpy): abertura, seleção da campanha e fluxo Saúde.
+- [game/story/](../game/story/): cenas, cadeias das rotas e histórias opcionais.
+- [game/data/](../game/data/): elenco, lugares, agendas, objetos e recursos.
+- [game/logic/](../game/logic/): regras, estados e persistência.
+- [game/tests/](../game/tests/) e [tools/](../tools/): testes no motor e verificadores estáticos.
+- [Como manter o atlas](catalogo/INTEGRAL-LEIA-ME.md): geração e limites do inventário.
+- [Restrições e decisões](restricoes-e-decisoes.md): contrato de saves e estrutura Ren'Py.
+
+`CLAUDE.md`, `AGENTS.md` e as convenções dos agentes orientam manutenção. Algumas contagens e descrições históricas nesses arquivos antecedem a cidade e as três rotas; para o conteúdo atual, prevalecem o código e o guia acima.
+
+## Arquivo de produção
+
+As pastas abaixo preservam material útil e não são capítulos do guia do jogador:
+
+| Pasta | Finalidade |
+| --- | --- |
+| [design/](design/) | Estudos, direções, propostas e contratos de sistemas |
+| [arte/](arte/README.md) | Procedência, produção, originais e inspeções visuais |
+| [rotas/](rotas/) | Bíblias das campanhas e manifests de assets |
+| [validacao/](validacao/) e [reviews/](reviews/) | Evidências e pareceres, com escopo e data |
+| [plans/](plans/) e [superpowers/](superpowers/) | Planos de execução e registros de trabalho |
+| [recuperacao/](recuperacao/) | Integração de cópias e preservação de conteúdo |
+| [processo/](processo/README.md) e [pesquisa/](pesquisa/) | Workflows e investigações |
+| [catalogo/_deprecated/](catalogo/_deprecated/) | Versões anteriores da apresentação HTML |
+
+Os planos de refatoração e migração de junho de 2026 são **concluídos**. As análises `pontos-criticos.md`, `reestruturacao-projeto.md` e `migracao-renpy-8.5.3.md` foram substituídas por [restricoes-e-decisoes.md](restricoes-e-decisoes.md); o histórico Git preserva os textos anteriores. Não use cronogramas, propostas ou números de uma entrega antiga como descrição do runtime atual.

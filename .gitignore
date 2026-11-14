@@ -24,3 +24,7 @@ traceback.txt
 
 # Python
 __pycache__/
+.pytest_cache/
+
+# Diagnóstico descartável do Chromium usado nas prévias locais
+/debug.log

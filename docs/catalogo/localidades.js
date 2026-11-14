@@ -1,8 +1,5 @@
 (() => {
   'use strict';
-  if(location.hash&&!['#lugares','#place-detail'].includes(location.hash)){
-    location.replace('_deprecated/integral-antes-localidades-2026-11-12.html'+location.hash);return;
-  }
   const $ = id => document.getElementById(id), D = window.RW_LOCALITIES;
   if (!D) { $('place-title').textContent='Não foi possível carregar o acervo'; $('locality-count').textContent='Recarregue a página ou abra a matriz de uso.'; return; }
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +15,7 @@
   for(const kind of [...new Set(current.map(a=>a.kind))].sort())$('locality-kind').add(new Option(kind,kind));
   $('locality-kind').value=params.get('tipo')||''; $('locality-time').value=params.get('horario')||''; $('locality-status').value=params.get('estado')||'';
   const localAssets=id=>current.filter(a=>id==='sem-localidade'?!a.localities.length:a.localities.includes(id));
-  function save(){ const p=new URLSearchParams(); p.set('lugar',selected);for(const [id,key] of [['locality-search','busca'],['locality-kind','tipo'],['locality-time','horario'],['locality-status','estado']])if($(id).value)p.set(key,$(id).value);history.replaceState(null,'','?'+p.toString()); }
+  function save(){ const p=new URLSearchParams(location.search); p.set('lugar',selected);for(const [id,key] of [['locality-search','busca'],['locality-kind','tipo'],['locality-time','horario'],['locality-status','estado']]){p.delete(key);if($(id).value)p.set(key,$(id).value);}history.replaceState(null,'','?'+p.toString()+location.hash); }
   function render(){
     save();const place=places.find(p=>p.id===selected);
     $('place-list').innerHTML=places.map(p=>`<button type="button" data-locality="${esc(p.id)}" aria-pressed="${p.id===selected}">${current.some(a=>a.path===`game/images/mapa/lugares/${p.id}.png`)?`<img src="../../game/images/mapa/lugares/${esc(p.id)}.png" alt="">`:''}<span><strong>${esc(p.nome)}</strong><small>${localAssets(p.id).length} imagens</small></span></button>`).join('');

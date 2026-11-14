@@ -1,0 +1,167 @@
+# Abertura, escolha da vaga e epílogo
+
+O protagonista começa no quarto. Nome, tratamento, mochila, notebook e celular entram na apresentação da partida antes da escolha do estágio. Joice já é amiga do campus nas novas partidas; ouvir sua mensagem é opcional. A vaga fixa qual campanha será percorrida: Saúde, Startup ou Corporativo.
+
+`scene_1_quarto` salta para `scene_2_escritorio`. Na Saúde essa cena encena a recepção e as apresentações; nas outras vagas retorna, para que a primeira cena da cadeia própria faça a chegada. O retorno mantém o mesmo ponto de chamada de `start`; não há mistura automática das três equipes.
+
+No encerramento, o painel do projeto e o resumo mostram revisão entregue, aprendizagem, escritas e conquistas da rota jogada. O epílogo dos favores é oferecido separadamente e representa apenas acontecimentos realizados. O jogador pode recomeçar com reset completo, ver créditos ou encerrar.
+
+## Escolhas, condições e recursos
+
+Os blocos abaixo também incluem menus de objetos e recordações do epílogo. Uma escolha social ou distintivo não substitui os casos da entrega técnica.
+
+### scene_1_quarto
+
+Fonte: [game/story/act1_descoberta/scene_1_quarto.rpy](../../game/story/act1_descoberta/scene_1_quarto.rpy)
+<!-- story-docs:begin game/story/act1_descoberta/scene_1_quarto.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `scene_1_quarto` · linha 78 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto` · linha 80 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto` · linha 82 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto` · linha 113 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto` · linha 119 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto` · linha 124 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+
+</details>
+
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 6 | `scene bg quarto_manha` |
+| 10 | `play sound "audio/local/sfx/alarm_clock.ogg" volume .55` |
+| 11 | `play music music_home_dreamy fadein 1.5` |
+| 12 | `$ cg_mostrar("t1")` |
+| 27 | `show item notebook_aberto as notebook at objeto_detalhe` |
+| 37 | `show item celular as celular at objeto_detalhe` |
+| 46 | `show item bloco_de_notas as bloco at objeto_detalhe` |
+| 52 | `show item caneta as caneta at objeto_detalhe` |
+| 67 | `show item notebook_aberto as notebook at notebook_na_mesa` |
+| 93 | `play sound "audio/effects/computer_typing.ogg"` |
+| 132 | `play sound "audio/effects/computer_typing.ogg"` |
+| 137 | `show expression "images/items/mochila.png" as mochila at left_zoom` |
+| 150 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 168 | `scene black with fade` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 26 | `scene_1_quarto` | `call quarto_pegar("notebook") from _quarto_pegar_notebook` |
+| 36 | `scene_1_quarto` | `call quarto_pegar("celular") from _quarto_pegar_celular` |
+| 106 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
+
+</details>
+
+<!-- story-docs:end -->
+### scene_epilogo_conquistas_final
+
+Fonte: [game/story/epilogue/scene_epilogo_conquistas_final.rpy](../../game/story/epilogue/scene_epilogo_conquistas_final.rpy)
+<!-- story-docs:begin game/story/epilogue/scene_epilogo_conquistas_final.rpy -->
+
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
+
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
+
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `scene_epilogo_conquistas_final` · linha 89 | Jogar novamente (novo ciclo, novos desafios) | `renpy.full_restart()` |
+| `scene_epilogo_conquistas_final` · linha 91 | Ver créditos finais | `jump creditos_finais` |
+| `scene_epilogo_conquistas_final` · linha 93 | Encerrar | `return` |
+
+</details>
+
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 154 | `creditos_finais` | `if obtidas` |
+| 155 | `creditos_finais` | `for a in obtidas` |
+| 157 | `creditos_finais` | `else` |
+| 165 | `creditos_finais` | `if adequadas or com_apoio` |
+| 168 | `creditos_finais` | `else` |
+
+</details>
+
+
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
+
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
+
+| Linha | Recurso ou chamada |
+|---|---|
+| 2 | `scene bg tela_conquistas` |
+| 79 | `scene bg quarto_noite` |
+| 97 | `scene bg creditos` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 8 | `scene_epilogo_conquistas_final` | `call screen projeto_painel(em_cena=True)` |
+| 11 | `scene_epilogo_conquistas_final` | `call screen resumo_rota` |
+| 13 | `scene_epilogo_conquistas_final` | `call favores_epilogo_oferecer from _epilogo_favores_oferecer` |
+
+</details>
+
+<!-- story-docs:end -->
+### 15_epilogo
+
+Fonte: [game/story/favores/15_epilogo.rpy](../../game/story/favores/15_epilogo.rpy)
+<!-- story-docs:begin game/story/favores/15_epilogo.rpy -->
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 8 | `favores_historias_epilogo` | `while fh_indice < len(fh_ids)` |
+| 10 | `favores_historias_epilogo` | `if favor_estado(fh_id).get("concluido")` |
+| 12 | `favores_historias_epilogo` | `if fh_texto` |
+| 15 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_encontro")` |
+| 17 | `favores_historias_epilogo` | `if fh_nome` |
+| 19 | `favores_historias_epilogo` | `else` |
+| 21 | `favores_historias_epilogo` | `if favor_historia_valor("foto_joice", "jardim_tigela_entregue")` |
+
+</details>
+
+<!-- story-docs:end -->
+## Campanhas
+
+- [Saúde](saude.md)
+- [Startup](startup.md)
+- [Corporativo](corporativo.md)
+- [Joice](joice.md)
+- [Favores](favores/README.md)

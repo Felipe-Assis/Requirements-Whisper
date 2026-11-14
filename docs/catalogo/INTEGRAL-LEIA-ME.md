@@ -1,67 +1,106 @@
-# Atlas integral do jogo
+# Guia e atlas do jogo
 
-Abra `integral.html` no Firefox, mantendo a pasta `docs/catalogo` dentro da cópia completa do projeto. Não é necessário servidor, instalação de pacotes, conexão ou conta. O HTML referencia as imagens em `../../game/`; não é um único arquivo com todas as imagens embutidas.
+Abra [integral.html](integral.html) em um navegador, mantendo `docs/catalogo` dentro da cópia completa do projeto. Não precisa instalar pacotes nem iniciar servidor. As imagens e os sons usam caminhos relativos para o repositório; o HTML não é um arquivo autônomo com todas as mídias embutidas.
 
-## O que está reunido
+O guia apresenta a versão **1.8.0-trilhas**: abertura, três rotas profissionais de oito semanas, encerramentos, cidade, Joice, quinze favores, mecânicas, personagens, recursos e direção audiovisual. Serve para conhecer a história e consultar a estrutura usada ao expandi-la. Os [roteiros em Markdown](../roteiros/README.md) e o [guia de sistemas e recursos](../guia/README.md) complementam a consulta.
 
-- Jornada, decisões, pessoas, aprendizados e condições de encerramento das três rotas.
-- Mapa com os lugares, pontos de interesse, agendas por semana e deslocamentos do código atual.
-- Elenco de 30 pessoas: 29 identidades anteriores e Joice, incluída nas três rotas; arquivos associados, retratos, expressões e roupas adicionais. As seis pessoas das mentorias têm 36 imagens; Joice tem cinco roupas em 18 arquivos.
-- Matriz por pessoa e roupa: arquivos físicos, estados, conteúdo único por hash, uso narrativo estático e captura identificada. Aliases não contam como desenhos adicionais.
-- Cenários, variantes de iluminação, objetos, interfaces, artefatos visuais dos projetos e arquivos sem referência localizada.
-- Mecânicas, persistência, documentos, mensagens, registros e capturas reais da validação.
-- Roteiros, labels, screens, transformações, transições e sons com fontes consultáveis.
-- Limites atuais e propostas futuras, separados do que está implementado.
-- Prévia opcional mostrada a Joice, com confirmação explícita, revisão e memória daquela cópia no notebook e telefone; sem aprovação ou publicação automática.
-- Rotina de Joice, casa ficcional em quatro variantes, caderno de criação e ícone atual; três aulas aplicadas com aquisição de notas separada da operação real no projeto.
+## Por onde entrar
 
-`index.html` descreve o original de 2 de novembro; `evolucao.html` apresenta a integração; `oficinas.html` contém demonstrações documentais e propostas. As quatro páginas permanecem distintas para não reescrever o histórico.
+| Página | Consulta |
+| --- | --- |
+| [Guia completo](integral.html) | Premissa, percursos cena a cena, escolhas, finais, elenco, mecânicas, favores, arte, som e blueprint |
+| [Linha do tempo](integral.html#linha-do-tempo) | Oito semanas por rota, cenas, ramos, Joice, atividades, artefatos, itens e janelas dos favores |
+| [Galeria por lugar](integral.html#lugares) | Imagens por endereço, busca, filtros, ampliação e arquivo original |
+| [Navegação](navegacao.html) | Mapa, viagem, salas, objetos, horários, convites e exemplos documentais |
+| [Histórias da cidade](sidequests.html) | Os quinze favores, janelas de etapas, custos, consequências e fichas individuais |
+| [Audioteca](audio.html) | Trilhas completas, ambientes, vozes, objetos, avisos e alternativas preservadas |
 
-## Atualizar e conferir
+O conteúdo atual vem primeiro. Nas páginas de navegação e favores, os exemplos operáveis, propostas e evidências anteriores ficam em **Demonstrações, propostas preservadas e evidências técnicas**. Cada exemplo conserva seu escopo; menções antigas a contagens ou pendências não definem o estado atual do jogo. `index.html`, `evolucao.html`, `oficinas.html` e os comparadores preservam referências e demonstrações de escopos anteriores.
 
-Na raiz da cópia completa:
+## Usar a galeria
+
+Escolha um lugar, procure por ambiente, objeto ou personagem e combine os filtros de tipo, luz e estado. **Limpar filtros** recupera a seleção vazia. **Mostrar mais imagens** amplia a lista. Os filtros ficam na URL quando o navegador permite; não representam um save.
+
+Abra um cartão para ampliar a imagem, consultar ocorrências e seguir ao arquivo original. O diálogo fecha com **Fechar** ou Esc e devolve o foco ao cartão. Os controles funcionam por teclado, há foco visível e o layout se adapta à largura estreita. Áudio só começa após ação do usuário.
+
+Uma referência no código não comprova que a imagem apareceu em todos os percursos. O selo de execução pertence à ocorrência identificada, com sua rota, semana, condição e evidência. Reserva, proposta, arquivo preservado e execução são estados diferentes. Um alias que reutiliza o mesmo PNG não é outro desenho; uma expressão não é uma roupa nova.
+
+## Linha do tempo
+
+A linha do tempo permite escolher a rota e mostrar ou ocultar as camadas de Joice, favores e atividades/recursos. As cenas seguem a campanha; a coluna paralela representa possibilidades na mesma semana, sem prometer que todas caibam no bloco. As etapas de favor mostram janela nominal, custo de atividade, energia e pré-requisitos. Viagens são custos separados. A rota selecionada permanece no parâmetro `rota` da URL; filtros da galeria preservam essa seleção.
+
+O quadro de decisões distingue caminhos excludentes de configurações revisáveis numa oficina. Os marcadores levam às fichas e fontes. Disponibilidade nominal, aceite e conclusão são estados diferentes. O quadro de viabilidade demonstra que concluir os quinze favores numa campanha excede o calendário das três rotas, mesmo com variantes curtas. Ele separa limites de orçamento de uma agenda realizável e não afirma um máximo de aceites. A prova detalhada está em [alcance e ramificações](../roteiros/alcance-e-ramificacoes.md).
+
+## Fontes e manutenção
+
+Os 47 cartões de personagem incluem falas estáticas e quantidade de arquivos com fala. Os oito falantes episódicos ficam numa tabela separada. Os valores vêm de `docs/guia/falas-por-falante.csv`; `personagens.md` explica a unidade de contagem. Esses números somam alternativas, excluem narração e prompts por personagem e não representam uma partida.
+
+Depois de atualizar as matrizes do guia, o trecho Python abaixo atualiza somente os blocos delimitados `npc-counts`, preservando o restante do HTML. Execute-o na raiz com Python UTF-8. Em PowerShell, use `$OutputEncoding = [System.Text.UTF8Encoding]::new($false)` antes de enviar o trecho por pipeline. Um novo personagem exige cartão e marcadores próprios; um falante episódico novo exige a linha correspondente e a revisão do total no título.
+
+```python
+import csv, html, re
+from pathlib import Path
+
+page = Path("docs/catalogo/integral.html")
+text = page.read_text(encoding="utf-8")
+rows = csv.DictReader(Path("docs/guia/falas-por-falante.csv")
+                      .read_text(encoding="utf-8-sig").splitlines(), delimiter=";")
+for row in rows:
+    name = html.escape(row["nome"])
+    count, files = row["blocos_say_estaticos"], row["arquivos_com_fala"]
+    file_label = "arquivo com fala" if files == "1" else "arquivos com fala"
+    if row["tipo"] == "Character":
+        start = "<!-- npc-counts:" + row["falante"] + ":begin -->"
+        end = "<!-- npc-counts:" + row["falante"] + ":end -->"
+        content = (f'<p class="character-count"><strong>{count} falas estáticas</strong> · '
+                   f'{files} {file_label}.<br><a href="../guia/personagens.md">'
+                   f'Ficha e fontes de {name}</a> · '
+                   '<a href="../guia/falas-por-falante.csv">Matriz de falas</a></p>')
+        pattern = re.escape(start) + r".*?" + re.escape(end)
+        text, changed = re.subn(pattern, lambda _: start + "\n" + content + "\n" + end,
+                                text, flags=re.S)
+        assert changed == 1, row["falante"]
+    elif row["tipo"] == "nome_literal":
+        name = html.escape(row["falante"].removeprefix("anonimo:"))
+        pattern = re.escape(f'<tr><th scope="row">{name}</th>') + r"<td>\d+</td><td>\d+</td></tr>"
+        content = f'<tr><th scope="row">{name}</th><td>{count}</td><td>{files}</td></tr>'
+        text, changed = re.subn(pattern, lambda _: content, text)
+        assert changed == 1, row["falante"]
+page.write_text(text, encoding="utf-8")
+```
+
+Confira a sincronização dos cartões com `python tools/check_game_guide.py --check`. O comando apenas lê: compara os IDs, as contagens e a quantidade de arquivos de cada cartão ao CSV, além de conferir links, âncoras e codificação dos guias. Uma divergência retorna saída 1; não altera a fonte para esconder a diferença.
+
+O texto expositivo vive em `integral.html`, `navegacao.html` e `sidequests.html`. Atualize-o quando o roteiro, as escolhas, os finais ou as regras mudarem. A linha do tempo usa `timeline-data.js`, `timeline.js` e `timeline.css`. Os dados são um índice editorial: ao mudar cenas, janelas, custos ou consequências, confira-os contra as cadeias de rota e `game/data/favores_historias.rpy`. Os geradores do inventário não atualizam esse índice automaticamente.
+
+A galeria usa `localidades-data.js`, `localidades.js` e `localidades.css`; seus tokens vêm de `integral.css`. Preserve as referências para os roteiros, os dados e as regras do motor.
+
+O inventário geral e o inventário por lugar têm geradores próprios. Na raiz do repositório:
 
 ```text
 python tools/build_full_catalog.py
 python tools/build_full_catalog.py --check
+python tools/build_locality_catalog.py
+python tools/check_locality_catalog.py
+```
+
+O gerador geral lê mídia rastreada, declarações, fontes, cabeçalhos e hashes sem importar nem executar Ren’Py. Ele também reconhece as declarações específicas de recursos ainda não commitados previstas no próprio gerador. `integral-data.js` e `integral-guide.js` continuam como apoio das apresentações anteriores; gerar os dados não atualiza automaticamente a interpretação narrativa do texto expositivo.
+
+Para conferir os contratos do catálogo:
+
+```text
 python -m unittest discover -s tools -p test_full_catalog.py
+python -m unittest discover -s tools -p test_catalog_occurrences.py
+python -m unittest discover -s tools -p test_catalog_preservation.py
 python tools/check_catalog_preservation.py
 ```
 
-O gerador lê arquivos rastreados pelo Git, cabeçalhos e hashes de mídia, declarações e dados literais do código. Não importa nem executa código Ren’Py. Depois de adicionar arte, rastreie-a no Git antes de gerar novamente. Mantenha `integral-data.js` junto do HTML.
+Use temporários e saves isolados no X: para verificações que criem saídas. Os testes do HTML não substituem lint, percursos no motor, save/load, rollback e inspeção audiovisual.
 
-Além de `game/`, o inventário inclui o `icon.ico` rastreado na raiz. O gerador adapta as injeções declaradas de `JOICE_POIS`, `JOICE_ROTINA` e `UNIVERSIDADE_TEMAS` sem executar seus loops de init. A Casa de Joice acrescenta um lugar ao mapa; horários, convite e migração continuam sendo decisões do motor. O atlas não lê fotografias pessoais externas ao projeto.
+## Blueprint e limites
 
-`integral-guide.js` é o guia editorial. Deve ser revisado quando decisões, diálogos, regras ou finais mudarem. A referência de fonte permite conferir a descrição; o gerador não comprova automaticamente que a interpretação narrativa continua correta. O capítulo Estado da entrega separa implementação, cenários validados no motor, dependências externas e conceitos. Consulte também o [roteiro de apresentação da continuidade](CONTINUIDADE.md).
+Para cada história, relacione objetivo, entrada, escolhas, condições de saída, estado persistente, consequências posteriores e recursos por cena. Para cada lugar, relacione endereço, sala, horário, pessoas e ações. Compare os mesmos campos entre rotas e favores antes de concluir que um trecho precisa de mais conteúdo.
 
-## Limites de leitura
+O HTML não executa labels, não lê o save, não envia mensagens ao chat e não altera inventário ou conquistas. Oficinas e produtos usam exemplos fictícios; mostrar um documento não significa publicar um sistema real. Quantidade de arquivos, falas ou testes não mede duração, aprendizagem ou qualidade artística. O português é a edição principal; a tradução inglesa é parcial.
 
-Referência literal, alias ou declaração não comprova alcance em runtime. Caminhos construídos dinamicamente podem não ser reconhecidos. Arquivo sem referência encontrada continua no acervo, sem ser anunciado como conteúdo jogável. Não se usa quantidade de arquivos ou tempo de execução de testes como duração do jogo.
-
-Para imagens, o caminho literal é resolvido primeiro em `game/` e depois em `game/images/`, na ordem do loader padrão do Ren’Py. Se os dois arquivos existem, prevalece o primeiro; não há procura por basename ou nome semelhante. O fallback não é aplicado a áudio. Idioma ativo, prefixos personalizados, `common/` e arquivos empacotados fora do checkout rastreado não são simulados.
-
-O mapa exibe agendas de dados, não simula todas as flags de uma partida. Horários, abertura por semana, energia, desbloqueio de contato e decisões continuam sendo aplicados pelo jogo. O HTML não altera esses estados.
-
-Uma pose não é roupa nova. Um alias que reutiliza o mesmo PNG não é outro desenho. Roupas adicionais são reconhecidas na pasta de figurinos e nos arquivos `characters/<id>/retorno_*`. O agrupamento usa atributos declarados e arquivos físicos; retratos não viram roupa. Arquivos com o mesmo SHA-256 continuam consultáveis por caminho, mas o número de conteúdos únicos aparece separado.
-
-Para Joice, o prefixo físico agrupa campus, casa, passeio, chuva e celebração. Campus é a roupa de base; as outras quatro são adicionais. Estados acolhedor e riso permanecem na roupa do campus, sem virar conjuntos novos.
-
-Uma referência de `show` num arquivo narrativo é evidência estática; não certifica o percurso. Capturas de `docs/catalogo/capturas*` e `docs/validacao/capturas/` são inventariadas. A associação individual exige ID da pessoa e atributo no nome da captura; sem isso, a matriz conserva “Sem captura associada”. Não se usa composição genérica como prova individual.
-
-O contexto factual local tem contrato e testes próprios. Não há validação nova do backend externo; contexto não é acrescentado ao POST sem contrato comprovado. A recuperação técnica do inglês não significa tradução integral, e o protocolo de playtest ainda não gerou sessões humanas. As capturas registram cenários específicos descritos em `docs/validacao/`.
-
-O inglês tem 554 blocos narrativos ativos, ainda em português, e 174 arquivados com origem preservada. Bia e Lorena têm 15 arquivos de harmonização integrados, com composições e contatos observados no motor; roupa revisada não conta como figurino adicional. As 28 capturas de continuidade são fixtures reproduzíveis, sem observação de jogadores. Ciclo e SHA-256 vêm do manifesto e só são associados quando o arquivo confere. A regressão integrada continua em curso.
-
-## Preservação
-
-O gerador não altera o contrato de preservação nem os manifests históricos. A revisão de mudanças deliberadas no runtime é conduzida separadamente. Atualizar o atlas atual não deve substituir os hashes da referência original para esconder regressões. Mudanças no jogo exigem a revisão e validação próprias do runtime.
-
-Resultados e limites da entrega: [verificação do atlas](INTEGRAL-VERIFICACAO.md).
-
-## Audioteca e novos looks de Joice
-
-O capítulo Vozes e audioteca abre `audio.html`: 2.017 amostras e uma prévia de mixagem, com busca, filtros e paginação. Mantenha `audio-data.js`, `audio.js`, `audio.css` e `amostras-audio` ao lado do HTML para ouvir offline. Os recortes têm aproximadamente 41 MiB; masters/modelos continuam no X:. Para regenerar, rode `tools/audio/catalog.py` com o Python do Chatterbox. A conferência de cobertura fica em `docs/design/audio-html-verificacao.json`.
-
-A grade da Joice inclui Casual preto (Base e Chiclete) e Praia (chinelos), além das cinco roupas do motor. Os conceitos produzidos continuam marcados como fora do jogo e não aumentam o inventário de runtime.
-
-O casting delegado está concluído para as 59 pessoas. No filtro Lote, “59 referências escolhidas” reúne as identidades e “Reações com take indicado” reúne as 767 sugestões. As opções A/B e novas C permanecem como comparação. Há risada curta, risadinha, riso contido, risada aberta e suspiro com a mesma referência por pessoa.
+Procedência e resultados técnicos ficam nos [relatórios de validação](../validacao/) e na [verificação do catálogo](INTEGRAL-VERIFICACAO.md). Os manifestos históricos e o contrato de preservação conservam seus hashes originais: não os regenere para silenciar divergências do runtime.

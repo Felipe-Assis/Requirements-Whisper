@@ -1,122 +1,145 @@
-# 01 — Mostra dos três minutos
+# Mostra dos três minutos
 
-**ROTEIRO DOCUMENTAL — NÃO JOGÁVEL.** Falas, estados e telas abaixo são proposta para implementação posterior. Helena Duarte é personagem nova; o exemplo da optativa é ficcional e não atesta entrega do estágio.
+**História opcional implementada nas três rotas.** Identificador: `mostra`.
 
-## Entrada, agenda e identidade
+Helena organiza uma mostra de tentativas. O jogador prepara três cartões sobre um empréstimo ficcional de guarda-chuvas e escolhe como explicar somente as retiradas observadas. A devolução em outra sala permanece pergunta aberta.
 
-Semana 3: preparação de 30 minutos no campus. Semana 4: evento de 60 minutos na Aceleradora Maré, −1 energia; retorno de 15 minutos na semana seguinte. Deslocamentos à parte, com total exibido antes de confirmar. Só oferecer um horário com Helena presente e bloco disponível; não ocupar as noites reservadas de aula/grupo. O evento é outra ocasião da oficina já existente. Se o jogador chegar sem preparação, Helena oferece a montagem assistida em outra janela; não fabrica um ensaio anterior.
+## Percurso e calendário
 
-Símbolo exclusivo: **três cartões escalonados**, retângulo azul-petróleo atrás, amarelo no centro e branco na frente; cada um com um canto recortado diferente. Rótulo: “Mostra dos três minutos”. Texto alternativo: “Três cartões sobrepostos, com marcas distintas nos cantos”. A ordem também aparece numerada.
+| Etapa | Semanas | Lugar do mapa | Atividade | Energia |
+|---|---|---|---|---|
+| `preparar` · Preparar os três cartões | 3 | `predio_projeto` | 30 min | +0 |
+| `evento` · Participar da mostra | 4 | `aceleradora` | 60 min | -1 |
+| `retorno` · A pergunta que sobrou | 5–8 | `predio_projeto` | 15 min | +0 |
+| `continuidade` · Visita de montagem com Helena | 6–8 | `aceleradora` | 20 min | +0 |
 
-## Cena 1 — Uma atividade pequena
+Custos são da atividade; o trajeto é separado. Janelas não dispensam ordem, presença, tempo e energia disponíveis. Em regra há espera de uma semana entre etapas. As exceções e o contrato comum estão no [guia dos favores](README.md).
 
-*Sala de estudo. Helena apoia uma caixa no chão, empurra com o joelho uma cadeira e descobre que a caixa não cabe debaixo da mesa. Joice recolhe um recorte antes que ele caia.*
+## Acontecimentos, escolhas e desfecho
 
-**Helena:** Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.
+Escolher apresentação ou montagem; ordem dos cartões; crédito coletivo com contribuição do jogador ou nomes ainda pendentes; apresentação em mesa, seta ampliada ou dupla com Helena. O formato muda a recordação do mural.
 
-**Você:** O que tem aí?
+A contribuição é confirmada no evento (`contribuicao_confirmada`). O retorno discute ou guarda a pergunta; os presentes são recusáveis. A visita de montagem é reservada separadamente e não decorre do passe sozinho.
 
-**Helena:** Bases de papelão. Semana que vem, cada pessoa tem três minutos para mostrar uma coisa que tentou fazer. Pode falar, demonstrar numa mesa ou ajudar a montar. Tem lugar para trabalho incompleto.
+## Elenco, encenação e recursos
 
-**Joice:** O meu vai ocupar uma mesa. Ainda não aprendeu a ficar em pé sozinho.
+**Pessoas e animais:** Helena Duarte; grupo da optativa e visitantes.
 
-**Helena:** Posso contar com você? Hoje são trinta minutos para preparar. O encontro na Maré leva uma hora, além da viagem.
+**Salas:** campus_sala; cidade_oficina (Maré). O fundo efetivo depende de hora, sala e estado do mundo; consultar as tabelas em [game/data/favores_mundo.rpy](../../../game/data/favores_mundo.rpy) e a seleção em [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy).
 
-**Escolha — responder ao convite.**
+**CGs chamadas nesta história:** `favor_mostra`. Consulte [game/data/cgs.rpy](../../../game/data/cgs.rpy) para arquivos, variantes e condições de apresentação.
 
-- **“Quero apresentar uma tentativa minha.”** Helena entrega três cartões: “Problema, tentativa e resultado. Se o resultado ainda é uma pergunta, escreva a pergunta.”
-- **“Posso ajudar na montagem.”** Helena entrega os mesmos cartões: “Então me ajuda a contar o exemplo da optativa. A mesa também fala.” O protagonista terá autoria de montagem, sem se apropriar do projeto.
-- **“Vou decidir depois.”** Helena guarda uma base com o prazo: “Até o fim desta semana consigo reservar. Depois ainda dá para visitar.” Convite pendente, sem tempo de atividade cobrado.
-- **“Desta vez não vou.”** Helena: “Está bem. Se passar por lá, não vou te puxar para o palco.” Convite recusado; não reaparece como urgência.
+**Direção sonora:** campus / estudo; cidade / apresentação, conforme contexto. As chamadas literais de música no roteiro não representam toda a mixagem: [game/logic/audio_local.rpy](../../../game/logic/audio_local.rpy) seleciona contexto de lugar, atividade e personagem usando [game/data/audio_local.json](../../../game/data/audio_local.json). Aceite, conclusão e objetos têm feedback próprio.
 
-## Cena 2 — Os cartões não cabem todos na frente
+### Objetos e documentos
 
-*Na mesa há três áreas: “Começo”, “Meio”, “Fecho”. Selecionar um cartão e um destino ou arrastar produz a mesma mudança. Uma visualização de longe revela o que ficará legível. Voltar desfaz a ordem, sem gastar minutos adicionais.*
+| ID | Objeto | Regra de posse |
+|---|---|---|
+| `cartoes_mostra` | Três cartões da mostra | presente ou produção própria; só entra ao receber |
+| `passe_colaborador` | Passe da edição da mostra | presente ou produção própria; só entra ao receber |
 
-Caso comum disponível a todos: empréstimo de guarda-chuvas na sala de estudo. Problema: “As pessoas não sabem quais estão livres”; tentativa: “Etiquetas no suporte”; resultado: “Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada”. Nenhum estágio é requisito.
+A tabela é o conjunto de objetos possíveis; uma partida recebe somente os compatíveis com escolhas e eventos realizados. Nenhum presente é concedido por abrir o notebook.
 
-**Você:** Eu queria começar pelo desenho. É a parte que ficou melhor.
+## Fontes do roteiro
 
-**Joice:** Começa. Eu olho e depois te conto o que entendi.
+- [game/story/favores/01_mostra.rpy](../../../game/story/favores/01_mostra.rpy)
+- [game/data/favores_historias.rpy](../../../game/data/favores_historias.rpy) · títulos, etapas, custos e objetos.
+- [game/logic/favores.rpy](../../../game/logic/favores.rpy) · escolhas, etapas, posse e conclusão.
+- [game/logic/favores_mundo.rpy](../../../game/logic/favores_mundo.rpy) · agenda, bloqueios, viagens e aparência.
+- [game/tests](../../../game/tests) e [tools/test_favores_integracao.py](../../../tools/test_favores_integracao.py) · casos verificáveis; presença de teste não equivale a partida humana completa.
 
-*Ela observa a ordem escolhida antes de falar.*
+<!-- story-docs:begin game/story/favores/01_mostra.rpy -->
 
-- **Problema primeiro:** **Joice:** “Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.”
-- **Tentativa primeiro:** **Joice:** “Eu achei que era uma etiqueta de preço. Se começar assim, me conta logo o que está sendo emprestado.”
-- **Resultado primeiro:** **Joice:** “Duas pessoas conseguiram. Duas de quantas? Pode ser uma pergunta para deixar aqui.”
+<details>
+<summary>Escolhas de conversa e efeitos no roteiro</summary>
 
-O jogador pode rever ou manter e acrescentar uma frase. Nenhuma ordem é resposta certa escondida.
+Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro de uma opção incluem suas condições internas; não significam que todos ocorram juntos. Folhas interativas têm seu próprio quadro abaixo.
 
-*O colega conhecido da rota aponta a linha pequena no rodapé.*
+| Contexto | Opção | Efeito / continuação |
+|---|---|---|
+| `favor_historia_mostra` · `if etapa == "preparar"` · linha 20 | Apresentar uma tentativa com o exemplo da optativa | `favor_escolher("mostra", "papel", "apresentar")` |
+| `favor_historia_mostra` · `if etapa == "preparar"` · linha 23 | Ajudar a montar a mesa do grupo | `favor_escolher("mostra", "papel", "montagem")` |
+| `favor_historia_mostra` · `if etapa == "preparar"` · linha 44 | Usar crédito coletivo e identificar minha montagem | `favor_escolher("mostra", "credito", "grupo_optativa_montagem")` |
+| `favor_historia_mostra` · `if etapa == "preparar"` · linha 46 | Pedir confirmação dos nomes; manter coletivo enquanto isso | `favor_escolher("mostra", "credito", "coletivo_nomes_pendentes")` |
+| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 90 | Perguntar onde seria registrada a devolução em outra sala | `favor_escolher("mostra", "retorno_pergunta", "conversada")` |
+| `favor_historia_mostra` · `elif etapa == "retorno"` · linha 93 | Guardar como pergunta em aberto | `favor_escolher("mostra", "retorno_pergunta", "guardada")` |
+| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 111 | Ajudar a posicionar os cartões | Resposta: "{i}Você desloca a base até o primeiro cartão deixar de esconder o segundo.{/i}" |
+| `favor_historia_mostra` · `elif etapa == "continuidade"` · linha 113 | Observar a leitura da entrada | Resposta: "{i}Você fica na porta e conta o que consegue ler. Helena ajusta a base.{/i}" |
 
-**Colega:** Quem fez essa parte com você?
+</details>
 
-**Você — opção 1:** Vou colocar os nomes e o que cada pessoa fez.
+<details>
+<summary>Opções confirmáveis nas folhas interativas</summary>
 
-**Colega:** Obrigado. Minha letra é ruim, mas aquele rascunho foi meu.
+A seleção apenas apresenta a prévia; o botão de confirmação devolve o valor ao roteiro. Fechar a folha devolve `False` e pode deixar a etapa incompleta.
 
-**Você — opção 2:** Não confirmei se querem aparecer. Vou usar “grupo da optativa” e perguntar.
+| Linha | Valor | Escolha | Prévia / consequência descrita |
+|---|---|---|---|
+| 26 | `problema` | Começar pelo problema | Problema → etiquetas → duas retiradas; devolução em aberto. |
+| 26 | `tentativa` | Começar pelas etiquetas | Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto. |
+| 26 | `resultado` | Começar pelo resultado | Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta. |
+| 57 | `mesa` | Chamar para a mesa | As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois. |
+| 57 | `seta` | Desenhar um percurso grande | Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala. |
+| 57 | `dupla` | Dividir a demonstração com Helena | Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo. |
 
-**Helena:** Ótimo. Até a mostra, confirmamos. Sem resposta, continua coletivo.
+</details>
 
-Sem colega conhecido, Helena faz a pergunta sobre a equipe fictícia do exemplo. Nome pessoal só entra com autorização; registrar crédito coletivo ou nomes confirmados, sem inventar colaboração.
 
-## Cena 3 — O projetor lava tudo
+<details>
+<summary>Condições que abrem variantes</summary>
 
-*Aceleradora. O título aparece, mas as linhas finas somem. Helena fecha metade da persiana; a outra metade emperra. Uma pessoa no fundo inclina a cabeça.*
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
 
-**Pessoa:** Isso é uma seta ou sujeira na parede?
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 3 | `favor_historia_mostra` | `if etapa in ("evento", "continuidade")` |
+| 7 | `favor_historia_mostra` | `if etapa == "preparar"` |
+| 14 | `favor_historia_mostra` | `if not _return` |
+| 27 | `favor_historia_mostra` | `if _return is False` |
+| 33 | `favor_historia_mostra` | `if _return == "problema"` |
+| 35 | `favor_historia_mostra` | `elif _return == "tentativa"` |
+| 37 | `favor_historia_mostra` | `else` |
+| 50 | `favor_historia_mostra` | `elif etapa == "evento"` |
+| 58 | `favor_historia_mostra` | `if _return is False` |
+| 65 | `favor_historia_mostra` | `if _return == "mesa"` |
+| 69 | `favor_historia_mostra` | `elif _return == "seta"` |
+| 72 | `favor_historia_mostra` | `else` |
+| 85 | `favor_historia_mostra` | `elif etapa == "retorno"` |
+| 97 | `favor_historia_mostra` | `if favor_historia_valor("mostra", "formato") == "seta"` |
+| 99 | `favor_historia_mostra` | `elif favor_historia_valor("mostra", "formato") == "mesa"` |
+| 101 | `favor_historia_mostra` | `else` |
+| 106 | `favor_historia_mostra` | `elif etapa == "continuidade"` |
 
-**Você:** Era uma seta.
+</details>
 
-**Helena:** Ainda temos os cartões. Não vamos gastar seus três minutos discutindo com a persiana.
 
-*Na tela, a frase “Resolve o empréstimo” parece maior do que no ensaio. Ao lado, o cartão só demonstra retirada.*
+<details>
+<summary>Recursos e composição declarados nesta cena</summary>
 
-**Joice, baixo:** Você mostrou a retirada. A volta também aconteceu?
+Comandos literais identificam a composição prevista. Expressões, figurinos, camadas de localidade e áudio contextual são resolvidos pelos helpers durante a execução. Um arquivo citado pode ter variantes; não se deve assumir que todos aparecem no mesmo percurso.
 
-**Você:** Não. Eu encurtei a frase até ela mentir um pouco.
+| Linha | Recurso ou chamada |
+|---|---|
+| 4 | `scene bg mostra_auditorio` |
+| 73 | `$ cg_mostrar("favor_mostra")` |
 
-**Escolha — como apresentar, com a promessa corrigida em todos os caminhos.**
+</details>
 
-- **Chamar para a mesa.** **Você:** “Daqui dá para ver. A gente observou a retirada; a devolução ainda é uma dúvida.” *O público forma um semicírculo. Duas pessoas preferem ficar no fundo e recebem um cartão ampliado depois.* **Pessoa perto da mesa:** “E se eu devolver em outra sala?” **Você:** “Essa não estava nos cartões. Posso anotar?” Perde alcance imediato; ganha inspeção do objeto.
-- **Desenhar um único percurso grande.** **Você:** “Vou mostrar só o começo: a pessoa chega aqui.” *Você desenha uma seta enorme. Alguém reconhece a seta perdida e ri.* **Joice:** “Agora ela dá para ver até do ponto de ônibus.” A tentativa fica clara; o segundo exemplo sai da fala e permanece disponível na mesa.
-- **Dividir a fala com colega disponível.** **Você:** “Você mostra a retirada e eu explico o que falta?” **Colega:** “Topo. Se eu esquecer, aponta o cartão.” *Uma hesitação come alguns segundos; vocês omitem a comparação final.* Sem colega, Helena assume apenas a demonstração, deixando a autoria com o grupo.
 
-Em todos: **Pessoa:** “Gostei de saber onde vocês pararam. Eu tenho um guarda-chuva em casa que nunca descobri de quem era.” *Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.*
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
 
-Joice apresenta o trabalho dela depois. O protagonista pode ficar para ouvir se o bloco comportar; a cena não presume que Joice abandonou sua participação para ajudar.
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
 
-## Cena 4 — A pergunta que sobrou
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 13 | `favor_historia_mostra` | `call favor_historia_convite("mostra")` |
+| 26 | `favor_historia_mostra` | `call screen favor_folha(_("Os três cartões"), [(_("Problema"), _("As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.")), (_("Tentativa"), _("Etiquetas no suporte indicam o que pode ser retirado.")), (_("Resultado observado"), _("Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada."))], [("problema", _("Começar pelo problema"), _("Problema → etiquetas → duas retiradas; devolução em aberto.")), ("tentativa", _("Começar pelas etiquetas"), _("Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.")), ("resultado", _("Começar pelo resultado"), _("Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta."))], origem=_("Exemplo ficcional da optativa · montagem local"), imagem=favor_historia_asset("cartoes_mostra"))` |
+| 57 | `favor_historia_mostra` | `call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))` |
+| 83 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "cartoes_mostra", _("Helena devolve os três cartões que vocês realmente usaram. Você quer guardar?"))` |
+| 84 | `favor_historia_mostra` | `call favor_historia_presente("mostra", "passe_colaborador", _("Ela oferece um passe de colaborador desta edição. Uma visita aos bastidores ainda precisa de horário e vaga."))` |
+| 104 | `favor_historia_mostra` | `call favor_historia_acesso("mostra", _("Helena oferece uma visita acompanhada de vinte minutos à próxima montagem. A reserva depende da agenda; o passe sozinho não abre a área."))` |
 
-*Retorno. A foto mostra a composição realmente usada: semicírculo, desenho grande ou dois lugares de fala. O cartão de créditos mantém a versão confirmada.*
+</details>
 
-**Helena:** Trouxe a pergunta que ficou de fora. Quer guardar, conversar agora ou deixar assim?
-
-**Você — conversar:** Onde uma devolução em outra sala seria registrada?
-
-**Helena:** Eu ia responder “na nossa ficha”, mas a outra sala tem outra ficha. Podemos começar perguntando a quem recebe.
-
-**Você — guardar:** Ainda não consigo investigar.
-
-**Helena:** Então fica como pergunta. Não vou escrever “resolvido” por cima.
-
-**Joice, mensagem:** “A seta gigante ficou boa na foto.” / “Você quase perdeu a voz chamando o pessoal para a mesa.” / “Gostei de quando vocês se olharam para combinar quem continuava.” Usar somente a variante realizada. Se ensaio ocorreu, acrescentar: “Aquela dúvida do cartão encontrou companhia.”
-
-## Variantes e memória de implementação
-
-Saúde: César conhecido pode demonstrar uma ficha fictícia ou comentar um fluxo já visto, nunca dados de pacientes. Startup: Bia conhecida traz uma pergunta sobre uma tela já apresentada ao jogador, sem anunciar resultados futuros. Corporativo: Kauã conhecido usa apenas um estado público já observado. Falas de entrada: César — “Posso fazer o papel de quem devolve no lugar errado”; Bia — “Vou sentar lá atrás. Se eu não enxergar, aviso”; Kauã — “Posso segurar a base. Ela está cedendo desse lado”. Sem contato/evidência, Helena e o guarda-chuva sustentam a história inteira.
-
-Guardar no save: convite; papel escolhido; ordem e textos dos cartões; origem do exemplo; crédito confirmado; formato final; pergunta; etapa do retorno. Adiamento vencido oferece visita, sem apresentação inventada. Falta ao evento permite nova edição posterior, sem repetir preparação automaticamente. Notebook guarda foto e pergunta apenas se o evento ocorreu; abrir a lembrança não concede participação novamente. A consequência é composição, conversa e memória, sem alterar nota ou produto do estágio.
-
-## Recompensas e continuidade — revisão 11/11
-
-**Expansão planejada, não implementada.** Um aceite registrado no runtime não conclui esta história. O favor termina quando o jogador realiza a apresentação ou a montagem combinada e Helena confirma sua contribuição ao encerrar o evento; visitar a mostra ou escolher cartões sem comparecer não basta.
-
-Helena devolve os três cartões e oferece um **passe de colaborador da mostra**: **“Esses são seus. E, se quiser ajudar na próxima montagem, posso te colocar na visita aos bastidores.”** Cartões e passe aceitos são itens próprios persistentes, sem consumo ao consultar. O passe registra a participação ocorrida; não garante vaga em qualquer evento. O jogador pode recusar o passe e conservar os cartões. Bases, projetor e materiais emprestados permanecem no local.
-
-O mural da Maré passa a mostrar a composição e os créditos realmente apresentados. Aceitar uma visita posterior cria um compromisso separado de 20 minutos, com presença de Helena, vaga confirmada e trajeto normal. Só então fica acessível a área de montagem daquela edição; não abre escritórios, equipamentos ou interiores privados de outras rotas. Sem vaga, Helena oferece outra janela existente ou mantém apenas a lembrança.
-
-Na semana 6, se a visita foi combinada: **Helena:** “Trouxe os três cartões? Hoje vamos testar se quem entra por esta porta consegue ler o primeiro.” A bancada reaproveita a ordem escolhida, e o jogador pode ajudar ou observar. Se recusou o passe: **Helena:** “Sua mesa continua naquela foto do mural. Quer olhar antes de ir?” Se recusou todo o favor, o mural pode mostrar a edição realizada por outras pessoas, sem foto, crédito ou saudação que o incluam.
-
-Estados editoriais propostos: `mostra_contribuicao_confirmada`, `mostra_cartoes_recebidos`, `mostra_passe_recebido`, `mostra_visita_confirmada`, `mostra_visita_realizada`. Se a conclusão ocorrer tarde, o callback cabe num retorno disponível ou na montagem final do epílogo: mural atualizado e cartões no quarto somente se guardados. Não prometer semana 9 nem registrar nova visita apenas porque o passe existe.
+<!-- story-docs:end -->

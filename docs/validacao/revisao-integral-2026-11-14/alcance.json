@@ -1,0 +1,3311 @@
+{
+  "lugares_esperados": [
+    "academia",
+    "aceleradora",
+    "aterro",
+    "bandejao",
+    "cafe_esquina",
+    "casa_joice",
+    "casarao",
+    "cineclube",
+    "galeria",
+    "instituto",
+    "mercado",
+    "orla",
+    "pontes",
+    "praca_campus",
+    "predio_projeto",
+    "republica",
+    "torre_vertice"
+  ],
+  "lugares_visitados": [
+    "academia",
+    "aceleradora",
+    "aterro",
+    "bandejao",
+    "cafe_esquina",
+    "casa_joice",
+    "casarao",
+    "cineclube",
+    "galeria",
+    "instituto",
+    "mercado",
+    "orla",
+    "pontes",
+    "praca_campus",
+    "predio_projeto",
+    "republica",
+    "torre_vertice"
+  ],
+  "lugares_faltantes": [],
+  "salas_visitadas": [
+    "aceleradora",
+    "ambulatorio",
+    "arquivo",
+    "aterro",
+    "baia",
+    "bandejao",
+    "biblioteca",
+    "cafe",
+    "campus_sala",
+    "central",
+    "cidade_casarao",
+    "cidade_instituto",
+    "cidade_oficina",
+    "cidade_torre",
+    "copa_mesa",
+    "favor_academia_estudio",
+    "favor_academia_recepcao",
+    "favor_aterro",
+    "favor_cafe_esquina",
+    "favor_cine_cabine",
+    "favor_cine_foyer",
+    "favor_cine_sala",
+    "favor_galeria_balcao",
+    "favor_galeria_bancada",
+    "favor_galeria_corredor",
+    "favor_galeria_mesa",
+    "favor_mercado_atelie",
+    "favor_mercado_salao",
+    "favor_orla",
+    "favor_pontes_entrada",
+    "favor_pontes_fazer",
+    "favor_pontes_sala",
+    "favor_praca",
+    "favor_quarto",
+    "favor_republica_cozinha",
+    "joice_cafe",
+    "joice_campus",
+    "joice_casa",
+    "joice_passeio",
+    "laboratorio",
+    "mesa",
+    "ponto",
+    "praca",
+    "praia_areia",
+    "refeitorio",
+    "sala_cab",
+    "sala_reunioes",
+    "sala_vidro",
+    "servidores",
+    "terraco"
+  ],
+  "condicionais_esperados": [
+    "favor_academia_estudio",
+    "favor_cine_cabine",
+    "favor_galeria_bancada",
+    "favor_galeria_mesa",
+    "favor_pontes_fazer",
+    "favor_quarto",
+    "joice_casa"
+  ],
+  "condicionais_faltantes": [],
+  "favores_esperados": [
+    "academia",
+    "animais",
+    "campus_avesso",
+    "catalogo",
+    "cineclube",
+    "concurso_joice",
+    "copa_aterro",
+    "feira",
+    "foto_joice",
+    "jantar",
+    "mostra",
+    "portfolio",
+    "prova",
+    "varal_chuva",
+    "voluntariado"
+  ],
+  "favores_concluidos": [
+    "academia",
+    "animais",
+    "campus_avesso",
+    "catalogo",
+    "cineclube",
+    "concurso_joice",
+    "copa_aterro",
+    "feira",
+    "foto_joice",
+    "jantar",
+    "mostra",
+    "portfolio",
+    "prova",
+    "varal_chuva",
+    "voluntariado"
+  ],
+  "favores_faltantes": [],
+  "lacunas_tour": {
+    "saude": [],
+    "startup": [],
+    "corporativo": []
+  },
+  "caju": {
+    "estado_lugar": "fechado",
+    "focavel": true,
+    "estado": "Área restrita: só equipe de campo",
+    "n_ok": 0,
+    "salas": []
+  },
+  "metodo": "Percursos automatizados desde Start, sem fabricar aceites, conclusões ou tempo; matriz distribuída entre campanhas. Visitas registram a primeira observação de cada POI no percurso.",
+  "percursos": [
+    {
+      "id": "saude-A",
+      "origem_sha256": "832d36022bab404214e8f3cd842cb4a56b08577435ae659fe5dff39cf6681f08",
+      "rota": "saude",
+      "grupo": "A",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [
+        {
+          "imagem": "i",
+          "label": "favor_historia_convite",
+          "fase": "construcao"
+        },
+        {
+          "imagem": "i",
+          "label": "favor_historia_convite",
+          "fase": "construcao"
+        }
+      ],
+      "audios_ausentes": [],
+      "favores": {
+        "mostra": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "evento",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "evento": 4,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "contribuicao_confirmada",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "convite",
+            "credito",
+            "formato",
+            "ordem",
+            "papel",
+            "pergunta",
+            "presente_cartoes_mostra",
+            "presente_passe_colaborador",
+            "retorno_pergunta"
+          ],
+          "itens": {
+            "cartoes_mostra": "posse",
+            "passe_colaborador": "posse"
+          },
+          "destinos": {
+            "cartoes_mostra": null,
+            "passe_colaborador": null
+          },
+          "foto": null
+        },
+        "prova": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "evento",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "evento": 4,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "entrega_e_devolutiva",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "convite",
+            "entregue",
+            "estudo",
+            "nota_original",
+            "nota_revisada",
+            "presente_folha_prova",
+            "resposta_1",
+            "resposta_2",
+            "revisao"
+          ],
+          "itens": {
+            "folha_prova": "documento"
+          },
+          "destinos": {
+            "folha_prova": null
+          },
+          "foto": null
+        },
+        "jantar": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "refeicao_e_tarefa",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "cardapio",
+            "convite",
+            "panela",
+            "presente_jantar_receita",
+            "tarefa",
+            "tarefa_encerrada"
+          ],
+          "itens": {
+            "jantar_receita": "documento"
+          },
+          "destinos": {
+            "jantar_receita": null
+          },
+          "foto": null
+        }
+      },
+      "jardim_etapas": [],
+      "visitas": {
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            30
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "favor_republica_cozinha": {
+          "lugar": "republica",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            40
+          ],
+          "fundo": [
+            "favor_republica_cozinha"
+          ],
+          "portas": []
+        },
+        "cidade_oficina": {
+          "lugar": "aceleradora",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            12,
+            55
+          ],
+          "fundo": [
+            "mostra_auditorio"
+          ],
+          "portas": []
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "quarto_manha"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "startup-B",
+      "origem_sha256": "22ad09ea2cc45cfa8279223d8cc9568e2dd85975ef02394d85d4fdcbfcfadcf2",
+      "rota": "startup",
+      "grupo": "B",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "feira": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno"
+          ],
+          "semanas": {
+            "preparar": 7,
+            "retorno": 8
+          },
+          "concluido": true,
+          "resultado": "visita_e_escolha_final",
+          "acesso": null,
+          "escolhas": [
+            "convite",
+            "escolha",
+            "luminaria_devolvida"
+          ],
+          "itens": {
+            "feira_luminaria": "devolvido"
+          },
+          "destinos": {
+            "feira_luminaria": null
+          },
+          "foto": null
+        },
+        "varal_chuva": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 5,
+            "retorno": 6,
+            "continuidade": 7
+          },
+          "concluido": true,
+          "resultado": "montagem_confirmada",
+          "acesso": null,
+          "escolhas": [
+            "composicao",
+            "convite",
+            "destino_impressao",
+            "etapa_posterior",
+            "presente_varal_impressao"
+          ],
+          "itens": {
+            "varal_impressao": "posse"
+          },
+          "destinos": {
+            "varal_impressao": "quarto"
+          },
+          "foto": null
+        },
+        "portfolio": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "retorno": 4,
+            "continuidade": 5
+          },
+          "concluido": true,
+          "resultado": "revisao_recebida_por_nara",
+          "acesso": true,
+          "escolhas": [
+            "abertura",
+            "acesso",
+            "amostra",
+            "aprovado",
+            "convite",
+            "historia_sequencia",
+            "legenda",
+            "oficina",
+            "presente_nara_zine"
+          ],
+          "itens": {
+            "nara_zine": "posse"
+          },
+          "destinos": {
+            "nara_zine": null
+          },
+          "foto": null
+        },
+        "catalogo": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "retorno": 4,
+            "continuidade": 5
+          },
+          "concluido": true,
+          "resultado": "revisao_e_primeira_atualizacao",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "aprovado",
+            "atualizado_por_sergio",
+            "bancada",
+            "convite",
+            "formato",
+            "manutencao",
+            "presente_sergio_folha_catalogo",
+            "risco"
+          ],
+          "itens": {
+            "sergio_folha_catalogo": "documento"
+          },
+          "destinos": {
+            "sergio_folha_catalogo": null
+          },
+          "foto": null
+        },
+        "academia": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 3,
+            "retorno": 4,
+            "continuidade": 5
+          },
+          "concluido": true,
+          "resultado": "pagina_e_quadro_conferidos",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "carimbo",
+            "convite",
+            "fluxo_conferido",
+            "formato",
+            "orientacao",
+            "presente_academia_cartao",
+            "visita"
+          ],
+          "itens": {
+            "academia_cartao": "posse"
+          },
+          "destinos": {
+            "academia_cartao": null
+          },
+          "foto": null
+        }
+      },
+      "jardim_etapas": [],
+      "visitas": {
+        "favor_galeria_corredor": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            5
+          ],
+          "fundo": [
+            "favor_galeria_corredor"
+          ],
+          "portas": [
+            [
+              "favor_galeria_balcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Balcão da loja de Sérgio"
+            ]
+          ]
+        },
+        "favor_galeria_balcao": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            50
+          ],
+          "fundo": [
+            "favor_galeria_balcao"
+          ],
+          "portas": [
+            [
+              "favor_galeria_corredor",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Corredor da galeria"
+            ]
+          ]
+        },
+        "favor_academia_recepcao": {
+          "lugar": "academia",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            55
+          ],
+          "fundo": [
+            "favor_academia_recepcao_tarde"
+          ],
+          "portas": []
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            18,
+            5
+          ],
+          "fundo": [
+            "quarto_noite"
+          ],
+          "portas": []
+        },
+        "favor_aterro": {
+          "lugar": "aterro",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            17,
+            0
+          ],
+          "fundo": [
+            "favor_aterro_abrigo"
+          ],
+          "portas": [
+            [
+              "copa_mesa",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Mesa da copa"
+            ]
+          ]
+        },
+        "favor_galeria_mesa": {
+          "lugar": "galeria",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            17,
+            45
+          ],
+          "fundo": [
+            "favor_galeria_corredor"
+          ],
+          "portas": [
+            [
+              "favor_galeria_corredor",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Corredor da galeria"
+            ]
+          ]
+        },
+        "favor_galeria_bancada": {
+          "lugar": "galeria",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            18,
+            15
+          ],
+          "fundo": [
+            "favor_galeria_bancada"
+          ],
+          "portas": [
+            [
+              "favor_galeria_balcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Balcão da loja"
+            ]
+          ]
+        },
+        "favor_academia_estudio": {
+          "lugar": "academia",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            19,
+            5
+          ],
+          "fundo": [
+            "favor_academia_estudio_noite"
+          ],
+          "portas": [
+            [
+              "favor_academia_recepcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Recepção"
+            ]
+          ]
+        },
+        "favor_praca": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            13,
+            0
+          ],
+          "fundo": [
+            "favor_praca_feira_ocupada"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "corporativo-C",
+      "origem_sha256": "2c86984afc5a7e6db9be30bcf3ba102313f850075f830f5c9867aa02b534e0ca",
+      "rota": "corporativo",
+      "grupo": "C",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "cineclube": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "evento",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 5,
+            "evento": 6,
+            "retorno": 7,
+            "continuidade": 8
+          },
+          "concluido": true,
+          "resultado": "formato_realizado",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "convite",
+            "formato",
+            "foto",
+            "mare_estrelas_assistido",
+            "presente_cine_cartao_programa",
+            "relato_guardado"
+          ],
+          "itens": {
+            "cine_cartao_programa": "posse"
+          },
+          "destinos": {
+            "cine_cartao_programa": null
+          },
+          "foto": null
+        },
+        "voluntariado": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 4,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "calendario_e_devolutiva",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "caderno",
+            "calendario_aprovado",
+            "convite",
+            "lembranca",
+            "mesa",
+            "plano",
+            "tarde"
+          ],
+          "itens": {
+            "pontes_chave": "devolvido",
+            "pontes_caderno": "posse"
+          },
+          "destinos": {
+            "pontes_chave": null,
+            "pontes_caderno": null
+          },
+          "foto": null
+        },
+        "animais": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 4,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "apresentacao_e_devolutiva",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "anotacao_passeio",
+            "apresentacao_revisada",
+            "convite",
+            "formato",
+            "legenda",
+            "passeio",
+            "pingo",
+            "presente_bento_caderno_campo"
+          ],
+          "itens": {
+            "bento_caderno_campo": "posse"
+          },
+          "destinos": {
+            "bento_caderno_campo": null
+          },
+          "foto": null
+        }
+      },
+      "jardim_etapas": [],
+      "visitas": {
+        "favor_pontes_sala": {
+          "lugar": "pontes",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            14,
+            5
+          ],
+          "fundo": [
+            "favor_pontes_sala_janela"
+          ],
+          "portas": [
+            [
+              "favor_pontes_entrada",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Entrada e rua"
+            ]
+          ]
+        },
+        "favor_cine_foyer": {
+          "lugar": "cineclube",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            15,
+            55
+          ],
+          "fundo": [
+            "favor_cine_foyer"
+          ],
+          "portas": [
+            [
+              "favor_cine_sala",
+              [
+                770,
+                230,
+                420,
+                370
+              ],
+              "Sala de projeção"
+            ]
+          ]
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "quarto_manha"
+          ],
+          "portas": []
+        },
+        "favor_cine_sala": {
+          "lugar": "cineclube",
+          "semana": 6,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "favor_cine_sala_acesa"
+          ],
+          "portas": [
+            [
+              "favor_cine_foyer",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Foyer"
+            ]
+          ]
+        },
+        "favor_pontes_fazer": {
+          "lugar": "pontes",
+          "semana": 6,
+          "bloco": "principal",
+          "hora": [
+            17,
+            15
+          ],
+          "fundo": [
+            "favor_pontes_sala_fazer"
+          ],
+          "portas": [
+            [
+              "favor_pontes_sala",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Sala comunitária"
+            ]
+          ]
+        },
+        "favor_pontes_entrada": {
+          "lugar": "pontes",
+          "semana": 6,
+          "bloco": "principal",
+          "hora": [
+            17,
+            35
+          ],
+          "fundo": [
+            "favor_pontes_entrada"
+          ],
+          "portas": [
+            [
+              "favor_pontes_sala",
+              [
+                560,
+                430,
+                240,
+                170
+              ],
+              "Sala comunitária"
+            ]
+          ]
+        },
+        "favor_cine_cabine": {
+          "lugar": "cineclube",
+          "semana": 8,
+          "bloco": "principal",
+          "hora": [
+            18,
+            30
+          ],
+          "fundo": [
+            "favor_cine_sala_escura_noite"
+          ],
+          "portas": [
+            [
+              "favor_cine_sala",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Sala de projeção"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "saude-D",
+      "origem_sha256": "35f9e20c53a30a06bfe04685ac5406eaa26ea35c301b69cc82c6fd8d00e72c41",
+      "rota": "saude",
+      "grupo": "D",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "concurso_joice": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "confirmar",
+            "evento",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 4,
+            "confirmar": 6,
+            "evento": 7,
+            "retorno": 8,
+            "continuidade": 8
+          },
+          "concluido": true,
+          "resultado": "observacao_e_retorno_apresentacao",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "convite",
+            "imagem",
+            "modalidade",
+            "observacao",
+            "observacao_entregue",
+            "presenca_evento",
+            "presente_amostra_tecido",
+            "resultado"
+          ],
+          "itens": {
+            "amostra_tecido": "posse"
+          },
+          "destinos": {
+            "amostra_tecido": null
+          },
+          "foto": null
+        },
+        "campus_avesso": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "evento",
+            "selecionar",
+            "retorno"
+          ],
+          "semanas": {
+            "preparar": 4,
+            "evento": 6,
+            "selecionar": 6,
+            "retorno": 7
+          },
+          "concluido": true,
+          "resultado": "dois_passeios_e_destino",
+          "acesso": true,
+          "escolhas": [
+            "acesso",
+            "convite",
+            "destino",
+            "direcao",
+            "exposta",
+            "ordem",
+            "presente_campus_suporte_fotos",
+            "primeiro_passeio",
+            "quadros",
+            "segundo_passeio",
+            "terceiro"
+          ],
+          "itens": {
+            "campus_suporte_fotos": "posse"
+          },
+          "destinos": {
+            "campus_suporte_fotos": null
+          },
+          "foto": null
+        },
+        "foto_joice": {
+          "aceito": false,
+          "etapas": [
+            "jardim_conhecer",
+            "jardim_tigela"
+          ],
+          "semanas": {
+            "jardim_conhecer": 3,
+            "jardim_tigela": 5
+          },
+          "concluido": false,
+          "resultado": null,
+          "acesso": null,
+          "escolhas": [
+            "gato_nome",
+            "gato_nome_anterior",
+            "jardim_encontro",
+            "jardim_tigela_entregue"
+          ],
+          "itens": {
+            "jardim_tigela": "entregue"
+          },
+          "destinos": {
+            "jardim_tigela": null
+          },
+          "foto": {
+            "duracao": null,
+            "local": null,
+            "versao": null,
+            "destino_presente": null
+          }
+        }
+      },
+      "jardim_etapas": [
+        {
+          "semana": 3,
+          "etapa": "conhecer"
+        },
+        {
+          "semana": 5,
+          "etapa": "tigela"
+        }
+      ],
+      "visitas": {
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            30
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_tarde"
+          ],
+          "portas": []
+        },
+        "joice_casa": {
+          "lugar": "casa_joice",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "joice_casa_tarde"
+          ],
+          "portas": []
+        },
+        "favor_mercado_atelie": {
+          "lugar": "mercado",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            13,
+            15
+          ],
+          "fundo": [
+            "favor_mercado_atelie"
+          ],
+          "portas": [
+            [
+              "favor_mercado_salao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Salão da mostra"
+            ]
+          ]
+        },
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            14,
+            15
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        },
+        "favor_mercado_salao": {
+          "lugar": "mercado",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            17,
+            40
+          ],
+          "fundo": [
+            "favor_mercado_salao"
+          ],
+          "portas": [
+            [
+              "favor_mercado_atelie",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Ateliê"
+            ]
+          ]
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 8,
+          "bloco": "principal",
+          "hora": [
+            12,
+            50
+          ],
+          "fundo": [
+            "quarto_manha"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "startup-E",
+      "origem_sha256": "ddd8890676eba52c6ef1ed74e63114b7ae60bf49df48ece4c4c61152d6f862ff",
+      "rota": "startup",
+      "grupo": "E",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "concurso_joice": {
+          "aceito": true,
+          "etapas": [],
+          "semanas": {},
+          "concluido": false,
+          "resultado": null,
+          "acesso": null,
+          "escolhas": [
+            "convite"
+          ],
+          "itens": {},
+          "destinos": {},
+          "foto": null
+        },
+        "foto_joice": {
+          "aceito": true,
+          "etapas": [
+            "preparar",
+            "retorno",
+            "continuidade"
+          ],
+          "semanas": {
+            "preparar": 4,
+            "retorno": 5,
+            "continuidade": 6
+          },
+          "concluido": true,
+          "resultado": "passeio_e_destino_confirmado",
+          "acesso": null,
+          "escolhas": [
+            "convite",
+            "copia",
+            "destino_presente",
+            "duracao",
+            "entrega_confirmada",
+            "impressao_autorizada",
+            "local",
+            "momento",
+            "presente",
+            "versao"
+          ],
+          "itens": {
+            "foto_joice_moldura": "posse"
+          },
+          "destinos": {
+            "foto_joice_moldura": "quarto"
+          },
+          "foto": {
+            "duracao": 45,
+            "local": "orla",
+            "versao": "tranquila",
+            "destino_presente": "quarto"
+          }
+        }
+      },
+      "jardim_etapas": [],
+      "visitas": {
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            15,
+            30
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "joice_casa": {
+          "lugar": "casa_joice",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            45
+          ],
+          "fundo": [
+            "joice_casa_tarde"
+          ],
+          "portas": []
+        },
+        "favor_orla": {
+          "lugar": "orla",
+          "semana": 4,
+          "bloco": "principal",
+          "hora": [
+            16,
+            45
+          ],
+          "fundo": [
+            "favor_orla_tarde"
+          ],
+          "portas": []
+        },
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            17,
+            40
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            18,
+            20
+          ],
+          "fundo": [
+            "quarto_noite"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            12,
+            30
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "corporativo-F",
+      "origem_sha256": "48f287bc089d9e75523dd1eff5c23dd9f0f8c5aeca2d0048b3939300e4b974a9",
+      "rota": "corporativo",
+      "grupo": "F",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "copa_aterro": {
+          "aceito": true,
+          "etapas": [
+            "combinar",
+            "conferir",
+            "remarcar",
+            "retorno"
+          ],
+          "semanas": {
+            "combinar": 3,
+            "conferir": 4,
+            "remarcar": 6,
+            "retorno": 7
+          },
+          "concluido": true,
+          "resultado": "revisao_conjunta",
+          "acesso": null,
+          "escolhas": [
+            "convite",
+            "presente_copa_cartao",
+            "site"
+          ],
+          "itens": {
+            "copa_casos": "documento",
+            "copa_cartao": "posse"
+          },
+          "destinos": {
+            "copa_casos": null,
+            "copa_cartao": "mochila"
+          },
+          "foto": null
+        }
+      },
+      "jardim_etapas": [],
+      "visitas": {
+        "copa_mesa": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            45
+          ],
+          "fundo": [
+            "copa_aterro_dia"
+          ],
+          "portas": [
+            [
+              "favor_aterro",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Voltar ao abrigo e à exposição"
+            ]
+          ]
+        },
+        "favor_quarto": {
+          "lugar": "republica",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            14,
+            45
+          ],
+          "fundo": [
+            "quarto_manha"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "startup-G",
+      "origem_sha256": "2104b253ad76f208adace45654d5112012abb24a0b3893bdcfabf505a3884fd9",
+      "rota": "startup",
+      "grupo": "G",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {
+        "concurso_joice": {
+          "aceito": true,
+          "etapas": [],
+          "semanas": {},
+          "concluido": false,
+          "resultado": null,
+          "acesso": null,
+          "escolhas": [
+            "convite"
+          ],
+          "itens": {},
+          "destinos": {},
+          "foto": null
+        },
+        "foto_joice": {
+          "aceito": false,
+          "etapas": [
+            "jardim_conhecer",
+            "jardim_tigela",
+            "jardim_retorno"
+          ],
+          "semanas": {
+            "jardim_conhecer": 3,
+            "jardim_tigela": 5,
+            "jardim_retorno": 6
+          },
+          "concluido": false,
+          "resultado": null,
+          "acesso": null,
+          "escolhas": [
+            "gato_nome",
+            "gato_nome_anterior",
+            "jardim_encontro",
+            "jardim_tigela_entregue"
+          ],
+          "itens": {
+            "jardim_tigela": "entregue"
+          },
+          "destinos": {
+            "jardim_tigela": null
+          },
+          "foto": {
+            "duracao": null,
+            "local": null,
+            "versao": null,
+            "destino_presente": null
+          }
+        }
+      },
+      "jardim_etapas": [
+        {
+          "semana": 3,
+          "etapa": "conhecer"
+        },
+        {
+          "semana": 5,
+          "etapa": "tigela"
+        },
+        {
+          "semana": 6,
+          "etapa": "retorno"
+        }
+      ],
+      "visitas": {
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            15,
+            30
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "joice_casa": {
+          "lugar": "casa_joice",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            45
+          ],
+          "fundo": [
+            "joice_casa_tarde"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            12,
+            30
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "saude-visitas",
+      "origem_sha256": "93c11966853d676a799fff3c57fc29de4b31e034138f02afa5631411b1222c1e",
+      "rota": "saude",
+      "grupo": "visitas",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {},
+      "jardim_etapas": [],
+      "visitas": {
+        "cafe": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "empresa_cafe_tarde"
+          ],
+          "portas": []
+        },
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "mesa": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "escritorio_interior_tarde_ocupado"
+          ],
+          "portas": []
+        },
+        "refeitorio": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "refeitorio_tarde_ocupado"
+          ],
+          "portas": []
+        },
+        "sala_reunioes": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "sala_reunioes_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_instituto": {
+          "lugar": "instituto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "fachada_instituto_tarde"
+          ],
+          "portas": []
+        },
+        "praca": {
+          "lugar": "praca_campus",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            20
+          ],
+          "fundo": [
+            "empresa_exterior_manha"
+          ],
+          "portas": []
+        },
+        "cidade_casarao": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            50
+          ],
+          "fundo": [
+            "cafe_casarao_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_torre": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "cafe_torre_terreo_dia"
+          ],
+          "portas": []
+        },
+        "biblioteca": {
+          "lugar": "predio_projeto",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "biblioteca_dia"
+          ],
+          "portas": []
+        },
+        "ambulatorio": {
+          "lugar": "instituto",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "escritorio_medica"
+          ],
+          "portas": []
+        },
+        "cidade_oficina": {
+          "lugar": "aceleradora",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            35
+          ],
+          "fundo": [
+            "demo_day_auditorio"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_tarde"
+          ],
+          "portas": []
+        },
+        "praia_areia": {
+          "lugar": "orla",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "praia_areia_tarde"
+          ],
+          "portas": []
+        },
+        "laboratorio": {
+          "lugar": "predio_projeto",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "laboratorio_dia_ativo"
+          ],
+          "portas": []
+        },
+        "favor_praca": {
+          "lugar": "praca_campus",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        },
+        "favor_cafe_esquina": {
+          "lugar": "cafe_esquina",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            40
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "favor_mercado_atelie": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "favor_mercado_atelie"
+          ],
+          "portas": [
+            [
+              "favor_mercado_salao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Salão da mostra"
+            ]
+          ]
+        },
+        "favor_mercado_salao": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "favor_mercado_salao"
+          ],
+          "portas": [
+            [
+              "favor_mercado_atelie",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Ateliê"
+            ]
+          ]
+        },
+        "favor_orla": {
+          "lugar": "orla",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "favor_orla_tarde"
+          ],
+          "portas": []
+        },
+        "copa_mesa": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            15
+          ],
+          "fundo": [
+            "copa_aterro_dia"
+          ],
+          "portas": [
+            [
+              "favor_aterro",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Voltar ao abrigo e à exposição"
+            ]
+          ]
+        },
+        "favor_aterro": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            15
+          ],
+          "fundo": [
+            "favor_aterro_abrigo"
+          ],
+          "portas": [
+            [
+              "copa_mesa",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Mesa da copa"
+            ]
+          ]
+        },
+        "favor_academia_recepcao": {
+          "lugar": "academia",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            30
+          ],
+          "fundo": [
+            "favor_academia_recepcao_tarde"
+          ],
+          "portas": []
+        },
+        "favor_pontes_entrada": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            40
+          ],
+          "fundo": [
+            "favor_pontes_entrada"
+          ],
+          "portas": [
+            [
+              "favor_pontes_sala",
+              [
+                560,
+                430,
+                240,
+                170
+              ],
+              "Sala comunitária"
+            ]
+          ]
+        },
+        "favor_pontes_sala": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            40
+          ],
+          "fundo": [
+            "favor_pontes_sala_plantao"
+          ],
+          "portas": [
+            [
+              "favor_pontes_entrada",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Entrada e rua"
+            ]
+          ]
+        },
+        "favor_republica_cozinha": {
+          "lugar": "republica",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            50
+          ],
+          "fundo": [
+            "favor_republica_cozinha"
+          ],
+          "portas": []
+        },
+        "favor_cine_foyer": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "favor_cine_foyer"
+          ],
+          "portas": [
+            [
+              "favor_cine_sala",
+              [
+                770,
+                230,
+                420,
+                370
+              ],
+              "Sala de projeção"
+            ]
+          ]
+        },
+        "favor_cine_sala": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "favor_cine_sala_escura"
+          ],
+          "portas": [
+            [
+              "favor_cine_foyer",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Foyer"
+            ]
+          ]
+        },
+        "favor_galeria_balcao": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            20
+          ],
+          "fundo": [
+            "favor_galeria_balcao"
+          ],
+          "portas": [
+            [
+              "favor_galeria_corredor",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Corredor da galeria"
+            ]
+          ]
+        },
+        "favor_galeria_corredor": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            20
+          ],
+          "fundo": [
+            "favor_galeria_corredor"
+          ],
+          "portas": [
+            [
+              "favor_galeria_balcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Balcão da loja de Sérgio"
+            ]
+          ]
+        },
+        "servidores": {
+          "lugar": "predio_projeto",
+          "semana": 6,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "sala_servidores"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            15,
+            40
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "startup-visitas",
+      "origem_sha256": "f290af31435ef05c6b6f2c17745b92aec04d332c0028d2bb4108c8056342a0dd",
+      "rota": "startup",
+      "grupo": "visitas",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {},
+      "jardim_etapas": [],
+      "visitas": {
+        "cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "cidade_casarao": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_casarao_dia"
+          ],
+          "portas": []
+        },
+        "mesa": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "startup_coworking_manha"
+          ],
+          "portas": []
+        },
+        "sala_vidro": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "startup_sala_vidro_dia"
+          ],
+          "portas": []
+        },
+        "terraco": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "startup_terraco_noite"
+          ],
+          "portas": []
+        },
+        "ponto": {
+          "lugar": "orla",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_orla_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_torre": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            30
+          ],
+          "fundo": [
+            "cafe_torre_terreo_dia"
+          ],
+          "portas": []
+        },
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "cidade_instituto": {
+          "lugar": "instituto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "fachada_instituto_tarde"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "praia_areia": {
+          "lugar": "orla",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "praia_areia_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_oficina": {
+          "lugar": "aceleradora",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            15,
+            35
+          ],
+          "fundo": [
+            "demo_day_auditorio"
+          ],
+          "portas": []
+        },
+        "bandejao": {
+          "lugar": "bandejao",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "bandejao_universitario_tarde_ocupado"
+          ],
+          "portas": []
+        },
+        "biblioteca": {
+          "lugar": "predio_projeto",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "biblioteca_dia"
+          ],
+          "portas": []
+        },
+        "favor_cafe_esquina": {
+          "lugar": "cafe_esquina",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_manha"
+          ],
+          "portas": []
+        },
+        "favor_mercado_atelie": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_mercado_atelie"
+          ],
+          "portas": [
+            [
+              "favor_mercado_salao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Salão da mostra"
+            ]
+          ]
+        },
+        "favor_mercado_salao": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_mercado_salao"
+          ],
+          "portas": [
+            [
+              "favor_mercado_atelie",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Ateliê"
+            ]
+          ]
+        },
+        "favor_orla": {
+          "lugar": "orla",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            20
+          ],
+          "fundo": [
+            "favor_orla_tarde"
+          ],
+          "portas": []
+        },
+        "copa_mesa": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            35
+          ],
+          "fundo": [
+            "copa_aterro_dia"
+          ],
+          "portas": [
+            [
+              "favor_aterro",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Voltar ao abrigo e à exposição"
+            ]
+          ]
+        },
+        "favor_aterro": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            35
+          ],
+          "fundo": [
+            "favor_aterro_abrigo"
+          ],
+          "portas": [
+            [
+              "copa_mesa",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Mesa da copa"
+            ]
+          ]
+        },
+        "favor_academia_recepcao": {
+          "lugar": "academia",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "favor_academia_recepcao_tarde"
+          ],
+          "portas": []
+        },
+        "favor_pontes_entrada": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "favor_pontes_entrada"
+          ],
+          "portas": [
+            [
+              "favor_pontes_sala",
+              [
+                560,
+                430,
+                240,
+                170
+              ],
+              "Sala comunitária"
+            ]
+          ]
+        },
+        "favor_pontes_sala": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "favor_pontes_sala_plantao"
+          ],
+          "portas": [
+            [
+              "favor_pontes_entrada",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Entrada e rua"
+            ]
+          ]
+        },
+        "favor_republica_cozinha": {
+          "lugar": "republica",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "favor_republica_cozinha"
+          ],
+          "portas": []
+        },
+        "favor_cine_foyer": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            30
+          ],
+          "fundo": [
+            "favor_cine_foyer"
+          ],
+          "portas": [
+            [
+              "favor_cine_sala",
+              [
+                770,
+                230,
+                420,
+                370
+              ],
+              "Sala de projeção"
+            ]
+          ]
+        },
+        "favor_cine_sala": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            30
+          ],
+          "fundo": [
+            "favor_cine_sala_escura"
+          ],
+          "portas": [
+            [
+              "favor_cine_foyer",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Foyer"
+            ]
+          ]
+        },
+        "favor_galeria_balcao": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            40
+          ],
+          "fundo": [
+            "favor_galeria_balcao"
+          ],
+          "portas": [
+            [
+              "favor_galeria_corredor",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Corredor da galeria"
+            ]
+          ]
+        },
+        "favor_galeria_corredor": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            40
+          ],
+          "fundo": [
+            "favor_galeria_corredor"
+          ],
+          "portas": [
+            [
+              "favor_galeria_balcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Balcão da loja de Sérgio"
+            ]
+          ]
+        },
+        "favor_praca": {
+          "lugar": "praca_campus",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        },
+        "laboratorio": {
+          "lugar": "predio_projeto",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            20
+          ],
+          "fundo": [
+            "laboratorio_dia_ativo"
+          ],
+          "portas": []
+        },
+        "aceleradora": {
+          "lugar": "aceleradora",
+          "semana": 6,
+          "bloco": "principal",
+          "hora": [
+            18,
+            25
+          ],
+          "fundo": [
+            "demo_day_auditorio"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            12,
+            0
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        }
+      }
+    },
+    {
+      "id": "corporativo-visitas",
+      "origem_sha256": "ec4c2e60a73dd6b643c527079c9afcf5c90f424820468a528a078f9906df5293",
+      "rota": "corporativo",
+      "grupo": "visitas",
+      "chegou_epilogo": true,
+      "motivo": "ok",
+      "cenas_faltando": [],
+      "erros": [],
+      "imagens_ausentes": [],
+      "imagens_nao_encontradas": [],
+      "predicoes_nao_encontradas": [],
+      "audios_ausentes": [],
+      "favores": {},
+      "jardim_etapas": [],
+      "visitas": {
+        "arquivo": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "sala_arquivo_tarde"
+          ],
+          "portas": []
+        },
+        "baia": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "compasso_escritorio_tarde_ocupado"
+          ],
+          "portas": []
+        },
+        "cafe": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_torre_terreo_dia"
+          ],
+          "portas": []
+        },
+        "central": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "central_atendimento_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_torre": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "cafe_torre_terreo_dia"
+          ],
+          "portas": []
+        },
+        "refeitorio": {
+          "lugar": "torre_vertice",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "refeitorio_torre_tarde_ocupado"
+          ],
+          "portas": []
+        },
+        "cidade_casarao": {
+          "lugar": "casarao",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            20
+          ],
+          "fundo": [
+            "cafe_casarao_dia"
+          ],
+          "portas": []
+        },
+        "campus_sala": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "joice_campus": {
+          "lugar": "predio_projeto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "campus_sala_dia"
+          ],
+          "portas": []
+        },
+        "cidade_instituto": {
+          "lugar": "instituto",
+          "semana": 1,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "fachada_instituto_tarde"
+          ],
+          "portas": []
+        },
+        "aterro": {
+          "lugar": "aterro",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            16,
+            45
+          ],
+          "fundo": [
+            "aterro_parque_tarde"
+          ],
+          "portas": []
+        },
+        "joice_cafe": {
+          "lugar": "cafe_esquina",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            0
+          ],
+          "fundo": [
+            "cafe_esquina_tarde"
+          ],
+          "portas": []
+        },
+        "praia_areia": {
+          "lugar": "orla",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            10
+          ],
+          "fundo": [
+            "praia_areia_tarde"
+          ],
+          "portas": []
+        },
+        "cidade_oficina": {
+          "lugar": "aceleradora",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            17,
+            35
+          ],
+          "fundo": [
+            "demo_day_auditorio"
+          ],
+          "portas": []
+        },
+        "biblioteca": {
+          "lugar": "predio_projeto",
+          "semana": 2,
+          "bloco": "principal",
+          "hora": [
+            18,
+            0
+          ],
+          "fundo": [
+            "biblioteca_noite"
+          ],
+          "portas": []
+        },
+        "favor_cine_foyer": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_cine_foyer"
+          ],
+          "portas": [
+            [
+              "favor_cine_sala",
+              [
+                770,
+                230,
+                420,
+                370
+              ],
+              "Sala de projeção"
+            ]
+          ]
+        },
+        "favor_cine_sala": {
+          "lugar": "cineclube",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            10
+          ],
+          "fundo": [
+            "favor_cine_sala_escura"
+          ],
+          "portas": [
+            [
+              "favor_cine_foyer",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Foyer"
+            ]
+          ]
+        },
+        "favor_galeria_balcao": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            20
+          ],
+          "fundo": [
+            "favor_galeria_balcao"
+          ],
+          "portas": [
+            [
+              "favor_galeria_corredor",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Corredor da galeria"
+            ]
+          ]
+        },
+        "favor_galeria_corredor": {
+          "lugar": "galeria",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            20
+          ],
+          "fundo": [
+            "favor_galeria_corredor"
+          ],
+          "portas": [
+            [
+              "favor_galeria_balcao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Balcão da loja de Sérgio"
+            ]
+          ]
+        },
+        "copa_mesa": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            35
+          ],
+          "fundo": [
+            "copa_aterro_dia"
+          ],
+          "portas": [
+            [
+              "favor_aterro",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Voltar ao abrigo e à exposição"
+            ]
+          ]
+        },
+        "favor_aterro": {
+          "lugar": "aterro",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            35
+          ],
+          "fundo": [
+            "favor_aterro_abrigo"
+          ],
+          "portas": [
+            [
+              "copa_mesa",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Mesa da copa"
+            ]
+          ]
+        },
+        "favor_academia_recepcao": {
+          "lugar": "academia",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            15,
+            50
+          ],
+          "fundo": [
+            "favor_academia_recepcao_tarde"
+          ],
+          "portas": []
+        },
+        "favor_pontes_entrada": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "favor_pontes_entrada"
+          ],
+          "portas": [
+            [
+              "favor_pontes_sala",
+              [
+                560,
+                430,
+                240,
+                170
+              ],
+              "Sala comunitária"
+            ]
+          ]
+        },
+        "favor_pontes_sala": {
+          "lugar": "pontes",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            0
+          ],
+          "fundo": [
+            "favor_pontes_sala_plantao"
+          ],
+          "portas": [
+            [
+              "favor_pontes_entrada",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Entrada e rua"
+            ]
+          ]
+        },
+        "favor_republica_cozinha": {
+          "lugar": "republica",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            10
+          ],
+          "fundo": [
+            "favor_republica_cozinha"
+          ],
+          "portas": []
+        },
+        "favor_cafe_esquina": {
+          "lugar": "cafe_esquina",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            25
+          ],
+          "fundo": [
+            "cafe_esquina_tarde"
+          ],
+          "portas": []
+        },
+        "favor_mercado_atelie": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            35
+          ],
+          "fundo": [
+            "favor_mercado_atelie"
+          ],
+          "portas": [
+            [
+              "favor_mercado_salao",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Salão da mostra"
+            ]
+          ]
+        },
+        "favor_mercado_salao": {
+          "lugar": "mercado",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            35
+          ],
+          "fundo": [
+            "favor_mercado_salao"
+          ],
+          "portas": [
+            [
+              "favor_mercado_atelie",
+              [
+                40,
+                536,
+                440,
+                64
+              ],
+              "Ateliê"
+            ]
+          ]
+        },
+        "favor_orla": {
+          "lugar": "orla",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            16,
+            45
+          ],
+          "fundo": [
+            "favor_orla_tarde"
+          ],
+          "portas": []
+        },
+        "favor_praca": {
+          "lugar": "praca_campus",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            15
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        },
+        "laboratorio": {
+          "lugar": "predio_projeto",
+          "semana": 3,
+          "bloco": "principal",
+          "hora": [
+            17,
+            25
+          ],
+          "fundo": [
+            "laboratorio_dia_ativo"
+          ],
+          "portas": []
+        },
+        "sala_cab": {
+          "lugar": "torre_vertice",
+          "semana": 5,
+          "bloco": "principal",
+          "hora": [
+            15,
+            0
+          ],
+          "fundo": [
+            "torre_cab_dia"
+          ],
+          "portas": []
+        },
+        "servidores": {
+          "lugar": "torre_vertice",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            14,
+            0
+          ],
+          "fundo": [
+            "sala_servidores"
+          ],
+          "portas": []
+        },
+        "joice_passeio": {
+          "lugar": "praca_campus",
+          "semana": 7,
+          "bloco": "principal",
+          "hora": [
+            14,
+            30
+          ],
+          "fundo": [
+            "favor_praca_tarde"
+          ],
+          "portas": []
+        }
+      }
+    }
+  ]
+}
