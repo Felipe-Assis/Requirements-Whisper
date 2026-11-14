@@ -1,5 +1,5 @@
 ﻿personagem;fonte;label;linha;condicoes_da_fonte;resolucao;comando
-developer_requirements;game/scripts/mechanics/oficina_saude.rpy;sa_oficina_cadastro;13;;show por tag literal;show developer_requirements thinking at right_zoom2
+developer_requirements;game/scripts/mechanics/oficina_saude.rpy;sa_oficina_cadastro;29;;show por tag literal;show developer_requirements thinking at right_zoom2
 developer_requirements;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;32;;show por tag literal;show developer_requirements neutral
 developer_quality;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;33;;show por tag literal;show developer_quality thinking
 developer_quality;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;39;;show por tag literal;show developer_quality positive
@@ -367,88 +367,88 @@ developer_test;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_
 developer_management;game/story/act5_implementacao/scene_21_avaliacao_final.rpy;scene_21_avaliacao_final;141;if amizade_total >= 50;show por tag literal;show developer_management enthusiastic at center_zoom
 favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;6;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""positive"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;11;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;39;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""thinking"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;41;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;86;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_thinking"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;88;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;96;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_positive"")"
-favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;103;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;12;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;40;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""thinking"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;42;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;88;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_thinking"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;91;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;99;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_positive"")"
+favor_helena;game/story/favores/01_mostra.rpy;favor_historia_mostra;106;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
 favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;3;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
-favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;25;"elif etapa == ""evento""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""positive"")"
-favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;27;"elif etapa == ""evento""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
-favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_thinking"")"
-favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;61;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
+favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;26;"elif etapa == ""evento""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""positive"")"
+favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;29;"elif etapa == ""evento""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""neutral"")"
+favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;64;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_thinking"")"
+favor_helena;game/story/favores/02_prova.rpy;favor_historia_prova;68;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""helena"", ""retorno_neutral"")"
 joice;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;17;"if etapa == ""evento""";expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at right_zoom"
 joice;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;19;else;expression / tag declarada;"show expression favor_joice_imagem(""thinking"") as joice at right_zoom"
 favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;30;"if etapa == ""preparar""";show por tag literal;show favor_nina neutral at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;35;"if etapa == ""preparar""";show por tag literal;show favor_nina explicando at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;37;"if etapa == ""preparar""";show por tag literal;show favor_nina neutral at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;48;"if etapa == ""preparar""; if _return == ""esconder""";show por tag literal;show favor_nina reacao at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;52;"if etapa == ""preparar""; if _return == ""esconder""";show por tag literal;show favor_nina reacao at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;56;"if etapa == ""preparar""; else";show por tag literal;show favor_nina reacao at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;118;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_neutral at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;122;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_explicando at favor_corpo_atelie
-favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;125;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_reacao at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;36;"if etapa == ""preparar""";show por tag literal;show favor_nina explicando at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;38;"if etapa == ""preparar""";show por tag literal;show favor_nina neutral at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;49;"if etapa == ""preparar""; if _return == ""esconder""";show por tag literal;show favor_nina reacao at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;53;"if etapa == ""preparar""; if _return == ""esconder""";show por tag literal;show favor_nina reacao at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;57;"if etapa == ""preparar""; else";show por tag literal;show favor_nina reacao at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;119;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_neutral at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;124;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_explicando at favor_corpo_atelie
+favor_nina;game/story/favores/03_concurso_joice.rpy;favor_historia_concurso_joice_cena;127;"elif etapa == ""continuidade""";show por tag literal;show favor_nina alternativo_reacao at favor_corpo_atelie
 favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;14;"if etapa == ""preparar""";show por tag literal;show favor_nair neutral at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;16;"if etapa == ""preparar""";show por tag literal;show favor_nair explicando at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;20;"if etapa == ""preparar""; if not _return";show por tag literal;show favor_nair reacao at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;28;"if etapa == ""preparar""";show por tag literal;show favor_nair reacao at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;77;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_neutral at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;79;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_explicando at favor_corpo_feira
-favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;100;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_reacao at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;17;"if etapa == ""preparar""";show por tag literal;show favor_nair explicando at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;21;"if etapa == ""preparar""; if not _return";show por tag literal;show favor_nair reacao at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;29;"if etapa == ""preparar""";show por tag literal;show favor_nair reacao at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;78;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_neutral at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;81;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_explicando at favor_corpo_feira
+favor_nair;game/story/favores/04_feira.rpy;favor_historia_feira_cena;102;"elif etapa == ""retorno""";show por tag literal;show favor_nair alternativo_reacao at favor_corpo_feira
 npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;21;"if etapa == ""preparar""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;23;"if etapa == ""preparar""";show por tag literal;show favor_guto neutral at favor_corpo_cozinha_direita(30)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;24;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at favor_corpo_cozinha_esquerda
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;38;"if etapa == ""preparar""";show por tag literal;show favor_lia explicando at favor_corpo_cozinha_esquerda
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;40;"if etapa == ""preparar""";show por tag literal;show favor_guto explicando at favor_corpo_cozinha_direita(0)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;42;"if etapa == ""preparar""";show por tag literal;show favor_lia reacao at favor_corpo_cozinha_esquerda
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;52;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at favor_corpo_cozinha_esquerda
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;53;"if etapa == ""preparar""";show por tag literal;show favor_guto reacao at favor_corpo_cozinha_direita(18)
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;54;"if etapa == ""preparar""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;102;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;103;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;107;"elif etapa == ""retorno""; if favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;120;"elif etapa == ""retorno""; elif favor_historia_valor(""jantar"", ""cardapio"") == ""turnos""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;124;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;131;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda
-favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;133;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;135;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda
-favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;140;"elif etapa == ""continuidade""";show por tag literal;show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;143;"elif etapa == ""continuidade""; if favor_historia_valor(""jantar"", ""panela"") == ""devolvida""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
-npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;146;"elif etapa == ""continuidade""; elif favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;24;"if etapa == ""preparar""";show por tag literal;show favor_guto neutral at favor_corpo_cozinha_direita(30)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;25;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at favor_corpo_cozinha_esquerda
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;41;"if etapa == ""preparar""";show por tag literal;show favor_lia explicando at favor_corpo_cozinha_esquerda
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;43;"if etapa == ""preparar""";show por tag literal;show favor_guto explicando at favor_corpo_cozinha_direita(0)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;45;"if etapa == ""preparar""";show por tag literal;show favor_lia reacao at favor_corpo_cozinha_esquerda
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;55;"if etapa == ""preparar""";show por tag literal;show favor_lia neutral at favor_corpo_cozinha_esquerda
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;56;"if etapa == ""preparar""";show por tag literal;show favor_guto reacao at favor_corpo_cozinha_direita(18)
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;57;"if etapa == ""preparar""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;105;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;106;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;112;"elif etapa == ""retorno""; if favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;126;"elif etapa == ""retorno""; elif favor_historia_valor(""jantar"", ""cardapio"") == ""turnos""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;130;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;137;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda
+favor_guto;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;139;"elif etapa == ""retorno""";show por tag literal;show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;141;"elif etapa == ""retorno""";show por tag literal;show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda
+favor_lia;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;146;"elif etapa == ""continuidade""";show por tag literal;show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;150;"elif etapa == ""continuidade""; if favor_historia_valor(""jantar"", ""panela"") == ""devolvida""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
+npc_roommate;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;154;"elif etapa == ""continuidade""; elif favor_historia_valor(""jantar"", ""panela"") == ""emprestada""";show por tag literal;show npc_roommate neutral at favor_colega_cozinha
 favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;19;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""acolher"")"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;28;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"")"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;36;"if etapa == ""preparar""";show por tag literal;show favor_ademar neutral at favor_corpo_cinema
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;38;"if etapa == ""preparar""";show por tag literal;show favor_ademar explicando at favor_corpo_cinema
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;40;"if etapa == ""preparar""";show por tag literal;show favor_ademar reacao at favor_corpo_cinema
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;48;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"")"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;53;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"")"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;54;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_neutral at favor_corpo_cinema
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;58;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"")"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;66;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;70;"elif etapa == ""evento""; elif favor_historia_valor(""cineclube"", ""formato"") == ""roda""";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;75;"elif etapa == ""evento""; else";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"")"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;82;"elif etapa == ""evento""; else";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;84;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"")"
-favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;93;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_reacao at favor_corpo_cinema
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;103;"elif etapa == ""retorno""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""explicar"")"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;111;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"")"
-favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;117;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"")"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;29;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"")"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;38;"if etapa == ""preparar""";show por tag literal;show favor_ademar neutral at favor_corpo_cinema
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;40;"if etapa == ""preparar""";show por tag literal;show favor_ademar explicando at favor_corpo_cinema
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;42;"if etapa == ""preparar""";show por tag literal;show favor_ademar reacao at favor_corpo_cinema
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;50;"if etapa == ""preparar""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"")"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;55;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"")"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;56;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_neutral at favor_corpo_cinema
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;61;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"")"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;70;"elif etapa == ""evento""; if favor_historia_valor(""cineclube"", ""formato"") == ""comentada""";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;74;"elif etapa == ""evento""; elif favor_historia_valor(""cineclube"", ""formato"") == ""roda""";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;79;"elif etapa == ""evento""; else";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""conferir"")"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;86;"elif etapa == ""evento""; else";show por tag literal;show favor_ademar alternativo_explicando at favor_corpo_cinema
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;88;"elif etapa == ""evento""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""acolher"")"
+favor_ademar;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;97;"elif etapa == ""evento""";show por tag literal;show favor_ademar alternativo_reacao at favor_corpo_cinema
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;107;"elif etapa == ""retorno""";helper celina_mostrar;"$ celina_mostrar(""sessao"", ""explicar"")"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;116;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""conferir"")"
+favor_celina;game/story/favores/06_cineclube.rpy;favor_historia_cineclube_cena;123;"elif etapa == ""continuidade""";helper celina_mostrar;"$ celina_mostrar(""preparo"", ""explicar"")"
 favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;14;"if etapa == ""preparar""";show por tag literal;show favor_dora neutral at favor_corpo_varal_esquerda
 favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;15;"if etapa == ""preparar""";show por tag literal;show favor_iara neutral at favor_corpo_varal_direita
-favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;18;"if etapa == ""preparar""";show por tag literal;show favor_dora explicando at favor_corpo_varal_esquerda
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;22;"if etapa == ""preparar""; if not _return";show por tag literal;show favor_iara reacao at favor_corpo_varal_direita
-favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;33;"if etapa == ""preparar""";show por tag literal;show favor_dora reacao at favor_corpo_varal_esquerda
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;35;"if etapa == ""preparar""";show por tag literal;show favor_iara explicando at favor_corpo_varal_direita
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;37;"if etapa == ""preparar""";show por tag literal;show favor_iara reacao at favor_corpo_varal_direita
-favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;62;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_neutral at favor_corpo_varal_esquerda
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;63;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_neutral at favor_corpo_varal_direita
-favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;66;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_explicando at favor_corpo_varal_esquerda
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;67;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_explicando at favor_corpo_varal_direita
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;85;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_reacao at favor_corpo_varal_direita
-favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;87;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_reacao at favor_corpo_varal_esquerda
-favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;92;"elif etapa == ""continuidade""";show por tag literal;show favor_iara alternativo_neutral at favor_corpo_varal_direita
+favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;20;"if etapa == ""preparar""";show por tag literal;show favor_dora explicando at favor_corpo_varal_esquerda
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;24;"if etapa == ""preparar""; if not _return";show por tag literal;show favor_iara reacao at favor_corpo_varal_direita
+favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;35;"if etapa == ""preparar""";show por tag literal;show favor_dora reacao at favor_corpo_varal_esquerda
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;37;"if etapa == ""preparar""";show por tag literal;show favor_iara explicando at favor_corpo_varal_direita
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;39;"if etapa == ""preparar""";show por tag literal;show favor_iara reacao at favor_corpo_varal_direita
+favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;64;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_neutral at favor_corpo_varal_esquerda
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;65;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_neutral at favor_corpo_varal_direita
+favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;70;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_explicando at favor_corpo_varal_esquerda
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;71;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_explicando at favor_corpo_varal_direita
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;89;"elif etapa == ""retorno""";show por tag literal;show favor_iara alternativo_reacao at favor_corpo_varal_direita
+favor_dora;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;91;"elif etapa == ""retorno""";show por tag literal;show favor_dora alternativo_reacao at favor_corpo_varal_esquerda
+favor_iara;game/story/favores/07_varal.rpy;favor_historia_varal_chuva_cena;96;"elif etapa == ""continuidade""";show por tag literal;show favor_iara alternativo_neutral at favor_corpo_varal_direita
 joice;game/story/favores/08_campus_avesso.rpy;favor_historia_campus_avesso_cena;17;;expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at campus_enquadramento()"
 joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;19;"if etapa == ""preparar""";expression / tag declarada;"show expression ""joice passeio_neutral"" as joice at right_zoom"
 joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;21;else;expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at right_zoom"
@@ -458,65 +458,65 @@ joice;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_cena;54;"if
 joice;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;149;;expression / tag declarada;"show expression favor_joice_imagem(""neutral"") as joice at right_zoom"
 favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;3;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;6;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""positive"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;8;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""neutral"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;10;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""thinking"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;12;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""neutral"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_thinking"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;63;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_positive"")"
-favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;65;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_neutral"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""neutral"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;11;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""thinking"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;13;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""neutral"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;60;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_thinking"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;65;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_positive"")"
+favor_nara;game/story/favores/10_portfolio.rpy;favor_historia_portfolio;67;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""nara"", ""retorno_neutral"")"
 favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;4;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;7;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""positive"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""neutral"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;11;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""thinking"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;13;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""neutral"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;45;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_positive"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;47;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_neutral"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_thinking"")"
-favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;60;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_neutral"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;10;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""neutral"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;12;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""thinking"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;14;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""neutral"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;46;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_positive"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;49;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_neutral"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;60;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_thinking"")"
+favor_sergio;game/story/favores/11_catalogo.rpy;favor_historia_catalogo;62;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""sergio"", ""retorno_neutral"")"
 favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;4;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_neutral"" if etapa == ""retorno"" else ""neutral"")"
 favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;7;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""positive"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""neutral"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;17;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""thinking"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;20;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""neutral"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;45;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_positive"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;47;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_neutral"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;56;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_thinking"")"
-favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_neutral"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;10;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""neutral"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;18;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""thinking"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;21;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""neutral"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;46;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_positive"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;49;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_neutral"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_thinking"")"
+favor_malu;game/story/favores/12_academia.rpy;favor_historia_academia;60;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""malu"", ""retorno_neutral"")"
 favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;4;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;7;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""positive"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;9;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""neutral"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;19;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""thinking"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;21;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""neutral"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;56;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_thinking"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;61;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_positive"")"
-favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;63;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_neutral"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;10;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""neutral"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;20;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""thinking"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;22;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""neutral"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;58;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_thinking"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;63;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_positive"")"
+favor_aline;game/story/favores/13_voluntariado.rpy;favor_historia_voluntariado;65;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""aline"", ""retorno_neutral"")"
 favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;14;;helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_neutral"" if etapa in (""retorno"", ""continuidade"") else ""neutral"")"
 favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;22;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""positive"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;24;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""neutral"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;25;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""thinking"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;27;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""neutral"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;76;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_thinking"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;78;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_neutral"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;84;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_positive"")"
-favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;86;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_neutral"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;25;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""neutral"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;26;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""thinking"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;28;"if etapa == ""preparar""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""neutral"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;78;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_thinking"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;80;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_neutral"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;86;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_positive"")"
+favor_bento;game/story/favores/14_animais.rpy;favor_historia_animais_cena;88;"elif etapa == ""retorno""";helper favor_historia_pessoa com ID literal;"$ favor_historia_pessoa(""bento"", ""retorno_neutral"")"
 copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;27;;show por tag literal;show copa_tomas a_prancheta at copa_posicao(0.08)
 copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;28;;show por tag literal;show copa_danilo a_papel at copa_posicao(0.5)
 copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;29;;show por tag literal;show copa_renato a_notebook at copa_posicao(0.92)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;62;;show por tag literal;show copa_danilo a_escuta at copa_posicao(0.5)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;95;;show por tag literal;show copa_tomas a_comparando at copa_posicao(0.08)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;96;;show por tag literal;show copa_danilo a_pendencia at copa_posicao(0.5)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;97;;show por tag literal;show copa_renato a_anotando at copa_posicao(0.92)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;107;;show por tag literal;show copa_tomas a_aberto at copa_posicao(0.08)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;109;;show por tag literal;show copa_renato a_narrando at copa_posicao(0.92)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;193;;show por tag literal;show copa_tomas b_reserva at copa_posicao(0.08)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;194;;show por tag literal;show copa_danilo b_diferencas at copa_posicao(0.5)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;195;;show por tag literal;show copa_renato b_celular at copa_posicao(0.92)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;208;;show por tag literal;show copa_renato b_conversa at copa_posicao(0.92)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;212;;show por tag literal;show copa_danilo b_escuta at copa_posicao(0.5)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;260;;show por tag literal;show copa_tomas b_banco at copa_posicao(0.08)
-copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;261;;show por tag literal;show copa_danilo b_copia at copa_posicao(0.5)
-copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;262;;show por tag literal;show copa_renato b_seta at copa_posicao(0.92)
-copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;295;;show por tag literal;show copa_tomas b_cartao at copa_posicao(0.08)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_combinar;65;;show por tag literal;show copa_danilo a_escuta at copa_posicao(0.5)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;98;;show por tag literal;show copa_tomas a_comparando at copa_posicao(0.08)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;99;;show por tag literal;show copa_danilo a_pendencia at copa_posicao(0.5)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;100;;show por tag literal;show copa_renato a_anotando at copa_posicao(0.92)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;113;;show por tag literal;show copa_tomas a_aberto at copa_posicao(0.08)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_conferir;115;;show por tag literal;show copa_renato a_narrando at copa_posicao(0.92)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;199;;show por tag literal;show copa_tomas b_reserva at copa_posicao(0.08)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;200;;show por tag literal;show copa_danilo b_diferencas at copa_posicao(0.5)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;201;;show por tag literal;show copa_renato b_celular at copa_posicao(0.92)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;217;;show por tag literal;show copa_renato b_conversa at copa_posicao(0.92)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_remarcar;221;;show por tag literal;show copa_danilo b_escuta at copa_posicao(0.5)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;269;;show por tag literal;show copa_tomas b_banco at copa_posicao(0.08)
+copa_danilo;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;270;;show por tag literal;show copa_danilo b_copia at copa_posicao(0.5)
+copa_renato;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;271;;show por tag literal;show copa_renato b_seta at copa_posicao(0.92)
+copa_tomas;game/story/favores/16_campeonato.rpy;copa_encontro_retorno;307;;show por tag literal;show copa_tomas b_cartao at copa_posicao(0.08)
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;23;;show por tag literal;show developer_quality positive at right_zoom
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;32;;show por tag literal;show developer_quality thinking
 developer_quality;game/story/interiores/cidade_aberta.rpy;cidade_oficina;37;;show por tag literal;show developer_quality thinking
@@ -838,37 +838,37 @@ doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria
 saude_npc_ivo;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;50;;expression / tag declarada;"show expression npc_sprite(""saude_npc_ivo"", ""positive"") as saude_npc_ivo at left_zoom"
 saude_npc_ivo;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;55;;expression / tag declarada;"show expression npc_sprite(""saude_npc_ivo"", ""thinking"") as saude_npc_ivo"
 saude_npc_ivo;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;61;;expression / tag declarada;"show expression npc_sprite(""saude_npc_ivo"", ""neutral"") as saude_npc_ivo"
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;74;;show por tag literal;show doutora_2 serious at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;86;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;97;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
-saude_npc_recepcao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;110;;expression / tag declarada;"show expression npc_sprite(""saude_npc_recepcao"", ""neutral"") as saude_npc_recepcao at clinica_recepcionista()"
-saude_npc_recepcao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;112;;expression / tag declarada;"show expression npc_sprite(""saude_npc_recepcao"", ""thinking"") as saude_npc_recepcao"
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;114;;show por tag literal;show doutora_2 serious at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;119;;show por tag literal;show doutora_2 serious at right_zoom
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;136;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;151;;show por tag literal;show doutora_2 thinking at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;162;;show por tag literal;show doutora_2 positive at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;171;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;186;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia at left_zoom"
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;189;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia"
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;193;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia"
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;196;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""neutral"") as saude_npc_celia"
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;199;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""positive"") as saude_npc_celia"
-saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;202;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""positive"") as saude_npc_celia"
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;206;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
-doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;211;;show por tag literal;show doutora_2 positive at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_2;75;;show por tag literal;show doutora_2 serious at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;87;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;98;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
+saude_npc_recepcao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;111;;expression / tag declarada;"show expression npc_sprite(""saude_npc_recepcao"", ""neutral"") as saude_npc_recepcao at clinica_recepcionista()"
+saude_npc_recepcao;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;113;;expression / tag declarada;"show expression npc_sprite(""saude_npc_recepcao"", ""thinking"") as saude_npc_recepcao"
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;115;;show por tag literal;show doutora_2 serious at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_3;120;;show por tag literal;show doutora_2 serious at right_zoom
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;138;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;153;;show por tag literal;show doutora_2 thinking at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_4;164;;show por tag literal;show doutora_2 positive at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;173;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;188;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia at left_zoom"
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;191;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia"
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;195;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""thinking"") as saude_npc_celia"
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;198;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""neutral"") as saude_npc_celia"
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;201;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""positive"") as saude_npc_celia"
+saude_npc_celia;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;204;;expression / tag declarada;"show expression npc_sprite(""saude_npc_celia"", ""positive"") as saude_npc_celia"
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;209;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(right_zoom)
+doutora_2;game/story/intermissoes/saude/mentoria_encontros.rpy;im_saude_mentoria_5;214;;show por tag literal;show doutora_2 positive at clinica_enquadramento(right_zoom)
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;5;;show por tag literal;show saude_npc_ivo retorno_neutral at left_zoom
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;9;;show por tag literal;show saude_npc_ivo retorno_positive
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;14;;show por tag literal;show saude_npc_ivo retorno_neutral
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;17;;show por tag literal;show saude_npc_ivo retorno_thinking
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;19;;show por tag literal;show saude_npc_ivo retorno_thinking
 saude_npc_ivo;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_ivo;25;;show por tag literal;show saude_npc_ivo retorno_positive
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;37;;show por tag literal;show saude_npc_celia retorno_neutral at left_zoom
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;42;;show por tag literal;show saude_npc_celia retorno_thinking
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;48;;show por tag literal;show saude_npc_celia retorno_thinking
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;51;;show por tag literal;show saude_npc_celia retorno_thinking
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;53;;show por tag literal;show saude_npc_celia retorno_neutral
-saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;58;;show por tag literal;show saude_npc_celia retorno_positive
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;38;;show por tag literal;show saude_npc_celia retorno_neutral at left_zoom
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;43;;show por tag literal;show saude_npc_celia retorno_thinking
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;49;;show por tag literal;show saude_npc_celia retorno_thinking
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;52;;show por tag literal;show saude_npc_celia retorno_thinking
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;54;;show por tag literal;show saude_npc_celia retorno_neutral
+saude_npc_celia;game/story/intermissoes/saude/retornos_pessoas.rpy;im_saude_retorno_celia;59;;show por tag literal;show saude_npc_celia retorno_positive
 developer_requirements;game/story/intermissoes/saude/s01.rpy;im_saude_abertura_1;10;;show por tag literal;show developer_requirements positive at center_zoom
 developer_requirements;game/story/intermissoes/saude/s01.rpy;im_saude_abertura_1;13;;show por tag literal;show developer_requirements thinking
 developer_requirements;game/story/intermissoes/saude/s01.rpy;im_saude_abertura_1;16;;show por tag literal;show developer_requirements neutral
@@ -891,8 +891,8 @@ saude_npc_recepcao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_am
 doutora_2;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;97;;show por tag literal;show doutora_2 neutral at clinica_enquadramento(center_zoom)
 doutora_2;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;100;;show por tag literal;show doutora_2 serious at clinica_enquadramento(center_zoom)
 saude_npc_recepcao;game/story/intermissoes/saude/s02.rpy;im_saude_s2_observar_ambulatorio;107;;expression / tag declarada;"show expression npc_sprite(""saude_npc_recepcao"", ""positive"") as saude_npc_recepcao"
-doutora_1;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;115;;show por tag literal;show doutora_1 neutral at clinica_enquadramento(center_zoom)
-doutora_1;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;118;;show por tag literal;show doutora_1 serious at clinica_enquadramento(center_zoom)
+doutora_1;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;116;;show por tag literal;show doutora_1 neutral at clinica_enquadramento(center_zoom)
+doutora_1;game/story/intermissoes/saude/s02.rpy;im_saude_s2_conversar_doutora_1;119;;show por tag literal;show doutora_1 serious at clinica_enquadramento(center_zoom)
 developer_management;game/story/intermissoes/saude/s03.rpy;im_saude_s3_ajudar_developer_management;19;;show por tag literal;show developer_management serious at center_zoom
 developer_management;game/story/intermissoes/saude/s03.rpy;im_saude_s3_ajudar_developer_management;23;;show por tag literal;show developer_management thinking
 developer_management;game/story/intermissoes/saude/s03.rpy;im_saude_s3_ajudar_developer_management;36;;show por tag literal;show developer_management serious
@@ -975,59 +975,59 @@ st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;
 st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;53;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane at center_zoom"
 st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;56;;show por tag literal;show st_qualidade neutral
 st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_1;57;;show por tag literal;show st_estudante neutral
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;77;;show por tag literal;show st_qualidade neutral at left_zoom
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;90;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""thinking"") as st_npc_rayane at center_zoom"
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;94;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;98;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;100;;show por tag literal;show st_qualidade serious
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;103;;show por tag literal;show st_qualidade neutral
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;107;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana at center_zoom"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;109;;show por tag literal;show st_qualidade thinking
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;115;;show por tag literal;show st_qualidade neutral
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;119;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""thinking"") as st_npc_rayane at center_zoom"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;136;;show por tag literal;show st_qualidade neutral at left_zoom
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;139;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana at center_zoom"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;142;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""positive"") as st_npc_joana"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;145;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;150;if im_semana_atual <= 5;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;152;if im_semana_atual <= 5;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;154;if im_semana_atual <= 5;show por tag literal;show st_qualidade thinking
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;162;else;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;164;else;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;166;else;show por tag literal;show st_qualidade thinking
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;171;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;173;;show por tag literal;show st_qualidade neutral
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;190;;show por tag literal;show st_qualidade neutral at left_zoom
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;191;;show por tag literal;show st_estudante neutral at right_zoom
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;194;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
-st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;198;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo at center_zoom"
-st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;202;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo"
-st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;205;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""thinking"") as st_npc_italo"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;208;;show por tag literal;show st_qualidade thinking
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;213;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;216;;show por tag literal;show st_estudante thinking
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;219;if im_semana_atual >= 8;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;223;else;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
-st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;226;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo at center_zoom"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;228;;show por tag literal;show st_qualidade neutral
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;231;;show por tag literal;show st_estudante neutral
-st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;232;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""positive"") as st_npc_italo"
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;235;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane at center_zoom"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;252;;show por tag literal;show st_qualidade neutral at left_zoom
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;253;;show por tag literal;show st_estudante neutral at right_zoom
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;256;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;259;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;261;;show por tag literal;show st_qualidade thinking
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;79;;show por tag literal;show st_qualidade neutral at left_zoom
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;92;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""thinking"") as st_npc_rayane at center_zoom"
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;96;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;100;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;102;;show por tag literal;show st_qualidade serious
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;105;;show por tag literal;show st_qualidade neutral
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;109;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana at center_zoom"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;111;;show por tag literal;show st_qualidade thinking
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;117;;show por tag literal;show st_qualidade neutral
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_2;121;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""thinking"") as st_npc_rayane at center_zoom"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;140;;show por tag literal;show st_qualidade neutral at left_zoom
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;143;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana at center_zoom"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;146;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""positive"") as st_npc_joana"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;149;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;154;if im_semana_atual <= 5;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;156;if im_semana_atual <= 5;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;158;if im_semana_atual <= 5;show por tag literal;show st_qualidade thinking
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;166;else;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""thinking"") as st_npc_joana"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;168;else;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;170;else;show por tag literal;show st_qualidade thinking
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;175;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""neutral"") as st_npc_joana"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_3;177;;show por tag literal;show st_qualidade neutral
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;195;;show por tag literal;show st_qualidade neutral at left_zoom
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;196;;show por tag literal;show st_estudante neutral at right_zoom
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;199;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
+st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;203;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo at center_zoom"
+st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;207;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo"
+st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;210;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""thinking"") as st_npc_italo"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;213;;show por tag literal;show st_qualidade thinking
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;218;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;221;;show por tag literal;show st_estudante thinking
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;224;if im_semana_atual >= 8;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;228;else;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
+st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;231;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""neutral"") as st_npc_italo at center_zoom"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;233;;show por tag literal;show st_qualidade neutral
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;236;;show por tag literal;show st_estudante neutral
+st_npc_italo;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;237;;expression / tag declarada;"show expression npc_sprite(""st_npc_italo"", ""positive"") as st_npc_italo"
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_4;240;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane at center_zoom"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;259;;show por tag literal;show st_qualidade neutral at left_zoom
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;260;;show por tag literal;show st_estudante neutral at right_zoom
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;263;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
 st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;266;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;269;;show por tag literal;show st_qualidade neutral
-st_mobile;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;274;;show por tag literal;show st_mobile portrait at retrato_remoto
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;279;;show por tag literal;show st_estudante neutral at right_zoom
-st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;281;;show por tag literal;show st_qualidade neutral
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;283;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
-st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;287;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""positive"") as st_npc_joana at center_zoom"
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;291;;show por tag literal;show st_estudante thinking
-st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;294;;show por tag literal;show st_estudante neutral
-st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;297;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane at center_zoom"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;268;;show por tag literal;show st_qualidade thinking
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;273;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane"
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;276;;show por tag literal;show st_qualidade neutral
+st_mobile;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;281;;show por tag literal;show st_mobile portrait at retrato_remoto
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;286;;show por tag literal;show st_estudante neutral at right_zoom
+st_qualidade;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;288;;show por tag literal;show st_qualidade neutral
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;290;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""neutral"") as st_npc_rayane at center_zoom"
+st_npc_joana;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;294;;expression / tag declarada;"show expression npc_sprite(""st_npc_joana"", ""positive"") as st_npc_joana at center_zoom"
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;298;;show por tag literal;show st_estudante thinking
+st_estudante;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;301;;show por tag literal;show st_estudante neutral
+st_npc_rayane;game/story/intermissoes/startup/mentoria.rpy;im_startup_mentoria_5;304;;expression / tag declarada;"show expression npc_sprite(""st_npc_rayane"", ""positive"") as st_npc_rayane at center_zoom"
 st_npc_italo;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;4;;show por tag literal;show st_npc_italo retorno_neutral at center_zoom
 st_npc_italo;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;8;;show por tag literal;show st_npc_italo retorno_positive
 st_npc_italo;game/story/intermissoes/startup/retornos_pessoas.rpy;im_startup_retorno_italo;12;;show por tag literal;show st_npc_italo retorno_thinking
@@ -1325,9 +1325,9 @@ co_dev;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;136
 co_mentora;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;140;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
 co_qualidade;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;147;;show por tag literal;show co_qualidade neutral at compasso_posicao(right_zoom)
 npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;24;;show por tag literal;show npc_roommate neutral at compasso_posicao(right_zoom)
-npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;28;;show por tag literal;show npc_roommate base_thinking
-npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;31;;show por tag literal;show npc_roommate base_positive
-co_mentora;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;54;;show por tag literal;show co_mentora portrait at retrato_remoto
+npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;29;;show por tag literal;show npc_roommate base_thinking
+npc_roommate;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;32;;show por tag literal;show npc_roommate base_positive
+co_mentora;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;55;;show por tag literal;show co_mentora portrait at retrato_remoto
 co_mentora;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;16;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
 co_mentora;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;30;;show por tag literal;show co_mentora thinking at compasso_posicao(left_zoom)
 co_legado;game/story/rota_corporativo/co_04_preparacao.rpy;co_04_preparacao;35;;show por tag literal;show co_legado neutral at compasso_posicao(right_zoom)
@@ -1604,8 +1604,8 @@ st_qualidade;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo
 st_mobile;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;119;;show por tag literal;show st_mobile neutral at center_zoom
 st_mentora;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;45;;show por tag literal;show st_mentora portrait at retrato_remoto
 npc_roommate;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;63;;show por tag literal;show npc_roommate retorno at right_zoom
-npc_roommate;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;67;;show por tag literal;show npc_roommate retorno_thinking
-npc_roommate;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;69;;show por tag literal;show npc_roommate retorno_positive
+npc_roommate;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;68;;show por tag literal;show npc_roommate retorno_thinking
+npc_roommate;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;70;;show por tag literal;show npc_roommate retorno_positive
 st_qualidade;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;15;;show por tag literal;show st_qualidade thinking at right_zoom
 st_mentora;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;22;;show por tag literal;show st_mentora neutral at left_zoom
 st_mentora;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;26;;show por tag literal;show st_mentora serious at left_zoom

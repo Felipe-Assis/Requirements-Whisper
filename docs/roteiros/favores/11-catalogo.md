@@ -55,14 +55,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 30 | Conferir uma lista curta no começo do expediente | `favor_escolher("catalogo", "manutencao", "lista")` |
-| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 32 | Atualizar o cartão quando a peça mudar de estado | `favor_escolher("catalogo", "manutencao", "cartao")` |
-| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 36 | Conferir estados e entregar a revisão a Sérgio | `favor_escolher("catalogo", "aprovado", True)`; `favor_retornar("catalogo", "preparar")` |
-| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 40 | Guardar apenas o rascunho | `return False` |
-| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 63 | Usar Risco visível na tampa; ver foto | `favor_escolher("catalogo", "risco", "visivel")` |
-| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 65 | Pedir foto mais próxima antes de mudar | `favor_escolher("catalogo", "risco", "detalhe_pendente")` |
-| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 77 | Comparar a abertura antes e depois | `favor_escolher("catalogo", "bancada", "comparacao")` |
-| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 79 | Anotar o que precisou ser alinhado | `favor_escolher("catalogo", "bancada", "anotacao")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 31 | Conferir uma lista curta no começo do expediente | `favor_escolher("catalogo", "manutencao", "lista")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 33 | Atualizar o cartão quando a peça mudar de estado | `favor_escolher("catalogo", "manutencao", "cartao")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 37 | Conferir estados e entregar a revisão a Sérgio | `favor_escolher("catalogo", "aprovado", True)`; `favor_retornar("catalogo", "preparar")` |
+| `favor_historia_catalogo` · `if etapa == "preparar"` · linha 41 | Guardar apenas o rascunho | `return False` |
+| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 65 | Usar Risco visível na tampa; ver foto | `favor_escolher("catalogo", "risco", "visivel")` |
+| `favor_historia_catalogo` · `elif etapa == "retorno"` · linha 67 | Pedir foto mais próxima antes de mudar | `favor_escolher("catalogo", "risco", "detalhe_pendente")` |
+| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 80 | Comparar a abertura antes e depois | `favor_escolher("catalogo", "bancada", "comparacao")` |
+| `favor_historia_catalogo` · `elif etapa == "continuidade"` · linha 82 | Anotar o que precisou ser alinhado | `favor_escolher("catalogo", "bancada", "anotacao")` |
 
 </details>
 
@@ -73,8 +73,8 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 21 | `catalogo` | Abrir pelo que pode ser consultado agora | Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra. |
-| 21 | `vitrine` | Manter peças e histórias com estados ao lado | Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue. |
+| 22 | `catalogo` | Abrir pelo que pode ser consultado agora | Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra. |
+| 22 | `vitrine` | Manter peças e histórias com estados ao lado | Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue. |
 
 </details>
 
@@ -87,16 +87,16 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 5 | `favor_historia_catalogo` | `if etapa == "preparar"` |
-| 16 | `favor_historia_catalogo` | `if not _return` |
-| 22 | `favor_historia_catalogo` | `if _return is False` |
-| 25 | `favor_historia_catalogo` | `if _return == "catalogo"` |
-| 27 | `favor_historia_catalogo` | `else` |
-| 43 | `favor_historia_catalogo` | `elif etapa == "retorno"` |
-| 48 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "formato") == "catalogo"` |
-| 50 | `favor_historia_catalogo` | `else` |
-| 52 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "manutencao") == "lista"` |
-| 54 | `favor_historia_catalogo` | `else` |
-| 73 | `favor_historia_catalogo` | `elif etapa == "continuidade"` |
+| 17 | `favor_historia_catalogo` | `if not _return` |
+| 23 | `favor_historia_catalogo` | `if _return is False` |
+| 26 | `favor_historia_catalogo` | `if _return == "catalogo"` |
+| 28 | `favor_historia_catalogo` | `else` |
+| 44 | `favor_historia_catalogo` | `elif etapa == "retorno"` |
+| 50 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "formato") == "catalogo"` |
+| 52 | `favor_historia_catalogo` | `else` |
+| 54 | `favor_historia_catalogo` | `if favor_historia_valor("catalogo", "manutencao") == "lista"` |
+| 56 | `favor_historia_catalogo` | `else` |
+| 75 | `favor_historia_catalogo` | `elif etapa == "continuidade"` |
 
 </details>
 
@@ -108,7 +108,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 56 | `$ cg_mostrar("favor_catalogo")` |
+| 58 | `$ cg_mostrar("favor_catalogo")` |
 
 </details>
 
@@ -120,11 +120,14 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 15 | `favor_historia_catalogo` | `call favor_historia_convite("catalogo")` |
-| 19 | `favor_historia_catalogo` | `call screen favor_folha(_("Três objetos, três condições"), [(_("Luminária verde"), _("Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.")), (_("Caixa de costura"), _("Disponível para consulta. Fecho reparado e risco visível na tampa.")), (_("Vaso azul"), _("Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque."))], origem=_("Informações confirmadas por Sérgio"), imagem=favor_historia_asset("sergio_cartoes", "artefatos"))` |
-| 21 | `favor_historia_catalogo` | `call screen favor_folha(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))` |
-| 71 | `favor_historia_catalogo` | `call favor_historia_presente("catalogo", "sergio_folha_catalogo", _("Sérgio oferece uma folha dobrada com esta versão e notas de reparo. O papel conserva a data da revisão; não se atualiza sozinho."))` |
-| 72 | `favor_historia_catalogo` | `call favor_historia_acesso("catalogo", _("Ele oferece trinta minutos na bancada de pequenos reparos, com ferramentas do local e acompanhamento dele."))` |
+| 9 | `favor_historia_catalogo` | `call convivencia_trocar_contato("favor_sergio")` |
+| 16 | `favor_historia_catalogo` | `call favor_historia_convite("catalogo")` |
+| 20 | `favor_historia_catalogo` | `call screen favor_folha(_("Três objetos, três condições"), [(_("Luminária verde"), _("Reservada até sexta. Fio trocado por Rosa; cúpula original com marca visível.")), (_("Caixa de costura"), _("Disponível para consulta. Fecho reparado e risco visível na tampa.")), (_("Vaso azul"), _("Exemplo já entregue. A foto mostra um reparo feito; não uma peça em estoque."))], origem=_("Informações confirmadas por Sérgio"), imagem=favor_historia_asset("sergio_cartoes", "artefatos"))` |
+| 22 | `favor_historia_catalogo` | `call screen favor_folha(_("Duas maneiras de abrir a loja"), [(_("Ações reais"), _("Caixa: perguntar sobre a peça. Luminária: perguntar sobre a reserva, sem guardar lugar. Vaso: conhecer o reparo."))], [("catalogo", _("Abrir pelo que pode ser consultado agora"), _("Caixa primeiro. Luminária em Reservados. Vaso no arquivo de reparos, sem convite de compra.")), ("vitrine", _("Manter peças e histórias com estados ao lado"), _("Peças únicas; consultar Sérgio. Disponível para consulta, reservada até sexta, exemplo já entregue."))], origem=_("Página local · sem checkout nem publicação"))` |
+| 48 | `favor_historia_catalogo` | `call convivencia_trocar_contato("favor_sergio")` |
+| 73 | `favor_historia_catalogo` | `call favor_historia_presente("catalogo", "sergio_folha_catalogo", _("Sérgio oferece uma folha dobrada com esta versão e notas de reparo. O papel conserva a data da revisão; não se atualiza sozinho."))` |
+| 74 | `favor_historia_catalogo` | `call favor_historia_acesso("catalogo", _("Ele oferece trinta minutos na bancada de pequenos reparos, com ferramentas do local e acompanhamento dele."))` |
+| 77 | `favor_historia_catalogo` | `call convivencia_trocar_contato("favor_sergio")` |
 
 </details>
 

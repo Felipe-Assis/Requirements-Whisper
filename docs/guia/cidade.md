@@ -43,6 +43,7 @@ Desligar transições troca a apresentação por um cartão breve; não torna a 
 | Cidade aberta | Visitas, fachadas e ligações entre espaços nas condições do mundo | [cidade_aberta.rpy](../../game/logic/cidade_aberta.rpy) |
 | Exploração de objetos | Hotspots escritos em sete contextos, não em todo móvel visível | [interiores_exploracao.rpy](../../game/data/interiores_exploracao.rpy) |
 | Favores | Convites, etapas, objetos e retornos de histórias opcionais | [favores_mundo.rpy](../../game/logic/favores_mundo.rpy) |
+| Convivência | Reencontros públicos opcionais, com presença e assunto próprios | [convivencia.rpy](../../game/logic/convivencia.rpy) |
 | Conteúdo local | Apresentações próprias de lugares e superfícies informativas | [conteudos_localidades.rpy](../../game/scripts/mechanics/conteudos_localidades.rpy) |
 
 Os sete contextos de exploração são ambulatório, sala de vidro da Startup, central corporativa, quarto, sala de estudo do campus, café/copa e mesa de criação na casa de Joice. Bloco, garrafa, caneta, mural e materiais de criação têm ações específicas. Examinar uma ficha pode gerar uma pergunta para a equipe; não testa a solução nem conclui a oficina.

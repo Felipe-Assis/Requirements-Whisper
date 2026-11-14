@@ -17,7 +17,7 @@ Ademar e Nair: idosos, com poucas linhas gráficas grandes de idade. As primeira
 ## Escopo confirmado
 
 - `u2`: Vinícius à direita.
-- `c2`: Rosângela e Ingrid; `c3`: Ingrid.
+- `c2`: Ingrid, com Kauã preservado ao centro-esquerda; `c3`: Ingrid. O prompt executado de `c2` chamou Kauã de Rosângela por engano; a errata em `cgs-tarefas.json` conserva esse histórico e corrige a presença sem alterar a imagem aprovada.
 - `favor_mostra` e `favor_prova`: Helena.
 - `favor_feira` e `favor_feira_noite`: Nair.
 - `favor_varal_chuva` e `favor_varal_chuva_noite`: Dora e Iara.

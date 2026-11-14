@@ -49,6 +49,18 @@ Conquistas e Favores são telas de consulta: abri-las não aceita história, com
 
 Os favores têm outro inventário. [itens-favores.csv](itens-favores.csv) cataloga IDs, nomes, tipos e recursos; os registros de `favores_itens` em [favores.rpy](../../game/logic/favores.rpy) conservam proprietário, entrega, destino e devolução da partida. Um documento pode existir sem PNG próprio; `asset = None` não significa recompensa ausente. Uma luminária emprestada não vira presente por ir ao quarto.
 
+## Celular e convivência
+
+Os 47 personagens nomeados podem ter cadastro no celular, conforme a rota e os encontros vividos. As 24 pessoas da cidade e dos favores oferecem troca explícita de contato durante a conversa; recusar não impede aceitar uma missão. Personagens profissionais de outra campanha não aparecem sem apresentação. Ter o contato e poder conversar agora continuam sendo estados distintos; uma pessoa presente na mesma cena fica indisponível no telefone.
+
+O chat usa **conversas roteirizadas como padrão**, sem servidor. Dentro da janela, o jogador escolhe o assunto, lê a resposta e escolhe uma continuação. Há apresentações próprias, assuntos semanais, conversas pessoais, retomadas de acontecimentos e despedidas. Semana não comprova participação: entrevista, favor ou acordo só podem ser comentados quando o estado registra o fato. Assuntos datados têm janela própria; o histórico permanece separado por contato e salvo na partida.
+
+Concluir um assunto inédito pode conceder o bônus de amizade, limitado a uma vez por contato no momento da cena. Abrir, reabrir ou clicar novamente numa conversa concluída não repete o ganho. Os contatos comuns não entram na equipe usada pelo final. O cliente LLM permanece no código para integração futura, com ativação explícita; a existência de `assistant_id` não dispara uma requisição na campanha padrão.
+
+As conversas de passagem aparecem como ações opcionais no mapa, depois de conhecer a pessoa. Usam roupas alternativas e lugares públicos, respeitam missões e compromissos e não liberam salas reservadas. A conversa breve não cobra energia nem minutos adicionais; a viagem continua com seu custo normal. Depois da conversa, a pessoa permanece em sua atividade no mesmo local durante o bloco.
+
+Fontes: [roteiros do chat](../../game/data/chat_roteiros.rpy), [regras do chat](../../game/logic/chat_roteiro.rpy), [cadastros da cidade](../../game/data/contatos_cidade.rpy), [agenda de reencontros](../../game/data/convivencia.rpy) e [cenas de convivência](../../game/story/intermissoes/convivencia.rpy).
+
 ## Tempo e energia
 
 O relógio é ficcional e avança pelas ações e viagens escritas; não mede o tempo real de leitura. A energia semanal vai de 0 a 10. Com 2–3 pontos, o próximo bloco livre perde 30 minutos; com 0–1, perde 60. Energia baixa pode mudar falas e tempo disponível, sem game over ou aprovação automática de escolhas. `energia_diaria` e `nivel_estresse` permanecem para compatibilidade; a regra ativa é `energia_semana`.
@@ -61,6 +73,7 @@ O relógio é ficcional e avança pelas ações e viagens escritas; não mede o 
 | Descansar | 60 | +2 | — |
 | Ajudar | 90 | −2 | +1 |
 | Mentoria | 90 | −1 | +1 |
+| Conversa de passagem | 0, além do trajeto | 0 | — |
 
 Os ganhos padrão têm teto por pessoa e por bloco; a base registra 1 ponto por pessoa e 2 no total. Histórias e ações específicas possuem custos próprios. As agendas e os trajetos também precisam caber no bloco. [intermissao.rpy](../../game/logic/intermissao.rpy) é a fonte dos custos e registros; [energia.rpy](../../game/logic/energia.rpy), dos descontos. A preferência de pular o tempo livre permite uma campanha mais curta sem exigir atividades opcionais.
 
@@ -106,10 +119,8 @@ Os 15 favores registrados em [favores.rpy](../../game/data/favores.rpy) usam ace
 
 Essas famílias vivem no mesmo `store` e podem participar de save/load. Não são serviços separados. O quadro localiza responsabilidades; a lista completa de variáveis está nas declarações `default` de [logic/](../../game/logic/). Preferências `persistent.*`, como pular tempo livre, ficam fora do save da partida.
 
-## Contatos e chat
+## Compatibilidade do chat
 
-`contato_<id>` significa que a pessoa foi conhecida; `disponivel_<id>` significa que é possível chamá-la agora. Alguém presente fisicamente pode estar indisponível no celular. A grade usa as listas de contatos da rota e os contatos comuns.
+O modo roteirizado descrito acima vale nas três rotas, no desktop e na web. Saves anteriores conservam seus históricos; carregar restaura também o ramo roteirizado em andamento e limpa uma eventual espera antiga pelo servidor.
 
-Startup, Corporativo e Joice têm respostas locais. A Saúde conserva integração HTTP no desktop; web usa modo local. A interface informa o modo e permite escolher resposta local durante a espera. O contexto compartilha apenas fatos explicitamente liberados para aquele contato e acordos de agenda confirmados, sem presumir que reservar foi comparecer. Joice recebe somente os marcos que lhe foram compartilhados.
-
-O histórico é por contato e participa do save. Requisições em curso usam tokens e uma fila transitória; o dreno na thread principal rejeita respostas de contatos ou pedidos antigos. Carregar um save limpa a espera e restaura a conversa. Fontes: [chat_contexto.rpy](../../game/logic/chat_contexto.rpy), [chat_backend.rpy](../../game/python/chat_backend.rpy), [chat_screen.rpy](../../game/scripts/mechanics/chat_screen.rpy). Ter o cliente remoto no código não comprova disponibilidade do serviço externo.
+O cliente HTTP preservado usa tokens e uma fila transitória. Seu dreno na thread principal rejeita respostas de contatos ou pedidos antigos. O contexto só compartilha fatos explicitamente liberados para aquela pessoa e acordos confirmados; reservar não comprova comparecimento. Fontes: [chat_contexto.rpy](../../game/logic/chat_contexto.rpy), [chat_backend.rpy](../../game/python/chat_backend.rpy), [chat_screen.rpy](../../game/scripts/mechanics/chat_screen.rpy). A campanha padrão não depende da disponibilidade desse serviço.

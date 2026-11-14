@@ -1,0 +1,117 @@
+{
+  "sdk": "8.5.3.26051504",
+  "python": "3.12.7",
+  "suites": [
+    {
+      "suite": "chat_roteiro",
+      "tentativa": 5,
+      "codigo": 0,
+      "segundos": 12.81,
+      "log": "motor/chat_roteiro.log",
+      "casos": 10,
+      "assercoes": 75
+    },
+    {
+      "suite": "chat_contextual",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 7.95,
+      "log": "motor/chat_contextual.log",
+      "casos": 7,
+      "assercoes": 43
+    },
+    {
+      "suite": "ajuda_desafios",
+      "tentativa": 3,
+      "codigo": 0,
+      "segundos": 15.2,
+      "log": "motor/ajuda_desafios.log",
+      "casos": 16,
+      "assercoes": 57
+    },
+    {
+      "suite": "convivencia",
+      "tentativa": 3,
+      "codigo": 0,
+      "segundos": 10.95,
+      "log": "motor/convivencia.log",
+      "casos": 7,
+      "assercoes": 33
+    },
+    {
+      "suite": "contatos_completos",
+      "tentativa": 3,
+      "codigo": 0,
+      "segundos": 21.86,
+      "log": "motor/contatos_completos.log",
+      "casos": 9,
+      "assercoes": 54
+    },
+    {
+      "suite": "atividades",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 6.7,
+      "log": "motor/atividades.log",
+      "casos": 5,
+      "assercoes": 26
+    },
+    {
+      "suite": "oficina_saude",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 5.11,
+      "log": "motor/oficina_saude.log",
+      "casos": 8,
+      "assercoes": 32
+    },
+    {
+      "suite": "oficina_trocado",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 6.08,
+      "log": "motor/oficina_trocado.log",
+      "casos": 9,
+      "assercoes": 49
+    },
+    {
+      "suite": "oficina_farol",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 6.03,
+      "log": "motor/oficina_farol.log",
+      "casos": 10,
+      "assercoes": 53
+    },
+    {
+      "suite": "avaliacao_projeto",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 5.59,
+      "log": "motor/avaliacao_projeto.log",
+      "casos": 11,
+      "assercoes": 30
+    },
+    {
+      "suite": "mainquest_documentos",
+      "tentativa": 1,
+      "codigo": 0,
+      "segundos": 17.66,
+      "log": "motor/mainquest_documentos.log",
+      "casos": 14,
+      "assercoes": 42
+    },
+    {
+      "suite": "ponta_a_ponta",
+      "tentativa": 2,
+      "codigo": 0,
+      "segundos": 442.75,
+      "log": "motor/ponta_a_ponta.log",
+      "casos": 8,
+      "assercoes": 58
+    }
+  ],
+  "casos": 114,
+  "assercoes": 552,
+  "escopo": "Somente as suites selecionadas; casos skipped nao foram executados."
+}

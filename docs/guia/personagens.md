@@ -12,11 +12,11 @@ A fonte de cada fala está em [falas-por-fonte.csv](falas-por-fonte.csv), com la
 
 Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 25. **Arquivos com fala:** 1. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
+**Falas estáticas:** 29. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
 **Arte:** `game/images/characters/copa_tomas/a_aberto.png`; `game/images/characters/copa_tomas/a_comparando.png`; `game/images/characters/copa_tomas/a_prancheta.png`; `game/images/characters/copa_tomas/b_banco.png`; `game/images/characters/copa_tomas/b_cartao.png`; `game/images/characters/copa_tomas/b_reserva.png`.
 
-**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy).
+**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_combinar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_conferir`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_remarcar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_retorno`.
 
@@ -24,11 +24,11 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 39. **Arquivos com fala:** 1. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
+**Falas estáticas:** 43. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
 **Arte:** `game/images/characters/copa_danilo/a_escuta.png`; `game/images/characters/copa_danilo/a_papel.png`; `game/images/characters/copa_danilo/a_pendencia.png`; `game/images/characters/copa_danilo/b_copia.png`; `game/images/characters/copa_danilo/b_diferencas.png`; `game/images/characters/copa_danilo/b_escuta.png`.
 
-**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy).
+**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_combinar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_conferir`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_remarcar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_retorno`.
 
@@ -36,11 +36,11 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 37. **Arquivos com fala:** 1. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
+**Falas estáticas:** 41. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
 **Arte:** `game/images/characters/copa_renato/a_anotando.png`; `game/images/characters/copa_renato/a_narrando.png`; `game/images/characters/copa_renato/a_notebook.png`; `game/images/characters/copa_renato/b_celular.png`; `game/images/characters/copa_renato/b_conversa.png`; `game/images/characters/copa_renato/b_seta.png`.
 
-**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy).
+**Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_combinar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_conferir`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_remarcar`; [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy) · `copa_encontro_retorno`.
 
@@ -48,7 +48,7 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 Jovem prodígio dos testes, faz tudo com eficiência.
 
-**Falas estáticas:** 110. **Arquivos com fala:** 19. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 111. **Arquivos com fala:** 19. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/developer_test/confident.png`; `game/images/characters/developer_test/enthusiastic.png`; `game/images/characters/developer_test/portrait.png`; `game/images/characters/developer_test/serious.png`; `game/images/characters/developer_test/thinking.png`; `game/images/evolucao/figurinos/developer_test_retorno.png`; `game/images/evolucao/figurinos/developer_test_retorno_positive.png`; `game/images/evolucao/figurinos/developer_test_retorno_thinking.png`.
 
@@ -84,7 +84,7 @@ Gerente jovem, organizado, querido pela equipe.
 
 Especialista em requisitos, comunicativa, detalhista e proativa.
 
-**Falas estáticas:** 195. **Arquivos com fala:** 22. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 196. **Arquivos com fala:** 22. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/developer_requirements/enthusiastic.png`; `game/images/characters/developer_requirements/neutral.png`; `game/images/characters/developer_requirements/portrait.png`; `game/images/characters/developer_requirements/serious.png`; `game/images/characters/developer_requirements/thinking.png`; `game/images/evolucao/figurinos/emily_campo_neutral.png`; `game/images/evolucao/figurinos/emily_campo_positive.png`; `game/images/evolucao/figurinos/emily_campo_thinking.png`.
 
@@ -142,13 +142,13 @@ Senior, fala devagar e preza segurança dos sistemas.
 
 ### Rafa · `npc_roommate`
 
-NPC
+Companheiro de república. Tem dicas de comida barata e uma planilha para as próprias contas.
 
-**Falas estáticas:** 20. **Arquivos com fala:** 4. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 24. **Arquivos com fala:** 5. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/amigo/base.png`; `game/images/evolucao/figurinos/npc_roommate_base_positive.png`; `game/images/evolucao/figurinos/npc_roommate_base_thinking.png`; `game/images/evolucao/figurinos/npc_roommate_retorno.png`; `game/images/evolucao/figurinos/npc_roommate_retorno_positive.png`; `game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png`.
+**Arte:** `game/images/characters/amigo/base.png`; `game/images/characters/amigo/portrait.png`; `game/images/evolucao/figurinos/npc_roommate_base_positive.png`; `game/images/evolucao/figurinos/npc_roommate_base_thinking.png`; `game/images/evolucao/figurinos/npc_roommate_retorno.png`; `game/images/evolucao/figurinos/npc_roommate_retorno_positive.png`; `game/images/evolucao/figurinos/npc_roommate_retorno_thinking.png`.
 
-**Onde fala:** [story/act1_descoberta/scene_4_retorno_casa.rpy](../../game/story/act1_descoberta/scene_4_retorno_casa.rpy); [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy); [story/rota_corporativo/co_03_casa_sem1.rpy](../../game/story/rota_corporativo/co_03_casa_sem1.rpy); [story/rota_startup/st_03_casa_sem1.rpy](../../game/story/rota_startup/st_03_casa_sem1.rpy).
+**Onde fala:** [story/act1_descoberta/scene_4_retorno_casa.rpy](../../game/story/act1_descoberta/scene_4_retorno_casa.rpy); [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/rota_corporativo/co_03_casa_sem1.rpy](../../game/story/rota_corporativo/co_03_casa_sem1.rpy); [story/rota_startup/st_03_casa_sem1.rpy](../../game/story/rota_startup/st_03_casa_sem1.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/act1_descoberta/scene_4_retorno_casa.rpy](../../game/story/act1_descoberta/scene_4_retorno_casa.rpy) · `scene_4_retorno_casa`; [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy) · `favor_historia_jantar_cena`; [story/rota_corporativo/co_03_casa_sem1.rpy](../../game/story/rota_corporativo/co_03_casa_sem1.rpy) · `co_03_casa_sem1`; [story/rota_startup/st_03_casa_sem1.rpy](../../game/story/rota_startup/st_03_casa_sem1.rpy) · `st_03_casa_sem1`.
 
@@ -156,11 +156,11 @@ NPC
 
 Experiente médica.
 
-**Falas estáticas:** 78. **Arquivos com fala:** 6. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 79. **Arquivos com fala:** 7. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/doutora_1/neutral.png`; `game/images/characters/doutora_1/portrait.png`; `game/images/characters/doutora_1/positive.png`; `game/images/characters/doutora_1/serious.png`; `game/images/characters/doutora_1/thinking.png`; `game/images/evolucao/figurinos/doutora_1_retorno.png`; `game/images/evolucao/figurinos/doutora_1_retorno_positive.png`; `game/images/evolucao/figurinos/doutora_1_retorno_thinking.png`.
 
-**Onde fala:** [story/act2_levantamento/scene_6_entrevista_stakeholders.rpy](../../game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy); [story/act4_arquitetura/scene_14_discussao_arquitetura.rpy](../../game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy); [story/act5_implementacao/scene_21_avaliacao_final.rpy](../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy); [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy); [story/intermissoes/saude/s04.rpy](../../game/story/intermissoes/saude/s04.rpy); [story/intermissoes/saude/s07.rpy](../../game/story/intermissoes/saude/s07.rpy).
+**Onde fala:** [scripts/mechanics/oficina_saude.rpy](../../game/scripts/mechanics/oficina_saude.rpy); [story/act2_levantamento/scene_6_entrevista_stakeholders.rpy](../../game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy); [story/act4_arquitetura/scene_14_discussao_arquitetura.rpy](../../game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy); [story/act5_implementacao/scene_21_avaliacao_final.rpy](../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy); [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy); [story/intermissoes/saude/s04.rpy](../../game/story/intermissoes/saude/s04.rpy); [story/intermissoes/saude/s07.rpy](../../game/story/intermissoes/saude/s07.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/act2_levantamento/scene_6_entrevista_stakeholders.rpy](../../game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy) · `scene_6_entrevista_stakeholders`; [story/act4_arquitetura/scene_14_discussao_arquitetura.rpy](../../game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy) · `scene_14_discussao_arquitetura`; [story/act5_implementacao/scene_21_avaliacao_final.rpy](../../game/story/act5_implementacao/scene_21_avaliacao_final.rpy) · `scene_21_avaliacao_final`; [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy) · `im_saude_s2_conversar_doutora_1`; [story/intermissoes/saude/s04.rpy](../../game/story/intermissoes/saude/s04.rpy) · `im_saude_s4_conversar_doutora_1`; [story/intermissoes/saude/s04.rpy](../../game/story/intermissoes/saude/s04.rpy) · `im_saude_s4_observar_ambulatorio`; [story/intermissoes/saude/s07.rpy](../../game/story/intermissoes/saude/s07.rpy) · `im_saude_s7_conversar_doutora_1`; [story/intermissoes/saude/s07.rpy](../../game/story/intermissoes/saude/s07.rpy) · `im_saude_s7_observar_ambulatorio`.
 
@@ -322,73 +322,73 @@ Coordenador de manutenção de campo. Abre chamado toda semana e quer saber o qu
 
 ### Sônia · `saude_npc_recepcao`
 
-Sônia conhece a rotina da recepção e participa da conversa sobre acesso e recuperação do atendimento.
+Recepcionista do ambulatório. Conhece a rotina entre o balcão e a agenda.
 
-**Falas estáticas:** 9. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 13. **Arquivos com fala:** 4. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/saude_npc_recepcao/neutral.png`; `game/images/characters/saude_npc_recepcao/positive.png`; `game/images/characters/saude_npc_recepcao/retorno_neutral.png`; `game/images/characters/saude_npc_recepcao/retorno_positive.png`; `game/images/characters/saude_npc_recepcao/retorno_thinking.png`; `game/images/characters/saude_npc_recepcao/thinking.png`.
 
-**Onde fala:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy); [story/intermissoes/saude/s05.rpy](../../game/story/intermissoes/saude/s05.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy); [story/intermissoes/saude/s05.rpy](../../game/story/intermissoes/saude/s05.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy) · `im_saude_mentoria_3`; [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy) · `im_saude_s2_observar_ambulatorio`; [story/intermissoes/saude/s05.rpy](../../game/story/intermissoes/saude/s05.rpy) · `im_saude_s5_observar_ambulatorio`.
 
 ### Seu Ivo · `saude_npc_ivo`
 
-Seu Ivo traz a experiência de quem responde às perguntas no ambulatório e volta para conferir o atendimento.
+Encontrado no ambulatório. Gosta de conversar sobre seu time, também fora das consultas.
 
-**Falas estáticas:** 11. **Arquivos com fala:** 2. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 15. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/saude_npc_ivo/neutral.png`; `game/images/characters/saude_npc_ivo/positive.png`; `game/images/characters/saude_npc_ivo/retorno_neutral.png`; `game/images/characters/saude_npc_ivo/retorno_positive.png`; `game/images/characters/saude_npc_ivo/retorno_thinking.png`; `game/images/characters/saude_npc_ivo/thinking.png`.
 
-**Onde fala:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy) · `im_saude_mentoria_2`; [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy) · `im_saude_retorno_ivo`.
 
 ### Dona Célia · `saude_npc_celia`
 
-Dona Célia experimenta o preenchimento e ajuda a equipe a perceber dúvidas e barreiras de uso.
+Encontrada no ambulatório. Curiosa, direta e pouco paciente com letras miúdas.
 
-**Falas estáticas:** 14. **Arquivos com fala:** 2. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 18. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/saude_npc_celia/neutral.png`; `game/images/characters/saude_npc_celia/positive.png`; `game/images/characters/saude_npc_celia/retorno_neutral.png`; `game/images/characters/saude_npc_celia/retorno_positive.png`; `game/images/characters/saude_npc_celia/retorno_thinking.png`; `game/images/characters/saude_npc_celia/thinking.png`.
 
-**Onde fala:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy) · `im_saude_mentoria_5`; [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy) · `im_saude_retorno_celia`.
 
 ### Joana · `st_npc_joana`
 
-Joana usa leitor de tela e ajuda a equipe a observar acessibilidade no app GranaGo.
+Estudante de Letras e participante do Clube das Testers. Lê e escuta no próprio ritmo.
 
-**Falas estáticas:** 16. **Arquivos com fala:** 2. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 20. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/st_npc_joana/neutral.png`; `game/images/characters/st_npc_joana/positive.png`; `game/images/characters/st_npc_joana/retorno_neutral.png`; `game/images/characters/st_npc_joana/retorno_positive.png`; `game/images/characters/st_npc_joana/retorno_thinking.png`; `game/images/characters/st_npc_joana/thinking.png`.
 
-**Onde fala:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_1`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_2`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_3`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_5`; [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy) · `im_startup_s6_conversar_st_estudante`; [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy) · `im_startup_s6_observar_cafe`.
 
 ### Rayane · `st_npc_rayane`
 
-Rayane traz o primeiro uso do app no celular e as condições reais da rotina de estudante.
+Estudante de Educação Física. Pedala, faz entregas e defende a camisa do Clube.
 
-**Falas estáticas:** 26. **Arquivos com fala:** 4. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 30. **Arquivos com fala:** 5. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/st_npc_rayane/neutral.png`; `game/images/characters/st_npc_rayane/positive.png`; `game/images/characters/st_npc_rayane/retorno_neutral.png`; `game/images/characters/st_npc_rayane/retorno_positive.png`; `game/images/characters/st_npc_rayane/retorno_thinking.png`; `game/images/characters/st_npc_rayane/thinking.png`.
 
-**Onde fala:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy); [story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy); [story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_1`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_2`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_4`; [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_5`; [story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy) · `im_startup_s4_observar_bandejao`; [story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy) · `im_startup_s5_observar_bandejao`; [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy) · `im_startup_s6_conversar_st_estudante`; [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy) · `im_startup_s6_observar_cafe`.
 
 ### Ítalo · `st_npc_italo`
 
-Ítalo participa das tarefas do beta e volta com um relato de bug que a equipe pode reproduzir.
+Calouro de Engenharia, primo de Rayane. Ainda está descobrindo a cidade e o campus.
 
-**Falas estáticas:** 13. **Arquivos com fala:** 2. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
+**Falas estáticas:** 17. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
 **Arte:** `game/images/characters/st_npc_italo/neutral.png`; `game/images/characters/st_npc_italo/positive.png`; `game/images/characters/st_npc_italo/retorno_neutral.png`; `game/images/characters/st_npc_italo/retorno_positive.png`; `game/images/characters/st_npc_italo/retorno_thinking.png`; `game/images/characters/st_npc_italo/thinking.png`.
 
-**Onde fala:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy).
+**Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy) · `im_startup_mentoria_4`; [story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy) · `im_startup_retorno_italo`.
 
@@ -396,11 +396,11 @@ Rayane traz o primeiro uso do app no celular e as condições reais da rotina de
 
 Aparece em “Mostra dos três minutos”, “Prova de consulta”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 44. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 48. **Arquivos com fala:** 3. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/helena/neutral.png`; `game/images/characters/helena/positive.png`; `game/images/characters/helena/retorno_neutral.png`; `game/images/characters/helena/retorno_positive.png`; `game/images/characters/helena/retorno_thinking.png`; `game/images/characters/helena/thinking.png`.
 
-**Onde fala:** [story/favores/01_mostra.rpy](../../game/story/favores/01_mostra.rpy); [story/favores/02_prova.rpy](../../game/story/favores/02_prova.rpy).
+**Onde fala:** [story/favores/01_mostra.rpy](../../game/story/favores/01_mostra.rpy); [story/favores/02_prova.rpy](../../game/story/favores/02_prova.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/01_mostra.rpy](../../game/story/favores/01_mostra.rpy) · `favor_historia_mostra`; [story/favores/02_prova.rpy](../../game/story/favores/02_prova.rpy) · `favor_historia_prova`.
 
@@ -408,11 +408,11 @@ Aparece em “Mostra dos três minutos”, “Prova de consulta”. Tem sprite n
 
 Aparece em “Uma vitrine, duas histórias”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 23. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 27. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/nara/neutral.png`; `game/images/characters/nara/positive.png`; `game/images/characters/nara/retorno_neutral.png`; `game/images/characters/nara/retorno_positive.png`; `game/images/characters/nara/retorno_thinking.png`; `game/images/characters/nara/thinking.png`.
 
-**Onde fala:** [story/favores/10_portfolio.rpy](../../game/story/favores/10_portfolio.rpy).
+**Onde fala:** [story/favores/10_portfolio.rpy](../../game/story/favores/10_portfolio.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/10_portfolio.rpy](../../game/story/favores/10_portfolio.rpy) · `favor_historia_portfolio`.
 
@@ -420,11 +420,11 @@ Aparece em “Uma vitrine, duas histórias”. Tem sprite no jogo, mostrado na h
 
 Aparece em “O catálogo que ficou grande demais”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 18. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 22. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/sergio/neutral.png`; `game/images/characters/sergio/positive.png`; `game/images/characters/sergio/retorno_neutral.png`; `game/images/characters/sergio/retorno_positive.png`; `game/images/characters/sergio/retorno_thinking.png`; `game/images/characters/sergio/thinking.png`.
 
-**Onde fala:** [story/favores/11_catalogo.rpy](../../game/story/favores/11_catalogo.rpy).
+**Onde fala:** [story/favores/11_catalogo.rpy](../../game/story/favores/11_catalogo.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/11_catalogo.rpy](../../game/story/favores/11_catalogo.rpy) · `favor_historia_catalogo`.
 
@@ -432,11 +432,11 @@ Aparece em “O catálogo que ficou grande demais”. Tem sprite no jogo, mostra
 
 Aparece em “Tem lugar para mim nessa aula?”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 15. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 25. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/malu/neutral.png`; `game/images/characters/malu/positive.png`; `game/images/characters/malu/retorno_neutral.png`; `game/images/characters/malu/retorno_positive.png`; `game/images/characters/malu/retorno_thinking.png`; `game/images/characters/malu/thinking.png`.
 
-**Onde fala:** [story/favores/12_academia.rpy](../../game/story/favores/12_academia.rpy).
+**Onde fala:** [story/favores/12_academia.rpy](../../game/story/favores/12_academia.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/12_academia.rpy](../../game/story/favores/12_academia.rpy) · `favor_historia_academia`.
 
@@ -444,11 +444,11 @@ Aparece em “Tem lugar para mim nessa aula?”. Tem sprite no jogo, mostrado na
 
 Aparece em “Sábado não tem gente infinita”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 18. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 30. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/aline/neutral.png`; `game/images/characters/aline/positive.png`; `game/images/characters/aline/retorno_neutral.png`; `game/images/characters/aline/retorno_positive.png`; `game/images/characters/aline/retorno_thinking.png`; `game/images/characters/aline/thinking.png`.
 
-**Onde fala:** [story/favores/13_voluntariado.rpy](../../game/story/favores/13_voluntariado.rpy).
+**Onde fala:** [story/favores/13_voluntariado.rpy](../../game/story/favores/13_voluntariado.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/13_voluntariado.rpy](../../game/story/favores/13_voluntariado.rpy) · `favor_historia_voluntariado`.
 
@@ -456,59 +456,59 @@ Aparece em “Sábado não tem gente infinita”. Tem sprite no jogo, mostrado n
 
 Aparece em “Conhecer antes de levar”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 20. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 25. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/bento/neutral.png`; `game/images/characters/bento/positive.png`; `game/images/characters/bento/retorno_neutral.png`; `game/images/characters/bento/retorno_positive.png`; `game/images/characters/bento/retorno_thinking.png`; `game/images/characters/bento/thinking.png`.
 
-**Onde fala:** [story/favores/14_animais.rpy](../../game/story/favores/14_animais.rpy).
+**Onde fala:** [story/favores/14_animais.rpy](../../game/story/favores/14_animais.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/14_animais.rpy](../../game/story/favores/14_animais.rpy) · `favor_historia_animais_cena`.
 
 ### Nina · `favor_nina`
 
-Aparece em “Bonita quando se move”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “Bonita quando se move”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 8. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 22. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_nina/alternativo_explicando.png`; `game/images/characters/favor_nina/alternativo_neutral.png`; `game/images/characters/favor_nina/alternativo_reacao.png`; `game/images/characters/favor_nina/explicando.png`; `game/images/characters/favor_nina/neutral.png`; `game/images/characters/favor_nina/portrait.png`; `game/images/characters/favor_nina/reacao.png`.
 
-**Onde fala:** [story/favores/03_concurso_joice.rpy](../../game/story/favores/03_concurso_joice.rpy).
+**Onde fala:** [story/favores/03_concurso_joice.rpy](../../game/story/favores/03_concurso_joice.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/03_concurso_joice.rpy](../../game/story/favores/03_concurso_joice.rpy) · `favor_historia_concurso_joice_cena`.
 
 ### Dona Nair · `favor_nair`
 
-Aparece em “Feira das coisas que ainda servem”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “Feira das coisas que ainda servem”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 20. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 24. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_nair/alternativo_explicando.png`; `game/images/characters/favor_nair/alternativo_neutral.png`; `game/images/characters/favor_nair/alternativo_reacao.png`; `game/images/characters/favor_nair/explicando.png`; `game/images/characters/favor_nair/neutral.png`; `game/images/characters/favor_nair/portrait.png`; `game/images/characters/favor_nair/reacao.png`.
 
-**Onde fala:** [story/favores/04_feira.rpy](../../game/story/favores/04_feira.rpy).
+**Onde fala:** [story/favores/04_feira.rpy](../../game/story/favores/04_feira.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/04_feira.rpy](../../game/story/favores/04_feira.rpy) · `favor_historia_feira_cena`.
 
 ### Lia · `favor_lia`
 
-Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “Jantar para sete, panelas para três”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 16. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 20. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_lia/alternativo_explicando.png`; `game/images/characters/favor_lia/alternativo_neutral.png`; `game/images/characters/favor_lia/alternativo_reacao.png`; `game/images/characters/favor_lia/explicando.png`; `game/images/characters/favor_lia/neutral.png`; `game/images/characters/favor_lia/portrait.png`; `game/images/characters/favor_lia/reacao.png`.
 
-**Onde fala:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy).
+**Onde fala:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy) · `favor_historia_jantar_cena`.
 
 ### Guto · `favor_guto`
 
-Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “Jantar para sete, panelas para três”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 12. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 24. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_guto/alternativo_explicando.png`; `game/images/characters/favor_guto/alternativo_neutral.png`; `game/images/characters/favor_guto/alternativo_reacao.png`; `game/images/characters/favor_guto/explicando.png`; `game/images/characters/favor_guto/neutral.png`; `game/images/characters/favor_guto/portrait.png`; `game/images/characters/favor_guto/reacao.png`.
 
-**Onde fala:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy).
+**Onde fala:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/05_jantar.rpy](../../game/story/favores/05_jantar.rpy) · `favor_historia_jantar_cena`.
 
@@ -516,47 +516,47 @@ Aparece em “Jantar para sete, panelas para três”. Corpo mostrado nos encont
 
 Aparece em “O filme que termina antes da hora”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 14. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 18. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/favores/personagens/celina_portrait.png`; `game/images/favores/personagens/celina_preparo_acolher.png`; `game/images/favores/personagens/celina_preparo_conferir.png`; `game/images/favores/personagens/celina_preparo_explicar.png`; `game/images/favores/personagens/celina_sessao_acolher.png`; `game/images/favores/personagens/celina_sessao_conferir.png`; `game/images/favores/personagens/celina_sessao_explicar.png`.
 
-**Onde fala:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy).
+**Onde fala:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy) · `favor_historia_cineclube_cena`.
 
 ### Seu Ademar · `favor_ademar`
 
-Aparece em “O filme que termina antes da hora”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “O filme que termina antes da hora”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 10. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 15. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_ademar/alternativo_explicando.png`; `game/images/characters/favor_ademar/alternativo_neutral.png`; `game/images/characters/favor_ademar/alternativo_reacao.png`; `game/images/characters/favor_ademar/explicando.png`; `game/images/characters/favor_ademar/neutral.png`; `game/images/characters/favor_ademar/portrait.png`; `game/images/characters/favor_ademar/reacao.png`.
 
-**Onde fala:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy).
+**Onde fala:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/06_cineclube.rpy](../../game/story/favores/06_cineclube.rpy) · `favor_historia_cineclube_cena`.
 
 ### Dora · `favor_dora`
 
-Aparece em “O varal depois da chuva”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “O varal depois da chuva”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 11. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 15. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_dora/alternativo_explicando.png`; `game/images/characters/favor_dora/alternativo_neutral.png`; `game/images/characters/favor_dora/alternativo_reacao.png`; `game/images/characters/favor_dora/explicando.png`; `game/images/characters/favor_dora/neutral.png`; `game/images/characters/favor_dora/portrait.png`; `game/images/characters/favor_dora/reacao.png`.
 
-**Onde fala:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy).
+**Onde fala:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy) · `favor_historia_varal_chuva_cena`.
 
 ### Iara · `favor_iara`
 
-Aparece em “O varal depois da chuva”. Corpo mostrado nos encontros presenciais; retrato na moldura quando não há corpo local, suprimido durante CG.
+Aparece em “O varal depois da chuva”. Tem sprite no jogo, mostrado na história do favor e no balão do mapa.
 
-**Falas estáticas:** 16. **Arquivos com fala:** 1. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
+**Falas estáticas:** 20. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
 **Arte:** `game/images/characters/favor_iara/alternativo_explicando.png`; `game/images/characters/favor_iara/alternativo_neutral.png`; `game/images/characters/favor_iara/alternativo_reacao.png`; `game/images/characters/favor_iara/explicando.png`; `game/images/characters/favor_iara/neutral.png`; `game/images/characters/favor_iara/portrait.png`; `game/images/characters/favor_iara/reacao.png`.
 
-**Onde fala:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy).
+**Onde fala:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
 **Onde tem aparição visual declarada, inclusive silenciosa:** [story/favores/07_varal.rpy](../../game/story/favores/07_varal.rpy) · `favor_historia_varal_chuva_cena`.
 
@@ -636,7 +636,7 @@ Um nome como Paciente ou Visitante pode representar pessoas diferentes em cenas 
 | anonimo:Pessoa no fundo | nome_literal | 1 | 1 |
 | anonimo:Supervisor da noite | nome_literal | 6 | 1 |
 | anonimo:Visitante | nome_literal | 6 | 3 |
-| narracao | narracao | 2189 | 120 |
+| narracao | narracao | 2205 | 122 |
 | pergunta_menu | interface | 196 | 51 |
 
 O protagonista também se manifesta por opções escolhidas e inputs; isso não é contado como um `Character` falante. Falas anônimas em um único literal podem ser narração ou pensamento em segunda pessoa. O parser conserva essa ambiguidade. Um identificador como `nome_colega`, se existir como falante sob um label, entra como dinâmico e não é atribuído automaticamente a Rafa.

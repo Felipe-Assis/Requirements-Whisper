@@ -248,9 +248,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 45 | `show st_mentora portrait at retrato_remoto` |
 | 59 | `scene bg cozinha_noite` |
 | 63 | `show npc_roommate retorno at right_zoom` |
-| 67 | `show npc_roommate retorno_thinking` |
-| 69 | `show npc_roommate retorno_positive` |
-| 78 | `scene black` |
+| 68 | `show npc_roommate retorno_thinking` |
+| 70 | `show npc_roommate retorno_positive` |
+| 79 | `scene black` |
 
 </details>
 
@@ -263,6 +263,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 57 | `st_03_casa_sem1` | `call screen contacts_screen` |
+| 67 | `st_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
 
 </details>
 
@@ -1284,6 +1285,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_16_codificacao` · linha 178 | "Valeu, ajustei o nome." | `add_friendship_point("st_mobile", 1)` |
 | `st_16_codificacao` · linha 183 | Explico por que escolhi o nome e pergunto o que ele acha. | `add_friendship_point("st_mobile", 1)` |
 | `st_16_codificacao` · linha 189 | Ajusto sem responder. | Resposta: st_mobile "Tudo certo, mas um \"ok\" ajuda a fechar a conversa." |
+| `st_16_codificacao` · `visível se pista_tem("st_p_leitor")` · linha 193 | "Ajustei. E lembrei do clube: no leitor de tela, a lixeira dizia só 'botão'." | `pista_usar("st_p_leitor")`; `add_friendship_point("st_mobile", 1)` |
 
 </details>
 
@@ -1410,6 +1412,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_17_testes_seguranca` · linha 206 | Peço à Lorena para reproduzirmos juntos. | `add_friendship_point("st_qualidade", 1)` |
 | `st_17_testes_seguranca` · linha 215 | Peço ao Otávio para olhar os logs da sincronização comigo. | `add_friendship_point("st_techlead", 1)` |
 | `st_17_testes_seguranca` · linha 225 | Tento resolver por conta própria até tarde. | `energia_gastar(2, _("ficou até tarde sozinho"))`; `im_hora_extra_somar(60)` |
+| `st_17_testes_seguranca` · `visível se rast_lacuna_achada("st_rast_exclusao")` · linha 240 | Rodar o teste que você pediu na semana passada | `add_friendship_point("st_qualidade", 0.5)` |
+| `st_17_testes_seguranca` · `visível se pista_tem("st_p_logs")` · linha 247 | Peço os logs ao Otávio e conferimos também o relatório de falhas que mandava o e-mail | `pista_usar("st_p_logs")`; `add_friendship_point("st_techlead", 1)` |
 
 </details>
 
@@ -1522,6 +1526,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_18_lancamento` · linha 180 | Confiro o painel de métricas com o Otávio. | `add_friendship_point("st_techlead", 1)` |
 | `st_18_lancamento` · linha 187 | Testo o celular da demo com o Davi. | `add_friendship_point("st_mobile", 1)` |
 | `st_18_lancamento` · linha 194 | Reviso com a Lorena se os slides têm contraste e legenda. | `add_friendship_point("st_qualidade", 1)` |
+| `st_18_lancamento` · `visível se pista_tem("st_p_retencao")` · linha 201 | Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré | `pista_usar("st_p_retencao")`; `add_friendship_point("st_mentora", 1)`; `add_friendship_point("st_ceo", 0.5)` |
 
 </details>
 
@@ -1654,8 +1659,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_startup_mentoria_2` · linha 93 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
-| `im_startup_mentoria_2` · linha 97 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
+| `im_startup_mentoria_2` · linha 95 | "O que você acha?" | Resposta: st_npc_rayane "Acho que é arrastando. Tô arrastando... não vai." |
+| `im_startup_mentoria_2` · linha 99 | Apontar o lugar certo na tela | Resposta: st_npc_rayane "Ah, tá. Pronto." |
 
 </details>
 
@@ -1670,25 +1675,25 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 15 | `im_startup_mentoria_1` | `if im_op["poi"] == "terraco"` |
 | 17 | `im_startup_mentoria_1` | `else` |
 | 59 | `im_startup_mentoria_1` | `if energia_cansaco()` |
-| 73 | `im_startup_mentoria_2` | `if im_op["poi"] == "terraco"` |
-| 75 | `im_startup_mentoria_2` | `else` |
-| 84 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
-| 86 | `im_startup_mentoria_2` | `else` |
-| 111 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
-| 113 | `im_startup_mentoria_2` | `else` |
-| 132 | `im_startup_mentoria_3` | `if im_op["poi"] == "terraco"` |
-| 134 | `im_startup_mentoria_3` | `else` |
-| 147 | `im_startup_mentoria_3` | `if im_semana_atual <= 5` |
-| 155 | `im_startup_mentoria_3` | `if im_semana_atual <= 4` |
-| 157 | `im_startup_mentoria_3` | `else` |
-| 159 | `im_startup_mentoria_3` | `else` |
-| 175 | `im_startup_mentoria_3` | `if energia_cansaco()` |
-| 186 | `im_startup_mentoria_4` | `if im_op["poi"] == "terraco"` |
-| 188 | `im_startup_mentoria_4` | `else` |
-| 217 | `im_startup_mentoria_4` | `if im_semana_atual >= 8` |
-| 221 | `im_startup_mentoria_4` | `else` |
-| 248 | `im_startup_mentoria_5` | `if im_op["poi"] == "terraco"` |
-| 250 | `im_startup_mentoria_5` | `else` |
+| 75 | `im_startup_mentoria_2` | `if im_op["poi"] == "terraco"` |
+| 77 | `im_startup_mentoria_2` | `else` |
+| 86 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 88 | `im_startup_mentoria_2` | `else` |
+| 113 | `im_startup_mentoria_2` | `if im_semana_atual <= 5` |
+| 115 | `im_startup_mentoria_2` | `else` |
+| 136 | `im_startup_mentoria_3` | `if im_op["poi"] == "terraco"` |
+| 138 | `im_startup_mentoria_3` | `else` |
+| 151 | `im_startup_mentoria_3` | `if im_semana_atual <= 5` |
+| 159 | `im_startup_mentoria_3` | `if im_semana_atual <= 4` |
+| 161 | `im_startup_mentoria_3` | `else` |
+| 163 | `im_startup_mentoria_3` | `else` |
+| 179 | `im_startup_mentoria_3` | `if energia_cansaco()` |
+| 191 | `im_startup_mentoria_4` | `if im_op["poi"] == "terraco"` |
+| 193 | `im_startup_mentoria_4` | `else` |
+| 222 | `im_startup_mentoria_4` | `if im_semana_atual >= 8` |
+| 226 | `im_startup_mentoria_4` | `else` |
+| 255 | `im_startup_mentoria_5` | `if im_op["poi"] == "terraco"` |
+| 257 | `im_startup_mentoria_5` | `else` |
 
 </details>
 
@@ -1713,59 +1718,79 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 53 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
 | 56 | `show st_qualidade neutral` |
 | 57 | `show st_estudante neutral` |
-| 77 | `show st_qualidade neutral at left_zoom` |
-| 90 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
-| 94 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 98 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
-| 100 | `show st_qualidade serious` |
-| 103 | `show st_qualidade neutral` |
-| 107 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
-| 109 | `show st_qualidade thinking` |
-| 115 | `show st_qualidade neutral` |
-| 119 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
-| 136 | `show st_qualidade neutral at left_zoom` |
-| 139 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
-| 142 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
-| 145 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 150 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 152 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 154 | `show st_qualidade thinking` |
-| 162 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
-| 164 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 166 | `show st_qualidade thinking` |
-| 171 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
-| 173 | `show st_qualidade neutral` |
-| 190 | `show st_qualidade neutral at left_zoom` |
-| 191 | `show st_estudante neutral at right_zoom` |
-| 194 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 198 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
-| 202 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo` |
-| 205 | `show expression npc_sprite("st_npc_italo", "thinking") as st_npc_italo` |
-| 208 | `show st_qualidade thinking` |
-| 213 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 216 | `show st_estudante thinking` |
-| 219 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 223 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 226 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
-| 228 | `show st_qualidade neutral` |
-| 231 | `show st_estudante neutral` |
-| 232 | `show expression npc_sprite("st_npc_italo", "positive") as st_npc_italo` |
-| 235 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
-| 252 | `show st_qualidade neutral at left_zoom` |
-| 253 | `show st_estudante neutral at right_zoom` |
-| 256 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 259 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 261 | `show st_qualidade thinking` |
+| 79 | `show st_qualidade neutral at left_zoom` |
+| 92 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
+| 96 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 100 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane` |
+| 102 | `show st_qualidade serious` |
+| 105 | `show st_qualidade neutral` |
+| 109 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at center_zoom` |
+| 111 | `show st_qualidade thinking` |
+| 117 | `show st_qualidade neutral` |
+| 121 | `show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at center_zoom` |
+| 140 | `show st_qualidade neutral at left_zoom` |
+| 143 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at center_zoom` |
+| 146 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana` |
+| 149 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 154 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 156 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 158 | `show st_qualidade thinking` |
+| 166 | `show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana` |
+| 168 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 170 | `show st_qualidade thinking` |
+| 175 | `show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana` |
+| 177 | `show st_qualidade neutral` |
+| 195 | `show st_qualidade neutral at left_zoom` |
+| 196 | `show st_estudante neutral at right_zoom` |
+| 199 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 203 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
+| 207 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo` |
+| 210 | `show expression npc_sprite("st_npc_italo", "thinking") as st_npc_italo` |
+| 213 | `show st_qualidade thinking` |
+| 218 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 221 | `show st_estudante thinking` |
+| 224 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 228 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 231 | `show expression npc_sprite("st_npc_italo", "neutral") as st_npc_italo at center_zoom` |
+| 233 | `show st_qualidade neutral` |
+| 236 | `show st_estudante neutral` |
+| 237 | `show expression npc_sprite("st_npc_italo", "positive") as st_npc_italo` |
+| 240 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 259 | `show st_qualidade neutral at left_zoom` |
+| 260 | `show st_estudante neutral at right_zoom` |
+| 263 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
 | 266 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
-| 269 | `show st_qualidade neutral` |
-| 274 | `show st_mobile portrait at retrato_remoto` |
-| 279 | `show st_estudante neutral at right_zoom` |
-| 281 | `show st_qualidade neutral` |
-| 283 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
-| 287 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at center_zoom` |
-| 291 | `show st_estudante thinking` |
-| 294 | `show st_estudante neutral` |
-| 297 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+| 268 | `show st_qualidade thinking` |
+| 273 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane` |
+| 276 | `show st_qualidade neutral` |
+| 281 | `show st_mobile portrait at retrato_remoto` |
+| 286 | `show st_estudante neutral at right_zoom` |
+| 288 | `show st_qualidade neutral` |
+| 290 | `show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at center_zoom` |
+| 294 | `show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at center_zoom` |
+| 298 | `show st_estudante thinking` |
+| 301 | `show st_estudante neutral` |
+| 304 | `show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at center_zoom` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 67 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 68 | `im_startup_mentoria_1` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 128 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 129 | `im_startup_mentoria_2` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 184 | `im_startup_mentoria_3` | `call convivencia_trocar_contato("st_npc_joana")` |
+| 247 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 248 | `im_startup_mentoria_4` | `call convivencia_trocar_contato("st_npc_italo")` |
+| 312 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_rayane")` |
+| 313 | `im_startup_mentoria_5` | `call convivencia_trocar_contato("st_npc_joana")` |
 
 </details>
 
@@ -1815,6 +1840,18 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 18 | `show st_npc_italo retorno_neutral` |
 | 20 | `show st_npc_italo retorno_neutral` |
 | 26 | `show st_npc_italo retorno_positive` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 31 | `im_startup_retorno_italo` | `call convivencia_trocar_contato("st_npc_italo")` |
 
 </details>
 

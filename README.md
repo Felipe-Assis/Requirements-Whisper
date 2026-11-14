@@ -43,9 +43,9 @@ Testado com Ren'Py 8.5.3. Nesta máquina, abra **Jogar.cmd** na
 2. Abra o **Ren'Py Launcher** e adicione a pasta do projeto (a raiz que contém `game/`).
 3. Clique em **Launch Project**.
 
-O chat tem respostas locais contextuais. A integração remota dos colegas da Saúde permanece
-disponível no cliente, mas seu deployment não foi validado externamente nesta edição.
-Joice, Startup e Corporativo usam respostas roteirizadas, sem rede.
+O celular oferece conversas roteirizadas com assuntos e escolhas nas três rotas, sem depender
+de rede. O cliente remoto permanece para integração futura, com ativação explícita.
+O [guia de convivência](docs/roteiros/convivencia.md) apresenta os reencontros e as trocas de contato.
 
 ## Desenvolvimento
 

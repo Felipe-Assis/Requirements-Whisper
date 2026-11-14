@@ -13,9 +13,9 @@ As contagens não incluem todo texto de telas, tabelas de dados ou funções aux
 <!-- guide:campaign:start -->
 | Conjunto | Arquivos | Falas estáticas | Alternativas estáticas |
 | --- | --- | --- | --- |
-| Saúde · campanha própria | 21 | 858 | 167 |
-| Startup · campanha própria | 18 | 995 | 175 |
-| Corporativo · campanha própria | 18 | 924 | 156 |
+| Saúde · campanha própria | 21 | 858 | 140 |
+| Startup · campanha própria | 18 | 995 | 107 |
+| Corporativo · campanha própria | 18 | 924 | 112 |
 | Saúde · intermissões próprias | 11 | 815 | 84 |
 | Startup · intermissões próprias | 10 | 928 | 17 |
 | Corporativo · intermissões próprias | 9 | 939 | 5 |
@@ -42,7 +42,7 @@ As três rotas possuem oito registros centrais. As conquistas centrais diferem: 
 | --- | --- | --- | --- | --- | --- |
 | A tabela também joga | 4 | 105 | 124 | 17 | retorno |
 | Mostra dos três minutos | 4 | 125 | 36 | 8 | evento |
-| Prova de consulta | 4 | 135 | 23 | 5 | retorno |
+| Prova de consulta | 4 | 135 | 27 | 5 | retorno |
 | Bonita quando se move | 5 | 165 | 40 | 2 | retorno |
 | Feira das coisas que ainda servem | 2 | 75 | 25 | 10 | preparar |
 | Jantar para sete, panelas para três | 3 | 90 | 49 | 6 | preparar |

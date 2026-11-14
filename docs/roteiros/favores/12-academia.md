@@ -55,10 +55,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_academia` · `if etapa == "preparar"` · linha 31 | Destacar o caminho até a recepção | `favor_escolher("academia", "orientacao", "caminho")` |
-| `favor_historia_academia` · `if etapa == "preparar"` · linha 33 | Destacar o que perguntar antes de vir | `favor_escolher("academia", "orientacao", "perguntas")` |
-| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 64 | Observar como organizam o espaço | `favor_escolher("academia", "visita", "observar")` |
-| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 67 | Participar da conversa de apresentação | `favor_escolher("academia", "visita", "conversa")` |
+| `favor_historia_academia` · `if etapa == "preparar"` · linha 32 | Destacar o caminho até a recepção | `favor_escolher("academia", "orientacao", "caminho")` |
+| `favor_historia_academia` · `if etapa == "preparar"` · linha 34 | Destacar o que perguntar antes de vir | `favor_escolher("academia", "orientacao", "perguntas")` |
+| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 67 | Observar como organizam o espaço | `favor_escolher("academia", "visita", "observar")` |
+| `favor_historia_academia` · `elif etapa == "continuidade"` · linha 70 | Participar da conversa de apresentação | `favor_escolher("academia", "visita", "conversa")` |
 
 </details>
 
@@ -69,9 +69,9 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 22 | `horarios` | Mostrar horários e contato | Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas. |
-| 22 | `pedido` | Permitir pedido com confirmação posterior | Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários. |
-| 35 | `conferido` | Conferir a página com o quadro | Os dois mostram a mesma condição. Antônio aprova a revisão. |
+| 23 | `horarios` | Mostrar horários e contato | Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas. |
+| 23 | `pedido` | Permitir pedido com confirmação posterior | Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários. |
+| 36 | `conferido` | Conferir a página com o quadro | Os dois mostram a mesma condição. Antônio aprova a revisão. |
 
 </details>
 
@@ -84,17 +84,17 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 5 | `favor_historia_academia` | `if etapa == "preparar"` |
-| 13 | `favor_historia_academia` | `if not _return` |
-| 23 | `favor_historia_academia` | `if _return is False` |
-| 26 | `favor_historia_academia` | `if _return == "pedido"` |
-| 28 | `favor_historia_academia` | `else` |
-| 36 | `favor_historia_academia` | `if _return is False` |
-| 43 | `favor_historia_academia` | `elif etapa == "retorno"` |
-| 48 | `favor_historia_academia` | `if favor_historia_valor("academia", "formato") == "pedido"` |
-| 50 | `favor_historia_academia` | `else` |
-| 52 | `favor_historia_academia` | `if favor_historia_valor("academia", "orientacao") == "caminho"` |
-| 54 | `favor_historia_academia` | `else` |
-| 61 | `favor_historia_academia` | `elif etapa == "continuidade"` |
+| 14 | `favor_historia_academia` | `if not _return` |
+| 24 | `favor_historia_academia` | `if _return is False` |
+| 27 | `favor_historia_academia` | `if _return == "pedido"` |
+| 29 | `favor_historia_academia` | `else` |
+| 37 | `favor_historia_academia` | `if _return is False` |
+| 44 | `favor_historia_academia` | `elif etapa == "retorno"` |
+| 50 | `favor_historia_academia` | `if favor_historia_valor("academia", "formato") == "pedido"` |
+| 52 | `favor_historia_academia` | `else` |
+| 54 | `favor_historia_academia` | `if favor_historia_valor("academia", "orientacao") == "caminho"` |
+| 56 | `favor_historia_academia` | `else` |
+| 63 | `favor_historia_academia` | `elif etapa == "continuidade"` |
 
 </details>
 
@@ -106,7 +106,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 18 | `$ cg_mostrar("favor_academia")` |
+| 19 | `$ cg_mostrar("favor_academia")` |
 
 </details>
 
@@ -118,12 +118,15 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 12 | `favor_historia_academia` | `call favor_historia_convite("academia")` |
-| 16 | `favor_historia_academia` | `call screen favor_folha(_("Entrar sem adivinhar"), [(_("Quadro"), _("Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.")), (_("Caminho observado"), _("Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.")), (_("Cartão de resposta"), _("Recebido significa lido. Confirmado significa que Antônio combinou a visita. Uma palavra não substitui a outra."))], origem=_("Passo Livre · recepção"), imagem=favor_historia_asset("academia_folha_mural", "artefatos"))` |
-| 22 | `favor_historia_academia` | `call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))` |
-| 35 | `favor_historia_academia` | `call screen favor_folha(_("Conferência de chegada"), [(_("Quadro e página"), _("Recebe novas pessoas mediante confirmação.")), (_("Leitura ampliada"), _("Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.")), (_("Estado da demonstração"), _("Pedido registrado não vira vaga. Nenhum participante real foi inscrito."))], [("conferido", _("Conferir a página com o quadro"), _("Os dois mostram a mesma condição. Antônio aprova a revisão."))], origem=_("Demonstração sem inscrição real"))` |
-| 42 | `favor_historia_academia` | `call favor_historia_presente("academia", "academia_cartao", _("Antônio oferece o cartão do grupo, ainda sem carimbo. Possuir o papel não confirma vaga nem presença."))` |
-| 59 | `favor_historia_academia` | `call favor_historia_acesso("academia", _("Antônio oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício."))` |
+| 9 | `favor_historia_academia` | `call convivencia_trocar_contato("favor_malu")` |
+| 13 | `favor_historia_academia` | `call favor_historia_convite("academia")` |
+| 17 | `favor_historia_academia` | `call screen favor_folha(_("Entrar sem adivinhar"), [(_("Quadro"), _("Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.")), (_("Caminho observado"), _("Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.")), (_("Cartão de resposta"), _("Recebido significa lido. Confirmado significa que Antônio combinou a visita. Uma palavra não substitui a outra."))], origem=_("Passo Livre · recepção"), imagem=favor_historia_asset("academia_folha_mural", "artefatos"))` |
+| 23 | `favor_historia_academia` | `call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))` |
+| 36 | `favor_historia_academia` | `call screen favor_folha(_("Conferência de chegada"), [(_("Quadro e página"), _("Recebe novas pessoas mediante confirmação.")), (_("Leitura ampliada"), _("Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.")), (_("Estado da demonstração"), _("Pedido registrado não vira vaga. Nenhum participante real foi inscrito."))], [("conferido", _("Conferir a página com o quadro"), _("Os dois mostram a mesma condição. Antônio aprova a revisão."))], origem=_("Demonstração sem inscrição real"))` |
+| 43 | `favor_historia_academia` | `call favor_historia_presente("academia", "academia_cartao", _("Antônio oferece o cartão do grupo, ainda sem carimbo. Possuir o papel não confirma vaga nem presença."))` |
+| 48 | `favor_historia_academia` | `call convivencia_trocar_contato("favor_malu")` |
+| 61 | `favor_historia_academia` | `call favor_historia_acesso("academia", _("Antônio oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício."))` |
+| 65 | `favor_historia_academia` | `call convivencia_trocar_contato("favor_malu")` |
 
 </details>
 

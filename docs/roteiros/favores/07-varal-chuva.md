@@ -55,10 +55,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 81 | Manter a lembrança da segunda etapa pendente | `favor_escolher("varal_chuva", "etapa_posterior", "pendente")` |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 83 | Encerrar meu lembrete, sem marcar a etapa como realizada | `favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")` |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 96 | Guardar a impressão para minha parede | `favor_escolher("varal_chuva", "destino_impressao", "quarto")` |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 98 | Continuar protegendo na mochila | `favor_escolher("varal_chuva", "destino_impressao", "mochila")` |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 85 | Manter a lembrança da segunda etapa pendente | `favor_escolher("varal_chuva", "etapa_posterior", "pendente")` |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 87 | Encerrar meu lembrete, sem marcar a etapa como realizada | `favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")` |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 101 | Guardar a impressão para minha parede | `favor_escolher("varal_chuva", "destino_impressao", "quarto")` |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 103 | Continuar protegendo na mochila | `favor_escolher("varal_chuva", "destino_impressao", "mochila")` |
 
 </details>
 
@@ -69,9 +69,9 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 40 | `rodizio` | Rodízio anunciado, com as três janelas juntas depois | Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar. |
-| 40 | `historia` | Foto da tarde e história contada por Iara | Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar. |
-| 40 | `segunda_etapa` | Guardar o conjunto para uma etapa a confirmar | Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente. |
+| 42 | `rodizio` | Rodízio anunciado, com as três janelas juntas depois | Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar. |
+| 42 | `historia` | Foto da tarde e história contada por Iara | Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar. |
+| 42 | `segunda_etapa` | Guardar o conjunto para uma etapa a confirmar | Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente. |
 
 </details>
 
@@ -84,18 +84,18 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 12 | `favor_historia_varal_chuva_cena` | `if etapa == "preparar"` |
-| 21 | `favor_historia_varal_chuva_cena` | `if not _return` |
-| 41 | `favor_historia_varal_chuva_cena` | `if _return is False` |
-| 47 | `favor_historia_varal_chuva_cena` | `if _return == "rodizio"` |
-| 50 | `favor_historia_varal_chuva_cena` | `elif _return == "historia"` |
-| 54 | `favor_historia_varal_chuva_cena` | `else` |
-| 61 | `favor_historia_varal_chuva_cena` | `elif etapa == "retorno"` |
-| 68 | `favor_historia_varal_chuva_cena` | `if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` |
-| 73 | `favor_historia_varal_chuva_cena` | `elif favor_historia_valor("varal_chuva", "composicao") == "historia"` |
-| 77 | `favor_historia_varal_chuva_cena` | `else` |
-| 91 | `favor_historia_varal_chuva_cena` | `elif etapa == "continuidade"` |
-| 93 | `favor_historia_varal_chuva_cena` | `if favor_historia_valor("varal_chuva", "presente_varal_impressao")` |
-| 100 | `favor_historia_varal_chuva_cena` | `else` |
+| 23 | `favor_historia_varal_chuva_cena` | `if not _return` |
+| 43 | `favor_historia_varal_chuva_cena` | `if _return is False` |
+| 49 | `favor_historia_varal_chuva_cena` | `if _return == "rodizio"` |
+| 52 | `favor_historia_varal_chuva_cena` | `elif _return == "historia"` |
+| 56 | `favor_historia_varal_chuva_cena` | `else` |
+| 63 | `favor_historia_varal_chuva_cena` | `elif etapa == "retorno"` |
+| 72 | `favor_historia_varal_chuva_cena` | `if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` |
+| 77 | `favor_historia_varal_chuva_cena` | `elif favor_historia_valor("varal_chuva", "composicao") == "historia"` |
+| 81 | `favor_historia_varal_chuva_cena` | `else` |
+| 95 | `favor_historia_varal_chuva_cena` | `elif etapa == "continuidade"` |
+| 97 | `favor_historia_varal_chuva_cena` | `if favor_historia_valor("varal_chuva", "presente_varal_impressao")` |
+| 105 | `favor_historia_varal_chuva_cena` | `else` |
 
 </details>
 
@@ -110,19 +110,19 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 10 | `show varal_exposicao behind favor_pessoa, favor_pessoa_2, favor_dora, favor_iara` |
 | 14 | `show favor_dora neutral at favor_corpo_varal_esquerda` |
 | 15 | `show favor_iara neutral at favor_corpo_varal_direita` |
-| 18 | `show favor_dora explicando at favor_corpo_varal_esquerda` |
-| 22 | `show favor_iara reacao at favor_corpo_varal_direita` |
-| 28 | `$ cg_mostrar("favor_varal_chuva_noite" if time_period() == "noite" else "favor_varal_chuva")` |
-| 33 | `show favor_dora reacao at favor_corpo_varal_esquerda` |
-| 35 | `show favor_iara explicando at favor_corpo_varal_direita` |
-| 37 | `show favor_iara reacao at favor_corpo_varal_direita` |
-| 62 | `show favor_dora alternativo_neutral at favor_corpo_varal_esquerda` |
-| 63 | `show favor_iara alternativo_neutral at favor_corpo_varal_direita` |
-| 66 | `show favor_dora alternativo_explicando at favor_corpo_varal_esquerda` |
-| 67 | `show favor_iara alternativo_explicando at favor_corpo_varal_direita` |
-| 85 | `show favor_iara alternativo_reacao at favor_corpo_varal_direita` |
-| 87 | `show favor_dora alternativo_reacao at favor_corpo_varal_esquerda` |
-| 92 | `show favor_iara alternativo_neutral at favor_corpo_varal_direita` |
+| 20 | `show favor_dora explicando at favor_corpo_varal_esquerda` |
+| 24 | `show favor_iara reacao at favor_corpo_varal_direita` |
+| 30 | `$ cg_mostrar("favor_varal_chuva_noite" if time_period() == "noite" else "favor_varal_chuva")` |
+| 35 | `show favor_dora reacao at favor_corpo_varal_esquerda` |
+| 37 | `show favor_iara explicando at favor_corpo_varal_direita` |
+| 39 | `show favor_iara reacao at favor_corpo_varal_direita` |
+| 64 | `show favor_dora alternativo_neutral at favor_corpo_varal_esquerda` |
+| 65 | `show favor_iara alternativo_neutral at favor_corpo_varal_direita` |
+| 70 | `show favor_dora alternativo_explicando at favor_corpo_varal_esquerda` |
+| 71 | `show favor_iara alternativo_explicando at favor_corpo_varal_direita` |
+| 89 | `show favor_iara alternativo_reacao at favor_corpo_varal_direita` |
+| 91 | `show favor_dora alternativo_reacao at favor_corpo_varal_esquerda` |
+| 96 | `show favor_iara alternativo_neutral at favor_corpo_varal_direita` |
 
 </details>
 
@@ -135,10 +135,15 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 4 | `favor_historia_varal_chuva` | `call favor_historia_varal_chuva_cena(etapa) from _favor_historia_varal_chuva_cena` |
-| 20 | `favor_historia_varal_chuva_cena` | `call favor_historia_convite("varal_chuva")` |
-| 39 | `favor_historia_varal_chuva_cena` | `call screen favor_folha(_("O que cabe no abrigo"), [(_("Passagem central"), _("Manter livre. Uma pessoa com carrinho precisa atravessar.")), (_("Linha disponível"), _("Três impressões leves. Molduras pesadas ficam fora do varal.")), (_("Materiais e autoria"), _("Aquarelas úmidas ficam com as autoras. Etiquetas são refeitas consultando o registro e quem fez a obra.")), (_("Três janelas"), _("Manhã, tarde e noite; a comparação pertence ao conjunto de Iara."))], origem=_("Montagem coberta · chuva desta cena"), imagem=favor_historia_asset("varal_impressoes", "artefatos"))` |
-| 40 | `favor_historia_varal_chuva_cena` | `call screen favor_folha(_("O que aparece hoje"), [(_("Nenhuma composição mostra tudo"), _("Guardar uma obra exige combinar o que acontece com ela depois."))], [("rodizio", _("Rodízio anunciado, com as três janelas juntas depois"), _("Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar.")), ("historia", _("Foto da tarde e história contada por Iara"), _("Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar.")), ("segunda_etapa", _("Guardar o conjunto para uma etapa a confirmar"), _("Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente."))], origem=_("Decisão conversada com Dora e Iara"))` |
-| 89 | `favor_historia_varal_chuva_cena` | `call favor_historia_presente("varal_chuva", "varal_impressao", _("Iara oferece uma impressão pequena, autorizada para uso pessoal. Você pode deixar com ela."))` |
+| 17 | `favor_historia_varal_chuva_cena` | `call convivencia_trocar_contato("favor_dora")` |
+| 19 | `favor_historia_varal_chuva_cena` | `call convivencia_trocar_contato("favor_iara")` |
+| 22 | `favor_historia_varal_chuva_cena` | `call favor_historia_convite("varal_chuva")` |
+| 41 | `favor_historia_varal_chuva_cena` | `call screen favor_folha(_("O que cabe no abrigo"), [(_("Passagem central"), _("Manter livre. Uma pessoa com carrinho precisa atravessar.")), (_("Linha disponível"), _("Três impressões leves. Molduras pesadas ficam fora do varal.")), (_("Materiais e autoria"), _("Aquarelas úmidas ficam com as autoras. Etiquetas são refeitas consultando o registro e quem fez a obra.")), (_("Três janelas"), _("Manhã, tarde e noite; a comparação pertence ao conjunto de Iara."))], origem=_("Montagem coberta · chuva desta cena"), imagem=favor_historia_asset("varal_impressoes", "artefatos"))` |
+| 42 | `favor_historia_varal_chuva_cena` | `call screen favor_folha(_("O que aparece hoje"), [(_("Nenhuma composição mostra tudo"), _("Guardar uma obra exige combinar o que acontece com ela depois."))], [("rodizio", _("Rodízio anunciado, com as três janelas juntas depois"), _("Primeiro grupo agora. Dora assume a troca; o segundo inclui as três janelas quando a mãe de Iara chegar.")), ("historia", _("Foto da tarde e história contada por Iara"), _("Iara escolhe uma foto. Você acompanha o começo da conversa até seu horário; ela pode parar.")), ("segunda_etapa", _("Guardar o conjunto para uma etapa a confirmar"), _("Obras menores hoje. As três janelas ficam protegidas, com data explicitamente pendente."))], origem=_("Decisão conversada com Dora e Iara"))` |
+| 67 | `favor_historia_varal_chuva_cena` | `call convivencia_trocar_contato("favor_dora")` |
+| 69 | `favor_historia_varal_chuva_cena` | `call convivencia_trocar_contato("favor_iara")` |
+| 93 | `favor_historia_varal_chuva_cena` | `call favor_historia_presente("varal_chuva", "varal_impressao", _("Iara oferece uma impressão pequena, autorizada para uso pessoal. Você pode deixar com ela."))` |
+| 99 | `favor_historia_varal_chuva_cena` | `call convivencia_trocar_contato("favor_iara")` |
 
 </details>
 

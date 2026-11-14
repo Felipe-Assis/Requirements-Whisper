@@ -10,6 +10,7 @@ Este conjunto descreve a história e seus recursos na implementação atual. As 
 | [Corporativo — Compasso](corporativo.md) | Legado SGC, chamados, permissões, histórico e implantação. |
 | [Joice](joice.md) | Encontros das oito semanas, memória compartilhada, roupas, convite e prévia de projeto. |
 | [Cidade, campus e apoio](atividades-comuns.md) | Entradas públicas, biblioteca, praia, laboratório, exploração, presença do elenco e encadeamento das campanhas. |
+| [Convivência e celular](convivencia.md) | Reencontros públicos, interesses dos secundários, trocas de contato e conversas roteirizadas no telefone. |
 | [Alcance e ramificações](alcance-e-ramificacoes.md) | Limites da agenda, prova de que as 15 conclusões não cabem numa campanha e regras de acesso às localidades. |
 | [15 favores da cidade](favores/README.md) | Uma ficha por história, com agenda, escolhas, conclusão, objetos e retornos. |
 

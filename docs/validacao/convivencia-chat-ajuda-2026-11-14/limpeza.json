@@ -1,0 +1,648 @@
+{
+  "resultado": "bloqueado pela politica da ferramenta; comando rejeitado antes de iniciar",
+  "mensagem": "rejected: blocked by policy",
+  "data": "2026-11-14",
+  "tentativas": 1,
+  "contorno": false,
+  "responsavel": "coordenacao desta entrega",
+  "revisar_em": "2026-11-14",
+  "alvos": [
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\conectar-contatos.py",
+      "bytes": 2292,
+      "sha256": "74c2cd49e97d2f1a2ba7d23710f763ef11c6f94ea562d126688cbbc9a24277b2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\fix-final-report.md",
+      "bytes": 3785,
+      "sha256": "ca6a63e49f12bec5898dd70036a997b3ce98788e6d54bf60c2257461aa531cbd"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\lint-final.log",
+      "bytes": 1230,
+      "sha256": "073580edff7a85a7e2d565764cb4834b0ec05b5d8b31c4d70d26989d2a46d333"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\progress.md",
+      "bytes": 2616,
+      "sha256": "33ba9e259557ca8114360fb430a5eb8ee51bb41b97d6f5ce4df6ad9a893e1476"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-ajuda.md",
+      "bytes": 6218,
+      "sha256": "867c3b10df8bc4b19c4bdadc000d9f57115818264d5f9fb8d016f5dc925a3c65"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-chat.md",
+      "bytes": 9569,
+      "sha256": "ec9f4359c6e80aeab617b9086d8e82a48a02adea4700cedb4386f5e7b4edf693"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-convivencia.md",
+      "bytes": 9859,
+      "sha256": "0133f3cbbfd337e4ae01cec4f5fafd255638363ad8af3278cbc5ee5769b58878"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-final-package.md",
+      "bytes": 10148,
+      "sha256": "c6fbc41c5536a1302bc328f66de16915e3e4419ea9646bf85fc4ace3f53213f0"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-final.md",
+      "bytes": 8753,
+      "sha256": "8667cb5afe4406707871ec458806b9e404e6dde042de3f36a1e9dc5dd07c35a3"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\review-visual-final.md",
+      "bytes": 4825,
+      "sha256": "19bf3d71d13b362bba132b14b2e37eeb10ca22818ca84cca0ad896eb0c3d8829"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\rodar-sdk.py",
+      "bytes": 2252,
+      "sha256": "f25f28dd43be0590dbf384d7ece55b3f6102a0a41742fe026f06f7d98a3562b9"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\ajuda_desafios-1.log",
+      "bytes": 2751,
+      "sha256": "fe4f03c5dcdefb5e6885be69c7c7a046af4de1605c13f3a92a1b46536d5b7526"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\ajuda_desafios-2.log",
+      "bytes": 867,
+      "sha256": "56f1730c83d41f6213638e186ee6ec7600cace8ff2c026dfaea0b442bd77ddd7"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\ajuda_desafios-3.log",
+      "bytes": 868,
+      "sha256": "4dd114c72968bd1d491fcade4d87c92bf1908ffdc68e0c26d3948f1aa80d19fa"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\atividades-1.log",
+      "bytes": 863,
+      "sha256": "609f036339caaec2d74a769c40eafe10bd2a6fda607d8de1ae30006bdc619627"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\avaliacao_projeto-1.log",
+      "bytes": 870,
+      "sha256": "06446419738768a240f4ca375e8c1c73aa9791506117bffbdc24b1724fd8b8be"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_granago_ensaio_sem_alvo.png",
+      "bytes": 578143,
+      "sha256": "cb00e2540a612a3a7808a7bb80db659d764eefc046f9d8c6320de82f1ca394c6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_granago_ensaio_sem_alvo_maior.png",
+      "bytes": 596212,
+      "sha256": "79d00dac6259ea91623517151d74d44dfc549e17518a86b4bf89f43337fdb539"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_granago_pergunta_aberta.png",
+      "bytes": 1793934,
+      "sha256": "3bede305082cc54edd92e25a6aa84e911104b0ba85ee47369e0d97cb11081964"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_granago_pergunta_aberta_maior.png",
+      "bytes": 1763713,
+      "sha256": "82e9b628592d84f0011d190f65948a50007f9d6b32efe201f8f89d105b4c72e1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_menu.png",
+      "bytes": 4742667,
+      "sha256": "7d8cc9995a6ea6e692b35975df1c3d192eaf18d9d170b3a62c0c8935612c6849"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\ajuda_menu_maior.png",
+      "bytes": 4617171,
+      "sha256": "9b4d8c6ae0ac45859efa228bbc6f8abf02612f5b40663475788857a47552f2d3"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_corporativo.png",
+      "bytes": 1878962,
+      "sha256": "8811815c46a75d919d579b1cabeaa3003ee8a0ccb9e79ea485f89003d0d7e6d3"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_corporativo_maior.png",
+      "bytes": 1894011,
+      "sha256": "bb0a3a97d0c707b357f4240d68ad475bef3e719de4faff74ca15aab17ca7a080"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_saude.png",
+      "bytes": 1876836,
+      "sha256": "afe4b2eb0069f5aa81eed94436e11e65e068d5c50a6b70330f33b0cdaa89c032"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_saude_maior.png",
+      "bytes": 1892531,
+      "sha256": "4bb9dc477a5d66450917ab960ae4239a1e9edaa283a1b16de8434f56e0deb062"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_startup.png",
+      "bytes": 1873353,
+      "sha256": "29929affcea23f72308c8da7f6ee96a6caac681d69fdd60c3ba9ff20db4f0ba4"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\chat_roteiro_startup_maior.png",
+      "bytes": 1888230,
+      "sha256": "e6b6899cc3891accd5be6ddbf85a7446277528ff7c0491848f699f7938e0ad3d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\consumidor_compasso_trilha.png",
+      "bytes": 433201,
+      "sha256": "4cae5a21f983f464c624869c54506305f7d67d057825294490401d34efcec5c2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\consumidor_saude_revisao.png",
+      "bytes": 536932,
+      "sha256": "193a4553e3cb6cf8ccfc8880a0a792650221f3a69022c57481e91b1f98c2656a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\consumidor_startup_acordo.png",
+      "bytes": 508981,
+      "sha256": "849a95f006914211c356febf5efcf24d8daacf75abed81be3f9ab214a6bae3f6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\consumidor_startup_kanban.png",
+      "bytes": 566388,
+      "sha256": "1c42b99276b034d5c84a3c075050923766e09d4292b5cbe884f9367c51d9ee3c"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_corporativo.png",
+      "bytes": 1768100,
+      "sha256": "a526623165020ef51c1f73c631d6cbbb26f0de627754c4c4d8beac5c692bb6d3"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_corporativo_maior.png",
+      "bytes": 1763982,
+      "sha256": "e68214811c7824e4dc2ef638493ecf47316db46ff17f8c26e4c62dbc91a6c544"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_saude.png",
+      "bytes": 1786142,
+      "sha256": "a5f8766b81f863f199a1c39fb814ca74a0645a12cf239fa8ef752a7ecf5cbf69"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_saude_maior.png",
+      "bytes": 1782810,
+      "sha256": "4d69a72542e6aefddec2e54ab835a9773c1dfe36c96334815cc7c8a162e552dc"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_startup.png",
+      "bytes": 1765117,
+      "sha256": "f037a88ee52e6aa2ed5638281211857dca069bf7794a18ee15fed21e8ca1944b"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_cidade_fim_startup_maior.png",
+      "bytes": 1764378,
+      "sha256": "b772643ebd7209cc688e9aa2d4cb4229182a4ed757f8d2d985a0ed44c5afc9f6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_corporativo.png",
+      "bytes": 1829807,
+      "sha256": "104a06c68e2ae282a31c2ed9b63a637ead09fa4f4d207565fcaa4adc97261b37"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_corporativo_maior.png",
+      "bytes": 1850390,
+      "sha256": "fc78c5e01faee625d051fc31448cb2f69fe4376a4e950594afedf46cb473df37"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_saude.png",
+      "bytes": 1776482,
+      "sha256": "11ce5cecbbaadaa90905aac37b9e94c5cee5611105ea96dc7e5c96486e2a6169"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_saude_maior.png",
+      "bytes": 1789236,
+      "sha256": "3a99f3bfdef166a5f0a22fc3bb81c05c98dd5feaa8f0497cca0d496f073dbd7f"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_startup.png",
+      "bytes": 1803878,
+      "sha256": "1ca44f8aaa8b7037da2c6ea04f99386f8d005365e7dda9a1a4dc2a3f1c6d21c8"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_completos_startup_maior.png",
+      "bytes": 1821516,
+      "sha256": "2c52b0fab52e0963970437d9e0bc6a5707c09bb1c9fcb5beee20432ee024e94f"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_fim_corporativo_maior.png",
+      "bytes": 1693640,
+      "sha256": "522e377e15b6ba740dcf5c7f2a61309a1d3d1408557f9127610642db7a580a11"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_fim_saude_maior.png",
+      "bytes": 1508989,
+      "sha256": "b7faad8ef7d3833f7548908bfed2a9fb9786b1187422c960096081949d27770c"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_fim_startup_maior.png",
+      "bytes": 1672320,
+      "sha256": "564167c7d88055277187ac2f1a15098422f0d20e0b2728e5cc7e097340ec60b5"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_so_joice_corporativo_maior.png",
+      "bytes": 2003899,
+      "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_so_joice_saude_maior.png",
+      "bytes": 2003899,
+      "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\contatos_so_joice_startup_maior.png",
+      "bytes": 2003899,
+      "sha256": "6f9d13b6e951426157b1782c27385664ab091d029660b5590b80ee87503ba867"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\convivencia_nina.png",
+      "bytes": 5082762,
+      "sha256": "6fc0f1886027abbe95f0645eead052763523a55b18cee4299fa12379c483acb6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\convivencia_nina_maior.png",
+      "bytes": 4935955,
+      "sha256": "4082d887281753086c1824f220d1a7e553b10142312157d440624292be128c16"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_corporativo.png",
+      "bytes": 429919,
+      "sha256": "782dff1d9d24e7d298c329e256d16dbdfa677c1b93a0ecf5dff145cd4a42916e"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_corporativo_limite.png",
+      "bytes": 429919,
+      "sha256": "782dff1d9d24e7d298c329e256d16dbdfa677c1b93a0ecf5dff145cd4a42916e"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_corporativo_limite_maior.png",
+      "bytes": 446263,
+      "sha256": "248a6e1bab4c5fea3118509b210173637f26f3d65d3ef576e280f02e219aa130"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_corporativo_maior.png",
+      "bytes": 433217,
+      "sha256": "c219159b99917206f5092dd8ff2872f6cf8a8821546ce44d9024346f17e59872"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_corporativo.png",
+      "bytes": 940037,
+      "sha256": "e4911f8c6ed2ae2b28a4cf28925bee9b866bab4a1fdda6c73e224ce023fab341"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_corporativo_maior.png",
+      "bytes": 928561,
+      "sha256": "8d9ed22be01f0119aa0f8a54ad10c6c7d1ca2a809533268d79410d1885130293"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_saude.png",
+      "bytes": 940653,
+      "sha256": "ba2db038d70de944b755d481a830059039ccc6799a01c44e8d776d1dae54a3db"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_saude_maior.png",
+      "bytes": 928088,
+      "sha256": "52b5936da8ca1ce76834babec64a67b343754e782271e71cd0026852145e3b00"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_startup.png",
+      "bytes": 933330,
+      "sha256": "2e4ff7650c03cf8d50aec779ee9ba8fa9456ad56777ea0358589f3ec45b7a979"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_notebook_startup_maior.png",
+      "bytes": 926194,
+      "sha256": "4f654d7a677d16c0215c3b1e04232c8f9193a46167b6ae6f41ed9e98d2e3261d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_saude.png",
+      "bytes": 397631,
+      "sha256": "4596ec568a3d08bce0ffa7eeaee86f6b7f184fbe549c3a17bce17886b01c4b7a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_saude_limite.png",
+      "bytes": 397631,
+      "sha256": "4596ec568a3d08bce0ffa7eeaee86f6b7f184fbe549c3a17bce17886b01c4b7a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_saude_limite_maior.png",
+      "bytes": 415008,
+      "sha256": "f73917df3cdc29079ad215ec381fa7db7cd5b6cfdf94087ad1c36c1c9dede2fa"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_saude_maior.png",
+      "bytes": 404248,
+      "sha256": "c83b645b0bd8757f985baf3e120e3641f0174d9642f25c64c1a11e4d1dbce74d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_startup.png",
+      "bytes": 405064,
+      "sha256": "3f5d5f3c077741f5d0570faed4fc3577a4448ac041d124a2ee2f6845d1f1693d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_startup_limite.png",
+      "bytes": 405064,
+      "sha256": "3f5d5f3c077741f5d0570faed4fc3577a4448ac041d124a2ee2f6845d1f1693d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_startup_limite_maior.png",
+      "bytes": 428493,
+      "sha256": "d3374806fb4e3fa4b28c7cbe87144b2ac955b63472611690c0354786e98d4742"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\documento_startup_maior.png",
+      "bytes": 419325,
+      "sha256": "de0459f991aa988778c25b5d6b91d14f364dc69e7c6001ee7c0da9c17e6ddf6d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_corporativo_achou.png",
+      "bytes": 433201,
+      "sha256": "4cae5a21f983f464c624869c54506305f7d67d057825294490401d34efcec5c2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_corporativo_fim_False.png",
+      "bytes": 412993,
+      "sha256": "1e52f4583b0b955b696e6d4ba7907a3f0daeb527803795070fb246458dead94d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_corporativo_fim_True.png",
+      "bytes": 412993,
+      "sha256": "1e52f4583b0b955b696e6d4ba7907a3f0daeb527803795070fb246458dead94d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_corporativo_pendente.png",
+      "bytes": 433201,
+      "sha256": "4cae5a21f983f464c624869c54506305f7d67d057825294490401d34efcec5c2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_saude_achou.png",
+      "bytes": 413163,
+      "sha256": "92ccfb6e3c1c0bd45dba2a450178c76ab635f81adbe6cc0cb3ddab7995563fe2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_saude_fim_False.png",
+      "bytes": 418830,
+      "sha256": "90d1ebd89ed58212bfb15491191eb843d4c6c58728613bf7c29b5e3115e2489a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_saude_fim_True.png",
+      "bytes": 415419,
+      "sha256": "c5dedf45f8da9a6dc641efe5f4aa31fb2f499ee055df94a95f2b849f0f6e3942"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\capturas\\integracao\\trilha_saude_pendente.png",
+      "bytes": 408831,
+      "sha256": "0cccc050f41e9798ca8654b8d609aab600f459a9797428cd49e2544e7d90cf66"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_contextual-1.log",
+      "bytes": 868,
+      "sha256": "5d9aee19fd50a6ca41570680555ad59c969f90708b4b4e9fb084d6ec7a607b81"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_roteiro-1.log",
+      "bytes": 15326,
+      "sha256": "d87af63d478871aaacc8991f2cc6741616951730bdb399fbed4f19e7f09502b4"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_roteiro-2.log",
+      "bytes": 5661,
+      "sha256": "01489f0e5aa7091dfa1895aa092e256e3223805e1646431676118d69cc49431d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_roteiro-3.log",
+      "bytes": 3294,
+      "sha256": "49fe1c344f86e10bebcf3a67c568464705e8c1006c5e8a5ec9c8b0d3f2697925"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_roteiro-4.log",
+      "bytes": 4105,
+      "sha256": "db5a262b0bb2c4ba597bff26f21de0365d169b7b6c2d8b6ec40e133de2a2867c"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\chat_roteiro-5.log",
+      "bytes": 866,
+      "sha256": "f6cc442fe0ea6386190c8508fd98c9d64a9b0fd8dde725380cfa117a6357ae2c"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\contatos_completos-1.log",
+      "bytes": 872,
+      "sha256": "a75cd02e7e89c315168870a4ddc5dcfd9a1dea01fe9ebdb9bdfe702bf6aa3aae"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\contatos_completos-2.log",
+      "bytes": 14670,
+      "sha256": "aa52b0ec624f537c2324d3b3c89c95047e9836df50c5655fa48b6faaf17e682d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\contatos_completos-3.log",
+      "bytes": 872,
+      "sha256": "101ae347b9879f62b07705ba5bcb9380c8aa6effa78095e1a1e0a75683b9a6d2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\convivencia-1.log",
+      "bytes": 864,
+      "sha256": "d404bc557af5e69d2ad4d2570de939ce995acdf4cdc8fcb66d34a2739bfc0d36"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\convivencia-2.log",
+      "bytes": 864,
+      "sha256": "fa6342aaeb4bdfe2ddb79e9fc887d25e0f59ecbb47534c6f9eb4a85e5ccf4fa4"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\convivencia-3.log",
+      "bytes": 864,
+      "sha256": "e2daad206b97dcf8a3c8aa24d7c21333e64e8c57c4985af9fede0d7520b3a4e1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\mainquest_documentos-1.log",
+      "bytes": 874,
+      "sha256": "2cf7ba873bd922707bb717f519a1598c30c397fabe847ab823d592ee575e45ec"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\oficina_farol-1.log",
+      "bytes": 866,
+      "sha256": "3c21ba2adb204ad61404b9d78d17f1eb9a289b7631e07eb48c940d01804f5729"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\oficina_saude-1.log",
+      "bytes": 866,
+      "sha256": "9c85dbfb7b015f934b0df46075f66c18405e1acd779deb30d7ce4f7de8f12f93"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\oficina_trocado-1.log",
+      "bytes": 868,
+      "sha256": "94ba0080ae9241f00bed847d51a040159be652f59b2c7d70589ecbfd6b3f5fe9"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\ponta_a_ponta-1.log",
+      "bytes": 15953,
+      "sha256": "547e69e387eabd8f57c4d20cbc184fd0a4b08189cacdb3faa8eec43083f026a6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\ponta_a_ponta-2.log",
+      "bytes": 876,
+      "sha256": "8e08417ba004c5f140c1daecd21449fea2e8d7ef4df30440f6406e4a1b9e790b"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-ajuda_desafios-1.json",
+      "bytes": 185,
+      "sha256": "26a0ccaab75169db79782e779f78764256524be18f528f838e3125b8826af1c4"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-ajuda_desafios-2.json",
+      "bytes": 185,
+      "sha256": "310efe6e65deeaff3d26e7faa9dd1fa9b8d3e5556bcc252dd881c74573ae5e4f"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-ajuda_desafios-3.json",
+      "bytes": 185,
+      "sha256": "1d24f6292b07386f7954abdf99f1fb431349c79c1514035777ec8a22787f9ff1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-atividades-1.json",
+      "bytes": 176,
+      "sha256": "f9aa87492b654a2b7ed7b2b56aa12ea0bee2d45728336116511148b29b9f3cc9"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-avaliacao_projeto-1.json",
+      "bytes": 191,
+      "sha256": "e62bf9ce8e3956d24e3c0faf52b9b4b254a7067d098218c2b9219d0638572678"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_contextual-1.json",
+      "bytes": 187,
+      "sha256": "da2693f448f2cb09b60bb9347e54c42da131de866b98cac5f3c4b581dbb10a6c"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_roteiro-1.json",
+      "bytes": 182,
+      "sha256": "94c07039f89cd61c833b648339f86c8106a4a71ef5b595223e1ad5cefdeba8a4"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_roteiro-2.json",
+      "bytes": 182,
+      "sha256": "60bfd1d97e5941ee2b53f4cef46efde6cb6a560a57a0f5a04db4b0665d9f44e1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_roteiro-3.json",
+      "bytes": 182,
+      "sha256": "133d8bbbe9b74ef037e222610213d435b891b0101baa12f58a5c78715c2a81f8"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_roteiro-4.json",
+      "bytes": 182,
+      "sha256": "26af762d2cae81664a275266ff6564b045f343581af2da8c504eab2942ab31ea"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-chat_roteiro-5.json",
+      "bytes": 182,
+      "sha256": "020f2a03b15bc9b887bfafe367de82499d772758a0d8450dd7fe2428a9e4a8ba"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-contatos_completos-1.json",
+      "bytes": 194,
+      "sha256": "5349b128d521c741a505116440714603fcd9d3d7c4104558104c062526ae8624"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-contatos_completos-2.json",
+      "bytes": 194,
+      "sha256": "029d3aeff7278005bc115c30b4d21dc6f1f08b5ab5bba200a458cf94e1f36a53"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-contatos_completos-3.json",
+      "bytes": 194,
+      "sha256": "ceb28ff7559c91912697aa00f6ae8b7a0c3234ac07c055f8660e5d7a604afda3"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-convivencia-1.json",
+      "bytes": 180,
+      "sha256": "ace449d9dfe03ff139d19abe3b07e4e0b02a893d0e60e56d48d31686e7fccd0d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-convivencia-2.json",
+      "bytes": 180,
+      "sha256": "e7f56a574ae2b95c2ad8fdf1c317999b4072acf1c3a599317694843cf49ddba8"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-convivencia-3.json",
+      "bytes": 180,
+      "sha256": "4b20ce864a522fdb0236fab98f012aa82df0d42ba88c3ba1d1dcfd5c5f99328d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-mainquest_documentos-1.json",
+      "bytes": 198,
+      "sha256": "dc27f59b727d99a9c3d28871467bfd6727367289f3829b54f3984acaeae21ae0"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-oficina_farol-1.json",
+      "bytes": 183,
+      "sha256": "392dcbe5a4974ce6486bf0e887ab3a7b9bca614b17384308fd3d54896c04526d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-oficina_saude-1.json",
+      "bytes": 183,
+      "sha256": "e7f07e6c3375f0757e45b2494ae902c353e16d24450f972d8b60b497cf379b26"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-oficina_trocado-1.json",
+      "bytes": 187,
+      "sha256": "331f29398f96d0bf3a63c4b934038ddb79a27cf0791b43a6c705c83e733a2478"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-ponta_a_ponta-1.json",
+      "bytes": 194,
+      "sha256": "bdec579eebaa0a908a8bbe5a52488cc593737ffb8fdc4b44bed5804a6ae0f108"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\sdk\\resultados-ponta_a_ponta-2.json",
+      "bytes": 185,
+      "sha256": "dd8cf0a98320178c9027b7210c3e41c0b10b1b7d2d8dbe9a0ea5c811b5a73f96"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-1-brief.md",
+      "bytes": 4169,
+      "sha256": "fc3c30832c4f6315bd431df6a11cbee4585fe4f8a1071f6c06403a91a9279a65"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-1-report.md",
+      "bytes": 7345,
+      "sha256": "69ec58c81697a509c6308a2af1cef23270a7d6d16a094d721d3e2d623ac951b1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-2-brief.md",
+      "bytes": 3697,
+      "sha256": "e96208a7550dd41c19f203cebc1fe3c530bca43140bb8d3de542624db264d2ce"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-2-report.md",
+      "bytes": 6969,
+      "sha256": "2855cc1f26538c8f53775446a1215667fc526aae854220bf41ceff210a7be237"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-3-brief.md",
+      "bytes": 3703,
+      "sha256": "f27c7cea63241ff9e0daf7a248153a7055fc0f73cfce709cff23e3f3369ff93e"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\task-3-report.md",
+      "bytes": 11383,
+      "sha256": "aa93893ffb12483f7b23b841bbe4a01c2afdd4052a8adffc6e69c8cb84b4d379"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\convivencia-20261114\\test-full-catalog-final.log",
+      "bytes": 9704,
+      "sha256": "b5c63d6622304cd123e3da8867b398a63337603b9640ff05dd478a73e1f20c5b"
+    }
+  ],
+  "bytes_coordenacao": 83994178,
+  "bytes_arte_ja_bloqueados": 379018712,
+  "bytes_total_retido": 463012890,
+  "worktrees_criados": 0,
+  "branches_criadas": 0,
+  "docker_criado": 0,
+  "preservacao": "Pareceres finais, resumo e logs aprovados, lint e quatro capturas no repositorio; scripts temporarios incorporados ao codigo quando pertinentes."
+}

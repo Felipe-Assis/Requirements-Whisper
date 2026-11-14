@@ -230,8 +230,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 56 | `play music music_home_dreamy fadein 1.5` |
 | 57 | `scene bg cozinha_noite` |
 | 61 | `show npc_roommate neutral at right_zoom` |
-| 66 | `scene bg quarto_noite` |
-| 80 | `scene black` |
+| 67 | `scene bg quarto_noite` |
+| 81 | `scene black` |
 
 </details>
 
@@ -245,6 +245,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 3 | `scene_4_retorno_casa` | `call im_intermissao(1) from _im_saude_s1` |
 | 52 | `scene_4_retorno_casa` | `call screen contacts_screen` |
+| 63 | `scene_4_retorno_casa` | `call convivencia_trocar_contato("npc_roommate")` |
 
 </details>
 
@@ -607,6 +608,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_10_criacao_casos_uso` · linha 78 | Pergunto sobre desafios enfrentados em projetos antigos. | Resposta: developer_requirements "Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso." |
 | `scene_10_criacao_casos_uso` · linha 81 | Pergunto como manter o time motivado em tarefas repetitivas. | Resposta: developer_requirements "Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado." |
 | `scene_10_criacao_casos_uso` · linha 84 | Falo sobre como a universidade está ajudando no trabalho. | Resposta: developer_requirements "Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders." |
+| `scene_10_criacao_casos_uso` · `visível se pista_tem("saude_p_cpf")` · linha 87 | Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel | `pista_usar("saude_p_cpf")`; `add_friendship_point("developer_requirements", 0.5)` |
 
 </details>
 
@@ -1607,6 +1609,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_19_testes_seguranca` · linha 221 | Chama [NOME_DEVELOPER_CODING] para revisar código seguro. | Resposta: developer_coding "Vamos revisar juntos linha a linha. Segurança se constrói em equipe!" |
 | `scene_19_testes_seguranca` · linha 225 | Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança. | Resposta: developer_ai "Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo." |
 | `scene_19_testes_seguranca` · linha 229 | Procura documentação e fóruns especializados. | Resposta: "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}" |
+| `scene_19_testes_seguranca` · `visível se pista_tem("saude_p_papeis")` · linha 231 | Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica | `pista_usar("saude_p_papeis")`; `add_friendship_point("developer_security", 0.5)` |
 
 </details>
 
@@ -1723,12 +1726,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_20_deploy_final` · linha 53 | Ficaram alguns testes quebrando, mas nada grave. | Resposta: developer_test "Fique atento! Pequenos erros podem crescer lá na frente. Invista sempre em cobertura e em testes end-to-end!" |
 | `scene_20_deploy_final` · linha 62 | Sim, já salvei o backup em nuvem e local. | Resposta: developer_project "Responsabilidade é tudo! Melhor prevenir do que perder dados. Tenha rotina de restore testado." |
 | `scene_20_deploy_final` · linha 66 | Ainda não, mas vou fazer agora. | Resposta: developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup." |
+| `scene_20_deploy_final` · `visível se pista_tem("saude_p_backup")` · linha 70 | Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes | `pista_usar("saude_p_backup")`; `add_friendship_point("developer_security", 0.5)` |
 | `scene_20_deploy_final` · linha 117 | Servidor próprio, controle total sobre tudo. | Resposta: developer_coding "Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos." |
 | `scene_20_deploy_final` · linha 121 | Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware. | Resposta: developer_project "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde." |
 | `scene_20_deploy_final` · linha 125 | Docker, CI/CD e tudo automatizado, mirando o futuro! | `inventario.append("docker")`; `inventario.append("badge_devops")` |
 | `scene_20_deploy_final` · linha 158 | Identifico vazamento de memória e otimizo a função. | `inventario.append("badge_bug_buster")` |
 | `scene_20_deploy_final` · linha 164 | Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo. | `inventario.append("badge_team_work")` |
 | `scene_20_deploy_final` · linha 173 | Rodo um script de rollback para evitar downtime e aviso a todos. | `inventario.append("badge_resiliencia")` |
+| `scene_20_deploy_final` · `visível se pista_tem("saude_p_memoria")` · linha 181 | Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia | `pista_usar("saude_p_memoria")`; `inventario.append("badge_bug_buster")` |
 
 </details>
 
@@ -2142,9 +2147,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 138 | `im_saude_mentoria_4` | `if energia_cansaco()` |
-| 173 | `im_saude_mentoria_5` | `if im_semana_atual >= 8` |
-| 176 | `im_saude_mentoria_5` | `else` |
+| 140 | `im_saude_mentoria_4` | `if energia_cansaco()` |
+| 175 | `im_saude_mentoria_5` | `if im_semana_atual >= 8` |
+| 178 | `im_saude_mentoria_5` | `else` |
 
 </details>
 
@@ -2162,25 +2167,39 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 50 | `show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at left_zoom` |
 | 55 | `show expression npc_sprite("saude_npc_ivo", "thinking") as saude_npc_ivo` |
 | 61 | `show expression npc_sprite("saude_npc_ivo", "neutral") as saude_npc_ivo` |
-| 74 | `show doutora_2 serious at clinica_enquadramento(right_zoom)` |
-| 86 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
-| 97 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
-| 110 | `show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()` |
-| 112 | `show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao` |
-| 114 | `show doutora_2 serious at clinica_enquadramento(right_zoom)` |
-| 119 | `show doutora_2 serious at right_zoom` |
-| 136 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
-| 151 | `show doutora_2 thinking at clinica_enquadramento(right_zoom)` |
-| 162 | `show doutora_2 positive at clinica_enquadramento(right_zoom)` |
-| 171 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
-| 186 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia at left_zoom` |
-| 189 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia` |
-| 193 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia` |
-| 196 | `show expression npc_sprite("saude_npc_celia", "neutral") as saude_npc_celia` |
-| 199 | `show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia` |
-| 202 | `show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia` |
-| 206 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
-| 211 | `show doutora_2 positive at clinica_enquadramento(right_zoom)` |
+| 75 | `show doutora_2 serious at clinica_enquadramento(right_zoom)` |
+| 87 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
+| 98 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
+| 111 | `show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()` |
+| 113 | `show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao` |
+| 115 | `show doutora_2 serious at clinica_enquadramento(right_zoom)` |
+| 120 | `show doutora_2 serious at right_zoom` |
+| 138 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
+| 153 | `show doutora_2 thinking at clinica_enquadramento(right_zoom)` |
+| 164 | `show doutora_2 positive at clinica_enquadramento(right_zoom)` |
+| 173 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
+| 188 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia at left_zoom` |
+| 191 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia` |
+| 195 | `show expression npc_sprite("saude_npc_celia", "thinking") as saude_npc_celia` |
+| 198 | `show expression npc_sprite("saude_npc_celia", "neutral") as saude_npc_celia` |
+| 201 | `show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia` |
+| 204 | `show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia` |
+| 209 | `show doutora_2 neutral at clinica_enquadramento(right_zoom)` |
+| 214 | `show doutora_2 positive at clinica_enquadramento(right_zoom)` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 64 | `im_saude_mentoria_2` | `call convivencia_trocar_contato("saude_npc_ivo")` |
+| 132 | `im_saude_mentoria_3` | `call convivencia_trocar_contato("saude_npc_recepcao")` |
+| 206 | `im_saude_mentoria_5` | `call convivencia_trocar_contato("saude_npc_celia")` |
 
 </details>
 
@@ -2200,8 +2219,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_saude_retorno_ivo` · linha 13 | Dizer que uma consulta não substitui as anteriores | Resposta: saude_npc_ivo "Isso. O que eu contei naquele dia não apaga o resto. Nem dá para adivinhar como estou hoje só olhando um número antigo." |
 | `im_saude_retorno_ivo` · linha 16 | Perguntar o que ele gostaria de não ter que repetir | Resposta: saude_npc_ivo "O que já contei e ficou na outra folha. Agora, o que mudou, eu quero contar. São coisas diferentes." |
-| `im_saude_retorno_celia` · linha 47 | Perguntar o que alguém usando pela primeira vez precisaria ver | Resposta: saude_npc_celia "Um botão que apareça. Não um que só aparece para quem sabe o segredo." |
-| `im_saude_retorno_celia` · linha 50 | Perguntar se conhecer o caminho resolveu a letra pequena | Resposta: saude_npc_celia "Não. Lembrar onde fica não aumenta a letra. Continuo afastando e trazendo para perto." |
+| `im_saude_retorno_celia` · linha 48 | Perguntar o que alguém usando pela primeira vez precisaria ver | Resposta: saude_npc_celia "Um botão que apareça. Não um que só aparece para quem sabe o segredo." |
+| `im_saude_retorno_celia` · linha 51 | Perguntar se conhecer o caminho resolveu a letra pequena | Resposta: saude_npc_celia "Não. Lembrar onde fica não aumenta a letra. Continuo afastando e trazendo para perto." |
 
 </details>
 
@@ -2215,8 +2234,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 |---|---|---|
 | 3 | `im_saude_retorno_ivo` | `if not npc_retorno_disponivel("saude_npc_ivo")` |
 | 23 | `im_saude_retorno_ivo` | `if energia_cansaco()` |
-| 35 | `im_saude_retorno_celia` | `if not npc_retorno_disponivel("saude_npc_celia")` |
-| 56 | `im_saude_retorno_celia` | `if energia_cansaco()` |
+| 36 | `im_saude_retorno_celia` | `if not npc_retorno_disponivel("saude_npc_celia")` |
+| 57 | `im_saude_retorno_celia` | `if energia_cansaco()` |
 
 </details>
 
@@ -2234,12 +2253,25 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 17 | `show saude_npc_ivo retorno_thinking` |
 | 19 | `show saude_npc_ivo retorno_thinking` |
 | 25 | `show saude_npc_ivo retorno_positive` |
-| 37 | `show saude_npc_celia retorno_neutral at left_zoom` |
-| 42 | `show saude_npc_celia retorno_thinking` |
-| 48 | `show saude_npc_celia retorno_thinking` |
-| 51 | `show saude_npc_celia retorno_thinking` |
-| 53 | `show saude_npc_celia retorno_neutral` |
-| 58 | `show saude_npc_celia retorno_positive` |
+| 38 | `show saude_npc_celia retorno_neutral at left_zoom` |
+| 43 | `show saude_npc_celia retorno_thinking` |
+| 49 | `show saude_npc_celia retorno_thinking` |
+| 52 | `show saude_npc_celia retorno_thinking` |
+| 54 | `show saude_npc_celia retorno_neutral` |
+| 59 | `show saude_npc_celia retorno_positive` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 31 | `im_saude_retorno_ivo` | `call convivencia_trocar_contato("saude_npc_ivo")` |
+| 65 | `im_saude_retorno_celia` | `call convivencia_trocar_contato("saude_npc_celia")` |
 
 </details>
 
@@ -2285,8 +2317,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `im_saude_s2_ajudar_developer_coding` · linha 36 | Pedir para [NOME_DEVELOPER_CODING] rodar do zero enquanto você anota cada passo | Resposta: "{i}Ele apaga a pasta, clona tudo de novo e vai devagar. Você anota cada passo, até o que parece bobo.{/i}" |
 | `im_saude_s2_observar_ambulatorio` · linha 92 | Perguntar à Sônia o que acontece com esses papéis | Resposta: saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa." |
 | `im_saude_s2_observar_ambulatorio` · linha 95 | Só observar e anotar | Resposta: "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}" |
-| `im_saude_s2_conversar_doutora_1` · linha 122 | Perguntar se ela descobriu quem mudou o dado | Resposta: doutora_1 "Nunca. E, sinceramente, isso é o que menos importa." |
-| `im_saude_s2_conversar_doutora_1` · linha 124 | Perguntar o que teria ajudado naquele dia | Resposta: doutora_1 "Uma linha. Uma só. 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos." |
+| `im_saude_s2_conversar_doutora_1` · linha 123 | Perguntar se ela descobriu quem mudou o dado | Resposta: doutora_1 "Nunca. E, sinceramente, isso é o que menos importa." |
+| `im_saude_s2_conversar_doutora_1` · linha 125 | Perguntar o que teria ajudado naquele dia | Resposta: doutora_1 "Uma linha. Uma só. 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos." |
 
 </details>
 
@@ -2325,8 +2357,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 97 | `show doutora_2 neutral at clinica_enquadramento(center_zoom)` |
 | 100 | `show doutora_2 serious at clinica_enquadramento(center_zoom)` |
 | 107 | `show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao` |
-| 115 | `show doutora_1 neutral at clinica_enquadramento(center_zoom)` |
-| 118 | `show doutora_1 serious at clinica_enquadramento(center_zoom)` |
+| 116 | `show doutora_1 neutral at clinica_enquadramento(center_zoom)` |
+| 119 | `show doutora_1 serious at clinica_enquadramento(center_zoom)` |
+
+</details>
+
+
+<details>
+<summary>Interfaces e cenas auxiliares chamadas</summary>
+
+Estas chamadas indicam telas e interações cujas escolhas são definidas fora do menu da cena. Escrita, planejamento e oficinas conservam seus próprios estados e regras; o efeito não pode ser inferido só da fala ao redor.
+
+| Linha | Label de origem | Chamada |
+|---|---|---|
+| 110 | `im_saude_s2_observar_ambulatorio` | `call convivencia_trocar_contato("saude_npc_recepcao")` |
 
 </details>
 

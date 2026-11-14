@@ -56,11 +56,11 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 43 | Entregar estas respostas | `fh_prova_entregue = True` |
-| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 45 | Rever as respostas | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 47 | Guardar rascunho e pedir reposição | `favor_escolher("prova", "interrompida", True)`; `return False` |
-| `favor_historia_prova` · `elif etapa == "retorno"` · linha 75 | Completar a resposta com verificação e pergunta explícita | `favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")`; `favor_escolher("prova", "nota_revisada", 10)` |
-| `favor_historia_prova` · `elif etapa == "retorno"` · linha 79 | Guardar a primeira versão para pensar depois | Resposta: favor_helena "Pode. Não precisa resolver tudo sentando aqui." |
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 49 | Entregar estas respostas | `fh_prova_entregue = True` |
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 51 | Rever as respostas | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `favor_historia_prova` · `elif etapa == "evento"; while not fh_prova_entregue` · linha 53 | Guardar rascunho e pedir reposição | `favor_escolher("prova", "interrompida", True)`; `return False` |
+| `favor_historia_prova` · `elif etapa == "retorno"` · linha 82 | Completar a resposta com verificação e pergunta explícita | `favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")`; `favor_escolher("prova", "nota_revisada", 10)` |
+| `favor_historia_prova` · `elif etapa == "retorno"` · linha 86 | Guardar a primeira versão para pensar depois | Resposta: favor_helena "Pode. Não precisa resolver tudo sentando aqui." |
 
 </details>
 
@@ -71,15 +71,9 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 15 | `simulado` | Fazer perguntas um ao outro | Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha. |
-| 15 | `fluxo` | Reconstruir o empréstimo num desenho | Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna. |
-| 15 | `descanso` | Guardar a folha e descansar | Você conserva o resumo básico e confere o horário. Não há erro automático por descansar. |
-| 31 | `registro_verificacao` | Registrar, atualizar para três e comparar ficha e suporte | Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte. |
-| 31 | `registro` | Registrar a retirada e atualizar para três | O número acompanha a retirada. A resposta ainda não descreve uma verificação. |
-| 31 | `aparencia` | Mudar a cor do título | O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas. |
-| 37 | `ambiguidade` | Perguntar prazo e responsável antes de definir o aviso | Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações. |
-| 37 | `hipotese` | Propor fechamento da sala, explicitamente como hipótese | Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar. |
-| 37 | `regra` | Definir aviso a quem pegou emprestado, às 18h | Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário. |
+| 16 | `simulado` | Fazer perguntas um ao outro | Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha. |
+| 16 | `fluxo` | Reconstruir o empréstimo num desenho | Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna. |
+| 16 | `descanso` | Guardar a folha e descansar | Você conserva o resumo básico e confere o horário. Não há erro automático por descansar. |
 
 </details>
 
@@ -92,24 +86,26 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 4 | `favor_historia_prova` | `if etapa == "preparar"` |
-| 9 | `favor_historia_prova` | `if not _return` |
-| 16 | `favor_historia_prova` | `if _return is False` |
-| 19 | `favor_historia_prova` | `if _return == "descanso"` |
-| 21 | `favor_historia_prova` | `else` |
-| 24 | `favor_historia_prova` | `elif etapa == "evento"` |
-| 30 | `favor_historia_prova` | `while not fh_prova_entregue` |
-| 32 | `favor_historia_prova` | `if _return is False` |
-| 38 | `favor_historia_prova` | `if _return is False` |
-| 55 | `favor_historia_prova` | `elif etapa == "retorno"` |
-| 56 | `favor_historia_prova` | `if biblioteca_nota` |
-| 62 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_1") == "registro_verificacao"` |
-| 64 | `favor_historia_prova` | `else` |
-| 66 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
-| 68 | `favor_historia_prova` | `elif favor_historia_valor("prova", "resposta_2") == "hipotese"` |
-| 70 | `favor_historia_prova` | `else` |
-| 85 | `favor_historia_prova` | `elif etapa == "continuidade"` |
-| 86 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
-| 88 | `favor_historia_prova` | `else` |
+| 10 | `favor_historia_prova` | `if not _return` |
+| 17 | `favor_historia_prova` | `if _return is False` |
+| 20 | `favor_historia_prova` | `if _return == "descanso"` |
+| 22 | `favor_historia_prova` | `else` |
+| 25 | `favor_historia_prova` | `elif etapa == "evento"` |
+| 32 | `favor_historia_prova` | `while not fh_prova_entregue` |
+| 34 | `favor_historia_prova` | `if _return is False` |
+| 39 | `favor_historia_prova` | `if _return == "registro_verificacao"` |
+| 42 | `favor_historia_prova` | `if _return is False` |
+| 46 | `favor_historia_prova` | `if _return == "ambiguidade"` |
+| 61 | `favor_historia_prova` | `elif etapa == "retorno"` |
+| 62 | `favor_historia_prova` | `if biblioteca_nota` |
+| 69 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_1") == "registro_verificacao"` |
+| 71 | `favor_historia_prova` | `else` |
+| 73 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
+| 75 | `favor_historia_prova` | `elif favor_historia_valor("prova", "resposta_2") == "hipotese"` |
+| 77 | `favor_historia_prova` | `else` |
+| 92 | `favor_historia_prova` | `elif etapa == "continuidade"` |
+| 93 | `favor_historia_prova` | `if favor_historia_valor("prova", "resposta_2") == "regra"` |
+| 95 | `favor_historia_prova` | `else` |
 
 </details>
 
@@ -121,7 +117,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 59 | `$ cg_mostrar("favor_prova")` |
+| 65 | `$ cg_mostrar("favor_prova")` |
 
 </details>
 
@@ -133,13 +129,17 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 8 | `favor_historia_prova` | `call favor_historia_convite("prova")` |
-| 15 | `favor_historia_prova` | `call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"))` |
-| 31 | `favor_historia_prova` | `call screen favor_folha(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"))` |
-| 37 | `favor_historia_prova` | `call screen favor_folha(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"))` |
-| 73 | `favor_historia_prova` | `call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · não altera a avaliação do estágio.")), (_("Anotação de Helena"), _("Questão 1: retirar, atualizar e comparar. Questão 2: faltaram prazo e papel responsável no enunciado."))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))` |
-| 83 | `favor_historia_prova` | `call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))` |
-| 84 | `favor_historia_prova` | `call favor_historia_acesso("prova", _("Helena tem meia hora para rever um caso, independentemente da nota. A mesa continua pública fora da reserva acompanhada."))` |
+| 7 | `favor_historia_prova` | `call convivencia_trocar_contato("favor_helena")` |
+| 9 | `favor_historia_prova` | `call favor_historia_convite("prova")` |
+| 16 | `favor_historia_prova` | `call screen favor_folha(_("Trinta minutos antes da prova"), [(_("A folha disponível para todos"), _("Observar o que muda; registrar; perguntar o que falta; conferir com um exemplo.")), (_("Sobre a avaliação"), _("Questão 1: atualização, 2 pontos; verificação, 2. Questão 2: explicitar informação faltante, 3; pergunta ou hipótese coerente, 3. Descanso e amizade não entram na nota."))], [("simulado", _("Fazer perguntas um ao outro"), _("Quem recebe o guarda-chuva quando a sala fecha? A pergunta vai para o topo da folha.")), ("fluxo", _("Reconstruir o empréstimo num desenho"), _("Pessoa retira → sala registra → devolução. O fechamento da sala fica marcado como lacuna.")), ("descanso", _("Guardar a folha e descansar"), _("Você conserva o resumo básico e confere o horário. Não há erro automático por descansar."))], origem=_("Projeto e Sociedade · estudo opcional"), imagem=favor_historia_asset("aviso_prova", "artefatos"))` |
+| 28 | `favor_historia_prova` | `call convivencia_trocar_contato("favor_helena")` |
+| 33 | `favor_historia_prova` | `call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"), solucao="registro_verificacao")` |
+| 41 | `favor_historia_prova` | `call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), solucao="ambiguidade")` |
+| 67 | `favor_historia_prova` | `call convivencia_trocar_contato("favor_helena")` |
+| 80 | `favor_historia_prova` | `call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · não altera a avaliação do estágio.")), (_("Anotação de Helena"), _("Questão 1: retirar, atualizar e comparar. Questão 2: faltaram prazo e papel responsável no enunciado."))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_historia_asset("folha_prova", "artefatos"))` |
+| 90 | `favor_historia_prova` | `call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))` |
+| 91 | `favor_historia_prova` | `call favor_historia_acesso("prova", _("Helena tem meia hora para rever um caso, independentemente da nota. A mesa continua pública fora da reserva acompanhada."))` |
+| 97 | `favor_historia_prova` | `call convivencia_trocar_contato("favor_helena")` |
 
 </details>
 

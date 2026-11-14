@@ -233,9 +233,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `co_03_casa_sem1` · linha 63 | "Valeu! Vou dar uma olhada e anotar as dúvidas." | `add_friendship_point("co_mentora", 1)` |
-| `co_03_casa_sem1` · linha 67 | "Preciso ler tudo no fim de semana?" | Resposta: co_mentora "(mensagem) Não. Segunda a gente lê junto. Fim de semana é descanso." |
-| `co_03_casa_sem1` · linha 70 | Só curtir a mensagem. | Resposta: "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}" |
+| `co_03_casa_sem1` · linha 64 | "Valeu! Vou dar uma olhada e anotar as dúvidas." | `add_friendship_point("co_mentora", 1)` |
+| `co_03_casa_sem1` · linha 68 | "Preciso ler tudo no fim de semana?" | Resposta: co_mentora "(mensagem) Não. Segunda a gente lê junto. Fim de semana é descanso." |
+| `co_03_casa_sem1` · linha 71 | Só curtir a mensagem. | Resposta: "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}" |
 
 </details>
 
@@ -254,13 +254,13 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 20 | `play music music_home_reflecting fadein 2.0` |
 | 21 | `scene bg cozinha_noite` |
 | 24 | `show npc_roommate neutral at compasso_posicao(right_zoom)` |
-| 28 | `show npc_roommate base_thinking` |
-| 31 | `show npc_roommate base_positive` |
-| 37 | `scene bg quarto_noite` |
-| 41 | `show item notebook_aberto as notebook at notebook_na_mesa` |
-| 52 | `play sound "audio/effects/cell_vibration.ogg"` |
-| 54 | `show co_mentora portrait at retrato_remoto` |
-| 82 | `scene black` |
+| 29 | `show npc_roommate base_thinking` |
+| 32 | `show npc_roommate base_positive` |
+| 38 | `scene bg quarto_noite` |
+| 42 | `show item notebook_aberto as notebook at notebook_na_mesa` |
+| 53 | `play sound "audio/effects/cell_vibration.ogg"` |
+| 55 | `show co_mentora portrait at retrato_remoto` |
+| 83 | `scene black` |
 
 </details>
 
@@ -272,7 +272,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 76 | `co_03_casa_sem1` | `call screen contacts_screen` |
+| 27 | `co_03_casa_sem1` | `call convivencia_trocar_contato("npc_roommate")` |
+| 77 | `co_03_casa_sem1` | `call screen contacts_screen` |
 
 </details>
 
@@ -1293,6 +1294,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `co_16_codificacao` · linha 44 | Escrever primeiro testes de caracterização do que o SGC faz hoje, inclusive a rotina das 72 h, e depois fazer a mudança pequena na camada. | `co_acerto("co_ok_abordagem")` |
 | `co_16_codificacao` · linha 51 | Copiar a consulta SQL do relatório antigo para ganhar tempo. | `co_erro("co_ok_abordagem")` |
 | `co_16_codificacao` · `if not co_ok_abordagem` · linha 65 | Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada. | Resposta: co_legado "Agora sim. Teste de caracterização registra o que o código faz hoje, mesmo que esteja errado." |
+| `co_16_codificacao` · `if pista_tem("co_p_norte")` · linha 90 | Contar o causo do [NOME_CO_LEGADO]: a supervisora de Manaus reclamou disso em 2015 | `pista_usar("co_p_norte")`; `add_friendship_point("co_legado", 0.5)` |
 | `co_16_codificacao` · `if pista_tem("co_p_norte")` · linha 99 | Seguir com o [NOME_CO_DEV] | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `co_16_codificacao` · linha 144 | Aprovo: os testes passaram e o [NOME_CO_DEV] tem mais experiência. | `co_erro("co_ok_review")` |
 | `co_16_codificacao` · linha 153 | Comento nomes de variáveis e formatação. | `co_erro("co_ok_review")` |
@@ -1410,6 +1412,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `co_17_testes_seguranca` · linha 150 | Registro como vulnerabilidade e levo para [NOME_CO_QUALIDADE] e [NOME_CO_LEGADO], sem procurar culpados. | `co_senha_relato = "registro"`; `add_friendship_point("co_qualidade", 1)` |
 | `co_17_testes_seguranca` · linha 157 | Pergunto ao [NOME_CO_LEGADO] como a senha foi parar ali antes de registrar. | `co_senha_relato = "historia"`; `add_friendship_point("co_legado", 1)` |
 | `co_17_testes_seguranca` · linha 168 | Posto no grupo geral da TI para todo mundo ver. | `co_senha_relato = "grupo"` |
+| `co_17_testes_seguranca` · `visível se pista_tem("co_p_senha")` · linha 174 | Mostrar o registro de sexta: o script de build também lê esse arquivo | `pista_usar("co_p_senha")`; `co_senha_relato = "registro"`; `add_friendship_point("co_qualidade", 1)` |
 
 </details>
 

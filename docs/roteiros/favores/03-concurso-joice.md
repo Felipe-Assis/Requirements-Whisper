@@ -58,8 +58,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 46 | Pedir uma repetição confortável e encerrar | `favor_escolher("concurso_joice", "observacao", "repetir")` |
-| `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 50 | Parar e guardar o relato | `favor_escolher("concurso_joice", "observacao", "relato")` |
+| `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 47 | Pedir uma repetição confortável e encerrar | `favor_escolher("concurso_joice", "observacao", "repetir")` |
+| `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 51 | Parar e guardar o relato | `favor_escolher("concurso_joice", "observacao", "relato")` |
 
 </details>
 
@@ -70,12 +70,12 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 38 | `repetir` | Pedir uma repetição, se estiver confortável | Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas. |
-| 38 | `relato` | Parar e comparar com a peça fora do corpo | Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina. |
-| 38 | `esconder` | Sugerir esconder essa área na foto | Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir. |
-| 65 | `acabada` | Sugerir uma versão menor e acabada | Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento. |
-| 65 | `prototipo` | Sugerir o protótipo com limites declarados | Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação. |
-| 65 | `aberta` | Sugerir a mostra sem julgamento | Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa. |
+| 39 | `repetir` | Pedir uma repetição, se estiver confortável | Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas. |
+| 39 | `relato` | Parar e comparar com a peça fora do corpo | Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina. |
+| 39 | `esconder` | Sugerir esconder essa área na foto | Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir. |
+| 66 | `acabada` | Sugerir uma versão menor e acabada | Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento. |
+| 66 | `prototipo` | Sugerir o protótipo com limites declarados | Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação. |
+| 66 | `aberta` | Sugerir a mostra sem julgamento | Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa. |
 
 </details>
 
@@ -91,20 +91,20 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 18 | `favor_historia_concurso_joice_cena` | `else` |
 | 20 | `favor_historia_concurso_joice_cena` | `if etapa == "preparar"` |
 | 24 | `favor_historia_concurso_joice_cena` | `if not _return` |
-| 39 | `favor_historia_concurso_joice_cena` | `if _return is False` |
-| 43 | `favor_historia_concurso_joice_cena` | `if _return == "esconder"` |
-| 54 | `favor_historia_concurso_joice_cena` | `else` |
-| 62 | `favor_historia_concurso_joice_cena` | `elif etapa == "confirmar"` |
-| 66 | `favor_historia_concurso_joice_cena` | `if _return is False` |
-| 75 | `favor_historia_concurso_joice_cena` | `elif etapa == "evento"` |
-| 80 | `favor_historia_concurso_joice_cena` | `if favor_historia_valor("concurso_joice", "modalidade") == "acabada"` |
-| 85 | `favor_historia_concurso_joice_cena` | `elif favor_historia_valor("concurso_joice", "modalidade") == "prototipo"` |
-| 91 | `favor_historia_concurso_joice_cena` | `else` |
-| 99 | `favor_historia_concurso_joice_cena` | `elif etapa == "relato"` |
-| 105 | `favor_historia_concurso_joice_cena` | `elif etapa == "retorno"` |
-| 107 | `favor_historia_concurso_joice_cena` | `if favor_historia_valor("concurso_joice", "modalidade") == "aberta"` |
-| 109 | `favor_historia_concurso_joice_cena` | `else` |
-| 117 | `favor_historia_concurso_joice_cena` | `elif etapa == "continuidade"` |
+| 40 | `favor_historia_concurso_joice_cena` | `if _return is False` |
+| 44 | `favor_historia_concurso_joice_cena` | `if _return == "esconder"` |
+| 55 | `favor_historia_concurso_joice_cena` | `else` |
+| 63 | `favor_historia_concurso_joice_cena` | `elif etapa == "confirmar"` |
+| 67 | `favor_historia_concurso_joice_cena` | `if _return is False` |
+| 76 | `favor_historia_concurso_joice_cena` | `elif etapa == "evento"` |
+| 81 | `favor_historia_concurso_joice_cena` | `if favor_historia_valor("concurso_joice", "modalidade") == "acabada"` |
+| 86 | `favor_historia_concurso_joice_cena` | `elif favor_historia_valor("concurso_joice", "modalidade") == "prototipo"` |
+| 92 | `favor_historia_concurso_joice_cena` | `else` |
+| 100 | `favor_historia_concurso_joice_cena` | `elif etapa == "relato"` |
+| 106 | `favor_historia_concurso_joice_cena` | `elif etapa == "retorno"` |
+| 108 | `favor_historia_concurso_joice_cena` | `if favor_historia_valor("concurso_joice", "modalidade") == "aberta"` |
+| 110 | `favor_historia_concurso_joice_cena` | `else` |
+| 118 | `favor_historia_concurso_joice_cena` | `elif etapa == "continuidade"` |
 
 </details>
 
@@ -121,20 +121,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 19 | `show expression favor_joice_imagem("thinking") as joice at right_zoom` |
 | 27 | `$ localidades_conteudo_limpar()` |
 | 30 | `show favor_nina neutral at favor_corpo_atelie` |
-| 35 | `show favor_nina explicando at favor_corpo_atelie` |
-| 37 | `show favor_nina neutral at favor_corpo_atelie` |
-| 41 | `$ localidades_conteudo_limpar()` |
-| 48 | `show favor_nina reacao at favor_corpo_atelie` |
-| 52 | `show favor_nina reacao at favor_corpo_atelie` |
-| 56 | `show favor_nina reacao at favor_corpo_atelie` |
-| 64 | `$ localidades_conteudo_mostrar("atelie", "confirmar")` |
-| 68 | `$ localidades_conteudo_limpar()` |
-| 76 | `$ cg_mostrar("j3")` |
-| 118 | `show favor_nina alternativo_neutral at favor_corpo_atelie` |
-| 122 | `show favor_nina alternativo_explicando at favor_corpo_atelie` |
-| 124 | `$ localidades_conteudo_mostrar("atelie", "continuidade")` |
-| 125 | `show favor_nina alternativo_reacao at favor_corpo_atelie` |
-| 130 | `$ localidades_conteudo_limpar()` |
+| 36 | `show favor_nina explicando at favor_corpo_atelie` |
+| 38 | `show favor_nina neutral at favor_corpo_atelie` |
+| 42 | `$ localidades_conteudo_limpar()` |
+| 49 | `show favor_nina reacao at favor_corpo_atelie` |
+| 53 | `show favor_nina reacao at favor_corpo_atelie` |
+| 57 | `show favor_nina reacao at favor_corpo_atelie` |
+| 65 | `$ localidades_conteudo_mostrar("atelie", "confirmar")` |
+| 69 | `$ localidades_conteudo_limpar()` |
+| 77 | `$ cg_mostrar("j3")` |
+| 119 | `show favor_nina alternativo_neutral at favor_corpo_atelie` |
+| 124 | `show favor_nina alternativo_explicando at favor_corpo_atelie` |
+| 126 | `$ localidades_conteudo_mostrar("atelie", "continuidade")` |
+| 127 | `show favor_nina alternativo_reacao at favor_corpo_atelie` |
+| 132 | `$ localidades_conteudo_limpar()` |
 
 </details>
 
@@ -148,10 +148,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 7 | `favor_historia_concurso_joice` | `call favor_historia_concurso_joice_cena(etapa) from _favor_historia_concurso_joice_cena` |
 | 23 | `favor_historia_concurso_joice_cena` | `call favor_historia_convite("concurso_joice")` |
-| 38 | `favor_historia_concurso_joice_cena` | `call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))` |
-| 65 | `favor_historia_concurso_joice_cena` | `call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))` |
-| 115 | `favor_historia_concurso_joice_cena` | `call favor_historia_presente("concurso_joice", "amostra_tecido", _("Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela."))` |
-| 116 | `favor_historia_concurso_joice_cena` | `call favor_historia_acesso("concurso_joice", _("Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8."))` |
+| 32 | `favor_historia_concurso_joice_cena` | `call convivencia_trocar_contato("favor_nina")` |
+| 39 | `favor_historia_concurso_joice_cena` | `call screen favor_folha(_("A cadeira entra no desenho"), [(_("Desenho antigo"), _("O recorte que Joice quer preservar atravessa a área apontada por Nina.")), (_("Costura marcada"), _("Nina relatou tensão ao levantar o braço. A careta sozinha não explica o que sentiu.")), (_("Cadeira"), _("O caimento muda ao sentar. A pessoa pode parar a observação a qualquer momento."))], [("repetir", _("Pedir uma repetição, se estiver confortável"), _("Nina aceita repetir uma vez, devagar, e depois tirar a peça. Anotar esse movimento apenas.")), ("relato", _("Parar e comparar com a peça fora do corpo"), _("Guardar o relato e apontar o desenho. Nenhuma nova prova é atribuída a Nina.")), ("esconder", _("Sugerir esconder essa área na foto"), _("Uma mudança de ângulo não altera a tensão da costura. Conversar com Joice antes de decidir."))], origem=_("Observação da mesma peça da semana 3"), imagem=favor_historia_asset("peca_cadeira"))` |
+| 66 | `favor_historia_concurso_joice_cena` | `call screen favor_folha(_("Ficha do Mercado das Oficinas"), [(_("Peça autoral em estudo"), _("Protótipos aceitos com limites declarados. A inscrição não exige uma coleção pronta.")), (_("Depois da revisão"), _("O recorte removido não volta para nenhuma modalidade. Evento na semana 7; escolha confirmada com Joice."))], [("acabada", _("Sugerir uma versão menor e acabada"), _("Competir com menos acessórios; mostrar caminhar e sentar. Menos variedade, mais acabamento.")), ("prototipo", _("Sugerir o protótipo com limites declarados"), _("Estudo em desenvolvimento. O processo fica visível; o acabamento ainda pesa na avaliação.")), ("aberta", _("Sugerir a mostra sem julgamento"), _("Retirar a modalidade competitiva dentro do prazo. Sem júri; mais tempo de conversa."))], origem=_("Autoria e decisão final de Joice"), imagem=favor_historia_asset("ficha_regulamento", "artefatos"))` |
+| 116 | `favor_historia_concurso_joice_cena` | `call favor_historia_presente("concurso_joice", "amostra_tecido", _("Joice oferece uma amostra do tecido realmente usado, presa à cópia do recorte simplificado. A peça inteira continua com ela."))` |
+| 117 | `favor_historia_concurso_joice_cena` | `call favor_historia_acesso("concurso_joice", _("Joice pode consultar uma mesa no ateliê para experimentar um retalho. Só haverá visita se houver janela e autorização até o fim da semana 8."))` |
+| 121 | `favor_historia_concurso_joice_cena` | `call convivencia_trocar_contato("favor_nina")` |
 
 </details>
 

@@ -56,12 +56,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 72 | Pôr a mesa mantendo a passagem livre | `favor_escolher("jantar", "tarefa", "mesa")` |
-| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 75 | Lavar os utensílios usados no preparo | `favor_escolher("jantar", "tarefa", "lavar")` |
-| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 91 | Deixar a panela lavada na cozinha | `favor_escolher("jantar", "panela", "ficou")` |
-| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 94 | Assumir a devolução da panela, se houver prazo possível | `fh_panela = favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))`; `favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")` |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 112 | Devolver a panela limpa | `favor_devolver("jantar", "jantar_panela_funda")`; `favor_escolher("jantar", "panela", "devolvida")` |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 115 | Manter a devolução pendente | Resposta: npc_roommate "Então vamos acertar isso antes da próxima refeição." |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 75 | Pôr a mesa mantendo a passagem livre | `favor_escolher("jantar", "tarefa", "mesa")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 78 | Lavar os utensílios usados no preparo | `favor_escolher("jantar", "tarefa", "lavar")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 94 | Deixar a panela lavada na cozinha | `favor_escolher("jantar", "panela", "ficou")` |
+| `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 97 | Assumir a devolução da panela, se houver prazo possível | `fh_panela = favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))`; `favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")` |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 118 | Devolver a panela limpa | `favor_devolver("jantar", "jantar_panela_funda")`; `favor_escolher("jantar", "panela", "devolvida")` |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 121 | Manter a devolução pendente | Resposta: npc_roommate "Então vamos acertar isso antes da próxima refeição." |
 
 </details>
 
@@ -72,9 +72,9 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 55 | `prato` | Arroz com legumes e a salada | Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem. |
-| 55 | `turnos` | Dois momentos, depois de consultar os convidados | Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo. |
-| 55 | `partes` | Reunir somente contribuições confirmadas | Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta. |
+| 58 | `prato` | Arroz com legumes e a salada | Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem. |
+| 58 | `turnos` | Dois momentos, depois de consultar os convidados | Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo. |
+| 58 | `partes` | Reunir somente contribuições confirmadas | Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta. |
 
 </details>
 
@@ -87,25 +87,25 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 20 | `favor_historia_jantar_cena` | `if etapa == "preparar"` |
-| 30 | `favor_historia_jantar_cena` | `if not _return` |
-| 34 | `favor_historia_jantar_cena` | `if game_hour < 15` |
-| 36 | `favor_historia_jantar_cena` | `else` |
-| 56 | `favor_historia_jantar_cena` | `if _return is False` |
-| 61 | `favor_historia_jantar_cena` | `if _return == "turnos"` |
-| 65 | `favor_historia_jantar_cena` | `elif _return == "partes"` |
-| 68 | `favor_historia_jantar_cena` | `else` |
-| 98 | `favor_historia_jantar_cena` | `if not fh_panela` |
-| 101 | `favor_historia_jantar_cena` | `elif etapa == "retorno"` |
-| 106 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "emprestada"` |
-| 117 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "prato"` |
-| 119 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "turnos"` |
-| 122 | `favor_historia_jantar_cena` | `else` |
-| 125 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "turnos"` |
-| 127 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "partes"` |
-| 129 | `favor_historia_jantar_cena` | `else` |
-| 139 | `favor_historia_jantar_cena` | `elif etapa == "continuidade"` |
-| 142 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "devolvida"` |
-| 145 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "panela") == "emprestada"` |
+| 33 | `favor_historia_jantar_cena` | `if not _return` |
+| 37 | `favor_historia_jantar_cena` | `if game_hour < 15` |
+| 39 | `favor_historia_jantar_cena` | `else` |
+| 59 | `favor_historia_jantar_cena` | `if _return is False` |
+| 64 | `favor_historia_jantar_cena` | `if _return == "turnos"` |
+| 68 | `favor_historia_jantar_cena` | `elif _return == "partes"` |
+| 71 | `favor_historia_jantar_cena` | `else` |
+| 101 | `favor_historia_jantar_cena` | `if not fh_panela` |
+| 104 | `favor_historia_jantar_cena` | `elif etapa == "retorno"` |
+| 111 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "emprestada"` |
+| 123 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "prato"` |
+| 125 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "turnos"` |
+| 128 | `favor_historia_jantar_cena` | `else` |
+| 131 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "cardapio") == "turnos"` |
+| 133 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "cardapio") == "partes"` |
+| 135 | `favor_historia_jantar_cena` | `else` |
+| 145 | `favor_historia_jantar_cena` | `elif etapa == "continuidade"` |
+| 149 | `favor_historia_jantar_cena` | `if favor_historia_valor("jantar", "panela") == "devolvida"` |
+| 153 | `favor_historia_jantar_cena` | `elif favor_historia_valor("jantar", "panela") == "emprestada"` |
 
 </details>
 
@@ -118,26 +118,26 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 21 | `show npc_roommate neutral at favor_colega_cozinha` |
-| 23 | `show favor_guto neutral at favor_corpo_cozinha_direita(30)` |
-| 24 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
-| 38 | `show favor_lia explicando at favor_corpo_cozinha_esquerda` |
-| 40 | `show favor_guto explicando at favor_corpo_cozinha_direita(0)` |
-| 42 | `show favor_lia reacao at favor_corpo_cozinha_esquerda` |
-| 49 | `$ cg_mostrar("favor_jantar")` |
-| 52 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
-| 53 | `show favor_guto reacao at favor_corpo_cozinha_direita(18)` |
-| 54 | `show npc_roommate neutral at favor_colega_cozinha` |
-| 102 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
-| 103 | `show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)` |
-| 107 | `show npc_roommate neutral at favor_colega_cozinha` |
-| 120 | `show npc_roommate neutral at favor_colega_cozinha` |
-| 124 | `show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)` |
-| 131 | `show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda` |
-| 133 | `show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)` |
-| 135 | `show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda` |
-| 140 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
-| 143 | `show npc_roommate neutral at favor_colega_cozinha` |
-| 146 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 24 | `show favor_guto neutral at favor_corpo_cozinha_direita(30)` |
+| 25 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
+| 41 | `show favor_lia explicando at favor_corpo_cozinha_esquerda` |
+| 43 | `show favor_guto explicando at favor_corpo_cozinha_direita(0)` |
+| 45 | `show favor_lia reacao at favor_corpo_cozinha_esquerda` |
+| 52 | `$ cg_mostrar("favor_jantar")` |
+| 55 | `show favor_lia neutral at favor_corpo_cozinha_esquerda` |
+| 56 | `show favor_guto reacao at favor_corpo_cozinha_direita(18)` |
+| 57 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 105 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
+| 106 | `show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)` |
+| 112 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 126 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 130 | `show favor_guto alternativo_explicando at favor_corpo_cozinha_direita(19)` |
+| 137 | `show favor_lia alternativo_explicando at favor_corpo_cozinha_esquerda` |
+| 139 | `show favor_guto alternativo_reacao at favor_corpo_cozinha_direita(14)` |
+| 141 | `show favor_lia alternativo_reacao at favor_corpo_cozinha_esquerda` |
+| 146 | `show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda` |
+| 150 | `show npc_roommate neutral at favor_colega_cozinha` |
+| 154 | `show npc_roommate neutral at favor_colega_cozinha` |
 
 </details>
 
@@ -150,12 +150,20 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | Linha | Label de origem | Chamada |
 |---|---|---|
 | 13 | `favor_historia_jantar` | `call favor_historia_jantar_cena(etapa) from _favor_historia_jantar_cena` |
-| 29 | `favor_historia_jantar_cena` | `call favor_historia_convite("jantar")` |
-| 45 | `favor_historia_jantar_cena` | `call screen favor_folha(_("O que já chegou à cozinha"), [(_("Prateleira compartilhada"), _("Arroz para a refeição e legumes. O pote marcado tem dono e almoço de amanhã: fica fechado.")), (_("Salada — Mari"), _("A tigela já está sob o bilhete, escondida pelos pratos. A salada chegou antes da notícia.")), (_("Mesa extensível"), _("Aberta, bloqueia a passagem até a pia. A extensão fica recolhida.")), (_("Panela do colega"), _("Pode ser usada com consentimento. Ele precisa dela limpa; levar para devolver é outro combinado."))], origem=_("Cozinha coletiva · contribuições confirmadas"), imagem=favor_historia_asset("jantar_bilhete_tigela"))` |
-| 55 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))` |
-| 89 | `favor_historia_jantar_cena` | `call favor_historia_presente("jantar", "jantar_receita", _("Lia oferece a receita do que foi servido, com quantidades e a salada já pronta anotada. A receita não produz ingredientes."))` |
-| 137 | `favor_historia_jantar_cena` | `call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))` |
-| 148 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Prateleira comunitária"), [(_("Compartilhado"), _("Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.")), (_("Particular"), _("Nome e destino continuam valendo. Participar não libera todos os potes."))], origem=_("Planejamento; nenhuma refeição ou ingrediente criado"), imagem=favor_historia_asset("jantar_prateleira_comunitaria"))` |
+| 23 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("npc_roommate")` |
+| 27 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("favor_guto")` |
+| 29 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("favor_lia")` |
+| 32 | `favor_historia_jantar_cena` | `call favor_historia_convite("jantar")` |
+| 48 | `favor_historia_jantar_cena` | `call screen favor_folha(_("O que já chegou à cozinha"), [(_("Prateleira compartilhada"), _("Arroz para a refeição e legumes. O pote marcado tem dono e almoço de amanhã: fica fechado.")), (_("Salada — Mari"), _("A tigela já está sob o bilhete, escondida pelos pratos. A salada chegou antes da notícia.")), (_("Mesa extensível"), _("Aberta, bloqueia a passagem até a pia. A extensão fica recolhida.")), (_("Panela do colega"), _("Pode ser usada com consentimento. Ele precisa dela limpa; levar para devolver é outro combinado."))], origem=_("Cozinha coletiva · contribuições confirmadas"), imagem=favor_historia_asset("jantar_bilhete_tigela"))` |
+| 58 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Uma refeição possível"), [(_("Tempo combinado"), _("Uma hora. Passagem livre. Quem cozinha também senta."))], [("prato", _("Arroz com legumes e a salada"), _("Um prato só. Molho guardado com autorização; mesa recolhida, cadeiras fora da passagem.")), ("turnos", _("Dois momentos, depois de consultar os convidados"), _("Lia e você comem no primeiro. Colega e Guto precisam assumir serviço e limpeza do segundo.")), ("partes", _("Reunir somente contribuições confirmadas"), _("Pão e fruta confirmados, salada já presente. ‘Vejo o que consigo’ não entra na conta."))], origem=_("Escolha do grupo · sem usar comida privada"))` |
+| 92 | `favor_historia_jantar_cena` | `call favor_historia_presente("jantar", "jantar_receita", _("Lia oferece a receita do que foi servido, com quantidades e a salada já pronta anotada. A receita não produz ingredientes."))` |
+| 108 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("favor_lia")` |
+| 110 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("favor_guto")` |
+| 114 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("npc_roommate")` |
+| 143 | `favor_historia_jantar_cena` | `call favor_historia_acesso("jantar", _("Participar do planejamento da prateleira é opcional. Não exige comida como taxa para conviver."))` |
+| 148 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("favor_lia")` |
+| 152 | `favor_historia_jantar_cena` | `call convivencia_trocar_contato("npc_roommate")` |
+| 156 | `favor_historia_jantar_cena` | `call screen favor_folha(_("Prateleira comunitária"), [(_("Compartilhado"), _("Só alimentos identificados e autorizados. A próxima contribuição ainda será combinada.")), (_("Particular"), _("Nome e destino continuam valendo. Participar não libera todos os potes."))], origem=_("Planejamento; nenhuma refeição ou ingrediente criado"), imagem=favor_historia_asset("jantar_prateleira_comunitaria"))` |
 
 </details>
 

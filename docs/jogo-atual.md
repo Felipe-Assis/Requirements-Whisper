@@ -22,7 +22,7 @@ Rafa é o colega da república. Joice acompanha as três rotas com conversas, vi
 
 A mochila reúne itens, celular e notebook. O notebook guarda registros, documentos, favores, conquistas e evidências do projeto. As oficinas permitem experimentar o cadastro clínico, a interface financeira e o fluxo de chamados. Alterar uma solução invalida a evidência anterior; consultar um documento não executa um teste nem publica uma entrega.
 
-A avaliação técnica deriva dos ensaios e da entrega registrada. Amizade é uma dimensão separada. Não fazer atividades opcionais não impede o fim da campanha principal. Há respostas locais no chat; a integração remota dos colegas da Saúde depende de serviço externo. O conteúdo remoto e a qualidade das respostas desse serviço não estão certificados pelo guia.
+A avaliação técnica deriva dos ensaios e da entrega registrada. Amizade é uma dimensão separada. Não fazer atividades opcionais não impede o fim da campanha principal. O celular oferece conversas roteirizadas com escolhas, assuntos pessoais e retomadas de fatos vividos, sem depender de rede. O cliente remoto permanece para integração futura, com ativação explícita; a campanha padrão não o utiliza. Nos desafios com solução definida, **Resolver comigo** aplica uma solução e deixa continuar; atividades abertas oferecem uma sugestão para adoção pelo jogador.
 
 ## Arte e som
 

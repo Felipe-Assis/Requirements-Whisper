@@ -4,6 +4,14 @@ As atividades usam três formas de resposta: escolhas com feedback escrito, mani
 
 O inventário [perguntas-e-respostas.csv](perguntas-e-respostas.csv) relaciona menus de trabalho a enunciado anterior, pergunta, opção, feedback literal, efeito, label e linha. O enunciado preserva, por exemplo, o item concreto antes de “Como você classifica?”. Feedbacks e efeitos aninhados mantêm possibilidades condicionais; não significam que todos ocorram juntos. [minigames-dados.md](minigames-dados.md) contém todas as reescritas de ambiguidade e os quadros completos de requisitos, critérios e testes. As [fichas das campanhas](../roteiros/README.md) mostram onde cada atividade entra e o que acontece antes e depois.
 
+## Ajuda para continuar
+
+**Resolver comigo** fica disponível desde o começo dos desafios com solução definida. O botão aplica uma solução válida pelas mesmas regras da atividade e apresenta o resultado; não exige tentativas erradas nem cria penalidade por pedir ajuda. Um erro anterior permanece registrado como primeira tentativa. Nas oficinas, a ajuda executa os ensaios reais; incorporar ou publicar a entrega continua sendo o passo explícito do projeto.
+
+Na Saúde, uma confirmação clínica ausente é obtida em conversa com a doutora antes de resolver a bancada. Na GranaGo, a demonstração do defeito precisa partir da amostra correta; uma operação parcial não vale como evidência completa. Na Copa, a ajuda reaproveita a revisão da equipe. Escolhas pessoais ou profissionais sem gabarito universal preservam suas alternativas.
+
+Escrita livre e organização visual oferecem **Ver uma sugestão**. Ver o exemplo e adotá-lo são ações diferentes: o texto próprio não é substituído silenciosamente e a autoavaliação continua com o jogador. Nas aulas, o botão usa a demonstração já existente. Fontes: [atividades](../../game/scripts/mechanics/learning_activities.rpy), [ajuda pela interface](../../game/tests/ajuda_desafios.rpy).
+
 ## Escolha orientada e classificação
 
 Nas entrevistas, classificação, inspeção e testes, `decisao(id, adequada)` guarda a primeira escolha. A revisão orientada pode ensinar a resposta e deixar a história seguir; ela não converte a tentativa inicial em acerto. As consequências ficam nas cenas, não em uma pontuação global genérica.

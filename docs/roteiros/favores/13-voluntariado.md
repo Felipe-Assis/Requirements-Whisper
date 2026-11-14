@@ -56,14 +56,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 34 | Uma mesa comprida, ferramentas no centro | `favor_escolher("voluntariado", "mesa", "comprida")` |
-| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 36 | Duas mesas menores, materiais divididos | `favor_escolher("voluntariado", "mesa", "duas")` |
-| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 40 | Entregar o calendário revisado a Aline | `favor_escolher("voluntariado", "calendario_aprovado", True)`; `favor_retornar("voluntariado", "preparar")` |
-| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 44 | Deixar como rascunho, sem substituir o aviso | `localidades_conteudo_limpar()`; `return False` |
-| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 65 | Guardar foto consentida da mesa vazia e do caderno | `favor_escolher("voluntariado", "lembranca", "foto_mesa")` |
-| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 68 | Guardar só uma anotação do relato | `favor_escolher("voluntariado", "lembranca", "relato")` |
-| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 85 | Reforçar a dobra antes de encerrar | `favor_escolher("voluntariado", "caderno", "reforcado")` |
-| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 87 | Manter a marca e terminar o caderno | `favor_escolher("voluntariado", "caderno", "marca")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 35 | Uma mesa comprida, ferramentas no centro | `favor_escolher("voluntariado", "mesa", "comprida")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 37 | Duas mesas menores, materiais divididos | `favor_escolher("voluntariado", "mesa", "duas")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 41 | Entregar o calendário revisado a Aline | `favor_escolher("voluntariado", "calendario_aprovado", True)`; `favor_retornar("voluntariado", "preparar")` |
+| `favor_historia_voluntariado` · `if etapa == "preparar"` · linha 45 | Deixar como rascunho, sem substituir o aviso | `localidades_conteudo_limpar()`; `return False` |
+| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 67 | Guardar foto consentida da mesa vazia e do caderno | `favor_escolher("voluntariado", "lembranca", "foto_mesa")` |
+| `favor_historia_voluntariado` · `elif etapa == "retorno"` · linha 70 | Guardar só uma anotação do relato | `favor_escolher("voluntariado", "lembranca", "relato")` |
+| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 88 | Reforçar a dobra antes de encerrar | `favor_escolher("voluntariado", "caderno", "reforcado")` |
+| `favor_historia_voluntariado` · `elif etapa == "continuidade"` · linha 90 | Manter a marca e terminar o caderno | `favor_escolher("voluntariado", "caderno", "marca")` |
 
 </details>
 
@@ -74,8 +74,8 @@ A seleção apenas apresenta a prévia; o botão de confirmação devolve o valo
 
 | Linha | Valor | Escolha | Prévia / consequência descrita |
 |---|---|---|---|
-| 25 | `turnos` | Manhã confirmada e tarde explicitamente pendente | Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado. |
-| 25 | `menor` | Uma oficina menor pela manhã | Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário. |
+| 26 | `turnos` | Manhã confirmada e tarde explicitamente pendente | Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado. |
+| 26 | `menor` | Uma oficina menor pela manhã | Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário. |
 
 </details>
 
@@ -88,15 +88,15 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 5 | `favor_historia_voluntariado` | `if etapa == "preparar"` |
-| 13 | `favor_historia_voluntariado` | `if not _return` |
-| 26 | `favor_historia_voluntariado` | `if _return is False` |
-| 47 | `favor_historia_voluntariado` | `elif etapa == "retorno"` |
-| 49 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "plano") == "turnos"` |
-| 52 | `favor_historia_voluntariado` | `else` |
-| 57 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "mesa") == "comprida"` |
-| 59 | `favor_historia_voluntariado` | `else` |
-| 73 | `favor_historia_voluntariado` | `elif etapa == "continuidade"` |
-| 77 | `favor_historia_voluntariado` | `if not fh_chave` |
+| 14 | `favor_historia_voluntariado` | `if not _return` |
+| 27 | `favor_historia_voluntariado` | `if _return is False` |
+| 48 | `favor_historia_voluntariado` | `elif etapa == "retorno"` |
+| 50 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "plano") == "turnos"` |
+| 54 | `favor_historia_voluntariado` | `else` |
+| 59 | `favor_historia_voluntariado` | `if favor_historia_valor("voluntariado", "mesa") == "comprida"` |
+| 61 | `favor_historia_voluntariado` | `else` |
+| 75 | `favor_historia_voluntariado` | `elif etapa == "continuidade"` |
+| 80 | `favor_historia_voluntariado` | `if not fh_chave` |
 
 </details>
 
@@ -108,16 +108,16 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 15 | `$ localidades_conteudo_limpar()` |
-| 17 | `$ localidades_conteudo_mostrar("pontes", "preparar")` |
-| 22 | `$ cg_mostrar("favor_voluntariado")` |
-| 27 | `$ localidades_conteudo_limpar()` |
-| 45 | `$ localidades_conteudo_limpar()` |
-| 55 | `$ localidades_conteudo_mostrar("pontes", "retorno")` |
-| 79 | `$ localidades_conteudo_limpar()` |
-| 81 | `$ localidades_conteudo_mostrar("pontes", "continuidade")` |
-| 91 | `$ localidades_conteudo_limpar()` |
-| 97 | `$ localidades_conteudo_limpar()` |
+| 16 | `$ localidades_conteudo_limpar()` |
+| 18 | `$ localidades_conteudo_mostrar("pontes", "preparar")` |
+| 23 | `$ cg_mostrar("favor_voluntariado")` |
+| 28 | `$ localidades_conteudo_limpar()` |
+| 46 | `$ localidades_conteudo_limpar()` |
+| 57 | `$ localidades_conteudo_mostrar("pontes", "retorno")` |
+| 82 | `$ localidades_conteudo_limpar()` |
+| 84 | `$ localidades_conteudo_mostrar("pontes", "continuidade")` |
+| 94 | `$ localidades_conteudo_limpar()` |
+| 100 | `$ localidades_conteudo_limpar()` |
 
 </details>
 
@@ -129,10 +129,13 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 12 | `favor_historia_voluntariado` | `call favor_historia_convite("voluntariado")` |
-| 18 | `favor_historia_voluntariado` | `call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))` |
-| 25 | `favor_historia_voluntariado` | `call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))` |
-| 72 | `favor_historia_voluntariado` | `call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))` |
+| 9 | `favor_historia_voluntariado` | `call convivencia_trocar_contato("favor_aline")` |
+| 13 | `favor_historia_voluntariado` | `call favor_historia_convite("voluntariado")` |
+| 19 | `favor_historia_voluntariado` | `call screen favor_folha(_("Quem cabe no papel"), [(_("Aline · confirmado"), _("Manhã, oficina de cadernos e organização. Precisa sair às 12h.")), (_("Rosa · confirmado"), _("10h–12h, apoio de montagem e recolhimento. Não ofereceu dar uma oficina.")), (_("Davi · aguardando resposta"), _("Chega às 14h; ainda não confirmou se fica até 16h.")), (_("Pessoa extra"), _("Cartão vazio. Não representa alguém confirmado."))], origem=_("Disponibilidades fictícias · Janela Aberta"), imagem=favor_historia_asset("pontes_cartoes_disponibilidade", "artefatos"))` |
+| 26 | `favor_historia_voluntariado` | `call screen favor_folha(_("O sábado possível"), [(_("O que Aline quer preservar"), _("Uma mesa onde dê para terminar algo e tempo para Rosa recolher o material sem esticar o dia."))], [("turnos", _("Manhã confirmada e tarde explicitamente pendente"), _("Cadernos, 10h–12h, Aline com apoio de Rosa. Carimbos, 14h–16h, só se Davi confirmar; avisar antes do sábado.")), ("menor", _("Uma oficina menor pela manhã"), _("Cadernos, 10h–12h. Carimbos ficam para próxima data a combinar; ninguém cobre um turno imaginário."))], origem=_("Calendário revisado, ainda não oficina realizada"))` |
+| 52 | `favor_historia_voluntariado` | `call convivencia_trocar_contato("favor_aline")` |
+| 74 | `favor_historia_voluntariado` | `call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))` |
+| 77 | `favor_historia_voluntariado` | `call convivencia_trocar_contato("favor_aline")` |
 
 </details>
 

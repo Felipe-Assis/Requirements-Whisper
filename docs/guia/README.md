@@ -13,6 +13,7 @@ Este guia descreve o conteúdo implementado. Os planos e as pesquisas em outras 
 | Entender a história e acompanhar escolhas | [Roteiros por campanha e história](../roteiros/README.md) |
 | Consultar personagens, imagens, cenas e sons visualmente | [Atlas HTML](../catalogo/integral.html) |
 | Jogar e compreender as regras | [Mecânicas e estado](mecanicas.md) |
+| Conversar pelo celular e reencontrar pessoas pela cidade | [Convivência e celular](../roteiros/convivencia.md) |
 | Entender onde se pode ir e quanto custa | [Cidade e navegação](cidade.md) |
 | Identificar elenco, figurinos, cenários, objetos e CGs | [Direção de arte](arte.md) |
 | Ver todos os personagens, aparições e quantidade de falas | [Fichas do elenco e falantes episódicos](personagens.md) |

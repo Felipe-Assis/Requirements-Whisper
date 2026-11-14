@@ -16,6 +16,7 @@ O guia descreve a versão **1.8.0-trilhas**, declarada em `game/options.rpy`. As
 | Personagens, figurinos, cenários e recursos visuais | [Atlas HTML](catalogo/integral.html) e [guia de recursos](guia/README.md) |
 | Música, ambiência e reações | [Guia de áudio](guia/README.md) e [audioteca](catalogo/audio.html) |
 | O que foi validado e o que precisa de playtest | [Validação integral](validacao/revisao-integral-2026-11-14.md) |
+| Evolução do celular, ajuda e identidades do elenco | [Convivência e celular](roteiros/convivencia.md) e [validação desta entrega](validacao/convivencia-chat-ajuda-2026-11-14.md) |
 | Qual cópia abrir | [Base do projeto](../BASE-DO-PROJETO.md) |
 
 ## Usar como blueprint
