@@ -19,8 +19,9 @@ ferramenta estiver indisponível; exatamente uma etapa fica em andamento.
 - Concluído: gerar seis candidatas separadas e preparar comparações revisáveis.
 - Concluído: implementar seleção por história e tocador conforme decisões.
 - Concluído: verificações técnicas no escopo abaixo, com uma falha preexistente.
-- Em andamento: documentação, commits seletivos e encaminhamento da limpeza bloqueada.
-- Pendente: decisão artística do piloto, revisão das demais histórias e eventual segundo lote.
+- Concluído: documentação e commit seletivo na main; limpeza bloqueada registrada para o coordenador.
+- Em andamento: decisão artística do piloto, com material concreto para avaliação.
+- Pendente: revisão artística das demais histórias e eventual segundo lote.
 
 ## Evidências iniciais
 
@@ -209,3 +210,14 @@ acima; as evidências úteis já estão nos documentos permanentes. O coordenado
 pode remover seus logs, saves sintéticos e capturas depois de conferir que
 nenhum processo desta tarefa a usa. O catálogo do Orca fica aberto para revisão
 artística, página `62523312-5d87-4f29-92f3-76b0b0844d78`.
+
+Entrega técnica integrada diretamente na `main`: `b5a28d9` —
+`Adiciona trilha por favor e tocador de recompensa`. O índice ficou vazio após
+o commit e os arquivos próprios ficaram limpos; alterações de outras sessões
+continuam no checkout. Não houve push nem nova branch/worktree a remover.
+
+Conferência posterior: produção própria preservada com 40 arquivos e
+440.208.550 bytes (~420 MiB); temporários aguardando limpeza com 174 arquivos e
+27.135.870 bytes (~25,9 MiB). Espaço: C: 98,66 GiB; X: 324,49 GiB. Responsável
+pelos temporários bloqueados: coordenador; revisão em 14/11/2026 na próxima
+resposta. Nenhum processo de áudio desta execução ficou ativo.
