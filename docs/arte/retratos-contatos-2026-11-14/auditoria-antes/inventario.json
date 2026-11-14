@@ -1,0 +1,977 @@
+[
+  {
+    "id": "developer_ai",
+    "nome": "Lucas",
+    "portrait": "images/characters/developer_ai/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "7b028bed440bfb8c7e17e9ed674e34b6434136b8c6722745ccb557ecb3e19704",
+    "name": "Lucas",
+    "source": "game/images/characters/developer_ai/portrait.png",
+    "target": "game/images/characters/developer_ai/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_requirements",
+    "nome": "Emily",
+    "portrait": "images/characters/developer_requirements/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "5846f5a36350c76a8e517ea6d522d8e1e95ba94c72de575b0c1d3f28b65c6b25",
+    "name": "Emily",
+    "source": "game/images/characters/developer_requirements/portrait.png",
+    "target": "game/images/characters/developer_requirements/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_coding",
+    "nome": "Joseph",
+    "portrait": "images/characters/developer_coding/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929",
+    "name": "Joseph",
+    "source": "game/images/characters/developer_coding/portrait.png",
+    "target": "game/images/characters/developer_coding/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_management",
+    "nome": "Robert",
+    "portrait": "images/characters/developer_management/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "a0d64e4bcc9a9aac66fc74a576d22ae5b174c052e2b7135aecc554aadf173fc1",
+    "name": "Robert",
+    "source": "game/images/characters/developer_management/portrait.png",
+    "target": "game/images/characters/developer_management/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_quality",
+    "nome": "Daiana",
+    "portrait": "images/characters/developer_quality/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5",
+    "name": "Daiana",
+    "source": "game/images/characters/developer_quality/portrait.png",
+    "target": "game/images/characters/developer_quality/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_project",
+    "nome": "Heitor",
+    "portrait": "images/characters/developer_project/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a",
+    "name": "Heitor",
+    "source": "game/images/characters/developer_project/portrait.png",
+    "target": "game/images/characters/developer_project/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_security",
+    "nome": "Mateus",
+    "portrait": "images/characters/developer_security/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "ffecb888f777d9312eaad025cc67f0e4290ab719ccc5b9984593d29b26dd7301",
+    "name": "Mateus",
+    "source": "game/images/characters/developer_security/portrait.png",
+    "target": "game/images/characters/developer_security/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "developer_test",
+    "nome": "César",
+    "portrait": "images/characters/developer_test/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "6b8d63d2757e731493e2b99ab9f5889f37439ebee0b93df00125951702129f18",
+    "name": "César",
+    "source": "game/images/characters/developer_test/portrait.png",
+    "target": "game/images/characters/developer_test/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "doutora_1",
+    "nome": "Dra. Michelle",
+    "portrait": "images/characters/doutora_1/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "197d724a5637eb00d2f075bda805f493afd47e1b48047cdacfa888d5937bb67e",
+    "name": "Dra. Michelle",
+    "source": "game/images/characters/doutora_1/portrait.png",
+    "target": "game/images/characters/doutora_1/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "doutora_2",
+    "nome": "Dra. Nathalia",
+    "portrait": "images/characters/doutora_2/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "90efa26e7525f31ac0816bdbbd7f98df83bb4fd39ca84241034368e6e8eb576b",
+    "name": "Dra. Nathalia",
+    "source": "game/images/characters/doutora_2/portrait.png",
+    "target": "game/images/characters/doutora_2/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_mentora",
+    "nome": "Tainá",
+    "portrait": "images/characters/st_mentora/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "e6ab64d818714c13dbf804f814784c13bba8d2a3a03ed4a5f840f5b17cfd822e",
+    "name": "Tainá",
+    "source": "game/images/characters/st_mentora/portrait.png",
+    "target": "game/images/characters/st_mentora/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_techlead",
+    "nome": "Otávio",
+    "portrait": "images/characters/st_techlead/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+    "name": "Otávio",
+    "source": "game/images/characters/st_techlead/portrait.png",
+    "target": "game/images/characters/st_techlead/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_mobile",
+    "nome": "Davi",
+    "portrait": "images/characters/st_mobile/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "1649dbb77bda7fec49451a107ba10d5e4c2323aa37c17f057d1ed16cbec81ccc",
+    "name": "Davi",
+    "source": "game/images/characters/st_mobile/portrait.png",
+    "target": "game/images/characters/st_mobile/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_qualidade",
+    "nome": "Lorena",
+    "portrait": "images/evolucao/harmonizacao/lorena_portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c",
+    "name": "Lorena",
+    "source": "game/images/evolucao/harmonizacao/lorena_portrait.png",
+    "target": "game/images/evolucao/harmonizacao/lorena_portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_ceo",
+    "nome": "Vinícius",
+    "portrait": "images/characters/st_ceo/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "cb11e74c62b929637c97df1bb518b7bb18965a23ae87457f7cb68be3ed2c7483",
+    "name": "Vinícius",
+    "source": "game/images/characters/st_ceo/portrait.png",
+    "target": "game/images/characters/st_ceo/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "st_estudante",
+    "nome": "Bia",
+    "portrait": "images/evolucao/harmonizacao/bia_portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "635d3d20f63a298501adc5362484b411d28fb9e0e74ae795aa13925388f9f7c3",
+    "name": "Bia",
+    "source": "game/images/evolucao/harmonizacao/bia_portrait.png",
+    "target": "game/images/evolucao/harmonizacao/bia_portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_mentora",
+    "nome": "Valéria",
+    "portrait": "images/characters/co_mentora/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814",
+    "name": "Valéria",
+    "source": "game/images/characters/co_mentora/portrait.png",
+    "target": "game/images/characters/co_mentora/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_legado",
+    "nome": "Jorge",
+    "portrait": "images/characters/co_legado/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "9c6bd76a33779e46107a1d0d97ccd50a2c1652f18b1e3d9935f965ae7e8bbd32",
+    "name": "Jorge",
+    "source": "game/images/characters/co_legado/portrait.png",
+    "target": "game/images/characters/co_legado/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_dev",
+    "nome": "Kauã",
+    "portrait": "images/characters/co_dev/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "4cb8344ca0efe962936a84546e58687014023dfa6e17f3c6291a9a9135627118",
+    "name": "Kauã",
+    "source": "game/images/characters/co_dev/portrait.png",
+    "target": "game/images/characters/co_dev/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_qualidade",
+    "nome": "Ingrid",
+    "portrait": "images/characters/co_qualidade/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "8340e09c17ce189ae6cf3d01ed7b973f45568c43a18ea0830e04ce504d5690bd",
+    "name": "Ingrid",
+    "source": "game/images/characters/co_qualidade/portrait.png",
+    "target": "game/images/characters/co_qualidade/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_supervisora",
+    "nome": "Rosângela",
+    "portrait": "images/characters/co_supervisora/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1378,
+      1141
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "75090aa4129730f79c36845daaaf51e33f8819775ca94d28eecd105752daff23",
+    "name": "Rosângela",
+    "source": "game/images/characters/co_supervisora/portrait.png",
+    "target": "game/images/characters/co_supervisora/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "co_solicitante",
+    "nome": "Edson",
+    "portrait": "images/characters/co_solicitante/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      520,
+      430
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+    "name": "Edson",
+    "source": "game/images/characters/co_solicitante/portrait.png",
+    "target": "game/images/characters/co_solicitante/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "npc_roommate",
+    "nome": "Rafa",
+    "portrait": "images/evolucao/figurinos/npc_roommate_base_positive.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [
+      "game/images/characters/amigo/portrait.png"
+    ],
+    "sha256": "cbdebe648ba73c67a8a46a3b391efd15288c713160c23c4ab09685edb017778a",
+    "name": "Rafa",
+    "source": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+    "target": "game/images/characters/amigo/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "saude_npc_recepcao",
+    "nome": "Sônia",
+    "portrait": "images/characters/saude_npc_recepcao/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+    "name": "Sônia",
+    "source": "game/images/characters/saude_npc_recepcao/neutral.png",
+    "target": "game/images/characters/saude_npc_recepcao/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "saude_npc_ivo",
+    "nome": "Seu Ivo",
+    "portrait": "images/characters/saude_npc_ivo/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+    "name": "Seu Ivo",
+    "source": "game/images/characters/saude_npc_ivo/neutral.png",
+    "target": "game/images/characters/saude_npc_ivo/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "saude_npc_celia",
+    "nome": "Dona Célia",
+    "portrait": "images/characters/saude_npc_celia/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+    "name": "Dona Célia",
+    "source": "game/images/characters/saude_npc_celia/neutral.png",
+    "target": "game/images/characters/saude_npc_celia/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "st_npc_joana",
+    "nome": "Joana",
+    "portrait": "images/characters/st_npc_joana/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2",
+    "name": "Joana",
+    "source": "game/images/characters/st_npc_joana/neutral.png",
+    "target": "game/images/characters/st_npc_joana/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "st_npc_rayane",
+    "nome": "Rayane",
+    "portrait": "images/characters/st_npc_rayane/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+    "name": "Rayane",
+    "source": "game/images/characters/st_npc_rayane/neutral.png",
+    "target": "game/images/characters/st_npc_rayane/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "st_npc_italo",
+    "nome": "Ítalo",
+    "portrait": "images/characters/st_npc_italo/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600",
+    "name": "Ítalo",
+    "source": "game/images/characters/st_npc_italo/neutral.png",
+    "target": "game/images/characters/st_npc_italo/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_helena",
+    "nome": "Helena Duarte",
+    "portrait": "images/characters/helena/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "9ed74f1b46957c2dc6258892a037641e2f6f0c89bb77686383d7d772b6460d66",
+    "name": "Helena Duarte",
+    "source": "game/images/characters/helena/neutral.png",
+    "target": "game/images/characters/helena/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_nara",
+    "nome": "Nara",
+    "portrait": "images/characters/nara/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+    "name": "Nara",
+    "source": "game/images/characters/nara/neutral.png",
+    "target": "game/images/characters/nara/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_sergio",
+    "nome": "Sérgio",
+    "portrait": "images/characters/sergio/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+    "name": "Sérgio",
+    "source": "game/images/characters/sergio/neutral.png",
+    "target": "game/images/characters/sergio/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_malu",
+    "nome": "Antônio",
+    "portrait": "images/characters/malu/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+    "name": "Antônio",
+    "source": "game/images/characters/malu/neutral.png",
+    "target": "game/images/characters/malu/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_aline",
+    "nome": "Aline",
+    "portrait": "images/characters/aline/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+    "name": "Aline",
+    "source": "game/images/characters/aline/neutral.png",
+    "target": "game/images/characters/aline/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_bento",
+    "nome": "Bento",
+    "portrait": "images/characters/bento/neutral.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+    "name": "Bento",
+    "source": "game/images/characters/bento/neutral.png",
+    "target": "game/images/characters/bento/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "favor_nina",
+    "nome": "Nina",
+    "portrait": "images/characters/favor_nina/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8",
+    "name": "Nina",
+    "source": "game/images/characters/favor_nina/portrait.png",
+    "target": "game/images/characters/favor_nina/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_nair",
+    "nome": "Dona Nair",
+    "portrait": "images/characters/favor_nair/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "3f8e6595b626faaad22edd8cab55843446f014b4ed54fbd447fc366ffcd4fc59",
+    "name": "Dona Nair",
+    "source": "game/images/characters/favor_nair/portrait.png",
+    "target": "game/images/characters/favor_nair/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_lia",
+    "nome": "Lia",
+    "portrait": "images/characters/favor_lia/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+    "name": "Lia",
+    "source": "game/images/characters/favor_lia/portrait.png",
+    "target": "game/images/characters/favor_lia/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_guto",
+    "nome": "Guto",
+    "portrait": "images/characters/favor_guto/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+    "name": "Guto",
+    "source": "game/images/characters/favor_guto/portrait.png",
+    "target": "game/images/characters/favor_guto/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_celina",
+    "nome": "Celina",
+    "portrait": "images/favores/personagens/celina_portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "2eedad82fa86efff93b8a5d6a464cb6ec462d2e463cc46a064c936e67e2f683d",
+    "name": "Celina",
+    "source": "game/images/favores/personagens/celina_portrait.png",
+    "target": "game/images/favores/personagens/celina_portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_ademar",
+    "nome": "Seu Ademar",
+    "portrait": "images/characters/favor_ademar/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "435960feb892a5b5efc3cfb6ca8ee459467dfa8a7623f8fcafe37655b3314bec",
+    "name": "Seu Ademar",
+    "source": "game/images/characters/favor_ademar/portrait.png",
+    "target": "game/images/characters/favor_ademar/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_dora",
+    "nome": "Dora",
+    "portrait": "images/characters/favor_dora/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "e36134b6eaee95de52f680ce2a50ebd9233aec0fed2e21f2b9ac1c0a116ad902",
+    "name": "Dora",
+    "source": "game/images/characters/favor_dora/portrait.png",
+    "target": "game/images/characters/favor_dora/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "favor_iara",
+    "nome": "Iara",
+    "portrait": "images/characters/favor_iara/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "7c29d5c4477618f3b02a284a2ce4559ae96e0189bae7930f9d7c605f20997fd4",
+    "name": "Iara",
+    "source": "game/images/characters/favor_iara/portrait.png",
+    "target": "game/images/characters/favor_iara/portrait.png",
+    "target_exists_before": true
+  },
+  {
+    "id": "copa_tomas",
+    "nome": "Tomás Azevedo",
+    "portrait": "images/characters/copa_tomas/a_aberto.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "935599cdcef6b413694ba4a6874d2071943beaa645249861de3979feda9804ab",
+    "name": "Tomás Azevedo",
+    "source": "game/images/characters/copa_tomas/a_aberto.png",
+    "target": "game/images/characters/copa_tomas/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "copa_danilo",
+    "nome": "Danilo Moura",
+    "portrait": "images/characters/copa_danilo/a_escuta.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "6819d4d45726f45ba091cd77a6748331edace5c907d3ecdc79555876d2de082f",
+    "name": "Danilo Moura",
+    "source": "game/images/characters/copa_danilo/a_escuta.png",
+    "target": "game/images/characters/copa_danilo/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "copa_renato",
+    "nome": "Renato Nakamura",
+    "portrait": "images/characters/copa_renato/b_conversa.png",
+    "portrait_crop": [
+      160,
+      0,
+      704,
+      704
+    ],
+    "exists": true,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": false,
+    "retratos_dedicados_existentes": [],
+    "sha256": "fb5f29ea83d273d437469939890eb8a641c77706fb60f42928d3a1c85888fadd",
+    "name": "Renato Nakamura",
+    "source": "game/images/characters/copa_renato/b_conversa.png",
+    "target": "game/images/characters/copa_renato/portrait.png",
+    "target_exists_before": false
+  },
+  {
+    "id": "joice",
+    "nome": "Joice",
+    "portrait": "images/characters/joice/portrait.png",
+    "portrait_crop": null,
+    "exists": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "dedicado_apontado": true,
+    "retratos_dedicados_existentes": [],
+    "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3",
+    "name": "Joice",
+    "source": "game/images/characters/joice/portrait.png",
+    "target": "game/images/characters/joice/portrait.png",
+    "target_exists_before": true
+  }
+]

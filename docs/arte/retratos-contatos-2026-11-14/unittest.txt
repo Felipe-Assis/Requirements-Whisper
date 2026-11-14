@@ -1,0 +1,9 @@
+......................................................................................................warning: in the working copy of 'tools/test_chat_roteiro.py', LF will be replaced by CRLF the next time Git touches it
+...warning: in the working copy of 'tools/test_chat_roteiro.py', LF will be replaced by CRLF the next time Git touches it
+..warning: in the working copy of 'tools/test_chat_roteiro.py', LF will be replaced by CRLF the next time Git touches it
+......................warning: in the working copy of 'game/demo.rpy', LF will be replaced by CRLF the next time Git touches it
+.....
+----------------------------------------------------------------------
+Ran 134 tests in 40.878s
+
+OK

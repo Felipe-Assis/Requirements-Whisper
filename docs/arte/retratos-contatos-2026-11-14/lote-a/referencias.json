@@ -1,0 +1,42 @@
+[
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\evolucao\\figurinos\\npc_roommate_base_positive.png",
+    "sha256": "cbdebe648ba73c67a8a46a3b391efd15288c713160c23c4ab09685edb017778a"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-emily.png",
+    "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png",
+    "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\saude_npc_recepcao\\neutral.png",
+    "sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\saude_npc_ivo\\neutral.png",
+    "sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\saude_npc_celia\\neutral.png",
+    "sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_joana\\neutral.png",
+    "sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_rayane\\neutral.png",
+    "sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\st_npc_italo\\neutral.png",
+    "sha256": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\helena\\neutral.png",
+    "sha256": "9ed74f1b46957c2dc6258892a037641e2f6f0c89bb77686383d7d772b6460d66"
+  }
+]

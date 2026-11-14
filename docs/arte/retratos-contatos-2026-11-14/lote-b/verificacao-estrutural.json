@@ -1,0 +1,104 @@
+{
+  "resultado": "aprovado",
+  "assets": [
+    {
+      "id": "favor_nara",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 491263,
+      "alpha_opaco": 543133,
+      "sha256": "67a47bc5c61506c3192fac395a935fd389f9b8ca516b27be4915591a22423874",
+      "source_preservado": true
+    },
+    {
+      "id": "favor_sergio",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 426860,
+      "alpha_opaco": 609042,
+      "sha256": "a4a25f8f0b5fabe9f218bc06fc68ccc6022071200738ab7c8258a956fc97f483",
+      "source_preservado": true
+    },
+    {
+      "id": "favor_malu",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 482272,
+      "alpha_opaco": 557501,
+      "sha256": "8778f8a876650e5d5a6eda0fbad07b5fa6fbea052c6bd9cbf86d60d55be2dd1d",
+      "source_preservado": true
+    },
+    {
+      "id": "favor_aline",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 371864,
+      "alpha_opaco": 663128,
+      "sha256": "5d9aff59ceca4def1d62dab2f998894b90a089f09651f29278903c4250ef8c7e",
+      "source_preservado": true
+    },
+    {
+      "id": "favor_bento",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 546899,
+      "alpha_opaco": 493032,
+      "sha256": "4ddcb78c7799fd502918b50676424b9dd978b711b8c95b8ed30bf219a3c7ea52",
+      "source_preservado": true
+    },
+    {
+      "id": "copa_tomas",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 468157,
+      "alpha_opaco": 565509,
+      "sha256": "9d4634340fcfa7420ca0b005b871581c8fc76bfd4b96213b17a356f2473db794",
+      "source_preservado": true
+    },
+    {
+      "id": "copa_danilo",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 517775,
+      "alpha_opaco": 520635,
+      "sha256": "9c0bf6acd4452dd2b605b843bf0315c40f444b432aed6ccf509c36ccade1d597",
+      "source_preservado": true
+    },
+    {
+      "id": "copa_renato",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_zero": 428650,
+      "alpha_opaco": 606236,
+      "sha256": "a551c674e03c93f87cde79af00f76f9faad7f7ffc1acdd8da8b11b2c2bf6839e",
+      "source_preservado": true
+    }
+  ],
+  "fontes_rpy_alteradas": 0,
+  "sprites_originais_preservados": 8,
+  "rejeicoes": 0
+}

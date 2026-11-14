@@ -24,6 +24,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
     $ tam = 28 if maior else 22
+    # Saves com o chat aberto podem conservar o caminho antigo no argumento.
+    $ retrato_atual = AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait", char_image)
     $ remoto = chat_remoto_ativado and not chat_is_offline(chat_contato_ativo)
     $ pode_enviar = (remoto and not is_waiting and user_input.strip() != "")
     $ assuntos = chat_roteiro_assuntos(chat_contato_ativo)
@@ -47,7 +49,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
             hbox:
                 xfill True
                 spacing 18
-                add Transform(char_image, crop=AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait_crop"), xysize=(96, 96), fit="contain") yalign 0.5
+                add Transform(retrato_atual, xysize=(96, 96), fit="contain") id "chat_retrato" yalign 0.5
                 vbox:
                     yalign 0.5
                     spacing 2

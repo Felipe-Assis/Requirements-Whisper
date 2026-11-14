@@ -1,0 +1,58 @@
+{
+  "resultado": "aprovado",
+  "assets": [
+    {
+      "id": "npc_roommate",
+      "target_sha256": "d22d1af1e70d6d9648ec9441b76e5a24da86e30dc78de7edcb2fb9c920c586e7",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "target_sha256": "132c10712739f86732dfd635d51f39d025c134230cde3ee6850667c8412612b6",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "saude_npc_ivo",
+      "target_sha256": "915dcdb2f8d8037099dd4637917a21518c33de69d63f61f5997d3da66d475653",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "saude_npc_celia",
+      "target_sha256": "8854874deb8e5edde1c80275597503a91d1fa571b2e163cdf5e3dc8259aee51c",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "st_npc_joana",
+      "target_sha256": "e903ad7ecc48dcd0f6b0b34dd24239af23544ac21d23b4b9056687355dc3de13",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "st_npc_rayane",
+      "target_sha256": "7e057156828c36499d21cd07a0d8969b6d56e8ceeae798ec86852d2439073b61",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "st_npc_italo",
+      "target_sha256": "e4fed9e62de6390876e2b2c9887f0e277add77797f15fecc6404df1dd535f4ad",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    },
+    {
+      "id": "favor_helena",
+      "target_sha256": "af6428aa3a394173e8c0d868a1d9376ceb20e546b360726e9ba85dc0af1a4556",
+      "source_preservado": true,
+      "portrait_close_visual": "aprovado"
+    }
+  ],
+  "quantidade": 8,
+  "novos": 7,
+  "substituidos": 1,
+  "fontes_originais_preservadas": 8,
+  "rejeicoes": 0
+}

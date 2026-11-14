@@ -8,9 +8,6 @@ transform grayscale_icon:
     ])
     alpha 0.8
 
-transform contact_icon:
-    xysize (140, 140)
-
 # Tile de contato: com foco (mouse ou teclado), fundo na cor de destaque.
 # Nome, disponibilidade e amizade vêm escritos; o cinza do retrato
 # indisponível é só reforço.
@@ -54,10 +51,12 @@ screen contact_tile(cid):
             vbox:
                 spacing 4
                 xalign 0.5
-                if _disponivel:
-                    add Transform(AMIGOS_DATA[cid]["portrait"], crop=AMIGOS_DATA[cid].get("portrait_crop"), fit="contain") at contact_icon xalign 0.5
-                else:
-                    add Transform(AMIGOS_DATA[cid]["portrait"], crop=AMIGOS_DATA[cid].get("portrait_crop"), fit="contain") at contact_icon, grayscale_icon xalign 0.5
+                fixed:
+                    xysize (140, 140)
+                    if _disponivel:
+                        add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(140, 140), fit="contain") id ("contato_retrato_" + cid) align (0.5, 0.5)
+                    else:
+                        add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(140, 140), fit="contain") at grayscale_icon id ("contato_retrato_" + cid) align (0.5, 0.5)
                 text _nome style "contato_tile_text" size (28 if _maior else 22) bold True
                 if _disponivel:
                     text _("Disponível") style "contato_tile_text" size (24 if _maior else 20)

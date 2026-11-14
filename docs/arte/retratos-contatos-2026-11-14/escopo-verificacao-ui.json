@@ -1,0 +1,13 @@
+{
+  "plataforma": "RenPy8.5.3; screens .rpy",
+  "contratos_lidos": [
+    "DESIGN.md",
+    "UX-CONTRACT.md"
+  ],
+  "auditor_html": {
+    "comando": "audit_project.py . --mode strict --output X:/dev-tmp/requirements-whisper/retratos-contatos-20261114/premium-audit.json",
+    "resultado": "interrompido pela coordenacao sem relatorio apos aproximadamente112segundos",
+    "limite": "Analisa .html/.js/.css, nao screens .rpy; nao usado como evidencia de aprovacao da UI."
+  },
+  "verificacao_aplicavel": "Lint e suites nativas de contatos/chat; capturas normal/ampliada e inspecao dos47retratos. Sem alteracao de tokens ou fluxos."
+}

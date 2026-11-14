@@ -1,0 +1,20 @@
+{
+  "python_casos": 134,
+  "RW_CGS_FINAL": "1",
+  "motor": [
+    {
+      "suite": "contatos_completos",
+      "casos": 45,
+      "assercoes": 434
+    },
+    {
+      "suite": "chat_roteiro",
+      "casos": 10,
+      "assercoes": 75
+    }
+  ],
+  "motor_casos": 55,
+  "motor_assercoes": 509,
+  "limite": "Casos skipped do SDK nao foram executados. Auditoria HTML nao mede screens RenPy.",
+  "regressao_legado": "Dois casos RED no widget antes da correcao; GREEN normal/ampliado com save/load na rodada final."
+}

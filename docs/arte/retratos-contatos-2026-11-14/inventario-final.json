@@ -1,0 +1,574 @@
+{
+  "contatos": 47,
+  "retratos_distintos": 47,
+  "corrigidos": 16,
+  "novos": 15,
+  "rafa_atualizado": 1,
+  "preservados_byte_a_byte": 31,
+  "assets": [
+    {
+      "id": "developer_ai",
+      "nome": "Lucas",
+      "portrait": "images/characters/developer_ai/portrait.png",
+      "sha256": "7b028bed440bfb8c7e17e9ed674e34b6434136b8c6722745ccb557ecb3e19704",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_requirements",
+      "nome": "Emily",
+      "portrait": "images/characters/developer_requirements/portrait.png",
+      "sha256": "5846f5a36350c76a8e517ea6d522d8e1e95ba94c72de575b0c1d3f28b65c6b25",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_coding",
+      "nome": "Joseph",
+      "portrait": "images/characters/developer_coding/portrait.png",
+      "sha256": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_management",
+      "nome": "Robert",
+      "portrait": "images/characters/developer_management/portrait.png",
+      "sha256": "a0d64e4bcc9a9aac66fc74a576d22ae5b174c052e2b7135aecc554aadf173fc1",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_quality",
+      "nome": "Daiana",
+      "portrait": "images/characters/developer_quality/portrait.png",
+      "sha256": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_project",
+      "nome": "Heitor",
+      "portrait": "images/characters/developer_project/portrait.png",
+      "sha256": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_security",
+      "nome": "Mateus",
+      "portrait": "images/characters/developer_security/portrait.png",
+      "sha256": "ffecb888f777d9312eaad025cc67f0e4290ab719ccc5b9984593d29b26dd7301",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "developer_test",
+      "nome": "César",
+      "portrait": "images/characters/developer_test/portrait.png",
+      "sha256": "6b8d63d2757e731493e2b99ab9f5889f37439ebee0b93df00125951702129f18",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "doutora_1",
+      "nome": "Dra. Michelle",
+      "portrait": "images/characters/doutora_1/portrait.png",
+      "sha256": "197d724a5637eb00d2f075bda805f493afd47e1b48047cdacfa888d5937bb67e",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "doutora_2",
+      "nome": "Dra. Nathalia",
+      "portrait": "images/characters/doutora_2/portrait.png",
+      "sha256": "90efa26e7525f31ac0816bdbbd7f98df83bb4fd39ca84241034368e6e8eb576b",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_mentora",
+      "nome": "Tainá",
+      "portrait": "images/characters/st_mentora/portrait.png",
+      "sha256": "e6ab64d818714c13dbf804f814784c13bba8d2a3a03ed4a5f840f5b17cfd822e",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_techlead",
+      "nome": "Otávio",
+      "portrait": "images/characters/st_techlead/portrait.png",
+      "sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_mobile",
+      "nome": "Davi",
+      "portrait": "images/characters/st_mobile/portrait.png",
+      "sha256": "1649dbb77bda7fec49451a107ba10d5e4c2323aa37c17f057d1ed16cbec81ccc",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_qualidade",
+      "nome": "Lorena",
+      "portrait": "images/evolucao/harmonizacao/lorena_portrait.png",
+      "sha256": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_ceo",
+      "nome": "Vinícius",
+      "portrait": "images/characters/st_ceo/portrait.png",
+      "sha256": "cb11e74c62b929637c97df1bb518b7bb18965a23ae87457f7cb68be3ed2c7483",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "st_estudante",
+      "nome": "Bia",
+      "portrait": "images/evolucao/harmonizacao/bia_portrait.png",
+      "sha256": "635d3d20f63a298501adc5362484b411d28fb9e0e74ae795aa13925388f9f7c3",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_mentora",
+      "nome": "Valéria",
+      "portrait": "images/characters/co_mentora/portrait.png",
+      "sha256": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_legado",
+      "nome": "Jorge",
+      "portrait": "images/characters/co_legado/portrait.png",
+      "sha256": "9c6bd76a33779e46107a1d0d97ccd50a2c1652f18b1e3d9935f965ae7e8bbd32",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_dev",
+      "nome": "Kauã",
+      "portrait": "images/characters/co_dev/portrait.png",
+      "sha256": "4cb8344ca0efe962936a84546e58687014023dfa6e17f3c6291a9a9135627118",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_qualidade",
+      "nome": "Ingrid",
+      "portrait": "images/characters/co_qualidade/portrait.png",
+      "sha256": "8340e09c17ce189ae6cf3d01ed7b973f45568c43a18ea0830e04ce504d5690bd",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_supervisora",
+      "nome": "Rosângela",
+      "portrait": "images/characters/co_supervisora/portrait.png",
+      "sha256": "75090aa4129730f79c36845daaaf51e33f8819775ca94d28eecd105752daff23",
+      "size": [
+        1378,
+        1141
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "co_solicitante",
+      "nome": "Edson",
+      "portrait": "images/characters/co_solicitante/portrait.png",
+      "sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "npc_roommate",
+      "nome": "Rafa",
+      "portrait": "images/characters/amigo/portrait.png",
+      "sha256": "d22d1af1e70d6d9648ec9441b76e5a24da86e30dc78de7edcb2fb9c920c586e7",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "saude_npc_recepcao",
+      "nome": "Sônia",
+      "portrait": "images/characters/saude_npc_recepcao/portrait.png",
+      "sha256": "132c10712739f86732dfd635d51f39d025c134230cde3ee6850667c8412612b6",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "saude_npc_ivo",
+      "nome": "Seu Ivo",
+      "portrait": "images/characters/saude_npc_ivo/portrait.png",
+      "sha256": "915dcdb2f8d8037099dd4637917a21518c33de69d63f61f5997d3da66d475653",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "saude_npc_celia",
+      "nome": "Dona Célia",
+      "portrait": "images/characters/saude_npc_celia/portrait.png",
+      "sha256": "8854874deb8e5edde1c80275597503a91d1fa571b2e163cdf5e3dc8259aee51c",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "st_npc_joana",
+      "nome": "Joana",
+      "portrait": "images/characters/st_npc_joana/portrait.png",
+      "sha256": "e903ad7ecc48dcd0f6b0b34dd24239af23544ac21d23b4b9056687355dc3de13",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "st_npc_rayane",
+      "nome": "Rayane",
+      "portrait": "images/characters/st_npc_rayane/portrait.png",
+      "sha256": "7e057156828c36499d21cd07a0d8969b6d56e8ceeae798ec86852d2439073b61",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "st_npc_italo",
+      "nome": "Ítalo",
+      "portrait": "images/characters/st_npc_italo/portrait.png",
+      "sha256": "e4fed9e62de6390876e2b2c9887f0e277add77797f15fecc6404df1dd535f4ad",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_helena",
+      "nome": "Helena Duarte",
+      "portrait": "images/characters/helena/portrait.png",
+      "sha256": "af6428aa3a394173e8c0d868a1d9376ceb20e546b360726e9ba85dc0af1a4556",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_nara",
+      "nome": "Nara",
+      "portrait": "images/characters/nara/portrait.png",
+      "sha256": "67a47bc5c61506c3192fac395a935fd389f9b8ca516b27be4915591a22423874",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_sergio",
+      "nome": "Sérgio",
+      "portrait": "images/characters/sergio/portrait.png",
+      "sha256": "a4a25f8f0b5fabe9f218bc06fc68ccc6022071200738ab7c8258a956fc97f483",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_malu",
+      "nome": "Antônio",
+      "portrait": "images/characters/malu/portrait.png",
+      "sha256": "8778f8a876650e5d5a6eda0fbad07b5fa6fbea052c6bd9cbf86d60d55be2dd1d",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_aline",
+      "nome": "Aline",
+      "portrait": "images/characters/aline/portrait.png",
+      "sha256": "5d9aff59ceca4def1d62dab2f998894b90a089f09651f29278903c4250ef8c7e",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_bento",
+      "nome": "Bento",
+      "portrait": "images/characters/bento/portrait.png",
+      "sha256": "4ddcb78c7799fd502918b50676424b9dd978b711b8c95b8ed30bf219a3c7ea52",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "favor_nina",
+      "nome": "Nina",
+      "portrait": "images/characters/favor_nina/portrait.png",
+      "sha256": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_nair",
+      "nome": "Dona Nair",
+      "portrait": "images/characters/favor_nair/portrait.png",
+      "sha256": "3f8e6595b626faaad22edd8cab55843446f014b4ed54fbd447fc366ffcd4fc59",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_lia",
+      "nome": "Lia",
+      "portrait": "images/characters/favor_lia/portrait.png",
+      "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_guto",
+      "nome": "Guto",
+      "portrait": "images/characters/favor_guto/portrait.png",
+      "sha256": "98d69482a19d4f34aa7315bf2119d79ea5072d017a2854531171528c546fab38",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_celina",
+      "nome": "Celina",
+      "portrait": "images/favores/personagens/celina_portrait.png",
+      "sha256": "2eedad82fa86efff93b8a5d6a464cb6ec462d2e463cc46a064c936e67e2f683d",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_ademar",
+      "nome": "Seu Ademar",
+      "portrait": "images/characters/favor_ademar/portrait.png",
+      "sha256": "435960feb892a5b5efc3cfb6ca8ee459467dfa8a7623f8fcafe37655b3314bec",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_dora",
+      "nome": "Dora",
+      "portrait": "images/characters/favor_dora/portrait.png",
+      "sha256": "e36134b6eaee95de52f680ce2a50ebd9233aec0fed2e21f2b9ac1c0a116ad902",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "favor_iara",
+      "nome": "Iara",
+      "portrait": "images/characters/favor_iara/portrait.png",
+      "sha256": "7c29d5c4477618f3b02a284a2ce4559ae96e0189bae7930f9d7c605f20997fd4",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    },
+    {
+      "id": "copa_tomas",
+      "nome": "Tomás Azevedo",
+      "portrait": "images/characters/copa_tomas/portrait.png",
+      "sha256": "9d4634340fcfa7420ca0b005b871581c8fc76bfd4b96213b17a356f2473db794",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "copa_danilo",
+      "nome": "Danilo Moura",
+      "portrait": "images/characters/copa_danilo/portrait.png",
+      "sha256": "9c0bf6acd4452dd2b605b843bf0315c40f444b432aed6ccf509c36ccade1d597",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "copa_renato",
+      "nome": "Renato Nakamura",
+      "portrait": "images/characters/copa_renato/portrait.png",
+      "sha256": "a551c674e03c93f87cde79af00f76f9faad7f7ffc1acdd8da8b11b2c2bf6839e",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "corrigido": true
+    },
+    {
+      "id": "joice",
+      "nome": "Joice",
+      "portrait": "images/characters/joice/portrait.png",
+      "sha256": "f42347e7d622586dc5a740ea7acb4035d971079914361890c744c036c320cfe3",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "corrigido": false
+    }
+  ]
+}

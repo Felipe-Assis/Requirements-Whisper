@@ -1,0 +1,75 @@
+[
+  {
+    "id": "npc_roommate",
+    "name": "Rafa",
+    "source": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+    "target": "game/images/characters/amigo/portrait.png",
+    "target_exists_before": true,
+    "source_sha256": "cbdebe648ba73c67a8a46a3b391efd15288c713160c23c4ab09685edb017778a",
+    "target_sha256_antes": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "saude_npc_recepcao",
+    "name": "Sônia",
+    "source": "game/images/characters/saude_npc_recepcao/neutral.png",
+    "target": "game/images/characters/saude_npc_recepcao/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "saude_npc_ivo",
+    "name": "Seu Ivo",
+    "source": "game/images/characters/saude_npc_ivo/neutral.png",
+    "target": "game/images/characters/saude_npc_ivo/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "saude_npc_celia",
+    "name": "Dona Célia",
+    "source": "game/images/characters/saude_npc_celia/neutral.png",
+    "target": "game/images/characters/saude_npc_celia/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "st_npc_joana",
+    "name": "Joana",
+    "source": "game/images/characters/st_npc_joana/neutral.png",
+    "target": "game/images/characters/st_npc_joana/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "st_npc_rayane",
+    "name": "Rayane",
+    "source": "game/images/characters/st_npc_rayane/neutral.png",
+    "target": "game/images/characters/st_npc_rayane/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "st_npc_italo",
+    "name": "Ítalo",
+    "source": "game/images/characters/st_npc_italo/neutral.png",
+    "target": "game/images/characters/st_npc_italo/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  },
+  {
+    "id": "favor_helena",
+    "name": "Helena Duarte",
+    "source": "game/images/characters/helena/neutral.png",
+    "target": "game/images/characters/helena/portrait.png",
+    "target_exists_before": false,
+    "source_sha256": "9ed74f1b46957c2dc6258892a037641e2f6f0c89bb77686383d7d772b6460d66",
+    "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae"
+  }
+]

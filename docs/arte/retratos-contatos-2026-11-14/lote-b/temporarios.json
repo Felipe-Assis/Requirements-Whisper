@@ -1,0 +1,126 @@
+{
+  "root": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b",
+  "files": [
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_danilo_portrait\\out.png",
+      "bytes": 1429986,
+      "sha256": "af0e8899d78dcad21939efaf1517eed417c26549c090408daf8330d4acbdf807"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_danilo_portrait\\run1.log",
+      "bytes": 32113,
+      "sha256": "dceef3bc9b3effa67cd8f4563c4fd772923bc2494defd2068083151b5adf180d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_danilo_portrait\\ultima.txt",
+      "bytes": 102,
+      "sha256": "d1a1ee3bf3939e35bd3d6eb88296d42ddd3717d99018995592b62fe4b4033c29"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_renato_portrait\\out.png",
+      "bytes": 1645088,
+      "sha256": "8bf8e788c9cbdc74ac77679a621065a1e5d09832a0962a1570a782805a9c568d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_renato_portrait\\run1.log",
+      "bytes": 30228,
+      "sha256": "e0a1c275d20f44510e6a1d7c7d697b83b1067c78a10226ddc1a7f27fbd751e88"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_renato_portrait\\ultima.txt",
+      "bytes": 102,
+      "sha256": "b92f9f335503d694d9292453825454491ebb10d19fca7564a61a8b89e4cb559e"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_tomas_portrait\\out.png",
+      "bytes": 1486237,
+      "sha256": "64c7c210d08e0864a337c00254e8c66fd9fb381781d858f81f981ffa226d552a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_tomas_portrait\\run1.log",
+      "bytes": 29354,
+      "sha256": "0cc0ab3fa18a05d77129cb4e693eacaae82cdec43b217ad3888339ecad71bf7a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\copa_tomas_portrait\\ultima.txt",
+      "bytes": 101,
+      "sha256": "961dda1c8a216d0459ec037485e7d8be894f34d30c1617e2797be6cffefe33e6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_aline_portrait\\out.png",
+      "bytes": 1689688,
+      "sha256": "b80491a424d49d5144f4242d5377f6d38890becc0307178edef43f95e175b5f6"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_aline_portrait\\run1.log",
+      "bytes": 28909,
+      "sha256": "bb9dac7a96086177d811a572ca1d6043212018f4f4bab4f7d5a31a9fba61c5ec"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_aline_portrait\\ultima.txt",
+      "bytes": 102,
+      "sha256": "543b9fed722b523eb506912d371fdb65995b05209515c7b61670572e4c70d166"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_bento_portrait\\out.png",
+      "bytes": 1329306,
+      "sha256": "701e13a925f77301ce2f5ff03464cccb1b7a4a1b8e25410122a177d5efb11ed7"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_bento_portrait\\run1.log",
+      "bytes": 29374,
+      "sha256": "fed431968f80cae1dc7205655b9bf69f9a191bded23e0988923813600eb12893"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_bento_portrait\\ultima.txt",
+      "bytes": 102,
+      "sha256": "19b3790d8e84d1432a1016ada093953df784f8689d30ace4fd374cfe7e685085"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_malu_portrait\\out.png",
+      "bytes": 1389832,
+      "sha256": "040fc164494fb568565dd89af38cc3285a459778d138ae1d5a8f929a7cb02bff"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_malu_portrait\\run1.log",
+      "bytes": 24813,
+      "sha256": "b61929efa264fba6dbd2423c2d19eeaf85dc4b0f87b42bf6d886fdff46fd2263"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_malu_portrait\\ultima.txt",
+      "bytes": 101,
+      "sha256": "589514ac758b81fb06306dd928e7b88ef93964e315866bce2d8c39a00259d805"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_nara_portrait\\out.png",
+      "bytes": 1391478,
+      "sha256": "3d47e345148b5297b5f0f09b886232f054fd162fa3f9cc804e413b501a587829"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_nara_portrait\\run1.log",
+      "bytes": 29237,
+      "sha256": "cb5a8456de73d431e92124440271eb6e0ab613362b96c7a86da74e3fa44d5238"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_nara_portrait\\ultima.txt",
+      "bytes": 101,
+      "sha256": "336777f18eca234ee69b9e01cffe8a2e96a05e5c414d2babb36622b93fa5ca30"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_sergio_portrait\\out.png",
+      "bytes": 1665247,
+      "sha256": "fea9abad813240c9aede35ecd3e4be40da841a158e03b31821f3fea2321e3deb"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_sergio_portrait\\run1.log",
+      "bytes": 28679,
+      "sha256": "bb63c6b6b6bc07705f7f6f51a238608825feb9c88d79cabc8a6ee2af8025578a"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\retratos-contatos-20261114\\lote-b\\staging\\favor_sergio_portrait\\ultima.txt",
+      "bytes": 103,
+      "sha256": "491b8faa6a81dcad483333678b399d6f0f96258ef9804bf0c3adcd16559c731c"
+    }
+  ],
+  "bytes": 12260383
+}

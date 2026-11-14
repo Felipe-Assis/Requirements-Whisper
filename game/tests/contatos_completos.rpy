@@ -1,4 +1,18 @@
 # Opt-in: a grade cheia inclui Joice e usa o call screen da cena.
+init python:
+    def rw_contatos_retrato_arquivo(screen_name, widget_id):
+        imagem = renpy.get_displayable(screen_name, widget_id)
+        while getattr(imagem, "child", None) is not None:
+            imagem = imagem.child
+        return getattr(imagem, "filename", None)
+
+
+label rw_contatos_chat_legado_fluxo:
+    call screen chat_with_backend(NOME_NPC_ROOMMATE, "images/evolucao/figurinos/npc_roommate_base_positive.png")
+    "A conversa antiga voltou à mesma cena."
+    return
+
+
 label rw_contatos_completos_fluxo:
     "A lista completa será aberta nesta cena."
     window hide
@@ -62,6 +76,57 @@ testsuite contatos_completos:
         advance until "A lista completa voltou à mesma cena."
         assert eval rw_contatos_completos_retornos == 1
         assert not screen "contacts_screen"
+
+    testcase retratos_proprios_na_grade_e_no_chat:
+        parameter cid = ["npc_roommate", "saude_npc_recepcao", "saude_npc_ivo", "saude_npc_celia", "st_npc_joana", "st_npc_rayane", "st_npc_italo", "favor_helena", "favor_nara", "favor_sergio", "favor_malu", "favor_aline", "favor_bento", "copa_tomas", "copa_danilo", "copa_renato", "developer_requirements"]
+        parameter maior = [False, True]
+        $ chosen_job = CONTATOS_CIDADE.get(cid, {}).get("rota") or "saude"
+        $ persistent.texto_maior = maior
+        $ joice_conhecida = False
+        $ chat_conhecer(cid)
+        $ setattr(store, "contato_" + cid, True)
+        $ setattr(store, "disponivel_" + cid, True)
+        assert eval AMIGOS_DATA[cid]["portrait"].endswith("portrait.png")
+        assert eval "portrait_crop" not in AMIGOS_DATA[cid]
+        assert eval renpy.loadable(AMIGOS_DATA[cid]["portrait"])
+        run Jump("rw_contatos_completos_fluxo")
+        advance until screen "contacts_screen"
+        assert eval renpy.get_displayable("contacts_screen", "contato_retrato_" + cid) is not None
+        if eval maior and cid in ("npc_roommate", "copa_renato", "developer_requirements"):
+            screenshot rw_insp.cap("retrato_grade_" + cid, maior)
+        click id ("contato_" + cid)
+        advance until screen "chat_with_backend"
+        assert eval chat_contato_ativo == cid
+        assert eval renpy.get_screen("chat_with_backend").scope["char_image"] == AMIGOS_DATA[cid]["portrait"]
+        assert eval renpy.get_screen("chat_with_backend").scope["char_name"] == AMIGOS_DATA[cid]["name"]
+        assert eval renpy.get_displayable("chat_with_backend", "chat_retrato") is not None
+        assert eval rw_contatos_retrato_arquivo("chat_with_backend", "chat_retrato") == AMIGOS_DATA[cid]["portrait"]
+        assert eval not is_waiting
+        if eval maior and cid in ("npc_roommate", "copa_renato", "developer_requirements"):
+            screenshot rw_insp.cap("retrato_chat_" + cid, maior)
+        click id "chat_fechar"
+        advance until "A lista completa voltou à mesma cena."
+        assert eval rw_contatos_completos_retornos == 1
+
+    testcase retrato_atual_ao_carregar_chat_com_argumento_antigo:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        $ contato_npc_roommate = True
+        $ disponivel_npc_roommate = True
+        $ chat_abrir("npc_roommate")
+        run Jump("rw_contatos_chat_legado_fluxo")
+        advance until screen "chat_with_backend"
+        assert eval rw_contatos_retrato_arquivo("chat_with_backend", "chat_retrato") == AMIGOS_DATA["npc_roommate"]["portrait"]
+        run Function(renpy.save, "rw-retrato-legado")
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Function(renpy.load, "rw-retrato-legado")
+        pause until screen "chat_with_backend"
+        assert eval chat_contato_ativo == "npc_roommate"
+        assert eval rw_contatos_retrato_arquivo("chat_with_backend", "chat_retrato") == AMIGOS_DATA["npc_roommate"]["portrait"]
+        keysym "K_ESCAPE"
+        advance until "A conversa antiga voltou à mesma cena."
 
     testcase teclado_abre_chat_e_retorna:
         parameter rota = ["saude", "startup", "corporativo"]

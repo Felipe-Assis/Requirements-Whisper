@@ -1,0 +1,2 @@
+Temporarios exclusivos neste lote: X:\dev-tmp\requirements-whisper\retratos-contatos-20261114\lote-a
+Preservar prompts/procedencia/QA antes da limpeza centralizada. A coordenacao verifica caminhos e links e tenta limpar uma unica vez. Nao excluir alvos bloqueados antigos. Este worker nao executa exclusoes.

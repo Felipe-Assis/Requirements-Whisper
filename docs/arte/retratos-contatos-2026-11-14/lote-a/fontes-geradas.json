@@ -1,0 +1,101 @@
+{
+  "directories": [
+    {
+      "session": "01a1daf3-3caf-7922-b620-7a08e1e754c4",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3caf-7922-b620-7a08e1e754c4",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3caf-7922-b620-7a08e1e754c4\\exec-a9b3e43c-6dd7-4d32-b967-339a95140179.png",
+          "bytes": 1667885,
+          "sha256": "a1ab826ed07f499f47d184dd860d375c820a1b6b972e1297c198ddf07e386d82"
+        }
+      ],
+      "bytes": 1667885
+    },
+    {
+      "session": "01a1daf3-3cbb-7501-95bb-59386a98fda5",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3cbb-7501-95bb-59386a98fda5",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3cbb-7501-95bb-59386a98fda5\\exec-615fe32d-5e30-4f00-9545-4a07021864f9.png",
+          "bytes": 1653507,
+          "sha256": "5f16f3c43963a43ee4c2fcd0348a0d54e8e1e9cf5a20b28c4c9f9d193a801b7f"
+        }
+      ],
+      "bytes": 1653507
+    },
+    {
+      "session": "01a1daf4-a854-7d31-84b2-ad424213ba86",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-a854-7d31-84b2-ad424213ba86",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-a854-7d31-84b2-ad424213ba86\\exec-cc26ef86-dfeb-4f73-8136-f56420731953.png",
+          "bytes": 1581894,
+          "sha256": "68f1b3147917b640284d9671ec37c216893c6941dd1dbdbf440294b56ea6bd2d"
+        }
+      ],
+      "bytes": 1581894
+    },
+    {
+      "session": "01a1daf4-c097-7012-96b6-a251de7182f3",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-c097-7012-96b6-a251de7182f3",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-c097-7012-96b6-a251de7182f3\\exec-421a0698-7792-4ad4-8775-5fb6d06e06de.png",
+          "bytes": 1968529,
+          "sha256": "fe71e2ec9b0f5fa96d263dcc26e2f21d44954a4a907282ab44b27e3b6f412d39"
+        }
+      ],
+      "bytes": 1968529
+    },
+    {
+      "session": "01a1daf5-fd6c-74e0-bd25-dfce54b814bd",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf5-fd6c-74e0-bd25-dfce54b814bd",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf5-fd6c-74e0-bd25-dfce54b814bd\\exec-53b21338-e8dc-451b-84fd-328b77b4cf58.png",
+          "bytes": 1721013,
+          "sha256": "2c01b33f7fa99e6f4afd5ee1df0f62e25ab8f6a81803cdd02d870e7e5c79fab1"
+        }
+      ],
+      "bytes": 1721013
+    },
+    {
+      "session": "01a1daf6-48da-7973-b73d-c3780faf9310",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-48da-7973-b73d-c3780faf9310",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-48da-7973-b73d-c3780faf9310\\exec-f4c7c2db-95d2-4690-b1ff-7e7d6a3cd535.png",
+          "bytes": 2139061,
+          "sha256": "95a629f9acd05903901efef572d087cb03290fdd325b51d414a34ac1a19063b9"
+        }
+      ],
+      "bytes": 2139061
+    },
+    {
+      "session": "01a1daf7-4888-7c83-a8e1-aa078a229a58",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-4888-7c83-a8e1-aa078a229a58",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-4888-7c83-a8e1-aa078a229a58\\exec-6d5b8f51-2b74-41ba-8da1-306a43dca005.png",
+          "bytes": 1522860,
+          "sha256": "8d8c05d8a9ae978fbfeb08e49c81dd107f31f3bb4452c92a188f0e1a876744dc"
+        }
+      ],
+      "bytes": 1522860
+    },
+    {
+      "session": "01a1daf7-d235-71f1-8328-2cbc824f530e",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-d235-71f1-8328-2cbc824f530e",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-d235-71f1-8328-2cbc824f530e\\exec-b49a15bf-06c4-4ec8-bb82-b48a48019344.png",
+          "bytes": 1968303,
+          "sha256": "54a4bfe8a7cbe0f4d280843f0bc7a93e5cf7a82cb6dacb089603d7418894e05d"
+        }
+      ],
+      "bytes": 1968303
+    }
+  ],
+  "bytes": 14223052
+}

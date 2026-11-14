@@ -1,0 +1,42 @@
+[
+  {
+    "id": "favor_nara",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "favor_sergio",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "favor_malu",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "favor_aline",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "favor_bento",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "copa_tomas",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "copa_danilo",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  },
+  {
+    "id": "copa_renato",
+    "qa_visual": "aprovado",
+    "nota": "Geracao propria vista individualmente; close de cabeca/ombros, identidade/idade/roupa preservadas, sem maos/objetos/corpo inteiro."
+  }
+]

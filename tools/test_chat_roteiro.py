@@ -66,6 +66,17 @@ class RoteiroTests(unittest.TestCase):
         self.assertEqual('Antônio', registry['favor_malu']['name'])
         self.assertNotIn('favor_malu', self.ns['route_contacts_order']())
 
+    def test_contacts_use_distinct_portraits_instead_of_cropped_scene_sprites(self):
+        portraits = set()
+        for cid, data in self.ns['AMIGOS_DATA'].items():
+            with self.subTest(cid=cid):
+                portrait = data['portrait']
+                self.assertRegex(Path(portrait).stem, r'(?:^|_)portrait$')
+                self.assertNotIn('portrait_crop', data)
+                self.assertNotIn(portrait, portraits)
+                portraits.add(portrait)
+                self.assertTrue((ROOT / 'game' / portrait).is_file())
+
     def test_meeting_does_not_exchange_number_or_invent_a_history(self):
         self.ns['chat_conhecer']('favor_nina')
         self.assertTrue(self.ns['chat_contato_pode_trocar']('favor_nina'))

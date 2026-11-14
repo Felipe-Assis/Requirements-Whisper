@@ -1,0 +1,117 @@
+{
+  "directories": [
+    {
+      "id": "favor_nara",
+      "session": "01a1daf3-721b-7b20-b326-9700a324bfcf",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7b20-b326-9700a324bfcf",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7b20-b326-9700a324bfcf\\exec-eee84670-c5c5-499c-a3a4-65a049675e1e.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7b20-b326-9700a324bfcf\\exec-eee84670-c5c5-499c-a3a4-65a049675e1e.png",
+          "bytes": 1391478,
+          "sha256": "3d47e345148b5297b5f0f09b886232f054fd162fa3f9cc804e413b501a587829"
+        }
+      ],
+      "bytes": 1391478
+    },
+    {
+      "id": "favor_sergio",
+      "session": "01a1daf3-721b-7f52-bb3e-8ddfbdb42107",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7f52-bb3e-8ddfbdb42107",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7f52-bb3e-8ddfbdb42107\\exec-97527527-b230-47e3-af2a-86687526af16.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7f52-bb3e-8ddfbdb42107\\exec-97527527-b230-47e3-af2a-86687526af16.png",
+          "bytes": 1665247,
+          "sha256": "fea9abad813240c9aede35ecd3e4be40da841a158e03b31821f3fea2321e3deb"
+        }
+      ],
+      "bytes": 1665247
+    },
+    {
+      "id": "favor_malu",
+      "session": "01a1daf4-cb0f-7902-b6a4-e3529e8b53bf",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-cb0f-7902-b6a4-e3529e8b53bf",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-cb0f-7902-b6a4-e3529e8b53bf\\exec-188cdae4-bb3a-4a6e-8082-8ac7dc8feafe.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-cb0f-7902-b6a4-e3529e8b53bf\\exec-188cdae4-bb3a-4a6e-8082-8ac7dc8feafe.png",
+          "bytes": 1389832,
+          "sha256": "040fc164494fb568565dd89af38cc3285a459778d138ae1d5a8f929a7cb02bff"
+        }
+      ],
+      "bytes": 1389832
+    },
+    {
+      "id": "favor_aline",
+      "session": "01a1daf4-ea52-78e2-b257-39bd881bed00",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-ea52-78e2-b257-39bd881bed00",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-ea52-78e2-b257-39bd881bed00\\exec-1bea7a7b-18bd-4993-838e-5bf59e626790.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-ea52-78e2-b257-39bd881bed00\\exec-1bea7a7b-18bd-4993-838e-5bf59e626790.png",
+          "bytes": 1689688,
+          "sha256": "b80491a424d49d5144f4242d5377f6d38890becc0307178edef43f95e175b5f6"
+        }
+      ],
+      "bytes": 1689688
+    },
+    {
+      "id": "favor_bento",
+      "session": "01a1daf6-1c03-7af0-9555-732e8c717514",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-1c03-7af0-9555-732e8c717514",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-1c03-7af0-9555-732e8c717514\\exec-768a533b-9e50-4c14-8df4-944323dd8390.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-1c03-7af0-9555-732e8c717514\\exec-768a533b-9e50-4c14-8df4-944323dd8390.png",
+          "bytes": 1329306,
+          "sha256": "701e13a925f77301ce2f5ff03464cccb1b7a4a1b8e25410122a177d5efb11ed7"
+        }
+      ],
+      "bytes": 1329306
+    },
+    {
+      "id": "copa_tomas",
+      "session": "01a1daf6-4518-72b3-9a96-b3e5dc3910ac",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-4518-72b3-9a96-b3e5dc3910ac",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-4518-72b3-9a96-b3e5dc3910ac\\exec-7c295f10-ed59-42ef-a11d-f007a0441c50.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-4518-72b3-9a96-b3e5dc3910ac\\exec-7c295f10-ed59-42ef-a11d-f007a0441c50.png",
+          "bytes": 1486237,
+          "sha256": "64c7c210d08e0864a337c00254e8c66fd9fb381781d858f81f981ffa226d552a"
+        }
+      ],
+      "bytes": 1486237
+    },
+    {
+      "id": "copa_danilo",
+      "session": "01a1daf7-91da-7e60-91d2-c77d887648fd",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-91da-7e60-91d2-c77d887648fd",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-91da-7e60-91d2-c77d887648fd\\exec-95cb98e3-7106-48c1-8a14-8cd4e805e7e7.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-91da-7e60-91d2-c77d887648fd\\exec-95cb98e3-7106-48c1-8a14-8cd4e805e7e7.png",
+          "bytes": 1429986,
+          "sha256": "af0e8899d78dcad21939efaf1517eed417c26549c090408daf8330d4acbdf807"
+        }
+      ],
+      "bytes": 1429986
+    },
+    {
+      "id": "copa_renato",
+      "session": "01a1daf7-a5fb-7423-b7b9-6daf5aef26ca",
+      "directory": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-a5fb-7423-b7b9-6daf5aef26ca",
+      "selected_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-a5fb-7423-b7b9-6daf5aef26ca\\exec-324d54cb-29b1-4809-8b17-275743dd595a.png",
+      "files": [
+        {
+          "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-a5fb-7423-b7b9-6daf5aef26ca\\exec-324d54cb-29b1-4809-8b17-275743dd595a.png",
+          "bytes": 1645088,
+          "sha256": "8bf8e788c9cbdc74ac77679a621065a1e5d09832a0962a1570a782805a9c568d"
+        }
+      ],
+      "bytes": 1645088
+    }
+  ],
+  "bytes": 12026862
+}

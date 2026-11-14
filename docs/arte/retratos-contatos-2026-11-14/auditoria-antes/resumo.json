@@ -1,0 +1,30 @@
+{
+  "total": 47,
+  "dedicados_apontados": 31,
+  "sprites_apontados": 16,
+  "dedicado_disponivel_sem_uso": [
+    {
+      "id": "npc_roommate",
+      "candidatos": [
+        "game/images/characters/amigo/portrait.png"
+      ]
+    }
+  ],
+  "sem_dedicado": [
+    "saude_npc_recepcao",
+    "saude_npc_ivo",
+    "saude_npc_celia",
+    "st_npc_joana",
+    "st_npc_rayane",
+    "st_npc_italo",
+    "favor_helena",
+    "favor_nara",
+    "favor_sergio",
+    "favor_malu",
+    "favor_aline",
+    "favor_bento",
+    "copa_tomas",
+    "copa_danilo",
+    "copa_renato"
+  ]
+}

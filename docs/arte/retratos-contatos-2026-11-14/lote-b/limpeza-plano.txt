@@ -1,0 +1,1 @@
+Temporarios proprios apenas em X:\dev-tmp\requirements-whisper\retratos-contatos-20261114\lote-b e fontes geradas das sessoes do lote. Nao excluir nesta frente; inventariar apos QA e pedir limpeza unica a coordenacao. Nao tocar alvos bloqueados anteriores. Antes de limpeza, arquivos finais, prompts, hashes e provas devem estar preservados no Git.

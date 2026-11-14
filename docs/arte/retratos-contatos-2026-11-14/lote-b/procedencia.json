@@ -1,0 +1,172 @@
+{
+  "assets": [
+    {
+      "id": "favor_nara",
+      "path": "game/images/characters/nara/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/nara/neutral.png",
+      "sha256_source": "3388835c9c492023ec463fb9125c24d5408d4af2bae67d828138cdbb30ec1616",
+      "target_existed_before": false,
+      "sha256_gerado": "3d47e345148b5297b5f0f09b886232f054fd162fa3f9cc804e413b501a587829",
+      "sha256_final": "67a47bc5c61506c3192fac395a935fd389f9b8ca516b27be4915591a22423874",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf3-721b-7b20-b326-9700a324bfcf",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7b20-b326-9700a324bfcf\\exec-eee84670-c5c5-499c-a3a4-65a049675e1e.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:03.515984+00:00"
+    },
+    {
+      "id": "favor_sergio",
+      "path": "game/images/characters/sergio/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/sergio/neutral.png",
+      "sha256_source": "00b37600a7b0fd76e2fe472936a885aa3ca4d72b613256ea10b4bd7970249923",
+      "target_existed_before": false,
+      "sha256_gerado": "fea9abad813240c9aede35ecd3e4be40da841a158e03b31821f3fea2321e3deb",
+      "sha256_final": "a4a25f8f0b5fabe9f218bc06fc68ccc6022071200738ab7c8258a956fc97f483",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf3-721b-7f52-bb3e-8ddfbdb42107",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-721b-7f52-bb3e-8ddfbdb42107\\exec-97527527-b230-47e3-af2a-86687526af16.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:04.516973+00:00"
+    },
+    {
+      "id": "favor_malu",
+      "path": "game/images/characters/malu/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/malu/neutral.png",
+      "sha256_source": "0b6c387bc6cda4a6025ad29297bfe0799a15e75217e12fd8aac9694305ac16fc",
+      "target_existed_before": false,
+      "sha256_gerado": "040fc164494fb568565dd89af38cc3285a459778d138ae1d5a8f929a7cb02bff",
+      "sha256_final": "8778f8a876650e5d5a6eda0fbad07b5fa6fbea052c6bd9cbf86d60d55be2dd1d",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf4-cb0f-7902-b6a4-e3529e8b53bf",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-cb0f-7902-b6a4-e3529e8b53bf\\exec-188cdae4-bb3a-4a6e-8082-8ac7dc8feafe.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:05.712817+00:00"
+    },
+    {
+      "id": "favor_aline",
+      "path": "game/images/characters/aline/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/aline/neutral.png",
+      "sha256_source": "b7fe634ad10392a1ca0b9fe8f82c67d6292784701639699c0f9bfc3fc5f50db3",
+      "target_existed_before": false,
+      "sha256_gerado": "b80491a424d49d5144f4242d5377f6d38890becc0307178edef43f95e175b5f6",
+      "sha256_final": "5d9aff59ceca4def1d62dab2f998894b90a089f09651f29278903c4250ef8c7e",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf4-ea52-78e2-b257-39bd881bed00",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-ea52-78e2-b257-39bd881bed00\\exec-1bea7a7b-18bd-4993-838e-5bf59e626790.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:07.105107+00:00"
+    },
+    {
+      "id": "favor_bento",
+      "path": "game/images/characters/bento/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/bento/neutral.png",
+      "sha256_source": "8d14ff59ceb01e5ca5d63c01fba860c640d7e0a6178c47e9616e78bfb4aa368e",
+      "target_existed_before": false,
+      "sha256_gerado": "701e13a925f77301ce2f5ff03464cccb1b7a4a1b8e25410122a177d5efb11ed7",
+      "sha256_final": "4ddcb78c7799fd502918b50676424b9dd978b711b8c95b8ed30bf219a3c7ea52",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf6-1c03-7af0-9555-732e8c717514",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-1c03-7af0-9555-732e8c717514\\exec-768a533b-9e50-4c14-8df4-944323dd8390.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:08.046115+00:00"
+    },
+    {
+      "id": "copa_tomas",
+      "path": "game/images/characters/copa_tomas/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/copa_tomas/a_aberto.png",
+      "sha256_source": "935599cdcef6b413694ba4a6874d2071943beaa645249861de3979feda9804ab",
+      "target_existed_before": false,
+      "sha256_gerado": "64c7c210d08e0864a337c00254e8c66fd9fb381781d858f81f981ffa226d552a",
+      "sha256_final": "9d4634340fcfa7420ca0b005b871581c8fc76bfd4b96213b17a356f2473db794",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf6-4518-72b3-9a96-b3e5dc3910ac",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-4518-72b3-9a96-b3e5dc3910ac\\exec-7c295f10-ed59-42ef-a11d-f007a0441c50.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:09.073753+00:00"
+    },
+    {
+      "id": "copa_danilo",
+      "path": "game/images/characters/copa_danilo/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/copa_danilo/a_escuta.png",
+      "sha256_source": "6819d4d45726f45ba091cd77a6748331edace5c907d3ecdc79555876d2de082f",
+      "target_existed_before": false,
+      "sha256_gerado": "af0e8899d78dcad21939efaf1517eed417c26549c090408daf8330d4acbdf807",
+      "sha256_final": "9c0bf6acd4452dd2b605b843bf0315c40f444b432aed6ccf509c36ccade1d597",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf7-91da-7e60-91d2-c77d887648fd",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-91da-7e60-91d2-c77d887648fd\\exec-95cb98e3-7106-48c1-8a14-8cd4e805e7e7.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:09.821633+00:00"
+    },
+    {
+      "id": "copa_renato",
+      "path": "game/images/characters/copa_renato/portrait.png",
+      "kind": "portrait",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/copa_renato/b_conversa.png",
+      "sha256_source": "fb5f29ea83d273d437469939890eb8a641c77706fb60f42928d3a1c85888fadd",
+      "target_existed_before": false,
+      "sha256_gerado": "8bf8e788c9cbdc74ac77679a621065a1e5d09832a0962a1570a782805a9c568d",
+      "sha256_final": "a551c674e03c93f87cde79af00f76f9faad7f7ffc1acdd8da8b11b2c2bf6839e",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "session": "01a1daf7-a5fb-7423-b7b9-6daf5aef26ca",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-a5fb-7423-b7b9-6daf5aef26ca\\exec-324d54cb-29b1-4809-8b17-275743dd595a.png",
+      "qa_visual": "aprovado",
+      "normalizacao": "Redimensionamento uniforme para1024x1024; sem crop do corpo e sem alterar alpha/cores.",
+      "timestamp": "2026-11-14T16:53:10.840593+00:00"
+    }
+  ]
+}

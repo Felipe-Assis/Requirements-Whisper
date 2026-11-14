@@ -3,6 +3,10 @@
 Toda a arte gerada com IA neste projeto passou pelo Codex (skill `imagegen`, ferramenta `image_gen` embutida, sem
 chave de API). Esta pasta guarda o necessário para regerar ou modificar qualquer imagem.
 
+## Retratos atuais do celular
+
+A [revisão dos 47 contatos](retratos-contatos-2026-11-14/README.md) garante retratos próprios de cabeça/ombros na grade e no chat. Os 16 casos que usavam sprites receberam retratos; Rafa também teve o arquivo antigo de cabelo marrom atualizado. Usar o campo `portrait` do cadastro atual, sem voltar ao recorte genérico de corpo inteiro. Os sprites de cena e os 31 retratos já adequados foram preservados.
+
 ## Figurinos atuais de Nina e Lia
 
 O [ajuste de 14/11/2026](figurinos-nina-lia-2026-11-14/README.md) dá a Nina um vestido geométrico estampado e uma alternativa cotidiana de regata e short. Lia tem alternativa assimétrica terracota com linho claro; o avental principal permanece. Para novas imagens, usar os PNGs ativos e as bases desse lote como referência de roupa, preservando as identidades já aprovadas. Os manifestos anteriores continuam como histórico.

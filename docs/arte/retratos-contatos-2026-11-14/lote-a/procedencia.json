@@ -1,0 +1,277 @@
+{
+  "assets": [
+    {
+      "id": "npc_roommate_portrait",
+      "path": "game/images/characters/amigo/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/evolucao/figurinos/npc_roommate_base_positive.png",
+      "source_sha256": "cbdebe648ba73c67a8a46a3b391efd15288c713160c23c4ab09685edb017778a",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": true,
+      "sha256_gerado": "a1ab826ed07f499f47d184dd860d375c820a1b6b972e1297c198ddf07e386d82",
+      "sha256_final": "d22d1af1e70d6d9648ec9441b76e5a24da86e30dc78de7edcb2fb9c920c586e7",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3caf-7922-b620-7a08e1e754c4\\exec-a9b3e43c-6dd7-4d32-b967-339a95140179.png",
+      "sessions": [
+        "01a1daf3-3caf-7922-b620-7a08e1e754c4"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 447733,
+        "alpha_opaco": 579541,
+        "bbox_alpha24": [
+          14,
+          9,
+          1024,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00",
+      "sha256_antes": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c"
+    },
+    {
+      "id": "saude_npc_recepcao_portrait",
+      "path": "game/images/characters/saude_npc_recepcao/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/saude_npc_recepcao/neutral.png",
+      "source_sha256": "274f314074d97c2b113c1c87a31564e03f119849716ad036a6b3384a667e7d46",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "5f16f3c43963a43ee4c2fcd0348a0d54e8e1e9cf5a20b28c4c9f9d193a801b7f",
+      "sha256_final": "132c10712739f86732dfd635d51f39d025c134230cde3ee6850667c8412612b6",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf3-3cbb-7501-95bb-59386a98fda5\\exec-615fe32d-5e30-4f00-9545-4a07021864f9.png",
+      "sessions": [
+        "01a1daf3-3cbb-7501-95bb-59386a98fda5"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 350595,
+        "alpha_opaco": 677698,
+        "bbox_alpha24": [
+          30,
+          9,
+          1000,
+          1015
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "saude_npc_ivo_portrait",
+      "path": "game/images/characters/saude_npc_ivo/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/saude_npc_ivo/neutral.png",
+      "source_sha256": "4b0f62c713acc44ed48b71def736ca75e0a22be5e4e1eae8788fe77ebcce8ed8",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "68f1b3147917b640284d9671ec37c216893c6941dd1dbdbf440294b56ea6bd2d",
+      "sha256_final": "915dcdb2f8d8037099dd4637917a21518c33de69d63f61f5997d3da66d475653",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-a854-7d31-84b2-ad424213ba86\\exec-cc26ef86-dfeb-4f73-8136-f56420731953.png",
+      "sessions": [
+        "01a1daf4-a854-7d31-84b2-ad424213ba86"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 474078,
+        "alpha_opaco": 561664,
+        "bbox_alpha24": [
+          0,
+          6,
+          989,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "saude_npc_celia_portrait",
+      "path": "game/images/characters/saude_npc_celia/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/saude_npc_celia/neutral.png",
+      "source_sha256": "98e147645c4b8fe486710c1ed9c336f0d06888da6b7786916d69ad1ea7f989a0",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "fe71e2ec9b0f5fa96d263dcc26e2f21d44954a4a907282ab44b27e3b6f412d39",
+      "sha256_final": "8854874deb8e5edde1c80275597503a91d1fa571b2e163cdf5e3dc8259aee51c",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf4-c097-7012-96b6-a251de7182f3\\exec-421a0698-7792-4ad4-8775-5fb6d06e06de.png",
+      "sessions": [
+        "01a1daf4-c097-7012-96b6-a251de7182f3"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 411513,
+        "alpha_opaco": 622784,
+        "bbox_alpha24": [
+          7,
+          13,
+          1014,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "st_npc_joana_portrait",
+      "path": "game/images/characters/st_npc_joana/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/st_npc_joana/neutral.png",
+      "source_sha256": "907a8f37659005210eefdcb9ab80480548fb250a5ea5675af6155572cfd1c2f2",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "2c01b33f7fa99e6f4afd5ee1df0f62e25ab8f6a81803cdd02d870e7e5c79fab1",
+      "sha256_final": "e903ad7ecc48dcd0f6b0b34dd24239af23544ac21d23b4b9056687355dc3de13",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf5-fd6c-74e0-bd25-dfce54b814bd\\exec-53b21338-e8dc-451b-84fd-328b77b4cf58.png",
+      "sessions": [
+        "01a1daf5-fd6c-74e0-bd25-dfce54b814bd"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 438218,
+        "alpha_opaco": 601716,
+        "bbox_alpha24": [
+          58,
+          24,
+          986,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "st_npc_rayane_portrait",
+      "path": "game/images/characters/st_npc_rayane/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/st_npc_rayane/neutral.png",
+      "source_sha256": "cfb78fefdad2fcbadb40d6d6216046b9b3c310bb741ad7d56187e96b09b7eaf4",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "95a629f9acd05903901efef572d087cb03290fdd325b51d414a34ac1a19063b9",
+      "sha256_final": "7e057156828c36499d21cd07a0d8969b6d56e8ceeae798ec86852d2439073b61",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf6-48da-7973-b73d-c3780faf9310\\exec-f4c7c2db-95d2-4690-b1ff-7e7d6a3cd535.png",
+      "sessions": [
+        "01a1daf6-48da-7973-b73d-c3780faf9310"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 343366,
+        "alpha_opaco": 688856,
+        "bbox_alpha24": [
+          5,
+          8,
+          1019,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "st_npc_italo_portrait",
+      "path": "game/images/characters/st_npc_italo/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/st_npc_italo/neutral.png",
+      "source_sha256": "5327a0bfb72bedf0233ed9a9361758455772276a58ab2d309631e60eb696b600",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "8d8c05d8a9ae978fbfeb08e49c81dd107f31f3bb4452c92a188f0e1a876744dc",
+      "sha256_final": "e4fed9e62de6390876e2b2c9887f0e277add77797f15fecc6404df1dd535f4ad",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-4888-7c83-a8e1-aa078a229a58\\exec-6d5b8f51-2b74-41ba-8da1-306a43dca005.png",
+      "sessions": [
+        "01a1daf7-4888-7c83-a8e1-aa078a229a58"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 501626,
+        "alpha_opaco": 533423,
+        "bbox_alpha24": [
+          0,
+          9,
+          1024,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    },
+    {
+      "id": "favor_helena_portrait",
+      "path": "game/images/characters/helena/portrait.png",
+      "provenance": "ai-edited",
+      "source": "game/images/characters/helena/neutral.png",
+      "source_sha256": "9ed74f1b46957c2dc6258892a037641e2f6f0c89bb77686383d7d772b6460d66",
+      "commit_base": "8db3507791af6b01c17ff0e0fdc4539fa51e0dae",
+      "target_exists_before": false,
+      "sha256_gerado": "54a4bfe8a7cbe0f4d280843f0bc7a93e5cf7a82cb6dacb089603d7418894e05d",
+      "sha256_final": "af6428aa3a394173e8c0d868a1d9376ceb20e546b360726e9ba85dc0af1a4556",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1daf7-d235-71f1-8328-2cbc824f530e\\exec-b49a15bf-06c4-4ec8-bb82-b48a48019344.png",
+      "sessions": [
+        "01a1daf7-d235-71f1-8328-2cbc824f530e"
+      ],
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 393908,
+        "alpha_opaco": 643660,
+        "bbox_alpha24": [
+          81,
+          8,
+          962,
+          1024
+        ]
+      },
+      "normalizacao": "Resize Lanczos de1254x1254 para1024x1024; alpha preservado; nenhum recorte de corpo inteiro.",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T16:53:26.690196+00:00"
+    }
+  ]
+}
