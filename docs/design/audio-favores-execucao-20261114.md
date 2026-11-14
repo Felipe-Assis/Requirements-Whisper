@@ -30,7 +30,7 @@ ferramenta estiver indisponível; exatamente uma etapa fica em andamento.
 - Concluído: escolhas do autor para as quatro famílias do piloto, recebidas em `msg_821fdf40c99d`.
 - Concluído: produção das oito famílias adicionais e instalação das doze famílias por história.
 - Concluído: verificações finais e audioteca instalada, com limites registrados.
-- Em andamento: commits seletivos e conferência final de resíduos.
+- Concluído: commits seletivos e conferência final de resíduos; limpeza bloqueada encaminhada ao coordenador.
 
 ## Continuação autorizada — escolhas e produção das demais histórias
 
@@ -359,3 +359,11 @@ e caches compartilhados foram preservados. Espaço final conferido antes do
 commit: C: 98,77 GiB livres; X: 323,58 GiB livres. GPU com cerca de 4.180 MiB
 usados pelo ambiente geral e sem gerador desta tarefa ativo. A audioteca final
 permanece aberta no Orca para o autor; não exige comparar A/B novamente.
+
+Integração completa na `main` local: `2d1969c` —
+`Integra doze temas às histórias opcionais`, após os commits técnicos anteriores
+`b5a28d9` e `11321d4`. Commit seletivo, sem incluir mudanças preexistentes;
+nenhuma branch de trabalho ficou pendente de integração. O índice ficou vazio
+após o commit. O fechamento não atribui aprovação humana às oito produções
+delegadas e não oculta a falha preexistente do inventário nem os dois caminhos
+de limpeza bloqueados acima.
