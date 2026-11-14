@@ -163,6 +163,13 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                                     text motivo style "nb_documento_texto" size tam substitute False
             hbox:
                 spacing 20
+                if etapa in ("conferir", "remarcar") and em_cena:
+                    textbutton _("Resolver comigo"):
+                        id "copa_resolver"
+                        style "nb_botao"
+                        text_size tam
+                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                        action Return(("revisao" if etapa == "conferir" else "delegar", aba))
                 textbutton (_("Voltar") if etapa == "consulta" else _("Guardar rascunho e sair")):
                     id "copa_guardar"
                     style "nb_botao"

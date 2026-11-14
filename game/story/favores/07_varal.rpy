@@ -14,7 +14,9 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_dora neutral at favor_corpo_varal_esquerda
         show favor_iara neutral at favor_corpo_varal_direita
         favor_dora "Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje."
+        call convivencia_trocar_contato("favor_dora")
         favor_iara "E o meu trabalho é a parte comprida."
+        call convivencia_trocar_contato("favor_iara")
         show favor_dora explicando at favor_corpo_varal_esquerda
         favor_dora "Quer ajudar por quarenta e cinco minutos? Sem carregar nada molhado. Essas peças vão para secagem comigo."
         call favor_historia_convite("varal_chuva")
@@ -62,7 +64,9 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_dora alternativo_neutral at favor_corpo_varal_esquerda
         show favor_iara alternativo_neutral at favor_corpo_varal_direita
         favor_dora "Que bom que voltou. Vamos conferir o que ficou combinado."
+        call convivencia_trocar_contato("favor_dora")
         favor_iara "Trouxe as cópias separadas dos originais."
+        call convivencia_trocar_contato("favor_iara")
         show favor_dora alternativo_explicando at favor_corpo_varal_esquerda
         show favor_iara alternativo_explicando at favor_corpo_varal_direita
         if favor_historia_valor("varal_chuva", "composicao") == "rodizio":
@@ -92,6 +96,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         show favor_iara alternativo_neutral at favor_corpo_varal_direita
         if favor_historia_valor("varal_chuva", "presente_varal_impressao"):
             favor_iara "Achou um canto para a janela da tarde? Na minha parede faz companhia para a janela de verdade."
+            call convivencia_trocar_contato("favor_iara")
             menu (tipo="conversa"):
                 "Guardar a impressão para minha parede":
                     $ favor_escolher("varal_chuva", "destino_impressao", "quarto")

@@ -5,6 +5,7 @@ label favor_historia_portfolio(etapa="preparar"):
         "{i}O ventilador faz a ponta do cartaz bater no expositor. [NOME_FAVOR_NARA] segura um caderno dobrado; há tinta violeta na unha.{/i}"
         $ favor_historia_pessoa("nara", "positive")
         favor_nara "Essa arara é muito sociável. Fez amizade com todo mundo que passa. Só que agora acham que só faço bicho para estampa."
+        call convivencia_trocar_contato("favor_nara")
         $ favor_historia_pessoa("nara", "neutral")
         "{i}Ela abre uma página com a sombra de um varal atravessando uma janela.{/i}"
         $ favor_historia_pessoa("nara", "thinking")
@@ -53,6 +54,7 @@ label favor_historia_portfolio(etapa="preparar"):
     elif etapa == "retorno":
         if favor_historia_valor("portfolio", "abertura") == "tema":
             favor_nara "Perguntaram se a janela existia. Contei da sombra sem começar pedindo desculpa por ser pequeno."
+            call convivencia_trocar_contato("favor_nara")
         else:
             favor_nara "Uma pessoa quis saber por que guardei a impressão torta. Ela tinha uma receita de bolo inteira sobre isso."
         $ favor_historia_pessoa("nara", "retorno_thinking")
@@ -74,6 +76,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ favor_retornar("portfolio", "retorno")
     elif etapa == "continuidade":
         favor_nara "Separei uma folha. Primeiro encosta as pontas sem apertar a dobra; senão ela decide antes da gente."
+        call convivencia_trocar_contato("favor_nara")
         menu (tipo="conversa"):
             "Experimentar uma dobra e comparar as páginas":
                 "{i}Você dobra a folha. A margem interna diminui; Nara pede que abra antes de marcar o corte.{/i}"

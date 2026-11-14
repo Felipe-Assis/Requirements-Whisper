@@ -6,6 +6,7 @@ label favor_historia_academia(etapa="preparar"):
         "{i}Antônio muda uma tachinha de lugar. A folha do mural fica ainda mais torta.{/i}"
         $ favor_historia_pessoa("malu", "positive")
         favor_malu "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas."
+        call convivencia_trocar_contato("favor_malu")
         $ favor_historia_pessoa("malu", "neutral")
         "{i}No quadro: ‘Quarta, 16h — turma aberta’. Na mesa: ‘Conversar com Antônio para confirmar’.{/i}"
         favor_malu "‘Aberta’ queria dizer que recebe gente nova. Hoje alguém entendeu que a vaga estava certa. Você me ajuda a organizar a página? Quarenta e cinco minutos."
@@ -44,6 +45,7 @@ label favor_historia_academia(etapa="preparar"):
         "{i}Antônio está sentado no banco com um pote e uma colher pequena demais. Levanta o pote como cumprimento.{/i}"
         $ favor_historia_pessoa("malu", "retorno_positive")
         favor_malu "Consegui sentar antes de guardar mochila aqui. Estou evoluindo."
+        call convivencia_trocar_contato("favor_malu")
         $ favor_historia_pessoa("malu", "retorno_neutral")
         if favor_historia_valor("academia", "formato") == "pedido":
             favor_malu "Recebi um pedido e respondi que preciso confirmar a quarta. Continua pendente. Dessa vez ‘recebi’ não vestiu fantasia de ‘pode vir’."
@@ -60,6 +62,7 @@ label favor_historia_academia(etapa="preparar"):
         $ favor_retornar("academia", "retorno")
     elif etapa == "continuidade":
         favor_malu "Hoje o banco já esperava você. A mochila ficou no gancho. Confirmamos este horário para conhecer o grupo."
+        call convivencia_trocar_contato("favor_malu")
         menu (tipo="conversa"):
             "Observar como organizam o espaço":
                 "{i}Você acompanha a montagem sem bloquear a circulação. O grupo explica onde deixa os apoios.{/i}"

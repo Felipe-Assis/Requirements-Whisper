@@ -84,7 +84,7 @@ label co_18_implantacao_avaliacao:
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, não temos como explicar o que mudou."
             co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
 
-        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga.":
+        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True):
             $ co_acerto("co_ok_janela")
             hide co_dev
             show co_mentora neutral at compasso_posicao(right_zoom)
@@ -105,7 +105,7 @@ label co_18_implantacao_avaliacao:
         menu (tipo="trabalho"):
             "Como você reformula?"
 
-            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema.":
+            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True):
                 show co_mentora neutral at compasso_posicao(right_zoom)
                 with dissolve
                 co_mentora "Isso. A carga é um passo independente. Ela volta sozinha, e o resto segue."

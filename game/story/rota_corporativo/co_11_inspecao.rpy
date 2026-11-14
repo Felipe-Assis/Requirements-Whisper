@@ -32,7 +32,7 @@ label co_11_inspecao:
 
     menu (tipo="trabalho"):
         "O que você aponta no RF-05?"
-        "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior.":
+        "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior." (ajuda=True):
             $ co_acerto("co_ok_insp_ausente")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Isso. Informação ausente. A frase parece completa porque é curta, mas deixa quatro perguntas sem resposta."
@@ -47,7 +47,7 @@ label co_11_inspecao:
         co_mentora "Lê de novo como se você fosse testar amanhã. O que você precisaria perguntar antes?"
         menu (tipo="trabalho"):
             "Que perguntas o requisito não responde?"
-            "Quem, até quando, com qual motivo e o que acontece com a solução anterior.":
+            "Quem, até quando, com qual motivo e o que acontece com a solução anterior." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Isso. Cada pergunta sem resposta vira uma decisão tomada às pressas por quem está codando. Agora fica anotada."
 
@@ -63,7 +63,7 @@ label co_11_inspecao:
         "Tirar o requisito; desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
-        "Definir tempo, percentual, carga e onde medir, como fizemos na classificação.":
+        "Definir tempo, percentual, carga e onde medir, como fizemos na classificação." (ajuda=True):
             $ co_acerto("co_ok_insp_ambiguo")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Isso. 3 s para 95\% das consultas, com 1.500 usuários, no pico das 9h. Agora o teste de carga tem uma meta."
@@ -72,7 +72,7 @@ label co_11_inspecao:
         co_mentora "Procura as palavras que cada pessoa leria de um jeito."
         menu (tipo="trabalho"):
             "Quais palavras têm mais de uma leitura?"
-            "'Rápida' e 'pico': substituir por 3 s, 95\%, 1.500 usuários, 9h.":
+            "'Rápida' e 'pico': substituir por 3 s, 95\%, 1.500 usuários, 9h." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."
 
@@ -91,7 +91,7 @@ label co_11_inspecao:
         "Apagar a RN-07; é regra velha do legado.":
             $ co_erro("co_ok_insp_inconsistente")
             co_qualidade "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. Regra velha tem motivo: essa nasceu de uma greve."
-        "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta.":
+        "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True):
             $ co_acerto("co_ok_insp_inconsistente")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Isso. Inconsistência não se resolve na mesa da equipe. Leva para quem é dona do processo, já com uma sugestão."
@@ -103,7 +103,7 @@ label co_11_inspecao:
         co_mentora "As duas regras têm motivo. A pergunta é quem tem autoridade para escolher."
         menu (tipo="trabalho"):
             "Quem pode decidir qual regra vale?"
-            "Quem é dona do processo: a [NOME_CO_SUPERVISORA].":
+            "Quem é dona do processo: a [NOME_CO_SUPERVISORA]." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Isso. A gente mostra o conflito e uma proposta. Quem decide é quem responde pela central."
 

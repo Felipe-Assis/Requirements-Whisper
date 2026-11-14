@@ -31,7 +31,7 @@ label st_18_lancamento:
     menu (tipo="trabalho"):
         "Como liberar a 1.0?"
 
-        "Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista.":
+        "Enviar às lojas com antecedência, liberar aos poucos (10%%, depois 50%%, depois 100%%), deixar o que é novo atrás de feature flag e acompanhar falhas e o tempo de abertura da lista." (ajuda=True):
             $ st_decidir("st_d18_rollout", True)
             show st_techlead neutral at right_zoom
             st_techlead "Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira."
@@ -57,7 +57,7 @@ label st_18_lancamento:
         menu (tipo="trabalho"):
             "O que você ajusta no lançamento?"
 
-            "Libero em etapas, com a novidade desligável e o painel aberto.":
+            "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True):
                 show st_mentora neutral at left_zoom
                 st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar."
 

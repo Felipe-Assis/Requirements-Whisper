@@ -34,7 +34,7 @@ label scene_6_entrevista_stakeholders:
             $ decisao("saude_d6_abertura", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "(baixinho) Uma lista de funções ajuda, mas cada pedido chega sem o motivo. Sem saber o problema por trás, a gente pode construir a função errada."
-        "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento.":
+        "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento." (ajuda=True):
             if decisao("saude_d6_abertura", True):
                 $ add_friendship_point("doutora_2", 1)
         "Pergunto se preferem um sistema com uma tela só ou com várias abas.":
@@ -45,7 +45,7 @@ label scene_6_entrevista_stakeholders:
     if not aprendizagem.get("saude_d6_abertura"):
         menu (tipo="trabalho"):
             "Como você reformula a pergunta?"
-            "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?":
+            "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?" (ajuda=True):
                 pass
 
     doutora_2 "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente."
@@ -109,13 +109,13 @@ label scene_6_entrevista_stakeholders:
             $ decisao("saude_d6_ambiguidade", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "(baixinho) Isso já é uma solução, e pode cortar campos que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\"."
-        "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue.":
+        "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue." (ajuda=True):
             $ decisao("saude_d6_ambiguidade", True)
 
     if not aprendizagem.get("saude_d6_ambiguidade"):
         menu (tipo="trabalho"):
             "Como você esclarece o pedido?"
-            "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?":
+            "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?" (ajuda=True):
                 pass
 
     doutora_2 "Digitar de novo o que o sistema já tem das visitas anteriores. O endereço podia completar pelo CEP. E quero ver os campos obrigatórios marcados antes de clicar em salvar, não depois."

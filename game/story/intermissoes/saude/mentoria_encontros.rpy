@@ -61,6 +61,7 @@ label im_saude_mentoria_2:
     show expression npc_sprite("saude_npc_ivo", "neutral") as saude_npc_ivo
     saude_npc_ivo "Da outra vez a senhora disse que eu tava quase lá."
     doutora_2 "E o senhor estava. Quem chegou a três por dia uma vez conhece o caminho."
+    call convivencia_trocar_contato("saude_npc_ivo")
     hide saude_npc_ivo
     "{i}Seu Ivo sai com o retorno marcado para dali a duas semanas e uma piada sobre o time dele.{/i}"
     doutora_2 "Viu o que eu fiz com as fichas?"
@@ -128,6 +129,7 @@ label im_saude_mentoria_3:
     hide doutora_2
     with dissolve
     hide saude_npc_recepcao
+    call convivencia_trocar_contato("saude_npc_recepcao")
     return
 
 
@@ -201,6 +203,7 @@ label im_saude_mentoria_5:
     "{i}Ela sorri, volta numa pergunta que tinha pulado sem perceber, responde e salva o resto para a consulta.{/i}"
     show expression npc_sprite("saude_npc_celia", "positive") as saude_npc_celia
     saude_npc_celia "Se até eu consegui, qualquer um consegue."
+    call convivencia_trocar_contato("saude_npc_celia")
     hide saude_npc_celia
     "{i}Quando ela entra para a consulta, você mostra as anotações para a [NOME_DOUTORA_2]: onde travou, quanto tempo levou, o que disse em voz alta.{/i}"
     show doutora_2 neutral at clinica_enquadramento(right_zoom)

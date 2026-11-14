@@ -13,6 +13,7 @@ label favor_historia_feira_cena(etapa="preparar"):
         "{i}Na mesa da praça, uma etiqueta insiste em ficar torta. [NOME_FAVOR_NAIR] endireita, olha e resolve deixar.{/i}"
         show favor_nair neutral at favor_corpo_feira
         favor_nair "Pode olhar. Só o rádio que está aqui de teimoso. Funciona, mas escolhe a estação."
+        call convivencia_trocar_contato("favor_nair")
         show favor_nair explicando at favor_corpo_feira
         favor_nair "Tem uma hora para passear? Não precisa levar nada para a visita valer."
         call favor_historia_convite("feira")
@@ -76,6 +77,7 @@ label favor_historia_feira_cena(etapa="preparar"):
     elif etapa == "retorno":
         show favor_nair alternativo_neutral at favor_corpo_feira
         favor_nair "Chegou. Hoje deixei espaço na mesa para conferir as devoluções."
+        call convivencia_trocar_contato("favor_nair")
         show favor_nair alternativo_explicando at favor_corpo_feira
         if favor_historia_valor("feira", "escolha") == "luminaria":
             favor_nair "Coube?"

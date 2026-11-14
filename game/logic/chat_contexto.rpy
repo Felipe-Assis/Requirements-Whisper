@@ -52,6 +52,8 @@ init python:
     def chat_contexto_resumo():
         if store.amigo_selecionado == "joice":
             return joice_chat_resumo()
+        if store.amigo_selecionado in globals().get("CONTATOS_CIDADE", {}):
+            return _("Conversa pessoal · histórico deste contato")
         fatos = chat_contexto_publico(store.amigo_selecionado)["fatos"]
         tema = fatos[-1]["titulo"] if fatos else _("sem fatos compartilhados registrados")
         return __(route_data()["produto"]) + " · " + tema
@@ -110,7 +112,7 @@ init python:
         store.chat_history = store.chat_historicos.setdefault(cid, [])
         info = AMIGOS_DATA.get(cid, {})
         store.current_assistant_id = info.get("assistant_id")
-        store.chat_mode_status = (_("Modo local · sem internet") if chat_is_offline(cid) or is_web()
+        store.chat_mode_status = (_("Conversa pelo celular") if chat_is_offline(cid) or is_web()
                                   else _("IA online · conversa sobre o projeto"))
 
     def chat_fechar():
@@ -128,6 +130,4 @@ init python:
                 store.chat_historicos[cid] = list(store.chat_history)
             store.chat_contato_ativo = cid
             store.chat_history = store.chat_historicos.setdefault(cid, [])
-            if not store.chat_mode_status:
-                store.chat_mode_status = (_("Modo local · sem internet") if chat_is_offline(cid) or is_web()
-                                          else _("IA online · conversa sobre o projeto"))
+            store.chat_mode_status = _("Conversa pelo celular")

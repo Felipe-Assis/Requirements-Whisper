@@ -28,4 +28,5 @@ label im_startup_retorno_italo:
     $ npc_retorno_concluir("st_npc_italo")
     hide st_npc_italo
     with dissolve
+    call convivencia_trocar_contato("st_npc_italo")
     return

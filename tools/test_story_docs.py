@@ -34,6 +34,22 @@ class StoryDocsTests(unittest.TestCase):
             option = stories.menus("game/story/opcoes.rpy")[0]
         self.assertEqual(("b", "", "Aceitar"), option[1:4])
 
+    def test_option_arguments_preserve_title_condition_and_real_effect(self):
+        source = '''label escolha:
+    if conhecido:
+        menu (tipo="trabalho"):
+            "Aceitar \\"agora\\"" (ajuda=bool(config.get("ok"))) if permitido(nivel):
+                $ decisao("aceite", True)
+            "Recusar":
+                return False
+'''
+        with patch.object(stories, 'read', return_value=source):
+            options = stories.menus('game/story/escolha.rpy')
+        self.assertEqual(2, len(options))
+        self.assertEqual(('escolha', 'if conhecido; visível se permitido(nivel)', 'Aceitar "agora"',
+                          ['decisao("aceite", True)']), options[0][1:])
+        self.assertEqual(('escolha', 'if conhecido', 'Recusar', ['return False']), options[1][1:])
+
     def test_update_changes_index_without_replacing_editorial_text(self):
         self.write("game/story/nova.rpy", "label nova:\n    return\n")
         document = self.write("docs/roteiros/nova.md", "Texto autoral.\n<!-- story-docs:begin game/story/nova.rpy -->\nAntigo\n<!-- story-docs:end -->\nConclusão autoral.\n")

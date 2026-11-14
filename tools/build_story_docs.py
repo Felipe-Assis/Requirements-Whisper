@@ -38,7 +38,7 @@ def menus(path):
         conditions = [(depth, text) for depth, text in conditions if depth < indent]
         if re.match(r"\s*(?:if |elif |else:|while |for )", line):
             conditions.append((indent, line.strip().rstrip(":")))
-        option = re.match(r'^(\s*)("(?:[^"\\]|\\.)*")(?: if (.+))?:\s*$', line)
+        option = re.match(r'^(\s*)("(?:[^"\\]|\\.)*")(?:\s*\(.*?\))?(?: if (.+))?:\s*$', line)
         if not option:
             continue
         try:

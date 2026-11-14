@@ -40,7 +40,7 @@ label co_05_entrevista:
             "{i}[NOME_CO_MENTORA] se inclina e fala baixo:{/i}"
             co_mentora "Isso já é solução. Ainda não sabemos o que precisa mudar para eles. Se a resposta for \"aplicativo\", a gente vai construir uma coisa sem saber para quê."
 
-        "Peço que contem a última vez em que acompanhar um chamado deu errado.":
+        "Peço que contem a última vez em que acompanhar um chamado deu errado." (ajuda=True):
             $ co_acerto("co_ok_episodio")
             show co_mentora neutral at compasso_posicao(left_zoom)
             "{i}[NOME_CO_MENTORA] faz um sinal discreto de aprovação.{/i}"
@@ -56,7 +56,7 @@ label co_05_entrevista:
         co_mentora "Volta um passo. Peça uma história, não uma opinião."
         menu (tipo="trabalho"):
             "Como você reformula a abertura?"
-            "[NOME_CO_SOLICITANTE], quando foi a última vez que você precisou saber de um chamado e não conseguiu?":
+            "[NOME_CO_SOLICITANTE], quando foi a última vez que você precisou saber de um chamado e não conseguiu?" (ajuda=True):
                 show co_mentora neutral at compasso_posicao(left_zoom)
                 co_mentora "Isso. Agora é ele quem fala."
 
@@ -85,7 +85,7 @@ label co_05_entrevista:
             show co_mentora thinking at compasso_posicao(left_zoom)
             co_mentora "Trocamos um adjetivo por dois. O resultado que ele espera continua sem nome."
 
-        "Pergunto o que ele precisa conseguir fazer nessa situação.":
+        "Pergunto o que ele precisa conseguir fazer nessa situação." (ajuda=True):
             $ co_acerto("co_ok_ambiguidade")
             show co_solicitante thinking at compasso_posicao(right_zoom)
             co_solicitante "Conseguir fazer? Hum. Abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito."
@@ -95,7 +95,7 @@ label co_05_entrevista:
         co_mentora "\"Fácil\" é o sentimento. A gente precisa da tarefa que está por trás dele."
         menu (tipo="trabalho"):
             "Como você pergunta de novo?"
-            "O que precisava acontecer para você não ter ligado três vezes?":
+            "O que precisava acontecer para você não ter ligado três vezes?" (ajuda=True):
                 show co_solicitante thinking at compasso_posicao(right_zoom)
                 co_solicitante "Eu abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito. Só isso."
 
@@ -119,7 +119,7 @@ label co_05_entrevista:
     menu (tipo="trabalho"):
         "[NOME_CO_SUPERVISORA] e [NOME_CO_SOLICITANTE] puxam para lados opostos. Como você conduz?"
 
-        "Pergunto o que cada um quer evitar e busco um dado que os dois aceitem.":
+        "Pergunto o que cada um quer evitar e busco um dado que os dois aceitem." (ajuda=True):
             $ co_acerto("co_ok_conflito")
             co_supervisora "Evitar? Fila. E retrabalho, atendente respondendo a mesma coisa três vezes."
             co_solicitante "Eu quero evitar a ligação. E o dia perdido do meu técnico."
@@ -141,7 +141,7 @@ label co_05_entrevista:
         co_mentora "Os dois querem coisas diferentes, mas talvez temam a mesma. Pergunte isso."
         menu (tipo="trabalho"):
             "Como você retoma?"
-            "O que cada um de vocês quer evitar?":
+            "O que cada um de vocês quer evitar?" (ajuda=True):
                 show co_solicitante neutral at compasso_posicao(right_zoom)
                 co_supervisora "Fila. E retrabalho, atendente respondendo a mesma coisa três vezes."
                 co_solicitante "Ligação. E o dia perdido do meu técnico."

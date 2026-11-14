@@ -35,8 +35,9 @@ class FavoresNucleoTests(unittest.TestCase):
             "im_salas_predio": lambda semana, rota=None: [],
             "im_pagar_acao": lambda op: self.pagos.append(op["valor"]),
             "im_aplicar_recompensa": lambda op: None,
-            **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento", "Celina")},
+            **{"NOME_FAVOR_" + n.upper(): n for n in ("Helena", "Nara", "Sergio", "Malu", "Aline", "Bento", "Celina", "Nina", "Nair", "Lia", "Guto", "Ademar", "Dora", "Iara")},
             "NOME_COPA_TOMAS": "Tomás Azevedo", "NOME_COPA_DANILO": "Danilo Moura", "NOME_COPA_RENATO": "Renato Nakamura",
+            "NOME_NPC_ROOMMATE": "Rafa",
             "MAPA_LUGARES": {}, "IM_ACOES": {}, "IM_ORDEM_ACOES": [], "MAPA_ICONE_ACAO": {},
             "ROUTES": {r: {"mapa": {"pois": []}} for r in ("saude", "startup", "corporativo")},
             "renpy": SimpleNamespace(

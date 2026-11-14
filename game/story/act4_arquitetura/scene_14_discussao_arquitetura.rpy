@@ -169,7 +169,7 @@ label scene_14_discussao_arquitetura:
                 show developer_coding thinking at left_zoom
                 developer_coding "Ela tem razão. Requisito pode mudar. O que a gente precisa é deixar claro o efeito da mudança e combinar a prioridade."
                 "{i}Recusar sem conversa fecha a porta para uma necessidade real. Vale pensar de novo.{/i}"
-            "Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada.":
+            "Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada." (ajuda=True):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação."
                 show developer_coding positive at left_zoom
@@ -181,7 +181,7 @@ label scene_14_discussao_arquitetura:
                         $ s14_acordo_escopo = "base_primeiro"
                     "Rever o acordo antes de confirmar.":
                         pass
-            "Investigar a integração agora e renegociar a data da primeira entrega.":
+            "Investigar a integração agora e renegociar a data da primeira entrega." (ajuda=True):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Prefiro esperar alguns dias a receber o sistema sem isso. Enquanto vocês investigam, sigo com as planilhas."
                 show developer_coding thinking at left_zoom

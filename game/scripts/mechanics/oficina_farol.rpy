@@ -214,11 +214,19 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                     for evento in co_farol_auditoria[-8:]:
                                         text (evento["momento"] + " / " + evento["autor"] + " / " + evento["perfil"] + " / #" + evento["chamado"] + " / " + evento["operacao"] + ": " + evento["resultado"]) style "compasso_texto" size tam
                                 text co_farol_resumo()["pendencia"] style "compasso_meta" size tam
-            textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
-                id "co_farol_sair"
-                style "compasso_botao"
-                text_size tam
-                action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
+            hbox:
+                spacing 24
+                textbutton _("Resolver comigo"):
+                    id "co_farol_resolver"
+                    style "compasso_botao"
+                    text_size tam
+                    alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                    action Function(ui_manter_tela, co_farol_resolver, etapa)
+                textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
+                    id "co_farol_sair"
+                    style "compasso_botao"
+                    text_size tam
+                    action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
 
 
 label co_oficina_resolucao:

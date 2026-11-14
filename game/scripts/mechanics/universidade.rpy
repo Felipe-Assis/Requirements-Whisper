@@ -177,6 +177,12 @@ screen universidade_aula():
                                     selected a["modo"] == modo
                                     id ("uni_modo_" + modo)
                                     action Function(ui_manter_tela, universidade_modo, modo)
+                            textbutton _("Resolver comigo"):
+                                style "nb_botao"
+                                xfill True
+                                id "uni_resolver"
+                                alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                                action Function(ui_manter_tela, universidade_modo, "exemplo")
                             text a["feedback"] style "nb_texto" size tam id "uni_feedback"
                 frame:
                     style "nb_documento"

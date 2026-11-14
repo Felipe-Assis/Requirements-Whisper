@@ -1,0 +1,140 @@
+default chat_roteiro_progresso = {}
+default chat_conhecidos = set()
+default chat_conhecidos_semana = {}
+# O cliente antigo só pode ser usado por uma integração explicitamente ativada.
+default chat_remoto_ativado = False
+
+init python:
+    def chat_conhecer(cid):
+        if cid not in AMIGOS_DATA:
+            return False
+        store.chat_conhecidos.add(cid)
+        if cid not in store.chat_conhecidos_semana:
+            store.chat_conhecidos_semana[cid] = chat_semana_contexto()
+        return True
+
+    def chat_contato_pode_trocar(cid):
+        return (cid in AMIGOS_DATA and cid in store.chat_conhecidos
+                and not getattr(store, "contato_" + cid, False))
+
+    def chat_pessoa_conhecida(cid):
+        return (cid in AMIGOS_DATA and (cid in store.chat_conhecidos
+                or getattr(store, "contato_" + cid, False)))
+
+    def chat_contatos_ordem():
+        ordem = list(route_contacts_order())
+        for cid, info in CONTATOS_CIDADE.items():
+            if (cid not in ordem and info["rota"] in ("", current_route())
+                    and getattr(store, "contato_" + cid, False)):
+                ordem.append(cid)
+        return ordem
+
+    def chat_atualizar_disponibilidade_cidade(presentes=()):
+        presentes = set(presentes)
+        semana = getattr(store, "im_semana_atual", 0)
+        local = getattr(store, "im_local", "")
+        if semana and local and "convivencia_compromissos_no_local" in globals():
+            presentes.update(convivencia_compromissos_no_local(local, semana))
+        for cid in CONTATOS_CIDADE:
+            setattr(store, "disponivel_" + cid, cid not in presentes)
+
+    def chat_contato_disponivel(cid):
+        if not getattr(store, "disponivel_" + cid, False):
+            return False
+        semana = getattr(store, "im_semana_atual", 0)
+        local = getattr(store, "im_local", "")
+        if semana and local and "favor_presentes" in globals():
+            if cid in favor_presentes(local, semana):
+                return False
+        # A consulta também protege saves abertos durante uma cena presencial,
+        # antes de uma nova atualização das flags de deslocamento.
+        if semana and local and "convivencia_compromissos_no_local" in globals():
+            if cid in convivencia_compromissos_no_local(local, semana):
+                return False
+        return True
+
+    def chat_roteiro_acessivel(cid):
+        if (cid not in AMIGOS_DATA or not getattr(store, "contato_" + cid, False)
+                or not chat_contato_disponivel(cid)):
+            return False
+        if cid in CONTATOS_CIDADE:
+            return CONTATOS_CIDADE[cid]["rota"] in ("", current_route())
+        return cid in route_contacts_order()
+
+    def _chat_roteiro_estado(cid):
+        return store.chat_roteiro_progresso.get(cid, {"concluidos": set(), "atual": None})
+
+    def _chat_roteiro_gate(cid, assunto):
+        if assunto.get("semana", 1) > chat_semana_contexto():
+            return False
+        if assunto.get("semana_ate", 8) < chat_semana_contexto():
+            return False
+        if assunto.get("fato"):
+            fatos = chat_contexto_publico(cid)["fatos"]
+            if assunto["fato"] not in [f["id"] for f in fatos]:
+                return False
+        if assunto.get("favor"):
+            estado = favor_estado(assunto["favor"])
+            if assunto.get("etapa") not in estado.get("etapas", {}):
+                return False
+        return True
+
+    def chat_roteiro_assuntos(cid, limite=4):
+        if not chat_roteiro_acessivel(cid):
+            return []
+        estado = _chat_roteiro_estado(cid)
+        if estado["atual"]:
+            return []
+        assuntos = CHAT_ROTEIROS.get(cid, [])
+        if "apresentacao" not in estado["concluidos"]:
+            return [a for a in assuntos if a["id"] == "apresentacao"]
+        elegiveis = [a for a in assuntos if a["id"] not in estado["concluidos"]
+                     and _chat_roteiro_gate(cid, a)]
+        # Conversas da semana e acontecimentos vividos vêm antes das antigas.
+        elegiveis.sort(key=lambda a: (bool(a.get("fato") or a.get("favor")), a.get("semana", 1)), reverse=True)
+        return elegiveis if limite is None else elegiveis[:limite]
+
+    def chat_roteiro_opcoes(cid):
+        if not chat_roteiro_acessivel(cid):
+            return []
+        atual = _chat_roteiro_estado(cid)["atual"]
+        if not atual:
+            return []
+        assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == atual), None)
+        if not assunto:
+            return []
+        return [dict(opcao, assunto_id=atual) for opcao in assunto["opcoes"]]
+
+    def chat_roteiro_escolher(cid, assunto_id, escolha_id=None):
+        if cid != store.chat_contato_ativo or not chat_roteiro_acessivel(cid):
+            return False
+        anterior = _chat_roteiro_estado(cid)
+        assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == assunto_id), None)
+        if not assunto or assunto_id in anterior["concluidos"]:
+            return False
+        estado = {"concluidos": set(anterior["concluidos"]), "atual": anterior["atual"]}
+        if escolha_id is None:
+            if estado["atual"] or assunto not in chat_roteiro_assuntos(cid, limite=None):
+                return False
+            estado["atual"] = assunto_id
+            mensagens = (assunto["pergunta"], assunto["resposta"])
+        else:
+            if estado["atual"] != assunto_id:
+                return False
+            opcao = next((o for o in assunto["opcoes"] if o["id"] == escolha_id), None)
+            if not opcao:
+                return False
+            estado["concluidos"].add(assunto_id)
+            estado["atual"] = None
+            mensagens = (opcao["texto"], opcao["resposta"])
+        store.chat_roteiro_progresso[cid] = estado
+        chat_guardar(cid, "user", __(mensagens[0]))
+        chat_guardar(cid, "assistant", __(mensagens[1]))
+        # Reaproveita o limite por contato/momento, inclusive pontos que um
+        # save antigo já concedeu ao abrir o chat. Só um assunto inédito conta.
+        if escolha_id is not None and cid not in store.chat_amizade_dada:
+            store.chat_amizade_dada.add(cid)
+            add_friendship_point(cid, 1)
+        store.chat_mode_status = _("Conversa pelo celular")
+        renpy.restart_interaction()
+        return True

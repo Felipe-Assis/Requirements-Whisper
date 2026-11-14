@@ -72,7 +72,7 @@ label co_09_historias:
         "O atendente deve conseguir clicar no botão Resolver.":
             $ co_erro("co_ok_criterio")
             co_mentora "Conseguir clicar não garante o que o [NOME_CO_SOLICITANTE] vai ver do outro lado. No 48213, alguém também clicou em Resolver."
-        "Dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta do solicitante mostra Resolvido e o texto registrado.":
+        "Dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta do solicitante mostra Resolvido e o texto registrado." (ajuda=True):
             $ co_acerto("co_ok_criterio")
             show co_mentora neutral at compasso_posicao(left_zoom)
             co_mentora "Isso. Tem situação inicial, ação e um resultado que qualquer pessoa confere na tela. Dá para aprovar ou reprovar sem discussão."
@@ -81,7 +81,7 @@ label co_09_historias:
         co_mentora "Um critério precisa de três coisas: de onde partimos, o que acontece e o que alguém consegue conferir."
         menu (tipo="trabalho"):
             "O que falta para verificar?"
-            "Registrar a situação inicial, a ação e o resultado que o solicitante confere.":
+            "Registrar a situação inicial, a ação e o resultado que o solicitante confere." (ajuda=True):
                 show co_mentora neutral at compasso_posicao(left_zoom)
                 co_mentora "Isso. Dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta mostra Resolvido e o texto registrado."
                 co_mentora "Agora qualquer pessoa da equipe testa do mesmo jeito. Você chegou lá."
@@ -98,7 +98,7 @@ label co_09_historias:
         "Preencho automaticamente com 'Resolvido', para não atrasar o atendimento.":
             $ co_erro("co_ok_caso_limite")
             co_mentora "Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] abriria a consulta e leria \"Resolvido: Resolvido\". É o chamado 48213 de novo, com outra roupa."
-        "Proponho manter Em atendimento e orientar o preenchimento, e confirmo com a [NOME_CO_SUPERVISORA].":
+        "Proponho manter Em atendimento e orientar o preenchimento, e confirmo com a [NOME_CO_SUPERVISORA]." (ajuda=True):
             $ co_acerto("co_ok_caso_limite")
             show co_mentora neutral at compasso_posicao(left_zoom)
             co_mentora "Isso. O chamado não muda de estado com a solução vazia, a tela diz o que falta, e quem decide a regra da central é a [NOME_CO_SUPERVISORA]."
@@ -110,7 +110,7 @@ label co_09_historias:
         co_mentora "Pensa no que o [NOME_CO_SOLICITANTE] veria na consulta em cada caso. E em quem é dona do processo da central."
         menu (tipo="trabalho"):
             "Como registrar o caso e confirmar?"
-            "Descrição vazia mantém Em atendimento e mostra uma orientação; confirmar com a dona da regra.":
+            "Descrição vazia mantém Em atendimento e mostra uma orientação; confirmar com a dona da regra." (ajuda=True):
                 show co_mentora neutral at compasso_posicao(left_zoom)
                 co_mentora "Isso. O caso fica escrito, o comportamento fica claro, e a [NOME_CO_SUPERVISORA] confirma porque é a equipe dela que vai preencher."
 

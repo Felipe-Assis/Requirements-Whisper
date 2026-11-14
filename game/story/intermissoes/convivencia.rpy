@@ -1,0 +1,371 @@
+# Conversas de passagem: a visita já cobre o deslocamento; não há prêmio
+# de missão nem custo adicional por parar para conversar.
+label convivencia_trocar_contato(cid):
+    $ chat_conhecer(cid)
+    $ setattr(store, "disponivel_" + cid, False)
+    if not chat_contato_pode_trocar(cid):
+        return
+    $ renpy.dynamic("cv_nome_contato")
+    $ cv_nome_contato = AMIGOS_DATA[cid]["name"]
+    menu (tipo="conversa"):
+        "Trocar contato com [cv_nome_contato!t]":
+            $ add_contact(cid)
+            "{i}Vocês salvam os contatos. Depois dá para retomar a conversa pelo celular.{/i}"
+        "Deixar a troca de contato para outra ocasião":
+            pass
+    return
+
+
+label convivencia_encontro(encontro_id=None):
+    $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel")
+    $ cv_id = encontro_id or im_op["alvo"]
+    $ cv_encontro = convivencia_agenda().get(cv_id)
+    if cv_encontro is None or cv_id in convivencia_memoria:
+        return
+    $ cv_disponivel = getattr(store, "disponivel_" + cv_encontro["cid"], False)
+    $ setattr(store, "disponivel_" + cv_encontro["cid"], False)
+    $ convivencia_mostrar(cv_encontro["cid"])
+    call expression cv_encontro["label"]
+    $ convivencia_registrar(cv_id)
+    call convivencia_trocar_contato(cv_encontro["cid"])
+    $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
+    $ favor_cena_limpar()
+    return
+
+
+label convivencia_nina_cafe:
+    "{i}[NOME_FAVOR_NINA] compara dois salgados na vitrine. Ao reconhecer você, afasta a mochila da cadeira ao lado.{/i}"
+    favor_nina "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira."
+    favor_nina "Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho."
+    menu (tipo="conversa"):
+        "Você também gosta de costurar para si?":
+            favor_nina "Gosto quando posso escolher uma coisa só porque quero usar. Estou pensando numa saia com bolsos enormes."
+            favor_nina "Não aqueles que cabem só uma chave. Bolsos de sair sem bolsa. É uma ambição muito séria."
+        "Eu escolheria um salgado e guardaria o retalho":
+            favor_nina "Finalmente uma orientação que cabe no meu intervalo. Vou seguir essa."
+            favor_nina "Só não me deixa acrescentar 'olhar uma costura rapidinho' depois do café."
+    favor_nina "E você? Conseguiu ter algum pedaço da semana que não virou tarefa? Não precisa trazer nada pronto para sentar aqui."
+    "{i}Você conta uma coisa pequena do seu dia. Ela ouve antes de voltar à disputa da vitrine.{/i}"
+    return
+
+
+label convivencia_nina_cine:
+    "{i}[NOME_FAVOR_NINA] está no foyer com a programação aberta. Ela acompanha uma sinopse com o dedo.{/i}"
+    favor_nina "Hoje escolho pelo filme. Se alguém perguntar da roupa, vou responder que o figurino da plateia já está resolvido."
+    favor_nina "Gosto quando uma história deixa uma pergunta no ar. Só não gosto quando o som não deixa a gente ouvir qual era a pergunta."
+    menu (tipo="conversa"):
+        "Você prefere sair discutindo o final?":
+            favor_nina "Muito. Até quando eu e a outra pessoa vimos filmes completamente diferentes na mesma tela."
+            favor_nina "Melhor se tiver um banco do lado de fora. Discussão de pé vira despedida em três frases."
+        "Eu gosto de terminar a sessão em silêncio":
+            favor_nina "Também vale. A gente pode guardar a primeira impressão sem defender uma tese na porta."
+            favor_nina "Depois, se quiser, me manda uma cena que ficou na cabeça. Uma cena já dá conversa."
+    favor_nina "Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes."
+    return
+
+
+label convivencia_aline_galeria:
+    "{i}[NOME_FAVOR_ALINE] se afasta para olhar uma gravura de longe. Não há caixa de materiais nem lista de turnos com ela.{/i}"
+    favor_aline "Hoje vim comprar um presente. Se eu oferecer uma oficina sem perceber, pode me devolver à condição de visitante."
+    favor_aline "Quero uma imagem que a pessoa tenha vontade de deixar perto da mesa. Mas só sei escolher as que eu colocaria na minha."
+    menu (tipo="conversa"):
+        "Qual detalhe te fez parar nesta?":
+            favor_aline "Essa janela torta. Parece que alguém abriu para ouvir a rua, não para mostrar uma casa perfeita."
+            favor_aline "Pronto. Você perguntou uma coisa e eu descobri por que fiquei aqui tanto tempo."
+        "Você pode contar por que escolheu, junto do presente":
+            favor_aline "Uma dedicatória sem explicar como a pessoa deve gostar da imagem. Isso eu consigo fazer."
+            favor_aline "E nada de escrever no verso sem perguntar à galeria. Aprendi a desconfiar das minhas ideias com cola."
+    return
+
+
+label convivencia_aline_orla:
+    "{i}[NOME_FAVOR_ALINE] apoia um caderno fechado no colo. O vento vira uma ponta da capa.{/i}"
+    favor_aline "Desta vez ele veio passear fechado. Nem tudo que cabe num caderno precisa entrar nele hoje."
+    favor_aline "Desde aquele sábado, tenho tentado guardar também o tempo de não organizar nada para ninguém."
+    menu (tipo="conversa"):
+        "Como está sendo?":
+            favor_aline "No começo eu fazia uma lista de coisas para descansar. Virou mais uma lista para cumprir."
+            favor_aline "Agora tento começar sentando. O resto eu vejo depois."
+        "Podemos ficar um pouco olhando a água":
+            favor_aline "Boa proposta. E se aparecer uma ideia, ela pode esperar a água terminar o que estava fazendo."
+            "{i}Vocês passam um momento sem preencher o silêncio.{/i}"
+    favor_aline "Obrigada por parar. Gostei de uma conversa que não terminou comigo distribuindo tarefa."
+    return
+
+
+label convivencia_guto_praca:
+    "{i}[NOME_FAVOR_GUTO] marca a página do livro com um papel dobrado.{/i}"
+    favor_guto "Eu vinha só ler um capítulo. Aí um pombo começou a fiscalizar meu lanche. Estou tentando negociar sem abrir o pacote."
+    menu (tipo="conversa"):
+        "O que você está lendo?":
+            favor_guto "Um romance emprestado. Eu disse que devolvia logo, então tenho evitado a pessoa com muita educação."
+            favor_guto "Vou terminar. Só não consigo correr por uma história que estou gostando."
+        "Qual vai ser a próxima invenção na cozinha?":
+            favor_guto "Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa."
+            favor_guto "Receita em que a pia aparece antes do prato principal não me representa esta semana."
+    favor_guto "Se conhecer um livro curto, me indica depois. Curto de verdade, sem contar o tamanho da letra."
+    return
+
+
+label convivencia_guto_cine:
+    favor_guto "Hoje eu escolhi a sessão. Não vale dizer que vim só para acompanhar a [NOME_FAVOR_LIA]. Ela nem decidiu se vem."
+    favor_guto "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar."
+    menu (tipo="conversa"):
+        "Tipo que situação?":
+            favor_guto "Mandar um áudio para o grupo errado. Esperar que ninguém ouça e receber uma resposta de seis minutos."
+            favor_guto "Estou usando um exemplo totalmente hipotético. Por favor, respeite a pesquisa."
+        "Eu escolheria pelo cartaz":
+            favor_guto "Eu já fiz isso e saí de um filme muito diferente. O cartaz sabia guardar segredo."
+            favor_guto "Hoje vou ler a sinopse. Pelo menos saber em que tipo de confusão estou entrando."
+    return
+
+
+label convivencia_ademar_galeria:
+    "{i}[NOME_FAVOR_ADEMAR] olha uma gravura e inclina a cabeça, comparando-a com outra.{/i}"
+    favor_ademar "Esta tem uma cozinha inteira em três linhas. Na minha, para achar uma colher, preciso de bem mais."
+    favor_ademar "Quero levar uma para perto da mesa de casa. Hoje estou comprando para mim mesmo, sem ocasião especial."
+    menu (tipo="conversa"):
+        "Qual das duas combina mais com a sua mesa?":
+            favor_ademar "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como fica a impressão naquela luz."
+        "Gosto da que parece uma conversa interrompida":
+            favor_ademar "Você viu isso também? Tem uma cadeira meio virada. Parece que a pessoa levantou só para atender a porta."
+    favor_ademar "No cinema eu aceito uma história que já escolheram. Aqui vou passar um tempo escolhendo a minha parede."
+    return
+
+
+label convivencia_antonio_orla:
+    "{i}[NOME_FAVOR_MALU] fecha o pote do lanche e deixa espaço na mureta.{/i}"
+    favor_malu "Se você veio pedir uma série de exercícios, aviso que a colher encerrou meu expediente. Hoje eu sou o homem comendo na paisagem."
+    menu (tipo="conversa"):
+        "O que veio no pote?":
+            favor_malu "Uma sobra muito bem tratada. A parte boa de cozinhar demais é o eu de hoje agradecer ao eu de ontem."
+            favor_malu "A parte ruim é comer a mesma coisa até parar de ter opinião sobre ela."
+        "Você costuma vir aqui?":
+            favor_malu "Quando consigo sair sem arrastar uma conversa de trabalho comigo. Gosto de ouvir os barcos e errar o nome deles."
+            favor_malu "Não repare: todos os barcos, para mim, acabam se chamando 'aquele ali'."
+    return
+
+
+label convivencia_antonio_cafe:
+    favor_malu "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro."
+    menu (tipo="conversa"):
+        "Uma música calma para desacelerar":
+            favor_malu "Boa. Se eu sair marcando tempo no ponto de ônibus, volto para o modo instrutor sem querer."
+            favor_malu "Vou deixar uma bem lenta no fim. Só para o corpo entender o recado."
+        "Uma música para cantar junto":
+            favor_malu "A janela do ônibus vai conhecer minha carreira. Prometo cantar baixo no primeiro refrão."
+            favor_malu "Me manda a sua sugestão depois. Vale música que você gosta, não precisa impressionar ninguém."
+    return
+
+
+label convivencia_sergio_feira:
+    "{i}[NOME_FAVOR_SERGIO] examina uma peça sobre a mesa e a devolve com cuidado.{/i}"
+    favor_sergio "Hoje estou deste lado do balcão. É bom lembrar que dá para olhar uma coisa sem precisar consertá-la."
+    menu (tipo="conversa"):
+        "O que te chamou atenção?":
+            favor_sergio "Essa emenda. A pessoa deixou a junção aparecendo. Não fingiu que o objeto nunca tinha quebrado."
+        "Você consegue passear sem avaliar tudo?":
+            favor_sergio "Consigo. Às vezes demora uns cinco minutos. Depois encontro uma coisa de que gosto e perco o rigor."
+    favor_sergio "Não comprei nada ainda. Estou fazendo a parte mais demorada, que é escolher uma só."
+    return
+
+
+label convivencia_bento_aterro:
+    favor_bento "Hoje saí sem uma pauta. Já é a segunda árvore em que paro só porque achei a sombra boa."
+    menu (tipo="conversa"):
+        "Você também precisa passear sem organizar passeio?":
+            favor_bento "Muito. Gosto de conversar sobre os bichos, mas tenho outras qualidades. Sei escolher um banco excepcional, por exemplo."
+            favor_bento "Esse perde pontos porque o vento leva o guardanapo. A vista está tentando compensar."
+        "Qual é a melhor parte deste caminho?":
+            favor_bento "O pedaço em que não preciso atravessar rua. Posso pensar numa coisa até o fim sem procurar sinal."
+            favor_bento "Hoje a coisa é o que vou fazer para o jantar. Nada grandioso."
+    return
+
+
+label convivencia_nara_aterro:
+    "{i}[NOME_FAVOR_NARA] acompanha a sombra de uma árvore com o lápis, sem tentar copiar a copa inteira.{/i}"
+    favor_nara "A sombra muda mais rápido do que eu desenho. Acho que ela sabe e está fazendo de propósito."
+    menu (tipo="conversa"):
+        "Você pode guardar só um pedaço dela":
+            favor_nara "É o que vou fazer. Uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro."
+        "Posso olhar o desenho?":
+            favor_nara "Pode. Mas sem procurar a árvore certa: eu já misturei três. Isso aqui não serve de mapa."
+    favor_nara "Gosto de desenhar uma coisa que não precisa virar vitrine. Posso errar e continuar gostando dela."
+    return
+
+
+label convivencia_dora_feira:
+    favor_dora "Vim olhar as mesas e já achei uma xícara que não preciso. A feira começou forte."
+    menu (tipo="conversa"):
+        "O que ela tem de especial?":
+            favor_dora "Cabe bem na mão. Parece pouco até você ter uma que é linda e quase impossível de segurar."
+        "Se combinar com uma que você já tem, vira um par":
+            favor_dora "Gostei dessa ideia. Par que combina sem ser igual dá menos trabalho à minha cristaleira imaginária."
+    favor_dora "Vou dar outra volta antes de decidir. Se ela ainda estiver aqui, a gente continua a conversa."
+    return
+
+
+label convivencia_iara_cine:
+    favor_iara "Estou escolhendo uma sessão que termine antes do último ônibus que me serve. Meu gosto por filme também sabe ler tabela de horário."
+    menu (tipo="conversa"):
+        "Você prefere um filme curto?":
+            favor_iara "Curto se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto depois é que não encurta."
+        "O que você gosta de reparar na tela?":
+            favor_iara "Na luz das janelas. Tenho uma distração muito específica. Às vezes preciso rever uma fala porque fiquei olhando a parede."
+    favor_iara "Se a gente assistir à mesma sessão, depois me conta o que eu perdi olhando uma janela."
+    return
+
+
+label convivencia_lia_praca:
+    "{i}[NOME_FAVOR_LIA] guarda a garrafa de água e solta os ombros.{/i}"
+    favor_lia "Saí da cozinha e consegui passar uma hora sem pensar em onde guardar uma panela. Estou comemorando."
+    menu (tipo="conversa"):
+        "Com o que você gosta de ocupar essa hora?":
+            favor_lia "Andar sem escolher o caminho mais curto. Descobri uma rua de que eu gosto porque uma vez errei a saída."
+        "A cozinha vai sobreviver sem você":
+            favor_lia "Espero que sim. E se ninguém achar uma tampa, é uma oportunidade de investigação independente."
+    favor_lia "E você, está passeando ou atravessando a praça no caminho de outra tarefa? Pode me dar a resposta honesta."
+    return
+
+
+label convivencia_helena_cafe:
+    favor_helena "Pode sentar. Hoje o livro é por gosto, não tem questão escondida na última página."
+    menu (tipo="conversa"):
+        "O que faz você abandonar um livro?":
+            favor_helena "Quando percebo que estou lendo só para poder dizer que terminei. Já tenho compromisso suficiente sem transformar a estante em obrigação."
+        "Você consegue ler com esse barulho?":
+            favor_helena "Consigo até alguém começar uma história interessante na mesa ao lado. Aí perco a concentração com muita dignidade."
+    favor_helena "Guarde algum assunto de que você goste fora do estágio. Ele também vai merecer tempo quando as entregas acabarem."
+    return
+
+
+label convivencia_nair_galeria:
+    favor_nair "Estou procurando uma moldura. O desenho é pequeno, mas quero conseguir olhar de longe sem ele desaparecer na parede."
+    menu (tipo="conversa"):
+        "Uma moldura clara deixaria o desenho aparecer":
+            favor_nair "Vou pôr do lado para comparar. Se eu escolher só pela moldura, acabo comprando um lugar para pendurar um lugar."
+        "Onde ele vai ficar?":
+            favor_nair "Perto da cadeira em que tomo café. É onde tenho tempo de olhar. Não vou enfeitar só a passagem."
+    favor_nair "Hoje ninguém precisa carregar nada para mim. Vim com a bolsa vazia justamente para não sair daqui com uma estante."
+    return
+
+
+label convivencia_celina_praca:
+    favor_celina "Se ouvir um estalo, hoje é o banco da praça. Minha cabeça ainda está tentando achar a origem de cada ruído."
+    menu (tipo="conversa"):
+        "Você consegue assistir a um filme sem trabalhar?":
+            favor_celina "Consigo, mas primeiro passo cinco minutos pensando no som. Depois uma cena me pega e eu lembro por que gosto disso."
+        "Hoje o som está vindo das árvores":
+            favor_celina "E não fui eu que precisei ligar. Essa parte é excelente."
+    favor_celina "Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine."
+    return
+
+
+label convivencia_tomas_orla:
+    copa_tomas "Saí sem a prancheta. Minha mão demorou um quarteirão para aceitar que não estava faltando nada."
+    menu (tipo="conversa"):
+        "O que você faz quando não está organizando jogo?":
+            copa_tomas "Gosto de caminhar ouvindo música. Só preciso não transformar a caminhada numa competição comigo mesmo."
+        "Você também gosta de jogar sem organizar?":
+            copa_tomas "Gosto mais ainda. Quero aparecer, jogar e deixar outra pessoa decidir onde fica a garrafa d'água."
+    copa_tomas "Hoje o único horário que estou olhando é o do pôr do sol. Esse eu não vou remarcar."
+    return
+
+
+label convivencia_danilo_cafe:
+    copa_danilo "Estou comparando dois bolos. Gostaria de registrar que esta análise tem consequências imediatas para o meu café."
+    menu (tipo="conversa"):
+        "Qual é o seu critério?":
+            copa_danilo "O que eu estiver com vontade de comer. Se eu começar a montar uma planilha, pode tomar a caneta."
+        "Podemos pedir dois pedaços e dividir":
+            copa_danilo "Essa é uma proposta forte. Só vamos conferir o tamanho antes de prometer metade de uma lasca."
+    copa_danilo "Brincadeiras à parte, gostei de sair para conversar sem precisar conferir uma tabela antes."
+    return
+
+
+label convivencia_renato_galeria:
+    copa_renato "Hoje não vim fazer relato nem tirar foto para grupo nenhum. Estou tentando olhar uma imagem sem pensar na legenda."
+    menu (tipo="conversa"):
+        "Qual imagem te segurou aqui?":
+            copa_renato "Aquela porta entreaberta. Parece que alguma coisa aconteceu fora do quadro. Estou inventando uma história inteira."
+        "Você pode guardar a impressão só para você":
+            copa_renato "É o plano. Se eu começar a falar 'pessoal, atualização rápida', você aponta outra parede."
+    copa_renato "Quer dar uma volta? Eu prometo não transformar o passeio numa cobertura ao vivo."
+    return
+
+
+label convivencia_rafa_praca:
+    npc_roommate "Eu ia direto para casa. Aí achei um banco com sombra e lembrei que ninguém estava cronometrando meu caminho."
+    menu (tipo="conversa"):
+        "Você está lendo alguma coisa boa?":
+            npc_roommate "Estou. O problema é que comprei no impulso e agora quero comentar com alguém que ainda nem começou."
+        "Já decidiu o que vai jantar?":
+            npc_roommate "Ainda não. Se eu disser 'qualquer coisa', me lembra que essa frase sempre acaba numa ida ao mercado."
+    npc_roommate "Se a gente se desencontrar em casa, me manda mensagem. Posso até responder antes de dormir no sofá."
+    return
+
+
+label convivencia_sonia_cafe:
+    saude_npc_recepcao "Hoje o café veio numa xícara de verdade. No balcão eu quase sempre percebo que esfriou antes de lembrar de beber."
+    menu (tipo="conversa"):
+        "Qual é a sua escolha aqui?":
+            saude_npc_recepcao "Café pequeno e um pedaço de bolo. Simples, mas só se eu puder comer sentada. Isso faz diferença."
+        "Está conseguindo descansar um pouco?":
+            saude_npc_recepcao "Agora estou. Não vou trocar uma fila por uma lista de coisas para resolver no intervalo."
+    saude_npc_recepcao "Senta, se tiver tempo. Aqui dá para terminar uma frase sem atender outra chamada no meio."
+    return
+
+
+label convivencia_ivo_praca:
+    saude_npc_ivo "Estou tentando descobrir o nome dessa árvore. Se eu chamar só de 'a da sombra boa', vai ficar difícil procurar depois."
+    menu (tipo="conversa"):
+        "Podemos procurar a plaquinha":
+            saude_npc_ivo "Boa. Mas sem perder o banco enquanto a gente resolve a curiosidade. A sombra também tem concorrência."
+        "A da sombra boa já é um ótimo começo":
+            saude_npc_ivo "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui."
+    saude_npc_ivo "Gosto de vir devagar. A praça não é só o caminho até outro lugar."
+    return
+
+
+label convivencia_celia_galeria:
+    saude_npc_celia "Quero um cartão bonito, mas com espaço para escrever. Tem uns que já disseram tudo e ainda ocuparam a folha inteira."
+    menu (tipo="conversa"):
+        "Para alguém que gosta de receber cartas?":
+            saude_npc_celia "Para alguém que guarda os bilhetes dentro dos livros. Uma hora acha de novo e me telefona rindo."
+        "O cartão mais simples deixa espaço para a sua mensagem":
+            saude_npc_celia "Esse aqui, então. A figura fica de um lado e eu ainda consigo contar uma novidade do outro."
+    saude_npc_celia "Você também guarda algum bilhete? Tem papel pequeno que ocupa um lugar enorme na gaveta."
+    return
+
+
+label convivencia_joana_cafe:
+    st_npc_joana "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens."
+    menu (tipo="conversa"):
+        "Você prefere ler aqui ou em casa?":
+            st_npc_joana "Aqui eu consigo esquecer o monte de coisa que deixei sobre a mesa. Em casa elas ficam me olhando."
+        "Você gosta de conversar sobre o que lê?":
+            st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar. Eu também estou descobrindo."
+    st_npc_joana "Depois me indica alguma coisa de que você gostou. Pode ser conto, crônica, o que tiver ficado na cabeça."
+    return
+
+
+label convivencia_rayane_orla:
+    st_npc_rayane "A bicicleta está descansando e eu estou acompanhando. Hoje não tem entrega me esperando no fim desse caminho."
+    menu (tipo="conversa"):
+        "Você ainda gosta de pedalar por passeio?":
+            st_npc_rayane "Gosto, se eu puder escolher parar. Agora mesmo achei uma paisagem excelente para não fazer nada."
+        "Qual é seu caminho favorito por aqui?":
+            st_npc_rayane "O que tem menos disputa por espaço. Gosto de voltar com a perna cansada e a cabeça tranquila."
+    st_npc_rayane "Quando a gente se encontrar de novo, pode perguntar de outra coisa além do celular. Eu tenho até histórias sem bateria acabando."
+    return
+
+
+label convivencia_italo_cafe:
+    st_npc_italo "Acabou a aula e eu ainda estava pensando na última discussão. Resolvi alimentar o cérebro antes de continuar debatendo sozinho."
+    menu (tipo="conversa"):
+        "Conseguiu chegar a alguma conclusão?":
+            st_npc_italo "Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça. Semana que vem eu tento de novo."
+        "Escolheu um lanche ou continua discutindo as opções?":
+            st_npc_italo "Fui descoberto. Vou pegar o primeiro que eu estava com vontade de comer, antes de inventar outra reunião."
+    st_npc_italo "Senta um pouco? Prometo uma conversa que não vale nota."
+    return

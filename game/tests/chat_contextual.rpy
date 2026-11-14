@@ -12,6 +12,9 @@ testsuite chat_contextual:
         $ chosen_job = "startup"
         $ amigo_selecionado = "st_mentora"
         $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ contato_st_mobile = True
+        $ disponivel_st_mobile = True
 
     after testcase:
         python hide:
@@ -23,8 +26,7 @@ testsuite chat_contextual:
     testcase historico_reabre_sem_misturar_contatos:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
-        type "Oi, como foi seu dia?"
-        keysym "K_RETURN"
+        click id "chat_assunto_apresentacao"
         pause 0.2
         $ rw_chat_primeira = list(chat_history)
         assert eval len(chat_historicos["st_mentora"]) == 2
@@ -34,8 +36,7 @@ testsuite chat_contextual:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
         assert eval chat_history == []
-        type "O que revisar?"
-        keysym "K_RETURN"
+        click id "chat_assunto_apresentacao"
         pause 0.2
         assert eval len(chat_historicos["st_mobile"]) == 2
         click id "chat_fechar"
@@ -57,8 +58,7 @@ testsuite chat_contextual:
         assert eval "Da queixa ao requisito" in chat_contexto_resumo()
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
-        type "Como revisar?"
-        keysym "K_RETURN"
+        click id "chat_assunto_apresentacao"
         pause 0.2
         $ renpy._rw_chat_salvo = list(chat_history)
         assert eval len(renpy._rw_chat_salvo) == 2
@@ -72,6 +72,10 @@ testsuite chat_contextual:
         assert eval chat_historicos["st_mentora"] == renpy._rw_chat_salvo
         assert eval not is_waiting and pending_response is None and not chat_request_token
         assert screen "chat_with_backend"
+        assert eval chat_roteiro_opcoes("st_mentora")
+        click id "chat_escolha_continuar"
+        assert eval len(chat_history) == 4
+        assert eval not chat_roteiro_escolher("st_mentora", "apresentacao", "continuar")
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
 
@@ -100,15 +104,13 @@ testsuite chat_contextual:
         $ texto = "{b}oi{/b} [player_name] {color"
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
-        # O sintetizador do SDK não tem keysym para "{". Usa o mesmo
-        # InputValue do campo e mantém o envio pela tecla Enter.
-        run Function(renpy.get_widget("chat_with_backend", "chat_input").value.set_text, texto)
-        keysym "K_RETURN"
+        # Históricos anteriores e respostas futuras permanecem texto literal.
+        $ chat_guardar(amigo_selecionado, "user", texto)
         pause 0.2
         assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_0").text[0] == texto.replace("{", "{{")
         $ chat_guardar(amigo_selecionado, "assistant", texto)
         pause 0.2
-        assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_2").text[0] == texto.replace("{", "{{")
+        assert eval renpy.get_widget("chat_with_backend", "chat_mensagem_1").text[0] == texto.replace("{", "{{")
         keysym "K_ESCAPE"
         assert not screen "chat_with_backend"
 

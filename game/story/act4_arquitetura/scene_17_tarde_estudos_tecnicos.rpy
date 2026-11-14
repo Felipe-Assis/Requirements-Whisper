@@ -30,7 +30,7 @@ label scene_17_tarde_estudos_tecnicos:
 
     menu (tipo="trabalho"):
         "O que é um critério de aceitação eficaz para um requisito?"
-        "Deve ser objetivo, mensurável e validável.":
+        "Deve ser objetivo, mensurável e validável." (ajuda=True):
             $ acertos_quiz += 1
             "Correto! Critérios claros facilitam os testes."
         "Deve ser bonito e agradar a equipe.":
@@ -40,7 +40,7 @@ label scene_17_tarde_estudos_tecnicos:
 
     menu (tipo="trabalho"):
         "O que significa 'code review'?"
-        "Revisão do código por um colega para identificar melhorias e evitar bugs.":
+        "Revisão do código por um colega para identificar melhorias e evitar bugs." (ajuda=True):
             $ acertos_quiz += 1
             "Exato! Revisão colaborativa aumenta a qualidade."
         "Adicionar comentários bonitos no código.":
@@ -56,7 +56,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ acertos_extra = 0
             menu (tipo="trabalho"):
                 "O que é TDD (Test Driven Development)?"
-                "Desenvolver testes antes do código de produção.":
+                "Desenvolver testes antes do código de produção." (ajuda=True):
                     $ acertos_extra += 1
                     "Correto! TDD orienta o desenvolvimento pela validação constante."
                 "Testar apenas depois de tudo pronto.":
@@ -66,7 +66,7 @@ label scene_17_tarde_estudos_tecnicos:
 
             menu (tipo="trabalho"):
                 "Qual métrica mede a facilidade de manter o software ao longo do tempo?"
-                "Manutenibilidade.":
+                "Manutenibilidade." (ajuda=True):
                     $ acertos_extra += 1
                     "Correto! Manutenibilidade está entre os fatores de qualidade ISO."
                 "Eficiência.":

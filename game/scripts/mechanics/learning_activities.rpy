@@ -50,6 +50,26 @@ init python:
             return [bool(m) for m in marcas]
         return [anterior.get("checks", 0) == 4] * 4
 
+    def escrita_sugestao(eid, etapa):
+        exemplos = {
+            "saude_escrita": (
+                _("Quando um paciente faltar ao retorno, o sistema deve avisar no mesmo dia a profissional que acompanha o caso, para que ela tente remarcar."),
+                _("Dado um retorno marcado, quando a ausência for registrada, a profissional responsável recebe o aviso no mesmo dia. Uma consulta realizada não gera aviso de falta.")),
+            "st_escrita_valor": (
+                _("A estudante pode corrigir o valor de um gasto para um valor maior que zero; ao confirmar, a lista e o total do mês refletem a alteração."),
+                _("Dado um gasto de R$ 20 e total de R$ 100, ao confirmar a correção para R$ 25, a lista mostra R$ 25 e o total R$ 105. Zero ou valor negativo é recusado sem mudar o gasto.")),
+            "co_reabrir": (
+                _("A pessoa solicitante pode reabrir um chamado resolvido informando o motivo. O chamado volta a Em atendimento e preserva a solução anterior no histórico."),
+                _("Dado um chamado resolvido da pessoa solicitante, ao informar o motivo e reabrir, o estado passa a Em atendimento e a solução anterior continua no histórico. Motivo vazio é recusado.")),
+        }
+        exemplo = exemplos.get(eid, (
+            _("A pessoa responsável pode cancelar uma reserva futura; o horário volta a ficar disponível."),
+            _("Dada uma reserva futura, ao confirmar o cancelamento, o horário fica disponível. Ao desistir, a reserva e o horário permanecem como estavam.")))
+        return exemplo[etapa - 1]
+
+    def escrita_adotar_sugestao(eid, etapa):
+        store.escrita_texto_editor = escrita_sugestao(eid, etapa)
+
     def planejamento_indices(itens, necessarios):
         # Aceita índices ou os próprios textos dos itens.
         return [n if isinstance(n, int) else itens.index(n) for n in necessarios]
@@ -103,6 +123,14 @@ init python:
                 "plano": pid, "selecionados": sel, "cobertura": cobertura, "total": len(idx)})
         return {"cobertura": cobertura, "total": len(idx), "faltando": ", ".join(faltando)}
 
+    def planejamento_resolver(pid, itens, necessarios, capacidade):
+        indices = planejamento_indices(itens, necessarios)
+        limite = min(capacidade, len(itens))
+        if len(set(indices)) != len(indices) or len(indices) > limite:
+            raise ValueError("As necessidades precisam caber na capacidade da atividade")
+        store.planejamento_sel = indices + [i for i in range(len(itens)) if i not in indices][:limite - len(indices)]
+        return planejamento_conferir(pid, itens, necessarios)
+
 
 # -------------------------------
 # Escrita livre de requisito + critério, com revisão e autoavaliação
@@ -126,10 +154,10 @@ label exercicio_escrita(eid, pedido):
 
 label .redigir:
     $ escrita_texto_editor = desescapar_texto(escrita_atual["req"])
-    call screen escrita_input(_("Quem pode fazer o quê, e sob quais condições?"), pedido, 1, desescapar_texto(escrita_atual["req"]))
+    call screen escrita_input(_("Quem pode fazer o quê, e sob quais condições?"), pedido, 1, desescapar_texto(escrita_atual["req"]), eid=eid)
     $ escrita_atual["req"] = escapar_texto(_return)
     $ escrita_texto_editor = desescapar_texto(escrita_atual["crit"])
-    call screen escrita_input(_("Descreva a situação inicial, a ação e um resultado que dá para conferir."), pedido, 2, desescapar_texto(escrita_atual["crit"]))
+    call screen escrita_input(_("Descreva a situação inicial, a ação e um resultado que dá para conferir."), pedido, 2, desescapar_texto(escrita_atual["crit"]), eid=eid)
     $ escrita_atual["crit"] = escapar_texto(_return)
 
     call screen escrita_revisao(pedido)
@@ -159,11 +187,13 @@ label atividade_planejamento(pid, itens, necessarios, capacidade=2):
 label .escolher:
     call screen planejamento_quadro(pid, itens, capacidade)
     $ planejamento_escolha = _return
-    if planejamento_escolha[0] != "conferir":
+    if planejamento_escolha[0] == "resolver":
+        $ planejamento_resultado = planejamento_resolver(pid, itens, necessarios, capacidade)
+    elif planejamento_escolha[0] != "conferir":
         $ planejamento_aplicar(planejamento_escolha)
         jump .escolher
-
-    $ planejamento_resultado = planejamento_conferir(pid, itens, necessarios)
+    else:
+        $ planejamento_resultado = planejamento_conferir(pid, itens, necessarios)
     call screen planejamento_quadro(pid, itens, capacidade, True)
     if _return == "revisar":
         jump .escolher
@@ -173,7 +203,7 @@ label .escolher:
 # -------------------------------
 # Telas da escrita
 # -------------------------------
-screen escrita_input(prompt, pedido="", etapa=1, inicial=""):
+screen escrita_input(prompt, pedido="", etapa=1, inicial="", eid=""):
     modal True
     zorder 130
     on "show" action Function(renpy.retain_after_load)
@@ -242,6 +272,11 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial=""):
                         vbox:
                             spacing 20
                             text _("Roteiro de revisão") style "doc_secao" size tam
+                            textbutton _("Ver uma sugestão"):
+                                style "doc_botao"
+                                text_size tam
+                                id "escrita_sugestao"
+                                action Show("escrita_exemplo", eid=eid, etapa=etapa)
                             text (_("1. Requisito · em edição\n2. Critério · a seguir\n3. Revisão e registro") if etapa == 1 else _("1. Requisito · preenchido\n2. Critério · em edição\n3. Revisão e registro")) style "doc_texto" size tam xmaximum 400
                             add Solid("#9fb6a9") xsize 380 ysize 2
                             text _("Confira antes de guardar") style "doc_secao" size (tam - 2)
@@ -261,6 +296,31 @@ screen escrita_input(prompt, pedido="", etapa=1, inicial=""):
     key "K_RETURN" action NullAction()
     key "K_KP_ENTER" action NullAction()
     key "ctrl_K_RETURN" action Return(texto)
+
+screen escrita_exemplo(eid, etapa):
+    modal True
+    zorder 150
+    key "game_menu" action Hide("escrita_exemplo")
+    add Solid("#000000b0")
+    frame:
+        style "doc_painel"
+        align (0.5, 0.5)
+        xsize 1450
+        padding (40, 30)
+        vbox:
+            spacing 20
+            text _("Uma sugestão para revisar") style "doc_titulo"
+            text escrita_sugestao(eid, etapa) style "doc_texto" xmaximum 1360
+            text _("É um exemplo possível. Seu texto continua no editor; adotar substitui apenas este campo. Confira os quatro pontos na revisão.") style "doc_meta" xmaximum 1360
+            hbox:
+                spacing 24
+                textbutton _("Adotar neste campo"):
+                    style "doc_botao"
+                    id "escrita_adotar_sugestao"
+                    action [Function(escrita_adotar_sugestao, eid, etapa), Hide("escrita_exemplo")]
+                textbutton _("Manter meu texto"):
+                    style "doc_botao"
+                    action Hide("escrita_exemplo")
 
 screen escrita_revisao(pedido):
     modal True
@@ -457,13 +517,19 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False):
                             text_size tam
                             id "planejamento_revisar"
                             action Return("revisar")
-                        textbutton _("Concluir com este plano"):
+                        textbutton _("Continuar com este plano"):
                             style "doc_botao"
                             text_size tam
                             id "planejamento_concluir"
                             action Return("concluir")
                 else:
                     text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
+                    textbutton _("Resolver comigo"):
+                        style "doc_botao"
+                        text_size tam
+                        id "planejamento_resolver"
+                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                        action Return(("resolver", None))
                     textbutton _("Conferir este plano"):
                         style "doc_botao"
                         text_size tam

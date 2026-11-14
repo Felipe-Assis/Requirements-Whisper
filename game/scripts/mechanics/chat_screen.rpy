@@ -24,7 +24,10 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
     $ tam = 28 if maior else 22
-    $ pode_enviar = (not is_waiting and user_input.strip() != "")
+    $ remoto = chat_remoto_ativado and not chat_is_offline(chat_contato_ativo)
+    $ pode_enviar = (remoto and not is_waiting and user_input.strip() != "")
+    $ assuntos = chat_roteiro_assuntos(chat_contato_ativo)
+    $ opcoes = chat_roteiro_opcoes(chat_contato_ativo)
 
     # O resultado da thread só entra no histórico na interação principal,
     # depois de conferir o contato e a requisição que abriram a conversa.
@@ -44,7 +47,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
             hbox:
                 xfill True
                 spacing 18
-                add Transform(char_image, xysize=(96, 96), fit="contain") yalign 0.5
+                add Transform(char_image, crop=AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait_crop"), xysize=(96, 96), fit="contain") yalign 0.5
                 vbox:
                     yalign 0.5
                     spacing 2
@@ -62,7 +65,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 style "chat_log_viewport"
                 style_prefix "nb"
                 id "chat_log"
-                ysize (470 if maior else 430)
+                ysize (340 if maior else 380)
                 yadjustment chat_adj
                 draggable True
                 mousewheel True
@@ -73,7 +76,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     spacing 10
                     xsize 860
                     if not chat_history:
-                        text _("Nenhuma mensagem ainda. Escreva abaixo e tecle Enter.") style "nb_texto" size tam color "#c0c8d0"
+                        text _("Escolha um assunto abaixo para começar a conversa.") style "nb_texto" size tam color "#c0c8d0"
                     # Autor escrito acima de cada balão; lado e cor só reforçam.
                     for indice, (autor, msg) in enumerate(chat_history):
                         if autor == "user":
@@ -102,10 +105,42 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         text_size 22
                         id "chat_usar_local"
                         action Function(chat_usar_resposta_local)
-            else:
-                null height (tam + 6)
+            if not remoto:
+                if not chat_roteiro_acessivel(chat_contato_ativo):
+                    text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
+                elif opcoes or assuntos:
+                    text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
+                    viewport:
+                        id "chat_escolhas_rolagem"
+                        style_prefix "nb"
+                        ysize (235 if maior else 205)
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vscrollbar_keyboard_focus True
+                        vbox:
+                            spacing 8
+                            xsize 850
+                            if opcoes:
+                                for opcao in opcoes:
+                                    textbutton __(opcao["texto"]):
+                                        style "chat_assunto_button"
+                                        text_size tam
+                                        id ("chat_escolha_" + opcao["id"])
+                                        action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"])
+                            else:
+                                for assunto in assuntos:
+                                    textbutton __(assunto["titulo"]):
+                                        style "chat_assunto_button"
+                                        text_size tam
+                                        id ("chat_assunto_" + assunto["id"])
+                                        action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"])
+                else:
+                    text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
 
-            hbox:
+            if remoto:
+              hbox:
                 xfill True
                 spacing 12
                 # Borda na cor de destaque: mostra onde o texto entra.
@@ -131,10 +166,11 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     sensitive pode_enviar
                     action Function(send_and_update_chat, user_input)
 
-            text _("Histórico salvo por contato · Enter envia · Esc volta para a cena."):
+            text _("Histórico salvo por contato · Setas escolhem · Enter confirma · Esc volta."):
                 style "nb_dica"
 
-    key "K_RETURN" action If(pode_enviar, Function(send_and_update_chat, user_input))
+    if remoto:
+        key "K_RETURN" action If(pode_enviar, Function(send_and_update_chat, user_input))
     key "game_menu" action Return()
 
 # --- LABEL EXEMPLO DE USO ---
@@ -148,12 +184,6 @@ label chat_amigo:
             char_name = amigo_info["name"]
             char_image = amigo_info["portrait"]
             renpy.store.current_assistant_id = amigo_info["assistant_id"]
-
-            # +1 de amizade só na primeira conversa com cada contato desde o
-            # último set_available; abrir o chat de novo não acumula pontos.
-            if amigo_selecionado not in chat_amizade_dada:
-                chat_amizade_dada.add(amigo_selecionado)
-                add_friendship_point(amigo_selecionado, 1)
 
         else:
             char_name = _("Contato")

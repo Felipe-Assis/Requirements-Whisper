@@ -49,7 +49,7 @@ label co_04_preparacao:
             co_legado "O manual diz que existe o estado Pendente. Ele sumiu em 2015."
             co_legado "Você ia perguntar à [NOME_CO_SUPERVISORA] sobre um estado que não existe. Ela ia achar que a TI nem conhece o próprio sistema."
 
-        "Cruzar fontes: chamados reais, o código e as rotinas do banco, e quem usa no dia a dia.":
+        "Cruzar fontes: chamados reais, o código e as rotinas do banco, e quem usa no dia a dia." (ajuda=True):
             $ co_acerto("co_ok_fontes")
             show co_mentora neutral at compasso_posicao(left_zoom)
             co_mentora "Isso. Cada fonte mostra um pedaço. Quando duas discordam, aí tem pergunta boa para a entrevista."
@@ -67,7 +67,7 @@ label co_04_preparacao:
         co_mentora "Uma fonte sozinha engana. Como você reformula?"
         menu (tipo="trabalho"):
             "Como confirmar o que o sistema faz hoje?"
-            "Comparar o que os dados mostram com o código e com o relato de quem usa.":
+            "Comparar o que os dados mostram com o código e com o relato de quem usa." (ajuda=True):
                 show co_mentora neutral at compasso_posicao(left_zoom)
                 co_mentora "Agora sim. Dados, código e pessoas. Se uma das três discordar, a gente anota a dúvida."
 

@@ -34,7 +34,7 @@ screen contact_tile(cid):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
         $ _maior = texto_maior_ativo()
-        $ _disponivel = getattr(store, "disponivel_" + cid)
+        $ _disponivel = chat_contato_disponivel(cid)
         $ _amizade = getattr(store, "amizade_" + cid)
         $ _nome = AMIGOS_DATA[cid]["name"]
         $ _desc = AMIGOS_DATA[cid]["desc"]
@@ -55,9 +55,9 @@ screen contact_tile(cid):
                 spacing 4
                 xalign 0.5
                 if _disponivel:
-                    add ("%s portrait" % cid) at contact_icon xalign 0.5
+                    add Transform(AMIGOS_DATA[cid]["portrait"], crop=AMIGOS_DATA[cid].get("portrait_crop"), fit="contain") at contact_icon xalign 0.5
                 else:
-                    add ("%s portrait" % cid) at contact_icon, grayscale_icon xalign 0.5
+                    add Transform(AMIGOS_DATA[cid]["portrait"], crop=AMIGOS_DATA[cid].get("portrait_crop"), fit="contain") at contact_icon, grayscale_icon xalign 0.5
                 text _nome style "contato_tile_text" size (28 if _maior else 22) bold True
                 if _disponivel:
                     text _("Disponível") style "contato_tile_text" size (24 if _maior else 20)
@@ -84,7 +84,7 @@ screen contacts_screen():
     modal True
     zorder 110
 
-    $ ordem = [cid for cid in route_contacts_order() if getattr(store, "contato_" + cid, False)]
+    $ ordem = [cid for cid in chat_contatos_ordem() if getattr(store, "contato_" + cid, False)]
     $ maior = texto_maior_ativo()
     $ colunas = 3 if len(ordem) <= 6 else 5
     $ linhas = max(1, (len(ordem) + colunas - 1) // colunas)

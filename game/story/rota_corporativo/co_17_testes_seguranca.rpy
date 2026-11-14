@@ -43,7 +43,7 @@ label co_17_testes_seguranca:
     menu (tipo="trabalho"):
         "Como verificar os perfis?"
 
-        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada.":
+        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True):
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
@@ -71,7 +71,7 @@ label co_17_testes_seguranca:
         menu (tipo="trabalho"):
             "Como você reformula?"
 
-            "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha.":
+            "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Isso. Teste de permissão pergunta: e se tentar? Anotado no plano."
@@ -106,7 +106,7 @@ label co_17_testes_seguranca:
             with dissolve
             co_dev "O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
 
-        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos.":
+        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos." (ajuda=True):
             $ co_acerto("co_ok_regressao")
             show co_qualidade neutral at compasso_posicao(left_zoom)
             with dissolve
@@ -126,7 +126,7 @@ label co_17_testes_seguranca:
         menu (tipo="trabalho"):
             "Como você reformula?"
 
-            "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos.":
+            "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_qualidade "Fechado. Lista registrada na RFC."

@@ -5,6 +5,22 @@ style sa_cadastro_botao is byebyefumo_botao:
 style sa_cadastro_botao_text is byebyefumo_botao_text:
     size 28
 
+init python:
+    def sa_cadastro_suspender_notebook():
+        if not renpy.get_screen("notebook_registros"):
+            return None
+        navegacao = {campo: renpy.get_screen_variable(campo, screen="notebook_registros")
+                     for campo in ("aba", "documento_id", "mensagem_id", "rolagem")}
+        renpy.hide_screen("notebook_registros")
+        return navegacao
+
+    def sa_cadastro_restaurar_notebook(navegacao):
+        if navegacao is None:
+            return
+        renpy.show_screen("notebook_registros")
+        for campo, valor in navegacao.items():
+            renpy.set_screen_variable(campo, valor, screen="notebook_registros")
+
 label sa_oficina_cadastro:
     $ renpy.dynamic("rw_audio_activity")
     $ renpy.dynamic("rw_audio_activity_before")
@@ -19,6 +35,9 @@ label sa_oficina_cadastro:
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
     $ rw_audio_activity = True
     call screen sa_oficina_cadastro_tela(em_cena=True)
+    while _return == "resolver":
+        call sa_cadastro_ajuda
+        call screen sa_oficina_cadastro_tela(em_cena=True)
     $ rw_audio_activity = rw_audio_activity_before
     if sa_cadastro_pronto():
         developer_test "Conferi seu rastro: cadastro novo entrou uma vez; os casos recusados preservaram as fichas anteriores. Essa evidência é da bancada. Os testes do módulo continuam no nosso checklist."
@@ -26,6 +45,23 @@ label sa_oficina_cadastro:
         developer_test "Ficou uma ficha na cópia mesmo depois da recusa. Guardei a pendência: a ordem precisa ser revista antes de aprovar esse comportamento."
     else:
         developer_test "O ensaio ficou com pendências registradas. Podemos seguir a revisão do módulo e voltar a elas, sem tratar a bancada como entrega aprovada."
+    return
+
+label sa_cadastro_ajuda(reabrir=False):
+    $ renpy.dynamic("sa_ajuda_navegacao")
+    # Call conserva as telas mostradas: o notebook modal cobriria as falas.
+    $ sa_ajuda_navegacao = sa_cadastro_suspender_notebook()
+    hide screen sa_oficina_cadastro_tela
+    if not sa_cadastro_provisorio_confirmado():
+        "{i}Você liga para a equipe clínica e esclarece a dúvida do cadastro provisório antes de ordenar o ensaio.{/i}"
+        doutora_1 "O paciente pode chegar sem CPF. Confirmo: nome, data de nascimento e nome da mãe são obrigatórios para abrir a ficha provisória. O CPF fica pendente para a próxima visita."
+        developer_requirements "Anotei a confirmação da equipe clínica no fluxo alternativo. Falta de documento não pode ser tratada como documento duplicado."
+        $ pista_usar("saude_p_cpf")
+    $ sa_cadastro_resolver()
+    developer_test "Primeiro conferimos os dados, depois a duplicidade e só então gravamos. Executei os cinco casos nessa ordem; veja o rastro na bancada. Em Revisar entrega, você ainda precisa incorporar esta revisão à demonstração."
+    $ sa_cadastro_restaurar_notebook(sa_ajuda_navegacao)
+    if reabrir:
+        show screen sa_oficina_cadastro_tela
     return
 
 screen sa_oficina_cadastro_tela(em_cena=False):
@@ -182,7 +218,13 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                     text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "byebyefumo_meta" size tam
             hbox:
                 spacing 24
-                text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 1180
+                textbutton _("Resolver comigo"):
+                    style "nb_botao"
+                    text_size tam
+                    id "sa_cadastro_resolver"
+                    alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                    action (Return("resolver") if em_cena else Call("sa_cadastro_ajuda", reabrir=True, from_current=True))
+                text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 780
                 textbutton _("Guardar e continuar"):
                     style "nb_botao"
                     text_size tam

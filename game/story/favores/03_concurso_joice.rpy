@@ -29,6 +29,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         "{i}No encontro combinado, a peça descansa sobre uma cadeira. [NOME_FAVOR_NINA] prende o cabelo e olha para a prancheta.{/i}"
         show favor_nina neutral at favor_corpo_atelie
         favor_nina "Posso sentar antes de vocês me olharem com cara de pesquisa?"
+        call convivencia_trocar_contato("favor_nina")
         joice "Por favor. Essa é justamente uma das coisas."
         hide favor_nina
         "{i}Ela senta, ajeita a barra e levanta, sem que ninguém toque na roupa que está vestindo.{/i}"
@@ -117,6 +118,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "continuidade":
         show favor_nina alternativo_neutral at favor_corpo_atelie
         favor_nina "Hoje vim só olhar o retalho."
+        call convivencia_trocar_contato("favor_nina")
         joice "Olha como a dobra muda quando prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
         show favor_nina alternativo_explicando at favor_corpo_atelie

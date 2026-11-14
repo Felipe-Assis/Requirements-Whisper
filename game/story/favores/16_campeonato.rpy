@@ -29,9 +29,12 @@ label copa_encontro_combinar:
     show copa_renato a_notebook at copa_posicao(0.92)
     "{i}Em roupas leves de treino, os três se juntam à mesa lateral do abrigo. Tomás vira a prancheta contra o vento. A outra ponta da folha levanta. Danilo segura o papel com a própria garrafa.{/i}"
     copa_tomas "Pronto. Campo reservado, folha reservada. Só falta reservar minha tarde para jogar."
+    call convivencia_trocar_contato("copa_tomas")
     copa_renato "Antes disso, escolhe qual dos dois sábados você reservou. O cartaz e a página não se falam."
+    call convivencia_trocar_contato("copa_renato")
     copa_tomas "Era o cartaz de ensaio."
     copa_danilo "Tem gente que ensaiou se inscrever nele."
+    call convivencia_trocar_contato("copa_danilo")
     "{i}Renato vira o notebook. ‘Copa do Aterro — quatro times’. Um botão diz ‘Garantir vaga’. A lista tem cinco pedidos.{/i}"
     "O botão promete bastante para um campo só."
     copa_danilo "Eu queria que dissesse ‘recebi seu pedido’. Ainda tenho elenco para conferir. Um time mandou só o nome."
@@ -97,12 +100,15 @@ label copa_encontro_conferir:
     show copa_renato a_anotando at copa_posicao(0.92)
     "{i}Tomás trouxe a confirmação do espaço. Ao lado do notebook, Renato põe a folha ‘Tentativas de estragar a página’.{/i}"
     copa_danilo "Eu chamaria de teste."
+    call convivencia_trocar_contato("copa_danilo")
     copa_renato "Esse nome explica melhor o que vou fazer."
+    call convivencia_trocar_contato("copa_renato")
     if copa_estado()["politica"] == "ordem_completos":
         copa_danilo "Testei receber um pedido no papel. Ficou com comprovante e horário como os outros. Quero ver o que acontece quando falta uma pessoa no elenco."
     else:
         copa_danilo "A prévia não promete vaga. Quem recebeu o comprovante sabe quando vamos fechar a janela. Quero ver se o quinto time pula essa parte sem querer."
     copa_tomas "Preenchi a primeira linha e usei como modelo da segunda."
+    call convivencia_trocar_contato("copa_tomas")
     copa_renato "Clonou o horário junto."
     show copa_tomas a_aberto at copa_posicao(0.08)
     copa_tomas "O campo, infelizmente, não veio junto."
@@ -195,9 +201,12 @@ label copa_encontro_remarcar:
     show copa_renato b_celular at copa_posicao(0.92)
     "{i}A primeira rodada já passou. Os três vestem as camisas que escolheram para os treinos amadores da copa. Nesta semana, antes do sábado da segunda rodada, Tomás traz a reserva revista do campo.{/i}"
     copa_tomas "Na primeira rodada deu certo. Para a segunda, a manutenção pediu a faixa das duas horas. Tenho o campo às quatro e às quatro e meia."
+    call convivencia_trocar_contato("copa_tomas")
     copa_danilo "Os quatro times aceitaram procurar outra janela. Ainda não disseram todos que viram esta aqui."
+    call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
         copa_renato "Três responderam. O Palmeiras continua em silêncio. Se eu apertar publicar, a página sabe antes deles."
+        call convivencia_trocar_contato("copa_renato")
     else:
         copa_renato "As quatro confirmações já ficaram registradas. Falta decidir se publicamos a proposta guardada."
     if copa_estado()["ajudas"]:
@@ -262,10 +271,13 @@ label copa_encontro_retorno:
     show copa_renato b_seta at copa_posicao(0.92)
     "{i}O abrigo segue em uso normal. Sem taça ou festa na mesa. Renato desenha uma seta no canto de sua cópia.{/i}"
     copa_renato "Essa seta ganhou a rodada."
+    call convivencia_trocar_contato("copa_renato")
     "Pensei que fosse um dos times."
     copa_renato "Eles também jogaram. Mas duas pessoas chegaram com a primeira foto. Viram ‘substituída’, abriram a outra e vieram no horário novo."
     copa_tomas "Não fiquei repetindo o endereço do campo na beira da linha. Consegui jogar um pedaço."
+    call convivencia_trocar_contato("copa_tomas")
     copa_danilo "E ninguém virou jogador fantasma porque faltou um dado no formulário. A pendência ficou na inscrição, não na pessoa."
+    call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["politica"] == "ordem_completos":
         copa_danilo "Um time perguntou por que estava na espera. Mostrei quando o pedido ficou completo e a mesma regra para os quatro. Não virou favorito por ser meu conhecido."
     else:
@@ -334,10 +346,13 @@ label copa_visita_publica(resultado_anterior=None):
     $ _copa_registro = favor_estado("copa_aterro")
     if _copa_registro["escolhas"].get("convite") == "recusado" or not _copa_registro["etapas"]:
         copa_tomas "A gente ficou com o quadro por enquanto. Tem funcionado com alguém por perto. Pode passar sem assumir nada."
+        call convivencia_trocar_contato("copa_tomas")
     elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5:
         copa_danilo "O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você."
+        call convivencia_trocar_contato("copa_danilo")
     elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6:
         copa_renato "A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão."
+        call convivencia_trocar_contato("copa_renato")
         $ copa_relato_publico()
     elif "retorno" not in _copa_registro["etapas"]:
         copa_danilo "O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele."

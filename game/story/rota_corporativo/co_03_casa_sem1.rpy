@@ -24,6 +24,7 @@ label co_03_casa_sem1:
     show npc_roommate neutral at compasso_posicao(right_zoom)
     with dissolve
     npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
+    call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
     show npc_roommate base_thinking
     npc_roommate "De madrugada? Que horror."

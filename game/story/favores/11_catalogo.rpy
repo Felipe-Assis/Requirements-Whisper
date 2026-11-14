@@ -6,6 +6,7 @@ label favor_historia_catalogo(etapa="preparar"):
         "{i}O telefone toca. [NOME_FAVOR_SERGIO] tenta atender segurando a luminária; a haste cede. Você aponta, e ele apoia a base.{/i}"
         $ favor_historia_pessoa("sergio", "positive")
         favor_sergio "A verde está reservada. Não, não tenho uma igualzinha escondida."
+        call convivencia_trocar_contato("favor_sergio")
         $ favor_historia_pessoa("sergio", "neutral")
         "{i}Ele desliga, ofendido em nome da luminária.{/i}"
         $ favor_historia_pessoa("sergio", "thinking")
@@ -44,6 +45,7 @@ label favor_historia_catalogo(etapa="preparar"):
         "{i}A luminária saiu do balcão. Sérgio tenta limpar a espiral de poeira com a manga, percebe e busca um pano.{/i}"
         $ favor_historia_pessoa("sergio", "retorno_positive")
         favor_sergio "Foi embora. E olha: troquei sozinho."
+        call convivencia_trocar_contato("favor_sergio")
         $ favor_historia_pessoa("sergio", "retorno_neutral")
         if favor_historia_valor("catalogo", "formato") == "catalogo":
             favor_sergio "A caixa continua na abertura. A luminária foi para ‘Peças que passaram por aqui’."
@@ -72,6 +74,7 @@ label favor_historia_catalogo(etapa="preparar"):
         call favor_historia_acesso("catalogo", _("Ele oferece trinta minutos na bancada de pequenos reparos, com ferramentas do local e acompanhamento dele."))
     elif etapa == "continuidade":
         favor_sergio "Reservei a bancada. Hoje vamos experimentar uma dobradiça de demonstração; as ferramentas ficam aqui."
+        call convivencia_trocar_contato("favor_sergio")
         "{i}Você segura a peça enquanto ele mostra o limite de abertura. No primeiro teste, a borda raspa; vocês soltam, alinham e testam outra vez.{/i}"
         menu (tipo="conversa"):
             "Comparar a abertura antes e depois":

@@ -18,6 +18,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
     if etapa == "preparar":
         $ celina_mostrar("preparo", "acolher")
         favor_celina "Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora em outro bloco."
+        call convivencia_trocar_contato("favor_celina")
         call favor_historia_convite("cineclube")
         if not _return:
             favor_celina "Sem reservar cadeira até você confirmar. O cartaz continua por aqui."
@@ -30,6 +31,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         favor_celina "Ué. Acabou. Eu lembrava de outra última cena."
         "{i}O envelope da montadora distingue as duas cópias: doze minutos de percurso; dezoito incluem a conversa na antiga parada.{/i}"
         favor_ademar "Minha filha perguntou se eu tinha tempo de fala."
+        call convivencia_trocar_contato("favor_ademar")
         favor_celina "Na cópia que chegou, sua conversa não aparece. Devia ter conferido antes de convidar você desse jeito."
         favor_ademar "Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado."
         $ cg_retirar()
@@ -53,10 +55,12 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ celina_mostrar("sessao", "acolher")
         show favor_ademar alternativo_neutral at favor_corpo_cinema
         favor_ademar "Conferi o programa antes de sair. Agora sei para que conversa eu vim."
+        call convivencia_trocar_contato("favor_ademar")
         if favor_historia_valor("cineclube", "formato") == "comentada":
             "{i}Antes da sessão, Celina mostra a resposta de Rita: os doze minutos podem ser exibidos, com o trecho separado depois e aviso de sessão comentada. Ademar confirma o uso de sua fala.{/i}"
             $ celina_mostrar("sessao", "conferir")
             favor_celina "Sem colar como se fosse uma montagem da Rita. O intervalo fica visível."
+            call convivencia_trocar_contato("favor_celina")
             $ favor_escolher("cineclube", "trecho_autorizado", True)
             $ rw_audio_direct("projecao")
             hide favor_ademar
@@ -103,6 +107,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ celina_mostrar("sessao", "explicar")
         if favor_historia_valor("cineclube", "formato") == "roda":
             favor_celina "O cartaz da roda ficou aqui. A longa continua esperando confirmação."
+            call convivencia_trocar_contato("favor_celina")
         else:
             favor_celina "Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor."
         call favor_historia_acesso("cineclube", _("Celina oferece uma visita de vinte minutos à cabine, acompanhada e só com materiais autorizados por Rita."))
@@ -110,6 +115,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
     elif etapa == "continuidade":
         $ celina_mostrar("preparo", "conferir")
         favor_celina "Confirmamos esta janela. Pode entrar comigo. Os arquivos pessoais da montadora ficam fechados."
+        call convivencia_trocar_contato("favor_celina")
         favor_celina "Hoje temos outra programação: Maré de Estrelas, um filme original apresentado em três quadros. Se preferir, ficamos só na visita combinada."
         call cinema_abertura
         $ favor_escolher("cineclube", "mare_estrelas_assistido", bool(_return) or favor_historia_valor("cineclube", "mare_estrelas_assistido", False))

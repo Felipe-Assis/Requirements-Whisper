@@ -266,6 +266,9 @@ init python:
         t = item.kwargs.get("tipo", tipo) if getattr(item, "kwargs", None) else tipo
         return t if t in MENU_TIPOS else None
 
+    def menu_ajudas(items):
+        return [item for item in items if (getattr(item, "kwargs", None) or {}).get("ajuda") is True]
+
 screen choice_selo(t, maior=False):
     $ selo = MENU_TIPOS[t]
     frame:
@@ -315,7 +318,7 @@ screen choice(items, tipo=None):
                         left_padding 24
                         right_padding 110
                         action i.action
-                        alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]))
+                        alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · solução possível") if i in menu_ajudas(items) else ""))
                         hbox:
                             spacing 12
                             use choice_selo(t, maior)
@@ -323,13 +326,25 @@ screen choice(items, tipo=None):
                                 xsize CHOICE_TEXTO_LARGURA[maior]
                                 fit_first "height"
                                 yalign 0.5
-                                text i.caption:
+                                text (i.caption + (_(" · solução possível") if i in menu_ajudas(items) else "")):
                                     style "choice_button_text"
                                     size (42 if maior else gui.choice_button_text_size)
                                     xalign 0.5
                                     text_align 0.5
                 else:
                     textbutton i.caption action i.action text_size (42 if maior else gui.choice_button_text_size)
+
+    if menu_ajudas(items):
+        textbutton _("Resolver comigo"):
+            style "doc_botao"
+            text_size (34 if maior else 28)
+            xsize 330
+            xpos (config.screen_width - 30)
+            xanchor 1.0
+            ypos (config.screen_height - altura_fala - 90)
+            id "choice_resolver"
+            alt _("Mostra uma solução e resolve este desafio para você continuar.")
+            action menu_ajudas(items)[0].action
 
 
 style choice_vbox is vbox

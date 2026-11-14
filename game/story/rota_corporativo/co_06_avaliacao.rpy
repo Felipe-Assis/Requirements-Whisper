@@ -60,7 +60,7 @@ label co_06_avaliacao:
             show co_qualidade serious at compasso_posicao(right_zoom)
             co_qualidade "No pico das 9h, se a consulta pesar no Oracle, a tela do atendente trava junto. São 140 pessoas paradas. Isso não é enfeite."
 
-        "Não funcional: define desempenho, com número, carga e momento.":
+        "Não funcional: define desempenho, com número, carga e momento." (ajuda=True):
             $ co_acerto("co_ok_class_nf")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar."
@@ -69,7 +69,7 @@ label co_06_avaliacao:
         co_qualidade "Pergunta que eu faço sempre: descreve uma ação ou um jeito de se comportar?"
         menu (tipo="trabalho"):
             "Esse item descreve o que o sistema faz ou como ele deve se comportar?"
-            "Como ele deve se comportar: é não funcional.":
+            "Como ele deve se comportar: é não funcional." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Pronto. Vai para a coluna dois, com teste de carga marcado."
 
@@ -81,7 +81,7 @@ label co_06_avaliacao:
     menu (tipo="trabalho"):
         "Que tipo de requisito é esse?"
 
-        "Restrição: limita a solução e vem do ambiente e da gestão de mudanças.":
+        "Restrição: limita a solução e vem do ambiente e da gestão de mudanças." (ajuda=True):
             $ co_acerto("co_ok_class_restricao")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir."
@@ -100,7 +100,7 @@ label co_06_avaliacao:
         co_qualidade "Pensa em quem mandou e no que isso impede."
         menu (tipo="trabalho"):
             "Quem impôs essa regra e o que ela limita?"
-            "O ambiente e o CAB; limita a solução, então é restrição.":
+            "O ambiente e o CAB; limita a solução, então é restrição." (ajuda=True):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Isso. Coluna três."
 

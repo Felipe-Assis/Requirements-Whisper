@@ -64,6 +64,8 @@ label im_startup_mentoria_1:
     with dissolve
     hide st_npc_joana
     hide st_npc_rayane
+    call convivencia_trocar_contato("st_npc_joana")
+    call convivencia_trocar_contato("st_npc_rayane")
     return
 
 
@@ -123,6 +125,8 @@ label im_startup_mentoria_2:
     with dissolve
     hide st_npc_joana
     hide st_npc_rayane
+    call convivencia_trocar_contato("st_npc_rayane")
+    call convivencia_trocar_contato("st_npc_joana")
     return
 
 
@@ -177,6 +181,7 @@ label im_startup_mentoria_3:
     hide st_qualidade
     with dissolve
     hide st_npc_joana
+    call convivencia_trocar_contato("st_npc_joana")
     return
 
 
@@ -239,6 +244,8 @@ label im_startup_mentoria_4:
     with dissolve
     hide st_npc_rayane
     hide st_npc_italo
+    call convivencia_trocar_contato("st_npc_rayane")
+    call convivencia_trocar_contato("st_npc_italo")
     return
 
 
@@ -302,4 +309,6 @@ label im_startup_mentoria_5:
     with dissolve
     hide st_npc_joana
     hide st_npc_rayane
+    call convivencia_trocar_contato("st_npc_rayane")
+    call convivencia_trocar_contato("st_npc_joana")
     return

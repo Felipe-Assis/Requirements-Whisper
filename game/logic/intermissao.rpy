@@ -87,9 +87,10 @@ init python:
         "descansar": {"min": 60, "energia": 2, "nome": _("Descansar"), "recompensa": _("Energia")},
         "ajudar": {"min": 90, "energia": -2, "nome": _("Ajudar"), "recompensa": _("Amizade e pista técnica")},
         "mentoria": {"min": 90, "energia": -1, "nome": _("Mentoria"), "recompensa": _("Amizade e passo da mentoria")},
+        "convivencia": {"min": 0, "energia": 0, "nome": _("Conversar de passagem"), "recompensa": _("Conversa breve · sem custo extra")},
     }
     # Ordem das ações dentro de um local no painel.
-    IM_ORDEM_ACOES = ["mentoria", "ajudar", "conversar", "observar", "estudar", "descansar"]
+    IM_ORDEM_ACOES = ["mentoria", "ajudar", "conversar", "convivencia", "observar", "estudar", "descansar"]
     IM_AMIZADE = {"conversar": 0.5, "observar": 0.5, "ajudar": 1.0, "mentoria": 1.0}
     IM_TETO_PESSOA = 1.0
     IM_TETO_TOTAL = 2.0
@@ -603,6 +604,8 @@ init python:
             r = __("Mentoria com {nome} ({k} de {n})").format(nome=im_nome(alvo), k=k, n=len(m.get("passos", [])))
         elif acao == "favor":
             r = favor_rotulo(alvo)
+        elif acao == "convivencia":
+            r = __("Conversar de passagem com {nome}").format(nome=convivencia_nome(alvo))
         else:
             r = __(IM_ACOES[acao]["nome"])
         if com_local and poi and acao in ("observar", "estudar", "descansar", "aula", "grupo"):
@@ -714,6 +717,8 @@ init python:
                 if publica in poi.get("acoes", []):
                     pares.append((publica, pid))
             pares.extend(favor_pares(pid, semana, rota))
+            if "convivencia_elegiveis" in globals() and store.im_semana_atual == semana:
+                pares.extend(("convivencia", e["id"]) for e in convivencia_elegiveis(pid))
             for nova_acao in CENARIOS_ACOES:
                 if nova_acao in poi.get("acoes", []):
                     pares.append((nova_acao, pid))
@@ -857,6 +862,8 @@ init python:
             return "cidade_visita_" + op["poi"]
         if acao == "oficina":
             return "cidade_oficina"
+        if acao == "convivencia":
+            return "convivencia_encontro"
         if acao == "conversar" and alvo == "joice":
             return "joice_encontro"
         if acao in ("aula", "grupo"):
@@ -931,7 +938,9 @@ init python:
             elif op["poi"] == "favor_cine_foyer":
                 etapa = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
                 localidades_conteudo_mostrar("foyer", etapa)
-                celina_mostrar("preparo", "conferir")
+                agenda = convivencia_agenda() if "convivencia_agenda" in globals() else {}
+                if not any(e["cid"] == "favor_celina" and e["poi"] != op["poi"] for e in agenda.values()):
+                    celina_mostrar("preparo", "conferir")
 
     def im_tocar_musica(rota=None):
         nome = im_mapa_dados(rota).get("musica")

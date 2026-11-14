@@ -43,12 +43,21 @@ testsuite contatos_completos:
             for cid in route_contacts_order():
                 setattr(store, "contato_" + cid, True)
                 setattr(store, "disponivel_" + cid, True)
+            for cid, pessoa in CONTATOS_CIDADE.items():
+                if pessoa["rota"] in ("", current_route()):
+                    setattr(store, "contato_" + cid, True)
+                    setattr(store, "disponivel_" + cid, True)
         assert eval len(route_contacts_order()) == (11 if rota == "saude" else 7)
         assert eval all(getattr(store, "contato_" + cid) for cid in route_contacts_order())
+        assert eval len(chat_contatos_ordem()) == {"saude": 32, "startup": 28, "corporativo": 25}[rota]
         run Jump("rw_contatos_completos_fluxo")
         advance until screen "contacts_screen"
         pause 0.3
         screenshot rw_insp.cap("contatos_completos_" + rota, maior)
+        keysym "K_PAGEDOWN"
+        run Function(renpy.set_focus, "contacts_screen", "contato_copa_renato")
+        pause 0.1
+        screenshot rw_insp.cap("contatos_cidade_fim_" + rota, maior)
         click id "contatos_fechar"
         advance until "A lista completa voltou à mesma cena."
         assert eval rw_contatos_completos_retornos == 1

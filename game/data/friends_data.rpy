@@ -3,8 +3,8 @@
 # DICIONÁRIO DE AMIGOS E ASSISTANT_IDS
 # -------------------------------
 # AMIGOS_DATA mapeia cada id de contato -> {name, portrait, assistant_id, desc}.
-# Contatos com assistant_id None têm também "offline": falas locais usadas
-# pelo chat no lugar do backend (ver python/chat_backend.rpy).
+# O celular usa CHAT_ROTEIROS por padrão. assistant_id e listas "offline"
+# permanecem para compatibilidade; não autorizam uma conexão de rede.
 # Fica em `init python` prio 0 porque referencia os defines NOME_* (também
 # prio 0, em data/character_names.rpy) — NÃO usar `python early`.
 
@@ -70,8 +70,7 @@ init python:
             "assistant_id": "asst_0RVJbliiBedg7ADSndhb1BnS",
             "desc": _("Jovem médica.")
         },
-        # Rotas Startup e Corporativo: sem assistente remoto (assistant_id None).
-        # O chat responde localmente com a lista "offline", em rodízio.
+        # Dados antigos das rotas Startup e Corporativo, preservados nos saves.
         "st_mentora": {
             "name": NOME_ST_MENTORA,
             "portrait": "images/characters/st_mentora/portrait.png",

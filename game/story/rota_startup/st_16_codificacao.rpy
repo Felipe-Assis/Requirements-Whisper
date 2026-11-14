@@ -42,7 +42,7 @@ label st_16_codificacao:
     menu (tipo="trabalho"):
         "Como você implementa o cartão?"
 
-        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno.":
+        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True):
             $ st_escolher_abordagem("teste_pr")
             show st_techlead neutral at right_zoom
             st_techlead "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo."
@@ -68,7 +68,7 @@ label st_16_codificacao:
         menu (tipo="trabalho"):
             "O que você ajusta no plano?"
 
-            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão.":
+            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão." (ajuda=True):
                 $ st_escolher_abordagem("teste_pr")
                 st_techlead "Perdemos meio dia, não dois."
                 st_techlead "E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar."
@@ -129,7 +129,7 @@ label st_16_codificacao:
     menu (tipo="trabalho"):
         "Que comentário você deixa no PR do Davi?"
 
-        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes.":
+        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True):
             $ st_decidir("st_d16_review", True)
             show st_mobile serious at left_zoom
             st_mobile "Pô, nem vi. Botei esse log pra depurar e esqueci lá."
@@ -157,7 +157,7 @@ label st_16_codificacao:
         menu (tipo="trabalho"):
             "Como você reescreve o comentário?"
 
-            "Aponto a linha, explico o risco e sugiro a correção.":
+            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True):
                 "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}"
                 show st_mobile neutral at left_zoom
                 st_mobile "Agora sim. Sei onde, sei por quê e sei o que fazer. Corrigindo."

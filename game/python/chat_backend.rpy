@@ -129,6 +129,7 @@ init python:
             renpy.restart_interaction()
 
     def __reset_chat_transient():
+        store.chat_remoto_ativado = False
         chat_fechar()
         store.server_response = ""
         chat_restaurar_historico()
@@ -136,7 +137,8 @@ init python:
 
     def chat_is_offline(cid):
         info = AMIGOS_DATA.get(cid)
-        return info is not None and info.get("assistant_id") is None
+        return (not getattr(store, "chat_remoto_ativado", False)
+                or info is not None and info.get("assistant_id") is None)
 
     def send_offline_reply(user_message):
         cid = store.amigo_selecionado

@@ -139,12 +139,20 @@ init python:
                 "casos": {c: r["ok"] for c, r in casos.items()}})
         return True
 
+    def st_gastos_antes_valido(relatorio):
+        amostra = st_gastos_fixture()
+        cancelamento = relatorio.get("casos", {}).get("cancelar", {})
+        return bool(relatorio.get("patch") == "abrir" and relatorio.get("amostra") == amostra
+            and cancelamento.get("antes") == amostra
+            and cancelamento.get("depois") == [linha for linha in amostra if linha["id"] != "AL-18"]
+            and cancelamento.get("ok") is False)
+
     def st_gastos_pronto():
         estado = store.st_oficina_gastos
         testes = estado.get("testes", {})
         antes = estado.get("antes", {})
         return bool(estado and not estado["pendente"] and estado["patch"] == "confirmar"
-            and antes and not antes["casos"]["cancelar"]["ok"]
+            and st_gastos_antes_valido(antes)
             and testes.get("revisao") == estado["revisao"] and testes.get("patch") == estado["patch"]
             and set(testes.get("casos", {})) == {"cancelar", "confirmar", "desfazer"}
             and all(c["ok"] for c in testes["casos"].values()))
@@ -156,6 +164,27 @@ init python:
         estado["concluido"] = st_gastos_pronto()
         store.st_oficina_gastos = estado
         return "concluido" if estado["concluido"] else "pendente"
+
+    def st_gastos_resolver():
+        st_gastos_iniciar()
+        if st_gastos_pronto():
+            st_gastos_guardar()
+            return True
+        # Uma pergunta aberta impede trocar o patch ou repor a amostra.
+        if store.st_oficina_gastos["pendente"]:
+            st_gastos_acao("cancelar")
+        if store.st_oficina_gastos["linhas"] != st_gastos_fixture():
+            st_gastos_acao("repor")
+        antes = store.st_oficina_gastos.get("antes", {})
+        # Falhar por ausência de AL-18 não demonstra a remoção prematura.
+        if not st_gastos_antes_valido(antes):
+            st_gastos_patch("abrir")
+            st_gastos_ensaiar()
+        st_gastos_patch("confirmar")
+        st_gastos_ensaiar()
+        st_gastos_guardar()
+        store.st_oficina_gastos["feedback"] = _("Antes, cancelar perdia o gasto. Agora só a confirmação remove AL-18; cancelar e desfazer preservam a lista e o total. Veja os rastros e incorpore esta revisão em Revisar entrega.")
+        return st_gastos_pronto()
 
     def st_gastos_relatorio():
         return deepcopy(store.st_oficina_gastos)
@@ -176,6 +205,10 @@ init python:
             universidade_registrar_operacao("startup", "organizar", {"ordem": list(ordem),
                 "revisao": store.st_oficina_gastos.get("revisao", 0)})
         return True
+
+    def st_interface_adotar_sugestao():
+        for posicao, modulo in enumerate(("lancamentos", "total", "acoes")):
+            st_interface_colocar(modulo, posicao)
 
     def st_gastos_documentos():
         estado = st_gastos_relatorio()

@@ -21,6 +21,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         "{i}No plantão do Pátio Animal, Bento endireita os folhetos. Pingo, seu cão caramelo, dorme fora da passagem. Uma orelha se mexe quando a cadeira range.{/i}"
         $ favor_historia_pessoa("bento", "positive")
         favor_bento "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também."
+        call convivencia_trocar_contato("favor_bento")
         $ favor_historia_pessoa("bento", "neutral")
         $ favor_historia_pessoa("bento", "thinking")
         favor_bento "Na foto é Jujuba, acolhida por alguém da equipe enquanto procuram um próximo lar. A foto parece lamber a tela; meu texto parece dar bronca."
@@ -71,6 +72,7 @@ label favor_historia_animais_cena(etapa="preparar"):
     elif etapa == "retorno":
         if favor_historia_valor("animais", "formato") == "rotina":
             favor_bento "Perguntaram como a Jujuba começa uma brincadeira. Conversamos sobre o tempo dela antes de falar em visita."
+            call convivencia_trocar_contato("favor_bento")
         else:
             favor_bento "Alguém perguntou como funciona conhecer a Jujuba. Ainda pensa no horário. Combinamos conversar de novo, não uma chegada surpresa."
         $ favor_historia_pessoa("bento", "retorno_thinking")
@@ -90,6 +92,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         call favor_historia_acesso("animais", _("Ele pode combinar um passeio de vinte minutos com Pingo. Bento segura a guia; o cão precisa querer sair. É independente de conhecer Jujuba."))
     elif etapa == "continuidade":
         favor_bento "O horário está combinado. Agora falta perguntar para o único que não usa agenda."
+        call convivencia_trocar_contato("favor_bento")
         "{i}Pingo levanta ao ver Bento com a guia e caminha até a porta. O passeio começa na rua de acesso do centro.{/i}"
         menu (tipo="conversa"):
             "Caminhar junto, deixando Bento segurar a guia":

@@ -11,6 +11,8 @@ from tools.test_world_routine import load_init
 class ChatTests(unittest.TestCase):
     def setUp(self):
         self.store = SimpleNamespace(amigo_selecionado='st_mentora', chat_history=[], chat_historicos={}, chat_contato_ativo='', chat_request_token='', chat_mode_status='', chat_offline_idx={}, user_input='', is_waiting=False, pending_response=None, server_response='', user_id='USER123', current_assistant_id=None, registros=set(), im_semana_atual=0, im_feitas={}, player_name='Nome privado', player_age='44', energia_semana=8)
+        # Estes casos também exercitam o transporte futuro por adesão explícita.
+        self.store.chat_remoto_ativado = True
         self.store.contato_st_mentora = True
         self.store.contato_st_mobile = True
         self.store.contato_st_estudante = True

@@ -81,7 +81,7 @@ label st_02_reuniao_ciclo:
 
     menu (tipo="trabalho"):
         st_mentora "Para a equipe, o que é um MVP?"
-        "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade.":
+        "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade." (ajuda=True):
             $ st_decidir("st_d02_mvp", True)
             st_mentora "Isso. O “mínimo” é sobre escopo, não sobre qualidade."
             st_mentora "Um app que só lança gasto e mostra o total, mas mostra o total certo, já ensina muita coisa. Um app com vinte telas e o total errado não ensina nada."
@@ -106,7 +106,7 @@ label st_02_reuniao_ciclo:
         # Revisão orientada depois de um distrator.
         menu (tipo="trabalho"):
             st_mentora "Junta o que eles disseram. O que sobra?"
-            "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?":
+            "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?" (ajuda=True):
                 st_mentora "Exato. Pensa no total do mês."
                 st_mentora "Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede."
                 st_mentora "Medalha e tela bonita podem vir depois, se os dados pedirem."

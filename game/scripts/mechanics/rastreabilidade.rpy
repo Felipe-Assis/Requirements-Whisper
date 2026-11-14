@@ -132,6 +132,11 @@ init python:
         """True se o jogador marcou "nenhum teste cobre" na lacuna antes de o quadro fechar."""
         return bool(store.rast_quadros.get(qid, {}).get("lacuna_achada"))
 
+    def rast_resolver(qid):
+        if store.rast_atual.get("fechado") and rast_lacuna_achada(qid):
+            return True
+        return rast_conferir(qid, ("conferir", rast_respostas(qid)))
+
     def rast_valor_texto(valor, campo):
         if valor == "":
             return __("escolher")
@@ -275,7 +280,7 @@ label rast_atividade(qid):
 
 label .quadro:
     call screen rast_quadro(qid, "quadro")
-    if not rast_conferir(qid, _return):
+    if not (rast_resolver(qid) if _return == "resolver" else rast_conferir(qid, _return)):
         jump .quadro
     call screen rast_quadro(qid, "fechado")
     return
@@ -484,6 +489,12 @@ screen rast_quadro(qid, fase="quadro"):
                 hbox:
                     spacing 24
                     if aberto:
+                        textbutton _("Resolver comigo"):
+                            style "doc_botao"
+                            text_size tam_ui
+                            id "rast_resolver"
+                            alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                            action Return("resolver")
                         textbutton _("Conferir quadro"):
                             style "doc_botao"
                             text_size tam_ui
@@ -491,9 +502,9 @@ screen rast_quadro(qid, fase="quadro"):
                             sensitive rast_completo()
                             action Return(("conferir", {k: list(v) for k, v in lig.items()}))
                         if rast_completo():
-                            text _("Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 1400
+                            text _("Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 900
                         else:
-                            text _("Escolha o requisito e o teste de todas as linhas para conferir. Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 1400
+                            text _("Escolha o requisito e o teste de todas as linhas para conferir. Setas para cima e para baixo mudam o foco; Enter abre a escolha; esquerda e direita trocam o valor.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 900
                     else:
                         textbutton _("Continuar"):
                             style "doc_botao"

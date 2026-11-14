@@ -94,6 +94,9 @@ init python:
     ]
 
     def set_available(*ids):
+        # Pessoas comuns voltam a poder conversar ao começar uma cena.
+        # A narrativa/mundo marca de novo quem está fisicamente com o jogador.
+        chat_atualizar_disponibilidade_cidade()
         # Reseta os disponivel_* da rota atual (route_contact_ids) e habilita
         # apenas os ids passados; set_available('all') habilita todos da rota.
         # Na saúde isso são só os 8 developers: as doutoras seguem à mão.

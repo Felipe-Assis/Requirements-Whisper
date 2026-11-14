@@ -64,6 +64,7 @@ label st_03_casa_sem1:
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     with dissolve
     npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
+    call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"
     show npc_roommate retorno_positive

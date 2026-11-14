@@ -44,7 +44,7 @@ label co_13_arquitetura:
             hide co_qualidade
             show co_mentora neutral at compasso_posicao(center_zoom)
             with dissolve
-        "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez.":
+        "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez." (ajuda=True):
             $ co_acerto("co_ok_arquitetura")
             show co_legado neutral at compasso_posicao(left_zoom)
             co_legado "A figueira mata-pau. Agora tem nome técnico: estrangulamento."
@@ -59,7 +59,7 @@ label co_13_arquitetura:
         co_mentora "Vamos olhar por outro lado. A central atende 1.300 chamados por dia e não pode parar nem um sábado inteiro. Como trocar uma parte sem parar o resto?"
         menu (tipo="trabalho"):
             "Como você reformula?"
-            "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio.":
+            "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio." (ajuda=True):
                 show co_legado neutral at compasso_posicao(left_zoom)
                 co_legado "Isso. Lembra da figueira mata-pau? Agora tem nome técnico: estrangulamento."
                 co_mentora "O Compasso cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre."
@@ -99,7 +99,7 @@ label co_13_arquitetura:
             $ co_erro("co_ok_auditoria")
             co_qualidade "Guarda só a última. Se o chamado mudou cinco vezes, perdemos quatro."
             co_qualidade "E a tabela é do SGC. Mexer nela precisaria de RFC, que é justamente o que combinamos evitar."
-        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo; ninguém altera nem apaga.":
+        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo; ninguém altera nem apaga." (ajuda=True):
             $ co_acerto("co_ok_auditoria")
             co_qualidade "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
@@ -108,7 +108,7 @@ label co_13_arquitetura:
         co_qualidade "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como em 2021. O que ela precisaria mostrar?"
         menu (tipo="trabalho"):
             "Como você reformula?"
-            "Cada mudança, com autor e horário, sem possibilidade de edição.":
+            "Cada mudança, com autor e horário, sem possibilidade de edição." (ajuda=True):
                 co_qualidade "Então é uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo."
                 co_qualidade "Ninguém altera, ninguém apaga. Erro se corrige com uma linha nova."
 
@@ -173,7 +173,7 @@ label .negociar:
             co_solicitante "Aí eu recebo aviso de um chamado que diz \"Resolvido\" sem dizer nada. Isso eu já tenho hoje."
             "{i}Prometer tudo no mesmo prazo só esconde o corte. Vale tentar outro caminho.{/i}"
             jump .negociar
-        "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data.":
+        "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data." (ajuda=True):
             $ co_negociacao_opcao = "base_primeiro"
             $ co_negociacao_acordo = __("Entregar primeiro a consulta e o bloqueio sem descrição para todos. {solicitante} e {dev} investigam o aviso por WhatsApp na próxima rodada, antes de estimar uma data.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
             co_solicitante "Então primeiro eu vejo o que fizeram no chamado. O aviso vem depois, quando souberem o tamanho."
@@ -184,7 +184,7 @@ label .negociar:
             co_dev "O registro pode mudar. A gente precisa é mostrar o efeito de cada escolha."
             "{i}Escopo escrito não é muro. O pedido merece uma resposta com o impacto, não um não seco.{/i}"
             jump .negociar
-        "Investigar o WhatsApp agora e renegociar a data de liberação.":
+        "Investigar o WhatsApp agora e renegociar a data de liberação." (ajuda=True):
             $ co_negociacao_opcao = "investigar_agora"
             $ co_negociacao_acordo = __("{dev} investiga agora o aviso por WhatsApp. Na janela da semana 8, o Compasso entra para a central e para o piloto da equipe de {solicitante}; a liberação para todos fica para a janela seguinte, preservando a consulta e o bloqueio.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
             co_solicitante "Piloto com a minha equipe? Melhor ainda. A gente testa na rua, não na imaginação."

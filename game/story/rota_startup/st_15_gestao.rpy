@@ -83,7 +83,7 @@ label .feedback_plano:
         show st_mentora serious at left_zoom
         st_mentora "Viu? Cada vaga que foi para um extra tirou uma parte do que a Bia confirmou como necessidade. O extra não é ruim; só não é para agora."
         menu (tipo="trabalho"):
-            "Refaço o plano com os dois itens que a Bia confirmou como necessidade.":
+            "Refaço o plano com os dois itens que a Bia confirmou como necessidade." (ajuda=True):
                 pass
         call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _st_15_plano_revisao
         $ st_registrar_plano(_return)
@@ -102,7 +102,7 @@ label .feedback_plano:
     menu (tipo="trabalho"):
         "Como tratar os riscos destas três semanas?"
 
-        "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade.":
+        "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade." (ajuda=True):
             $ st_decidir("st_d15_riscos", True)
             st_mentora "Isso. Poucos riscos, cada um com alguém cuidando."
 
@@ -112,7 +112,7 @@ label .feedback_plano:
             st_mobile "A revisão da loja pode levar dias. Se rejeitarem na véspera, a gente lança depois que os calouros já escolheram outro app."
             st_mobile "Rapidez não resolve o que depende dos outros."
             menu (tipo="trabalho"):
-                "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um.":
+                "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um." (ajuda=True):
                     st_mentora "Isso. Poucos riscos, cada um com alguém cuidando."
 
         "Fazer uma planilha com todos os riscos possíveis, sem dono.":
@@ -123,7 +123,7 @@ label .feedback_plano:
             hide st_qualidade
             with dissolve
             menu (tipo="trabalho"):
-                "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um.":
+                "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um." (ajuda=True):
                     st_mentora "Isso. Poucos riscos, cada um com alguém cuidando."
 
     show st_mobile neutral at right_zoom
@@ -167,11 +167,11 @@ label .feedback_plano:
             st_qualidade "Download sobe com anúncio e com festa de mil cadastros. Não mostra se o app ajudou alguém."
             st_qualidade "Cadê a evidência de que a pessoa voltou?"
             menu (tipo="trabalho"):
-                "Escolho um número que mostre se o estudante voltou e confiou no total.":
+                "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True):
                     show st_ceo neutral at right_zoom
                     st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz."
 
-        "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido.":
+        "Retenção semanal (estudantes que voltam a lançar gastos) e quantos fecharam o mês com o total conferido." (ajuda=True):
             $ st_decidir("st_d15_metrica", True)
             show st_ceo neutral at right_zoom
             st_ceo "Isso responde a pergunta que todo fundo faz: as pessoas voltam?"
@@ -184,7 +184,7 @@ label .feedback_plano:
             hide st_techlead
             with dissolve
             menu (tipo="trabalho"):
-                "Escolho um número que mostre se o estudante voltou e confiou no total.":
+                "Escolho um número que mostre se o estudante voltou e confiou no total." (ajuda=True):
                     show st_ceo neutral at right_zoom
                     st_ceo "Gente voltando e confiando. Isso responde a pergunta que todo fundo faz."
 

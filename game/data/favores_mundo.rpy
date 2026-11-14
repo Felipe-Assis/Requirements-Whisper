@@ -310,6 +310,7 @@ init 5 python:
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {
+        "npc_roommate": {"nome": NOME_NPC_ROOMMATE, "arquivo": "images/characters/amigo/base.png", "favores": ("jantar",)},
         "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
         "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro",)},
         "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},
@@ -320,6 +321,13 @@ init 5 python:
         "favor_malu": {"nome": NOME_FAVOR_MALU, "arquivo": "images/characters/malu/neutral.png", "favores": ("academia",)},
         "favor_aline": {"nome": NOME_FAVOR_ALINE, "arquivo": "images/characters/aline/neutral.png", "favores": ("voluntariado",)},
         "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais",)},
+        "favor_nina": {"nome": NOME_FAVOR_NINA, "arquivo": "images/characters/favor_nina/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("concurso_joice",), "etapas": ("preparar", "continuidade")},
+        "favor_nair": {"nome": NOME_FAVOR_NAIR, "arquivo": "images/characters/favor_nair/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("feira",)},
+        "favor_lia": {"nome": NOME_FAVOR_LIA, "arquivo": "images/characters/favor_lia/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar",)},
+        "favor_guto": {"nome": NOME_FAVOR_GUTO, "arquivo": "images/characters/favor_guto/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar",)},
+        "favor_ademar": {"nome": NOME_FAVOR_ADEMAR, "arquivo": "images/characters/favor_ademar/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("cineclube",), "etapas": ("preparar", "evento", "retorno")},
+        "favor_dora": {"nome": NOME_FAVOR_DORA, "arquivo": "images/characters/favor_dora/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("varal_chuva",)},
+        "favor_iara": {"nome": NOME_FAVOR_IARA, "arquivo": "images/characters/favor_iara/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("varal_chuva",)},
     }
 
     # Folhas das histórias que pedem um "composto" que não existe como arquivo, mas cujas peças

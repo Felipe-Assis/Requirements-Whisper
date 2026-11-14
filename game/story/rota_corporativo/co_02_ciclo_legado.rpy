@@ -67,7 +67,7 @@ label co_02_ciclo_legado:
             co_legado "A gente herdaria o pior problema: não saber o que o velho fazia. Tem regra lá dentro que nenhum documento cita."
             co_legado "Foi isso que matou a reescrita de 2016."
 
-        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar.":
+        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar." (ajuda=True):
             $ co_acerto("co_ok_manutencao")
             co_mentora "Mudar sem saber o que existe é apostar. Primeiro a gente conhece, depois a gente protege, aí sim a gente muda."
             co_mentora "E a regressão avisa se algo que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."
@@ -82,7 +82,7 @@ label co_02_ciclo_legado:
         menu (tipo="trabalho"):
             "Como você reformula?"
 
-            "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar.":
+            "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar." (ajuda=True):
                 co_mentora "Isso. Conhecer o comportamento atual e ter testes que avisam se ele quebrar. Aí a mudança deixa de ser aposta."
 
     co_dev "Tá bom, tá bom. Primeiro explora o mapa, depois entra na fase nova."

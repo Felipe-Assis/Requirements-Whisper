@@ -132,7 +132,7 @@ init python:
 
     def amb_menu(aid, termo):
         opcoes = amb_dados(aid)["vagas"][termo]["opcoes"]
-        return [(__(opcoes[i]["texto"]), i) for i in amb_ordem(aid, termo)]
+        return [(__(opcoes[i]["texto"]), i) for i in amb_ordem(aid, termo)] + [(_("Resolver comigo"), amb_adequada(aid, termo))]
 
     def amb_escolher(aid, termo, i):
         """
@@ -174,6 +174,16 @@ init python:
 
     def amb_concluir(aid):
         store.amb_resultados[aid]["concluido"] = True
+
+    def amb_resolver(aid):
+        if store.amb_resultados.get(aid, {}).get("concluido"):
+            return True
+        amb_conferir(aid, ("conferir", amb_vagas(aid)))
+        store.amb_atual["fila"] = amb_vagas(aid)
+        for termo in list(store.amb_atual["fila"]):
+            amb_escolher(aid, termo, amb_adequada(aid, termo))
+        amb_concluir(aid)
+        return True
 
     def amb_tokens(aid):
         """
@@ -226,6 +236,9 @@ label amb_atividade(aid):
 
 label .marcar:
     call screen amb_marcar(aid, "marcar")
+    if _return == "resolver":
+        $ amb_resolver(aid)
+        jump .fim
     if amb_conferir(aid, _return) == "rever":
         jump .marcar
     call screen amb_marcar(aid, "conferido")
@@ -386,12 +399,18 @@ screen amb_marcar(aid, fase="marcar"):
             hbox:
                 spacing 24
                 if fase == "marcar":
+                    textbutton _("Resolver comigo"):
+                        style "doc_botao"
+                        text_size tam_ui
+                        id "amb_resolver"
+                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                        action Return("resolver")
                     textbutton _("Conferir"):
                         style "doc_botao"
                         text_size tam_ui
                         id "amb_conferir"
                         action Return(("conferir", list(marcadas)))
-                    text _("Setas escolhem um termo; Enter marca ou desmarca.") style "doc_meta" size (tam_ui - 4) yalign 0.5
+                    text _("Setas escolhem um termo; Enter marca ou desmarca.") style "doc_meta" size (tam_ui - 4) yalign 0.5 xmaximum 820
                 else:
                     textbutton _("Continuar"):
                         style "doc_botao"

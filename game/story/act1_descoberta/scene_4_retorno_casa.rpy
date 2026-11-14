@@ -60,6 +60,7 @@ label scene_4_retorno_casa:
     "No caminho para a cozinha, você cruza com seu colega de república."
     show npc_roommate neutral at right_zoom
     npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
+    call convivencia_trocar_contato("npc_roommate")
     hide npc_roommate
     "Vocês conversam rapidamente e logo você volta para o quarto."
 

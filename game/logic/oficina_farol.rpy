@@ -171,6 +171,27 @@ init python:
     def co_farol_testes_prontos():
         return store.co_farol_reproduzido and _co_farol_casos_atuais_prontos()
 
+    def co_farol_resolver(etapa="resolucao"):
+        co_farol_iniciar()
+        if not store.co_farol_reproduzido:
+            co_farol_ensaiar("normal", legado=True)
+        if not store.co_farol_descricao.strip():
+            store.co_farol_descricao = _("VPN configurada; conferir o uso na subestação.")
+        co_farol_escolher_patch("atomico")
+        for caso, titulo in CO_FAROL_CASOS + CO_FAROL_PERFIS:
+            evidencia = store.co_farol_evidencias.get(caso, {})
+            if (evidencia.get("revisao") != store.co_farol_revisao
+                    or evidencia.get("descricao") != store.co_farol_descricao
+                    or evidencia.get("resultado") not in ("passou", "publicado")):
+                co_farol_ensaiar(caso)
+        if etapa == "reabertura":
+            co_farol_preparar_reabertura()
+            if not any("motivo" in e for e in store.co_farol_registros["48213"]["historico"]):
+                motivo = store.co_farol_motivo.strip() or _("A conexão voltou a cair na subestação; investigar com a central.")
+                co_farol_operar("reabrir", "48213", "solicitante", "Campo", "Edson", motivo)
+        store.co_farol_feedback = _("Legado comparado, operação atômica e perfis conferidos. Reveja os rastros e incorpore a revisão em Revisar entrega. Reabrir registra o retorno; não comprova reparo.")
+        return co_farol_testes_prontos()
+
     def co_farol_preparar_reabertura():
         co_farol_iniciar()
         if store.co_farol_reabertura_preparada:

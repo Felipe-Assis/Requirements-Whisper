@@ -202,6 +202,10 @@ init python:
                     icone, frase = atividade.get(cid, (p.get("icone", "programando"), None))
                     if cid in FAVORES_PESSOAS:
                         icone, frase = favor_atividade(cid, p["id"], semana)
+                    elif "convivencia_elegiveis" in globals():
+                        for encontro in convivencia_elegiveis(p["id"]):
+                            if encontro["cid"] == cid:
+                                icone, frase = "conversando", encontro["atividade"]
                     marcas = []
                     if cid == mentor and mentoria_ok:
                         marcas.append(__("★ mentoria"))

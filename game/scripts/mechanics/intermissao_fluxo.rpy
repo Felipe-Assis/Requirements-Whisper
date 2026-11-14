@@ -102,6 +102,7 @@ label im_executar(semana, valor):
         $ im_mostrar_local(im_op)
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
+    $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
     $ im_aplicar_recompensa(im_op)
     if im_op["acao"] in ("conversar", "mentoria") and im_op["alvo"] == AGENDA_MENTORES[current_route()]:
         call agenda_conversa(agenda_semana_visivel()) from _agenda_conversa_mentor
@@ -127,6 +128,7 @@ label im_deslocar(op):
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
     $ im_pagar_deslocamento(op, im_desl)
+    $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
     if im_desl["de"] != im_desl["para"]:
         call cenario_chegada(im_desl["para"]) from _cenario_chegada_mapa
     $ im_tocar_som(im_desl["som_chegada"])

@@ -107,6 +107,7 @@ label im_saude_s2_observar_ambulatorio:
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao
     saude_npc_recepcao "Se encontrarem um jeito de não perder esses papéis, me chamem para testar."
     hide saude_npc_recepcao
+    call convivencia_trocar_contato("saude_npc_recepcao")
     return
 
 

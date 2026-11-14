@@ -6,6 +6,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Pela janela, o começo da ladeira e um varal de casa. Uma pessoa devolve lápis, agradece e segue. Aline prende uma faixa com o cotovelo.{/i}"
         $ favor_historia_pessoa("aline", "positive")
         favor_aline "Minha terceira mão desapareceu. Deve estar na gaveta de barbante. Alcança a fita?"
+        call convivencia_trocar_contato("favor_aline")
         $ favor_historia_pessoa("aline", "neutral")
         "{i}Duas oficinas, dois horários sobrepostos na faixa.{/i}"
         favor_aline "No cartaz cabe perfeitamente. Na sala, estou investigando. Me ajuda quarenta e cinco minutos? Não estou te recrutando escondido para sábado."
@@ -48,6 +49,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Depois do sábado, há aparas numa caixa e um caderno amarelo sobre a mesa. Você veio ouvir o relato; não esteve automaticamente na oficina.{/i}"
         if favor_historia_valor("voluntariado", "plano") == "turnos":
             favor_aline "Davi confirmou que não conseguiria ficar. Avisei antes. De manhã teve caderno; à tarde não houve oficina extra. Não pedi para Rosa cobrir."
+            call convivencia_trocar_contato("favor_aline")
             $ favor_escolher("voluntariado", "tarde", "adiada")
         else:
             favor_aline "Terminamos os cadernos e guardamos a mesa com Rosa. Os carimbos ficaram na caixa. A próxima data ainda precisa ser combinada."
@@ -72,6 +74,7 @@ label favor_historia_voluntariado(etapa="preparar"):
         call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))
     elif etapa == "continuidade":
         favor_aline "Esta sala está reservada para a gente agora. Continuo no centro durante a sessão. A chave volta ao balcão antes da saída."
+        call convivencia_trocar_contato("favor_aline")
         $ renpy.dynamic("fh_chave")
         $ fh_chave = favor_emprestar("voluntariado", "pontes_chave", NOME_FAVOR_ALINE, im_semana_atual)
         if not fh_chave:

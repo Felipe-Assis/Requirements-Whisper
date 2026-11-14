@@ -135,7 +135,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho"):
         "Os relatórios de pesquisa da [NOME_DOUTORA_1] exportam dados de pacientes. O que o time faz?"
-        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato.":
+        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede."
         "Coloca senha no arquivo exportado.":
@@ -146,7 +146,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho"):
         "Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?"
-        "Pelo log de auditoria: usuário, data, campo e valor anterior.":
+        "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True):
             $ s19_pontos_maturidade += 2
             developer_security "Exato. Em dado clínico, rastreabilidade é requisito, não luxo."
         "Restaurando o backup da véspera e comparando.":
@@ -157,7 +157,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho"):
         "E se houver um vazamento de dados amanhã?"
-        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados.":
+        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Com o plano escrito, ninguém precisa improvisar sob pressão."
         "Corrigir a falha logo e avisar só se alguém perguntar.":

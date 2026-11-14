@@ -8,6 +8,7 @@ label favor_historia_mostra(etapa="preparar"):
         "{i}Uma caixa de bases de papelão não cabe embaixo da mesa. [NOME_FAVOR_HELENA] tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
         $ favor_historia_pessoa("helena", "positive")
         favor_helena "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir."
+        call convivencia_trocar_contato("favor_helena")
         $ favor_historia_pessoa("helena", "neutral")
         favor_helena "Semana que vem, na Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem."
         call favor_historia_convite("mostra")
@@ -52,6 +53,7 @@ label favor_historia_mostra(etapa="preparar"):
         "{i}A persiana emperra. Na projeção, a seta fina parece uma marca da parede. Os cartões continuam legíveis na mesa.{/i}"
         "Pessoa no fundo" "Isso é uma seta ou sujeira?"
         favor_helena "Ainda temos os cartões. Não vamos gastar seus três minutos discutindo com a persiana."
+        call convivencia_trocar_contato("favor_helena")
         "{i}Você lê a frase grande: ‘Resolve o empréstimo’. Só a retirada foi observada. Você troca a frase antes de apresentar.{/i}"
         $ mostra_cartoes_mostrar()
         call screen favor_folha(_("O que podemos afirmar"), [(_("Promessa corrigida"), _("Observamos duas retiradas. A devolução ainda é uma pergunta.")), (_("Crédito"), _("Exemplo do grupo da optativa; apresentação e montagem identificadas separadamente."))], [("mesa", _("Chamar para a mesa"), _("As pessoas próximas examinam os cartões. Quem ficar ao fundo recebe uma versão ampliada depois.")), ("seta", _("Desenhar um percurso grande"), _("Uma seta mostra a retirada. O segundo exemplo permanece na mesa, fora da fala.")), ("dupla", _("Dividir a demonstração com Helena"), _("Helena mostra a retirada. Você explica o que falta e mantém o crédito do grupo."))], origem=_("Mostra dos três minutos · formato da participação"))
@@ -85,6 +87,7 @@ label favor_historia_mostra(etapa="preparar"):
     elif etapa == "retorno":
         $ favor_historia_pessoa("helena", "retorno_thinking")
         favor_helena "Trouxe a pergunta que sobrou. Quer conversar ou guardar?"
+        call convivencia_trocar_contato("favor_helena")
         $ favor_historia_pessoa("helena", "retorno_neutral")
         menu (tipo="conversa"):
             "Perguntar onde seria registrada a devolução em outra sala":
@@ -106,6 +109,7 @@ label favor_historia_mostra(etapa="preparar"):
     elif etapa == "continuidade":
         $ mostra_cartoes_mostrar()
         favor_helena "Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra."
+        call convivencia_trocar_contato("favor_helena")
         "{i}Helena confirma a mesa reservada. Vocês reaproveitam a ordem escolhida, sem mudar a pergunta em aberto por um resultado inventado.{/i}"
         menu (tipo="conversa"):
             "Ajudar a posicionar os cartões":

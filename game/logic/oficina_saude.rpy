@@ -132,6 +132,19 @@ init python:
                 return False
         return True
 
+    def sa_cadastro_resolver():
+        # A conversa clínica é feita no roteiro, antes de executar a solução.
+        if not sa_cadastro_provisorio_confirmado():
+            return False
+        if sa_cadastro_pronto():
+            return True
+        for posicao, passo in enumerate(("validar", "duplicidade", "gravar")):
+            sa_cadastro_selecionar(passo)
+            sa_cadastro_posicionar(posicao)
+        for caso in SA_CADASTRO_CASOS:
+            sa_cadastro_ensaiar(caso)
+        return sa_cadastro_pronto()
+
     def sa_cadastro_resumo():
         atuais = [r for r in store.sa_cadastro_resultados.values() if sa_cadastro_evidencia_atual(r)]
         if any(r["indevida"] for r in atuais):

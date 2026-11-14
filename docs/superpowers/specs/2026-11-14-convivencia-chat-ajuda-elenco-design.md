@@ -1,6 +1,6 @@
 # Convivência, chat autoral, ajuda e identidade do elenco
 
-Data: 2026-11-14. **Proposta para aprovação; implementação e geração de arte ainda não iniciadas.**
+Data: 2026-11-14. **Aprovado pelo usuário, com ajuste de cabelo de Nina e elaboração do roteiro do chat. Implementação em andamento.**
 
 ## Intenção
 
@@ -114,7 +114,7 @@ Usar a Emily e o traço atual como referências: contorno legível, sombra simpl
 | Ítalo | Cachos mais curtos e laterais baixas, distinguindo a silhueta; preservar corpo esguio e mochila. |
 | Helena Duarte | Olhos cinza; conservar cabelo prateado, óculos, idade e acessórios. |
 | Dora | Olhos verdes; conservar maturidade e a mecha grisalha que já a distingue de Lia. |
-| Nina | Mulher negra jovem de pele retinta e brincos; preservar faixa etária, corpo e função narrativa. Proposta: cabelo crespo curto com volume e argolas pequenas, distinguindo-a também pela silhueta. Não clarear a pele nas expressões ou CGs. |
+| Nina | Mulher negra jovem de pele retinta e brincos; preservar faixa etária, corpo e função narrativa. Cabelo crespo preto, grande e muito volumoso, conforme foto enviada pelo usuário em 2026-11-14. A foto é referência de cabelo; Nina deve ter pele mais escura que a referência. Não clarear a pele nas expressões ou CGs. |
 | Ingrid | Olhos azuis; conservar cabelo curto claro, corpo, roupas e acessórios. |
 
 Cor de olhos, sozinha, pode ser pouco legível na escala da cena. Rafa/Ítalo/Nina recebem também diferenciação de cabelo. A revisão não comprovou que nenhum outro personagem possui olhos azuis; não afirmar exclusividade dessa cor.
@@ -170,4 +170,4 @@ Usar Codex com esforço alto nas mudanças de estado, persistência e revisão; 
 
 ## Estado desta revisão
 
-Somente leitura de código/arte e preparação deste documento. Nenhum sprite foi gerado ou substituído, nenhum comportamento do jogo foi alterado e não houve chamadas ao servidor. Um quarto subagente revisou o documento para identificar decisões sem resposta que impedissem o planejamento; não encontrou pendências importantes. A próxima etapa depende da aprovação deste desenho, conforme a skill de brainstorming solicitada pelo usuário.
+Um quarto subagente revisou o documento para identificar decisões sem resposta que impedissem o planejamento; não encontrou pendências importantes. O usuário aprovou o desenho e autorizou implementação, orquestração e produção das imagens, com os ajustes incorporados acima. A referência fotográfica de Nina será preservada com a procedência da produção. O roteiro do celular deve ser elaborado a partir das cenas e dos acontecimentos reais de cada rota, e não apenas de exemplos genéricos.

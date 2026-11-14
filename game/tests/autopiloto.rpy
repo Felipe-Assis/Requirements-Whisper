@@ -530,6 +530,20 @@ init 999 python in autopiloto:
         return None
 
     def _chat():
+        if not store.chat_remoto_ativado:
+            cid = store.amigo_selecionado
+            if not ap.chat_enviado:
+                ap.chat_enviado = True
+                assuntos = store.chat_roteiro_assuntos(cid)
+                if assuntos:
+                    store.chat_roteiro_escolher(cid, assuntos[0]["id"])
+                    return None
+            opcoes = store.chat_roteiro_opcoes(cid)
+            if opcoes:
+                opcao = opcoes[0]
+                store.chat_roteiro_escolher(cid, opcao["assunto_id"], opcao["id"])
+                return None
+            return True
         if not store.chat_is_offline(store.amigo_selecionado):
             # Nunca usa a rede: fecha sem enviar.
             return True
@@ -565,13 +579,13 @@ init 999 python in autopiloto:
             if sem % 2 == 0:
                 return "encerrar"
             ordem = PRIORIDADE_MAPA[::-1]
-            escolha = min(ops, key=lambda o: ordem.index(o["acao"]))
+            escolha = min(ops, key=lambda o: ordem.index(o["acao"]) if o["acao"] in ordem else len(ordem))
         elif ap.mapa == "aleatorio":
             if ap.rng.random() < 0.15:
                 return "encerrar"
             escolha = ap.rng.choice(ops)
         else:
-            escolha = min(ops, key=lambda o: PRIORIDADE_MAPA.index(o["acao"]))
+            escolha = min(ops, key=lambda o: PRIORIDADE_MAPA.index(o["acao"]) if o["acao"] in PRIORIDADE_MAPA else len(PRIORIDADE_MAPA))
         ap.mapa_escolhas.append([sem, escolha["poi"], escolha["acao"], escolha["alvo"]])
         return escolha["valor"]
 

@@ -1,0 +1,56 @@
+"""O piloto acompanha novas ações e o chat autoral sem chamar a rede."""
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+import textwrap
+import unittest
+
+from tools import test_chat_roteiro as chat_fixture
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def funcao_piloto(nome, namespace):
+    lines = (ROOT / "game/tests/autopiloto.rpy").read_text(encoding="utf-8-sig").splitlines()
+    inicio = next(i for i, line in enumerate(lines) if line.startswith("    def " + nome + "("))
+    fim = next((i for i in range(inicio + 1, len(lines)) if lines[i].startswith("    def ")), len(lines))
+    exec(compile(textwrap.dedent("\n".join(lines[inicio:fim])), "autopiloto.rpy", "exec"), namespace)
+    return namespace[nome]
+
+
+class AutopilotoCompatibilidadeTests(unittest.TestCase):
+    def test_acao_nova_nao_quebra_ordem_de_prioridade(self):
+        for modo in ("prioridade", "ultima"):
+            with self.subTest(modo=modo):
+                ops = [{"acao": acao, "poi": "campus_sala", "alvo": acao,
+                        "valor": ("acao", "campus_sala", acao, acao)}
+                       for acao in ("biblioteca_ler", "convivencia", "conversar")]
+                ap = SimpleNamespace(voltas_mapa={}, mapa=modo, mapa_escolhas=[])
+                ns = {"ap": ap, "store": SimpleNamespace(im_semana_atual=3, im_opcoes=lambda sem: ops),
+                      "PRIORIDADE_MAPA": ["mentoria", "conversar", "descansar"], "LIMITE_VOLTAS_MAPA": 30,
+                      "_erro": Mock()}
+                resultado = funcao_piloto("_escolher_mapa", ns)()
+                self.assertEqual(ops[2]["valor"], resultado)
+                ns["_erro"].assert_not_called()
+
+    def test_chat_do_piloto_usa_escolhas_reais_sem_rede(self):
+        fixture = chat_fixture.RoteiroTests()
+        fixture.setUp()
+        fixture.open("st_mentora")
+        for nome in ("chat_is_offline", "chat_roteiro_assuntos", "chat_roteiro_opcoes", "chat_roteiro_escolher"):
+            setattr(fixture.store, nome, fixture.ns[nome])
+        fixture.store.send_and_update_chat = Mock()
+        ns = {"store": fixture.store, "ap": SimpleNamespace(chat_enviado=False), "_erro": Mock()}
+        chat = funcao_piloto("_chat", ns)
+        for _ in range(4):
+            if chat() is True:
+                break
+        self.assertEqual(4, len(fixture.store.chat_history))
+        self.assertIn("apresentacao", fixture.store.chat_roteiro_progresso["st_mentora"]["concluidos"])
+        fixture.store.send_and_update_chat.assert_not_called()
+        fixture.network.post.assert_not_called()
+        ns["_erro"].assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

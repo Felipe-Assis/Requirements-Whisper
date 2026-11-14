@@ -592,7 +592,20 @@ init 6 python:
 
     # ---------------- pessoas nos balões do mapa ----------------
 
-    def favor_presentes(poi_id, semana):
+    def favor_pessoa_participa(cid, alvo):
+        pessoa = FAVORES_PESSOAS[cid]
+        return alvo["favor"] in pessoa["favores"] and ("etapas" not in pessoa or alvo["etapa"] in pessoa["etapas"])
+
+    def favor_convivencia_ocupados(semana):
+        ocupados = set()
+        for alvo, poi in FAVORES_ALVOS:
+            a = favor_alvo(alvo)
+            if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
+                continue
+            ocupados.update(cid for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a))
+        return ocupados
+
+    def favor_presentes_missao(poi_id, semana):
         """Quem está no local agora por causa de um favor já aceito e de uma etapa aberta.
         Ter o nome no registro não conta como encontro: sem aceite e sem etapa aberta, ninguém aparece."""
         if store.im_semana_atual != semana:
@@ -607,15 +620,29 @@ init 6 python:
             if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
                 continue
             for cid, pessoa in FAVORES_PESSOAS.items():
-                if a["favor"] in pessoa["favores"] and cid not in presentes:
+                if favor_pessoa_participa(cid, a) and cid not in presentes:
                     presentes.append(cid)
+        return presentes
+
+    def favor_presentes(poi_id, semana):
+        presentes = favor_presentes_missao(poi_id, semana)
+        if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
+            return presentes
+        agenda = list(convivencia_agenda().values())
+        passeando = {e["cid"] for e in agenda}
+        presentes = [cid for cid in presentes if cid not in passeando]
+        presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)
         return presentes
 
     def favor_atividade(cid, poi_id, semana):
         """(ícone, frase) do balão: o título da primeira etapa aberta dessa pessoa no local."""
+        if "convivencia_elegiveis" in globals():
+            for encontro in convivencia_elegiveis(poi_id):
+                if encontro["cid"] == cid:
+                    return ("conversando", __(encontro["atividade"]))
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)
-            if (poi == poi_id and not a["jardim"] and a["favor"] in FAVORES_PESSOAS[cid]["favores"]
+            if (poi == poi_id and not a["jardim"] and favor_pessoa_participa(cid, a)
                     and favor_aceito(a["favor"]) and favor_etapa_bloqueio(a, semana) is None):
                 return (FAVORES_SALAS.get(poi_id, {}).get("icone", "conversando"), __(favor_etapa_info(a)["titulo"]))
         return ("conversando", None)

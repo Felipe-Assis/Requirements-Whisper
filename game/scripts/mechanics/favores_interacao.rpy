@@ -18,6 +18,7 @@ label favor_executar(op):
     $ fx_resultado = _return
     $ localidades_conteudo_limpar()
     $ favor_op_fechar(fx_alvo, op, fx_resultado)
+    $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
     return
 
 # Uma única vez no epílogo, só para quem tem algo a lembrar (conclusões, empréstimos, jardim).

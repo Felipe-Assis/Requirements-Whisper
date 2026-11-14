@@ -4,6 +4,7 @@ label favor_historia_prova(etapa="preparar"):
     if etapa == "preparar":
         "{i}A caneta falha em ‘COM CONSULTA’. [NOME_FAVOR_HELENA] termina a palavra com outra cor.{/i}"
         favor_helena "Dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar. Podem trazer os próprios resumos."
+        call convivencia_trocar_contato("favor_helena")
         favor_helena "Tem limite de mesa. E recomendo conseguir encontrar uma frase antes que termine a semana. A nota é só desta optativa."
         call favor_historia_convite("prova")
         if not _return:
@@ -24,21 +25,26 @@ label favor_historia_prova(etapa="preparar"):
     elif etapa == "evento":
         $ favor_historia_pessoa("helena", "positive")
         favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
+        call convivencia_trocar_contato("favor_helena")
         $ favor_historia_pessoa("helena", "neutral")
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         while not fh_prova_entregue:
-            call screen favor_folha(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"))
+            call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_historia_asset("folha_prova", "artefatos"), solucao="registro_verificacao")
             if _return is False:
                 favor_helena "Guardo como rascunho. Se quiser, combine a reposição; isto ainda não é uma prova entregue."
                 $ favor_escolher("prova", "interrompida", True)
                 return False
             $ favor_escolher("prova", "resposta_1", _return)
-            call screen favor_folha(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"))
+            if _return == "registro_verificacao":
+                "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
+            call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), solucao="ambiguidade")
             if _return is False:
                 $ favor_escolher("prova", "interrompida", True)
                 return False
             $ favor_escolher("prova", "resposta_2", _return)
+            if _return == "ambiguidade":
+                "Sua resposta pergunta qual é o prazo e quem recebe o aviso. Assim, não transforma uma hipótese em regra confirmada."
             menu (tipo="conversa"):
                 "Entregar estas respostas":
                     $ fh_prova_entregue = True
@@ -58,6 +64,7 @@ label favor_historia_prova(etapa="preparar"):
         $ favor_historia_pessoa("helena", "retorno_thinking")
         $ cg_mostrar("favor_prova")
         favor_helena "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você."
+        call convivencia_trocar_contato("favor_helena")
         $ favor_historia_pessoa("helena", "retorno_neutral")
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
             favor_helena "Consigo repetir sua situação e comparar o resultado. Sua resposta ficou forte aqui."
@@ -87,9 +94,25 @@ label favor_historia_prova(etapa="preparar"):
             favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário?"
         else:
             favor_helena "Vamos pegar sua pergunta sobre o fechamento. Quem poderia responder?"
+        call convivencia_trocar_contato("favor_helena")
         "{i}Vocês comparam o suporte e a ficha numa retirada fictícia. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}"
         favor_helena "E, na próxima prova, vou pedir que alguém leia meu enunciado primeiro."
         $ favor_retornar("prova", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")
     return True
+
+# Reutiliza a folha e devolve o mesmo valor das respostas manuais.
+screen prova_questao(titulo, cartoes, opcoes=(), origem="", imagem=None, solucao=""):
+    modal True
+    zorder 145
+    use favor_folha(titulo, cartoes, opcoes, origem, imagem)
+    textbutton _("Resolver comigo"):
+        style "nb_botao"
+        text_size (34 if texto_maior_ativo() else 28)
+        xpos 1420
+        ypos 950
+        xmaximum 370
+        id "prova_resolver"
+        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+        action Return(solucao)

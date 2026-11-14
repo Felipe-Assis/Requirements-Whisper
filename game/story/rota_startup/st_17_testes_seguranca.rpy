@@ -40,7 +40,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho"):
         "Como testar o pico do início do semestre?"
 
-        "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos.":
+        "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos." (ajuda=True):
             $ st_decidir("st_d17_carga", True)
             show st_qualidade neutral at left_zoom
             st_qualidade "Isso. Volume real, horário real e uma meta para comparar. Sem meta, teste vira opinião."
@@ -66,7 +66,7 @@ label st_17_testes_seguranca:
         menu (tipo="trabalho"):
             "O que você ajusta no teste de carga?"
 
-            "Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos.":
+            "Reproduzo o volume e o horário do pico e meço contra a meta de 2 segundos." (ajuda=True):
                 show st_qualidade neutral at left_zoom
                 st_qualidade "Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes."
 
@@ -94,7 +94,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho"):
         "Onde guardar o token de acesso da importação bancária?"
 
-        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco.":
+        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco." (ajuda=True):
             $ st_decidir("st_d17_token", True)
             st_techlead "Isso. O cofre do sistema é feito para guardar chave. Se o celular for perdido, a chave vence logo e a Bia revoga no banco."
 
@@ -117,7 +117,7 @@ label st_17_testes_seguranca:
         menu (tipo="trabalho"):
             "O que você decide?"
 
-            "Uso o cofre do sistema e o consentimento da instituição, sem senha.":
+            "Uso o cofre do sistema e o consentimento da instituição, sem senha." (ajuda=True):
                 show st_techlead neutral at right_zoom
                 st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos."
 
@@ -137,7 +137,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho"):
         "O que acontece quando a Bia apaga a conta?"
 
-        "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela.":
+        "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela." (ajuda=True):
             $ st_decidir("st_d17_exclusao", True)
             st_techlead "Exato. Até 15 dias, como está no RNF02. Se existir consentimento com banco, ele é revogado junto. Fica só o que a lei manda guardar, como os registros de acesso, e mais nada."
             st_qualidade "E a gente diz isso para ela com as mesmas palavras na tela de exclusão. Promessa escrita tem que ser promessa cumprida."
@@ -161,7 +161,7 @@ label st_17_testes_seguranca:
         menu (tipo="trabalho"):
             "Como fica a exclusão de conta?"
 
-            "Apago nos dois lugares, revogo o consentimento e confirmo para a Bia.":
+            "Apago nos dois lugares, revogo o consentimento e confirmo para a Bia." (ajuda=True):
                 show st_techlead neutral at right_zoom
                 st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito."
 

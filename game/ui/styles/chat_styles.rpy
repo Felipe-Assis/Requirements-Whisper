@@ -37,3 +37,11 @@ style assistant_msg_frame:
     padding (14, 10)
     xalign 0.0
     xmaximum 720
+# Assuntos compartilham foco e contraste com os botões do notebook.
+style chat_assunto_button is nb_botao:
+    xfill True
+    padding (14, 10)
+
+style chat_assunto_button_text is nb_botao_text:
+    text_align 0.0
+    xalign 0.0

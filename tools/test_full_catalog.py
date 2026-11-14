@@ -97,15 +97,23 @@ class CurrentCheckoutTests(unittest.TestCase):
         self.assertEqual(8, len(self.data["routes"]["saude"]["team"]))
 
     def test_favor_people_get_the_sprite_folder_declared_by_runtime(self):
-        # Fonte independente da resolução global: só os dois arquivos dos favores.
-        files = ("game/data/favores_historias.rpy", "game/data/favores_mundo.rpy", "game/data/campeonato.rpy")
+        # Fontes próprias dos favores e dos nomes usados pelo mapa de presença.
+        files = ("game/data/favores_historias.rpy", "game/data/favores_mundo.rpy", "game/data/campeonato.rpy",
+                 "game/data/character_names.rpy")
         alone, _ = catalog.declarations({f: (ROOT / f).read_text(encoding="utf-8-sig") for f in files})
         people = alone["FAVORES_PESSOAS"]
         self.assertTrue(people)
         by_id = {c["id"]: c for c in self.data["characters"]}
         assets = {a["id"]: a for a in self.data["assets"]}
         favor_ids = [c for c in by_id if by_id[c]["source"]["path"] in (files[0], files[2])]
-        self.assertTrue(set(people) <= set(favor_ids))
+        self.assertTrue(set(people) <= set(by_id))
+        # Rafa participa do jantar, mas usa Character/tag próprios e figurinos
+        # fora da pasta-base; não pertence ao contrato de pasta única abaixo.
+        self.assertTrue(set(people) - {"npc_roommate"} <= set(favor_ids))
+        self.assertEqual(("jantar",), people["npc_roommate"]["favores"])
+        roommate_sprite = "game/" + people["npc_roommate"]["arquivo"]
+        self.assertIn(roommate_sprite, by_id["npc_roommate"]["assetIds"])
+        self.assertTrue((ROOT / roommate_sprite).is_file())
         for ident in favor_ids:
             character = by_id[ident]
             self.assertTrue(character["favorIds"], ident)

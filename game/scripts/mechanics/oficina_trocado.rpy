@@ -168,6 +168,12 @@ screen st_gastos_tela(em_cena=True):
                         text_size tam
                         id "st_gastos_confirmar"
                         action Function(ui_manter_tela, st_gastos_acao, "confirmar")
+                    textbutton _("Resolver comigo"):
+                        style "miudo_botao"
+                        text_size tam
+                        id "st_gastos_resolver"
+                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                        action Function(ui_manter_tela, st_gastos_resolver)
                 text _("Esc cancela · S abre o salvamento. A confirmação mantém o mesmo ID ao carregar.") style "nb_texto" size tam
     else:
         frame:
@@ -268,6 +274,12 @@ screen st_gastos_tela(em_cena=True):
                     ysize 84
                 hbox:
                     spacing 22
+                    textbutton _("Resolver comigo"):
+                        style "miudo_botao"
+                        text_size tam
+                        id "st_gastos_resolver"
+                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
+                        action Function(ui_manter_tela, st_gastos_resolver)
                     textbutton (_("Concluir ensaio e voltar") if st_gastos_pronto() else _("Guardar pendente e voltar")):
                         style "miudo_botao"
                         text_size tam
@@ -324,6 +336,11 @@ screen st_interface_tela():
                             action SetScreenVariable("selecionado", modulo)
                     null height 16
                     text _("Bia quer achar o lançamento e conferir o total. Experimente organizar a tela para essas duas tarefas.") style "nb_texto" size (tam - 2)
+                    textbutton _("Ver uma sugestão"):
+                        style "miudo_botao"
+                        text_size tam
+                        id "st_interface_sugestao"
+                        action Show("st_interface_sugestao")
                     text _("Selecione o módulo e clique na posição da prévia, ou pressione 1, 2 ou 3. Tab e Enter também funcionam. S salva o jogo.") style "nb_dica" size 24
                 use st_interface_previa(tam, editavel=True, selecionado=selecionado)
             textbutton _("Manter esta ordem e voltar"):
@@ -331,3 +348,28 @@ screen st_interface_tela():
                 text_size tam
                 id "st_interface_voltar"
                 action Return()
+
+screen st_interface_sugestao():
+    modal True
+    zorder 150
+    key "game_menu" action Hide("st_interface_sugestao")
+    add Solid("#000000c0")
+    frame:
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 1440
+        padding (40, 30)
+        vbox:
+            spacing 22
+            text _("Uma organização possível") style "nb_titulo"
+            text _("Lançamentos → total do mês → ações e recuperação. A lista ajuda a encontrar a compra, o total permite conferir o efeito e as ações ficam próximas da tarefa. Outras ordens podem funcionar.") style "nb_texto" xmaximum 1340
+            text _("Sua composição continua na bancada. Adotar muda a ordem e pede novos ensaios antes de incorporar outra entrega.") style "nb_dica" xmaximum 1340
+            hbox:
+                spacing 24
+                textbutton _("Adotar esta ordem"):
+                    style "miudo_botao"
+                    id "st_interface_adotar"
+                    action [Function(st_interface_adotar_sugestao), Hide("st_interface_sugestao")]
+                textbutton _("Manter minha ordem"):
+                    style "miudo_botao"
+                    action Hide("st_interface_sugestao")

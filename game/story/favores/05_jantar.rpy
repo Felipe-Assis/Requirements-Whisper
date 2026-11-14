@@ -20,10 +20,13 @@ label favor_historia_jantar_cena(etapa="preparar"):
     if etapa == "preparar":
         show npc_roommate neutral at favor_colega_cozinha
         npc_roommate "Vai comer por aqui? A gente está fazendo uma coisa pequena."
+        call convivencia_trocar_contato("npc_roommate")
         show favor_guto neutral at favor_corpo_cozinha_direita(30)
         show favor_lia neutral at favor_corpo_cozinha_esquerda
         favor_guto "Pequena com sete pessoas."
+        call convivencia_trocar_contato("favor_guto")
         favor_lia "Como assim sete?"
+        call convivencia_trocar_contato("favor_lia")
         npc_roommate "O número acabou de ser atualizado."
         favor_lia "Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca."
         call favor_historia_convite("jantar")
@@ -102,10 +105,13 @@ label favor_historia_jantar_cena(etapa="preparar"):
         show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
         show favor_guto alternativo_neutral at favor_corpo_cozinha_direita(29)
         favor_lia "Pode entrar. Hoje dá para conversar sem disputar a pia."
+        call convivencia_trocar_contato("favor_lia")
         favor_guto "Dessa vez vou perguntar antes de contar gente."
+        call convivencia_trocar_contato("favor_guto")
         if favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "Opa. A sobrevivente."
+            call convivencia_trocar_contato("npc_roommate")
             "{i}Você pergunta se ele está falando de você ou da panela.{/i}"
             npc_roommate "Dos dois."
             menu (tipo="conversa"):
@@ -139,9 +145,11 @@ label favor_historia_jantar_cena(etapa="preparar"):
     elif etapa == "continuidade":
         show favor_lia alternativo_neutral at favor_corpo_cozinha_esquerda
         favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Ainda bem que dá para perguntar."
+        call convivencia_trocar_contato("favor_lia")
         if favor_historia_valor("jantar", "panela") == "devolvida":
             show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "A minha voltou limpa. Hoje podemos planejar com a pequena."
+            call convivencia_trocar_contato("npc_roommate")
         elif favor_historia_valor("jantar", "panela") == "emprestada":
             show npc_roommate neutral at favor_colega_cozinha
             npc_roommate "Antes de outra, precisamos acertar quando a minha volta."

@@ -1,4 +1,4 @@
-﻿# Segunda ocasião presencial; não altera tratamento nem registra teste clínico.
+# Segunda ocasião presencial; não altera tratamento nem registra teste clínico.
 label im_saude_retorno_ivo:
     if not npc_retorno_disponivel("saude_npc_ivo"):
         return
@@ -28,6 +28,7 @@ label im_saude_retorno_ivo:
     $ npc_retorno_concluir("saude_npc_ivo")
     hide saude_npc_ivo
     with dissolve
+    call convivencia_trocar_contato("saude_npc_ivo")
     return
 
 
@@ -61,4 +62,5 @@ label im_saude_retorno_celia:
     $ npc_retorno_concluir("saude_npc_celia")
     hide saude_npc_celia
     with dissolve
+    call convivencia_trocar_contato("saude_npc_celia")
     return
