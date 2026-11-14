@@ -203,7 +203,8 @@ def run(args):
             sr = model.model.sample_rate
         else:
             params = GenerationParams(caption=job["prompt"], lyrics="", instrumental=True,
-                bpm=job["bpm"], duration=job["seconds"], inference_steps=8, thinking=False,
+                bpm=job["bpm"], timesignature=job.get('timesignature', ''),
+                duration=job["seconds"], inference_steps=8, thinking=False,
                 task_type=job.get('task_type', 'text2music'), src_audio=job.get('src_audio'),
                 audio_cover_strength=job.get('audio_cover_strength', 1.0))
             config = GenerationConfig(batch_size=1, audio_format="wav", use_random_seed=False, seeds=[job["seed"]])
@@ -216,7 +217,7 @@ def run(args):
         if args.kind != "music":
             sf.write(raw, audio, sr, subtype="FLOAT")
         if args.kind == "music":
-            edited = prepare_music_loop(audio, sr, job["bpm"])
+            edited = prepare_music_loop(audio, sr, job["bpm"], beats_per_bar=job.get('beats_per_bar', 4))
         elif args.kind == 'vocalization' and job.get('max_seconds'):
             edited = prepare_vocalization(audio, sr, job['max_seconds'], job['target_rms'], job['target_peak'])
         elif job.get("loop"):

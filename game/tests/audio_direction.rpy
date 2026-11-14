@@ -24,6 +24,8 @@ testsuite audio_direction:
         run Hide("quarto_ambiente")
         run Jump("rw_audio_teste_base")
         pause until "Base de áudio."
+        # O nome pode estar só na fila durante o fade de entrada do menu.
+        pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["saude_escuta"] and (renpy.music.get_pos() or 0) > .1 timeout 6
 
     testcase foco_com_identidade_da_rota:
         parameter route = ["saude", "startup", "corporativo"]
@@ -56,7 +58,7 @@ testsuite audio_direction:
         run Function(renpy.show, "bg startup_terraco_noite")
         run Function(rw_audio_tick)
         pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["startup_celebracao"] timeout 4
-        pause .2
+        pause until eval (renpy.music.get_pos() or 0) > .1 timeout 5
         $ rw_audio_position = renpy.music.get_pos()
         run Function(rw_audio_direct, "conversa")
         run Function(rw_audio_tick)
@@ -97,6 +99,7 @@ testsuite audio_direction:
     testcase foco_em_casa_restaura_tema_no_return:
         run Jump("rw_audio_scope_return")
         pause until "Atividade em casa."
+        assert eval renpy.music.get_loop() == [RW_AUDIO_ASSETS["music"]["startup_foco"]]
         pause until eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["startup_foco"] timeout 4
         assert eval rw_audio_activity
         click id "what"

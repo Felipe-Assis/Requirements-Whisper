@@ -1,4 +1,10 @@
 define RW_PLAYER_TITLES = {
+    "favor_joice": _("Recortes em movimento"), "favor_feira": _("Trocas e achados"),
+    "favor_nara": _("As casas acordadas"), "favor_sergio": _("O catálogo que encolheu"),
+    "favor_helena": _("Três cartões"), "favor_jantar": _("Mesa compartilhada"),
+    "favor_cineclube": _("Cadeiras e histórias"), "favor_varal": _("Entre fios de chuva"),
+    "favor_academia": _("Cada um no seu passo"), "favor_voluntariado": _("Um sábado possível"),
+    "favor_animais": _("Tempo de observar"), "favor_campeonato": _("Um campo, quatro times"),
     "academia": _("Passo Livre"), "ambulatorio": _("Sala de espera"),
     "arquivo": _("Entre pastas"), "cab": _("Conselho de mudanças"),
     "cafe": _("Café da esquina"), "campus": _("Pelo campus"),

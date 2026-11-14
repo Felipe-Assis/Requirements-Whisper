@@ -52,7 +52,7 @@ def render():
         copy_checked(source, DEST / filename)
         meta.update(raw_sha256=digest(meta['raw']),
                     source_code_revision='ca1e85fe9430179831e6bc6be790c332190a3866',
-                    human_review='pending; no subjective listening claimed')
+                    human_review=meta.get('human_review', 'pending; no subjective listening claimed'))
         write_json(OUTPUT / 'metadata' / (job['id'] + '.json'), meta)
         baseline = {'joice': 'joice', 'feira': 'feira', 'portfolio': 'galeria', 'catalogo': 'galeria'}[job['comparison']]
         group = job['comparison']
@@ -143,7 +143,10 @@ def render():
         pages.append('<p>' + label + '</p><audio controls preload="none" src="../../game/' + data['assets']['music'][key] + '"></audio>')
     pages.append('<p>Para cada comparação, registrar: manter atual, escolher candidata, revisar ou rejeitar; motivo, dispositivo, volume e quem ouviu. A escuta de três voltas e o teste cego de reconhecimento continuam pendentes até esse registro.</p></section></main>')
     pages.append('<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})));document.querySelectorAll("[data-three]").forEach(b=>b.addEventListener("click",()=>{const a=b.previousElementSibling,s=b.nextElementSibling;let count=0;a.currentTime=0;a.loop=false;s.textContent="Volta 1 de 3";a.onended=()=>{count++;if(count<3){a.currentTime=0;a.play();s.textContent=`Volta ${count+1} de 3`}else{s.textContent="Três voltas encerradas";a.onended=null}};a.play()}));</script></html>')
-    (REPO / 'docs/catalogo/audio-favores-piloto.html').write_text('\n'.join(pages), encoding='utf-8')
+    document = '\n'.join(pages)
+    if all('favor_' + name in data['assets']['music'] for name in ('joice', 'feira', 'nara', 'sergio')):
+        document = document.replace('<main>', '<main><p><strong>Registro histórico do piloto.</strong> O autor escolheu Joice B, Feira A, Nara A e Sérgio A. Veja a <a href="audio-favores.html">audioteca instalada</a>. As pendências abaixo retratam a preparação anterior à escolha.</p>', 1)
+    (REPO / 'docs/catalogo/audio-favores-piloto.html').write_text(document, encoding='utf-8')
 
 
 if __name__ == '__main__':

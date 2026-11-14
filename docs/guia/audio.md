@@ -2,13 +2,18 @@
 
 O áudio combina música de lugar e de situação, ambiência, efeitos de ações, avisos da interface e vocalizações curtas de personagens. O jogo reproduz arquivos locais; os modelos e ferramentas usados na produção não rodam durante a partida. Não há dublagem integral das falas.
 
-Os favores têm seleção por história, usando inicialmente o acervo instalado.
-As três histórias de Joice compartilham `joice`, com ganhos 0,45/0,40/0,35;
-Animais usa `patio_animal`. O jardim continua independente. A visita livre usa
-o lugar, e o dono da atividade é restaurado ao sair. A
+Os quinze favores têm doze temas próprios, com chaves `favor_*` que não
+substituem as músicas dos lugares. As três histórias de Joice compartilham
+`favor_joice`, com ganhos 0,45/0,40/0,35; Mostra e preparação/devolutiva da
+Prova compartilham `favor_helena`. O jardim continua independente. A visita
+livre usa o lugar, e o dono da atividade é restaurado ao sair. A
 [matriz de etapas](audio-favores-matriz.csv) separa cálculo de percurso no SDK.
-As [seis candidatas do piloto](../catalogo/audio-favores-piloto.html) estão fora
-do manifesto e dependem de audição antes de qualquer adoção.
+Na [audioteca final](../catalogo/audio-favores.html), quatro temas têm escolha
+explícita do autor e oito têm produção/integração delegada. As duas alternativas
+não escolhidas do [piloto histórico](../catalogo/audio-favores-piloto.html)
+continuam preservadas à parte. Receitas, seeds, hashes, medições e autoridade
+de escolha estão na [entrega](../design/audio-favores-entrega-20261114.json).
+Não se atribui audição humana individual às oito faixas delegadas.
 
 Depois do primeiro favor concluído, a recompensa opcional é um tocador na
 mochila. Quem adiar pode recebê-lo depois pela própria mochila. Ele mostra

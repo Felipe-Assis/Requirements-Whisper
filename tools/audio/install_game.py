@@ -107,6 +107,9 @@ def install():
     (REPO/'game/data/audio_local.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'installed':len(files),'bytes':sum((REPO/'game'/f['path']).stat().st_size for f in files),
                       'families':{k:len(v) for k,v in paths.items()},'voices':len(voices),'scenarios':len(bindings)}))
+    if (REPO / 'docs/design/audio-favores-selecao.json').exists():
+        from favor_tracks import install as install_story_tracks
+        install_story_tracks()
 
 
 if __name__=='__main__':install()

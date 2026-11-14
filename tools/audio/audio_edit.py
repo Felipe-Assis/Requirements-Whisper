@@ -100,8 +100,8 @@ def prepare_loop(audio, sample_rate, crossfade_seconds=1.0):
     return _limit(out)
 
 
-def prepare_music_loop(audio, sample_rate, bpm):
-    bar_samples = round(sample_rate * 240 / bpm)
+def prepare_music_loop(audio, sample_rate, bpm, beats_per_bar=4):
+    bar_samples = round(sample_rate * 60 * beats_per_bar / bpm)
     bars = len(audio) // bar_samples
     if bars < 4:
         raise ValueError("Música curta demais para a emenda em compassos")

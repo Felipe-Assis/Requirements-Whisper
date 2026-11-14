@@ -66,4 +66,4 @@ screen music_player():
                                 action Function(rw_player_choose, key)
                     if not rw_player_found:
                         text _("As músicas aparecem aqui quando começam durante a história, mesmo com volume zero.") style "nb_texto" size tam
-            text _("Setas escolhem uma música, Enter toca, Esc volta à mochila.") style "nb_dica"
+            text _("Setas escolhem, Enter toca. PgUp/PgDn percorrem a lista; Esc volta à mochila.") style "nb_dica"

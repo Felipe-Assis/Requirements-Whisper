@@ -4,6 +4,26 @@
 
 ## Execução autorizada em 14/11/2026
 
+### Continuação: seleção e integração das demais histórias
+
+O autor escolheu Joice B, Feira A, Nara A e Sérgio A no piloto e depois
+autorizou produzir e integrar oito famílias adicionais sem novo A/B nem
+aprovação artística individual. Essa instrução prevalece sobre recomendações
+anteriores de somente reutilizar Cineclube, Varal, Academia, Voluntariado e
+Animais. A interpretação de gosto é por identidade e contraste entre temas;
+não se presume preferência geral por novidade ou por um instrumento.
+
+- [x] Instalar as quatro escolhas como famílias de história, mantendo arquivos originais.
+- [x] Produzir Helena (Mostra/Prova), Jantar, Cineclube, Varal, Academia, Voluntariado, Animais e Campeonato, com receitas e pastas próprias.
+- [x] Compartilhar o mesmo master aprovado de Joice e preservar ganho, mixer, silêncios e visita livre.
+- [x] Atualizar coleção, audioteca instalada e evidências técnicas; registrar escuta humana não alegada e limites de cobertura.
+
+A [audioteca final](../../catalogo/audio-favores.html) e o
+[relatório de entrega](../../design/audio-favores-entrega-20261114.json)
+distinguem quatro escolhas do autor de oito produções delegadas. Os checklists
+históricos adiante retratam o planejamento anterior; o registro de execução
+indica os percursos realmente exercitados e as verificações finais.
+
 Registro permanente: [execução, decisões e limites](../../design/audio-favores-execucao-20261114.md).
 O coordenador fixou os defaults: tocador como recompensa opcional após primeiro
 favor concluído, com retirada posterior disponível; override até fim do dia;

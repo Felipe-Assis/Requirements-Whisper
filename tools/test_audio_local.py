@@ -45,7 +45,8 @@ class AudioLocalSelectionTests(unittest.TestCase):
             self.assertEqual(b['bg copa_aterro_'+periodo],b['bg aterro_parque_'+periodo])
             for rota in ('saude','startup','corporativo'):
                 music,ambience,detail=f('bg copa_aterro_'+periodo,rota,'favor_historia_copa_aterro','conferir')
-                self.assertEqual(music,a['music']['orla_parque'])
+                self.assertEqual(music,a['music'].get('favor_campeonato', 'audio/local/music/favor_campeonato.ogg'))
+                self.assertEqual(f('bg copa_aterro_'+periodo,rota,'im_intermissao')[0],a['music']['orla_parque'])
                 self.assertEqual(ambience,a['ambience'][bed])
                 self.assertIsNone(detail)
         self.assertEqual(f('bg favor_aterro_abrigo','saude','favor_historia_varal_chuva','preparar')[1],a['ambience']['after_rain_shelter'])

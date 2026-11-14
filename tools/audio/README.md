@@ -1,5 +1,30 @@
 # Produção local de áudio
 
+## Temas dos favores — 14/11/2026
+
+As quatro escolhas do autor e as oito famílias adicionais autorizadas estão em
+`docs/design/audio-favores-selecao.json`. Os temas da história usam chaves
+`favor_*`; não substituir os arquivos dos lugares. A seleção de Joice usa o
+mesmo master nas três histórias; Helena compartilha Mostra e Prova.
+
+O lote adicional fica em
+`X:\audio-local\producao\requirements-whisper-20261111\favores-trilhas-20261114`;
+o piloto anterior continua em `favores-piloto-20261114`. Para retomada, usar
+`favor_tracks.py plan`, `produce.py --plan docs/design/audio-favores-complemento-jobs.json --kind music --limit 2 --log-path <log exclusivo no X:>`,
+`master_assets.py --root <pasta do lote>`, `favor_tracks.py install` e
+`favor_release.py`, nessa ordem. Um processo por vez na GPU. O instalador geral
+também reaplica a seleção dos favores quando esse arquivo existe.
+
+`timesignature` segue o campo do ACE-Step instalado; `beats_per_bar` mede
+semínimas para a emenda (3/4 = 3, 6/8 = 3). O padrão antigo continua 4.
+As oito gerações pedem 92 s para resultar em loops de aproximadamente 85–90 s
+após alinhamento e sobreposição; raw fica intacto. O compasso solicitado e as
+medidas espectrais não comprovam percepção de gênero nem qualidade artística.
+
+Ver `docs/catalogo/audio-favores.html` e a entrega JSON correspondente para
+autoridade de escolha, receitas e limites. As oito faixas adicionais não têm
+aprovação humana individual alegada; foram integradas sob autorização delegada.
+
 Os modelos e seus ambientes ficam em `X:\audio-local`, fora do Git. Os arquivos desta pasta transformam o planejamento em lotes que podem ser retomados. Os resultados ficam em `X:\audio-local\producao\requirements-whisper-20261111`.
 
 ## Executar

@@ -56,7 +56,7 @@ def run():
         if cutoff:
             y = highpass(y, sr, cutoff)
         if job['kind'] == 'music':
-            y = prepare_music_loop(y, sr, job['bpm'])
+            y = prepare_music_loop(y, sr, job['bpm'], beats_per_bar=job.get('beats_per_bar', 4))
         elif job.get('loop'):
             y = prepare_loop(y, sr)
         else:

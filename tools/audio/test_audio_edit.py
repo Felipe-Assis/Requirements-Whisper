@@ -5,6 +5,16 @@ from audio_edit import prepare_one_shot, prepare_loop, prepare_music_loop, tone,
 
 
 class AudioEditTests(unittest.TestCase):
+    def test_music_loop_can_align_three_quarter_and_six_eighth_bars(self):
+        sr = 8000
+        audio = np.sin(np.arange(37 * sr) * 2 * np.pi * 130 / sr) * .1
+        for beats in (2, 3):
+            with self.subTest(beats=beats):
+                out = prepare_music_loop(audio, sr, 78, beats_per_bar=beats)
+                bar = round(sr * 60 * beats / 78)
+                self.assertEqual(len(out) % bar, 0)
+                self.assertAlmostEqual(float(out[0] - out[-1]), 0, places=6)
+
     def test_laugh_excerpt_keeps_pitch_and_fades_inside_its_duration_limit(self):
         from audio_edit import prepare_vocalization
         sr = 16000

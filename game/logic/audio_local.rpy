@@ -236,17 +236,17 @@ init 20 python:
             return route + "_foco", .4, 1.5
         if route == "saude" and bg == "bg escritorio_medica":
             return "saude_escuta", .35, 1.5
-        # Acervo instalado como ponto de partida; candidatas novas exigem
-        # decisão de audição. A visita livre continua seguindo o lugar.
+        # Temas próprios ficam na atividade; a visita livre segue o lugar.
+        # Joice compartilha um master e Helena compartilha Mostra/Prova.
         stories = {
-            "mostra": ("estudo", .45), "prova": ("estudo", .35),
-            "concurso_joice": ("joice", .45), "campus_avesso": ("joice", .40),
-            "foto_joice": ("joice", .35), "feira": ("feira", .50),
-            "jantar": ("republica", .45), "cineclube": ("cineclube", .45),
-            "varal_chuva": ("varal", .45), "portfolio": ("galeria", .45),
-            "catalogo": ("galeria", .45), "academia": ("academia", .45),
-            "voluntariado": ("pontes", .45), "animais": ("patio_animal", .45),
-            "copa_aterro": ("orla_parque", .45),
+            "mostra": ("favor_helena", .45), "prova": ("favor_helena", .35),
+            "concurso_joice": ("favor_joice", .45), "campus_avesso": ("favor_joice", .40),
+            "foto_joice": ("favor_joice", .35), "feira": ("favor_feira", .50),
+            "jantar": ("favor_jantar", .45), "cineclube": ("favor_cineclube", .45),
+            "varal_chuva": ("favor_varal", .45), "portfolio": ("favor_nara", .45),
+            "catalogo": ("favor_sergio", .45), "academia": ("favor_academia", .45),
+            "voluntariado": ("favor_voluntariado", .45), "animais": ("favor_animais", .45),
+            "copa_aterro": ("favor_campeonato", .45),
         }
         story = label.removeprefix("favor_historia_").removesuffix("_cena") if label.startswith("favor_historia_") else None
         if story in stories:

@@ -83,6 +83,23 @@ testsuite music_player:
         run Function(renpy.set_focus, "music_player", "player_faixa_academia")
         keysym "K_RETURN"
         assert eval rw_player_selected == "academia"
+        # O RepeatCounter do runner 8.5.3 não reinicia entre estes parâmetros.
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        keysym "K_PAGEDOWN"
+        assert eval renpy.get_displayable("music_player", "player_lista").yadjustment.value > 0
+        run Function(renpy.set_focus, "music_player", "player_faixa_favor_campeonato")
+        keysym "K_RETURN"
+        assert eval rw_player_selected == "favor_campeonato"
         screenshot "X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114/player_%s.png" % maior
         run Function(renpy.set_focus, "music_player", "player_automatico")
         keysym "K_RETURN"

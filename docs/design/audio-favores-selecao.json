@@ -1,0 +1,90 @@
+{
+  "author_choices": "Joice B; Feira A; Nara A; Sérgio A",
+  "production_authorization": "Oito famílias adicionais, sem gate individual; não implica audição humana.",
+  "entries": [
+    {
+      "family": "favor_joice",
+      "source_plan": "docs/design/audio-favores-piloto-jobs.json",
+      "job_id": "music__favor_piloto_joice_novo",
+      "selection_authority": "author",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_feira",
+      "source_plan": "docs/design/audio-favores-piloto-jobs.json",
+      "job_id": "music__favor_piloto_feira",
+      "selection_authority": "author",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_nara",
+      "source_plan": "docs/design/audio-favores-piloto-jobs.json",
+      "job_id": "music__favor_piloto_nara",
+      "selection_authority": "author",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_sergio",
+      "source_plan": "docs/design/audio-favores-piloto-jobs.json",
+      "job_id": "music__favor_piloto_sergio_sintetico",
+      "selection_authority": "author",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_helena",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_helena",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_jantar",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_jantar",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_cineclube",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_cineclube",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_varal",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_varal",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_academia",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_academia",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_voluntariado",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_voluntariado",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_animais",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_animais",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    },
+    {
+      "family": "favor_campeonato",
+      "source_plan": "docs/design/audio-favores-complemento-jobs.json",
+      "job_id": "music__favor_campeonato",
+      "selection_authority": "delegated_production",
+      "decision_message": "msg_821fdf40c99d"
+    }
+  ]
+}

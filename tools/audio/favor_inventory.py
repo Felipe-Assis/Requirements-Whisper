@@ -1,5 +1,6 @@
 """Matriz do resolvedor e resumo dos percursos SDK; não substitui audição."""
 import ast
+import argparse
 import csv
 import hashlib
 import json
@@ -14,7 +15,7 @@ from tools.test_favores_integracao import FavoresNucleoTests
 from tools.test_audio_music_direction import rules
 
 
-def render():
+def render(trace_dir=Path('X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114')):
     fixture = FavoresNucleoTests()
     fixture.setUp()
     ns = fixture.ns
@@ -49,7 +50,7 @@ def render():
     with path.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader(); writer.writerows(rows)
-    folder = Path('X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114')
+    folder = trace_dir
     traces = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(folder.glob('percurso_*.json'))]
     report = dict(baseline='8db3507; pure resolver against current installed music manifest',
                   matrix_rows=len(rows), stories=15, traces=traces,
@@ -65,7 +66,7 @@ def render():
                      'game/scripts/mechanics/music_player.rpy', 'game/logic/state_time.rpy',
                      'game/logic/intermissao.rpy')}
     checks = []
-    for suite in ('audio_favores_percursos', 'music_player', 'audio_direction', 'audio_cenarios', 'audio_favor_piloto'):
+    for suite in ('audio_favores_percursos', 'audio_favores_entrega', 'music_player', 'audio_direction', 'audio_cenarios', 'audio_favor_piloto'):
         path = folder / ('sdk-' + suite + '-final.log')
         if path.exists():
             raw = path.read_bytes()
@@ -78,4 +79,6 @@ def render():
 
 
 if __name__ == '__main__':
-    render()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--trace-dir', type=Path, default=Path('X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114'))
+    render(parser.parse_args().trace_dir)

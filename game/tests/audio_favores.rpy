@@ -7,6 +7,7 @@ label rw_audio_favor_percurso:
 
 init 999 python in rw_af_probe:
     import json
+    import os
     import pathlib
     import types
     import store
@@ -27,7 +28,8 @@ init 999 python in rw_af_probe:
 
     def finish(favor, route, hour):
         state.active = False
-        path = pathlib.Path("X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114/percurso_%s_%s_%s.json" % (favor, route, hour))
+        root = pathlib.Path(os.environ.get("RW_AUDIO_FAVOR_REPORT_DIR", "X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114"))
+        path = root / ("percurso_%s_%s_%s.json" % (favor, route, hour))
         path.write_text(json.dumps(dict(favor=favor, route=route, hour=hour,
                                        kind="SDK scripted first-stage path, not artistic listening", rows=state.rows),
                                    ensure_ascii=False, indent=2), encoding="utf-8")
@@ -98,6 +100,10 @@ testsuite audio_favores_percursos:
         assert eval favor_aceito(favor)
         assert eval rw_audio_story is None
         assert eval rw_af_probe.state.rows
-        $ rw_af_probe.finish(favor, rota, 15)
         run Function(rw_audio_tick)
         assert eval not rw_audio_label.startswith("favor_historia_")
+        $ rw_af_free_music = rw_audio_resolve(rw_audio_background(), rota, rw_audio_label)[0]
+        pause until eval renpy.music.get_playing() == rw_af_free_music and (renpy.music.get_pos() or 0) > .1 timeout 8
+        assert eval renpy.music.get_playing() == rw_af_free_music
+        $ rw_af_probe.sample()
+        $ rw_af_probe.finish(favor, rota, 15)
