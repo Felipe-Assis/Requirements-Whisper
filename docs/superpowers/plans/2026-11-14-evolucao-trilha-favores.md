@@ -1,0 +1,85 @@
+# Plano de evolução da trilha dos favores e personagens
+
+**Objetivo:** dar identidade musical às histórias opcionais e às relações, com instrumentais de estilos variados, sem gerar nem instalar áudio nesta etapa.
+
+**Abordagem:** primeiro comparar o acervo existente com os roteiros em jogo; depois experimentar um lote pequeno de temas próprios, com entrada por história ou momento narrativo. A seleção continuará usando a direção contextual, o mixer e o crossfade existentes. O repertório abaixo é proposta artística a testar, não descrição de áudio escutado nem alteração já implementada.
+
+## Diagnóstico da versão atual
+
+- [Audioteca HTML](../../catalogo/audio.html): 44 músicas locais e amostras; o player isolado não reproduz volume, fades ou redução durante voz no jogo. Algumas amostras são propostas e não estão instaladas.
+- [Guia de áudio](../../guia/audio.md), [bindings por fundo](../../guia/audio-por-fundo.csv) e [manifesto](../../../game/data/audio_local.json): já existem temas para feira, galeria, academia, Pontes, cineclube, jardim, varal, orla e Joice. Há portanto música para lugares opcionais, mas um mesmo lugar pode atender histórias e pessoas diferentes. Por exemplo, as salas da galeria usam `galeria`, a república usa `republica`, e as salas de Pontes usam `pontes` como vínculo base. Esse CSV não prova a música definitiva.
+- [Resolvedor](../../../game/logic/audio_local.rpy): fundo, rota, label, atividade e momento podem alterar o resultado. Atividade tem prioridade sobre a música de lugar; em caso de prova ou projeção há silêncio deliberado. Os comandos antigos podem ser substituídos na interação seguinte. O resultado precisa ser conferido no jogo, não inferido só do nome da faixa ou do cenário.
+- [Favores](../../roteiros/favores/README.md): 15 histórias implementadas, com etapas, retornos e ramificações. Não se deve generalizar os seis percursos principais já registrados para todas as atividades opcionais. A [validação anterior](../../design/audio-trilhas-entrega.md) também exercitou uma matriz de favores, mas isso não comprova que cada combinação musical tenha sido ouvida e aprovada.
+- [Avaliação exploratória](../../guia/avaliacao-trilhas.md): CLAP comparou um único trecho central com descrições limitadas; não é escuta humana nem comprova gênero ou qualidade. Não usar essa classificação para descartar o repertório existente.
+
+**Juízo de direção:** é razoável criar temas novos para diferenciar histórias, pessoas e momentos; a lacuna não é ausência total de música nos favores, e sim falta de evidência de identidade musical específica e de variedade percebida. O grau dessa lacuna deve ser confirmado em cena. Não é necessário compor uma faixa para cada aparição ou para cada personagem.
+
+## Princípios artísticos
+
+1. Tudo instrumental: sem letra, canto, coral, sílabas ou voz falada. Testar se a geração respeitou isso.
+2. Associar instrumento a uma faceta ou relação observada no roteiro, não à origem, profissão ou aparência como estereótipo. Estilo espanhol é uma possibilidade musical a experimentar, não uma nacionalidade atribuída a alguém.
+3. Preferir um tema de história que possa ser ouvido em mais de um encontro; criar variação íntima só quando a passagem justificar. Não acionar tema sempre que um personagem aparecer.
+4. Manter espaço para diálogo: arranjo esparso, dinâmica contida, poucos elementos simultâneos, sem virada abrupta ou melodia aguda constante. Contrastes de gênero devem continuar legíveis em volume de fundo.
+5. Preservar silêncios narrativos da prova e da exibição no cineclube, assim como as condições de projeção e pausas de conversa. Não transformar conclusão de favor em fanfarra; o sinal `favor_complete` continua separado.
+6. Os estilos e instrumentos abaixo são hipóteses para audição em contexto. Não há promessa de que os arquivos atuais correspondam aos rótulos da tabela.
+
+## Mapa de propostas por história
+
+O vínculo citado é base documentada, sujeito às prioridades do resolvedor. A decisão de gravar uma faixa nova vem depois da comparação em cena.
+
+| História e pessoas | Situação atual ou ponto de partida | Proposta instrumental para experimentar | Uso e cuidado narrativo | Prioridade |
+| --- | --- | --- | --- | --- |
+| Mostra · Helena | Campus/salas conforme fundo; conferir seleção em cada etapa | Piano leve e pizzicato de cordas, curiosidade e espaço | Preparar cartões e apresentar; reduzir ou manter o tema na conversa de devolutiva | Alta |
+| Prova · Helena | Campus; evento pode ficar sem música | Retomar o motivo de piano da mostra em arranjo mais espaçado | Preparação e conversa após entrega; silêncio durante a prova | Alta, junto à mostra |
+| Concurso · Joice | `joice`, `joice_noite` ou música do lugar | Violino lírico discreto e violão nylon, com textura de câmara | Experimentar durante criação e escolhas dela; não definir emoção por sucesso do concurso | Alta |
+| Feira · Nair e Nina | Praça de feira: `feira` | Samba instrumental leve, violão, cavaquinho e percussão de baixa intensidade | Passeio entre mesas; comparação com `feira` antes de encomendar nova faixa | Alta |
+| Jantar · Lia | República: `republica` ou `casa_noite`, conforme fundo | Samba-canção instrumental ou choro lento, violão e piano | Trabalho compartilhado e mesa; manter pausa de talheres sem preenchimento obrigatório | Média |
+| Cineclube · Celina e Ademar | Foyer/sala acesa: `cineclube`; projeção/conversa têm regras próprias | Piano de cinema intimista e clarinete suave | Avaliar somente preparação/foyer; preservar ausência de música nos trechos de exibição e conversa previstos | Média |
+| Varal depois da chuva · Iara | Abrigo: `varal` | Cordas dedilhadas e violino suave, pausas abertas | Arrumar a mostra e respeitar autoria; não dramatizar chuva | Média |
+| Campus pelo avesso · Joice | Campus e lugar conforme percurso | Violino do motivo de Joice com piano espaçado, tratamento contemplativo | Passeio e seleção de imagens; evitar trocar música a cada foto | Média, junto ao tema Joice |
+| Uma foto só minha · Joice | Casa, jardim ou lugar do passeio | Variante íntima do motivo de Joice, violino solo suave e violão | Retrato e conversa; não presumir romance ou publicação da foto | Alta, junto ao tema Joice |
+| Portfólio · Nara | Galeria: `galeria` | Violão nylon com cores de música espanhola instrumental, sem palmas ou flamenco caricatural | Revisão do zine e das gravuras; associação é proposta criativa, não fato biográfico | Alta |
+| Catálogo · Sérgio | Galeria: `galeria` | Eletrônica moderna discreta, sintetizador quente e pulso minimalista | Revisão e atualização; diferenciar da oficina de Nara no mesmo espaço, sem música de alerta para pendência | Alta |
+| Academia · Antônio | Recepção/estúdio: `academia` | Percussão brasileira suave, baixo acústico e teclas abertas | Conversa sobre acesso e escolha; evitar trilha de academia competitiva | Média |
+| Voluntariado · Aline | Salas de Pontes: `pontes` | Marimba ou percussão melódica com violão, balanço cooperativo | Planejar e retornar à oficina; não tratar equipe insuficiente como derrota | Média |
+| Animais · Bento, Jujuba e Pingo | Salas de Pontes: `pontes`; `patio_animal` está no acervo; verificar se alcançável | Violão acústico, baixo suave e percussão orgânica | Conhecer animais e retorno; sem imitar latidos ou celebrar adoção inexistente | Alta |
+| Campeonato · Tomás, Danilo e Renato | Aterro/orla conforme fundo; conferir no runtime | Samba instrumental contemporâneo com percussão leve e metais discretos | Organização coletiva e comunicação; não simular partida nem transformar problema de agenda em desastre | Alta |
+
+## Primeiro lote experimental: quatro candidatas
+
+Produção futura, sujeita a revisão após a escuta do acervo atual. Produzir uma candidata por direção, não todas as propostas acima de uma vez:
+
+1. **Joice:** motivo de violino e violão, testado no concurso e no retrato; candidato a variante íntima apenas se a mesma peça não atender aos dois.
+2. **Feira:** samba instrumental de pequena formação, comparado à `feira` existente no passeio e retorno.
+3. **Nara:** violão de inspiração espanhola, testado no portfólio e comparado a `galeria`.
+4. **Sérgio:** eletrônica minimalista e sintética, testada no catálogo na mesma galeria para medir contraste com Nara.
+
+Se o acervo atual já resolver algum caso, reutilizar a faixa e substituir essa candidata por outra prioridade. Depois do piloto, decidir um segundo lote entre Helena, Bento e campeonato, conforme diferenças percebidas. Nenhuma das associações é definitiva antes da audição.
+
+## Plano de execução futura
+
+### 1. Levantar o que realmente toca
+
+- [ ] Para cada uma das 15 histórias, registrar rota, etapa, fundo, marcador, faixa resolvida, ganho e duração aproximada de exposição, incluindo aceite, recusa, retorno e continuação quando existirem. Relacionar com a ficha em `docs/roteiros/favores/`.
+- [ ] Executar ao menos um percurso representativo por história e verificar variações de local/horário e as três rotas quando alterarem o resultado; registrar observações e lacunas separadamente. Não inferir transições apenas de contadores de contexto.
+- [ ] Abrir o [catálogo](../../catalogo/audio.html), identificar os arquivos instalados no [manifesto](../../../game/data/audio_local.json) e ouvir os loops completos em cena. Registrar o que funciona, o que é repetitivo e o que falta.
+- [ ] Checar explicitamente `patio_animal` e os fundos de animais contra o resolvedor atual antes de concluir que a faixa toca ou está sem uso. Distinguir `ambience/onibus` e `ambience/metro` de músicas com nomes semelhantes.
+
+### 2. Prototipar e escolher
+
+- [ ] Usar os fluxos e diretórios já descritos em [produção de áudio](../../../tools/audio/README.md), após confirmar disponibilidade, licença, versões e recursos existentes. Criar plano de jobs separado, com IDs novos; não sobrescrever raws nem entregas existentes.
+- [ ] Especificar por candidata prompt instrumental, instrumento líder, estilo, função narrativa, duração-alvo, seed, modelo/revisão, eventuais referências, hash e edição. Evitar nomes de artistas e imitação de gravações específicas.
+- [ ] Gerar as quatro candidatas do piloto; registrar metadados e trechos de comparação. Conferir ausência de vozes, conforto espectral, emenda, pico e loudness; valores existentes de −20 LUFS são ponto de partida, não garantia de equilíbrio percebido.
+- [ ] Ouvir A/B com a faixa atual no mesmo trecho do Ren'Py, incluindo fala e ambiência. Registrar aprovação, rejeição ou revisão e motivo por candidata. Preservar os arquivos anteriores; não aprovar pelo modelo automático.
+
+### 3. Integrar apenas as escolhidas
+
+- [ ] Acrescentar assets aprovados a `game/data/audio_local.json` e usar a direção existente em `game/logic/audio_local.rpy`; marcar momentos apenas onde a história precisa de mudança. Reutilizar `rw_audio_direct` se seu escopo atender ao caso; investigar persistência e restauração antes de ampliá-lo.
+- [ ] Definir precedência explícita entre silêncio, momento da história, atividade e vínculo de fundo. Não usar presença de sprite, redraw, hover ou cada fala como gatilho. Devolver ao tema apropriado ao sair do favor ou retornar ao mapa.
+- [ ] Atualizar `tools/test_audio_music_direction.py` e acrescentar casos proporcionais para entradas, saídas, exceções de silêncio, escolhas e prioridades; executar os testes relevantes em CPU. Não modificar saves ou IDs existentes sem necessidade.
+- [ ] No SDK 8.5.3, testar as histórias com músicas aprovadas: entrada, conclusão, recusa, cancelamento, retorno, save/load, rollback, skip, menu, volume zero, fala e mudanças rápidas; rodar lint. Confirmar continuidade do mesmo arquivo e ausência de caudas presas.
+- [ ] Atualizar a audioteca e o guia após integração, distinguindo candidato de arquivo instalado; arquivar metadados e fontes e conferir hashes. Registrar aprovação humana e pendências sem alegar cobertura completa de percursos não testados.
+
+## Critério de conclusão
+
+O piloto estará pronto quando os quatro casos tiverem comparação registrada em contexto, com arquivos e receitas preservados, decisão artística explícita e testes de integração aprovados para cada faixa efetivamente adotada. O plano completo permanece aberto até revisar as demais histórias; não é necessário gerar quinze temas se uma solução menor funcionar melhor.
