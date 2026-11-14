@@ -56,6 +56,48 @@ Produção futura, sujeita a revisão após a escuta do acervo atual. Produzir u
 
 Se o acervo atual já resolver algum caso, reutilizar a faixa e substituir essa candidata por outra prioridade. Depois do piloto, decidir um segundo lote entre Helena, Bento e campeonato, conforme diferenças percebidas. Nenhuma das associações é definitiva antes da audição.
 
+## Revisão de identidade e contraste
+
+Revisão independente do Astra, sem escuta nem geração. Instrumentos por si só não garantem diferença: cada proposta deve ter frase, pulso e textura próprios. Os desenhos abaixo são briefs para experimentação, não partituras prontas nem atributos biográficos dos personagens. Comparar também com as faixas já instaladas.
+
+| História | Motivo, ritmo e textura propostos | Contraste e teste narrativo |
+| --- | --- | --- |
+| Mostra | Piano em três frases curtas, com resposta aberta de pizzicato; pulso leve | Não usar contagem regressiva. Comparar apresentação e devolutiva com a Prova. |
+| Prova | Mesma célula de Helena em piano com notas retiradas e pausas maiores | Preparação não é tensão constante; prova em silêncio e retorno não é vitória automática. |
+| Concurso | Motivo Joice: célula curta de violino em arco fluido, violão nylon com movimento leve | Sem crescendo de premiação; a versão de relato posterior respeita tanto presença quanto ausência. |
+| Feira | Cavaquinho sincopado e violão em samba de pequena formação | Diferenciar da marcação de baixo e resposta dos metais do Campeonato; não premiar apenas quem leva um objeto. |
+| Jantar | Choro lento de piano e violão, frases que respondem uma à outra | Diferenciar do cavaquinho da Feira; deixar a pausa dos talheres respirar. |
+| Cineclube | Piano espaçado com resposta curta de clarinete, sem citar obra conhecida | Testar foyer, roda, projeção e conversa separadamente: o silêncio depende do momento e da regra do resolvedor. |
+| Varal | Dedilhado com harmônicos e pausas, sem violino como elemento inicial | Distinguir do motivo de Joice; não impor clima de tempestade nem tirar a autoria de Iara. |
+| Campus pelo avesso | Contorno de Joice em fragmentos curtos, piano entre as frases | Testar passeios e escolha de destino; descartar ou manter privado não exige música triste. |
+| Uma foto só minha | Célula de Joice em violino contido, acompanhada de nylon com grande espaço | Testar passeio, café e descarte sem pressupor romance; o jardim tem arco independente. |
+| Portfólio | Violão nylon com arpejo em alternância de registros e inspiração espanhola | Contrastar com a célula sintética do Catálogo; evitar clichês ou origem presumida. |
+| Catálogo | Sintetizador quente com células regulares curtas e pulso eletrônico estável | Contrastar com Nara no mesmo lugar; não acelerar ou inserir bipes por haver pendência; testar bancada. |
+| Academia | Baixo acústico e teclas abertas, pulso constante sem cadência de exercício | Diferenciar da textura livre de Animais; não presumir participação física de Antônio ou do jogador. |
+| Voluntariado | Marimba em frases alternadas com violão e pausas, balanço leve | Diferenciar do Jantar e evitar som institucional excessivamente alegre; um plano adiado não é fracasso. |
+| Animais | Dedilhado acústico espaçado, notas sustentadas e sem pulso obrigatório | Diferenciar da Academia e de Pontes; Pingo participa da cena, Jujuba é apresentada no conteúdo; sem fanfarra de adoção. |
+| Campeonato | Samba contemporâneo instrumental com baixo marcado e respostas breves de metais | Diferenciar da Feira; sem torcida ou fanfarra de estádio, pois a atividade organiza comunicação e agenda. |
+
+Para cada candidato, documentar contorno e repetição do motivo, papel de cada instrumento, andamento inicial apenas como proposta, densidade e energia. Na audição A/B, alternar trechos de duração semelhante, sem títulos visíveis, e verificar se a pessoa distingue Feira de Campeonato, Jantar de Feira, Nara de Sérgio e as versões de Joice entre si. Testar em cenário e diálogo, não aprovar com base na etiqueta de gênero.
+
+## Proposta adicional: tocador como recompensa na Mochila
+
+Requisito: objeto opcional recebido como recompensa depois do início do jogo; permite escolher uma faixa já encontrada e substituir a música automática. O momento e a forma da recompensa ainda precisam de decisão: não prendê-la a um evento tardio ou a uma única escolha recusável sem oferecer outra oportunidade equivalente. A coleção deve começar a registrar faixas antes da aquisição, para não perder as primeiras músicas da partida.
+
+Decisões propostas para validar com o autor: coleção por partida, guardada com save/rollback; uma faixa entra quando seu início real é confirmado no canal de música, inclusive com mixer no zero, e não por mero catálogo ou seleção de contexto; o texto do jogo deve dizer “encontradas”, pois a percepção de escuta não é verificável. Excluir prévias e sons que não sejam trilha, ocultar nomes futuros e usar IDs estáveis. Enquanto o override estiver ativo, a seleção manual usa o mixer musical e crossfade existentes; oferecer claramente “Voltar à trilha da história”. Persistência da escolha, regras de silêncio deliberado e recompensa exata dependem das preferências do autor.
+
+O item não altera energia, amizade ou resultado. Se os silêncios narrativos prevalecerem, suspender a escolha manual no trecho e retomá-la ao sair, sem perder a seleção; distinguir silêncio de prova e projeção das conversas da roda do cineclube, que têm regras próprias. Validar também saída para menu, acesso durante transição, carga de save anterior à aquisição, rollback, skip, canal de voz, mute e fim de partida. Não colocar a faixa no canal de efeitos nem executar chamadas de play ao redesenhar a tela.
+
+O código atual pede dois cuidados específicos: `inventory_screen.rpy` contém cinco tiles de 200 px numa única linha e um sexto não cabe no painel, portanto planejar quebra em linhas ou seção própria com teclado e texto maior; `rw_audio_tick` atualiza a música em mudança de contexto ou ao detectar faixa legada, então limpar o override exige invalidar e recalcular o contexto atual, sem restaurar cegamente uma faixa capturada antes de uma mudança de cena. Conferir também os salvamentos e restaurações musicais de `intermissao_fluxo.rpy` e `agenda_semanal.rpy` antes da integração.
+
+### Etapas futuras do tocador
+
+- [ ] Definir aquisição, duração do override e comportamento nos silêncios; fazer uma revisão separada da experiência e dos conflitos com a direção narrativa.
+- [ ] Levantar locais onde a música efetivamente começa, incluindo menu e caminhos legados; determinar explicitamente quais compõem a coleção e como provar início, sem registrar uma mera intenção ou polling prematuro.
+- [ ] Planejar estado da partida e IDs estáveis em `game/logic/`, acesso e layout em `game/scripts/mechanics/inventory_screen.rpy`, e recompensa narrativa em uma história alcançável; definir ícone e textos acessíveis.
+- [ ] Adicionar testes de aquisição tardia e prévia, desbloqueio idempotente, save/load antigo, rollback, seleção, modo automático, pausa narrativa, mixer, intermissão e ausência de spoilers; exercitar no SDK com teclado e texto maior.
+- [ ] Somente após decisões e testes integrar o objeto e sua documentação; este plano não implementa o tocador.
+
 ## Plano de execução futura
 
 ### 1. Levantar o que realmente toca
