@@ -1,0 +1,20 @@
+{
+  "id": "lia_alternativo_neutral",
+  "status": "aprovada antes de gerar variantes",
+  "sha256_gerado": "f4f16c498a854fbb68f8d7d2bf06476f4fec742869ab689f13b6b17400049282",
+  "criterios": [
+    "fisionomia/tranca/argolas preservadas",
+    "blusa terracota de uma alca, ombro oposto exposto",
+    "calca de linho clara ampla e sandalia marrom",
+    "pose neutra preservada",
+    "composicao sobre cinza confirma ausencia de halo/fundo"
+  ],
+  "alpha_zero": 1111173,
+  "alpha_bbox_24": [
+    303,
+    33,
+    720,
+    1506
+  ],
+  "sessao": "01a1dab4-655e-76c0-bb59-1d0c744b01b8"
+}

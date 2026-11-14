@@ -1,0 +1,94 @@
+{
+  "assets": [
+    {
+      "id": "lia_alternativo_neutral",
+      "path": "game/images/characters/favor_lia/alternativo_neutral.png",
+      "provenance": "ai-edited",
+      "source_commit": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+      "sha256_antes": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587",
+      "sha256_gerado": "f4f16c498a854fbb68f8d7d2bf06476f4fec742869ab689f13b6b17400049282",
+      "sha256_final": "dd899c8f9bf776cef208728e97afc574304e890d97a509b821c0fcbb28e2cab0",
+      "session": "01a1dab4-655e-76c0-bb59-1d0c744b01b8",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-655e-76c0-bb59-1d0c744b01b8\\exec-00528e25-435d-40bd-aa85-3f9bf85da5e7.png",
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 1103512,
+        "alpha_opaco": 432762,
+        "bbox_alpha24": [
+          301,
+          24,
+          723,
+          1514
+        ]
+      },
+      "normalizacao": "tools/arte/posproc.py: RGBA 1024x1536, figura ate1490px, pes22px da base",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T15:41:42.176512+00:00"
+    },
+    {
+      "id": "lia_alternativo_explicando",
+      "path": "game/images/characters/favor_lia/alternativo_explicando.png",
+      "provenance": "ai-edited",
+      "source_commit": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+      "sha256_antes": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0",
+      "sha256_gerado": "09c458e9d7797a03d7ec59f153aa06e8838d9777985fe9dcac5884a501d77974",
+      "sha256_final": "1022e20803061e16550522bb80f2fd03df391862448bd483aa9feef80f9af0e1",
+      "session": "01a1dab6-85a9-7193-b1da-fbcc9adce92c",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85a9-7193-b1da-fbcc9adce92c\\exec-644cf010-38b7-4c7f-bd7d-8a1e6c0f7a83.png",
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 1098862,
+        "alpha_opaco": 445220,
+        "bbox_alpha24": [
+          164,
+          24,
+          860,
+          1514
+        ]
+      },
+      "normalizacao": "tools/arte/posproc.py: RGBA 1024x1536, figura ate1490px, pes22px da base",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T15:41:42.207539+00:00"
+    },
+    {
+      "id": "lia_alternativo_reacao",
+      "path": "game/images/characters/favor_lia/alternativo_reacao.png",
+      "provenance": "ai-edited",
+      "source_commit": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+      "sha256_antes": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2",
+      "sha256_gerado": "22525c01e2cb49fbab42c5cc93186d52090da425706dd834fe43f1636637cebe",
+      "sha256_final": "47330988b7f8be38fb292810d9f8ff6017b5081acf5cb6760c00489f0aa9f123",
+      "session": "01a1dab6-85b4-7e13-bfbf-d0d4e0e5c041",
+      "generated_source": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-85b4-7e13-bfbf-d0d4e0e5c041\\exec-c12581e7-f20b-4ff0-96e2-11d68ca8cd34.png",
+      "qa_visual": "aprovado",
+      "estrutura": {
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alpha_zero": 1128427,
+        "alpha_opaco": 418527,
+        "bbox_alpha24": [
+          312,
+          24,
+          711,
+          1514
+        ]
+      },
+      "normalizacao": "tools/arte/posproc.py: RGBA 1024x1536, figura ate1490px, pes22px da base",
+      "actor": "Codex autenticado com image_gen embutida, sem API de imagens",
+      "timestamp": "2026-11-14T15:41:42.238152+00:00"
+    }
+  ]
+}

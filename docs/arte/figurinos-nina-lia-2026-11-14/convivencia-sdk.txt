@@ -1,0 +1,18 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.convivencia
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   113 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   111 skipped |     0 not run
+[rpytest] Test cases :  2259 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |  2252 skipped |     0 not run
+[rpytest] Test hooks :    15 |    15 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    33 |    33 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 9.205 s
+[rpytest] Status: PASSED

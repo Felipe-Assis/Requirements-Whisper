@@ -1,0 +1,179 @@
+{
+  "resultado": "aprovado",
+  "assets": [
+    {
+      "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "sha256": "82548af2611702b376dfbfbb38195e7a430c0421b5b40894d4f3f70da0f9ecb1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        242,
+        24,
+        781,
+        1514
+      ],
+      "alpha_zero": 1160806,
+      "alpha_opaco": 389457
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "sha256": "96b4ac5a9a04eb19520680d161ee1024f36e2c0acfcbd2330c1b9e233564cadc",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        258,
+        24,
+        766,
+        1514
+      ],
+      "alpha_zero": 1141953,
+      "alpha_opaco": 404188
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "sha256": "67069f0104d64befab186b680e5d7a4db6fc5e9180ff2dca386b5e4da0dfff72",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        257,
+        24,
+        766,
+        1514
+      ],
+      "alpha_zero": 1162446,
+      "alpha_opaco": 389074
+    },
+    {
+      "path": "game/images/characters/favor_nina/explicando.png",
+      "sha256": "e22b2116920b450020cf1162bb5c42e4b201b00caa6b313ceb035812ccede72b",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        191,
+        24,
+        833,
+        1514
+      ],
+      "alpha_zero": 1120967,
+      "alpha_opaco": 428643
+    },
+    {
+      "path": "game/images/characters/favor_nina/neutral.png",
+      "sha256": "83b1f715b582729ddaeb902875779bc4c307ff832e4974ac489314a9a7cb61d2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        260,
+        24,
+        763,
+        1514
+      ],
+      "alpha_zero": 1147143,
+      "alpha_opaco": 403785
+    },
+    {
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "sha256": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        30,
+        17,
+        1223,
+        1251
+      ],
+      "alpha_zero": 479335,
+      "alpha_opaco": 1057107
+    },
+    {
+      "path": "game/images/characters/favor_nina/reacao.png",
+      "sha256": "5f8148e1c7fe8ad43766c86456ab98bb00775433c8ccd4daa3b432bbdef755b0",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        252,
+        24,
+        772,
+        1514
+      ],
+      "alpha_zero": 1147880,
+      "alpha_opaco": 403705
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_explicando.png",
+      "sha256": "1022e20803061e16550522bb80f2fd03df391862448bd483aa9feef80f9af0e1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        164,
+        24,
+        860,
+        1514
+      ],
+      "alpha_zero": 1098862,
+      "alpha_opaco": 445220
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_neutral.png",
+      "sha256": "dd899c8f9bf776cef208728e97afc574304e890d97a509b821c0fcbb28e2cab0",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        301,
+        24,
+        723,
+        1514
+      ],
+      "alpha_zero": 1103512,
+      "alpha_opaco": 432762
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_reacao.png",
+      "sha256": "47330988b7f8be38fb292810d9f8ff6017b5081acf5cb6760c00489f0aa9f123",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bbox_alpha24": [
+        312,
+        24,
+        711,
+        1514
+      ],
+      "alpha_zero": 1128427,
+      "alpha_opaco": 418527
+    }
+  ],
+  "mudancas_exatas": 10,
+  "fontes_rpy_alteradas": 0,
+  "cgs_artefatos_preservados": 52,
+  "evidencia_cgs": "auditoria-cgs.md"
+}

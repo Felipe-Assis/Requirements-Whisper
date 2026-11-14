@@ -1,0 +1,1 @@
+Preserve approved active PNGs, prompts, provenance, hashes, QA and useful report in repository before deleting anything. Coordinator owns the cleanup. Temporary files only in X:\dev-tmp\requirements-whisper\figurinos-nina-lia-20261114\nina. Never delete previous blocked targets, original user photo or unrelated generated-image sessions.

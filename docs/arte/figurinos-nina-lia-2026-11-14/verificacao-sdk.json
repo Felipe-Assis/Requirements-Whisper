@@ -1,0 +1,33 @@
+{
+  "sdk": "8.5.3.26051504",
+  "python": "3.12.7",
+  "lint": "limpo",
+  "testes_python": 32,
+  "modulos_python": [
+    "tools.test_cgs",
+    "tools.test_corpos_favores",
+    "tools.test_avatares_favores",
+    "tools.test_figurinos",
+    "tools.test_figurinos_expressoes",
+    "tools.test_revisao_rayane_italo",
+    "tools.test_harmonizacao"
+  ],
+  "RW_CGS_FINAL": "1",
+  "motor": [
+    {
+      "suite": "convivencia",
+      "casos": 7,
+      "assercoes": 33,
+      "log": "convivencia-sdk.txt"
+    },
+    {
+      "suite": "contatos_completos",
+      "casos": 9,
+      "assercoes": 54,
+      "log": "contatos_completos-sdk.txt"
+    }
+  ],
+  "casos_motor": 16,
+  "assercoes_motor": 87,
+  "limite": "Somente suites selecionadas; casos skipped nao foram executados."
+}

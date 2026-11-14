@@ -1,0 +1,51 @@
+[
+  {
+    "id": "nina_vestido_base",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-77c0-b729-81bb7077f376\\exec-bc714615-d000-472b-820b-2561a9bd439e.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-77c0-b729-81bb7077f376",
+    "bytes": 1365792,
+    "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+  },
+  {
+    "id": "nina_casual_base",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-73b3-a345-4d23e7136e85\\exec-50d3c1bf-f872-4558-be68-56b6d54d33d0.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-73b3-a345-4d23e7136e85",
+    "bytes": 1367983,
+    "sha256": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653"
+  },
+  {
+    "id": "nina_explicando",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef\\exec-a896433a-81f9-4aa7-b3f8-a025852efabb.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef",
+    "bytes": 1485166,
+    "sha256": "c58899cdeef7660a4186e3905cea5a9edcebf634d769a5733419b93ee7df845f"
+  },
+  {
+    "id": "nina_reacao",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7ba2-a047-f83bfc4f4890\\exec-46d11f61-c4a3-4baa-98bb-9ef25ad8d283.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7ba2-a047-f83bfc4f4890",
+    "bytes": 1407545,
+    "sha256": "6c90bda9fe7737dfd3043dd1dd7eea542182fcbc40f69f97c73533583411fd2b"
+  },
+  {
+    "id": "nina_alternativo_explicando",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-bf38-7801-a1ea-1114cd7bac5f\\exec-72ec2d19-0b59-4352-83ea-6171c1b6b938.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-bf38-7801-a1ea-1114cd7bac5f",
+    "bytes": 1435761,
+    "sha256": "23d0d764359cc7fed361da482cd32643b6bb2a684d3a99df2e46e501d7a21a86"
+  },
+  {
+    "id": "nina_alternativo_reacao",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-d29e-7193-a44d-67fb1c97582d\\exec-978c9ab8-21db-42a4-87b0-25f8b3388839.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-d29e-7193-a44d-67fb1c97582d",
+    "bytes": 1421463,
+    "sha256": "0e9e8d4e9185026596021602177fb430e5e9fc452f2ab975130025bfe0685ae0"
+  },
+  {
+    "id": "nina_portrait",
+    "path": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab8-ae64-7860-9dce-37e96493f20a\\exec-422f7a17-3bb0-4b16-a93b-7d41b2c28d53.png",
+    "session_dir": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab8-ae64-7860-9dce-37e96493f20a",
+    "bytes": 1893597,
+    "sha256": "cd950796d540f54c656d203337c2b6926f592115c6ee26ac38c8bc053eb8bd58"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "nina_vestido_base",
+    "qa_visual": "aprovado",
+    "identidade": "rosto, pele retinta, afro preto volumoso e argolas preservados",
+    "figurino": "vestido estampado",
+    "alpha": "RGBA real; mais de 72% pixels alfa zero"
+  },
+  {
+    "id": "nina_casual_base",
+    "qa_visual": "aprovado",
+    "identidade": "rosto, pele retinta, afro preto volumoso e argolas preservados",
+    "figurino": "regata coral, short jeans, rasteira",
+    "alpha": "RGBA real; mais de 72% pixels alfa zero"
+  }
+]

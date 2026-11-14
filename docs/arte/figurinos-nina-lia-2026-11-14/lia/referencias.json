@@ -1,0 +1,27 @@
+[
+  {
+    "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_neutral.png",
+    "sha256": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587",
+    "papel": "alvo original de Lia"
+  },
+  {
+    "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_explicando.png",
+    "sha256": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0",
+    "papel": "alvo original de Lia"
+  },
+  {
+    "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_reacao.png",
+    "sha256": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2",
+    "papel": "alvo original de Lia"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-emily.png",
+    "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e",
+    "papel": "somente estilo"
+  },
+  {
+    "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\arte\\referencias\\estilo-c-rostos.png",
+    "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4",
+    "papel": "somente estilo"
+  }
+]

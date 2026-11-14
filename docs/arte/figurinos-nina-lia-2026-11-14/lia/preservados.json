@@ -1,0 +1,18 @@
+[
+  {
+    "path": "game/images/characters/favor_lia/neutral.png",
+    "sha256": "23c7d45aa35bd7a86f7e4903b6059a7c4daa3693b6c6032c7c56645af075b86f"
+  },
+  {
+    "path": "game/images/characters/favor_lia/explicando.png",
+    "sha256": "73e0e9ca02e6f19662bdc2f88d3db1e6263f0a270abd093ff21ad29c72739175"
+  },
+  {
+    "path": "game/images/characters/favor_lia/reacao.png",
+    "sha256": "c99209a0ed88c4c3dadfe5091bbcce938900ac39a68caf4f25e11003e796e31d"
+  },
+  {
+    "path": "game/images/characters/favor_lia/portrait.png",
+    "sha256": "094c6274bb6569017e15eb93d14a8a248cf3491fcd9e7dbb4f882c535ffe9313"
+  }
+]

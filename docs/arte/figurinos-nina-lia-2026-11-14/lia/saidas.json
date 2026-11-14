@@ -1,0 +1,17 @@
+[
+  {
+    "id": "lia_alternativo_neutral",
+    "kind": "sprite",
+    "dest": "images/characters/favor_lia/alternativo_neutral.png"
+  },
+  {
+    "id": "lia_alternativo_explicando",
+    "kind": "sprite",
+    "dest": "images/characters/favor_lia/alternativo_explicando.png"
+  },
+  {
+    "id": "lia_alternativo_reacao",
+    "kind": "sprite",
+    "dest": "images/characters/favor_lia/alternativo_reacao.png"
+  }
+]

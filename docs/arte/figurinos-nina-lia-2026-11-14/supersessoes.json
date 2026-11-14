@@ -1,0 +1,86 @@
+{
+  "commit_base": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+  "historico_preservado": true,
+  "assets": [
+    {
+      "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "82548af2611702b376dfbfbb38195e7a430c0421b5b40894d4f3f70da0f9ecb1",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "96b4ac5a9a04eb19520680d161ee1024f36e2c0acfcbd2330c1b9e233564cadc",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "67069f0104d64befab186b680e5d7a4db6fc5e9180ff2dca386b5e4da0dfff72",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/explicando.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "e22b2116920b450020cf1162bb5c42e4b201b00caa6b313ceb035812ccede72b",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/neutral.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "83b1f715b582729ddaeb902875779bc4c307ff832e4974ac489314a9a7cb61d2",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/portrait.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_nina/reacao.png",
+      "manifesto_anterior": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "sha256_anterior": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f",
+      "manifesto_atual": "nina/procedencia.json",
+      "sha256_atual": "5f8148e1c7fe8ad43766c86456ab98bb00775433c8ccd4daa3b432bbdef755b0",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_explicando.png",
+      "manifesto_anterior": "docs/arte/corpos-favores-2026-11-13/lote-a/lia-alternativo_explicando.json",
+      "sha256_anterior": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0",
+      "manifesto_atual": "lia/procedencia.json",
+      "sha256_atual": "1022e20803061e16550522bb80f2fd03df391862448bd483aa9feef80f9af0e1",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_neutral.png",
+      "manifesto_anterior": "docs/arte/corpos-favores-2026-11-13/lote-a/lia-alternativo_neutral.json",
+      "sha256_anterior": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587",
+      "manifesto_atual": "lia/procedencia.json",
+      "sha256_atual": "dd899c8f9bf776cef208728e97afc574304e890d97a509b821c0fcbb28e2cab0",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    },
+    {
+      "path": "game/images/characters/favor_lia/alternativo_reacao.png",
+      "manifesto_anterior": "docs/arte/corpos-favores-2026-11-13/lote-a/lia-alternativo_reacao.json",
+      "sha256_anterior": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2",
+      "manifesto_atual": "lia/procedencia.json",
+      "sha256_atual": "47330988b7f8be38fb292810d9f8ff6017b5081acf5cb6760c00489f0aa9f123",
+      "motivo": "Novo figurino pedido pelo usuario; identidade preservada."
+    }
+  ]
+}

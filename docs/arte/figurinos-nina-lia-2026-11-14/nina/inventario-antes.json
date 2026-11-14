@@ -1,0 +1,72 @@
+[
+  {
+    "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+    "sha256_antes": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+    "sha256_antes": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+    "sha256_antes": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/explicando.png",
+    "sha256_antes": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/neutral.png",
+    "sha256_antes": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/portrait.png",
+    "sha256_antes": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  },
+  {
+    "path": "game/images/characters/favor_nina/reacao.png",
+    "sha256_antes": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d"
+  }
+]

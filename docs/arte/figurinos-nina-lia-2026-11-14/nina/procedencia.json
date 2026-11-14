@@ -1,0 +1,184 @@
+{
+  "nina_vestido_base": {
+    "path": "game/images/characters/favor_nina/neutral.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f",
+    "sha256_final": "83b1f715b582729ddaeb902875779bc4c307ff832e4974ac489314a9a7cb61d2",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab4-9d96-77c0-b729-81bb7077f376"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-77c0-b729-81bb7077f376\\exec-bc714615-d000-472b-820b-2561a9bd439e.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_base",
+      "sha256_final_anterior": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b"
+    }
+  },
+  "nina_casual_base": {
+    "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653",
+    "sha256_final": "96b4ac5a9a04eb19520680d161ee1024f36e2c0acfcbd2330c1b9e233564cadc",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab4-9d96-73b3-a345-4d23e7136e85"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab4-9d96-73b3-a345-4d23e7136e85\\exec-50d3c1bf-f872-4558-be68-56b6d54d33d0.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_alternativo_neutral",
+      "sha256_final_anterior": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270"
+    }
+  },
+  "nina_explicando": {
+    "path": "game/images/characters/favor_nina/explicando.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "c58899cdeef7660a4186e3905cea5a9edcebf634d769a5733419b93ee7df845f",
+    "sha256_final": "e22b2116920b450020cf1162bb5c42e4b201b00caa6b313ceb035812ccede72b",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7dd0-91c5-3affdfc6c8ef\\exec-a896433a-81f9-4aa7-b3f8-a025852efabb.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_explicando",
+      "sha256_final_anterior": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0"
+    }
+  },
+  "nina_reacao": {
+    "path": "game/images/characters/favor_nina/reacao.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "6c90bda9fe7737dfd3043dd1dd7eea542182fcbc40f69f97c73533583411fd2b",
+    "sha256_final": "5f8148e1c7fe8ad43766c86456ab98bb00775433c8ccd4daa3b432bbdef755b0",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab6-caeb-7ba2-a047-f83bfc4f4890"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab6-caeb-7ba2-a047-f83bfc4f4890\\exec-46d11f61-c4a3-4baa-98bb-9ef25ad8d283.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_reacao",
+      "sha256_final_anterior": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f"
+    }
+  },
+  "nina_alternativo_explicando": {
+    "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "23d0d764359cc7fed361da482cd32643b6bb2a684d3a99df2e46e501d7a21a86",
+    "sha256_final": "82548af2611702b376dfbfbb38195e7a430c0421b5b40894d4f3f70da0f9ecb1",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab7-bf38-7801-a1ea-1114cd7bac5f"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-bf38-7801-a1ea-1114cd7bac5f\\exec-72ec2d19-0b59-4352-83ea-6171c1b6b938.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_alternativo_explicando",
+      "sha256_final_anterior": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338"
+    }
+  },
+  "nina_alternativo_reacao": {
+    "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+    "provenance": "ai-edited",
+    "kind": "sprite",
+    "sha256_antes": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "0e9e8d4e9185026596021602177fb430e5e9fc452f2ab975130025bfe0685ae0",
+    "sha256_final": "67069f0104d64befab186b680e5d7a4db6fc5e9180ff2dca386b5e4da0dfff72",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab7-d29e-7193-a44d-67fb1c97582d"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab7-d29e-7193-a44d-67fb1c97582d\\exec-978c9ab8-21db-42a4-87b0-25f8b3388839.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_alternativo_reacao",
+      "sha256_final_anterior": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688"
+    }
+  },
+  "nina_portrait": {
+    "path": "game/images/characters/favor_nina/portrait.png",
+    "provenance": "ai-edited",
+    "kind": "portrait",
+    "sha256_antes": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9",
+    "commit_antes": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+    "sha256_gerado": "cd950796d540f54c656d203337c2b6926f592115c6ee26ac38c8bc053eb8bd58",
+    "sha256_final": "7ef8a1e9c6b7a05ce8e48e51bdfb097ef0426fc4233e839646864ae57f15a1b8",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sessions": [
+      "01a1dab8-ae64-7860-9dce-37e96493f20a"
+    ],
+    "source_generated": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1dab8-ae64-7860-9dce-37e96493f20a\\exec-422f7a17-3bb0-4b16-a93b-7d41b2c28d53.png",
+    "gerador": "Codex autenticado, image_gen embutida; sem API de imagem",
+    "qa_visual": "aprovado",
+    "normalizacao": "sprite: bbox alfa >24, altura1490/max largura1000, pes22; portrait: fit RGBA ao tamanho original",
+    "supersede": {
+      "manifesto": "docs/arte/convivencia-2026-11-14/procedencia.json",
+      "id": "favor_nina_portrait",
+      "sha256_final_anterior": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "nina_vestido_base",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\neutral.png",
+        "sha256": "e5f3d2794e4a5f057696902e23e4636d7ab5dff93d0f26e0701629e7728ec90b"
+      },
+      {
+        "ordem": 2,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_casual_base",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_neutral.png",
+        "sha256": "47d7e0032fad38dcae840c5bac397c1328ac8947add509fdd49adaead5cda270"
+      },
+      {
+        "ordem": 2,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_explicando",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\out.png",
+        "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+      },
+      {
+        "ordem": 2,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\explicando.png",
+        "sha256": "755d16ded02f30aae91f40c501beb0d4b73034a032c4d2eb50fbd0d08aad7fc0"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 4,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_reacao",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\out.png",
+        "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+      },
+      {
+        "ordem": 2,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\reacao.png",
+        "sha256": "3eb9f051a60e7bf3e9f55dea07f3c56d0f86509371287a75c079021fac1e186f"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 4,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_alternativo_explicando",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_casual_base\\out.png",
+        "sha256": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653"
+      },
+      {
+        "ordem": 2,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_explicando.png",
+        "sha256": "70a703a39dd8d0ae7b5e5c406ff447cc1b206219aa647481b8c3013691c11338"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 4,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_alternativo_reacao",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_casual_base\\out.png",
+        "sha256": "6d5a4a185c33bc6b51c531f8a29025c8a3720e7339ec5f97154851c438e81653"
+      },
+      {
+        "ordem": 2,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\alternativo_reacao.png",
+        "sha256": "f8dd1a30d7e480db8bee11ddabbd6166fece7281a3cb6ef783bdc17cf1201688"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 4,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  },
+  {
+    "id": "nina_portrait",
+    "refs": [
+      {
+        "ordem": 1,
+        "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\nina\\staging\\nina_vestido_base\\out.png",
+        "sha256": "fea59b4b33b65da70eb2b745f819a6e7ae69aa6946b85d4bd82027d04cdac02f"
+      },
+      {
+        "ordem": 2,
+        "path": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game\\images\\characters\\favor_nina\\portrait.png",
+        "sha256": "acc469e5b6a006cd769b92b98633852b5af1c7ed0fba6ac1db3b5f3fcdeba6b9"
+      },
+      {
+        "ordem": 3,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-emily.png",
+        "sha256": "75f8d9cec0171550a48b3ae6c099bcad907d2e85058513de986206f9e2380e5e"
+      },
+      {
+        "ordem": 4,
+        "path": "C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper/docs/arte/referencias/estilo-c-rostos.png",
+        "sha256": "a6a419e6abcd2666c5f613efda72c253a85a7fb2503fbb08bc47a6cb74914dd4"
+      }
+    ]
+  }
+]

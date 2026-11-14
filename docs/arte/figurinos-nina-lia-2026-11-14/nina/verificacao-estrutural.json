@@ -1,0 +1,149 @@
+[
+  {
+    "id": "nina_vestido_base",
+    "path": "game/images/characters/favor_nina/neutral.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.7361577351888021,
+    "alpha_opaque": 0.25671958923339844,
+    "bbox24": [
+      260,
+      24,
+      763,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_casual_base",
+    "path": "game/images/characters/favor_nina/alternativo_neutral.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.7355066935221354,
+    "alpha_opaque": 0.25697580973307294,
+    "bbox24": [
+      258,
+      24,
+      766,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_explicando",
+    "path": "game/images/characters/favor_nina/explicando.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.7207438151041666,
+    "alpha_opaque": 0.2725238800048828,
+    "bbox24": [
+      191,
+      24,
+      833,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_reacao",
+    "path": "game/images/characters/favor_nina/reacao.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.7372226715087891,
+    "alpha_opaque": 0.2566687266031901,
+    "bbox24": [
+      252,
+      24,
+      772,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_alternativo_explicando",
+    "path": "game/images/characters/favor_nina/alternativo_explicando.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.7455844879150391,
+    "alpha_opaque": 0.24761009216308594,
+    "bbox24": [
+      242,
+      24,
+      781,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_alternativo_reacao",
+    "path": "game/images/characters/favor_nina/alternativo_reacao.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.745941162109375,
+    "alpha_opaque": 0.24736658732096353,
+    "bbox24": [
+      257,
+      24,
+      766,
+      1514
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  },
+  {
+    "id": "nina_portrait",
+    "path": "game/images/characters/favor_nina/portrait.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_lt10": 0.31533033686143735,
+    "alpha_opaque": 0.6722392649740925,
+    "bbox24": [
+      30,
+      17,
+      1223,
+      1251
+    ],
+    "sha_novo": true,
+    "inventario_central_confere": true,
+    "original_git_confere": true,
+    "manifesto_anterior_confere": true
+  }
+]

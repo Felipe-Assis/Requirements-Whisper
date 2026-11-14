@@ -1,0 +1,87 @@
+{
+  "root": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia",
+  "files": [
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\base-sobre-cinza.png",
+      "bytes": 687370,
+      "sha256": "973d67fd5c7c3ca65543191660a8541b494deb03d1e29f9dc13e0312a85cec4f"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_explicando.png",
+      "bytes": 1537420,
+      "sha256": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_neutral.png",
+      "bytes": 1473796,
+      "sha256": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_reacao.png",
+      "bytes": 1429042,
+      "sha256": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_explicando.png",
+      "bytes": 840390,
+      "sha256": "1022e20803061e16550522bb80f2fd03df391862448bd483aa9feef80f9af0e1"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_neutral.png",
+      "bytes": 757305,
+      "sha256": "dd899c8f9bf776cef208728e97afc574304e890d97a509b821c0fcbb28e2cab0"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\revisao\\images\\characters\\favor_lia\\alternativo_reacao.png",
+      "bytes": 717376,
+      "sha256": "47330988b7f8be38fb292810d9f8ff6017b5081acf5cb6760c00489f0aa9f123"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\out.png",
+      "bytes": 1534417,
+      "sha256": "09c458e9d7797a03d7ec59f153aa06e8838d9777985fe9dcac5884a501d77974"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\run1.log",
+      "bytes": 24925,
+      "sha256": "f0965e608069b0c749e1de560a5dc7db14caf746593a6fe0f89e7257cf14f8fc"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_explicando\\ultima.txt",
+      "bytes": 106,
+      "sha256": "900ba3c4b4e40dcdcba027589363584ddb13e76e30646e9acf616ca37c374921"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\out.png",
+      "bytes": 1417822,
+      "sha256": "f4f16c498a854fbb68f8d7d2bf06476f4fec742869ab689f13b6b17400049282"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\run1.log",
+      "bytes": 25601,
+      "sha256": "bc96b6f2d7f3fbad5cb80b9a7a083b8d130fa31e98659c58b9d1652540661b75"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_neutral\\ultima.txt",
+      "bytes": 103,
+      "sha256": "3df5ad4965122f27aa7c93822cffcd029f4fa3ed3a89990ed6929f0cb7ea6433"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\out.png",
+      "bytes": 1368090,
+      "sha256": "22525c01e2cb49fbab42c5cc93186d52090da425706dd834fe43f1636637cebe"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\run1.log",
+      "bytes": 24861,
+      "sha256": "92a9b7a10f33da39320572e9b3d058c715cb17e55b349f3b1dd3e19086ad625d"
+    },
+    {
+      "path": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\staging\\lia_alternativo_reacao\\ultima.txt",
+      "bytes": 102,
+      "sha256": "04f7d14bd9d8c0bf05efe28b158c0f03fc9cce873fb45c6f2c9bc92578102816"
+    }
+  ],
+  "bytes": 11838726,
+  "limpeza": "nao executada; coordenacao fara uma unica tentativa apos preservar evidencias"
+}

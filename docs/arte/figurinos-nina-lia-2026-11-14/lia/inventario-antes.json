@@ -1,0 +1,41 @@
+{
+  "commit": "dbcd59fcca32754dcd7c051822d4cea65e8cdb8d",
+  "assets": [
+    {
+      "attr": "alternativo_neutral",
+      "path": "game/images/characters/favor_lia/alternativo_neutral.png",
+      "sha256_antes": "1d658498dba2141c5875964621c12084d8db646d584837ea27a1ce89fe1b8587",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "source": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_neutral.png",
+      "alpha_zero": 1173527
+    },
+    {
+      "attr": "alternativo_explicando",
+      "path": "game/images/characters/favor_lia/alternativo_explicando.png",
+      "sha256_antes": "81375a50b12388e7e5f813373e358beaa6bd3d047baae13ba4a31fa117e0bfb0",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "source": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_explicando.png",
+      "alpha_zero": 1163977
+    },
+    {
+      "attr": "alternativo_reacao",
+      "path": "game/images/characters/favor_lia/alternativo_reacao.png",
+      "sha256_antes": "5a10910604130e6a8393e318ed5ff7e964e255e774336b1fc36ad3c8ec19b3f2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "source": "X:\\dev-tmp\\requirements-whisper\\figurinos-nina-lia-20261114\\lia\\originais\\alternativo_reacao.png",
+      "alpha_zero": 1196351
+    }
+  ]
+}
