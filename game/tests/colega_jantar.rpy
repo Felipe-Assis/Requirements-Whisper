@@ -120,7 +120,7 @@ testsuite colega_jantar:
             favor_escolher("jantar", "convite", "aceito")
             favor_escolher("jantar", "cardapio", "turnos")
             favor_escolher("jantar", "panela", "emprestada")
-            favor_emprestar("jantar", "jantar_panela_funda", "Colega de República", 8)
+            favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, 8)
         run Jump("rw_pv_chamar")
         advance until "Opa. A sobrevivente."
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")

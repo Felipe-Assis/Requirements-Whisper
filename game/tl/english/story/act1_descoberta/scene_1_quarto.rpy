@@ -93,8 +93,8 @@ translate english scene_1_quarto_7015a17a:
 # game/story/act1_descoberta/scene_1_quarto.rpy:118
 translate english scene_1_quarto_391c4e45:
 
-    # "{i}Projeto: Desenvolvimento do Sistema XYZ – sistema web para acompanhamento clínico de pacientes do Instituto XX.{/i}"
-    "{i}Projeto: Desenvolvimento do Sistema XYZ – sistema web para acompanhamento clínico de pacientes do Instituto XX.{/i}"
+    # "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
+    "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
 
 # game/story/act1_descoberta/scene_1_quarto.rpy:119
 translate english scene_1_quarto_c10a3771:

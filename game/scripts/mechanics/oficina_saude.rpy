@@ -63,7 +63,7 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                     text_size 24
                     id "sa_cadastro_universidade"
                     action Show("universidade_apoio", rota="saude")
-            text (_("Instituto XX / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica"
+            text (__(NOME_INSTITUTO_SAUDE) + _(" / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica"
             hbox:
                 spacing 24
                 frame:

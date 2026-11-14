@@ -1014,9 +1014,9 @@
     },
     "game/data/character_names.rpy": {
       "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
-      "reviewed_sha256": "ca46845565ac7773ce53814b45e0482e36d2785c46f0d179d03e5093804f60eb",
-      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
-      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "reviewed_sha256": "5c86c4ed4946efad2d9aa7b4a4ed15888e87b41d2cc01955ffd6d006dc3642f7",
+      "justification": "Nome Rafa centralizado em NOME_NPC_ROOMMATE; nenhuma definição existente foi renomeada. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+      "review_document": "docs/validacao/nomes-ficcionais.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "d454214596ce89ef0f470a506240964913acaf646b05148c1aaecc7ed30efc69",
@@ -1027,27 +1027,37 @@
           "reviewed_sha256": "0a6d8f2d0f6b68a13f57df01c84dc46b7442f249d7f0023aedabee922d46b091",
           "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "ca46845565ac7773ce53814b45e0482e36d2785c46f0d179d03e5093804f60eb",
+          "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
         }
       ]
     },
     "game/data/characters.rpy": {
       "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
-      "reviewed_sha256": "97b59fb9765c141f8672d1b9f8ae5338fe35aabc2e271f204967eddb5412c8fd",
-      "justification": "Acabamento de Bia e Lorena e expressões positivas próprias, com identidades, atributos e PNGs anteriores preservados.",
-      "review_document": "docs/validacao/revisao-harmonizacao-mapa.md",
+      "reviewed_sha256": "c70b0acf8880f9fd9ee395b2d03edaedc06447c8bc72b9017724edb166752880",
+      "justification": "O nome visível de npc_roommate passa de Colega de República para NOME_NPC_ROOMMATE (Rafa). ID, cor, imagem e atributos permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+      "review_document": "docs/validacao/nomes-ficcionais.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "8a8f272963a47c2a41643ef690fef572dee183ad9259922820d4a858c92da957",
           "justification": "Sprites e expressões dos seis participantes acrescentados sem substituir os anteriores.",
           "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "97b59fb9765c141f8672d1b9f8ae5338fe35aabc2e271f204967eddb5412c8fd",
+          "justification": "Acabamento de Bia e Lorena e expressões positivas próprias, com identidades, atributos e PNGs anteriores preservados.",
+          "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
         }
       ]
     },
     "game/data/routes.rpy": {
       "original_sha256": "3f78a015987420a668c96c8fe53e8384db85bdea0b0d938495bf838eefcd00b9",
-      "reviewed_sha256": "c6737eafea727a4cf20529bc2b7351492ecb260b05aadb6c55d9169c38389e6b",
-      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
-      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "reviewed_sha256": "dddd944a5b55e71d7a9e86d5a4be090abaf03d856cf14db38c4ba22af0eca6fe",
+      "justification": "Instituto ficcional ISR-UG centralizado em NOME_INSTITUTO_SAUDE, usado na empresa Saúde. IDs, estados, equipe e regras da rota permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+      "review_document": "docs/validacao/nomes-ficcionais.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "510690ea238368a1dc45e0fae15d447c9de3a0eb80d948fba44fbe5ce8d7f5ee",
@@ -1057,6 +1067,11 @@
         {
           "reviewed_sha256": "22680a43fed06835d092475604d5a5a7eca5b91fda8b695c29ec8158967df73a",
           "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "c6737eafea727a4cf20529bc2b7351492ecb260b05aadb6c55d9169c38389e6b",
+          "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
         }
       ]

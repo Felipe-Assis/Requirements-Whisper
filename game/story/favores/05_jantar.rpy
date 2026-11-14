@@ -93,7 +93,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
                 npc_roommate "Obrigado. Amanhã cedo eu preciso dela."
             "Assumir a devolução da panela, se houver prazo possível":
                 $ renpy.dynamic("fh_panela")
-                $ fh_panela = favor_emprestar("jantar", "jantar_panela_funda", _("Colega de República"), min(im_semana_atual + 1, 8))
+                $ fh_panela = favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))
                 $ favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")
                 if not fh_panela:
                     npc_roommate "Vamos deixar por aqui. Assim não fica uma entrega que não cabe no seu horário."

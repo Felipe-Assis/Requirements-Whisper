@@ -34,7 +34,7 @@ init python:
                     "id": "sa_doc_acesso", "titulo": _("ByeByeFumo · início do projeto"),
                     "origem": AMIGOS_DATA["developer_requirements"]["name"],
                     "estado": _("Material de acompanhamento"),
-                    "corpo": _("Instituto XX / ByeByeFumo\n\nO trabalho acompanha o sistema de apoio ao tratamento do tabagismo. A equipe clínica participa do levantamento e da validação.\n\nPercurso do projeto\nElicitação, especificação, design e arquitetura, codificação, testes e implantação. Os registros da reunião continuam na aba Registros.\n\nPróximo passo\nOuvir as profissionais antes de definir os detalhes do cadastro. Este documento não representa um cadastro implementado nem uma entrega aprovada."),
+                    "corpo": _("{instituto} / ByeByeFumo\n\nO trabalho acompanha o sistema de apoio ao tratamento do tabagismo. A equipe clínica participa do levantamento e da validação.\n\nPercurso do projeto\nElicitação, especificação, design e arquitetura, codificação, testes e implantação. Os registros da reunião continuam na aba Registros.\n\nPróximo passo\nOuvir as profissionais antes de definir os detalhes do cadastro. Este documento não representa um cadastro implementado nem uma entrega aprovada.").format(instituto=__(NOME_INSTITUTO_SAUDE)),
                 })
             elif rota == "startup":
                 documentos.append({

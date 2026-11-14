@@ -113,7 +113,7 @@ label scene_1_quarto:
         "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade":
             $ chosen_job = "saude"
             "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-            "{i}Projeto: Desenvolvimento do Sistema XYZ – sistema web para acompanhamento clínico de pacientes do Instituto XX.{/i}"
+            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
             "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
             "A possibilidade de aprendizado técnico e impacto social é ainda maior."
         "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":

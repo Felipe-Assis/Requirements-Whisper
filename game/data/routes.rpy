@@ -4,6 +4,8 @@
 # -------------------------------
 # chosen_job vem da escolha da vaga em scene_1_quarto. Vazio = rota saúde
 # (saves antigos e o caminho original).
+define NOME_INSTITUTO_SAUDE = _("Instituto de Saúde Respiratória da Universidade da Guanabara (ISR-UG)")
+
 default chosen_job = ""
 
 # init 1: roda depois de DEVELOPERS (logic/state_flags.rpy) e CONTACTS_ORDER
@@ -11,7 +13,7 @@ default chosen_job = ""
 init 1 python:
     ROUTES = {
         "saude": {
-            "empresa": _("Instituto XX"),
+            "empresa": NOME_INSTITUTO_SAUDE,
             "produto": _("ByeByeFumo"),
             "team": DEVELOPERS,
             "stakeholders": ["doutora_1", "doutora_2"],

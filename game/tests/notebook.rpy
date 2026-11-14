@@ -58,7 +58,7 @@ testsuite notebook:
         $ registrar("saude_reg_ciclo")
         run Show("notebook_registros")
         pause until screen "notebook_registros"
-        assert eval "Instituto XX" in renpy.get_widget("notebook_registros", "notebook_progresso").text[0]
+        assert eval "ISR-UG" in renpy.get_widget("notebook_registros", "notebook_progresso").text[0]
         assert eval "1 de 8 registros" in renpy.get_widget("notebook_registros", "notebook_progresso").text[0]
         assert eval chosen_job == ""
         keysym "K_ESCAPE"

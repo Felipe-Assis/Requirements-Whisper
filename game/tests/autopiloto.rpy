@@ -141,6 +141,7 @@ init 999 python in autopiloto:
         ap.erros = []
         ap.imagens_ausentes = []
         ap.imagens_nao_encontradas = []
+        ap.imagens_preditas_nao_encontradas = []
         ap.audios_ausentes = []
         ap.telas = {}
         ap.planos = {}
@@ -240,6 +241,10 @@ init 999 python in autopiloto:
         # telas são as mesmas. desligar() devolve os valores anteriores.
         prefs = store._preferences
         ap.prefs_antigas = (prefs.text_cps, prefs.transitions, prefs.afm_enable)
+        # Uma preferência de outra partida não pode pular o mapa que o teste pediu.
+        ap.im_pular_antigo = store.persistent.im_pular
+        if ap.mapa != "pular":
+            store.persistent.im_pular = False
         prefs.text_cps = 0
         prefs.transitions = 0
         prefs.afm_enable = False
@@ -252,6 +257,7 @@ init 999 python in autopiloto:
         ap.ativo = False
         prefs = store._preferences
         prefs.text_cps, prefs.transitions, prefs.afm_enable = ap.prefs_antigas
+        store.persistent.im_pular = ap.im_pular_antigo
         config.has_autosave = ap.autosave_antigo
 
     def terminou():
@@ -290,10 +296,39 @@ init 999 python in autopiloto:
 
     def _inf_init_registra(self, tag, *attributes):
         if ap.ativo:
-            ap.imagens_nao_encontradas.append({"imagem": " ".join((tag,) + attributes), "label": _label_atual()})
+            import traceback
+            evento = {"imagem": " ".join((tag,) + attributes), "label": _label_atual(),
+                "pilha": traceback.format_stack(limit=16), "fase": "construcao"}
+            destino = ap.imagens_preditas_nao_encontradas if renpy.predicting() else ap.imagens_nao_encontradas
+            destino.append(evento)
         _inf_init(self, tag, *attributes)
 
     _ImageNotFound.__init__ = _inf_init_registra
+
+    _ImageReference = renpy.display.image.ImageReference
+    _ref_find = _ImageReference.find_target
+    _ref_render = _ImageReference.render
+
+    def _ref_find_registra(self):
+        # A previsão pode guardar um alvo de erro; seu render posterior não cria outra exceção.
+        try:
+            resultado = _ref_find(self)
+        except _ImageNotFound:
+            self._rw_alvo_ausente = self.name
+            raise
+        self._rw_alvo_ausente = self.name if resultado is False else None
+        return resultado
+
+    def _ref_render_registra(self, width, height, st, at):
+        ausente = getattr(self, "_rw_alvo_ausente", None)
+        if ap.ativo and not renpy.predicting() and ausente:
+            nome = " ".join(ausente) if isinstance(ausente, (tuple, list)) else str(ausente)
+            if not any(e["imagem"] == nome and e.get("fase") == "render" for e in ap.imagens_nao_encontradas):
+                ap.imagens_nao_encontradas.append({"imagem": nome, "label": _label_atual(), "fase": "render"})
+        return _ref_render(self, width, height, st, at)
+
+    _ImageReference.find_target = _ref_find_registra
+    _ImageReference.render = _ref_render_registra
 
     def _arquivo_audio(f):
         if not isinstance(f, str):
@@ -607,6 +642,7 @@ init 999 python in autopiloto:
             "erros": ap.erros,
             "imagens_ausentes": ap.imagens_ausentes,
             "imagens_nao_encontradas": ap.imagens_nao_encontradas,
+            "imagens_preditas_nao_encontradas": ap.imagens_preditas_nao_encontradas,
             "audios_ausentes": ap.audios_ausentes,
             "chats": ap.chats,
             "planos_piloto": ap.planos,

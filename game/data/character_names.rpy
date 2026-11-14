@@ -18,6 +18,8 @@ define NOME_DEVELOPER_SECURITY = _("Mateus")     # developer_security
 define NOME_DOUTORA_1 = _("Dra. Michelle")
 define NOME_DOUTORA_2 = _("Dra. Nathalia")
 
+define NOME_NPC_ROOMMATE = _("Rafa")
+
 define COR_DEVELOPER_TEST = "#4CA3FF"
 define COR_DEVELOPER_CODING = "#B8B8B8"
 define COR_DEVELOPER_MANAGEMENT = "#FFA500"

@@ -60,14 +60,14 @@ testsuite varal_serie:
         assert eval len(varal_periodos()) == varal_esperadas and rw_varal_sem_corda_falsa()
         assert eval all(abs(i["foto"][1] - (varal_corda_y(i["foto"][0] + i["foto"][2] / 2.0, "mapa") - 2)) <= 1 for i in varal_exposicao_layout("mapa"))
         assert eval favor_sala_bg(sala, 7) == (("copa_aterro_" + ("noite" if hora == 19 else "dia")) if sala == "copa_mesa" else ("favor_aterro_abrigo_noite" if hora == 19 else "favor_aterro_abrigo_exposicao"))
-        screenshot rw_insp.cap("varal_mapa_" + sala + "_" + str(varal_esperadas) + "_h" + str(hora), maior)
+        screenshot rw_insp.cap("varal_mapa_" + sala + "_" + caso[0] + "_" + str(caso[1]) + "_h" + str(hora), maior)
         if eval varal_esperadas:
             click id "varal_serie_examinar"
             pause until screen "favor_folha"
             assert eval renpy.get_screen("favor_folha").scope["titulo"] == "Janela de Iara · três horários"
             assert eval len(renpy.get_screen("favor_folha").scope["imagem"]) == varal_esperadas
             assert eval (im_minutos, energia_semana) == varal_antes and not favor_estado("varal_chuva")["itens"]
-            screenshot rw_insp.cap("varal_inspecao_" + str(varal_esperadas) + "_h" + str(hora), maior)
+            screenshot rw_insp.cap("varal_inspecao_" + sala + "_" + caso[0] + "_" + str(caso[1]) + "_h" + str(hora), maior)
             click id "favor_voltar"
             pause until screen "im_interior"
         else:

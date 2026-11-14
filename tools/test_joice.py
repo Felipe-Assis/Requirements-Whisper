@@ -143,7 +143,7 @@ class JoiceRouteIntegrationTests(unittest.TestCase):
         contacts = ast.literal_eval(re.search(r"CONTACTS_ORDER = (\[.*?\])", friends, re.S)[1])
         ns = {"store": SimpleNamespace(chosen_job="saude"), "_": lambda s: s,
               "DEVELOPERS": developers, "CONTACTS_ORDER": contacts,
-              "NOME_JOICE": "Joice", "MAPA_LUGARES": {}, "AMIGOS_DATA": {},
+              "NOME_JOICE": "Joice", "NOME_INSTITUTO_SAUDE": "ISR-UG", "MAPA_LUGARES": {}, "AMIGOS_DATA": {},
               "renpy": SimpleNamespace(loadable=lambda _: False)}
         load_init("game/data/routes.rpy", ns)
         before = {}

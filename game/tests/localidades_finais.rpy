@@ -55,16 +55,18 @@ testsuite localidades_finais:
         pause until screen "im_mapa"
         if eval maior:
             click "Ver como mapa"
-        screenshot "X:/dev-tmp/requirements-whisper/localidades-final/mapa_%s_%s.png" % (rota, maior)
+        screenshot rw_insp.cap("localidades_mapa_" + rota, maior)
         click id "im_lugar_cineclube"
         click id "im_entrar_favor_cine_foyer"
+        pause until screen "cenario_endereco"
+        keysym "K_RETURN"
         pause until screen "im_interior"
         assert eval im_local == "favor_cine_foyer"
         assert eval renpy.showing("celina") and renpy.showing("foyer_cartaz")
         assert eval im_minutos < rw_lf_antes
         assert eval not favor_estado("cineclube")["concluido"]
         pause .4
-        screenshot "X:/dev-tmp/requirements-whisper/localidades-final/foyer_%s_%s.png" % (rota, maior)
+        screenshot rw_insp.cap("localidades_foyer_" + rota, maior)
         run FileSave("rw_localidades_foyer", confirm=False)
         pause .2
         $ rw_lf_depois = im_minutos
@@ -72,7 +74,7 @@ testsuite localidades_finais:
         $ renpy.restart_interaction()
         click id "favor_explorar_entrada"
         pause until screen "favor_explorar"
-        screenshot "X:/dev-tmp/requirements-whisper/localidades-final/foyer_objetos_%s_%s.png" % (rota, maior)
+        screenshot rw_insp.cap("localidades_foyer_objetos_" + rota, maior)
         keysym "K_ESCAPE"
         pause until screen "im_interior"
         assert eval im_minutos == rw_lf_depois
@@ -98,7 +100,7 @@ testsuite localidades_finais:
         assert eval rw_audio_resolve("bg " + im_poi_bg(im_local, 3), "saude", "") is not None
         run Show("im_interior", semana=3)
         pause .4
-        screenshot "X:/dev-tmp/requirements-whisper/localidades-final/abrigo_%s_%s.png" % (hora, maior)
+        screenshot rw_insp.cap("localidades_abrigo_" + str(hora), maior)
         run Hide("im_interior")
         $ im_mostrar_local({"poi": "favor_cine_foyer"})
         assert eval renpy.showing("celina") and renpy.showing("foyer_cartaz")

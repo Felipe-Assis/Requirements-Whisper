@@ -19,7 +19,7 @@ define developer_project = Character(NOME_DEVELOPER_PROJECT, color=COR_DEVELOPER
 define developer_security = Character(NOME_DEVELOPER_SECURITY, color=COR_DEVELOPER_SECURITY, image="developer_security")
 
 
-define npc_roommate = Character(_("Colega de República"), color="#8EC07C", image="npc_roommate")
+define npc_roommate = Character(NOME_NPC_ROOMMATE, color="#8EC07C", image="npc_roommate")
 
 define doutora_1 = Character(NOME_DOUTORA_1, color="#B45F06", image="doutora_1")
 define doutora_2 = Character(NOME_DOUTORA_2, color="#4CAF50", image="doutora_2")
