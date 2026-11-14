@@ -250,7 +250,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 63 | `show npc_roommate retorno at right_zoom` |
 | 68 | `show npc_roommate retorno_thinking` |
 | 70 | `show npc_roommate retorno_positive` |
-| 79 | `scene black` |
+| 80 | `scene black` |
 
 </details>
 
@@ -1360,7 +1360,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 246 | `show st_techlead neutral at right_zoom` |
 | 275 | `play music music_home_reflecting fadein 1.5` |
 | 277 | `scene bg quarto_noite` |
-| 289 | `scene black` |
+| 290 | `scene black` |
 
 </details>
 
@@ -1482,7 +1482,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 250 | `show st_techlead neutral at right_zoom` |
 | 260 | `play music music_home_reflecting fadein 1.5` |
 | 261 | `scene bg quarto_noite` |
-| 273 | `scene black` |
+| 274 | `scene black` |
 
 </details>
 
@@ -1622,9 +1622,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 343 | `play music music_home_reflecting fadein 1.5` |
 | 345 | `$ localidades_conteudo_limpar()` |
 | 346 | `scene bg quarto_noite` |
-| 358 | `$ localidades_conteudo_limpar()` |
-| 359 | `scene black` |
-| 367 | `$ localidades_conteudo_limpar()` |
+| 359 | `$ localidades_conteudo_limpar()` |
+| 360 | `scene black` |
+| 368 | `$ localidades_conteudo_limpar()` |
 
 </details>
 

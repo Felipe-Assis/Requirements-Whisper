@@ -14,7 +14,7 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 **Falas estáticas:** 29. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
-**Arte:** `game/images/characters/copa_tomas/a_aberto.png`; `game/images/characters/copa_tomas/a_comparando.png`; `game/images/characters/copa_tomas/a_prancheta.png`; `game/images/characters/copa_tomas/b_banco.png`; `game/images/characters/copa_tomas/b_cartao.png`; `game/images/characters/copa_tomas/b_reserva.png`.
+**Arte:** `game/images/characters/copa_tomas/a_aberto.png`; `game/images/characters/copa_tomas/a_comparando.png`; `game/images/characters/copa_tomas/a_prancheta.png`; `game/images/characters/copa_tomas/b_banco.png`; `game/images/characters/copa_tomas/b_cartao.png`; `game/images/characters/copa_tomas/b_reserva.png`; `game/images/characters/copa_tomas/portrait.png`.
 
 **Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -26,7 +26,7 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 **Falas estáticas:** 43. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
-**Arte:** `game/images/characters/copa_danilo/a_escuta.png`; `game/images/characters/copa_danilo/a_papel.png`; `game/images/characters/copa_danilo/a_pendencia.png`; `game/images/characters/copa_danilo/b_copia.png`; `game/images/characters/copa_danilo/b_diferencas.png`; `game/images/characters/copa_danilo/b_escuta.png`.
+**Arte:** `game/images/characters/copa_danilo/a_escuta.png`; `game/images/characters/copa_danilo/a_papel.png`; `game/images/characters/copa_danilo/a_pendencia.png`; `game/images/characters/copa_danilo/b_copia.png`; `game/images/characters/copa_danilo/b_diferencas.png`; `game/images/characters/copa_danilo/b_escuta.png`; `game/images/characters/copa_danilo/portrait.png`.
 
 **Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -38,7 +38,7 @@ Aparece em “A tabela também joga”. Tem sprite no jogo, mostrado na históri
 
 **Falas estáticas:** 41. **Arquivos com fala:** 2. **Definição:** [game/data/campeonato.rpy](../../game/data/campeonato.rpy).
 
-**Arte:** `game/images/characters/copa_renato/a_anotando.png`; `game/images/characters/copa_renato/a_narrando.png`; `game/images/characters/copa_renato/a_notebook.png`; `game/images/characters/copa_renato/b_celular.png`; `game/images/characters/copa_renato/b_conversa.png`; `game/images/characters/copa_renato/b_seta.png`.
+**Arte:** `game/images/characters/copa_renato/a_anotando.png`; `game/images/characters/copa_renato/a_narrando.png`; `game/images/characters/copa_renato/a_notebook.png`; `game/images/characters/copa_renato/b_celular.png`; `game/images/characters/copa_renato/b_conversa.png`; `game/images/characters/copa_renato/b_seta.png`; `game/images/characters/copa_renato/portrait.png`.
 
 **Onde fala:** [story/favores/16_campeonato.rpy](../../game/story/favores/16_campeonato.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -326,7 +326,7 @@ Recepcionista do ambulatório. Conhece a rotina entre o balcão e a agenda.
 
 **Falas estáticas:** 13. **Arquivos com fala:** 4. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/saude_npc_recepcao/neutral.png`; `game/images/characters/saude_npc_recepcao/positive.png`; `game/images/characters/saude_npc_recepcao/retorno_neutral.png`; `game/images/characters/saude_npc_recepcao/retorno_positive.png`; `game/images/characters/saude_npc_recepcao/retorno_thinking.png`; `game/images/characters/saude_npc_recepcao/thinking.png`.
+**Arte:** `game/images/characters/saude_npc_recepcao/neutral.png`; `game/images/characters/saude_npc_recepcao/portrait.png`; `game/images/characters/saude_npc_recepcao/positive.png`; `game/images/characters/saude_npc_recepcao/retorno_neutral.png`; `game/images/characters/saude_npc_recepcao/retorno_positive.png`; `game/images/characters/saude_npc_recepcao/retorno_thinking.png`; `game/images/characters/saude_npc_recepcao/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/s02.rpy](../../game/story/intermissoes/saude/s02.rpy); [story/intermissoes/saude/s05.rpy](../../game/story/intermissoes/saude/s05.rpy).
 
@@ -338,7 +338,7 @@ Encontrado no ambulatório. Gosta de conversar sobre seu time, também fora das 
 
 **Falas estáticas:** 15. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/saude_npc_ivo/neutral.png`; `game/images/characters/saude_npc_ivo/positive.png`; `game/images/characters/saude_npc_ivo/retorno_neutral.png`; `game/images/characters/saude_npc_ivo/retorno_positive.png`; `game/images/characters/saude_npc_ivo/retorno_thinking.png`; `game/images/characters/saude_npc_ivo/thinking.png`.
+**Arte:** `game/images/characters/saude_npc_ivo/neutral.png`; `game/images/characters/saude_npc_ivo/portrait.png`; `game/images/characters/saude_npc_ivo/positive.png`; `game/images/characters/saude_npc_ivo/retorno_neutral.png`; `game/images/characters/saude_npc_ivo/retorno_positive.png`; `game/images/characters/saude_npc_ivo/retorno_thinking.png`; `game/images/characters/saude_npc_ivo/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
 
@@ -350,7 +350,7 @@ Encontrada no ambulatório. Curiosa, direta e pouco paciente com letras miúdas.
 
 **Falas estáticas:** 18. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/saude_npc_celia/neutral.png`; `game/images/characters/saude_npc_celia/positive.png`; `game/images/characters/saude_npc_celia/retorno_neutral.png`; `game/images/characters/saude_npc_celia/retorno_positive.png`; `game/images/characters/saude_npc_celia/retorno_thinking.png`; `game/images/characters/saude_npc_celia/thinking.png`.
+**Arte:** `game/images/characters/saude_npc_celia/neutral.png`; `game/images/characters/saude_npc_celia/portrait.png`; `game/images/characters/saude_npc_celia/positive.png`; `game/images/characters/saude_npc_celia/retorno_neutral.png`; `game/images/characters/saude_npc_celia/retorno_positive.png`; `game/images/characters/saude_npc_celia/retorno_thinking.png`; `game/images/characters/saude_npc_celia/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/saude/mentoria_encontros.rpy](../../game/story/intermissoes/saude/mentoria_encontros.rpy); [story/intermissoes/saude/retornos_pessoas.rpy](../../game/story/intermissoes/saude/retornos_pessoas.rpy).
 
@@ -362,7 +362,7 @@ Estudante de Letras e participante do Clube das Testers. Lê e escuta no própri
 
 **Falas estáticas:** 20. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/st_npc_joana/neutral.png`; `game/images/characters/st_npc_joana/positive.png`; `game/images/characters/st_npc_joana/retorno_neutral.png`; `game/images/characters/st_npc_joana/retorno_positive.png`; `game/images/characters/st_npc_joana/retorno_thinking.png`; `game/images/characters/st_npc_joana/thinking.png`.
+**Arte:** `game/images/characters/st_npc_joana/neutral.png`; `game/images/characters/st_npc_joana/portrait.png`; `game/images/characters/st_npc_joana/positive.png`; `game/images/characters/st_npc_joana/retorno_neutral.png`; `game/images/characters/st_npc_joana/retorno_positive.png`; `game/images/characters/st_npc_joana/retorno_thinking.png`; `game/images/characters/st_npc_joana/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
 
@@ -374,7 +374,7 @@ Estudante de Educação Física. Pedala, faz entregas e defende a camisa do Club
 
 **Falas estáticas:** 30. **Arquivos com fala:** 5. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/st_npc_rayane/neutral.png`; `game/images/characters/st_npc_rayane/positive.png`; `game/images/characters/st_npc_rayane/retorno_neutral.png`; `game/images/characters/st_npc_rayane/retorno_positive.png`; `game/images/characters/st_npc_rayane/retorno_thinking.png`; `game/images/characters/st_npc_rayane/thinking.png`.
+**Arte:** `game/images/characters/st_npc_rayane/neutral.png`; `game/images/characters/st_npc_rayane/portrait.png`; `game/images/characters/st_npc_rayane/positive.png`; `game/images/characters/st_npc_rayane/retorno_neutral.png`; `game/images/characters/st_npc_rayane/retorno_positive.png`; `game/images/characters/st_npc_rayane/retorno_thinking.png`; `game/images/characters/st_npc_rayane/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/s04.rpy](../../game/story/intermissoes/startup/s04.rpy); [story/intermissoes/startup/s05.rpy](../../game/story/intermissoes/startup/s05.rpy); [story/intermissoes/startup/s06.rpy](../../game/story/intermissoes/startup/s06.rpy).
 
@@ -386,7 +386,7 @@ Calouro de Engenharia, primo de Rayane. Ainda está descobrindo a cidade e o cam
 
 **Falas estáticas:** 17. **Arquivos com fala:** 3. **Definição:** [game/data/characters.rpy](../../game/data/characters.rpy).
 
-**Arte:** `game/images/characters/st_npc_italo/neutral.png`; `game/images/characters/st_npc_italo/positive.png`; `game/images/characters/st_npc_italo/retorno_neutral.png`; `game/images/characters/st_npc_italo/retorno_positive.png`; `game/images/characters/st_npc_italo/retorno_thinking.png`; `game/images/characters/st_npc_italo/thinking.png`.
+**Arte:** `game/images/characters/st_npc_italo/neutral.png`; `game/images/characters/st_npc_italo/portrait.png`; `game/images/characters/st_npc_italo/positive.png`; `game/images/characters/st_npc_italo/retorno_neutral.png`; `game/images/characters/st_npc_italo/retorno_positive.png`; `game/images/characters/st_npc_italo/retorno_thinking.png`; `game/images/characters/st_npc_italo/thinking.png`.
 
 **Onde fala:** [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy); [story/intermissoes/startup/mentoria.rpy](../../game/story/intermissoes/startup/mentoria.rpy); [story/intermissoes/startup/retornos_pessoas.rpy](../../game/story/intermissoes/startup/retornos_pessoas.rpy).
 
@@ -398,7 +398,7 @@ Aparece em “Mostra dos três minutos”, “Prova de consulta”. Tem sprite n
 
 **Falas estáticas:** 48. **Arquivos com fala:** 3. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/helena/neutral.png`; `game/images/characters/helena/positive.png`; `game/images/characters/helena/retorno_neutral.png`; `game/images/characters/helena/retorno_positive.png`; `game/images/characters/helena/retorno_thinking.png`; `game/images/characters/helena/thinking.png`.
+**Arte:** `game/images/characters/helena/neutral.png`; `game/images/characters/helena/portrait.png`; `game/images/characters/helena/positive.png`; `game/images/characters/helena/retorno_neutral.png`; `game/images/characters/helena/retorno_positive.png`; `game/images/characters/helena/retorno_thinking.png`; `game/images/characters/helena/thinking.png`.
 
 **Onde fala:** [story/favores/01_mostra.rpy](../../game/story/favores/01_mostra.rpy); [story/favores/02_prova.rpy](../../game/story/favores/02_prova.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -410,7 +410,7 @@ Aparece em “Uma vitrine, duas histórias”. Tem sprite no jogo, mostrado na h
 
 **Falas estáticas:** 27. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/nara/neutral.png`; `game/images/characters/nara/positive.png`; `game/images/characters/nara/retorno_neutral.png`; `game/images/characters/nara/retorno_positive.png`; `game/images/characters/nara/retorno_thinking.png`; `game/images/characters/nara/thinking.png`.
+**Arte:** `game/images/characters/nara/neutral.png`; `game/images/characters/nara/portrait.png`; `game/images/characters/nara/positive.png`; `game/images/characters/nara/retorno_neutral.png`; `game/images/characters/nara/retorno_positive.png`; `game/images/characters/nara/retorno_thinking.png`; `game/images/characters/nara/thinking.png`.
 
 **Onde fala:** [story/favores/10_portfolio.rpy](../../game/story/favores/10_portfolio.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -422,7 +422,7 @@ Aparece em “O catálogo que ficou grande demais”. Tem sprite no jogo, mostra
 
 **Falas estáticas:** 22. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/sergio/neutral.png`; `game/images/characters/sergio/positive.png`; `game/images/characters/sergio/retorno_neutral.png`; `game/images/characters/sergio/retorno_positive.png`; `game/images/characters/sergio/retorno_thinking.png`; `game/images/characters/sergio/thinking.png`.
+**Arte:** `game/images/characters/sergio/neutral.png`; `game/images/characters/sergio/portrait.png`; `game/images/characters/sergio/positive.png`; `game/images/characters/sergio/retorno_neutral.png`; `game/images/characters/sergio/retorno_positive.png`; `game/images/characters/sergio/retorno_thinking.png`; `game/images/characters/sergio/thinking.png`.
 
 **Onde fala:** [story/favores/11_catalogo.rpy](../../game/story/favores/11_catalogo.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -434,7 +434,7 @@ Aparece em “Tem lugar para mim nessa aula?”. Tem sprite no jogo, mostrado na
 
 **Falas estáticas:** 25. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/malu/neutral.png`; `game/images/characters/malu/positive.png`; `game/images/characters/malu/retorno_neutral.png`; `game/images/characters/malu/retorno_positive.png`; `game/images/characters/malu/retorno_thinking.png`; `game/images/characters/malu/thinking.png`.
+**Arte:** `game/images/characters/malu/neutral.png`; `game/images/characters/malu/portrait.png`; `game/images/characters/malu/positive.png`; `game/images/characters/malu/retorno_neutral.png`; `game/images/characters/malu/retorno_positive.png`; `game/images/characters/malu/retorno_thinking.png`; `game/images/characters/malu/thinking.png`.
 
 **Onde fala:** [story/favores/12_academia.rpy](../../game/story/favores/12_academia.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -446,7 +446,7 @@ Aparece em “Sábado não tem gente infinita”. Tem sprite no jogo, mostrado n
 
 **Falas estáticas:** 30. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/aline/neutral.png`; `game/images/characters/aline/positive.png`; `game/images/characters/aline/retorno_neutral.png`; `game/images/characters/aline/retorno_positive.png`; `game/images/characters/aline/retorno_thinking.png`; `game/images/characters/aline/thinking.png`.
+**Arte:** `game/images/characters/aline/neutral.png`; `game/images/characters/aline/portrait.png`; `game/images/characters/aline/positive.png`; `game/images/characters/aline/retorno_neutral.png`; `game/images/characters/aline/retorno_positive.png`; `game/images/characters/aline/retorno_thinking.png`; `game/images/characters/aline/thinking.png`.
 
 **Onde fala:** [story/favores/13_voluntariado.rpy](../../game/story/favores/13_voluntariado.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -458,7 +458,7 @@ Aparece em “Conhecer antes de levar”. Tem sprite no jogo, mostrado na histó
 
 **Falas estáticas:** 25. **Arquivos com fala:** 2. **Definição:** [game/data/favores_historias.rpy](../../game/data/favores_historias.rpy).
 
-**Arte:** `game/images/characters/bento/neutral.png`; `game/images/characters/bento/positive.png`; `game/images/characters/bento/retorno_neutral.png`; `game/images/characters/bento/retorno_positive.png`; `game/images/characters/bento/retorno_thinking.png`; `game/images/characters/bento/thinking.png`.
+**Arte:** `game/images/characters/bento/neutral.png`; `game/images/characters/bento/portrait.png`; `game/images/characters/bento/positive.png`; `game/images/characters/bento/retorno_neutral.png`; `game/images/characters/bento/retorno_positive.png`; `game/images/characters/bento/retorno_thinking.png`; `game/images/characters/bento/thinking.png`.
 
 **Onde fala:** [story/favores/14_animais.rpy](../../game/story/favores/14_animais.rpy); [story/intermissoes/convivencia.rpy](../../game/story/intermissoes/convivencia.rpy).
 
@@ -636,7 +636,7 @@ Um nome como Paciente ou Visitante pode representar pessoas diferentes em cenas 
 | anonimo:Pessoa no fundo | nome_literal | 1 | 1 |
 | anonimo:Supervisor da noite | nome_literal | 6 | 1 |
 | anonimo:Visitante | nome_literal | 6 | 3 |
-| narracao | narracao | 2205 | 122 |
+| narracao | narracao | 2208 | 123 |
 | pergunta_menu | interface | 196 | 51 |
 
 O protagonista também se manifesta por opções escolhidas e inputs; isso não é contado como um `Character` falante. Falas anônimas em um único literal podem ser narração ou pensamento em segunda pessoa. O parser conserva essa ambiguidade. Um identificador como `nome_colega`, se existir como falante sob um label, entra como dinâmico e não é atribuído automaticamente a Rafa.

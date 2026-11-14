@@ -388,13 +388,14 @@ narracao;narracao;game/script.rpy;start;2;27, 55
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_noite;3;156, 158, 166
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_planejar_proxima;1;127
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;campus_descansar;1;199
-narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;2;192, 195
+narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;2;194, 197
 narracao;narracao;game/scripts/mechanics/cinema_projecao.rpy;cinema_curta;1;123
 narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;im_generico_abertura;3;203, 204, 206
 narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;pista_lembrar;1;191
 narracao;narracao;game/scripts/mechanics/learning_activities.rpy;exercicio_escrita;2;151, 153
 narracao;narracao;game/scripts/mechanics/learning_activities.rpy;exercicio_escrita.redigir;2;170, 172
 narracao;narracao;game/scripts/mechanics/mundo_rotina.rpy;campus_grupo;4;25, 32, 37, 44
+narracao;narracao;game/scripts/mechanics/music_player.rpy;rw_player_reward_offer;3;4, 8, 10
 narracao;narracao;game/scripts/mechanics/objetos_uso.rpy;objeto_devolver_caneta;2;83, 85
 narracao;narracao;game/scripts/mechanics/objetos_uso.rpy;objeto_emprestimo_caneta;3;69, 73, 76
 narracao;narracao;game/scripts/mechanics/oficina_saude.rpy;sa_cadastro_ajuda;1;56
@@ -744,7 +745,7 @@ narracao;narracao;game/story/rota_corporativo/co_17_testes_seguranca.rpy;co_17_t
 narracao;narracao;game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy;co_18_implantacao_avaliacao;24;18, 19, 37, 49, 52, 97, 118, 128, 145, 146, 151, 157, 160, 162, 178, 187, 188, 196, 221, 244, 251, 278, 279, 287
 narracao;narracao;game/story/rota_startup/st_01_chegada.rpy;st_01_chegada;16;11, 12, 14, 25, 26, 43, 54, 67, 87, 102, 116, 145, 151, 161, 162, 170
 narracao;narracao;game/story/rota_startup/st_02_reuniao_ciclo.rpy;st_02_reuniao_ciclo;6;10, 11, 25, 35, 141, 142
-narracao;narracao;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;22;10, 11, 13, 15, 16, 18, 19, 20, 21, 23, 31, 36, 37, 38, 48, 55, 62, 64, 69, 72, 73, 85
+narracao;narracao;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;22;10, 11, 13, 15, 16, 18, 19, 20, 21, 23, 31, 36, 37, 38, 48, 55, 62, 64, 69, 72, 73, 86
 narracao;narracao;game/story/rota_startup/st_04_preparacao.rpy;st_04_preparacao;8;12, 13, 33, 37, 41, 74, 78, 104
 narracao;narracao;game/story/rota_startup/st_05_entrevista.rpy;st_05_entrevista;11;12, 22, 30, 35, 77, 113, 114, 126, 169, 170, 191
 narracao;narracao;game/story/rota_startup/st_06_classificacao.rpy;st_06_classificacao;19;13, 18, 19, 30, 31, 61, 62, 91, 92, 124, 135, 151, 152, 161, 167, 168, 177, 182, 191
@@ -759,9 +760,9 @@ narracao;narracao;game/story/rota_startup/st_13_arquitetura.rpy;st_13_negociacao
 narracao;narracao;game/story/rota_startup/st_14_comemoracao.rpy;st_14_comemoracao;19;13, 14, 15, 34, 41, 43, 49, 58, 63, 76, 86, 93, 100, 112, 121, 133, 139, 140, 150
 narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao;1;15
 narracao;narracao;game/story/rota_startup/st_15_gestao.rpy;st_15_gestao.feedback_plano;12;130, 131, 132, 133, 141, 151, 221, 224, 262, 263, 264, 276
-narracao;narracao;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;24;14, 15, 32, 81, 82, 83, 84, 105, 106, 107, 113, 122, 123, 124, 161, 169, 185, 230, 242, 281, 282, 283, 284, 292
-narracao;narracao;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;24;14, 15, 30, 75, 126, 168, 192, 194, 210, 211, 220, 221, 226, 232, 238, 242, 243, 252, 253, 256, 266, 267, 268, 276
-narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;28;15, 16, 69, 71, 80, 84, 86, 100, 104, 117, 121, 126, 148, 149, 156, 185, 220, 233, 236, 238, 274, 282, 297, 350, 351, 352, 353, 362
+narracao;narracao;game/story/rota_startup/st_16_codificacao.rpy;st_16_codificacao;24;14, 15, 32, 81, 82, 83, 84, 105, 106, 107, 113, 122, 123, 124, 161, 169, 185, 230, 242, 281, 282, 283, 284, 293
+narracao;narracao;game/story/rota_startup/st_17_testes_seguranca.rpy;st_17_testes_seguranca;24;14, 15, 30, 75, 126, 168, 192, 194, 210, 211, 220, 221, 226, 232, 238, 242, 243, 252, 253, 256, 266, 267, 268, 277
+narracao;narracao;game/story/rota_startup/st_18_lancamento.rpy;st_18_lancamento;28;15, 16, 69, 71, 80, 84, 86, 100, 104, 117, 121, 126, 148, 149, 156, 185, 220, 233, 236, 238, 274, 282, 297, 350, 351, 352, 353, 363
 npc_roommate;Character;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;1;62
 npc_roommate;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_cena;14;22, 30, 34, 66, 70, 88, 96, 102, 113, 116, 122, 127, 151, 155
 npc_roommate;Character;game/story/intermissoes/convivencia.rpy;convivencia_rafa_praca;4;298, 301, 303, 304
