@@ -118,7 +118,7 @@ label im_visitar(semana, pid):
 
 
 label im_deslocar(op):
-    # O marcador anda no mapa (~1 s), depois a tela de transição (1-2 s) com
+    # O marcador anda no mapa (~1 s), depois a tela de transição (2,5 s) com
     # som e relógio correndo (mapa-cidade.md §7). Clique, Enter ou Espaço
     # pulam. Com "Transições: desligadas": sem caminhada nem imagem, só um
     # cartão de texto de 1 s.

@@ -13,10 +13,15 @@ label rw_fachadas_skip:
             pass
     return
 
+label rw_fachadas_transicao_direta:
+    call screen im_transicao(rw_ft_info, cartao=rw_ft_cartao)
+    "Trajeto encerrado."
+    return
+
 testsuite fachadas_transporte:
     enabled False
     before testcase:
-        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen)
+        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -32,7 +37,21 @@ testsuite fachadas_transporte:
         $ im_local = "campus_sala"
         $ im_minutos = 240
     after testcase:
-        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen = renpy._rw_ft_prefs
+        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, MAPA_TEMPO_CARTAO = renpy._rw_ft_prefs
+
+    testcase protege_clique_herdado:
+        parameter cartao = [False, True]
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["duracao"] = 30.0
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ rw_ft_cartao = cartao
+        run Jump("rw_fachadas_transicao_direta")
+        pause until screen "im_transicao"
+        click pos (960, 540)
+        assert screen "im_transicao"
+        pause 0.4
+        click pos (960, 540)
+        pause until "Trajeto encerrado."
 
     testcase trajeto_entrada_save_retorno:
         parameter poi = ["favor_republica_cozinha", "cidade_oficina", "bandejao", "cafe", "favor_mercado_atelie", "favor_cine_foyer", "favor_galeria_corredor", "favor_academia_recepcao"]

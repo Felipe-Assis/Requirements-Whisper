@@ -145,6 +145,9 @@ testsuite intermissoes:
         assert eval im_mapa_estado(1)["lugares"]["aterro"]["estado_lugar"] == "fechado"
         assert eval im_mapa_estado(1)["lugares"]["subestacao"]["estado_lugar"] == "fechado"
 
+    testcase duracao_do_trajeto:
+        assert eval all(_im_duracao_transicao(m) == 2.5 for m in (0, 10, 25, 40))
+
     # Tela e sons por trajeto (§4.3).
     testcase transicoes_e_sons:
         $ chosen_job = "saude"
@@ -160,8 +163,8 @@ testsuite intermissoes:
         assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada.png")
         assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", "audio/effects/bus.ogg", 0.6, MAPA_SOM_PORTA)
         assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus.png", "audio/effects/bus.ogg")
-        assert eval [d for lim, d in MAPA_TEMPO_TRANSICAO] == [1.0, 1.5, 1.8, 2.0]
-        assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.0 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 1.8
+        assert eval all(d == 2.5 for lim, d in MAPA_TEMPO_TRANSICAO)
+        assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.5 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 2.5
         assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (GranaGo) → Bandejão da universidade · 30 min"
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
