@@ -38,7 +38,7 @@ label favores_epilogo_oferecer:
 
 init python:
     def favor_portas_visiveis():
-        if not renpy.get_screen("im_interior"):
+        if not renpy.get_screen("im_interior") or sala_modal_por_cima():
             return []
         if any(renpy.get_screen(s) for s in ("choice", "input", "inventory_screen", "notebook_registros", "objeto_uso",
                                               "interior_explorar", "favor_explorar", "quarto_objetos")):
@@ -49,7 +49,7 @@ init python:
         return favor_portas(sala, store.im_semana_atual)
 
     def favor_objetos_botao_visivel():
-        if not renpy.get_screen("im_interior"):
+        if not renpy.get_screen("im_interior") or sala_modal_por_cima():
             return False
         if any(renpy.get_screen(s) for s in ("choice", "input", "inventory_screen", "notebook_registros", "objeto_uso",
                                               "interior_explorar", "favor_explorar")):
