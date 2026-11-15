@@ -83,6 +83,60 @@ testsuite revisao_aprendizagem:
         assert eval rw_sol_review.eventos == ["revisar", "adequado"] and aprendizagem["rw_review_audio"] is False
         assert eval decisao_adequada("rw_review_audio")
 
+    testcase saude_negociacao_orienta_dois_custos_e_preserva_acordo:
+        parameter acordo = ["base_primeiro", "investigar_agora"]
+        parameter maior = [False, True]
+        $ chosen_job = "saude"
+        $ persistent.texto_maior = maior
+        run Jump("scene_14_discussao_arquitetura")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        assert eval renpy.get_screen("choice").scope["questao"] == "saude_negociacao_escopo"
+        click id "choice_resolver"
+        $ rw_review_motivos = [item.kwargs["orientacao"] for item in menu_ajudas(renpy.get_screen("choice").scope["items"])]
+        assert eval len(rw_review_motivos) == 2 and rw_review_motivos[0] != rw_review_motivos[1]
+        assert eval "investigar a integração agora" in rw_review_motivos[1].lower() and "adiar" in rw_review_motivos[1].lower()
+        assert eval "saude_negociacao_escopo" not in aprendizagem and s14_acordo_escopo == ""
+        run Function(renpy.get_widget("choice", "choice_scroll").yadjustment.change, renpy.get_widget("choice", "choice_scroll").yadjustment.range)
+        pause 0.1
+        screenshot rw_insp.cap("review2_saude_negociacao_motivos_" + acordo, maior)
+        run Function(renpy.get_widget("choice", "choice_scroll").yadjustment.change, 0)
+        if eval acordo == "base_primeiro":
+            click id "choice_opcao_2"
+        else:
+            click id "choice_opcao_3"
+        advance until screen "choice"
+        assert eval s14_acordo_escopo == "" and decisao_adequada("saude_negociacao_escopo") and aprendizagem["saude_negociacao_escopo"] is False
+        click "Confirmar o acordo com os dois."
+        advance until "Com o efeito e a prioridade anotados"
+        assert eval s14_acordo_escopo == acordo
+
+    testcase preferencias_funcionam_sem_tela_do_guia_isolado:
+        parameter menu_inicial = [False, True]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ renpy._rw_review_preferencias = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
+        assert eval not renpy.has_screen("tutorial_rever_botao")
+        if eval menu_inicial:
+            run MainMenu(confirm=False)
+            pause until screen "main_menu"
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        assert eval renpy.get_widget("preferences", "pref_rever_guia") is None
+        click id "pref_texto_maior"
+        assert eval persistent.texto_maior != maior
+        click id "pref_texto_maior"
+        click id "pref_sem_transicoes"
+        click id "pref_sem_transicoes"
+        assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
+        screenshot rw_insp.cap("review2_preferencias_sem_guia_" + str(menu_inicial), maior)
+        keysym "K_ESCAPE"
+        if eval menu_inicial:
+            pause until screen "main_menu"
+        else:
+            pause until screen "say"
+
     testcase destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte:
         parameter tipado = [False, True]
         parameter maior = [False, True]

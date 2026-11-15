@@ -1011,6 +1011,8 @@ screen preferences():
                                 action ToggleField(persistent, "vida_movimento")
                             if renpy.has_screen("vn_emote_preferencia"):
                                 use expression "vn_emote_preferencia"
+                            if renpy.has_screen("tutorial_rever_botao"):
+                                use expression "tutorial_rever_botao"
                         text _("Texto maior aumenta falas, nomes, escolhas, histórico e as telas de atividades. Sem transições desliga as transições do Ren'Py; algumas animações das cenas podem continuar. Destacar quem fala escurece um pouco quem está em silêncio. Movimento dos personagens liga a respiração e a câmera; vale a partir do próximo personagem que entrar em cena. Teclado: setas movem o foco, Enter confirma, Esc abre e fecha menus."):
                             size 24
                             color "#cccccc"

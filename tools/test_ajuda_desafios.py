@@ -15,6 +15,24 @@ class OrientacaoTests(unittest.TestCase):
         self.ns = {'store': self.s, '_': lambda s: s, '__': lambda s: s}
         load('game/logic/learning.rpy', self.ns)
 
+    def test_saude_negotiation_explains_distinct_timing_and_costs(self):
+        source = (ROOT / 'game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy').read_text(encoding='utf-8-sig')
+        reasons = re.findall(r'ajuda=True, orientacao=_\("([^"]+)"\)', source)
+        self.assertEqual(2, len(reasons))
+        later, now = (reason.lower() for reason in reasons)
+        self.assertNotEqual(later, now, 'Investigar agora não pode explicar entrega da base primeiro.')
+        self.assertIn('autosave e escalas primeiro', later)
+        self.assertIn('adiar esse novo recurso', later)
+        self.assertIn('investigar a integração agora', now)
+        self.assertRegex(now, r'adiar.*primeira entrega')
+        self.assertRegex(now, r'(renegoci|nova data)')
+        self.assertRegex(now, r'não garante.*viável')
+
+    def test_preferences_reuses_optional_tutorial_screen(self):
+        source = (ROOT / 'game/screens.rpy').read_text(encoding='utf-8-sig')
+        preferences = source[source.index('screen preferences():'):source.index('style pref_label')]
+        self.assertRegex(preferences, r'if renpy.has_screen\("tutorial_rever_botao"\):\s+use (?:expression )?"?tutorial_rever_botao"?')
+
     def test_help_never_records_attempt_or_runs_action_even_repeated(self):
         calls = []
         item = SimpleNamespace(kwargs={'ajuda': True, 'questao': 'pergunta'}, action=lambda: calls.append(1))

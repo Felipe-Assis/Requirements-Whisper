@@ -181,7 +181,7 @@ label scene_14_discussao_arquitetura:
                         $ s14_acordo_escopo = "base_primeiro"
                     "Rever o acordo antes de confirmar.":
                         pass
-            "Investigar a integração agora e renegociar a data da primeira entrega." (ajuda=True, orientacao=_("Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.")):
+            "Investigar a integração agora e renegociar a data da primeira entrega." (ajuda=True, orientacao=_("Investigar a integração agora esclarece o acesso à API, as autorizações e o esforço necessário. O custo é adiar a primeira entrega, preservando autosave e escalas; a nova data será renegociada depois da investigação, que não garante que a integração seja viável.")):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Prefiro esperar alguns dias a receber o sistema sem isso. Enquanto vocês investigam, sigo com as planilhas."
                 show developer_coding thinking at left_zoom
