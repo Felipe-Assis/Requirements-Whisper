@@ -1,0 +1,24 @@
+{
+  "target": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run2",
+  "files": 1229,
+  "bytes": 24478465,
+  "reparse_points": 0,
+  "active_processes": 0,
+  "owner": "task_4f71357d9a30",
+  "volumes": [
+    {
+      "Name": "C",
+      "Free": 74018107392,
+      "Used": 925085024256
+    },
+    {
+      "Name": "X",
+      "Free": 308805992448,
+      "Used": 691380318208
+    }
+  ],
+  "status": "blocked_by_tool_policy",
+  "reason": "exec_command rejected Remove-Item before execution; no alternative attempted",
+  "review_date": "2026-11-15",
+  "coordinator_action": "Remove this exact disposable run2 after reviewing archived evidence; preserve worktree as requested"
+}

@@ -1,0 +1,106 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.celular_feedback::resumo_pausa_avisos_sem_consumir_fila
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + celular_feedback
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=False)
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 74, in global.celular_feedback::resumo_pausa_avisos_sem_consumir_fila(maior=False)
+AssertionError: assert eval hud_avisos_esperam()
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:74)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:74)>
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 4, in script call
+  "Cena de feedback."
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 24, in script
+  call screen im_resumo(1)
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 28, in testsuite global
+    testsuite celular_feedback:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 63, in testsuite celular_feedback
+    testcase resumo_pausa_avisos_sem_consumir_fila:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 74, in testcase resumo_pausa_avisos_sem_consumir_fila(maior=False)
+    assert eval hud_avisos_esperam()
+
+====================
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=False) (0.342 s)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=False) (0.342 s)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=True)
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:74)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:74)>
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 4, in script call
+    "Cena de feedback."
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 24, in script
+    call screen im_resumo(1)
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 28, in testsuite global
+    testsuite celular_feedback:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 63, in testsuite celular_feedback
+    testcase resumo_pausa_avisos_sem_consumir_fila:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run2\sdk\game\tests\celular_feedback.rpy", line 74, in testcase resumo_pausa_avisos_sem_consumir_fila(maior=True)
+    assert eval hud_avisos_esperam()
+
+====================
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=True) (0.339 s)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=True) (0.339 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] FAILED  global               - (6.103 s)
+[rpytest]   FAILED  celular_feedback     - (4.419 s)
+[rpytest]     FAILED  resumo_pausa_avisos_sem_consumir_fila(maior=False) - (0.342 s)
+[rpytest]     FAILED  resumo_pausa_avisos_sem_consumir_fila(maior=True) - (0.339 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3184 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |  3182 skipped |     0 not run
+[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     2 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |
+
+[rpytest] Time: 6.105 s
+[rpytest] Status: FAILED
