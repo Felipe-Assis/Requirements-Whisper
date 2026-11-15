@@ -1,0 +1,1 @@
+{"exit": 1, "remaining_fixture_files": [], "cleanup": "suite TemporaryDirectory cleanups; archive evidence before deleting exact execution root"}

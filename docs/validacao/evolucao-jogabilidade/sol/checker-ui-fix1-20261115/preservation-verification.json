@@ -1,0 +1,11 @@
+{
+  "checker_exit": 2,
+  "status": "REVIEW",
+  "checks": 549,
+  "reviews": 31,
+  "errors": 0,
+  "all_findings_identical_to_95ce414_evidence": true,
+  "all_contract_fields_except_intro_rule_identical": true,
+  "old_47_evidence_hashes_unchanged": true,
+  "learning_fixture_unchanged": true
+}

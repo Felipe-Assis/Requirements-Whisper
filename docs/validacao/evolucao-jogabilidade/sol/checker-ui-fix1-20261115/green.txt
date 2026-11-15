@@ -1,0 +1,6 @@
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-m', 'unittest', 'tools.test_catalog_preservation']
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 2.846s
+
+OK

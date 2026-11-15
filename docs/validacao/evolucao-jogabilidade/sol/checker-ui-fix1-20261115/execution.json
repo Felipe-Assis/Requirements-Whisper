@@ -1,0 +1,6 @@
+{
+  "task": "task_f21283ce5ea4",
+  "base": "95ce414c698a84e38951f4ece535cf2b03968114",
+  "cleanup": "try/finally records test results; preserve small durable evidence before verifying the exact exclusive directory for one cleanup attempt; never touch earlier blocked paths",
+  "sdk": "not run: only static checker and its tests change"
+}
