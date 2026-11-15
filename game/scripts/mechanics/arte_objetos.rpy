@@ -14,13 +14,18 @@ transform objeto_detalhe:
     yanchor 0.5
     ypos 360
 
+# Notebook apoiado na escrivaninha. As cenas continuam usando
+# `show item notebook_aberto as notebook at notebook_na_mesa`; este transform
+# troca o objeto genérico (vista frontal, que flutuava sobre o fundo) pelo
+# recorte com base em perspectiva e sombra de contato, de manhã ou à noite.
+# A ancoragem é a base do laptop sobre o tampo (quarto 1920×1080).
 transform notebook_na_mesa:
-    # A base do laptop apoia no tampo, à direita da cadeira (quarto 1920×1080).
+    contains renpy.displayable("item notebook_mesa")
     xanchor 0.5
     yanchor 1.0
-    xpos 1695
-    ypos 595
-    zoom 0.48
+    xpos 1712
+    ypos 602
+    zoom 0.25
 
 screen memoria_do_dia():
     zorder 8

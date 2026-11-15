@@ -82,6 +82,13 @@ image item notebook_fechado_idle = Transform("images/evolucao/objetos/notebook.p
 image item notebook_fechado_hover = Transform("images/evolucao/objetos/notebook.png", xysize=(128, 128), fit="contain")
 
 
+# Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (18h às 6h,
+# a mesma regra de time_period). Usado só pelo transform notebook_na_mesa.
+image item notebook_mesa = ConditionSwitch(
+    "time_period() == 'noite'", "images/evolucao/jogabilidade/notebook_mesa_noite.png",
+    "True", "images/evolucao/jogabilidade/notebook_mesa_manha.png")
+
+
 # Garrafinha
 image item garrafinha = Transform("images/evolucao/objetos/garrafinha.png", xysize=(440, 440), fit="contain")
 image item garrafinha_small = Transform("images/evolucao/objetos/garrafinha.png", xysize=(220, 220), fit="contain")

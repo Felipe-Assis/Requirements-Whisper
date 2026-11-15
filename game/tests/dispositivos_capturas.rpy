@@ -1,6 +1,16 @@
 # Opt-in. Capturas de portal, currículo, guia e dispositivos (E3/E4) no motor,
 # em texto normal e maior. Saída fora do repositório (RW_INSPECAO_DIR).
 #   $env:RW_INSPECAO_DIR = "X:/dev-tmp/Requirements-Whisper/<pasta>"
+label rw_notebook_mesa_captura:
+    scene black
+    if time_period() == "noite":
+        scene bg quarto_noite
+    else:
+        scene bg quarto_manha
+    show item notebook_aberto as notebook at notebook_na_mesa
+    "Notebook sobre a mesa."
+    return
+
 testsuite dispositivos_capturas:
     enabled False
 
@@ -87,3 +97,39 @@ testsuite dispositivos_capturas:
         click id "tutorial_proximo"
         pause 0.4
         screenshot rw_insp.cap("guia_6_retorno", maior)
+
+    testcase notebook_na_mesa:
+        parameter hora = [8, 20]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ set_time(hora, 0)
+        run Jump("rw_notebook_mesa_captura")
+        pause until "Notebook sobre a mesa."
+        pause 0.4
+        screenshot rw_insp.cap("notebook_mesa_" + str(hora), maior)
+
+    testcase celular:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        $ contato_developer_requirements = True
+        $ disponivel_developer_requirements = True
+        $ contato_doutora_1 = True
+        $ disponivel_doutora_1 = False
+        $ amigo_selecionado = "developer_requirements"
+        run Jump("chat_amigo")
+        advance until screen "chat_with_backend"
+        pause 0.4
+        screenshot rw_insp.cap("celular_vazio", maior)
+        click id "chat_assunto_apresentacao"
+        pause 0.4
+        screenshot rw_insp.cap("celular_conversa", maior)
+        python:
+            for _n in range(6):
+                chat_history.append(("user", "Mensagem de teste número %d para conferir a rolagem do histórico longo." % _n))
+                chat_history.append(("assistant", "Resposta de teste número %d, com texto suficiente para quebrar a linha dentro do balão do aparelho." % _n))
+        $ renpy.restart_interaction()
+        pause 0.4
+        screenshot rw_insp.cap("celular_historico_longo", maior)
+        click id "chat_fechar"
+        advance until "Você fecha o app de conversas."

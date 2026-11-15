@@ -30,13 +30,13 @@ style user_msg_frame:
     background Solid("#24425e")
     padding (14, 10)
     xalign 1.0
-    xmaximum 720
+    xmaximum 600
 
 style assistant_msg_frame:
     background Solid("#2a333d")
     padding (14, 10)
     xalign 0.0
-    xmaximum 720
+    xmaximum 600
 # Assuntos compartilham foco e contraste com os botões do notebook.
 style chat_assunto_button is nb_botao:
     xfill True

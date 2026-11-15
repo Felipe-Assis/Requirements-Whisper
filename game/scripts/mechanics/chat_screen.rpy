@@ -37,139 +37,187 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     add Solid("#000000b0")
 
+    # Aparelho: corpo escuro, barra de estado (hora ficcional, sinal e bateria
+    # ilustrativos; nada disso é mecânica) e o conteúdo da conversa. O status
+    # do contato e o modo da conversa são os dados reais.
+    $ contato_disponivel = chat_roteiro_acessivel(chat_contato_ativo) or remoto
     frame:
-        style "nb_painel"
         align (0.5, 0.5)
-        xsize 960
-        padding (36, 30)
-
+        background Solid("#05080b")
+        padding (18, 14)
+        xsize 880
         vbox:
-            spacing 14
-
-            hbox:
-                xfill True
-                spacing 18
-                add Transform(retrato_atual, xysize=(96, 96), fit="contain") id "chat_retrato" yalign 0.5
-                vbox:
-                    yalign 0.5
-                    spacing 2
-                    text "[char_name]" style "nb_titulo" size 36
-                    text chat_mode_status style "nb_dica" size 20 xmaximum 620
-                    text chat_contexto_resumo() style "nb_dica" size 20 xmaximum 620
-                textbutton _("Fechar"):
-                    style "nb_botao"
-                    xalign 1.0
-                    yalign 0.5
-                    id "chat_fechar"
-                    action Return()
-
-            viewport:
-                style "chat_log_viewport"
-                style_prefix "nb"
-                id "chat_log"
-                ysize (340 if maior else 380)
-                yadjustment chat_adj
-                draggable True
-                mousewheel True
-                scrollbars "vertical"
-                vscrollbar_unscrollable "hide"
-
-                vbox:
-                    spacing 10
-                    xsize 860
-                    if not chat_history:
-                        text _("Escolha um assunto abaixo para começar a conversa.") style "nb_texto" size tam color "#c0c8d0"
-                    # Autor escrito acima de cada balão; lado e cor só reforçam.
-                    for indice, (autor, msg) in enumerate(chat_history):
-                        if autor == "user":
-                            vbox:
-                                xalign 1.0
-                                spacing 2
-                                text _("Você") style "chat_autor_text" xalign 1.0
-                                frame:
-                                    style "user_msg_frame"
-                                    text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
-                        else:
-                            vbox:
-                                xalign 0.0
-                                spacing 2
-                                text "[char_name]" style "chat_autor_text"
-                                frame:
-                                    style "assistant_msg_frame"
-                                    text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
-
-            if is_waiting:
+            spacing 10
+            add Solid("#1c2833") xysize (120, 8) xalign 0.5
+            frame:
+                background Solid("#16212b")
+                padding (22, 6)
+                xsize 844
                 hbox:
-                    spacing 18
-                    text _("[char_name] está digitando...") style "nb_dica" size tam yalign 0.5
-                    textbutton _("Usar resposta local"):
-                        style "nb_botao"
-                        text_size 22
-                        id "chat_usar_local"
-                        action Function(chat_usar_resposta_local)
-            if not remoto:
-                if not chat_roteiro_acessivel(chat_contato_ativo):
-                    text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
-                elif opcoes or assuntos:
-                    text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
-                    viewport:
-                        id "chat_escolhas_rolagem"
-                        style_prefix "nb"
-                        ysize (235 if maior else 205)
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-                        scrollbars "vertical"
-                        vscrollbar_keyboard_focus True
+                    xfill True
+                    text ("%02d:%02d" % (game_hour, game_minute)) size 20 color "#d9e3ea" yalign 0.5 id "chat_hora"
+                    hbox:
+                        xalign 1.0
+                        yalign 0.5
+                        spacing 14
+                        # Sinal: quatro barras. Bateria: contorno e carga. Só ilustração.
+                        hbox:
+                            spacing 3
+                            yalign 1.0
+                            for h in (6, 10, 14, 18):
+                                add Solid("#d9e3ea") xysize (5, h) yalign 1.0
+                        hbox:
+                            spacing 2
+                            yalign 0.5
+                            frame:
+                                background Solid("#d9e3ea")
+                                padding (2, 2)
+                                frame:
+                                    background Solid("#16212b")
+                                    padding (2, 2)
+                                    add Solid("#62cf86") xysize (22, 10)
+                            add Solid("#d9e3ea") xysize (3, 8) yalign 0.5
+
+            frame:
+                style "nb_painel"
+                padding (30, 22)
+                xsize 844
+                vbox:
+                    spacing 12
+
+                    hbox:
+                        xsize 784
+                        spacing 18
+                        add Transform(retrato_atual, xysize=(88, 88), fit="contain") id "chat_retrato" yalign 0.5
                         vbox:
-                            spacing 8
-                            xsize 850
-                            if opcoes:
-                                for opcao in opcoes:
-                                    textbutton __(opcao["texto"]):
-                                        style "chat_assunto_button"
-                                        text_size tam
-                                        id ("chat_escolha_" + opcao["id"])
-                                        action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"])
-                            else:
-                                for assunto in assuntos:
-                                    textbutton __(assunto["titulo"]):
-                                        style "chat_assunto_button"
-                                        text_size tam
-                                        id ("chat_assunto_" + assunto["id"])
-                                        action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"])
-                else:
-                    text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
+                            yalign 0.5
+                            spacing 2
+                            text "[char_name]" style "nb_titulo" size 34
+                            hbox:
+                                spacing 8
+                                # Disponibilidade escrita e em cor; o ponto só reforça.
+                                add Solid(("#62cf86" if contato_disponivel else "#7d8894")) xysize (12, 12) yalign 0.5
+                                text (_("Disponível agora") if contato_disponivel else _("Indisponível agora")) style "nb_dica" size 20 id "chat_status_contato"
+                            text chat_mode_status style "nb_dica" size 20 xmaximum 560
+                            text chat_contexto_resumo() style "nb_dica" size 20 xmaximum 560
+                        textbutton _("Fechar"):
+                            style "nb_botao"
+                            xalign 1.0
+                            yalign 0.5
+                            id "chat_fechar"
+                            action Return()
 
-            if remoto:
-              hbox:
-                xfill True
-                spacing 12
-                # Borda na cor de destaque: mostra onde o texto entra.
-                frame:
-                    background Solid(gui.accent_color)
-                    padding (3, 3)
-                    xsize 720
-                    frame:
-                        background Solid("#1f2730")
-                        padding (14, 10)
+                    viewport:
+                        style "chat_log_viewport"
+                        style_prefix "nb"
+                        id "chat_log"
+                        ysize (300 if maior else 330)
+                        yadjustment chat_adj
+                        draggable True
+                        mousewheel True
+                        scrollbars "vertical"
+                        vscrollbar_unscrollable "hide"
+
+                        vbox:
+                            spacing 10
+                            xsize 760
+                            if not chat_history:
+                                text _("Escolha um assunto abaixo para começar a conversa.") style "nb_texto" size tam color "#c0c8d0"
+                            # Autor escrito acima de cada balão; lado e cor só reforçam.
+                            for indice, (autor, msg) in enumerate(chat_history):
+                                if autor == "user":
+                                    vbox:
+                                        xalign 1.0
+                                        spacing 2
+                                        text _("Você") style "chat_autor_text" xalign 1.0
+                                        frame:
+                                            style "user_msg_frame"
+                                            text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
+                                else:
+                                    vbox:
+                                        xalign 0.0
+                                        spacing 2
+                                        text "[char_name]" style "chat_autor_text"
+                                        frame:
+                                            style "assistant_msg_frame"
+                                            text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
+
+                    if is_waiting:
+                        hbox:
+                            spacing 18
+                            text _("[char_name] está digitando...") style "nb_dica" size tam yalign 0.5
+                            textbutton _("Usar resposta local"):
+                                style "nb_botao"
+                                text_size 22
+                                id "chat_usar_local"
+                                action Function(chat_usar_resposta_local)
+
+                    # Compositor: assuntos e respostas ficam numa área própria,
+                    # visível também quando o histórico está vazio.
+                    add Solid("#99ccff55") ysize 2 xsize 784
+                    if not remoto:
+                        if not chat_roteiro_acessivel(chat_contato_ativo):
+                            text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
+                        elif opcoes or assuntos:
+                            text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
+                            viewport:
+                                id "chat_escolhas_rolagem"
+                                style_prefix "nb"
+                                ysize (200 if maior else 190)
+                                mousewheel True
+                                draggable True
+                                pagekeys True
+                                scrollbars "vertical"
+                                vscrollbar_keyboard_focus True
+                                vbox:
+                                    spacing 8
+                                    xsize 760
+                                    if opcoes:
+                                        for opcao in opcoes:
+                                            textbutton __(opcao["texto"]):
+                                                style "chat_assunto_button"
+                                                text_size tam
+                                                id ("chat_escolha_" + opcao["id"])
+                                                action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"])
+                                    else:
+                                        for assunto in assuntos:
+                                            textbutton __(assunto["titulo"]):
+                                                style "chat_assunto_button"
+                                                text_size tam
+                                                id ("chat_assunto_" + assunto["id"])
+                                                action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"])
+                        else:
+                            text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
+
+                    if remoto:
+                      hbox:
                         xfill True
-                        input:
-                            id "chat_input"
-                            value VariableInputValue("user_input")
-                            length 200
-                            size tam
-                            color "#ffffff"
-                            xmaximum 680
-                textbutton _("Enviar"):
-                    style "chat_send_button"
-                    xalign 1.0
-                    yalign 0.5
-                    sensitive pode_enviar
-                    action Function(send_and_update_chat, user_input)
+                        spacing 12
+                        # Borda na cor de destaque: mostra onde o texto entra.
+                        frame:
+                            background Solid(gui.accent_color)
+                            padding (3, 3)
+                            xsize 620
+                            frame:
+                                background Solid("#1f2730")
+                                padding (14, 10)
+                                xfill True
+                                input:
+                                    id "chat_input"
+                                    value VariableInputValue("user_input")
+                                    length 200
+                                    size tam
+                                    color "#ffffff"
+                                    xmaximum 580
+                        textbutton _("Enviar"):
+                            style "chat_send_button"
+                            xalign 1.0
+                            yalign 0.5
+                            sensitive pode_enviar
+                            action Function(send_and_update_chat, user_input)
 
-            text _("Histórico salvo por contato · Setas escolhem · Enter confirma · Esc volta."):
-                style "nb_dica"
+                    text _("Histórico salvo por contato · Setas escolhem · Enter confirma · Esc volta."):
+                        style "nb_dica"
 
     if remoto:
         key "K_RETURN" action If(pode_enviar, Function(send_and_update_chat, user_input))
