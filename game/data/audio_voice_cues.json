@@ -1072,14 +1072,6 @@
     "curation": "e7-20261114"
   },
   {
-    "character": "doutora_1",
-    "text": "Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa.",
-    "reaction": "risadinha",
-    "reason": "Plantão não combina com surpresa.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:102",
-    "curation": "e7-20261114"
-  },
-  {
     "character": "developer_coding",
     "text": "Valeu, [player_name]. Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma.",
     "reaction": "risadinha",
@@ -1181,14 +1173,6 @@
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
     "source": "game/story/rota_startup/st_14_comemoracao.rpy:25",
-    "curation": "e7-20261114"
-  },
-  {
-    "character": "st_qualidade",
-    "text": "Desculpa, me pegou. Essas pessoas escrevem pra gente às onze da noite, irritadas, e ainda assim explicam direitinho o que aconteceu. Quase ninguém agradece a elas.",
-    "reaction": "risada_contida",
-    "reason": "Desculpa, me pegou, lendo avaliações.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:44",
     "curation": "e7-20261114"
   },
   {
@@ -1469,14 +1453,6 @@
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
     "source": "game/story/joice.rpy:269",
-    "curation": "e7-20261114"
-  },
-  {
-    "character": "joice",
-    "text": "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.",
-    "reaction": "risada_contida",
-    "reason": "Engraçado como a gente...: ri de si mesma.",
-    "source": "game/story/joice.rpy:337",
     "curation": "e7-20261114"
   },
   {

@@ -1,106 +1,628 @@
 {
  "about": "Curadoria editorial E7 (14/11/2026): fala, gesto vocal e motivo. Aplicada por tools/audio/apply_voice_curation.py em game/data/audio_voice_cues.json; o texto e o dono vêm do arquivo atual, não são copiados à mão.",
  "items": [
-  ["game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy", 50, "risadinha", "Brinca que não é chefe para brigar pelo atraso."],
-  ["game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy", 59, "surpresa", "Surpresa boa com o café trazido pelo protagonista."],
-  ["game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy", 53, "suspiro", "Lembra de ter perdido a entrevista inteira; desabafo cansado."],
-  ["game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy", 90, "risadinha", "Cobrança em tom de brincadeira (hein?)."],
-  ["game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy", 50, "concordancia", "Acolhe o cansaço declarado antes de responder."],
-  ["game/story/act2_levantamento/scene_8_cafe_informal.rpy", 17, "risadinha", "Puxa assunto de memes no intervalo."],
-  ["game/story/act2_levantamento/scene_8_cafe_informal.rpy", 51, "risada_contida", "Conta um perrengue próprio (base errada)."],
-  ["game/story/act2_levantamento/scene_8_cafe_informal.rpy", 53, "risadinha", "Fala explicitamente em rir dos perrengues."],
-  ["game/story/act2_levantamento/scene_8_cafe_informal.rpy", 84, "risadinha", "Provocação amistosa sobre o hackathon."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 34, "risadinha", "Recebe o protagonista na mesa com bom humor."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 53, "risada_contida", "Pede desculpa por se intrometer na conversa."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 95, "risada_curta", "Conta vantagem divertida (cafeteria automatizada)."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 104, "risadinha", "Já esperava a pergunta; satisfação brincalhona."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 128, "risada_curta", "Fala de café e risadas na mesa."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 148, "risada_contida", "Anuncia bugs cabeludos em tom de anedota."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 169, "risadinha", "Promessa brincalhona de simular ataque só depois do almoço."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 175, "risada_contida", "Confessa ter tentado hackear o próprio sistema."],
-  ["game/story/act3_especificacao/scene_11_almoco_equipe.rpy", 214, "risadinha", "Brincadeira do pudim para quem conta bug engraçado."],
-  ["game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy", 202, "suspiro", "Admite que revisar é chato antes de defender a revisão."],
-  ["game/story/intermissoes/saude/s02.rpy", 50, "risada_curta", "Brincadeira. Metade é minha."],
-  ["game/story/intermissoes/saude/s02.rpy", 121, "suspiro", "Constrangimento de corrigir dado publicado."],
-  ["game/story/intermissoes/saude/s03.rpy", 85, "suspiro", "Precisa refazer a entrevista do paciente depois da perda."],
-  ["game/story/intermissoes/saude/s04.rpy", 28, "risadinha", "Compara o refeitório de sexta a estação de metrô."],
-  ["game/story/intermissoes/saude/s04.rpy", 31, "suspiro", "Log, café, mais log: rotina cansativa."],
-  ["game/story/intermissoes/saude/s04.rpy", 42, "risadinha", "Piada do bonsai que não discute log."],
-  ["game/story/intermissoes/saude/s04.rpy", 55, "suspiro", "Reconhece que interrompeu a reunião no pior momento."],
-  ["game/story/intermissoes/saude/s04.rpy", 73, "risadinha", "Manda almoçar para não ser culpada da fome."],
-  ["game/story/intermissoes/saude/s04.rpy", 87, "surpresa", "Espanto com a estimativa 8 no planning poker."],
-  ["game/story/intermissoes/saude/s04.rpy", 92, "risadinha", "Resposta irônica sobre a internet do ambulatório."],
-  ["game/story/intermissoes/saude/s04.rpy", 119, "risadinha", "A resposta faltando é a favorita do testador."],
-  ["game/story/intermissoes/saude/s04.rpy", 143, "suspiro", "Explica por que faz tudo duas vezes depois de perder fichas."],
-  ["game/story/intermissoes/saude/s04.rpy", 156, "concordancia", "Aprova a ficha sem nome de paciente."],
-  ["game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy", 199, "suspiro", "Aceita a franqueza sabendo do trabalho manual que resta."],
-  ["game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy", 63, "risada_curta", "Fala em dar boas risadas juntos na festa."],
-  ["game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy", 122, "risada_curta", "Reage a piada de deploy de sexta."],
-  ["game/story/intermissoes/saude/comum.rpy", 149, "risada_contida", "Pede para não rirem da ideia; riso nervoso."],
-  ["game/story/intermissoes/saude/comum.rpy", 222, "risadinha", "Brincadeira. Mais ou menos."],
-  ["game/story/intermissoes/saude/comum.rpy", 626, "risadinha", "Retoma a brincadeira da tela verdinha."],
-  ["game/story/intermissoes/saude/mentoria_encontros.rpy", 155, "risadinha", "Juro que chutaria dois."],
-  ["game/story/intermissoes/saude/mentoria_encontros.rpy", 215, "risadinha", "Conta os cinco encontros em tom divertido."],
-  ["game/story/intermissoes/saude/retornos_pessoas.rpy", 46, "risada_contida", "Ri de já ter passado vergonha procurando."],
-  ["game/story/act5_implementacao/scene_20_deploy_final.rpy", 89, "risadinha", "Promete só falar de IA na pausa."],
-  ["game/story/act5_implementacao/scene_21_avaliacao_final.rpy", 97, "suspiro", "Confessa que ficou chateada com o adiamento."],
-  ["game/story/act5_implementacao/scene_21_avaliacao_final.rpy", 102, "risadinha", "Plantão não combina com surpresa."],
-  ["game/story/intermissoes/saude/s05.rpy", 54, "risadinha", "Consulta que não tinha culpa nenhuma."],
-  ["game/story/intermissoes/saude/s05.rpy", 130, "risadinha", "Ia culpar o relógio do servidor."],
-  ["game/story/intermissoes/saude/s06.rpy", 102, "suspiro", "Trabalho de sala de servidor que ninguém vê."],
-  ["game/story/intermissoes/saude/s07.rpy", 46, "risada_contida", "Ia mexer no robô achando o problema errado."],
-  ["game/story/intermissoes/saude/s07.rpy", 129, "suspiro", "Detesta quando apontam erro como crime."],
-  ["game/story/rota_startup/st_01_chegada.rpy", 71, "risada_contida", "Pede desculpa pela cara de quem lê avaliação ruim."],
-  ["game/story/rota_startup/st_02_reuniao_ciclo.rpy", 15, "risadinha", "Dois minutos, prometo: entrada animada do CEO."],
-  ["game/story/rota_startup/st_05_entrevista.rpy", 23, "suspiro", "Chega correndo da aula de Cálculo."],
-  ["game/story/rota_startup/st_07_social.rpy", 59, "risadinha", "Pequeno, prometo, sobre o PR."],
-  ["game/story/rota_startup/st_09_historias.rpy", 37, "risada_contida", "Ri de si: rapidamente era a palavra favorita."],
-  ["game/story/rota_startup/st_10_almoco.rpy", 75, "risadinha", "Pelo menos é engraçada."],
-  ["game/story/rota_startup/st_11_inspecao.rpy", 183, "risadinha", "Confessa que copiou a ficha de correção de redação."],
-  ["game/story/rota_startup/st_14_comemoracao.rpy", 25, "risadinha", "Pede socorro contra a playlist de pitch."],
-  ["game/story/rota_startup/st_14_comemoracao.rpy", 44, "risada_contida", "Desculpa, me pegou, lendo avaliações."],
-  ["game/story/rota_startup/st_16_codificacao.rpy", 23, "risadinha", "Brinca com a olheira de sprint."],
-  ["game/story/rota_startup/st_16_codificacao.rpy", 197, "surpresa", "Leitor de tela só diz botão."],
-  ["game/story/rota_startup/st_18_lancamento.rpy", 191, "risadinha", "Se a rede cair, melhor: é a nossa demo."],
-  ["game/story/intermissoes/startup/s01.rpy", 117, "risada_contida", "Lista de coisas que dão vergonha."],
-  ["game/story/intermissoes/startup/s01.rpy", 198, "risada_curta", "Conta que deu risada sozinha com a avaliação."],
-  ["game/story/intermissoes/startup/s04.rpy", 30, "risadinha", "Brincadeira. Talvez."],
-  ["game/story/intermissoes/startup/s04.rpy", 61, "risada_curta", "Hoje deixa eu sorrir."],
-  ["game/story/intermissoes/startup/s05.rpy", 61, "suspiro", "Falha na fila de sincronização o tirando do sério."],
-  ["game/story/intermissoes/startup/s06.rpy", 47, "suspiro", "Alívio: o dia mais calmo de PR."],
-  ["game/story/intermissoes/startup/s07.rpy", 26, "suspiro", "Relembra a queda das sete com cobrança dupla."],
-  ["game/story/intermissoes/startup/s07.rpy", 67, "risadinha", "Envia hoje e reza. Brincadeira."],
-  ["game/story/intermissoes/startup/s08.rpy", 72, "risadinha", "Cinco minutos de vergonha: conselho leve."],
-  ["game/story/rota_corporativo/co_05_entrevista.rpy", 29, "risadinha", "Pede desculpa pelo colete de campo."],
-  ["game/story/rota_corporativo/co_05_entrevista.rpy", 67, "suspiro", "Um dia de campo perdido."],
-  ["game/story/rota_corporativo/co_06_avaliacao.rpy", 78, "risada_contida", "Este é meu, confesso."],
-  ["game/story/rota_corporativo/co_06_avaliacao.rpy", 118, "risadinha", "Conta um erro próprio de classificação."],
-  ["game/story/rota_corporativo/co_07_cafe.rpy", 24, "risada_contida", "Culpado. Sexta à noite, 2010."],
-  ["game/story/rota_corporativo/co_07_cafe.rpy", 50, "risadinha", "Anedota do servidor que desmaiava."],
-  ["game/story/rota_corporativo/co_14_comemoracao.rpy", 98, "risadinha", "Promete responder até as perguntas bobas."],
-  ["game/story/rota_corporativo/co_14_comemoracao.rpy", 104, "risadinha", "Ri, mas a pergunta é séria."],
-  ["game/story/rota_corporativo/co_15_gestao.rpy", 87, "risadinha", "É menos chato do que parece."],
-  ["game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy", 127, "suspiro", "Assume o erro do script de carga."],
-  ["game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy", 169, "risada_curta", "Brincadeira, eu também vou."],
-  ["game/story/intermissoes/corporativo/mentoria.rpy", 107, "risadinha", "Lembra que todos riram da hora do Norte."],
-  ["game/story/intermissoes/corporativo/mentoria.rpy", 190, "risadinha", "Não juro que são só três."],
-  ["game/story/intermissoes/corporativo/s04.rpy", 37, "risada_contida", "Catorze meses e uma caixa de CDs."],
-  ["game/story/intermissoes/corporativo/s04.rpy", 154, "risadinha", "Nome de série policial."],
-  ["game/story/intermissoes/corporativo/s05.rpy", 180, "risadinha", "Boas-vindas ao templo. Brincadeira."],
-  ["game/story/intermissoes/corporativo/s06.rpy", 40, "risada_contida", "Porta da frente trancada e a dos fundos aberta."],
-  ["game/story/intermissoes/corporativo/s07.rpy", 82, "risada_contida", "Não quer passar vergonha na frente do Paulo."],
-  ["game/story/intermissoes/corporativo/s07.rpy", 183, "suspiro", "A desculpa de sempre."],
-  ["game/story/intermissoes/corporativo/s07.rpy", 216, "risadinha", "Prometo; você é testemunha."],
-  ["game/story/intermissoes/presenca_elenco.rpy", 68, "suspiro", "Agora chega de slide por hoje."],
-  ["game/story/joice.rpy", 50, "percepcao", "Lembra da caneta emprestada (antes que eu esqueça)."],
-  ["game/story/joice.rpy", 269, "risadinha", "Bolsa que teria vergonha de vender."],
-  ["game/story/joice.rpy", 337, "risada_contida", "Engraçado como a gente...: ri de si mesma."],
-  ["game/story/favores/05_jantar.rpy", 124, "risadinha", "Desta vez não perdeu a conversa."],
-  ["game/story/favores/09_foto_joice.rpy", 31, "risadinha", "A janela fez metade do cenário."],
-  ["game/story/favores/12_academia.rpy", 20, "risada_contida", "Admite que também promete demais."],
-  ["game/story/intermissoes/convivencia.rpy", 39, "risadinha", "Promete não transformar o intervalo em prova de roupa."],
-  ["game/story/intermissoes/convivencia.rpy", 112, "risadinha", "Teoria sobre comédia e vergonha."],
-  ["game/story/intermissoes/convivencia.rpy", 150, "risadinha", "Não é para a aula, juro."],
-  ["game/story/intermissoes/convivencia.rpy", 370, "risadinha", "Prometo uma conversa que não vale nota."]
+  [
+   "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   50,
+   "risadinha",
+   "Brinca que não é chefe para brigar pelo atraso."
+  ],
+  [
+   "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   59,
+   "surpresa",
+   "Surpresa boa com o café trazido pelo protagonista."
+  ],
+  [
+   "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+   53,
+   "suspiro",
+   "Lembra de ter perdido a entrevista inteira; desabafo cansado."
+  ],
+  [
+   "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+   90,
+   "risadinha",
+   "Cobrança em tom de brincadeira (hein?)."
+  ],
+  [
+   "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+   50,
+   "concordancia",
+   "Acolhe o cansaço declarado antes de responder."
+  ],
+  [
+   "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+   17,
+   "risadinha",
+   "Puxa assunto de memes no intervalo."
+  ],
+  [
+   "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+   51,
+   "risada_contida",
+   "Conta um perrengue próprio (base errada)."
+  ],
+  [
+   "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+   53,
+   "risadinha",
+   "Fala explicitamente em rir dos perrengues."
+  ],
+  [
+   "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+   84,
+   "risadinha",
+   "Provocação amistosa sobre o hackathon."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   34,
+   "risadinha",
+   "Recebe o protagonista na mesa com bom humor."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   53,
+   "risada_contida",
+   "Pede desculpa por se intrometer na conversa."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   95,
+   "risada_curta",
+   "Conta vantagem divertida (cafeteria automatizada)."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   104,
+   "risadinha",
+   "Já esperava a pergunta; satisfação brincalhona."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   128,
+   "risada_curta",
+   "Fala de café e risadas na mesa."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   148,
+   "risada_contida",
+   "Anuncia bugs cabeludos em tom de anedota."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   169,
+   "risadinha",
+   "Promessa brincalhona de simular ataque só depois do almoço."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   175,
+   "risada_contida",
+   "Confessa ter tentado hackear o próprio sistema."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   214,
+   "risadinha",
+   "Brincadeira do pudim para quem conta bug engraçado."
+  ],
+  [
+   "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+   202,
+   "suspiro",
+   "Admite que revisar é chato antes de defender a revisão."
+  ],
+  [
+   "game/story/intermissoes/saude/s02.rpy",
+   50,
+   "risada_curta",
+   "Brincadeira. Metade é minha."
+  ],
+  [
+   "game/story/intermissoes/saude/s02.rpy",
+   121,
+   "suspiro",
+   "Constrangimento de corrigir dado publicado."
+  ],
+  [
+   "game/story/intermissoes/saude/s03.rpy",
+   85,
+   "suspiro",
+   "Precisa refazer a entrevista do paciente depois da perda."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   28,
+   "risadinha",
+   "Compara o refeitório de sexta a estação de metrô."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   31,
+   "suspiro",
+   "Log, café, mais log: rotina cansativa."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   42,
+   "risadinha",
+   "Piada do bonsai que não discute log."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   55,
+   "suspiro",
+   "Reconhece que interrompeu a reunião no pior momento."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   73,
+   "risadinha",
+   "Manda almoçar para não ser culpada da fome."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   87,
+   "surpresa",
+   "Espanto com a estimativa 8 no planning poker."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   92,
+   "risadinha",
+   "Resposta irônica sobre a internet do ambulatório."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   119,
+   "risadinha",
+   "A resposta faltando é a favorita do testador."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   143,
+   "suspiro",
+   "Explica por que faz tudo duas vezes depois de perder fichas."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   156,
+   "concordancia",
+   "Aprova a ficha sem nome de paciente."
+  ],
+  [
+   "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+   199,
+   "suspiro",
+   "Aceita a franqueza sabendo do trabalho manual que resta."
+  ],
+  [
+   "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+   63,
+   "risada_curta",
+   "Fala em dar boas risadas juntos na festa."
+  ],
+  [
+   "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+   122,
+   "risada_curta",
+   "Reage a piada de deploy de sexta."
+  ],
+  [
+   "game/story/intermissoes/saude/comum.rpy",
+   149,
+   "risada_contida",
+   "Pede para não rirem da ideia; riso nervoso."
+  ],
+  [
+   "game/story/intermissoes/saude/comum.rpy",
+   222,
+   "risadinha",
+   "Brincadeira. Mais ou menos."
+  ],
+  [
+   "game/story/intermissoes/saude/comum.rpy",
+   626,
+   "risadinha",
+   "Retoma a brincadeira da tela verdinha."
+  ],
+  [
+   "game/story/intermissoes/saude/mentoria_encontros.rpy",
+   155,
+   "risadinha",
+   "Juro que chutaria dois."
+  ],
+  [
+   "game/story/intermissoes/saude/mentoria_encontros.rpy",
+   215,
+   "risadinha",
+   "Conta os cinco encontros em tom divertido."
+  ],
+  [
+   "game/story/intermissoes/saude/retornos_pessoas.rpy",
+   46,
+   "risada_contida",
+   "Ri de já ter passado vergonha procurando."
+  ],
+  [
+   "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+   89,
+   "risadinha",
+   "Promete só falar de IA na pausa."
+  ],
+  [
+   "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   97,
+   "suspiro",
+   "Confessa que ficou chateada com o adiamento."
+  ],
+  [
+   "game/story/intermissoes/saude/s05.rpy",
+   54,
+   "risadinha",
+   "Consulta que não tinha culpa nenhuma."
+  ],
+  [
+   "game/story/intermissoes/saude/s05.rpy",
+   130,
+   "risadinha",
+   "Ia culpar o relógio do servidor."
+  ],
+  [
+   "game/story/intermissoes/saude/s06.rpy",
+   102,
+   "suspiro",
+   "Trabalho de sala de servidor que ninguém vê."
+  ],
+  [
+   "game/story/intermissoes/saude/s07.rpy",
+   46,
+   "risada_contida",
+   "Ia mexer no robô achando o problema errado."
+  ],
+  [
+   "game/story/intermissoes/saude/s07.rpy",
+   129,
+   "suspiro",
+   "Detesta quando apontam erro como crime."
+  ],
+  [
+   "game/story/rota_startup/st_01_chegada.rpy",
+   71,
+   "risada_contida",
+   "Pede desculpa pela cara de quem lê avaliação ruim."
+  ],
+  [
+   "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+   15,
+   "risadinha",
+   "Dois minutos, prometo: entrada animada do CEO."
+  ],
+  [
+   "game/story/rota_startup/st_05_entrevista.rpy",
+   23,
+   "suspiro",
+   "Chega correndo da aula de Cálculo."
+  ],
+  [
+   "game/story/rota_startup/st_07_social.rpy",
+   59,
+   "risadinha",
+   "Pequeno, prometo, sobre o PR."
+  ],
+  [
+   "game/story/rota_startup/st_09_historias.rpy",
+   37,
+   "risada_contida",
+   "Ri de si: rapidamente era a palavra favorita."
+  ],
+  [
+   "game/story/rota_startup/st_10_almoco.rpy",
+   75,
+   "risadinha",
+   "Pelo menos é engraçada."
+  ],
+  [
+   "game/story/rota_startup/st_11_inspecao.rpy",
+   183,
+   "risadinha",
+   "Confessa que copiou a ficha de correção de redação."
+  ],
+  [
+   "game/story/rota_startup/st_14_comemoracao.rpy",
+   25,
+   "risadinha",
+   "Pede socorro contra a playlist de pitch."
+  ],
+  [
+   "game/story/rota_startup/st_16_codificacao.rpy",
+   23,
+   "risadinha",
+   "Brinca com a olheira de sprint."
+  ],
+  [
+   "game/story/rota_startup/st_16_codificacao.rpy",
+   197,
+   "surpresa",
+   "Leitor de tela só diz botão."
+  ],
+  [
+   "game/story/rota_startup/st_18_lancamento.rpy",
+   191,
+   "risadinha",
+   "Se a rede cair, melhor: é a nossa demo."
+  ],
+  [
+   "game/story/intermissoes/startup/s01.rpy",
+   117,
+   "risada_contida",
+   "Lista de coisas que dão vergonha."
+  ],
+  [
+   "game/story/intermissoes/startup/s01.rpy",
+   198,
+   "risada_curta",
+   "Conta que deu risada sozinha com a avaliação."
+  ],
+  [
+   "game/story/intermissoes/startup/s04.rpy",
+   30,
+   "risadinha",
+   "Brincadeira. Talvez."
+  ],
+  [
+   "game/story/intermissoes/startup/s04.rpy",
+   61,
+   "risada_curta",
+   "Hoje deixa eu sorrir."
+  ],
+  [
+   "game/story/intermissoes/startup/s05.rpy",
+   61,
+   "suspiro",
+   "Falha na fila de sincronização o tirando do sério."
+  ],
+  [
+   "game/story/intermissoes/startup/s06.rpy",
+   47,
+   "suspiro",
+   "Alívio: o dia mais calmo de PR."
+  ],
+  [
+   "game/story/intermissoes/startup/s07.rpy",
+   26,
+   "suspiro",
+   "Relembra a queda das sete com cobrança dupla."
+  ],
+  [
+   "game/story/intermissoes/startup/s07.rpy",
+   67,
+   "risadinha",
+   "Envia hoje e reza. Brincadeira."
+  ],
+  [
+   "game/story/intermissoes/startup/s08.rpy",
+   72,
+   "risadinha",
+   "Cinco minutos de vergonha: conselho leve."
+  ],
+  [
+   "game/story/rota_corporativo/co_05_entrevista.rpy",
+   29,
+   "risadinha",
+   "Pede desculpa pelo colete de campo."
+  ],
+  [
+   "game/story/rota_corporativo/co_05_entrevista.rpy",
+   67,
+   "suspiro",
+   "Um dia de campo perdido."
+  ],
+  [
+   "game/story/rota_corporativo/co_06_avaliacao.rpy",
+   78,
+   "risada_contida",
+   "Este é meu, confesso."
+  ],
+  [
+   "game/story/rota_corporativo/co_06_avaliacao.rpy",
+   118,
+   "risadinha",
+   "Conta um erro próprio de classificação."
+  ],
+  [
+   "game/story/rota_corporativo/co_07_cafe.rpy",
+   24,
+   "risada_contida",
+   "Culpado. Sexta à noite, 2010."
+  ],
+  [
+   "game/story/rota_corporativo/co_07_cafe.rpy",
+   50,
+   "risadinha",
+   "Anedota do servidor que desmaiava."
+  ],
+  [
+   "game/story/rota_corporativo/co_14_comemoracao.rpy",
+   98,
+   "risadinha",
+   "Promete responder até as perguntas bobas."
+  ],
+  [
+   "game/story/rota_corporativo/co_14_comemoracao.rpy",
+   104,
+   "risadinha",
+   "Ri, mas a pergunta é séria."
+  ],
+  [
+   "game/story/rota_corporativo/co_15_gestao.rpy",
+   87,
+   "risadinha",
+   "É menos chato do que parece."
+  ],
+  [
+   "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+   127,
+   "suspiro",
+   "Assume o erro do script de carga."
+  ],
+  [
+   "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+   169,
+   "risada_curta",
+   "Brincadeira, eu também vou."
+  ],
+  [
+   "game/story/intermissoes/corporativo/mentoria.rpy",
+   107,
+   "risadinha",
+   "Lembra que todos riram da hora do Norte."
+  ],
+  [
+   "game/story/intermissoes/corporativo/mentoria.rpy",
+   190,
+   "risadinha",
+   "Não juro que são só três."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s04.rpy",
+   37,
+   "risada_contida",
+   "Catorze meses e uma caixa de CDs."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s04.rpy",
+   154,
+   "risadinha",
+   "Nome de série policial."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s05.rpy",
+   180,
+   "risadinha",
+   "Boas-vindas ao templo. Brincadeira."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s06.rpy",
+   40,
+   "risada_contida",
+   "Porta da frente trancada e a dos fundos aberta."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s07.rpy",
+   82,
+   "risada_contida",
+   "Não quer passar vergonha na frente do Paulo."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s07.rpy",
+   183,
+   "suspiro",
+   "A desculpa de sempre."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s07.rpy",
+   216,
+   "risadinha",
+   "Prometo; você é testemunha."
+  ],
+  [
+   "game/story/intermissoes/presenca_elenco.rpy",
+   68,
+   "suspiro",
+   "Agora chega de slide por hoje."
+  ],
+  [
+   "game/story/joice.rpy",
+   50,
+   "percepcao",
+   "Lembra da caneta emprestada (antes que eu esqueça)."
+  ],
+  [
+   "game/story/joice.rpy",
+   269,
+   "risadinha",
+   "Bolsa que teria vergonha de vender."
+  ],
+  [
+   "game/story/favores/05_jantar.rpy",
+   124,
+   "risadinha",
+   "Desta vez não perdeu a conversa."
+  ],
+  [
+   "game/story/favores/09_foto_joice.rpy",
+   31,
+   "risadinha",
+   "A janela fez metade do cenário."
+  ],
+  [
+   "game/story/favores/12_academia.rpy",
+   20,
+   "risada_contida",
+   "Admite que também promete demais."
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   39,
+   "risadinha",
+   "Promete não transformar o intervalo em prova de roupa."
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   112,
+   "risadinha",
+   "Teoria sobre comédia e vergonha."
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   150,
+   "risadinha",
+   "Não é para a aula, juro."
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   370,
+   "risadinha",
+   "Prometo uma conversa que não vale nota."
+  ]
+ ],
+ "removidos_revisao_20261114": [
+  [
+   "game/story/rota_startup/st_14_comemoracao.rpy",
+   44,
+   "st_qualidade",
+   "risada_contida",
+   "silêncio",
+   "Lorena acabou de tirar os óculos e passar a mão nos olhos: está comovida, não flagrada. Um suspiro sem escuta poderia soar irritado; a narração já carrega a emoção."
+  ],
+  [
+   "game/story/joice.rpy",
+   337,
+   "joice",
+   "risada_contida",
+   "silêncio",
+   "Confissão vulnerável em pose thinking; 'engraçado' quer dizer 'curioso'. Fica só o emote de constrangimento."
+  ],
+  [
+   "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   102,
+   "doutora_1",
+   "risadinha",
+   "silêncio",
+   "Avaliação final, ramo DevOps: pedido de aviso antecipado é queixa justa; riso suavizaria a cobrança."
+  ]
+ ],
+ "mantidos_apos_revisao_20261114": [
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   53,
+   "developer_quality",
+   "risada_contida",
+   "Pose positive num almoço descontraído; 'desculpa me intrometer' é fórmula leve antes de oferecer ajuda. Fica marcado para a escuta humana."
+  ]
  ]
 }

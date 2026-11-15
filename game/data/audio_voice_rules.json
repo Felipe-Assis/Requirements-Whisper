@@ -67,7 +67,7 @@
     },
     {
       "id": "surpresa_abertura",
-      "pattern": "^(?:Nossa|Eita|Opa|Caramba|Uau|Puxa|Sério\\?|Não acredito)\\b",
+      "pattern": "^(?:(?:Nossa|Eita|Opa|Caramba|Uau|Puxa|Não acredito)\\b|Sério\\?)",
       "reactions": [
         "surpresa"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "id": "suspiro_abertura",
-      "pattern": "^(?:Ufa|Ai,|Ai ai|Puts|Xi[,.]|Vixe|Afe)\\b",
+      "pattern": "^(?:(?:Ufa|Ai ai|Puts|Vixe|Afe)\\b|Ai,|Xi[,.])",
       "reactions": [
         "suspiro"
       ],

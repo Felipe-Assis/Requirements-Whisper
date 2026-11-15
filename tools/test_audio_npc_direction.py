@@ -127,6 +127,11 @@ class VoiceRulesTests(unittest.TestCase):
         self.assertIsNone(voice_density.inferred_for("Você entendeu?", rules, rotation, "x")[0])
         self.assertIsNone(voice_density.inferred_for("Que dia!", rules, rotation, "x")[0])
         self.assertIsNone(voice_density.inferred_for("(mensagem) Exato! (risos)", rules, rotation, "x")[0])
+        # Aberturas terminadas em pontuação também casam (revisão M1).
+        self.assertEqual(voice_density.inferred_for("Sério? Essa parte dura quinze segundos!", rules, rotation, "x")[0], "surpresa")
+        self.assertEqual(voice_density.inferred_for("Ai, esqueci o crachá.", rules, rotation, "x")[0], "suspiro")
+        self.assertEqual(voice_density.inferred_for("Xi, caiu de novo.", rules, rotation, "x")[0], "suspiro")
+        self.assertIsNone(voice_density.inferred_for("Aiko chegou.", rules, rotation, "x")[0])
 
     def test_saude_s1_s4_density_stays_in_the_rehearsal_band(self):
         import sys
@@ -142,6 +147,8 @@ class VoiceRulesTests(unittest.TestCase):
 
     def test_variants_are_real_bank_takes_and_start_with_the_preferred(self):
         manifest = load("game/data/audio_local.json")
+        # Segundos takes sem escuta: instalados para A/B, desligados no jogo.
+        self.assertIs(manifest["voice_variants_ativas"], False)
         bank = {(c["character"], c["reaction"]): c for c in load("docs/design/audio-vozes-banco.json")["cells"]}
         files = {f["path"]: f for f in manifest["files"]}
         self.assertTrue(manifest["voice_variants"])
