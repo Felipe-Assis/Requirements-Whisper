@@ -1,0 +1,30 @@
+﻿{
+    "owner":  "task_bf798c1044af",
+    "review_date":  "2026-11-15",
+    "target":  "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1",
+    "status":  "blocked_by_tool_policy",
+    "files":  1372,
+    "bytes":  227052964,
+    "reparse_points":  0,
+    "active_task_python_processes":  0,
+    "absence_confirmed":  false,
+    "reason":  "exec_command rejected the cleanup command before execution: blocked by policy; no alternate deletion was attempted",
+    "coordinator_action":  "Remove this exact disposable snapshot after reviewing the archived evidence; do not remove shared roots",
+    "docker":  "Not used; no resources created",
+    "preserved_worktree":  "C:/Users/Felipe/orca/workspaces/Requirements-Whisper/celular-feedback-fix",
+    "preserved_branch":  "Felipe-Assis/celular-feedback-fix",
+    "worktree_owner":  "Coordinator",
+    "worktree_reason":  "Worker was instructed not to merge main; preserve commit for integration, then remove the Orca worktree and merged branch",
+    "volumes":  [
+                    {
+                        "Name":  "C",
+                        "Free":  74033061888,
+                        "Used":  925070069760
+                    },
+                    {
+                        "Name":  "X",
+                        "Free":  308873678848,
+                        "Used":  691312631808
+                    }
+                ]
+}

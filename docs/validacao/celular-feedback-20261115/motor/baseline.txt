@@ -1,0 +1,107 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.celular_feedback
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + celular_feedback
+[rpytest] [exc]     - dois_ganhos_preservam_totais_distintos
+[rpytest] [exc]     - dois_ganhos_preservam_totais_distintos (1.556 s)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 59, in global.celular_feedback::resposta_local_nao_chega_no_clique
+AssertionError: assert eval len(chat_history) == 1
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:59)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:59)>
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 4, in script call
+  "Cena de feedback."
+File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\scripts\mechanics\chat_screen.rpy", line 299, in script
+  call screen chat_with_backend(char_name=char_name, char_image=char_image)
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 15, in testsuite global
+    testsuite celular_feedback:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 48, in testsuite celular_feedback
+    testcase resposta_local_nao_chega_no_clique:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 59, in testcase resposta_local_nao_chega_no_clique
+    assert eval len(chat_history) == 1
+
+====================
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique (0.189 s)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique (0.189 s)
+[rpytest] [exc]     - rollback_nao_deixa_aviso_da_linha_abandonada
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1458, in execute
+    renpy.test.testreporter.reporter.log_assert(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/test/testreporter.py", line 888, in log_assert
+    raise RenpyTestAssertionError(f"{status.value}: {assert_node}")
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:85)>
+
+While running game code:
+renpy.test.types.RenpyTestAssertionError: failed: <Assert (game/tests/celular_feedback.rpy:85)>
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 11, in script
+    "Depois do ganho."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 15, in testsuite global
+    testsuite celular_feedback:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 70, in testsuite celular_feedback
+    testcase rollback_nao_deixa_aviso_da_linha_abandonada:
+  File "X:\dev-tmp\requirements-whisper\celular-feedback-20261115\run1\sdk\game\tests\celular_feedback.rpy", line 85, in testcase rollback_nao_deixa_aviso_da_linha_abandonada
+    assert eval len(hud_fila.itens) <= 1
+
+====================
+[rpytest] [exc]     - rollback_nao_deixa_aviso_da_linha_abandonada (1.458 s)
+[rpytest] [exc]     - rollback_nao_deixa_aviso_da_linha_abandonada (1.458 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] FAILED  global               - (10.364 s)
+[rpytest]   FAILED  celular_feedback     - (8.623 s)
+[rpytest]     PASSED  dois_ganhos_preservam_totais_distintos - (1.556 s)
+[rpytest]     FAILED  resposta_local_nao_chega_no_clique - (0.189 s)
+[rpytest]     FAILED  rollback_nao_deixa_aviso_da_linha_abandonada - (1.458 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3178 |     1 passed |     0 xfailed |     2 failed |     0 xpassed |  3175 skipped |     0 not run
+[rpytest] Test hooks :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     9 |     7 passed |     0 xfailed |     2 failed |     0 xpassed |
+
+[rpytest] Time: 10.365 s
+[rpytest] Status: FAILED

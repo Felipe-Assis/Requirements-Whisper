@@ -1,0 +1,11 @@
+{
+  "implementation_commit": "6a408f7fd5a87bfe756e4f3a3a4db4e3db7bdfc2",
+  "verified_working_files": 396,
+  "working_vs_snapshot": "byte identical at archive time",
+  "working_vs_commit": "identical after CRLF/LF normalization",
+  "python_tests_passed": 67,
+  "sdk_distinct_cases_passed_across_runs": 64,
+  "sdk_lint_exit": 0,
+  "cleanup": "blocked by tool policy; see limpeza.json",
+  "main_merge": "not performed, as explicitly requested by dispatch"
+}

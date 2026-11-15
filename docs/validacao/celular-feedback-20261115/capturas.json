@@ -1,0 +1,101 @@
+[
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\antes\\amizade_rollback_reexecucao.png",
+    "source_sha256": "b250c8c902158085bff471f9a194aca6ac411d1ec7cb9d29ec20f7542a015b05",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/antes_amizade_rollback_reexecucao.jpg",
+    "archive_sha256": "7c8c5751b80822153914a137e0596e697f51f525a1a0d0b410cc6469ce53ee48",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\amizade_rollback_reexecucao.png",
+    "source_sha256": "9cfc325ffbca70f1deeabe482f7e51af27fe6aae479c6822d8a943e4500c1944",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_amizade_rollback_reexecucao.jpg",
+    "archive_sha256": "e78313deef7be35bfe5d8bbfeda4c7b730d895aea0eb0380a7e5ddd9affdd269",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\amizade_dois_ganhos.png",
+    "source_sha256": "f2bb06db17f13fb8b96271b67fb74557016a49f6d306f4142cffd26e9c697fa3",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_amizade_dois_ganhos.jpg",
+    "archive_sha256": "41e3400c1fd4988e7c6a6f5c2028431015a361bbde058def903404c3338a5ff4",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\celular_digitando.png",
+    "source_sha256": "e8455e5342c71f521a7444d1ba7522382b82d2050cfe8e595f9a58fcce54bc9b",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_celular_digitando.jpg",
+    "archive_sha256": "f11929b9b45302df070f8370644b624e85fb2199a857c2913e0dc42e3ea9310f",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\celular_digitando_maior.png",
+    "source_sha256": "b7d515d652adb854c252d450fcdc723f7a74b1a0f2326eda0204f887e8bb4d11",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_celular_digitando_maior.jpg",
+    "archive_sha256": "214f51f1fb6dee3e2dab34af27635591975899fafa77418c898f707c8401b51c",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\celular_resposta.png",
+    "source_sha256": "6ddfe24e97713c561b44b9695124f71ef9fb102512291095f787e1a7ad9facd2",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_celular_resposta.jpg",
+    "archive_sha256": "dbca36b920c89cb4533b70fa5041b4c3ac8463403742bf5fb13583c3015dc7e3",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\celular_resposta_maior.png",
+    "source_sha256": "ba07ca690e07093a67e5c54d0d7c9a72ab92599f8a967665e80c5b6857de0d22",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_celular_resposta_maior.jpg",
+    "archive_sha256": "42df30880dc64dee4e80ee686979cf81f2ce1250896b4c33454da997e93587d9",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\entrada_remota_estatica.png",
+    "source_sha256": "855fdbbd9efc7feca44bcf618ac3d3cf3eb3ce20bffc6c9c9527693b6b7c3529",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_entrada_remota_estatica.jpg",
+    "archive_sha256": "f1d07f2a1e580c6df71f543310fa07aa4286f278dbcede8dcc224d52236c9910",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\capturas\\depois\\entrada_remota_movimento.png",
+    "source_sha256": "dea05f475feaf6af3ff182b8a0a9f14d8275137efa12433f6d465700894812ad",
+    "archive": "docs/validacao/celular-feedback-20261115/capturas/depois_entrada_remota_movimento.jpg",
+    "archive_sha256": "742f9af627f5f012475b8fe6b01f61d9b620cc6b59bd6fe2d956150acc686146",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG quality 90, no crop or resize"
+  }
+]

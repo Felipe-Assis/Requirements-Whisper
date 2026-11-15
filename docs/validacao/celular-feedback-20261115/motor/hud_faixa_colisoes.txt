@@ -1,0 +1,59 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.hud_faixa_colisoes
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + hud_faixa_colisoes
+[rpytest] [exc]     - simultaneos_no_dialogo(maior=False)
+[rpytest] [exc]     - simultaneos_no_dialogo(maior=False) (8.837 s)
+[rpytest] [exc]     - simultaneos_no_dialogo(maior=True)
+[rpytest] [exc]     - simultaneos_no_dialogo(maior=True) (8.676 s)
+[rpytest] [exc]     - escolha_esconde_avisos
+[rpytest] [exc]     - escolha_esconde_avisos (4.010 s)
+[rpytest] [exc]     - preferencias_de_transicao_voltam_depois_da_escolha
+[rpytest] [exc]     - preferencias_de_transicao_voltam_depois_da_escolha (0.002 s)
+[rpytest] [exc]     - avisos_no_mapa(maior=False)
+[rpytest] [exc]     - avisos_no_mapa(maior=False) (3.674 s)
+[rpytest] [exc]     - avisos_no_mapa(maior=True)
+[rpytest] [exc]     - avisos_no_mapa(maior=True) (3.158 s)
+[rpytest] [exc]     - avisos_no_mapa_com_painel
+[rpytest] [exc]     - avisos_no_mapa_com_painel (3.468 s)
+[rpytest] [exc]     - mochila_pausa_fila_e_reconhece_itens_de_favores(maior=False)
+[rpytest] [exc]     - mochila_pausa_fila_e_reconhece_itens_de_favores(maior=False) (12.192 s)
+[rpytest] [exc]     - mochila_pausa_fila_e_reconhece_itens_de_favores(maior=True)
+[rpytest] [exc]     - mochila_pausa_fila_e_reconhece_itens_de_favores(maior=True) (12.166 s)
+[rpytest] [exc]     - energia_e_contato(maior=False)
+[rpytest] [exc]     - energia_e_contato(maior=False) (5.768 s)
+[rpytest] [exc]     - energia_e_contato(maior=True)
+[rpytest] [exc]     - energia_e_contato(maior=True) (5.329 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (86.487 s [01:26])
+[rpytest]   PASSED  hud_faixa_colisoes   - (84.805 s [01:24])
+[rpytest]     PASSED  simultaneos_no_dialogo(maior=False) - (8.837 s)
+[rpytest]     PASSED  simultaneos_no_dialogo(maior=True) - (8.676 s)
+[rpytest]     PASSED  escolha_esconde_avisos - (4.010 s)
+[rpytest]     PASSED  preferencias_de_transicao_voltam_depois_da_escolha - (0.002 s)
+[rpytest]     PASSED  avisos_no_mapa(maior=False) - (3.674 s)
+[rpytest]     PASSED  avisos_no_mapa(maior=True) - (3.158 s)
+[rpytest]     PASSED  avisos_no_mapa_com_painel - (3.468 s)
+[rpytest]     PASSED  mochila_pausa_fila_e_reconhece_itens_de_favores(maior=False) - (12.192 s)
+[rpytest]     PASSED  mochila_pausa_fila_e_reconhece_itens_de_favores(maior=True) - (12.166 s)
+[rpytest]     PASSED  energia_e_contato(maior=False) - (5.768 s)
+[rpytest]     PASSED  energia_e_contato(maior=True) - (5.329 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3182 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |  3171 skipped |     0 not run
+[rpytest] Test hooks :    23 |    23 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    29 |    29 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 86.489 s [01:26]
+[rpytest] Status: PASSED

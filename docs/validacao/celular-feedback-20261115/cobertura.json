@@ -1,0 +1,130 @@
+[
+  {
+    "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"developer_requirements\") from _feedback_scene_4_retorno_casa_52"
+    ]
+  },
+  {
+    "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"developer_project\") from _feedback_scene_10_criacao_casos_uso_51"
+    ]
+  },
+  {
+    "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"developer_ai\") from _feedback_scene_12_especificacao_requisitos_223",
+      "call mensagem_recebida_entrada(\"doutora_2\") from _feedback_scene_12_especificacao_requisitos_230"
+    ]
+  },
+  {
+    "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"developer_requirements\") from _feedback_scene_13_retorno_casa_sem3_52"
+    ]
+  },
+  {
+    "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"developer_requirements\") from _feedback_scene_20_deploy_final_140"
+    ]
+  },
+  {
+    "path": "game/story/intermissoes/startup/mentoria.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_mobile\") from _feedback_mentoria_281"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_mentora\") from _feedback_co_03_casa_sem1_62"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_dev\") from _feedback_co_08_casa_sem2_44",
+      "call mensagem_recebida_entrada(\"co_legado\") from _feedback_co_08_casa_sem2_60"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_supervisora\") from _feedback_co_11_inspecao_118"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_legado\") from _feedback_co_12_casa_sem3_39",
+      "call mensagem_recebida_entrada(\"co_qualidade\") from _feedback_co_12_casa_sem3_53"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_mentora\") from _feedback_co_16_codificacao_147"
+    ]
+  },
+  {
+    "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"co_legado\") from _feedback_co_17_testes_seguranca_161"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_06_classificacao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_06_classificacao_162"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_08_casa_sem2_35",
+      "call mensagem_recebida_entrada(\"st_techlead\") from _feedback_st_08_casa_sem2_46"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_09_historias.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_09_historias_117",
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_09_historias_176"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_11_inspecao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_techlead\") from _feedback_st_11_inspecao_129"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_qualidade\") from _feedback_st_12_casa_sem3_55"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_14_comemoracao_135"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_15_gestao.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_15_gestao_67",
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_15_gestao_75"
+    ]
+  },
+  {
+    "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+    "calls": [
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_17_testes_seguranca_128",
+      "call mensagem_recebida_entrada(\"st_estudante\") from _feedback_st_17_testes_seguranca_170",
+      "call mensagem_recebida_entrada(\"st_qualidade\") from _feedback_st_17_testes_seguranca_233"
+    ]
+  }
+]

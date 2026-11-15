@@ -1,0 +1,25 @@
+from pathlib import Path
+import subprocess, hashlib, json
+
+source = Path.cwd()
+run = Path('X:/dev-tmp/requirements-whisper/celular-feedback-20261115/run1')
+snapshot = run / 'sdk'
+records = []
+paths = set(subprocess.check_output(['git', 'ls-files', 'game'], text=True).splitlines())
+paths.update(str(path.as_posix()) for path in Path('game/tests').glob('celular_feedback*.rpy'))
+for rel in sorted(paths):
+    path = source / rel
+    if path.suffix == '.rpy':
+        data = path.read_bytes()
+        target = snapshot / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        records.append({'path': rel, 'sha256': hashlib.sha256(data).hexdigest()})
+# Assets are read from the checkout; no script/save paths point there.
+(snapshot / 'game/zz_feedback_paths.rpy').write_text(
+    'init -999 python:\n    config.searchpath.append(' + repr(str(source / 'game')) + ')\n', encoding='utf-8')
+(run / 'sources.json').write_text(json.dumps({'base_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+    'working_changes': subprocess.check_output(['git', 'status', '--porcelain'], text=True).splitlines(),
+    'note': 'Actual working file hashes, not a claim that the base commit contains these edits.',
+    'records': records}, indent=2), encoding='utf-8')
+print(snapshot)

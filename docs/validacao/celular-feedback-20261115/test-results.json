@@ -1,0 +1,122 @@
+[
+  {
+    "suite": "celular_feedback",
+    "exit": 1,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "celular_feedback",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "chat_contextual",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "chat_contextual",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "chat_presenca",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "chat_presenca",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "dispositivos",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "dispositivos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "dispositivos_emote",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "dispositivos_emote",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "dispositivos_mute_emotes",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "dispositivos_mute_emotes",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "hud_faixa",
+    "exit": 1,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "hud_faixa",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "hud_faixa_colisoes",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "hud_faixa_colisoes",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  }
+]
