@@ -1,0 +1,7 @@
+main_head=6afb020302804bcd3940bf2408fffcb08bd9799b
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-B', '-m', 'unittest', 'tools.test_interiores_exploracao']
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.149s
+
+OK

@@ -1,0 +1,2 @@
+init -999 python:
+    config.searchpath.append('C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game')

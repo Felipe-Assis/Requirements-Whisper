@@ -1,0 +1,90 @@
+# Observação opt-in para esta validação. Fontes de produção são o snapshot main.
+init python in rw_final:
+    enabled = False
+    labels = []
+
+    def label_seen(label, abnormal):
+        if enabled and not label.startswith("_"):
+            labels.append(label)
+
+    def record(name, data):
+        import os
+        import json
+        path = os.path.join(os.environ["RW_E8_MAIN_DIR"], name + ".json")
+        with open(path, "w", encoding="utf-8") as stream:
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+
+init 999 python:
+    config.label_callbacks.append(rw_final.label_seen)
+
+testsuite integracao_final_abertura:
+    enabled False
+
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 90
+            renpy._e8_capture_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+            _preferences.transitions = 0
+            persistent.texto_maior = True
+            renpy.set_physical_size((1920, 1080))
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ rw_final.labels[:] = []
+        $ rw_final.enabled = True
+
+    after testcase:
+        $ rw_final.enabled = False
+        $ persistent.texto_maior, _preferences.text_cps, _preferences.transitions = renpy._e8_capture_prefs
+
+    testcase curriculo_portal_convite_e_guia_desde_start:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ IM_DIAG.telas[:] = []
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until eval renpy.get_screen("curriculo_inicial") is not None or renpy.get_screen("input") is not None
+        assert screen "curriculo_inicial"
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        assert eval not interior_exploracao_overlay_visivel()
+        assert not screen "input"
+        screenshot rw_insp.cap("final_real_curriculo_vazio_" + rota, True)
+        type "Ana Beatriz de Oliveira"
+        click id "curriculo_genero_Feminino"
+        screenshot rw_insp.cap("final_real_curriculo_preenchido_" + rota, True)
+        click id "curriculo_continuar"
+        advance until screen "choice"
+        click "Responder depois"
+        advance until screen "portal_vagas"
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        assert eval not interior_exploracao_overlay_visivel()
+        assert eval player_name == "Ana Beatriz de Oliveira" and player_gender == "Feminino"
+        assert eval not chosen_job
+        assert eval "scene_1_quarto_curriculo_legado" not in rw_final.labels and "scene_1_quarto_vaga_legado" not in rw_final.labels
+        screenshot rw_insp.cap("final_real_portal_lista_" + rota, True)
+        click id ("portal_detalhes_" + rota)
+        screenshot rw_insp.cap("final_real_portal_detalhe_" + rota, True)
+        click id "portal_candidatar"
+        click id "portal_confirmar"
+        advance until screen "convite_resposta"
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        assert eval not interior_exploracao_overlay_visivel()
+        assert eval chosen_job == rota
+        screenshot rw_insp.cap("final_real_convite_" + rota, True)
+        click id "convite_continuar"
+        advance until screen "tutorial_passo"
+        assert eval renpy.get_widget("hud_avisos", "hud_avisos_coluna") is None
+        assert eval not interior_exploracao_overlay_visivel()
+        screenshot rw_insp.cap("final_real_guia_" + rota, True)
+        click id "tutorial_pular"
+        advance until eval rw_trajeto_visto() timeout 60
+        advance until eval rw_minutos() >= portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1] timeout 60
+        assert eval rw_minutos() == portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1]
+        assert eval "scene_1_quarto_curriculo_legado" not in rw_final.labels and "scene_1_quarto_vaga_legado" not in rw_final.labels
+        $ rw_final.record("fluxo_real_" + rota, {"rota": rota, "labels": list(rw_final.labels), "hora_chegada": [game_hour, game_minute], "nome": player_name, "genero": player_gender, "texto_maior": persistent.texto_maior, "legacy_profile": "scene_1_quarto_curriculo_legado" in rw_final.labels, "legacy_vaga": "scene_1_quarto_vaga_legado" in rw_final.labels})
+

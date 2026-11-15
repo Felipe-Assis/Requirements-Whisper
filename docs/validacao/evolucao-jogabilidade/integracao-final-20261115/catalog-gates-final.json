@@ -1,0 +1,20 @@
+[
+  {
+    "name": "preservation",
+    "head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+    "exit": 0,
+    "output": "PASS: 571 verifica\u00e7\u00f5es est\u00e1ticas; 0 falhas; 0 altera\u00e7\u00f5es a revisar. N\u00e3o \u00e9 playtest.\r\n"
+  },
+  {
+    "name": "locality",
+    "head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+    "exit": 0,
+    "output": "895 arquivos/hashes e fontes, 3707 links HTML, 83 movimentos com integridade; 4 regress\u00f5es de classifica\u00e7\u00e3o passaram.\r\n"
+  },
+  {
+    "name": "full-index",
+    "head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+    "exit": 0,
+    "output": "Invent\u00e1rio integral atualizado.\r\n"
+  }
+]

@@ -1,0 +1,20 @@
+main_head=879fb8bfa1cdafa9d060a733a78ad24a647e2109
+sources_sha256=d5ae9346b4e7889af3697c877bb932d5b9772e8414fec02b5e579b9336b35b94
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main', 'lint', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-lint']
+﻿Ren'Py 8.5.3.26051504 lint report, generated at: Sun Nov 15 04:02:33 2026
+
+
+Statistics:
+
+The game contains 6,575 dialogue blocks, containing 105,625 words and 609,894
+characters, for an average of 16.1 words and 93 characters per block.
+
+The english translation contains 535 dialogue blocks, containing 8,345 words
+and 53,669 characters, for an average of 15.6 words and 100 characters per
+block.
+
+The game contains 417 menus, 570 images, and 160 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.

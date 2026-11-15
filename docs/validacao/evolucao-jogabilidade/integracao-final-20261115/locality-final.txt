@@ -1,0 +1,3 @@
+main_head=6afb020302804bcd3940bf2408fffcb08bd9799b
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-B', 'tools/check_locality_catalog.py']
+895 arquivos/hashes e fontes, 3707 links HTML, 83 movimentos com integridade; 4 regressões de classificação passaram.

@@ -1,0 +1,14 @@
+{
+  "latest_main": "8c10409cdcd2e1b43a2006df9aa3afecf588c341",
+  "runtime_git_tree_entries_unchanged": 2310,
+  "runtime_git_object_map_sha256": "5363e564f7ed341c45982d11033689e7ce677c5e0e7b0deff81c8785a5b11e4e",
+  "runtime_physical_source_files_excluding_tests": 309,
+  "runtime_sources_sha256": "22e2ecde37be68d00566ac774909b67520e64b00442573dc77a9e9bdc43887d0",
+  "game_tools_changes_since_original_sdk": [
+    "game/tests/catalogo_interacoes_capturas.rpy",
+    "game/tests/hud_faixa.rpy",
+    "tools/test_interiores_exploracao.py"
+  ],
+  "new_catalog_capture_test_not_executed_in_gate": true,
+  "catalog_checks_apply_to_recorded_6afb020_checkpoint": true
+}

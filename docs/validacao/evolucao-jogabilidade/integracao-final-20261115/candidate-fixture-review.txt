@@ -1,0 +1,48 @@
+candidate_commit=795a5e9449bbc07bbf1d89d9c04b7560b03bd103
+source_sha256=77b517d2df9f40241116385cca22f938ae30b72f2ba4c1e4ba432becb15c5a97
+Not integrated main; exact committed module loaded in an isolated process, asset context is canonical main.
+test_authored_rain_occasion_and_campus_follow_existing_rules (review_fixture_795a5e9.InteriorBackgroundTests) ... ok
+test_house_uses_its_declared_day_afternoon_and_night_background (review_fixture_795a5e9.InteriorBackgroundTests) ... ok
+test_another_observation_does_not_unlock_specific_scene (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_bottle_stays_owned_and_filling_requires_actual_cafe (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_closed_other_room_and_other_route_never_mutate (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_joice_caderno_is_observation_only_and_no_loan_is_duplicated (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_joice_house_requires_invitation_and_actual_presence (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_joice_water_permission_reuses_bottle_without_rewards (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_loan_return_and_repeat_use_existing_item_state (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_missing_person_cannot_borrow_or_receive_a_return (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_non_modal_screens_and_the_room_itself_do_not_suspend_the_button (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_object_button_is_suspended_under_any_modal_screen_and_returns (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_observation_is_required_before_project_note (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_opening_room_does_not_offer_empty_object_panel (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_paid_observation_keeps_material_available_after_declining_note (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_personal_note_does_not_leak_a_different_route_conversation (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_personal_room_note_survives_route_choice (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_reading_or_saving_note_does_not_spend_or_grant_progress (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_response_requires_note_and_presence_and_is_not_repeated (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_rooms_and_sprite_files_exist_in_current_campaign (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_save_copy_preserves_notes_and_water_state (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_selected_object_survives_save_and_is_validated (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_six_distinct_rooms_and_at_most_24_actions (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+test_unowned_bottle_never_appears_or_gets_filled_at_joice_house (review_fixture_795a5e9.InteriorExplorationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.155s
+
+OK
+
+MUTATION PROBE: helper forced False after loading; expect a failing assertion.
+test_object_button_is_suspended_under_any_modal_screen_and_returns (__main__.Mutated) ... FAIL
+
+======================================================================
+FAIL: test_object_button_is_suspended_under_any_modal_screen_and_returns (__main__.Mutated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "X:\dev-tmp\requirements-whisper\sol-integracao-final-20261115a\candidate-test-interiores-795a5e9.py", line 148, in test_object_button_is_suspended_under_any_modal_screen_and_returns
+    self.assertFalse(self.ns['interior_exploracao_overlay_visivel'](), modal)
+AssertionError: True is not false : portal_vagas
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

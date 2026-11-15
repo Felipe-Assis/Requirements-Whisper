@@ -1,0 +1,24 @@
+{
+  "main_current": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+  "sdk_head": "879fb8bfa1cdafa9d060a733a78ad24a647e2109",
+  "sdk_sources_unchanged": 421,
+  "sdk_changed_sources": [],
+  "canonical_game_tools_changes_after_owner_fixes": [
+    "tools/test_interiores_exploracao.py"
+  ],
+  "asset_files_sha256_rechecked": 2001,
+  "asset_changes": [],
+  "canonical_savedir_before": {
+    "files": 116,
+    "digest": "6739aa1edad368129de32a58bc4d91c381e4159a6094fc813db49c6fa7131c15"
+  },
+  "canonical_savedir_after": {
+    "files": 116,
+    "digest": "6739aa1edad368129de32a58bc4d91c381e4159a6094fc813db49c6fa7131c15"
+  },
+  "savedir_unchanged": true,
+  "sdk_never_launched_canonical": true,
+  "legacy_sdk_fixtures_executed": false,
+  "global_discover_count": 1,
+  "cleanup": "Retain exact exclusive run on known cleanup policy block; no repeated remove attempt; no old blocked root touched; no junctions or hardlinks created."
+}

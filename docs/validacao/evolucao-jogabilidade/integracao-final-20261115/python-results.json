@@ -1,0 +1,299 @@
+{
+  "head_start": "c7d33c8c4fba467ea7738ba9003a0a3280f23002",
+  "head_end": "c7d33c8c4fba467ea7738ba9003a0a3280f23002",
+  "python": "3.10.5 (tags/v3.10.5:f377153, Jun  6 2022, 16:14:13) [MSC v.1929 64 bit (AMD64)]",
+  "game_tree": "51466df2cbb419986a6f735f837f4d8593826e01",
+  "seconds": 64.047,
+  "tests": 562,
+  "failures": [],
+  "errors": [
+    {
+      "test": "test_opening_room_does_not_offer_empty_object_panel (test_interiores_exploracao.InteriorExplorationTests)",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\tools\\test_interiores_exploracao.py\", line 117, in test_opening_room_does_not_offer_empty_object_panel\n    self.assertFalse(self.ns['interior_exploracao_overlay_visivel']())\n  File \"game/scripts/mechanics/interiores_exploracao.rpy\", line 57, in interior_exploracao_overlay_visivel\n    return False\n  File \"game/scripts/mechanics/interiores_exploracao.rpy\", line 45, in sala_modal_por_cima\n    de tela não é documentado; se faltar, o resultado é \"nenhuma\" e valem as listas de cada botão.\"\"\"\nAttributeError: 'types.SimpleNamespace' object has no attribute 'get_showing_tags'\n"
+    }
+  ],
+  "skipped": [
+    [
+      "test_manifestos_e_monitor_na_entrega_final (test_cgs.Arte)",
+      "só com RW_CGS_FINAL=1"
+    ]
+  ],
+  "successful": false,
+  "changed_game_tools_files": [],
+  "catalog_inputs_changed": [],
+  "temp_requests": [
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpm2gk9xyk"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmphceosmza"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpo9ongoz7"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmphqakt49n"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp4p85npx4"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpzg5inl8q"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpam_jyp22"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp12klabze"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpqyf22wcg"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpjkhkaexg"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp8swozmmz"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-k6et7y5k"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-n13_u17d"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-5l5xq795"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-m6ty9636"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-ylgmvh0k"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-sdb2hfqg"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-3fgs67zb"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-jjsuw7n0"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-w_0_8muv"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-ninzq4n0"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-0octemk0"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-61n9numt"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-pjbg2uj7"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-2mfwsdgs"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-qprjlqqk"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-_0lgq1_p"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-dh2tomy6"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-tp7h_76n"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-5tdq0pg_"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-p4234fpz"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-z4f444pc"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-8_vszg4m"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-fgna5via"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-e5atvdjp"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-z3n8917f"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-ryc1j8ea"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-s27hbtb3"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-dn1gaxw9"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\case-9hi1zw1_"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmprii21tdf"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpkwwcpft6"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp2mbtawrn"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmppgoh2b2v"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpxkbjkj3j"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpc0ruhwjc"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmppfiexz3z"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpwgm54384"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpncl0hetc"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmphy0xiain"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpceorhzaa"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpvhz5k4gl"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp5dgr_92y"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpmlkeimyp"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp3hgu_6_9"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmppz2gbdzg"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp2dgs7sb8"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpaj7uo587"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpg8k0_g0s"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpvaskltjp"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpr9hynyqv"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp0lhqv42o"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmpgsvx0d45"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\tmp8r3uu2mu"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\story-docs-wlaz1pga"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\story-docs-b6in11v8"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\story-docs-z6mx936h"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\unit-temp\\story-docs-7frc6w_d"
+    }
+  ],
+  "temporary_files_remaining": []
+}
