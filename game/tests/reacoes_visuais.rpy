@@ -265,6 +265,21 @@ testsuite emotes_personagens:
         pause .1
         assert eval vn_emote_ativos() == []
 
+    testcase save_load_real_nao_reapresenta_sinal:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "ideia", "reason": "teste"})
+        run Jump("rw_emote_teste")
+        advance until "Reação registrada."
+        assert eval len(vn_emote_ativos()) == 1
+        run FileSave("rw_emote_save", confirm=False)
+        pause 0.3
+        advance until "Fim do teste de emote."
+        run FileLoad("rw_emote_save", confirm=False)
+        pause until "Reação registrada."
+        pause 0.2
+        assert eval vn_emote_ativos() == []
+        $ VN_EMOTES_CENAS.pop()
+
     testcase movimento_reduzido_usa_sinal_estatico:
         $ persistent.vida_movimento = False
         $ rw_emote_alvos = rw_emote_preparar("corporativo")
