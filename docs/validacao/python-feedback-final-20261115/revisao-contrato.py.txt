@@ -1,0 +1,35 @@
+from pathlib import Path
+import json, hashlib, copy
+root = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+contract_path = root / 'docs/catalogo/preservation-contract.json'
+document = 'docs/validacao/revisao-catalogo-feedback-20261115.md'
+groups = {
+    'Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.': ['game/data/backgrounds.rpy', 'game/data/intermissoes_startup.rpy'],
+    'Garrafa: a2d8c80; imagens cheia/vazia consultam o estado binário existente.': ['game/data/items.rpy'],
+    'Celular: 6a408f7; entrada da mensagem com identificador string, sem mudar a fala.': ['game/story/intermissoes/startup/mentoria.rpy'],
+    'Otávio: a14a381; barba cheia aprovada, mesma identidade, expressões e figurinos.': ['game/images/characters/st_techlead/neutral.png', 'game/images/characters/st_techlead/thinking.png', 'game/images/characters/st_techlead/serious.png', 'game/images/characters/st_techlead/portrait.png', 'game/images/evolucao/figurinos/st_techlead_retorno.png'],
+    'Edson: a2d8c80; proposta 2 aprovada, identidade visual e objetos preservados.': ['game/images/characters/co_solicitante/neutral.png', 'game/images/characters/co_solicitante/thinking.png', 'game/images/characters/co_solicitante/portrait.png', 'game/images/evolucao/figurinos/co_solicitante_retorno.png'],
+}
+d = json.loads(contract_path.read_text(encoding='utf-8'))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+lines = ['# Revisão explícita do contrato do catálogo — 15/11/2026', '', 'As 13 divergências correspondem às mudanças intencionais listadas abaixo, já integradas na main. Esta revisão registra os hashes atuais sem alterar os originais, manifestos históricos ou regras do verificador. Revisões anteriores permanecem em previous_reviews.', '', 'A coordenação conferiu o diff dos consumidores e amostras reais de Otávio, Edson, garrafa vazia e terraço dia/noite/festa; os contratos de procedência, testes Python e ensaios SDK estão nos relatórios próprios. Não houve inspeção humana de todas as poses em toda a campanha nem escuta de som. Imagens de teste e cenas preparadas não provam todos os percursos.', '', 'Evidências: docs/arte/otavio-barba-cheia-20261115/; docs/arte/edson-revisao-20261115/; docs/arte/terraco-diurno-20261115/; docs/validacao/celular-feedback-20261115/. Aprovações e propostas: docs/reviews/2026-11-15-feedback-paralelo-startup.md e imagens anexas.', '', '| Fonte | Hash revisado anterior | Hash atual aceito |', '|---|---|---|']
+selected = []
+for reason, paths in groups.items():
+    for relative in paths:
+        bucket = 'reviewed_asset_changes' if relative in d['reviewed_asset_changes'] else 'reviewed_source_changes'
+        old = d[bucket][relative]
+        current = sha(root / relative)
+        assert old['reviewed_sha256'] != current, relative
+        lines.append(f'| {relative} | {old["reviewed_sha256"]} | {current} |')
+        selected.append((bucket, relative, current, reason))
+lines += ['', 'Justificativas por grupo:', ''] + ['- ' + reason for reason in groups]
+(root / document).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+evidence_sha = sha(root / document)
+for bucket, relative, current, reason in selected:
+    old = copy.deepcopy(d[bucket][relative])
+    history = old.pop('previous_reviews', [])
+    new = copy.deepcopy(old)
+    new.update(reviewed_sha256=current, justification=reason, review_document=document, evidence=[{'path': document, 'sha256': evidence_sha}], previous_reviews=history + [old])
+    d[bucket][relative] = new
+contract_path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+print('13 intentional reviews recorded; original hashes and prior reviews preserved.')

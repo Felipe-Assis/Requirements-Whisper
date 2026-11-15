@@ -9,7 +9,7 @@ Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-
 - [x] Obter aprovação de Edson antes de propagar seu novo desenho: proposta 2 aprovada no feedback seguinte.
 - [x] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos. Sete PNGs em `a2d8c80`, integrados na main. Contratos de Edson/Otávio e figurinos: 16 testes Python passaram na integração; capturas de pose neutra e retorno conferidas. Evidências em `docs/arte/edson-revisao-20261115/`.
 - [x] Propagar a barba cheia de Otávio, aprovada pelo autor, preservando expressões e figurinos. Sete assets em `a14a381`, integrados na main; 15 testes Python passaram novamente na integração. Capturas de cena, retorno e chat conferidas pela coordenação; 42 casos/68 asserções no motor reportados com log preservado. Isso não cobre todos os enquadramentos da campanha.
-- [ ] **Em andamento:** concluir ajuste dos avisos no resumo, atualizar catálogo e fechar validação e limpeza do conjunto.
+- [x] Concluir ajuste dos avisos no resumo, atualizar catálogo e fechar validação do conjunto. 594 testes Python passaram sem skips; ensaio integrado e limpeza/exceções documentados em `docs/validacao/fechamento-feedback-20261115.md`.
 
 ## Relatos
 

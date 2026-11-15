@@ -1,0 +1,40 @@
+main_head=9f82d6a07375086bf723f5f4a075e8bdd073d7f9
+python=3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]
+command=python -m unittest discover -s tools -p test_*.py
+Only tempfile locations redirected; no assertions or product inputs patched; bytecode disabled.
+...............................................................................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+.........................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................manha (1536, 1024) RGB ok
+tarde (1536, 1024) RGB ok
+noite (1536, 1024) RGB ok
+..............
+----------------------------------------------------------------------
+Ran 594 tests in 68.879s
+
+OK

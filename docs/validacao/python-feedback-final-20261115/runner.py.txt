@@ -1,0 +1,45 @@
+from pathlib import Path
+import os, sys, subprocess, json, hashlib, tempfile, contextlib, unittest, time
+
+R = Path(__file__).resolve().parent
+C = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+T = R / 'unit-temp'
+T.mkdir(exist_ok=True)
+os.environ['RW_CGS_FINAL'] = '1'
+os.environ.update(TEMP=str(T), TMP=str(T), RW_CATALOG_TEST_DIR=str(T / 'catalog'), PYTHONDONTWRITEBYTECODE='1')
+sys.dont_write_bytecode = True
+os.chdir(C)
+sys.path.insert(0, str(C))
+git = lambda *a: subprocess.check_output(['git', *a]).decode().strip()
+head = git('rev-parse', 'HEAD')
+records = json.loads((R / 'source-records.json').read_text('utf-8'))['text']
+before = {x['path']: hashlib.sha256((C / x['path']).read_bytes()).hexdigest() for x in records}
+catalog = {str(p.relative_to(C)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (C / 'docs/catalogo').glob('*') if p.is_file() and p.suffix in {'.json', '.html'}}
+old_temp, old_dir, old_file = tempfile.tempdir, tempfile.mkdtemp, tempfile.mkstemp
+requests = []
+def directory(suffix=None, prefix=None, dir=None):
+    p = old_dir(suffix=suffix, prefix=prefix, dir=str(T))
+    requests.append({'requested': str(dir), 'actual': p})
+    return p
+def file(suffix=None, prefix=None, dir=None, text=False):
+    p = old_file(suffix=suffix, prefix=prefix, dir=str(T), text=text)
+    requests.append({'requested': str(dir), 'actual': p[1]})
+    return p
+result = None
+started = time.monotonic()
+try:
+    tempfile.tempdir = str(T)
+    tempfile.mkdtemp, tempfile.mkstemp = directory, file
+    with (R / 'python-discover.txt').open('w', encoding='utf-8') as log:
+        log.write('main_head=' + head + '\npython=' + sys.version + '\ncommand=python -m unittest discover -s tools -p test_*.py\n')
+        log.write('Only tempfile locations redirected; no assertions or product inputs patched; bytecode disabled.\n')
+        with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+            result = unittest.main(module=None, argv=['unittest', 'discover', '-s', 'tools', '-p', 'test_*.py'], exit=False).result
+finally:
+    tempfile.tempdir, tempfile.mkdtemp, tempfile.mkstemp = old_temp, old_dir, old_file
+    summary = {'head_start': head, 'head_end': git('rev-parse', 'HEAD'), 'python': sys.version, 'game_tree': git('rev-parse', head + ':game'), 'seconds': round(time.monotonic() - started, 3), 'tests': result.testsRun if result else None, 'failures': [{'test': str(case), 'traceback': tb} for case, tb in result.failures] if result else [], 'errors': [{'test': str(case), 'traceback': tb} for case, tb in result.errors] if result else [], 'skipped': [(str(c), reason) for c, reason in result.skipped] if result else [], 'successful': result.wasSuccessful() if result else False, 'changed_game_tools_files': [p for p, h in before.items() if hashlib.sha256((C / p).read_bytes()).hexdigest() != h], 'catalog_inputs_changed': [p for p, h in catalog.items() if hashlib.sha256((C / p).read_bytes()).hexdigest() != h], 'temp_requests': requests, 'temporary_files_remaining': [str(p.relative_to(R)) for p in T.rglob('*') if p.is_file()]}
+    (R / 'python-results.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(json.dumps({k: v for k, v in summary.items() if k not in {'temp_requests', 'failures', 'errors'}}, ensure_ascii=True, indent=2))
+print('failures', len(summary['failures']), 'errors', len(summary['errors']))
+
+sys.exit(0 if summary['successful'] and not summary['changed_game_tools_files'] and not summary['catalog_inputs_changed'] else 1)

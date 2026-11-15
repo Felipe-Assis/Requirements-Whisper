@@ -1,0 +1,1645 @@
+{
+  "text": [
+    {
+      "path": "game/README.md"
+    },
+    {
+      "path": "game/data/ambiguidade_dados.rpy"
+    },
+    {
+      "path": "game/data/audio_library.rpy"
+    },
+    {
+      "path": "game/data/audio_local.json"
+    },
+    {
+      "path": "game/data/audio_sfx_cues.json"
+    },
+    {
+      "path": "game/data/audio_transition_cues.json"
+    },
+    {
+      "path": "game/data/audio_voice_cues.json"
+    },
+    {
+      "path": "game/data/audio_voice_rules.json"
+    },
+    {
+      "path": "game/data/backgrounds.rpy"
+    },
+    {
+      "path": "game/data/campeonato.rpy"
+    },
+    {
+      "path": "game/data/campus_rotina.rpy"
+    },
+    {
+      "path": "game/data/cenarios_novos.rpy"
+    },
+    {
+      "path": "game/data/cgs.rpy"
+    },
+    {
+      "path": "game/data/character_names.rpy"
+    },
+    {
+      "path": "game/data/characters.rpy"
+    },
+    {
+      "path": "game/data/chat_fatos.rpy"
+    },
+    {
+      "path": "game/data/chat_roteiros.rpy"
+    },
+    {
+      "path": "game/data/cidade_aberta.rpy"
+    },
+    {
+      "path": "game/data/contatos_cidade.rpy"
+    },
+    {
+      "path": "game/data/convivencia.rpy"
+    },
+    {
+      "path": "game/data/emotes.json"
+    },
+    {
+      "path": "game/data/emotes_cabecas.json"
+    },
+    {
+      "path": "game/data/emotes_cenas.json"
+    },
+    {
+      "path": "game/data/favores.rpy"
+    },
+    {
+      "path": "game/data/favores_corpos.rpy"
+    },
+    {
+      "path": "game/data/favores_historias.rpy"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy"
+    },
+    {
+      "path": "game/data/figurinos_expressoes.rpy"
+    },
+    {
+      "path": "game/data/figurinos_integracao.rpy"
+    },
+    {
+      "path": "game/data/friends_data.rpy"
+    },
+    {
+      "path": "game/data/interiores_exploracao.rpy"
+    },
+    {
+      "path": "game/data/intermissoes_corporativo.rpy"
+    },
+    {
+      "path": "game/data/intermissoes_saude.rpy"
+    },
+    {
+      "path": "game/data/intermissoes_startup.rpy"
+    },
+    {
+      "path": "game/data/items.rpy"
+    },
+    {
+      "path": "game/data/joice.rpy"
+    },
+    {
+      "path": "game/data/mapa_cidade.rpy"
+    },
+    {
+      "path": "game/data/music_player.rpy"
+    },
+    {
+      "path": "game/data/rastreabilidade_dados.rpy"
+    },
+    {
+      "path": "game/data/routes.rpy"
+    },
+    {
+      "path": "game/data/universidade.rpy"
+    },
+    {
+      "path": "game/gui.rpy"
+    },
+    {
+      "path": "game/images/characters/characters_description.txt"
+    },
+    {
+      "path": "game/images/characters/characters_description_full.md"
+    },
+    {
+      "path": "game/images/characters/prompt_base.md"
+    },
+    {
+      "path": "game/images/characters/prompt_base_medica.md"
+    },
+    {
+      "path": "game/logic/agenda_semanal.rpy"
+    },
+    {
+      "path": "game/logic/artefatos_vivos.rpy"
+    },
+    {
+      "path": "game/logic/audio_crossfade.rpy"
+    },
+    {
+      "path": "game/logic/audio_local.rpy"
+    },
+    {
+      "path": "game/logic/avaliacao_projeto.rpy"
+    },
+    {
+      "path": "game/logic/campeonato.rpy"
+    },
+    {
+      "path": "game/logic/celina_cena.rpy"
+    },
+    {
+      "path": "game/logic/cenarios_novos.rpy"
+    },
+    {
+      "path": "game/logic/chat_contexto.rpy"
+    },
+    {
+      "path": "game/logic/chat_roteiro.rpy"
+    },
+    {
+      "path": "game/logic/cidade_aberta.rpy"
+    },
+    {
+      "path": "game/logic/convivencia.rpy"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy"
+    },
+    {
+      "path": "game/logic/energia.rpy"
+    },
+    {
+      "path": "game/logic/entrega_projeto.rpy"
+    },
+    {
+      "path": "game/logic/favores.rpy"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy"
+    },
+    {
+      "path": "game/logic/friendship.rpy"
+    },
+    {
+      "path": "game/logic/interiores_exploracao.rpy"
+    },
+    {
+      "path": "game/logic/interiores_integracao.rpy"
+    },
+    {
+      "path": "game/logic/intermissao.rpy"
+    },
+    {
+      "path": "game/logic/inventory.rpy"
+    },
+    {
+      "path": "game/logic/joice.rpy"
+    },
+    {
+      "path": "game/logic/joice_previa.rpy"
+    },
+    {
+      "path": "game/logic/learning.rpy"
+    },
+    {
+      "path": "game/logic/mundo_rotina.rpy"
+    },
+    {
+      "path": "game/logic/music_player.rpy"
+    },
+    {
+      "path": "game/logic/objetos_uso.rpy"
+    },
+    {
+      "path": "game/logic/oficina_farol.rpy"
+    },
+    {
+      "path": "game/logic/oficina_saude.rpy"
+    },
+    {
+      "path": "game/logic/oficina_trocado.rpy"
+    },
+    {
+      "path": "game/logic/presenca_elenco.rpy"
+    },
+    {
+      "path": "game/logic/retornos_pessoas.rpy"
+    },
+    {
+      "path": "game/logic/state_flags.rpy"
+    },
+    {
+      "path": "game/logic/state_player.rpy"
+    },
+    {
+      "path": "game/logic/state_progress.rpy"
+    },
+    {
+      "path": "game/logic/state_time.rpy"
+    },
+    {
+      "path": "game/logic/universidade.rpy"
+    },
+    {
+      "path": "game/options.rpy"
+    },
+    {
+      "path": "game/python/chat_backend.rpy"
+    },
+    {
+      "path": "game/python/user_id.rpy"
+    },
+    {
+      "path": "game/screens.rpy"
+    },
+    {
+      "path": "game/script.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/agenda_semanal.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/ambiguidade.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/arte_objetos.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/artefatos_vivos.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/campeonato.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/cgs.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/chat_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/cinema_projecao.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/clock_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/conquistas_consulta.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/contacts_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/coworking_tela.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/documento_styles.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/entrega_projeto.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/hud_faixa.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/informacoes_cenarios.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_exploracao.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_integracao.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/inventory_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/joice.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/joice_previa.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/learning_activities.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/materiais_cenas.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/mensagens_recebidas.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/mundo_rotina.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/music_player.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/objetos_uso.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_farol.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_saude.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_trocado.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/portal_vagas.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/quarto_objetos.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/rastreabilidade.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/reacoes_visuais.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/tutorial_guiado.rpy"
+    },
+    {
+      "path": "game/scripts/mechanics/universidade.rpy"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_1_quarto.rpy"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_2_escritorio.rpy"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy"
+    },
+    {
+      "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy"
+    },
+    {
+      "path": "game/story/favores/00_comum.rpy"
+    },
+    {
+      "path": "game/story/favores/01_mostra.rpy"
+    },
+    {
+      "path": "game/story/favores/02_prova.rpy"
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy"
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy"
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy"
+    },
+    {
+      "path": "game/story/favores/08_campus_avesso.rpy"
+    },
+    {
+      "path": "game/story/favores/09_foto_joice.rpy"
+    },
+    {
+      "path": "game/story/favores/10_portfolio.rpy"
+    },
+    {
+      "path": "game/story/favores/11_catalogo.rpy"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy"
+    },
+    {
+      "path": "game/story/favores/13_voluntariado.rpy"
+    },
+    {
+      "path": "game/story/favores/14_animais.rpy"
+    },
+    {
+      "path": "game/story/favores/15_epilogo.rpy"
+    },
+    {
+      "path": "game/story/favores/16_campeonato.rpy"
+    },
+    {
+      "path": "game/story/interiores/cenarios_novos.rpy"
+    },
+    {
+      "path": "game/story/interiores/cidade_aberta.rpy"
+    },
+    {
+      "path": "game/story/interiores/retornos_exploracao.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/convivencia.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/mentoria.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s01.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s02.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s03.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s04.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s05.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s06.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s07.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s08.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/presenca_elenco.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/comum.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/retornos_pessoas.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s01.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s02.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s03.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s04.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s05.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s06.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s07.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s08.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/mentoria.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/retornos_pessoas.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s01.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s02.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s03.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s04.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s05.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s06.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s07.rpy"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s08.rpy"
+    },
+    {
+      "path": "game/story/joice.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_01_chegada.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_04_preparacao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_05_entrevista.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_06_avaliacao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_07_cafe.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_09_historias.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_10_almoco.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_11_inspecao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_14_comemoracao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_15_gestao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/estado_corporativo.rpy"
+    },
+    {
+      "path": "game/story/rota_corporativo/rota_corporativo.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/estado_startup.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/rota_startup.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_01_chegada.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_03_casa_sem1.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_04_preparacao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_05_entrevista.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_06_classificacao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_07_social.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_08_casa_sem2.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_09_historias.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_10_almoco.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_11_inspecao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_13_arquitetura.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_14_comemoracao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_16_codificacao.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_17_testes_seguranca.rpy"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy"
+    },
+    {
+      "path": "game/tests/abertura_joice.rpy"
+    },
+    {
+      "path": "game/tests/agenda_semanal.rpy"
+    },
+    {
+      "path": "game/tests/ajuda_desafios.rpy"
+    },
+    {
+      "path": "game/tests/arte_objetos.rpy"
+    },
+    {
+      "path": "game/tests/artefatos_vivos.rpy"
+    },
+    {
+      "path": "game/tests/atividades.rpy"
+    },
+    {
+      "path": "game/tests/audio_cenarios.rpy"
+    },
+    {
+      "path": "game/tests/audio_direction.rpy"
+    },
+    {
+      "path": "game/tests/audio_favor_piloto.rpy"
+    },
+    {
+      "path": "game/tests/audio_favores.rpy"
+    },
+    {
+      "path": "game/tests/audio_favores_entrega.rpy"
+    },
+    {
+      "path": "game/tests/audio_local.rpy"
+    },
+    {
+      "path": "game/tests/autopiloto.rpy"
+    },
+    {
+      "path": "game/tests/avaliacao_projeto.rpy"
+    },
+    {
+      "path": "game/tests/avatares_favores.rpy"
+    },
+    {
+      "path": "game/tests/campeonato.rpy"
+    },
+    {
+      "path": "game/tests/capturas_interiores_casa.rpy"
+    },
+    {
+      "path": "game/tests/catalogo_entregas_capturas.rpy"
+    },
+    {
+      "path": "game/tests/catalogo_extras_capturas.rpy"
+    },
+    {
+      "path": "game/tests/catalogo_interacoes_capturas.rpy"
+    },
+    {
+      "path": "game/tests/celular_feedback.rpy"
+    },
+    {
+      "path": "game/tests/cenarios_novos.rpy"
+    },
+    {
+      "path": "game/tests/cenarios_vida.rpy"
+    },
+    {
+      "path": "game/tests/cgs.rpy"
+    },
+    {
+      "path": "game/tests/cgs_favores_reuso.rpy"
+    },
+    {
+      "path": "game/tests/cgs_favores_sete.rpy"
+    },
+    {
+      "path": "game/tests/chat_contextual.rpy"
+    },
+    {
+      "path": "game/tests/chat_presenca.rpy"
+    },
+    {
+      "path": "game/tests/chat_roteiro.rpy"
+    },
+    {
+      "path": "game/tests/cidade_aberta.rpy"
+    },
+    {
+      "path": "game/tests/cinema_localidades.rpy"
+    },
+    {
+      "path": "game/tests/colega_jantar.rpy"
+    },
+    {
+      "path": "game/tests/compatibilidade_continuidade.rpy"
+    },
+    {
+      "path": "game/tests/compatibilidade_vaga_legada.rpy"
+    },
+    {
+      "path": "game/tests/conquistas_consulta.rpy"
+    },
+    {
+      "path": "game/tests/contatos_completos.rpy"
+    },
+    {
+      "path": "game/tests/conteudos_localidades.rpy"
+    },
+    {
+      "path": "game/tests/convivencia.rpy"
+    },
+    {
+      "path": "game/tests/corpos_favores.rpy"
+    },
+    {
+      "path": "game/tests/corpos_favores_isolamento.rpy"
+    },
+    {
+      "path": "game/tests/correspondencia.rpy"
+    },
+    {
+      "path": "game/tests/dispositivos.rpy"
+    },
+    {
+      "path": "game/tests/dispositivos_capturas.rpy"
+    },
+    {
+      "path": "game/tests/documentos.rpy"
+    },
+    {
+      "path": "game/tests/documentos_estudos.rpy"
+    },
+    {
+      "path": "game/tests/documentos_estudos_legado.rpy"
+    },
+    {
+      "path": "game/tests/edson_garrafa_20261115.rpy"
+    },
+    {
+      "path": "game/tests/emotes_curadoria_20261115.rpy"
+    },
+    {
+      "path": "game/tests/fachadas_progresso.rpy"
+    },
+    {
+      "path": "game/tests/fachadas_transporte.rpy"
+    },
+    {
+      "path": "game/tests/favores.rpy"
+    },
+    {
+      "path": "game/tests/favores_avisos_sala.rpy"
+    },
+    {
+      "path": "game/tests/favores_campanha.rpy"
+    },
+    {
+      "path": "game/tests/favores_historias.rpy"
+    },
+    {
+      "path": "game/tests/favores_integracao.rpy"
+    },
+    {
+      "path": "game/tests/favores_portas.rpy"
+    },
+    {
+      "path": "game/tests/figurinos.rpy"
+    },
+    {
+      "path": "game/tests/figurinos_expressoes.rpy"
+    },
+    {
+      "path": "game/tests/fundo_seco_copa.rpy"
+    },
+    {
+      "path": "game/tests/gestos_figurinos.rpy"
+    },
+    {
+      "path": "game/tests/global.rpy"
+    },
+    {
+      "path": "game/tests/harmonizacao.rpy"
+    },
+    {
+      "path": "game/tests/hud_faixa.rpy"
+    },
+    {
+      "path": "game/tests/hud_modal.rpy"
+    },
+    {
+      "path": "game/tests/hud_modal_voos.rpy"
+    },
+    {
+      "path": "game/tests/informacoes_cenarios.rpy"
+    },
+    {
+      "path": "game/tests/inspecao.rpy"
+    },
+    {
+      "path": "game/tests/inspecao_continuidade.rpy"
+    },
+    {
+      "path": "game/tests/inspecao_integracao.rpy"
+    },
+    {
+      "path": "game/tests/inspecao_joice.rpy"
+    },
+    {
+      "path": "game/tests/interface.rpy"
+    },
+    {
+      "path": "game/tests/interiores_exploracao.rpy"
+    },
+    {
+      "path": "game/tests/interiores_integracao.rpy"
+    },
+    {
+      "path": "game/tests/interiores_piloto_capturas.rpy"
+    },
+    {
+      "path": "game/tests/intermissoes.rpy"
+    },
+    {
+      "path": "game/tests/joice.rpy"
+    },
+    {
+      "path": "game/tests/joice_cgs_figurinos.rpy"
+    },
+    {
+      "path": "game/tests/joice_percurso.rpy"
+    },
+    {
+      "path": "game/tests/joice_previa.rpy"
+    },
+    {
+      "path": "game/tests/localidades_cenarios.rpy"
+    },
+    {
+      "path": "game/tests/localidades_finais.rpy"
+    },
+    {
+      "path": "game/tests/localizacao.rpy"
+    },
+    {
+      "path": "game/tests/mainquest_documentos.rpy"
+    },
+    {
+      "path": "game/tests/mapa_ancoras.rpy"
+    },
+    {
+      "path": "game/tests/mecanicas.rpy"
+    },
+    {
+      "path": "game/tests/mentoria_saude_sonia.rpy"
+    },
+    {
+      "path": "game/tests/mundo_rotina.rpy"
+    },
+    {
+      "path": "game/tests/music_player.rpy"
+    },
+    {
+      "path": "game/tests/narracao_continuidade.rpy"
+    },
+    {
+      "path": "game/tests/notebook.rpy"
+    },
+    {
+      "path": "game/tests/notebook_acoes.rpy"
+    },
+    {
+      "path": "game/tests/objetos_sala_modal.rpy"
+    },
+    {
+      "path": "game/tests/objetos_sala_modal_capturas.rpy"
+    },
+    {
+      "path": "game/tests/objetos_uso.rpy"
+    },
+    {
+      "path": "game/tests/oficina_farol.rpy"
+    },
+    {
+      "path": "game/tests/oficina_saude.rpy"
+    },
+    {
+      "path": "game/tests/oficina_trocado.rpy"
+    },
+    {
+      "path": "game/tests/ponta_a_ponta.rpy"
+    },
+    {
+      "path": "game/tests/portal_vagas.rpy"
+    },
+    {
+      "path": "game/tests/preparacao_visual_cgs.rpy"
+    },
+    {
+      "path": "game/tests/presenca_elenco.rpy"
+    },
+    {
+      "path": "game/tests/preservacao_integracao.rpy"
+    },
+    {
+      "path": "game/tests/prova_confirmacao.rpy"
+    },
+    {
+      "path": "game/tests/quarto_interativo.rpy"
+    },
+    {
+      "path": "game/tests/quarto_progresso.rpy"
+    },
+    {
+      "path": "game/tests/r28_personagens_capturas.rpy"
+    },
+    {
+      "path": "game/tests/reacoes_visuais.rpy"
+    },
+    {
+      "path": "game/tests/retornos_continuidade.rpy"
+    },
+    {
+      "path": "game/tests/retornos_pessoas.rpy"
+    },
+    {
+      "path": "game/tests/revisao_aprendizagem.rpy"
+    },
+    {
+      "path": "game/tests/revisao_arte_nov10.rpy"
+    },
+    {
+      "path": "game/tests/revisao_percursos.rpy"
+    },
+    {
+      "path": "game/tests/rotas.rpy"
+    },
+    {
+      "path": "game/tests/seis_pontos_espaciais.rpy"
+    },
+    {
+      "path": "game/tests/sonia_enquadramento.rpy"
+    },
+    {
+      "path": "game/tests/terraco_diurno.rpy"
+    },
+    {
+      "path": "game/tests/traducao_abertura.rpy"
+    },
+    {
+      "path": "game/tests/tutorial_guiado.rpy"
+    },
+    {
+      "path": "game/tests/universidade.rpy"
+    },
+    {
+      "path": "game/tests/varal_serie.rpy"
+    },
+    {
+      "path": "game/tl/english/common.rpy"
+    },
+    {
+      "path": "game/tl/english/continuidade_ui.rpy"
+    },
+    {
+      "path": "game/tl/english/data/character_names.rpy"
+    },
+    {
+      "path": "game/tl/english/data/characters.rpy"
+    },
+    {
+      "path": "game/tl/english/data/friends_data.rpy"
+    },
+    {
+      "path": "game/tl/english/estudos_documentos.rpy"
+    },
+    {
+      "path": "game/tl/english/logic/friendship.rpy"
+    },
+    {
+      "path": "game/tl/english/logic/inventory.rpy"
+    },
+    {
+      "path": "game/tl/english/options.rpy"
+    },
+    {
+      "path": "game/tl/english/python/chat_backend.rpy"
+    },
+    {
+      "path": "game/tl/english/screens.rpy"
+    },
+    {
+      "path": "game/tl/english/script.rpy"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/chat_screen.rpy"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/contacts_screen.rpy"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/inventory_screen.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_1_quarto.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_2_escritorio.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_8_cafe_informal.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_10_criacao_casos_uso.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_11_almoco_equipe.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_12_especificacao_requisitos.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_2_codificacao_final.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_codificacao_implementacao.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_19_testes_seguranca.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_20_deploy_final.rpy"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy"
+    },
+    {
+      "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy"
+    },
+    {
+      "path": "game/ui/acoes_integracao.rpy"
+    },
+    {
+      "path": "game/ui/styles/artefato_transforms.rpy"
+    },
+    {
+      "path": "game/ui/styles/chat_styles.rpy"
+    },
+    {
+      "path": "game/ui/styles/fala_destaque.rpy"
+    },
+    {
+      "path": "game/ui/styles/produtos.rpy"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy"
+    },
+    {
+      "path": "game/ui/styles/vida_transforms.rpy"
+    },
+    {
+      "path": "tools/apply_emote_curation.py"
+    },
+    {
+      "path": "tools/arte/estilo_padrao.py"
+    },
+    {
+      "path": "tools/arte/folha.py"
+    },
+    {
+      "path": "tools/arte/galeria/gerar_galeria.py"
+    },
+    {
+      "path": "tools/arte/galeria/modelo.html"
+    },
+    {
+      "path": "tools/arte/gerar_codex.py"
+    },
+    {
+      "path": "tools/arte/gerar_codex_util.py"
+    },
+    {
+      "path": "tools/arte/montar_convivencia_20261114.py"
+    },
+    {
+      "path": "tools/arte/montar_estilo_c.py"
+    },
+    {
+      "path": "tools/arte/montar_mapa.py"
+    },
+    {
+      "path": "tools/arte/montar_rotas_novas.py"
+    },
+    {
+      "path": "tools/arte/montar_saude_v2.py"
+    },
+    {
+      "path": "tools/arte/montar_saude_v3_expressoes.py"
+    },
+    {
+      "path": "tools/arte/montar_saude_v4.py"
+    },
+    {
+      "path": "tools/arte/montar_saude_v5_rostos.py"
+    },
+    {
+      "path": "tools/arte/posproc.py"
+    },
+    {
+      "path": "tools/arte/reparar_staging.py"
+    },
+    {
+      "path": "tools/arte/revisar_convivencia_20261114.py"
+    },
+    {
+      "path": "tools/arte/rostos.py"
+    },
+    {
+      "path": "tools/audio/README.md"
+    },
+    {
+      "path": "tools/audio/apply_voice_curation.py"
+    },
+    {
+      "path": "tools/audio/audio_edit.py"
+    },
+    {
+      "path": "tools/audio/build_bindings.py"
+    },
+    {
+      "path": "tools/audio/build_jobs.py"
+    },
+    {
+      "path": "tools/audio/catalog.py"
+    },
+    {
+      "path": "tools/audio/check_assets.py"
+    },
+    {
+      "path": "tools/audio/curadoria_vozes_20261114.json"
+    },
+    {
+      "path": "tools/audio/favor_inventory.py"
+    },
+    {
+      "path": "tools/audio/favor_pilot.py"
+    },
+    {
+      "path": "tools/audio/favor_pilot_review.py"
+    },
+    {
+      "path": "tools/audio/favor_release.py"
+    },
+    {
+      "path": "tools/audio/favor_tracks.py"
+    },
+    {
+      "path": "tools/audio/feedback_family.py"
+    },
+    {
+      "path": "tools/audio/install_game.py"
+    },
+    {
+      "path": "tools/audio/install_reacoes.py"
+    },
+    {
+      "path": "tools/audio/master_assets.py"
+    },
+    {
+      "path": "tools/audio/mastering.py"
+    },
+    {
+      "path": "tools/audio/music_variants.py"
+    },
+    {
+      "path": "tools/audio/preview_mix.py"
+    },
+    {
+      "path": "tools/audio/produce.py"
+    },
+    {
+      "path": "tools/audio/review_mix.py"
+    },
+    {
+      "path": "tools/audio/test_audio_edit.py"
+    },
+    {
+      "path": "tools/audio/test_audio_export.py"
+    },
+    {
+      "path": "tools/audio/test_bindings.py"
+    },
+    {
+      "path": "tools/audio/test_build_jobs.py"
+    },
+    {
+      "path": "tools/audio/test_catalog.py"
+    },
+    {
+      "path": "tools/audio/test_clone_batch.py"
+    },
+    {
+      "path": "tools/audio/test_favor_pilot.py"
+    },
+    {
+      "path": "tools/audio/test_favor_tracks.py"
+    },
+    {
+      "path": "tools/audio/test_master_resume.py"
+    },
+    {
+      "path": "tools/audio/test_mastering.py"
+    },
+    {
+      "path": "tools/audio/test_resume.py"
+    },
+    {
+      "path": "tools/audio/test_review_mix.py"
+    },
+    {
+      "path": "tools/audio/test_revision_jobs.py"
+    },
+    {
+      "path": "tools/audio/test_voice_bank.py"
+    },
+    {
+      "path": "tools/audio/voice_bank.py"
+    },
+    {
+      "path": "tools/audio/voice_density.py"
+    },
+    {
+      "path": "tools/audit_gestos_figurinos.py"
+    },
+    {
+      "path": "tools/build_background_content_audit.py"
+    },
+    {
+      "path": "tools/build_favores_producao.py"
+    },
+    {
+      "path": "tools/build_full_catalog.py"
+    },
+    {
+      "path": "tools/build_game_guide.py"
+    },
+    {
+      "path": "tools/build_locality_catalog.py"
+    },
+    {
+      "path": "tools/build_story_docs.py"
+    },
+    {
+      "path": "tools/catalog_occurrences.py"
+    },
+    {
+      "path": "tools/check_catalog_preservation.py"
+    },
+    {
+      "path": "tools/check_game_guide.py"
+    },
+    {
+      "path": "tools/check_locality_catalog.py"
+    },
+    {
+      "path": "tools/curadoria_emotes_20261114.json"
+    },
+    {
+      "path": "tools/curadoria_emotes_20261115.json"
+    },
+    {
+      "path": "tools/emotes_cabecas.py"
+    },
+    {
+      "path": "tools/emotes_camera_evidencia.py"
+    },
+    {
+      "path": "tools/emotes_visibilidade.py"
+    },
+    {
+      "path": "tools/test_agenda_semanal.py"
+    },
+    {
+      "path": "tools/test_ajuda_desafios.py"
+    },
+    {
+      "path": "tools/test_artefatos_vivos.py"
+    },
+    {
+      "path": "tools/test_audio_activity_direction.py"
+    },
+    {
+      "path": "tools/test_audio_cenarios.py"
+    },
+    {
+      "path": "tools/test_audio_crossfade.py"
+    },
+    {
+      "path": "tools/test_audio_local.py"
+    },
+    {
+      "path": "tools/test_audio_music_direction.py"
+    },
+    {
+      "path": "tools/test_audio_music_install.py"
+    },
+    {
+      "path": "tools/test_audio_npc_direction.py"
+    },
+    {
+      "path": "tools/test_audio_sfx_runtime.py"
+    },
+    {
+      "path": "tools/test_audio_transition_runtime.py"
+    },
+    {
+      "path": "tools/test_autopiloto_prioridades.py"
+    },
+    {
+      "path": "tools/test_avatares_favores.py"
+    },
+    {
+      "path": "tools/test_campeonato.py"
+    },
+    {
+      "path": "tools/test_catalog_occurrences.py"
+    },
+    {
+      "path": "tools/test_catalog_preservation.py"
+    },
+    {
+      "path": "tools/test_catalogo_extras_manifest.py"
+    },
+    {
+      "path": "tools/test_cgs.py"
+    },
+    {
+      "path": "tools/test_chat_contextual.py"
+    },
+    {
+      "path": "tools/test_chat_roteiro.py"
+    },
+    {
+      "path": "tools/test_cidade_aberta.py"
+    },
+    {
+      "path": "tools/test_conquistas_consulta.py"
+    },
+    {
+      "path": "tools/test_convivencia.py"
+    },
+    {
+      "path": "tools/test_corpos_favores.py"
+    },
+    {
+      "path": "tools/test_cronologia_quarto.py"
+    },
+    {
+      "path": "tools/test_desfecho_saude.py"
+    },
+    {
+      "path": "tools/test_edson_revisao_20261115.py"
+    },
+    {
+      "path": "tools/test_emotes.py"
+    },
+    {
+      "path": "tools/test_entrega_projeto.py"
+    },
+    {
+      "path": "tools/test_fala_dinamica.py"
+    },
+    {
+      "path": "tools/test_favores.py"
+    },
+    {
+      "path": "tools/test_favores_avisos_sala.py"
+    },
+    {
+      "path": "tools/test_favores_integracao.py"
+    },
+    {
+      "path": "tools/test_favores_portas.py"
+    },
+    {
+      "path": "tools/test_figurinos.py"
+    },
+    {
+      "path": "tools/test_figurinos_expressoes.py"
+    },
+    {
+      "path": "tools/test_full_catalog.py"
+    },
+    {
+      "path": "tools/test_game_guide.py"
+    },
+    {
+      "path": "tools/test_harmonizacao.py"
+    },
+    {
+      "path": "tools/test_hud_resumo.py"
+    },
+    {
+      "path": "tools/test_identidades_ui.py"
+    },
+    {
+      "path": "tools/test_interiores_exploracao.py"
+    },
+    {
+      "path": "tools/test_interiores_integracao.py"
+    },
+    {
+      "path": "tools/test_joice.py"
+    },
+    {
+      "path": "tools/test_joice_arte.py"
+    },
+    {
+      "path": "tools/test_joice_previa.py"
+    },
+    {
+      "path": "tools/test_localizacao.py"
+    },
+    {
+      "path": "tools/test_mainquest_documentos.py"
+    },
+    {
+      "path": "tools/test_mapa_rotulos.py"
+    },
+    {
+      "path": "tools/test_mensagens_recebidas.py"
+    },
+    {
+      "path": "tools/test_music_player.py"
+    },
+    {
+      "path": "tools/test_notebook_inicial.py"
+    },
+    {
+      "path": "tools/test_otavio_barba_cheia.py"
+    },
+    {
+      "path": "tools/test_presenca_elenco.py"
+    },
+    {
+      "path": "tools/test_retornos_pessoas.py"
+    },
+    {
+      "path": "tools/test_revisao_rayane_italo.py"
+    },
+    {
+      "path": "tools/test_story_docs.py"
+    },
+    {
+      "path": "tools/test_terraco_diurno.py"
+    },
+    {
+      "path": "tools/test_universidade.py"
+    },
+    {
+      "path": "tools/test_varal_serie.py"
+    },
+    {
+      "path": "tools/test_world_routine.py"
+    }
+  ]
+}

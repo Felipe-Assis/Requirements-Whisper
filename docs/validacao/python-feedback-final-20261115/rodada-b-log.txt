@@ -1,0 +1,75 @@
+main_head=c0f4bfdb6015a5e7b187e1c2ad3a2f347cb62fa2
+python=3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]
+command=python -m unittest discover -s tools -p test_*.py
+Only tempfile locations redirected; no assertions or product inputs patched; bytecode disabled.
+...............................................................................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+.........................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+...............................F...................................................................................................................................................................................................F........................................................................................................................................................................................................................................................manha (1536, 1024) RGB ok
+tarde (1536, 1024) RGB ok
+noite (1536, 1024) RGB ok
+..............
+======================================================================
+FAIL: test_chat_do_piloto_usa_escolhas_reais_sem_rede (test_autopiloto_prioridades.AutopilotoCompatibilidadeTests.test_chat_do_piloto_usa_escolhas_reais_sem_rede)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_autopiloto_prioridades.py", line 48, in test_chat_do_piloto_usa_escolhas_reais_sem_rede
+    self.assertEqual(4, len(fixture.store.chat_history))
+AssertionError: 4 != 1
+
+======================================================================
+FAIL: test_telas_que_pausam_incluem_as_antigas_e_as_quatro_de_exploracao (test_favores_avisos_sala.AvisosEBotaoDeObjetosTests.test_telas_que_pausam_incluem_as_antigas_e_as_quatro_de_exploracao)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_favores_avisos_sala.py", line 30, in test_telas_que_pausam_incluem_as_antigas_e_as_quatro_de_exploracao
+    self.assertEqual(antigas + novas, nomes)
+AssertionError: Lists differ: ['not[94 chars]_explorar', 'interior_observar', 'quarto_objetos'] != ['not[94 chars]_explorar', 'interior_observar', 'quarto_objetos', 'im_resumo']
+
+Second list contains 1 additional elements.
+First extra element 8:
+'im_resumo'
+
+  ['notebook_registros',
+   'inventory_screen',
+   'contacts_screen',
+   'choice',
+   'favor_explorar',
+   'interior_explorar',
+   'interior_observar',
+-  'quarto_objetos']
+?                  ^
+
++  'quarto_objetos',
+?                  ^
+
++  'im_resumo']
+
+----------------------------------------------------------------------
+Ran 594 tests in 69.496s
+
+FAILED (failures=2)

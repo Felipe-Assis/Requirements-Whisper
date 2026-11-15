@@ -12,7 +12,7 @@ TodoWrite não está exposto nesta sessão. Esta lista e as tarefas do Orca regi
 - [x] Implementar as frentes isoladas de código, audiovisual e arte, com testes e relatórios próprios.
 - [x] Revisar cada frente e corrigir achados antes da integração.
 - [x] Integrar as frentes e executar verificações representativas nas três campanhas; limites de cobertura permanecem documentados.
-- [ ] **Em andamento:** fechar a rodada adicional de 15/11, catálogo atualizado, verificação final e registro de limpeza e exceções.
+- [x] Fechar a rodada adicional de 15/11: funcionalidades na main local, catálogo atualizado, verificações e exceções de limpeza registradas em `docs/validacao/fechamento-feedback-20261115.md`.
 
 ### Estado atual da rodada adicional de 15/11
 
@@ -22,9 +22,9 @@ TodoWrite não está exposto nesta sessão. Esta lista e as tarefas do Orca regi
 - [x] Integrar chat com espera local de um segundo e histórico maior, sinal antes das mensagens e correção de avisos após rollback.
 - [x] Integrar 79 momentos de emotes e recalibrar âncoras das artes atuais, mantendo a iconografia existente.
 - [x] Integrar pausa dos avisos durante o resumo e evidências da composição com o HUD de local, sem alterar ganhos reais.
-- [ ] Atualizar e conferir catálogo HTML com capturas reais atuais (Luna).
-- [ ] Concluir checagem do código integrado e atualizar inventários gerados depois da documentação.
-- [ ] Fechar os recursos restantes com exceções explícitas; nenhuma exclusão bloqueada será contornada.
+- [x] Atualizar e conferir catálogo HTML com capturas reais atuais (Luna), corrigindo a codificação do relatório pela coordenação.
+- [x] Concluir checagem do código integrado: 594 testes Python sem skips, ensaio SDK integrado e inventários regenerados.
+- [x] Fechar os recursos restantes com exceções explícitas; nenhuma exclusão bloqueada foi contornada. Cinco worktrees desta rodada removidos; anteriores e temporários preservados estão inventariados.
 
 As tabelas e mensagens abaixo registram a execução histórica; seus estados iniciais não substituem este acompanhamento atual. Não houve playthrough humano completo nem escuta humana de todos os sons. Saves reais não podem ser removidos ou restaurados para limpar testes.
 

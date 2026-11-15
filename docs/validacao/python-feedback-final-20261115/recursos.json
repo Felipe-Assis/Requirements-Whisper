@@ -1,0 +1,37 @@
+{
+  "owner": "coordinator run_1468f91d1609",
+  "review_date": "2026-11-22",
+  "cleanup": "Deletion command rejected before execution; no alternative attempted.",
+  "blocked_roots": [
+    {
+      "path": "X:/dev-tmp/Requirements-Whisper/coordenacao-feedback-final-20261115b",
+      "exists": true
+    },
+    {
+      "path": "X:/dev-tmp/Requirements-Whisper/coordenacao-feedback-final-20261115c",
+      "exists": true
+    },
+    {
+      "path": "X:/dev-tmp/Requirements-Whisper/coordenacao-fechamento-20261115a",
+      "exists": true
+    },
+    {
+      "path": "X:/dev-tmp/Requirements-Whisper/propostas-otavio-edson-20261115a",
+      "exists": true
+    }
+  ],
+  "worktrees_after_cleanup": "worktree C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper\nHEAD 9f82d6a07375086bf723f5f4a075e8bdd073d7f9\nbranch refs/heads/main\n\nworktree C:/Users/Felipe/orca/workspaces/Requirements-Whisper/jogabilidade-arte-codex\nHEAD 8c73370fbba0896d4b5c7918f59ce99b01c86672\nbranch refs/heads/Felipe-Assis/jogabilidade-arte-codex\n\nworktree C:/Users/Felipe/orca/workspaces/Requirements-Whisper/jogabilidade-luna-catalogo\nHEAD db41fc5a020c36f2b99ee83ff9c66031ecb0ccaa\nbranch refs/heads/Felipe-Assis/jogabilidade-luna-catalogo\n\nworktree C:/Users/Felipe/orca/workspaces/Requirements-Whisper/jogabilidade-sol\nHEAD 6d9b70aa498ed5e84cfb4bc75392d157d1f99dd2\nbranch refs/heads/Felipe-Assis/jogabilidade-sol\n\nworktree C:/Users/Felipe/orca/workspaces/Requirements-Whisper/jogabilidade-terra\nHEAD ce2b554f35ac1553c49d75a49fc0454901da97ee\nbranch refs/heads/Felipe-Assis/jogabilidade-terra\n\nworktree X:/dev-tmp/requirements-whisper/sonnet-catalogo-extras-wt\nHEAD 1685a9823bee78f57776b9307721ac2d470ed49c\nbranch refs/heads/Felipe-Assis/catalogo-extras-capturas\n\n",
+  "disk_bytes": {
+    "C:/": {
+      "total": 999103131648,
+      "used": 914315292672,
+      "free": 84787838976
+    },
+    "X:/": {
+      "total": 1000186310656,
+      "used": 691583074304,
+      "free": 308603236352
+    }
+  },
+  "docker": "Not used. Final docker ps -a and image ls failed because DockerDesktopLinuxEngine pipe is absent. No start/prune attempted."
+}
