@@ -7,10 +7,12 @@ contrato registra a referência histórica, mas não impede novos commits.
 import argparse
 import ast
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import sys
+import tokenize
 
 
 CONTRACT = "docs/catalogo/preservation-contract.json"
@@ -116,11 +118,111 @@ def _file_references(value):
             yield from _file_references(child)
 
 
+def _line_code(line):
+    """Remove comentário inline; a segunda visão também oculta strings."""
+    masked = list(line)
+    end = len(line)
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(line).readline):
+            if token.type == tokenize.COMMENT:
+                end = token.start[1]
+                break
+            if token.type == tokenize.STRING:
+                masked[token.start[1]:token.end[1]] = " " * (token.end[1] - token.start[1])
+    except (tokenize.TokenError, IndentationError):
+        # Linhas Ren'Py podem deixar parênteses abertos; não as executamos.
+        pass
+    return line[:end].rstrip(), "".join(masked[:end]).rstrip()
+
+
 def _source_file_references(text):
-    # Só caminhos literais de mídia. Nomes montados em runtime continuam
-    # dependendo do lint e dos testes do motor.
-    return {"game/" + path for path in re.findall(
-        r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', _active(text))}
+    lines = [_line_code(line) for line in _active(text).splitlines()]
+    code = "\n".join(masked for _, masked in lines)
+    # Único template nomeado contratado: sem seguir variáveis arbitrárias.
+    emote_uses = [code[match.end():].split("\n", 1)[0].lstrip()
+                  for match in re.finditer(r"\bVN_EMOTE_ARTE\b", code)]
+    emote_consumer = (
+        len(re.findall(r"(?m)^\s*VN_EMOTE_ARTE\s*=", code)) == 1
+        and any(re.match(r"\.format\s*\(", use) for use in emote_uses)
+        and all(re.match(r"\.format\s*\(|=(?!=)", use) for use in emote_uses)
+    )
+    references = set()
+    for line, _ in lines:
+        for match in re.finditer(r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', line):
+            path = match[1]
+            suffix = line[match.end():].lstrip()
+            if re.search(r"\{[^{}]*\}", path) and re.match(r"\.format\s*\(", suffix):
+                continue
+            if "%" in path and suffix.startswith("%"):
+                continue
+            if (path == "images/evolucao/jogabilidade/emotes/{}.png"
+                    and re.fullmatch(r"\s*VN_EMOTE_ARTE\s*=\s*", line[:match.start()])
+                    and emote_consumer):
+                continue
+            # Sem uso explícito de formatação, inclusive %c em "completo",
+            # o caminho continua verificável. Ambiguidade não concede PASS.
+            references.add("game/" + path)
+    return references
+
+
+def _contact_tile_valid(text):
+    """Reconhece o tile conhecido: bindings únicos, guardas e ação simples."""
+    expected = {
+        "_contato": ast.dump(ast.parse('_contato = getattr(store, "contato_" + cid)')),
+        "_disponivel": ast.dump(ast.parse("_disponivel = chat_contato_disponivel(cid)")),
+    }
+    call = ast.dump(ast.parse('Call("chat_amigo")', mode="eval").body)
+    allowed = {call, ast.dump(ast.parse('SetVariable("amigo_selecionado", cid)', mode="eval").body),
+               ast.dump(ast.parse('Hide("contacts_screen")', mode="eval").body)}
+    writes = {name: [] for name in expected}
+    parents, active_actions = [], []
+    for number, raw in enumerate(text.splitlines()):
+        line, _ = _line_code(raw)
+        stripped = line.strip()
+        if not stripped:
+            continue
+        indent = len(line) - len(line.lstrip())
+        while parents and indent <= parents[-1][0]:
+            parents.pop()
+        conditions = [(header, n) for _, header, n in parents
+                      if re.match(r"(?:if|elif|else)\b", header)]
+        # Esses blocos exigiriam interpretar outro fluxo, fora deste contrato.
+        if re.match(r"(?:python|for)\b", stripped):
+            return False
+        if stripped.startswith("$"):
+            try:
+                tree = ast.parse(stripped[1:].strip())
+            except SyntaxError:
+                return False
+            for node in ast.walk(tree):
+                if (isinstance(node, ast.Name) and node.id in writes
+                        and isinstance(node.ctx, (ast.Store, ast.Del))):
+                    writes[node.id].append((number, ast.dump(tree), conditions))
+        if action_line := re.match(r"action\s+(.*)", stripped):
+            try:
+                action = ast.parse(action_line[1], mode="eval").body
+            except SyntaxError:
+                return False
+            if not (isinstance(action, ast.Constant) and action.value is None):
+                actions = action.elts if isinstance(action, ast.List) else [action]
+                atoms = [ast.dump(item) for item in actions]
+                if (not atoms or atoms[-1] != call or atoms.count(call) != 1
+                        or any(atom not in allowed for atom in atoms)
+                        or [header for header, _ in conditions] != ["if _contato:", "if _disponivel:"]):
+                    return False
+                active_actions.append((number, conditions))
+        if stripped.endswith(":"):
+            parents.append((indent, stripped, number))
+    if not active_actions or any(len(bindings) != 1 for bindings in writes.values()):
+        return False
+    contact, available = writes["_contato"][0], writes["_disponivel"][0]
+    if contact[1] != expected["_contato"] or contact[2] or available[1] != expected["_disponivel"]:
+        return False
+    return all(
+        contact[0] < guards[0][1] < available[0] < guards[1][1] < number
+        and available[2] == [guards[0]]
+        for number, guards in active_actions
+    )
 
 
 def check_repository(repo):
@@ -207,7 +309,11 @@ def check_repository(repo):
         text = texts.get(rule["path"], "")
         if rule.get("scope"):
             text = _scope(text, rule["scope"])
+        if rule["id"] == "contacts.flags":
+            text = "\n".join(_line_code(line)[0] for line in text.splitlines())
         valid = all(re.search(pattern, text, re.M) for pattern in rule.get("patterns", []))
+        if rule["id"] == "contacts.flags":
+            valid = valid and _contact_tile_valid(text)
         if rule.get("first_transfer"):
             first = re.search(r"^\s*(call|jump)\s+(\w+)", text, re.M)
             valid = valid and first is not None and list(first.groups()) == rule["first_transfer"]
