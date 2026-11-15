@@ -58,8 +58,11 @@ def install_feedback(manifest):
         "item_emprestado": {"asset": "item_lend", "priority": 2, "pilot": "fb_item_emprestado"},
         "item_devolvido": {"asset": "item_return", "priority": 2, "pilot": "fb_item_devolvido"},
         "mensagem": {"asset": "fb_mensagem", "priority": 2, "previous": "message_new"},
-        "missao": {"asset": "fb_missao", "priority": 2, "previous": "objective_update"},
-        "conclusao": {"asset": "fb_conclusao", "priority": 3},
+        "missao": {"asset": "favor_update", "priority": 2, "pilot": "fb_missao"},
+        "conclusao": {"asset": "favor_complete", "priority": 3, "pilot": "fb_conclusao"},
+        # Acesso à mochila e kit preparado (Sonnet): mesmo som de acesso já existente.
+        "acesso": {"asset": "reward_access", "priority": 2},
+        "kit": {"asset": "reward_access", "priority": 2},
         "fim_dia": {"asset": "day_end", "priority": 3, "pilot": "fb_fim_dia"},
     }
     FEEDBACK_DOC.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -92,6 +95,9 @@ def install_variants(manifest, selection):
                        "sha256": digest, "seconds": round(alt["seconds"], 3),
                        "true_peak_4x_dbtp": round(alt["true_peak_4x_dbtp"], 2)})
     manifest["voice_variants"] = variants
+    # Os segundos takes não foram ouvidos nem transcritos: ficam instalados para
+    # A/B humano, mas a alternância só liga depois dessa conferência.
+    manifest["voice_variants_ativas"] = False
     manifest["files"] = list(files.values())
     VARIANTS_DOC.write_text(json.dumps({
         "about": "Segundo take real do banco para os gestos mais usados (uso estático >= 2 em tools/audio/voice_density.py).",

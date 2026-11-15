@@ -46,8 +46,7 @@ testsuite audio_local:
         assert eval renpy.music.get_playing() == RW_AUDIO_ASSETS["music"]["saude_escuta"]
 
     testcase voz_pelo_dialogo:
-        click id "what"
-        pause until "Uhum. Vou conferir com você."
+        advance until "Uhum. Vou conferir com você."
         pause .1
         assert eval ("voice", ("developer_requirements", "concordancia")) in RW_AUDIO_LOG
         assert eval renpy.music.get_playing(channel="voice") == RW_AUDIO["voices"]["developer_requirements"]["concordancia"]
@@ -75,11 +74,9 @@ testsuite audio_local:
         assert eval renpy.music.get_playing(channel="voice") == RW_AUDIO["voices"]["neusa"]["duvida"]
 
     testcase resposta_vocal_na_linha_seguinte:
-        click id "what"
-        pause until "Uhum. Vou conferir com você."
+        advance until "Uhum. Vou conferir com você."
         pause until eval renpy.music.get_playing(channel="voice") is not None timeout 3
-        click id "what"
-        pause until "Ah, agora entendi."
+        advance until "Ah, agora entendi."
         pause .1
         assert eval ("voice", ("co_mentora", "percepcao")) in RW_AUDIO_LOG
         assert eval renpy.music.get_playing(channel="voice") == RW_AUDIO["voices"]["co_mentora"]["percepcao"]
@@ -175,8 +172,7 @@ testsuite audio_reacoes:
         run Jump("rw_audio_teste_reacoes")
         pause until "Reações vocais."
         $ rw_audio_n = len(RW_AUDIO_LOG)
-        click id "what"
-        pause until "Exato. Vamos conferir o fluxo."
+        advance until "Exato. Vamos conferir o fluxo."
         pause .1
         assert eval ("voice", ("developer_requirements", "concordancia")) in RW_AUDIO_LOG[rw_audio_n:]
         assert eval ("voice_file", RW_AUDIO["voices"]["developer_requirements"]["concordancia"]) in RW_AUDIO_LOG[rw_audio_n:]
@@ -188,11 +184,18 @@ testsuite audio_reacoes:
         advance until "Fim das reações."
         assert eval not any(kind == "voice" for kind, value in RW_AUDIO_LOG[rw_audio_m:])
 
-    testcase variantes_reais_alternam_sem_repetir:
+    testcase variantes_nao_ouvidas_ficam_desligadas_por_padrao:
+        # Segundo take ainda sem escuta: o preferido toca sempre.
+        assert eval RW_AUDIO.get("voice_variants_ativas") is False
         $ rw_audio_a = rw_audio_voice_file("developer_requirements", "concordancia")
         $ rw_audio_b = rw_audio_voice_file("developer_requirements", "concordancia")
-        assert eval rw_audio_a == RW_AUDIO["voices"]["developer_requirements"]["concordancia"]
-        assert eval rw_audio_b != rw_audio_a and renpy.loadable(rw_audio_b)
+        assert eval rw_audio_a == rw_audio_b == RW_AUDIO["voices"]["developer_requirements"]["concordancia"]
+        # Ligadas para o A/B, alternam com o arquivo real instalado.
+        $ RW_AUDIO["voice_variants_ativas"] = True
+        $ rw_audio_c = rw_audio_voice_file("developer_requirements", "concordancia")
+        $ rw_audio_d = rw_audio_voice_file("developer_requirements", "concordancia")
+        $ RW_AUDIO["voice_variants_ativas"] = False
+        assert eval rw_audio_c != rw_audio_d and renpy.loadable(rw_audio_c) and renpy.loadable(rw_audio_d)
 
     testcase foco_e_documento_ficam_em_silencio:
         run Jump("rw_audio_teste_silencio")
@@ -236,6 +239,34 @@ testsuite audio_reacoes:
         $ config.skipping = None
         assert eval len(RW_AUDIO_LOG) == rw_audio_m
         assert eval all(renpy.loadable(RW_AUDIO_ASSETS["ui"][spec["asset"]]) for spec in RW_AUDIO["feedback"].values())
+
+    testcase conquista_logo_apos_resultado_entra_na_fila:
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        run Function(rw_audio_feedback, "adequado")
+        run Function(rw_audio_ui, "achievement_unlocked", 3)
+        assert eval ("ui_queued", "achievement_unlocked") in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["fb_adequado"]
+        pause until eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] timeout 3
+
+    testcase item_depois_de_concluir_favor_nao_corta:
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        run Function(rw_audio_ui, "favor_complete", 3)
+        pause .3
+        run Function(rw_audio_feedback, "item_recebido")
+        assert eval ("feedback_queued", "item_recebido") in RW_AUDIO_LOG[rw_audio_n:]
+        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["favor_complete"]
+
+    testcase acesso_e_kit_tocam_o_som_de_acesso:
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        run Function(rw_audio_feedback, "acesso")
+        assert eval renpy.music.get_playing(channel="rw_notice") == RW_AUDIO_ASSETS["ui"]["reward_access"]
+        assert eval RW_AUDIO["feedback"]["kit"]["asset"] == "reward_access"
+        assert eval rw_audio_feedback("evento_que_nao_existe") is None
 
 testsuite audio_favores:
     before testcase:

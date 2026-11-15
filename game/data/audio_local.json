@@ -9254,18 +9254,28 @@
       "previous": "message_new"
     },
     "missao": {
-      "asset": "fb_missao",
+      "asset": "favor_update",
       "priority": 2,
-      "previous": "objective_update"
+      "pilot": "fb_missao"
     },
     "conclusao": {
-      "asset": "fb_conclusao",
-      "priority": 3
+      "asset": "favor_complete",
+      "priority": 3,
+      "pilot": "fb_conclusao"
+    },
+    "acesso": {
+      "asset": "reward_access",
+      "priority": 2
+    },
+    "kit": {
+      "asset": "reward_access",
+      "priority": 2
     },
     "fim_dia": {
       "asset": "day_end",
       "priority": 3,
       "pilot": "fb_fim_dia"
     }
-  }
+  },
+  "voice_variants_ativas": false
 }

@@ -46,31 +46,6 @@ init 20 python:
     def rw_audio_allowed():
         return not renpy.is_skipping() and not renpy.in_rollback()
 
-    def rw_audio_ui(name, priority=1):
-        global _rw_audio_ui_time, _rw_audio_ui_priority
-        if not rw_audio_allowed():
-            return False
-        path = RW_AUDIO_ASSETS["ui"].get(name)
-        if not path:
-            return False
-        now = _rw_audio_time.monotonic()
-        if now - _rw_audio_ui_time < .22 and priority <= _rw_audio_ui_priority:
-            return False
-        state = _rw_audio_feedback_state
-        if now < state["until"] and priority < state["priority"]:
-            # Um resultado em curso não é mascarado: avisos secundários entram
-            # depois dele; foco/clique transitório é descartado.
-            if priority < 2:
-                rw_audio_log("ui_suppressed", (name, "feedback"))
-                return False
-            renpy.music.queue(path, channel="rw_notice", loop=False, relative_volume=.7)
-            rw_audio_log("ui_queued", name)
-            return True
-        _rw_audio_ui_time, _rw_audio_ui_priority = now, priority
-        renpy.music.play(path, channel="rw_notice", loop=False, relative_volume=.7)
-        rw_audio_log("ui", name)
-        return True
-
     def _rw_audio_seconds(path):
         import wave as _rw_wave
         try:
@@ -81,6 +56,45 @@ init 20 python:
 
     _rw_audio_feedback_seconds = {}
 
+    def _rw_audio_notice(path, priority, kind, name, volume):
+        """Único ponto que decide tocar, enfileirar ou descartar em rw_notice.
+
+        Vale para avisos de interface e para eventos semânticos. Som de
+        prioridade maior em curso não é cortado; dentro de 0,22 s, uma rajada
+        de prioridade igual ou menor também não corta o anterior. Nesses dois
+        casos, ganhos (prioridade >= 2) esperam na fila e toques de foco ou
+        confirmação (prioridade 1) são descartados.
+        """
+        global _rw_audio_ui_time, _rw_audio_ui_priority
+        now = _rw_audio_time.monotonic()
+        state = _rw_audio_feedback_state
+        seconds = _rw_audio_feedback_seconds.get(path)
+        if seconds is None:
+            seconds = _rw_audio_feedback_seconds[path] = _rw_audio_seconds(path)
+        busy = now < state["until"] and priority < state["priority"]
+        burst = now - _rw_audio_ui_time < .22 and priority <= _rw_audio_ui_priority
+        if busy or burst:
+            if priority < 2:
+                rw_audio_log(kind + "_suppressed", (name, "masked" if busy else "debounce"))
+                return False
+            renpy.music.queue(path, channel="rw_notice", loop=False, relative_volume=volume)
+            state["until"] = max(state["until"], now) + seconds
+            rw_audio_log(kind + "_queued", name)
+            return True
+        renpy.music.play(path, channel="rw_notice", loop=False, relative_volume=volume)
+        state["until"], state["priority"] = now + seconds, priority
+        _rw_audio_ui_time, _rw_audio_ui_priority = now, priority
+        rw_audio_log(kind, name)
+        return True
+
+    def rw_audio_ui(name, priority=1):
+        if not rw_audio_allowed():
+            return False
+        path = RW_AUDIO_ASSETS["ui"].get(name)
+        if not path:
+            return False
+        return _rw_audio_notice(path, priority, "ui", name, .7)
+
     def rw_audio_feedback(evento):
         """Som de um evento semântico real (resultado, item, mensagem, missão).
 
@@ -88,39 +102,25 @@ init 20 python:
         registra acerto, posse, tempo ou amizade. Ordem de prioridade:
         resultado > conclusão/apoio > item/registro/mensagem > confirmação.
         Mesmo evento na mesma fala em até 1 s é ignorado (idempotência).
+        Evento fora da tabela devolve None, para o chamador poder usar outro som.
         """
-        global _rw_audio_ui_time, _rw_audio_ui_priority
         spec = RW_AUDIO.get("feedback", {}).get(evento)
-        if not spec or not rw_audio_allowed():
+        if not spec:
+            rw_audio_log("feedback_unknown", evento)
+            return None
+        if not rw_audio_allowed():
             return False
         path = RW_AUDIO_ASSETS["ui"].get(spec["asset"])
         if not path:
             return False
-        priority = spec.get("priority", 1)
         now = _rw_audio_time.monotonic()
         state = _rw_audio_feedback_state
         key = (evento, renpy.get_filename_line())
         if key == state["key"] and now - state["time"] < 1.0:
             rw_audio_log("feedback_suppressed", (evento, "duplicate"))
             return False
-        seconds = _rw_audio_feedback_seconds.get(path)
-        if seconds is None:
-            seconds = _rw_audio_feedback_seconds[path] = _rw_audio_seconds(path)
-        if now < state["until"] and priority < state["priority"]:
-            if priority <= 1:
-                # Confirmação nunca cobre o resultado que acabou de soar.
-                rw_audio_log("feedback_suppressed", (evento, "masked"))
-                return False
-            renpy.music.queue(path, channel="rw_notice", loop=False, relative_volume=.75)
-            state["until"] += seconds
-            state["key"], state["time"] = key, now
-            rw_audio_log("feedback_queued", evento)
-            return True
-        renpy.music.play(path, channel="rw_notice", loop=False, relative_volume=.75)
-        state.update(until=now + seconds, priority=priority, key=key, time=now)
-        _rw_audio_ui_time, _rw_audio_ui_priority = now, priority
-        rw_audio_log("feedback", evento)
-        return True
+        state["key"], state["time"] = key, now
+        return _rw_audio_notice(path, spec.get("priority", 1), "feedback", evento, .75)
 
     def rw_audio_reaction(text):
         text = _rw_audio_re.sub(r"\{[^}]*\}", "", text or "").strip()
@@ -140,9 +140,9 @@ init 20 python:
 
     def rw_audio_voice_file(cid, reaction):
         # Takes reais do banco alternam por pessoa e reação; o primeiro é
-        # sempre o preferido, então a mesma gravação não repete em seguida.
+        # sempre o preferido. Desligado até a escuta dos segundos takes.
         options = RW_AUDIO.get("voice_variants", {}).get(cid, {}).get(reaction)
-        if options:
+        if options and RW_AUDIO.get("voice_variants_ativas"):
             return options[_rw_audio_turn(("voice", cid, reaction), len(options))]
         return RW_AUDIO["voices"].get(cid, {}).get(reaction)
 
@@ -526,9 +526,11 @@ init 20 python:
         if semantic:
             rw_audio_feedback(semantic)
             return
-        cue = {"atualizado":"favor_update", "entregue":"reward_object"}.get(event)
-        if cue:
-            rw_audio_ui(cue, 2)
+        if event == "atualizado":
+            # Etapa de favor = avanço de missão; o manifesto mantém favor_update.
+            rw_audio_feedback("missao")
+        elif event == "entregue":
+            rw_audio_ui("reward_object", 2)
 
     def rw_audio_energy(before, after, reason):
         if before != after:
