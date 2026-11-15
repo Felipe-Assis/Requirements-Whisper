@@ -13,8 +13,8 @@ label scene_4_retorno_casa:
 
         if not im_retorno_apresentado(1):
             $ advance_minutes(50)
-        "O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa."
-        "As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório."
+        "{i}O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.{/i}" id scene_4_retorno_casa_c297cdbb
+        "{i}As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.{/i}" id scene_4_retorno_casa_5f756954
         play sound "audio/effects/bus.ogg"
         pause 1.2
         stop sound
@@ -27,28 +27,31 @@ label scene_4_retorno_casa:
     scene bg quarto_noite
     with fade
 
-    "De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia."
+    "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}" id scene_4_retorno_casa_4c537678
     show item notebook_aberto as notebook at notebook_na_mesa
     show screen memoria_do_dia
     pause 0.5
 
-    "Você abre o arquivo de anotações:"
+    "{i}Você abre o arquivo de anotações:{/i}" id scene_4_retorno_casa_86be03de
     window hide
     pause 1.0
     window show
 
-    "• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas"
+    $ anotacoes_disponiveis.add("sa_doc_anotacoes_sem1")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("sa_doc_anotacoes_sem1"))
+    window show
 
     $ advance_minutes(7)
     # Simulando uso do notebook/celular
-    "Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem."
+    "{i}Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.{/i}" id scene_4_retorno_casa_39927bd5
     play sound "audio/effects/cell_vibration.ogg"
     pause 0.6
 
     hide screen memoria_do_dia
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem pelo app) Olá, [player_name]! Parabéns pelo seu primeiro dia! Se precisar de qualquer coisa, pode contar comigo. Amanhã começamos a preparar as entrevistas com os stakeholders. Inclusive, não esquece de revisar o questionário clínico que está no drive da equipe!"
-    "Você sorri. É um alívio sentir que a equipe te acolheu bem."
+    "{i}Você sorri. É um alívio sentir que a equipe te acolheu bem.{/i}"
     hide developer_requirements
     $ add_friendship_point("developer_requirements", 1)
     $ advance_minutes(2)
@@ -58,23 +61,23 @@ label scene_4_retorno_casa:
     call screen contacts_screen
 
     # Pequena transição de tempo
-    "Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia."
+    "{i}Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.{/i}" id scene_4_retorno_casa_815554b9
     play music music_home_dreamy fadein 1.5
     scene bg cozinha_noite
     with dissolve
     $ advance_minutes(20)
-    "No caminho para a cozinha, você cruza com seu colega de república."
+    "{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}" id scene_4_retorno_casa_5e3a40e0
     show npc_roommate neutral at right_zoom
     npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
     call convivencia_trocar_contato("npc_roommate")
     hide npc_roommate
-    "Vocês conversam rapidamente e logo você volta para o quarto."
+    "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}" id scene_4_retorno_casa_054ba4dc
 
     scene bg quarto_noite
     with dissolve
     $ advance_minutes(5)
 
-    "Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:"
+    "{i}Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:{/i}"
     "Hoje percebi como a teoria sobre metodologias ágeis vista na faculdade realmente faz sentido no mundo real."
     "A colaboração da equipe e a comunicação constante foram essenciais para entender como o trabalho flui na prática."
 

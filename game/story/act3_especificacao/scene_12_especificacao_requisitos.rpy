@@ -30,7 +30,10 @@ label scene_12_especificacao_requisitos:
     pause 0.4
     window show
 
-    "\"RF01: O sistema deve permitir o cadastro do paciente conforme a seção de Identificação do formulário de história clínica.\"\n\"Critério de aceitação: Cadastro validado e paciente exibido imediatamente na listagem, com todos os campos obrigatórios destacados e verificados.\""
+    $ sa_revisao_documentos.add("sa_doc_revisao_rf01")
+    window hide
+    call screen av_documento_tela(sa_revisao_documento("sa_doc_revisao_rf01"))
+    window show
 
     "{i}Você percebe que faltava detalhar quais campos são obrigatórios e como validar duplicidade de CPF, como a [NOME_DOUTORA_1] pediu na entrevista. Corrige no documento e sinaliza como melhoria.{/i}"
 
@@ -108,7 +111,10 @@ label scene_12_especificacao_requisitos:
     pause 0.3
     window show
 
-    "\"RF08A: O sistema deve permitir o cálculo automático da dependência tabágica do paciente com base na escala de Fagerström. Para informar a dependência tabágica, considerar pontuações: entre 0 e 2 == Muito baixa; 3 e 4 Baixa; 5 == Média; 6 e 7 == Elevada; entre 8 e 10 == Muito Elevada.\""
+    $ sa_revisao_documentos.add("sa_doc_revisao_rf08a")
+    window hide
+    call screen av_documento_tela(sa_revisao_documento("sa_doc_revisao_rf08a"))
+    window show
     show developer_requirements neutral at left_zoom
     developer_requirements "Esse é mais detalhado, mas ainda pode ser melhor. Vê algum ponto a aprimorar?"
 
@@ -143,7 +149,10 @@ label scene_12_especificacao_requisitos:
     pause 0.3
     window show
 
-    "\"DR01: O sistema deve garantir que o tempo de resposta para carregamento completo das interfaces de cadastro de paciente e consulta ao prontuário clínico seja inferior a 2 segundos, em pelo menos 95\% das requisições realizadas sob carga normal (até 100 usuários simultâneos), em ambiente de produção.\""
+    $ sa_revisao_documentos.add("sa_doc_revisao_dr01")
+    window hide
+    call screen av_documento_tela(sa_revisao_documento("sa_doc_revisao_dr01"))
+    window show
     show developer_requirements neutral at left_zoom
     developer_requirements "Agora um de desempenho. Vê alguma ambiguidade ou informação que precisa de reforço?"
 

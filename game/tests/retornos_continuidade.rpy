@@ -243,6 +243,9 @@ testsuite retornos_continuidade:
         elif eval caso[0] == "startup" and caso[1] == 1:
             advance until "Em casa, você larga a mochila"
         elif eval caso[0] == "startup":
+            advance until screen "av_documento_tela"
+            assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_anotacoes_sem2"
+            keysym "K_ESCAPE"
             advance until "Em casa, mochila na cadeira"
         elif eval caso[1] == 1:
             advance until "Primeira semana em empresa grande"

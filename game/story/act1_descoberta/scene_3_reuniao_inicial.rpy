@@ -8,8 +8,8 @@ label scene_3_reuniao_inicial:
     play music music_office_concentrated_1 fadein 2.0
 
     $ advance_minutes(15)
-    "Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto."
-    "O clima é leve, todos estão curiosos sobre como será trabalhar juntos."
+    "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}" id scene_3_reuniao_inicial_32918e0b
+    "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}" id scene_3_reuniao_inicial_66d4badd
     $ advance_minutes(5)
 
     # 1º bloco: developer_requirements + developer_ai
@@ -116,7 +116,7 @@ label scene_3_reuniao_inicial:
     # Mini-evento social: developer_quality sugere um café rápido para relaxar
     show developer_quality positive at right_zoom
     developer_quality "Antes de continuarmos, que tal um café? Troca de ideia descontraída faz bem para o time."
-    "O grupo ri e concorda, criando clima acolhedor. Você se sente cada vez mais parte da equipe."
+    "{i}O grupo ri e concorda, criando clima acolhedor. Você se sente cada vez mais parte da equipe.{/i}"
     hide developer_quality
     $ advance_minutes(4)
 
@@ -140,7 +140,7 @@ label scene_3_reuniao_inicial:
 
     stop music fadeout 2.0
 
-    "Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo."
+    "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}" id scene_3_reuniao_inicial_9898ed3b
 
     hide polo_pauta
     return
