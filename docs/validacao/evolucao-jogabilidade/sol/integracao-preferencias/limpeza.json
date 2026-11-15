@@ -1,0 +1,19 @@
+﻿{
+    "existe":  true,
+    "caminho":  "X:/dev-tmp/Requirements-Whisper/sol-integracao-preferencias-20261115a",
+    "discos":  [
+                   {
+                       "Name":  "C",
+                       "Free":  81672429568,
+                       "Used":  917428817920
+                   },
+                   {
+                       "Name":  "X",
+                       "Free":  343505555456,
+                       "Used":  656680755200
+                   }
+               ],
+    "revisao":  "fechamento",
+    "responsavel":  "coordenacao",
+    "status":  "exclusao bloqueada pela politica; sem nova tentativa"
+}

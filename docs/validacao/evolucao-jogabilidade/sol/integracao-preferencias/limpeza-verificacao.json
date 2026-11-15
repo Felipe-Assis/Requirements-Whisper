@@ -1,0 +1,28 @@
+﻿{
+    "reparse_points":  0,
+    "revisao":  "fechamento da entrega",
+    "processos":  0,
+    "caminho":  "X:\\dev-tmp\\Requirements-Whisper\\sol-integracao-preferencias-20261115a",
+    "status":  "verificado antes da limpeza",
+    "quantidade_arquivos":  862,
+    "bytes":  104117461,
+    "responsavel":  "coordenacao",
+    "ancestrais":  [
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp\\Requirements-Whisper\\sol-integracao-preferencias-20261115a"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp\\Requirements-Whisper"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\"
+                       }
+                   ]
+}

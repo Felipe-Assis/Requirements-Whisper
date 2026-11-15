@@ -1,0 +1,10 @@
+{
+  "main": "9197009",
+  "sonnet": "66dcf5c",
+  "componente": "game/scripts/mechanics/tutorial_guiado.rpy",
+  "arquivos_copiados": 373,
+  "assets_somente_leitura": "C:\\Users\\Felipe\\orca\\workspaces\\Requirements-Whisper\\jogabilidade-sol\\game",
+  "sha256_componente_sonnet": "7b17a8afb0dcd8ab785432a89d5128d1336442186488ff5ad0cd2e0b85e7a20e",
+  "sha256_teste_ensaio_e_checkout": "2f6ebec7a1b832f3dca1a9487da57c7627ed76b49d36b8b20c6e70335aa1e74a",
+  "baseline_propria": "4 casos falharam na assercao de ausencia; seletor original com ::"
+}
