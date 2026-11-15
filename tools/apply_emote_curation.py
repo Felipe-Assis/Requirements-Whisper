@@ -26,18 +26,27 @@ def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools/curadoria_emotes_20261114.json"
     catalog = json.loads((ROOT / "game/data/emotes.json").read_text(encoding="utf-8"))["emotes"]
     moments = []
-    for relative, number, character, emote, reason in json.loads(source.read_text(encoding="utf-8"))["items"]:
+    for item in json.loads(source.read_text(encoding="utf-8"))["items"]:
+        relative, number, character, emote, reason = item[:5]
+        mostrado_por = item[5] if len(item) > 5 else None
         raw = (ROOT / relative).read_text(encoding="utf-8").splitlines()[number - 1]
         match = SAY.match(raw)
         if match is None:
             raise SystemExit(f"Não é fala/narração literal: {relative}:{number}")
         if emote not in catalog:
             raise SystemExit(f"Emote fora do catálogo: {emote}")
-        if character not in visible_at(relative, number):
+        if mostrado_por == "convivencia_encontro":
+            # A pessoa é mostrada pelo chamador; exige que seja ela quem fala.
+            if not relative.endswith("intermissoes/convivencia.rpy") or match[1] != character:
+                raise SystemExit(f"convivência inválida em {relative}:{number}")
+        elif character not in visible_at(relative, number):
             raise SystemExit(f"{character} não está em cena em {relative}:{number}")
         text = re.sub(r"\{[^}]*\}", "", ast.literal_eval(match[2])).strip()
-        moments.append({"source": f"{relative}:{number}", "speaker": match[1], "character": character,
-                        "emote": emote, "text": text, "reason": reason})
+        moment = {"source": f"{relative}:{number}", "speaker": match[1], "character": character,
+                  "emote": emote, "text": text, "reason": reason}
+        if mostrado_por:
+            moment["mostrado_por"] = mostrado_por
+        moments.append(moment)
     out = ROOT / "game/data/emotes_cenas.json"
     data = json.loads(out.read_text(encoding="utf-8"))
     data["momentos"] = moments

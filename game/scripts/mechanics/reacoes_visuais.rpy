@@ -106,7 +106,28 @@ init 1 python:
 
     VN_EMOTES_CONF = _vn_dados("data/emotes.json")
     VN_EMOTES = VN_EMOTES_CONF["emotes"]
-    VN_EMOTES_CABECAS = _vn_dados("data/emotes_cabecas.json")["tags"]
+    _vn_cabecas = _vn_dados("data/emotes_cabecas.json")
+    VN_EMOTES_CABECAS = _vn_cabecas["tags"]
+    VN_EMOTES_FAVOR_PESSOA = _vn_cabecas.get("arquivos_favor_pessoa", {})
+    # Quem está como favor_pessoa agora (nome, expressão); só apresentação.
+    _vn_favor_pessoa = [None]
+    if "favor_historia_pessoa" in globals():
+        _vn_favor_pessoa_mostrar = favor_historia_pessoa
+
+        def favor_historia_pessoa(nome, expressao="neutral"):
+            # Observa o helper dos favores sem mudar o que ele mostra.
+            resultado = _vn_favor_pessoa_mostrar(nome, expressao)
+            _vn_favor_pessoa[0] = (nome, expressao) if renpy.showing("favor_pessoa", layer="master") else None
+            return resultado
+
+    def _vn_emote_alvo(personagem):
+        """Tag em cena que representa `personagem` (id canônico), ou None."""
+        if renpy.showing(personagem, layer="master"):
+            return personagem
+        atual = _vn_favor_pessoa[0]
+        if atual and personagem == "favor_" + atual[0] and renpy.showing("favor_pessoa", layer="master"):
+            return "favor_pessoa"
+        return None
     VN_EMOTES_CENAS = _vn_dados("data/emotes_cenas.json")["momentos"]
     VN_EMOTE_ARTE = "images/evolucao/jogabilidade/emotes/{}.png"
     # Fora do store revertível: não vai para save nem volta com rollback.
@@ -140,9 +161,14 @@ init 1 python:
         if not limites:
             return None
         x, y, largura, altura = limites
-        dados = VN_EMOTES_CABECAS.get(tag, {})
-        atributos = " ".join(renpy.get_attributes(tag, layer="master") or ())
-        cx, topo, cabeca = dados.get("poses", {}).get(atributos) or dados.get("default") or (.5, .03, .22)
+        if tag == "favor_pessoa" and _vn_favor_pessoa[0]:
+            nome, expressao = _vn_favor_pessoa[0]
+            medida = VN_EMOTES_FAVOR_PESSOA.get(nome + "/" + expressao) or VN_EMOTES_FAVOR_PESSOA.get(nome + "/neutral")
+        else:
+            dados = VN_EMOTES_CABECAS.get(tag, {})
+            atributos = " ".join(renpy.get_attributes(tag, layer="master") or ())
+            medida = dados.get("poses", {}).get(atributos) or dados.get("default")
+        cx, topo, cabeca = medida or (.5, .03, .22)
         meia = cabeca * largura / 2
         centro = x + cx * largura
         return (centro - meia, y + topo * altura, centro + meia, y + topo * altura + 2 * meia)
@@ -229,6 +255,9 @@ init 1 python:
             return []
         if any(renpy.get_screen(nome) for nome in VN_EMOTES_CONF["modais"]):
             return []
+        # CG em tela cheia (camada "cg") cobre os sprites: sem sinal solto.
+        if "cg" in config.layers and renpy.get_showing_tags("cg"):
+            return []
         agora = renpy.get_filename_line()
         return [item for item in _vn_emote_itens
                 if item["fala"] == agora and renpy.showing(item["tag"], layer="master")]
@@ -255,13 +284,14 @@ init 1 python:
             return False
         if not persistent.vn_emotes or renpy.is_skipping() or renpy.in_rollback():
             return False
-        if not renpy.showing(personagem, layer="master"):
+        alvo = _vn_emote_alvo(personagem)
+        if alvo is None:
             VN_EMOTE_LOG.append(("emote_sem_alvo", personagem, tipo))
             return False
         for item in list(_vn_emote_itens):
-            if item["tag"] == personagem:
+            if item["tag"] == alvo:
                 _vn_emote_itens.remove(item)
-        _vn_emote_itens.append({"tag": personagem, "tipo": tipo, "fala": None})
+        _vn_emote_itens.append({"tag": alvo, "pessoa": personagem, "tipo": tipo, "fala": None})
         if not renpy.get_screen("vn_emotes"):
             renpy.show_screen("vn_emotes")
         VN_EMOTE_LOG.append(("emote", personagem, tipo))
@@ -309,6 +339,21 @@ screen vn_emotes():
     zorder 4
     for item in vn_emote_ativos():
         add vn_emote_item(item)
+
+init 1 python:
+    def vn_emote_icone(tipo, tamanho=48):
+        """Emote como ícone estático (ex.: ao lado do retrato ou balão no celular).
+
+        Não há cabeça no celular: quem usa decide o contexto. Respeita a
+        preferência de emotes; tipo desconhecido ou desligado devolve Null().
+        """
+        if not persistent.vn_emotes or tipo not in VN_EMOTES:
+            return Null()
+        caminho = VN_EMOTE_ARTE.format(tipo)
+        if not renpy.loadable(caminho):
+            return Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .7), bold=True,
+                        color="#fff6e8", outlines=[(3, "#2b211c", 0, 0)])
+        return Transform(caminho, zoom=tamanho / 256.0)
 
 # Fragmento para a tela de Preferências (o dono de screens.rpy decide onde usar).
 screen vn_emote_preferencia():

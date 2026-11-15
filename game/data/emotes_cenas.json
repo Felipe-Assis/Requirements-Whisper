@@ -154,14 +154,6 @@
    "reason": "Hoje deixa eu sorrir."
   },
   {
-   "source": "game/story/rota_startup/st_18_lancamento.rpy:253",
-   "speaker": "st_estudante",
-   "character": "st_estudante",
-   "emote": "alivio",
-   "text": "Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias.",
-   "reason": "Conta o almoço duplicado que agora não se repete."
-  },
-  {
    "source": "game/story/rota_corporativo/co_05_entrevista.rpy:67",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
@@ -234,20 +226,112 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:269",
-   "speaker": "joice",
-   "character": "joice",
-   "emote": "riso",
-   "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
-   "reason": "Bolsa que teria vergonha de vender."
-  },
-  {
    "source": "game/story/joice.rpy:337",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
    "text": "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.",
    "reason": "Teve medo de não ter assunto sem os desenhos."
+  },
+  {
+   "source": "game/story/favores/01_mostra.rpy:10",
+   "speaker": "favor_helena",
+   "character": "favor_helena",
+   "emote": "constrangimento",
+   "text": "Eu anunciei uma atividade pequena. A caixa está tentando me desmentir.",
+   "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
+  },
+  {
+   "source": "game/story/favores/01_mostra.rpy:70",
+   "speaker": "favor_helena",
+   "character": "favor_helena",
+   "emote": "surpresa",
+   "text": "Essa pergunta não estava no ensaio. Vamos guardar.",
+   "reason": "Pergunta do público que não estava no ensaio."
+  },
+  {
+   "source": "game/story/favores/02_prova.rpy:27",
+   "speaker": "favor_helena",
+   "character": "favor_helena",
+   "emote": "riso",
+   "text": "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.",
+   "reason": "Brinca que não ganha ponto por confundir a turma."
+  },
+  {
+   "source": "game/story/favores/10_portfolio.rpy:28",
+   "speaker": "favor_nara",
+   "character": "favor_nara",
+   "emote": "alegria",
+   "text": "Agora parece minha voz quando esqueço de ficar com vergonha. A arara continua empregada, com expediente menor.",
+   "reason": "Reconhece a própria voz no texto revisado."
+  },
+  {
+   "source": "game/story/favores/10_portfolio.rpy:95",
+   "speaker": "favor_nara",
+   "character": "favor_nara",
+   "emote": "reflexao",
+   "text": "Ainda estou pensando na diferença entre a primeira coisa que vi e a primeira que precisava fazer.",
+   "reason": "Pondera a diferença entre o que viu primeiro e o que precisava fazer."
+  },
+  {
+   "source": "game/story/favores/11_catalogo.rpy:13",
+   "speaker": "favor_sergio",
+   "character": "favor_sergio",
+   "emote": "frustracao",
+   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. A página diz que tem. Ela diz muita coisa. Era pequena quando chegou.",
+   "reason": "Página promete peça que já não existe ('irmã gêmea')."
+  },
+  {
+   "source": "game/story/favores/11_catalogo.rpy:47",
+   "speaker": "favor_sergio",
+   "character": "favor_sergio",
+   "emote": "alegria",
+   "text": "Foi embora. E olha: troquei sozinho.",
+   "reason": "Trocou a página sozinho pela primeira vez."
+  },
+  {
+   "source": "game/story/intermissoes/convivencia.rpy:38",
+   "speaker": "favor_nina",
+   "character": "favor_nina",
+   "emote": "riso",
+   "text": "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira.",
+   "reason": "Brinca que compraria a vitrine inteira pelo cheiro.",
+   "mostrado_por": "convivencia_encontro"
+  },
+  {
+   "source": "game/story/intermissoes/convivencia.rpy:112",
+   "speaker": "favor_guto",
+   "character": "favor_guto",
+   "emote": "ideia",
+   "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
+   "reason": "Apresenta a teoria sobre comédia.",
+   "mostrado_por": "convivencia_encontro"
+  },
+  {
+   "source": "game/story/intermissoes/convivencia.rpy:150",
+   "speaker": "favor_malu",
+   "character": "favor_malu",
+   "emote": "constrangimento",
+   "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
+   "reason": "Jura que a lista de músicas não é para a aula.",
+   "mostrado_por": "convivencia_encontro"
+  },
+  {
+   "source": "game/story/intermissoes/convivencia.rpy:342",
+   "speaker": "st_npc_joana",
+   "character": "st_npc_joana",
+   "emote": "reflexao",
+   "text": "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens.",
+   "reason": "Quer reler um trecho do livro com calma.",
+   "mostrado_por": "convivencia_encontro"
+  },
+  {
+   "source": "game/story/joice.rpy:309",
+   "speaker": "joice",
+   "character": "joice",
+   "emote": "ideia",
+   "text": "A costura puxava. No papel eu só via a forma; com movimento, vi o problema.",
+   "reason": "Percebe o problema da costura ao ver a peça em movimento."
   }
  ]
 }

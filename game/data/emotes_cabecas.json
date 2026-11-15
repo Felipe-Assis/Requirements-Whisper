@@ -1356,5 +1356,187 @@
     ]
    }
   }
+ },
+ "arquivos_favor_pessoa": {
+  "aline/neutral": [
+   0.4468,
+   0.0072,
+   0.2656
+  ],
+  "aline/positive": [
+   0.4463,
+   0.0052,
+   0.2734
+  ],
+  "aline/retorno_neutral": [
+   0.4458,
+   0.0059,
+   0.2686
+  ],
+  "aline/retorno_positive": [
+   0.4453,
+   0.0052,
+   0.2715
+  ],
+  "aline/retorno_thinking": [
+   0.4473,
+   0.0059,
+   0.2715
+  ],
+  "aline/thinking": [
+   0.4478,
+   0.0059,
+   0.2744
+  ],
+  "bento/neutral": [
+   0.4517,
+   0.015,
+   0.2002
+  ],
+  "bento/positive": [
+   0.4458,
+   0.0111,
+   0.1982
+  ],
+  "bento/retorno_neutral": [
+   0.4556,
+   0.0078,
+   0.2197
+  ],
+  "bento/retorno_positive": [
+   0.4556,
+   0.0078,
+   0.2207
+  ],
+  "bento/retorno_thinking": [
+   0.4541,
+   0.0072,
+   0.2197
+  ],
+  "bento/thinking": [
+   0.4424,
+   0.0111,
+   0.1973
+  ],
+  "helena/neutral": [
+   0.52,
+   0.0156,
+   0.25
+  ],
+  "helena/positive": [
+   0.5195,
+   0.0163,
+   0.252
+  ],
+  "helena/retorno_neutral": [
+   0.5093,
+   0.0163,
+   0.251
+  ],
+  "helena/retorno_positive": [
+   0.5093,
+   0.0163,
+   0.252
+  ],
+  "helena/retorno_thinking": [
+   0.4526,
+   0.0156,
+   0.2529
+  ],
+  "helena/thinking": [
+   0.48,
+   0.0163,
+   0.2422
+  ],
+  "malu/neutral": [
+   0.4893,
+   0.0137,
+   0.2021
+  ],
+  "malu/positive": [
+   0.4893,
+   0.0117,
+   0.2061
+  ],
+  "malu/retorno_neutral": [
+   0.4727,
+   0.0111,
+   0.2334
+  ],
+  "malu/retorno_positive": [
+   0.4722,
+   0.0098,
+   0.2363
+  ],
+  "malu/retorno_thinking": [
+   0.4707,
+   0.0104,
+   0.2334
+  ],
+  "malu/thinking": [
+   0.4692,
+   0.0104,
+   0.209
+  ],
+  "nara/neutral": [
+   0.4648,
+   0.0143,
+   0.2471
+  ],
+  "nara/positive": [
+   0.4683,
+   0.013,
+   0.2549
+  ],
+  "nara/retorno_neutral": [
+   0.4653,
+   0.0137,
+   0.2539
+  ],
+  "nara/retorno_positive": [
+   0.4653,
+   0.0117,
+   0.2568
+  ],
+  "nara/retorno_thinking": [
+   0.4653,
+   0.013,
+   0.2549
+  ],
+  "nara/thinking": [
+   0.4683,
+   0.0091,
+   0.2549
+  ],
+  "sergio/neutral": [
+   0.4478,
+   0.0176,
+   0.25
+  ],
+  "sergio/positive": [
+   0.4438,
+   0.0111,
+   0.25
+  ],
+  "sergio/retorno_neutral": [
+   0.4487,
+   0.0111,
+   0.2559
+  ],
+  "sergio/retorno_positive": [
+   0.4487,
+   0.0091,
+   0.2568
+  ],
+  "sergio/retorno_thinking": [
+   0.4458,
+   0.0091,
+   0.2559
+  ],
+  "sergio/thinking": [
+   0.4473,
+   0.015,
+   0.2646
+  ]
  }
 }

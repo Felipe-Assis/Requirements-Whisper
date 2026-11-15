@@ -16,14 +16,18 @@ SCENE = re.compile(r"^\s*scene\b")
 LABEL = re.compile(r"^label\s+")
 # Helpers de cena que mostram personagens por Python (ex.: config.show / renpy.show).
 PYSHOW = re.compile(r"""renpy\.show\(\s*["'](\w+)""")
+FAVOR_PESSOA = re.compile(r"""favor_historia_pessoa\(\s*["'](\w+)""")
+CG_ON = re.compile(r"\bcg_mostrar\(")
+CG_OFF = re.compile(r"\bcg_retirar\(")
 
 
 def visible_at(relative, line):
     tags = set()
+    cg = False
     lines = (ROOT / relative).read_text(encoding="utf-8").splitlines()[:line]
     for raw in lines:
         if LABEL.match(raw):
-            tags = set()
+            tags, cg = set(), False
         elif SCENE.match(raw):
             tags = set()
         elif m := SHOW_AS.match(raw):
@@ -35,7 +39,15 @@ def visible_at(relative, line):
         else:
             for tag in PYSHOW.findall(raw):
                 tags.add(tag)
-    return tags
+            # Favores: a pessoa aparece como favor_pessoa; o runtime resolve
+            # favor_<nome> para essa tag. Uma pessoa por vez.
+            for nome in FAVOR_PESSOA.findall(raw):
+                tags = {t for t in tags if not t.startswith("favor_")} | {"favor_" + nome}
+            if CG_ON.search(raw):
+                cg = True
+            if CG_OFF.search(raw):
+                cg = False
+    return set() if cg else tags
 
 
 if __name__ == "__main__":

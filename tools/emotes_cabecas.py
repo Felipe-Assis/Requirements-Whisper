@@ -18,6 +18,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/data/emotes_cabecas.json"
+FAVOR_PESSOAS = ("aline", "bento", "helena", "malu", "nara", "sergio")
 DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/characters/[^"]+\.png)"', re.M)
 
 
@@ -62,8 +63,18 @@ def build():
         values = np.array(list(poses.values()))
         result[tag] = {"default": [round(float(v), 4) for v in np.median(values, axis=0)],
                        "poses": dict(sorted(poses.items()))}
+    # Favores exibem a pessoa com a tag genérica favor_pessoa (Image(caminho));
+    # a âncora usa a medida do próprio arquivo mostrado.
+    arquivos = {}
+    for nome in FAVOR_PESSOAS:
+        for png in sorted((ROOT / "game/images/characters" / nome).glob("*.png")):
+            if png.stem == "portrait":
+                continue
+            value = measure(png)
+            if value:
+                arquivos[f"{nome}/{png.stem}"] = value
     return {"about": "Proporções [centro_x, topo_y, largura_cabeca] do canvas do sprite; geradas por tools/emotes_cabecas.py.",
-            "tags": result}
+            "tags": result, "arquivos_favor_pessoa": arquivos}
 
 
 def main():

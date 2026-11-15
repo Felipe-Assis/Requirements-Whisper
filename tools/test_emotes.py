@@ -46,7 +46,11 @@ class EmoteRegistryTests(unittest.TestCase):
                 relative, line = locate(moment)
                 self.assertIsNotNone(line, "texto não encontrado ou ambíguo")
                 self.assertIn(moment["emote"], self.catalog["emotes"])
-                self.assertIn(moment["character"], visible_at(relative, line))
+                if moment.get("mostrado_por") == "convivencia_encontro":
+                    # Mostrada pelo chamador; o teste de motor confere a cena.
+                    self.assertEqual(moment["speaker"], moment["character"])
+                else:
+                    self.assertIn(moment["character"], visible_at(relative, line))
                 self.assertTrue(moment["reason"].strip())
 
     def test_distribution_covers_routes_and_joice_without_flooding(self):
@@ -64,9 +68,11 @@ class EmoteRegistryTests(unittest.TestCase):
                 groups["corporativo"] += 1
             elif "joice" in path or moment["character"] == "joice":
                 groups["joice"] += 1
+            elif "/favores/" in path or "convivencia" in path:
+                groups["favores_convivencia"] += 1
             else:
                 groups["saude"] += 1
-        for name in ("saude", "startup", "corporativo", "joice"):
+        for name in ("saude", "startup", "corporativo", "joice", "favores_convivencia"):
             self.assertGreaterEqual(groups[name], 4, name)
         # Emote é pontual: no máximo 3 por cena (label).
         self.assertLessEqual(max(per_file.values()), 3)

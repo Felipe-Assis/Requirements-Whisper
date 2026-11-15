@@ -162,6 +162,22 @@ init python:
         renpy.scene()
         renpy.show("bg campus_patio_dia") if renpy.has_image("bg campus_patio_dia") else renpy.show("bg escritorio_interior_tarde")
 
+label rw_emote_convivencia(cid, rotulo):
+    $ convivencia_mostrar(cid)
+    call expression rotulo
+    return
+
+label rw_emote_favor:
+    $ favor_historia_pessoa("helena", "neutral")
+    $ vn_emote_mostrar("favor_helena", "surpresa")
+    "Favor com pessoa genérica."
+    $ favor_historia_pessoa("malu", "retorno_neutral")
+    $ vn_emote_mostrar("favor_malu", "constrangimento")
+    "Malu sentada no banco."
+    $ vn_emote_mostrar("favor_helena", "duvida")
+    "Helena já saiu de cena."
+    return
+
 label rw_emote_teste:
     $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
     "Emote na fala."
@@ -362,6 +378,62 @@ testsuite emotes_personagens:
         advance until "Antes que eu esqueça: sua caneta." timeout 20
         pause .1
         assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "lembranca_caneta")]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase favor_pessoa_generica_resolve_quem_esta_em_cena:
+        $ rw_emote_alvos = rw_emote_preparar("startup")
+        $ renpy.hide(rw_emote_alvos[0])
+        $ renpy.hide(rw_emote_alvos[1])
+        run Jump("rw_emote_favor")
+        pause until "Favor com pessoa genérica."
+        assert eval [(i["tag"], i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_pessoa", "favor_helena", "surpresa")]
+        assert eval vn_emote_ancora("favor_pessoa") is not None
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+        advance until "Malu sentada no banco."
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "constrangimento")]
+        assert eval vn_emote_ancora("favor_pessoa") is not None
+        advance until "Helena já saiu de cena."
+        # Outra pessoa ocupa favor_pessoa: o pedido para Helena não vira sinal solto.
+        assert eval vn_emote_ativos() == []
+
+    testcase convivencia_real_nina:
+        $ rw_emote_preparar("saude")
+        $ renpy.hide("developer_requirements")
+        $ renpy.hide("developer_quality")
+        run Call("rw_emote_convivencia", "favor_nina", "convivencia_nina_cafe")
+        advance until "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira." timeout 20
+        pause .1
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_nina", "riso")]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase convivencia_real_guto:
+        $ rw_emote_preparar("saude")
+        $ renpy.hide("developer_requirements")
+        $ renpy.hide("developer_quality")
+        run Call("rw_emote_convivencia", "favor_guto", "convivencia_guto_cine")
+        advance until "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar." timeout 20
+        pause .1
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_guto", "ideia")]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase convivencia_real_malu:
+        $ rw_emote_preparar("saude")
+        $ renpy.hide("developer_requirements")
+        $ renpy.hide("developer_quality")
+        run Call("rw_emote_convivencia", "favor_malu", "convivencia_antonio_cafe")
+        advance until "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro." timeout 20
+        pause .1
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "constrangimento")]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase convivencia_real_joana:
+        $ rw_emote_preparar("saude")
+        $ renpy.hide("developer_requirements")
+        $ renpy.hide("developer_quality")
+        run Call("rw_emote_convivencia", "st_npc_joana", "convivencia_joana_cafe")
+        advance until "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens." timeout 20
+        pause .1
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_npc_joana", "reflexao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase todo_tipo_tem_arte_real:
