@@ -1,0 +1,32 @@
+test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado) ... FAIL
+
+======================================================================
+FAIL: test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>\tools\test_audio_sfx_runtime.py", line 306, in test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado
+    self.assertEqual(canal.tocados, self.caminhos('fb_registro', 'favor_complete', 'fb_adequado',
+AssertionError: Lists differ: ['aud[94 chars].wav'] != ['aud[94 chars].wav', 'audio/local/ui/favor_complete.wav', 'a[69 chars]wav']
+
+Second list contains 3 additional elements.
+First extra element 3:
+'audio/local/ui/favor_complete.wav'
+
+  ['audio/local/ui/fb_registro.wav',
+   'audio/local/ui/favor_complete.wav',
+-  'audio/local/ui/fb_adequado.wav']
+?                                  ^
+
++  'audio/local/ui/fb_adequado.wav',
+?                                  ^
+
++  'audio/local/ui/favor_complete.wav',
++  'audio/local/ui/fb_registro.wav',
++  'audio/local/ui/achievement_unlocked.wav']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=1)
+
+restaurado

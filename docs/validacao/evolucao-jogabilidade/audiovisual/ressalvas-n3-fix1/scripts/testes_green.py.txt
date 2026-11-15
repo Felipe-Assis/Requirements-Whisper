@@ -1,0 +1,144 @@
+from pathlib import Path
+
+
+def editar(caminho, trocas):
+    p = Path(caminho)
+    s = p.read_bytes().decode('utf-8').replace('\r\n', '\n')
+    for a, b, n in trocas:
+        assert s.count(a) == n, (caminho, a[:70], s.count(a))
+        s = s.replace(a, b)
+    p.write_bytes(s.replace('\n', '\r\n').encode('utf-8'))
+
+
+# Harness Python: extrai o sincronizador; canal falso com o fade do play().
+editar('tools/test_audio_sfx_runtime.py', [
+    ("        names = ('_rw_audio_notice', 'rw_audio_ui', 'rw_audio_feedback')\n",
+     "        names = ('_rw_audio_notice_sincronizar', '_rw_audio_notice', 'rw_audio_ui', 'rw_audio_feedback')\n", 1),
+    ("        self.assertEqual(len(functions), 3)\n", "        self.assertEqual(len(functions), 4)\n", 1),
+    ("""              '_rw_audio_feedback_state': {'until': 0.0, 'priority': 0, 'key': None, 'time': -10.0},
+              '_rw_audio_notice_fila': _collections.deque(),
+              '_rw_audio_feedback_seconds': dict(DURACOES),
+              '_rw_audio_seconds': lambda path: .5, '_rw_audio_ui_time': -10.0, '_rw_audio_ui_priority': 0,
+""", """              '_rw_audio_feedback_state': {'key': None, 'time': -10.0},
+              '_rw_audio_notice_fila': _collections.deque(), '_rw_audio_notice_cortado': [None],
+              '_rw_audio_ui_time': -10.0, '_rw_audio_ui_priority': 0,
+""", 1),
+    ("""    - rollback(): rollback e load param canais sem loop (audio.rollback).
+    - get_playing(): o som corrente; a duração de cada arquivo é conhecida,
+      como no mixer real.
+    \"\"\"
+""", """    - rollback(): rollback e load param canais sem loop (audio.rollback).
+    - get_playing(): o som corrente; a duração de cada arquivo é conhecida,
+      como no mixer real. Logo depois de play(), enquanto dura o fade
+      (config.fadeout_audio = 0,016 s), devolve o som cortado, como
+      renpysound.playing_name.
+    \"\"\"
+
+    FADE = .016
+""", 1),
+    ("""        self.atual, self.inicio, self.fila, self.keep, self.tocados = None, 0.0, [], 0, []
+""", """        self.atual, self.inicio, self.fila, self.keep, self.tocados = None, 0.0, [], 0, []
+        self.cortado, self.fade_ate = None, 0.0
+""", 1),
+    ("""    def get_playing(self, channel=None):
+        self._avancar()
+        return self.atual
+""", """    def get_playing(self, channel=None):
+        self._avancar()
+        if self.cortado is not None and self.clock[0] < self.fade_ate:
+            return self.cortado
+        return self.atual
+""", 1),
+    ("""        self.calls.append(('play', path))
+        self.fila, self.keep = [], 0
+""", """        self.calls.append(('play', path))
+        self.cortado, self.fade_ate = self.atual, self.clock[0] + self.FADE
+        self.fila, self.keep = [], 0
+""", 1),
+    ("""        self.atual, self.fila, self.keep = None, [], 0
+
+
+DURACOES""", """        self.atual, self.fila, self.keep, self.cortado = None, [], 0, None
+
+
+DURACOES""", 1),
+    ("""    def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):""",
+     """    def test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado(self):
+        # Registro tocando; conclusão (3) e conquista (3) no mesmo passo: o SDK
+        # ainda informa o registro cortado. Depois um resultado (4) corta tudo.
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_feedback']('registro')
+        canal.interagir()
+        clock[0] += .25
+        ns['rw_audio_ui']('favor_complete', 3)
+        self.assertEqual(canal.get_playing(), 'audio/local/ui/fb_registro.wav')
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        canal.interagir()
+        clock[0] += .1
+        line[0] = ('game/story/x.rpy', 2)
+        ns['rw_audio_feedback']('adequado')
+        clock[0] += 5
+        canal.get_playing()
+        self.assertEqual(canal.tocados, self.caminhos('fb_registro', 'favor_complete', 'fb_adequado',
+                                                      'favor_complete', 'fb_registro', 'achievement_unlocked'))
+
+    def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):""", 1),
+])
+
+editar('tools/test_audio_music_direction.py', [
+    ("                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}])\n",
+     "                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}], _rw_audio_notice_cortado=['antigo.wav'])\n", 1),
+    ("        self.assertEqual(ns['_rw_audio_notice_fila'], [])\n",
+     "        self.assertEqual(ns['_rw_audio_notice_fila'], [])\n        self.assertEqual(ns['_rw_audio_notice_cortado'], [None])\n", 1),
+])
+
+# Testes no motor: resets sem o estado de tempo removido; caso do mesmo passo.
+editar('game/tests/audio_local.rpy', [
+    ("""        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
+""", """        $ rw_n3_preparar(None)
+""", 7),
+    ("""        estado = _rw_audio_feedback_state
+        estado.update(key=None, time=-10.0)
+        for chave, valor in (("until", 0.0), ("priority", 0)):
+            if chave in estado:
+                estado[chave] = valor
+        _rw_audio_notice_fila.clear()
+""", """        _rw_audio_feedback_state.update(key=None, time=-10.0)
+        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
+""", 1),
+    ("""label rw_n3_preempcoes:""", """label rw_n3_mesmo_passo:
+    $ rw_audio_feedback("registro")
+    "M um."
+    python:
+        rw_audio_ui("favor_complete", 3)
+        renpy._rw_n3["logo_apos_play"] = renpy.music.get_playing(channel="rw_notice")
+        rw_audio_ui("achievement_unlocked", 3)
+    "M dois."
+    $ rw_audio_feedback("adequado")
+    "M três."
+    return
+
+label rw_n3_preempcoes:""", 1),
+    ("""    testcase n3_preempcoes_repetidas_em_interacoes:""", """    testcase n3_dois_avisos_no_mesmo_passo_durante_o_fade:
+        # Registro tocando; conclusão e conquista no mesmo passo, enquanto o
+        # SDK ainda informa o registro cortado; depois um resultado.
+        $ rw_n3_preparar("n3_mesmo_passo")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_mesmo_passo")
+        pause until "M um."
+        pause 0.1
+        advance until "M dois."
+        advance until "M três."
+        pause 5.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_desde("fb_adequado") == rw_n3_caminhos("fb_adequado", "favor_complete", "fb_registro", "achievement_unlocked")
+
+    testcase n3_preempcoes_repetidas_em_interacoes:""", 1),
+    ("""            json.dump({"tocados": dados["tocados"], "marca": dados["marca"],
+""", """            json.dump({"tocados": dados["tocados"], "marca": dados["marca"],
+                       "logo_apos_play": dados.get("logo_apos_play"),
+""", 1),
+])

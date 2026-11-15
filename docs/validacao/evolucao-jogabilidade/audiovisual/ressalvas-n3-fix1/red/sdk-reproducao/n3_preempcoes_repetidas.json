@@ -1,0 +1,37 @@
+{
+ "tocados": [
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/achievement_unlocked.wav",
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/achievement_unlocked.wav",
+  "audio/local/ui/contact_unlocked.wav",
+  null
+ ],
+ "marca": null,
+ "decisoes": [
+  [
+   "ui",
+   "achievement_unlocked"
+  ],
+  [
+   "ui_queued",
+   "contact_unlocked"
+  ],
+  [
+   "notice_requeued",
+   "['achievement_unlocked', 'contact_unlocked']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ],
+  [
+   "notice_requeued",
+   "['achievement_unlocked', 'contact_unlocked']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ]
+ ]
+}

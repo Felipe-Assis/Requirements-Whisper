@@ -1,0 +1,24 @@
+{
+ "tocados": [
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/achievement_unlocked.wav",
+  "audio/local/ui/contact_unlocked.wav",
+  null
+ ],
+ "marca": null,
+ "logo_apos_play": null,
+ "decisoes": [
+  [
+   "feedback",
+   "adequado"
+  ],
+  [
+   "ui_queued",
+   "achievement_unlocked"
+  ],
+  [
+   "ui_queued",
+   "contact_unlocked"
+  ]
+ ]
+}

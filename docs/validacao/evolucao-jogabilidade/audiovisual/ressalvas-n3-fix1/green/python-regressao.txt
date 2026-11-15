@@ -1,0 +1,33 @@
+........................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+.........................<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\%'
+............................................
+----------------------------------------------------------------------
+Ran 93 tests in 9.385s
+
+OK
