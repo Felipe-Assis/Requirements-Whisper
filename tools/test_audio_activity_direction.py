@@ -60,7 +60,11 @@ class ActivityDirectionTests(unittest.TestCase):
             moments = re.findall(r'rw_audio_direct\("(social|foco)"\)', source)
             with self.subTest(scene=filename):
                 self.assertEqual(moments, ['social', 'foco', 'social'])
-                self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+                # O menu de trabalho pode ter metadados (ex.: questao=...); o
+                # contrato é o foco declarado antes do primeiro deles.
+                trabalho = re.search(r'menu \(tipo="trabalho"[,)]', source)
+                self.assertIsNotNone(trabalho)
+                self.assertLess(source.index('rw_audio_direct("foco")'), trabalho.start())
 
     def test_social_moment_returns_before_personal_conversations(self):
         boundaries = {
