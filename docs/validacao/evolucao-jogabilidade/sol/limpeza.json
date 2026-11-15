@@ -5,7 +5,7 @@
     "retained_bytes":  77407865,
     "reason":  "Remove-Item com verificações prévias rejeitado integralmente pela ferramenta: blocked by policy",
     "owner":  "Coordenador",
-    "next_action":  "Conferir e remover somente a pasta exclusiva da frente Sol",
+    "next_action":  "Preservar como resíduo identificado; não contornar o bloqueio por outro terminal ou ferramenta",
     "docker":  "Nenhum recurso criado ou modificado",
     "worktree":  "Preservado para integração pelo coordenador",
     "disks":  [
@@ -19,5 +19,7 @@
                       "Used":  658711764992,
                       "Free":  341474545664
                   }
-              ]
+              ],
+    "retention_authorized":  true,
+    "review":  "Fechamento desta execução pelo coordenador"
 }
