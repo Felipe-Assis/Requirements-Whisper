@@ -9,7 +9,7 @@ translate english scene_7_avaliacao_requisitos_8238bb80:
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:24
 translate english scene_7_avaliacao_requisitos_7812fad8:
 
-    # "Você abre seu notebook e compartilha o resumo dos requisitos coletados."
+    # "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}"
     "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}"
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:26

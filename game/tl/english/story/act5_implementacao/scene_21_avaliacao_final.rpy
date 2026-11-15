@@ -15,7 +15,7 @@ translate english scene_21_avaliacao_final_754c367b:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:17
 translate english scene_21_avaliacao_final_038e0077:
 
-    # "Você confere os slides, o protótipo rodando e revisa as anotações no notebook."
+    # "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}"
     "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:23
@@ -33,19 +33,19 @@ translate english scene_21_avaliacao_final_797abea0:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:55
 translate english scene_21_avaliacao_final_9ba9ca26:
 
-    # "Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes."
+    # "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}"
     "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:58
 translate english scene_21_avaliacao_final_41772c7a:
 
-    # "Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia."
+    # "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}"
     "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:61
 translate english scene_21_avaliacao_final_f4669367:
 
-    # "Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema."
+    # "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}"
     "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:81

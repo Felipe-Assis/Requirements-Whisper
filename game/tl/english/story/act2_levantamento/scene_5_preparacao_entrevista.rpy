@@ -3,25 +3,25 @@
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:19
 translate english scene_5_preparacao_entrevista_65501ec9:
 
-    # "O alarme toca mais uma vez... Você percebe que perdeu a hora!"
+    # "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}"
     "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:21
 translate english scene_5_preparacao_entrevista_aa65b802:
 
-    # "Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus."
+    # "{i}Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.{/i}"
     "{i}Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:27
 translate english scene_5_preparacao_entrevista_fff45538:
 
-    # "Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto."
+    # "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}"
     "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:28
 translate english scene_5_preparacao_entrevista_093ee42c:
 
-    # "O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto."
+    # "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}"
     "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:40
@@ -45,13 +45,13 @@ translate english scene_5_preparacao_entrevista_cc7754d1:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:52
 translate english scene_5_preparacao_entrevista_eef9f5cd:
 
-    # "Você percebe um café recém-passado na copa da empresa."
+    # "{i}Você percebe um café recém-passado na copa da empresa.{/i}"
     "{i}Você percebe um café recém-passado na copa da empresa.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:57
 translate english scene_5_preparacao_entrevista_94aac7c8:
 
-    # "Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS]."
+    # "{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}"
     "{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:58
@@ -63,13 +63,13 @@ translate english scene_5_preparacao_entrevista_9d3197a6:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:60
 translate english scene_5_preparacao_entrevista_cdde4bbd:
 
-    # "Você pega seu café e sente o calor da xícara ajudar a despertar."
+    # "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}"
     "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:62
 translate english scene_5_preparacao_entrevista_d796b2f2:
 
-    # "Você decide esperar mais um pouco antes de tomar café."
+    # "{i}Você decide esperar mais um pouco antes de tomar café.{/i}"
     "{i}Você decide esperar mais um pouco antes de tomar café.{/i}"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:69
@@ -81,7 +81,7 @@ translate english scene_5_preparacao_entrevista_b823202c:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:75
 translate english scene_5_preparacao_entrevista_35608a35:
 
-    # "Alguns minutos depois, tudo pronto para começar a entrevista..."
+    # "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}"
     "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}"
 
 translate english strings:
