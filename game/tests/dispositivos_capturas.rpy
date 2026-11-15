@@ -154,3 +154,46 @@ testsuite dispositivos_capturas:
         click id "notebook_aba_conquistas"
         pause 0.3
         screenshot rw_insp.cap("notebook_conquistas", maior)
+
+    testcase mochila_hover:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ add_to_inventory("mochila")
+        $ renpy.show_screen("inventory_button")
+        pause 0.5
+        move pos (56, 50)
+        pause 0.4
+        screenshot rw_insp.cap("mochila_hover_vazia", maior)
+        $ add_to_inventory("notebook")
+        $ add_to_inventory("celular")
+        move pos (900, 600)
+        pause 0.2
+        move pos (56, 50)
+        pause 0.4
+        screenshot rw_insp.cap("mochila_hover_parcial", maior)
+        $ add_to_inventory("bloco_de_notas")
+        $ add_to_inventory("caneta")
+        $ add_to_inventory("garrafinha")
+        move pos (900, 600)
+        pause 0.2
+        move pos (56, 50)
+        pause 0.4
+        screenshot rw_insp.cap("mochila_hover_completa", maior)
+        run ShowMenu("inventory_screen")
+        pause until screen "inventory_screen"
+        pause 0.4
+        screenshot rw_insp.cap("mochila_aberta", maior)
+        keysym "K_ESCAPE"
+
+    testcase caneta_devolvida:
+        $ add_to_inventory("mochila")
+        $ renpy.show_screen("inventory_button")
+        $ item_caneta = False
+        $ caneta_emprestada_para = "developer_requirements"
+        $ caneta_gestos = set()
+        pause 3.0
+        $ devolver_caneta("developer_requirements")
+        pause 0.9
+        screenshot rw_insp.cap("caneta_devolvida_voo")
+        pause 1.2
+        screenshot rw_insp.cap("caneta_devolvida_aviso")

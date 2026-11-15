@@ -166,5 +166,5 @@ screen inventory_button():
             frame:
                 background Solid("#0f1a22ee")
                 padding (12, 6)
-                pos (16, HUD_TOPO + HUD_ALTURA + 6)
+                pos (HUD_ALTURA + 26, HUD_TOPO + 24)
                 text dica_mochila size hud_tam(18) color "#f2efe6" id "mochila_dica"

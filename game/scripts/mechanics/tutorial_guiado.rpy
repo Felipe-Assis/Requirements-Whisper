@@ -146,6 +146,16 @@ screen tutorial_passo(i, rever=False):
                     action Return("proximo")
 
 
+# Componente para as Preferências (o hook em screens.rpy é do dono daquele
+# arquivo): `use tutorial_rever_botao`. Só funciona com uma partida em curso.
+screen tutorial_rever_botao():
+    textbutton _("Rever guia de uso"):
+        id "pref_rever_guia"
+        sensitive not main_menu
+        action Function(tutorial_rever_acao)
+        alt _("Rever o guia de uso da Mochila, do celular e do notebook. Não altera a partida.")
+
+
 label tutorial_guiado(rever=False):
     $ renpy.dynamic("tutorial_i", "tutorial_resposta")
     $ tutorial_i = 0
