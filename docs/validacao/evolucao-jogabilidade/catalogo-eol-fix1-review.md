@@ -1,0 +1,11 @@
+# Re-revisão E8 — finais de linha f601f00
+
+**SPEC: APROVADO. QUALIDADE: APROVADA** para o fix dirigido. Nenhum achado Critical, Important ou Minor no commit; a integração exige preservar o commit documental paralelo da main.
+
+O pai real de f601f00 é b90656242aea2c2af53ab6dd77da953af693ff6b, e não 879fb8b. Este último é descendente paralelo de b906562 e registra o parecer do catálogo e a falha pós-merge. Um diff direto 879fb8b..f601f00 aparenta remover esses registros porque eles não estão na branch; isso não são remoções introduzidas pelo commit f601f00. A prévia somente leitura merge-tree b906562 879fb8b f601f00 não apresentou conflito textual; integrar por merge preservando a documentação de 879fb8b, sem substituir a árvore da main pela árvore da branch.
+
+O parecer de arte é exatamente o mesmo blob nos três commits b906562, 879fb8b e f601f00: 5.505 bytes, 43 LF, SHA-256 55b1c4b88f5c4ca41edd104fcacf6a77fd5224b5173a0256bbd54263cee8da27. O novo .gitattributes contém apenas o caminho desse parecer com text eol=lf, e git ls-files/check-attr confirmam i/lf, w/lf e o atributo na branch. As exportações retidas dos dois checkouts, com o atributo aplicado, coincidem byte a byte com o blob. Assim, os nove vínculos apontam aos bytes canônicos revisados; não se trata apenas de aceitar outro hash.
+
+Comparação estrutural dos contratos pai e filho confirmou exatamente nove alterações de evidence/0/sha256, de 0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2 para o hash LF acima. Originais, assets, históricos, texto do parecer e demais campos permanecem intactos. O checker e seus testes não mudam no commit; o código continua calculando e comparando SHA-256 de bytes físicos.
+
+Os JSONs preservados mostram main antes FAIL, nove erros em 571 verificações; branch e main com contrato corrigido aplicado somente como overlay mostram PASS, zero erros ou revisões em 571. O overlay é prova da combinação ensaiada, não alteração ou PASS da main atual. O autor relata 29 testes Python, conferência dos índices e localidades aprovados; não os repeti nem executei SDK. Após merge, repetir checker e verificações dos índices na main resultante, que inclui documentação posterior à base da branch; HTML e outras frentes permanecem independentes.
