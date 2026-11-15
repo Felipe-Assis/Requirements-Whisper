@@ -36,6 +36,7 @@ default st_acertos = 0
 default st_decisoes = set()
 
 default st_viu_duplicado = False
+default st_incidente_sabado = False
 
 default st_d02_mvp = False
 default st_d04_roteiro = False

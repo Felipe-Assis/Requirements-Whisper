@@ -3,23 +3,29 @@ label scene_4_retorno_casa:
     call im_intermissao(1) from _im_saude_s1
     $ time_at_least(18, 0)
     $ set_available('all')
-    # Transição: ônibus/cidade à noite
-    play music music_streets_focused fadein 1.8
-    scene bg transito_noite
-    with dissolve
+    if im_retorno_apresentado(1):
+        "{i}As luzes da cidade ainda estão na memória enquanto você relembra o primeiro dia no escritório.{/i}"
+    else:
+        # Transição: ônibus/cidade à noite
+        play music music_streets_focused fadein 1.8
+        scene bg transito_noite
+        with dissolve
 
-    $ advance_minutes(50) # Viagem de volta para casa (o resto do expediente foi o tempo livre)
-    "O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa."
-    "As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório."
-    play sound "audio/effects/bus.ogg"
-    pause 1.2
-    stop sound
+        if not im_retorno_apresentado(1):
+            $ advance_minutes(50)
+        "O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa."
+        "As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório."
+        play sound "audio/effects/bus.ogg"
+        pause 1.2
+        stop sound
+        if not im_retorno_apresentado(1):
+            call cenario_chegada("republica", forcar=True) from _sa_s1_casa_legada
+
 
     # Chegando em casa
     play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
     with fade
-    $ advance_minutes(60)
 
     "De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia."
     show item notebook_aberto as notebook at notebook_na_mesa

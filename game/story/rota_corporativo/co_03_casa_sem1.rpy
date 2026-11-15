@@ -4,18 +4,24 @@
 
 label co_03_casa_sem1:
     $ set_available('all')
-    $ set_time(19, 30)
+    if im_retorno_apresentado(1):
+        "{i}Você relembra a volta de sexta: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"
+    else:
+        $ set_time(19, 30)
 
-    play music music_streets_focused fadein 1.5
-    scene bg transito_noite
-    with fade
+        play music music_streets_focused fadein 1.5
+        scene bg transito_noite
+        with fade
 
-    play sound "audio/effects/bus.ogg"
-    "{i}Sexta-feira. O ônibus anda devagar pela avenida, e você repassa a semana.{/i}"
-    "{i}O crachá provisório ainda no bolso. A sala gelada dos servidores. Um sistema mais velho que alguns colegas de faculdade.{/i}"
-    "{i}E o chamado 48213, marcado como Resolvido, sem uma linha sobre o que foi feito.{/i}"
-    stop sound fadeout 1.0
-    $ advance_minutes(50)
+        play sound "audio/effects/bus.ogg"
+        "{i}Sexta-feira. O ônibus anda devagar pela avenida, e você repassa a semana.{/i}"
+        "{i}O crachá provisório ainda no bolso. A sala gelada dos servidores. Um sistema mais velho que alguns colegas de faculdade.{/i}"
+        "{i}E o chamado 48213, marcado como Resolvido, sem uma linha sobre o que foi feito.{/i}"
+        stop sound fadeout 1.0
+        if not im_retorno_apresentado(1):
+            $ advance_minutes(50)
+            call cenario_chegada("republica", forcar=True) from _co_s1_casa_legada
+
 
     play music music_home_reflecting fadein 2.0
     scene bg cozinha_noite

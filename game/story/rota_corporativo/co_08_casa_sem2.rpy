@@ -5,17 +5,23 @@
 
 label co_08_casa_sem2:
     $ set_available('all')
-    $ set_time(20, 0)
+    if im_retorno_apresentado(2):
+        "{i}Na volta, você repassou a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas.{/i}"
+    else:
+        $ set_time(20, 0)
 
-    play music music_streets_focused fadein 1.0
-    scene bg transito_noite
-    with fade
+        play music music_streets_focused fadein 1.0
+        scene bg transito_noite
+        with fade
 
-    play sound "audio/effects/bus.ogg"
-    "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
-    "{i}Uma rotina de 2013 fechando chamados sozinha. Um manual que ainda fala de um estado extinto. Um técnico parado um dia inteiro na base, esperando uma resposta que já existia.{/i}"
-    "{i}Nada disso estava em documento nenhum. Estava nos dados, no código e na cabeça das pessoas.{/i}"
-    $ advance_minutes(50)
+        play sound "audio/effects/bus.ogg"
+        "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
+        "{i}Uma rotina de 2013 fechando chamados sozinha. Um manual que ainda fala de um estado extinto. Um técnico parado um dia inteiro na base, esperando uma resposta que já existia.{/i}"
+        "{i}Nada disso estava em documento nenhum. Estava nos dados, no código e na cabeça das pessoas.{/i}"
+        if not im_retorno_apresentado(2):
+            $ advance_minutes(50)
+            call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada
+
 
     play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
