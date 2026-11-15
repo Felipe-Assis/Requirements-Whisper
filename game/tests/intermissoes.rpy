@@ -154,22 +154,22 @@ testsuite intermissoes:
         $ im_iniciar(2)
         assert eval rw_desl("cafe") == (None, 0, None, None, 1.0, MAPA_SOM_CAFE)
         assert eval im_deslocamento_info({"poi": "cafe"})["tela"] is False
-        assert eval rw_desl("ambulatorio") == ("campus", 10, "images/bg/transicao_campus.png", "audio/effects/steps.ogg", 1.0, MAPA_SOM_PORTA)
+        assert eval rw_desl("ambulatorio") == ("campus", 10, "images/bg/transicao_campus.png", RW_AUDIO_ASSETS["sfx"]["walk_campus"], 1.0, MAPA_SOM_PORTA)
         assert eval rw_desl("praca")[5] is None
         $ chosen_job = "startup"
         $ im_iniciar(6)
-        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada.png", "audio/effects/passos.ogg", 1.0, MAPA_SOM_CAFE)
-        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada.png", "audio/effects/passos.ogg", 1.0, None)
-        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada.png")
-        assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", "audio/effects/bus.ogg", 0.6, MAPA_SOM_PORTA)
-        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus.png", "audio/effects/bus.ogg")
+        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, None)
+        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada_noite.png")
+        assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", RW_AUDIO_ASSETS["ambience"]["metro"], 0.6, MAPA_SOM_PORTA)
+        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus_noite.png", RW_AUDIO_ASSETS["ambience"]["onibus"])
         assert eval all(d == 2.5 for lim, d in MAPA_TEMPO_TRANSICAO)
         assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.5 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 2.5
         assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (GranaGo) → Bandejão da universidade · 30 min"
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
-        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador.png", "audio/effects/ambiente_reuniao.ogg", 1.0, MAPA_SOM_CAFE)
-        assert eval rw_desl("aterro") == ("calcada", 15, "images/bg/transicao_calcada.png", "audio/effects/passos.ogg", 1.0, None)
+        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador_noite.png", RW_AUDIO_ASSETS["sfx"]["elevator_move"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("aterro") == ("calcada", 15, None, RW_AUDIO_ASSETS["sfx"]["walk_sidewalk"], 1.0, None)
 
     # Ir para casa: mesma tela do meio, sem cobrar minutos; porta no fim.
     testcase volta_para_casa:
