@@ -1,5 +1,7 @@
 # Consulta do jogo e preservação
 
+Para consultar as interfaces, atividades e capturas de execução atuais, abra [Catálogo das interações](interacoes.html). A página agrega os guias especializados abaixo e separa capturas verificadas de conteúdos documentados ou pendentes.
+
 Para conhecer o jogo atual, abra [integral.html](integral.html). O [guia de consulta](INTEGRAL-LEIA-ME.md) apresenta os capítulos e a manutenção.
 
 As seções abaixo descrevem o contrato de preservação do catálogo original. Abra `index.html` para consultar essa referência histórica. Não precisa de servidor, instalação ou conexão. Mantenha esta pasta dentro do repositório: as imagens usam caminhos relativos para `game/images/`. O catálogo não envia mensagens ao backend do jogo nem altera saves.
