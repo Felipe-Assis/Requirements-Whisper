@@ -1,0 +1,27 @@
+"""Mutações na produção (restaurada no fim): cada guarda nova precisa derrubar um teste."""
+import subprocess
+import sys
+from pathlib import Path
+
+p = Path('game/logic/audio_local.rpy')
+original = p.read_bytes()
+mutacoes = {
+    'sem_limpeza_no_rollback': (b'        if renpy.in_rollback():\r\n            _rw_audio_notice_limpar()',
+                                b'        if False:\r\n            _rw_audio_notice_limpar()'),
+    'limpeza_sem_zerar_rajada': (b'        _rw_audio_ui_time, _rw_audio_ui_priority = -10.0, 0\r\n',
+                                 b''),
+}
+testes = ['tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_rollback_com_fade_nao_ressuscita_e_preserva_contato',
+          'tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_load_com_fade_contato_em_rajada_nao_se_perde']
+try:
+    for nome, (a, b) in mutacoes.items():
+        assert original.count(a) == 1, nome
+        p.write_bytes(original.replace(a, b))
+        r = subprocess.run([sys.executable, '-m', 'unittest', '-v'] + testes, capture_output=True, text=True,
+                           env={'PYTHONDONTWRITEBYTECODE': '1', 'SYSTEMROOT': 'C:\\Windows'})
+        print('== mutação', nome)
+        print('\n'.join(l for l in r.stderr.replace('\r', '').splitlines() if ' ... ' in l or l.startswith(('Ran', 'OK', 'FAILED'))))
+finally:
+    p.write_bytes(original)
+assert p.read_bytes() == original
+print('restaurado')

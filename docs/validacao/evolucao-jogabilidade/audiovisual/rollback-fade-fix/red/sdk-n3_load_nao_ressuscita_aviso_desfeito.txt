@@ -1,0 +1,19 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.audio_reacoes::n3_load_nao_ressuscita_aviso_desfeito
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   164 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   162 skipped |     0 not run
+[rpytest] Test cases :  3171 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3170 skipped |     0 not run
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 7.685 s
+[rpytest] Status: PASSED 
+

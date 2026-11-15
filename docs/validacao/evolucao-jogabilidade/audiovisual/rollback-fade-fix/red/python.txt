@@ -1,0 +1,59 @@
+test_achievement_right_after_a_result_waits_instead_of_vanishing (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_achievement_right_after_a_result_waits_instead_of_vanishing) ... ok
+test_confirmation_after_a_result_does_not_mask_it (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_confirmation_after_a_result_does_not_mask_it) ... ok
+test_focus_burst_is_still_debounced_and_unknown_event_says_so (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_focus_burst_is_still_debounced_and_unknown_event_says_so) ... ok
+test_item_after_favor_completion_does_not_cut_it (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_item_after_favor_completion_does_not_cut_it) ... ok
+test_same_event_on_same_line_is_idempotent_and_skip_is_silent (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_same_event_on_same_line_is_idempotent_and_skip_is_silent) ... ok
+test_secondary_gain_waits_in_queue_and_result_interrupts_confirmation (tools.test_audio_sfx_runtime.FeedbackPriorityTests.test_secondary_gain_waits_in_queue_and_result_interrupts_confirmation) ... ok
+test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete) ... ok
+test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_dois_avisos_no_mesmo_passo_durante_o_fade_do_cortado) ... ok
+test_fila_sobrevive_a_interacoes_separadas (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_fila_sobrevive_a_interacoes_separadas) ... ok
+test_load_com_fade_contato_em_rajada_nao_se_perde (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_load_com_fade_contato_em_rajada_nao_se_perde) ... FAIL
+test_par_que_corta_outro_par_nao_faz_o_cortado_repetir (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_par_que_corta_outro_par_nao_faz_o_cortado_repetir) ... ok
+test_preempcoes_repetidas_em_interacoes (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_preempcoes_repetidas_em_interacoes) ... ok
+test_resultado_preempta_mas_conquista_e_contato_continuam_na_fila (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_resultado_preempta_mas_conquista_e_contato_continuam_na_fila) ... ok
+test_rollback_com_fade_nao_ressuscita_e_preserva_contato (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_rollback_com_fade_nao_ressuscita_e_preserva_contato) ... FAIL
+test_rollback_nao_ressuscita_aviso_desfeito_e_preserva_o_novo (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_rollback_nao_ressuscita_aviso_desfeito_e_preserva_o_novo) ... ok
+test_actual_action_uses_its_sound_and_directed_gain (tools.test_audio_sfx_runtime.SceneSoundTests.test_actual_action_uses_its_sound_and_directed_gain) ... ok
+test_other_speaker_scene_or_text_cannot_trigger_the_action (tools.test_audio_sfx_runtime.SceneSoundTests.test_other_speaker_scene_or_text_cannot_trigger_the_action) ... ok
+test_skip_or_rollback_suppresses_the_sound (tools.test_audio_sfx_runtime.SceneSoundTests.test_skip_or_rollback_suppresses_the_sound) ... ok
+
+======================================================================
+FAIL: test_load_com_fade_contato_em_rajada_nao_se_perde (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_load_com_fade_contato_em_rajada_nao_se_perde)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>\tools\test_audio_sfx_runtime.py", line 380, in test_load_com_fade_contato_em_rajada_nao_se_perde
+    self.assertEqual(canal.tocados[-2:], self.caminhos('fb_adequado', 'contact_unlocked'))
+AssertionError: Lists differ: ['audio/local/ui/contact_unlocked.wav', 'audio/local/ui/fb_adequado.wav'] != ['audio/local/ui/fb_adequado.wav', 'audio/local/ui/contact_unlocked.wav']
+
+First differing element 0:
+'audio/local/ui/contact_unlocked.wav'
+'audio/local/ui/fb_adequado.wav'
+
+- ['audio/local/ui/contact_unlocked.wav', 'audio/local/ui/fb_adequado.wav']
++ ['audio/local/ui/fb_adequado.wav', 'audio/local/ui/contact_unlocked.wav']
+
+======================================================================
+FAIL: test_rollback_com_fade_nao_ressuscita_e_preserva_contato (tools.test_audio_sfx_runtime.NoticePreemptionQueueTests.test_rollback_com_fade_nao_ressuscita_e_preserva_contato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>\tools\test_audio_sfx_runtime.py", line 355, in test_rollback_com_fade_nao_ressuscita_e_preserva_contato
+    self.assertEqual([i['path'] for i in ns['_rw_audio_notice_fila']], self.caminhos('fb_adequado', 'contact_unlocked'))
+AssertionError: Lists differ: ['aud[41 chars]l/ui/achievement_unlocked.wav', 'audio/local/u[19 chars]wav'] != ['aud[41 chars]l/ui/contact_unlocked.wav']
+
+First differing element 1:
+'audio/local/ui/achievement_unlocked.wav'
+'audio/local/ui/contact_unlocked.wav'
+
+First list contains 1 additional elements.
+First extra element 2:
+'audio/local/ui/contact_unlocked.wav'
+
++ ['audio/local/ui/fb_adequado.wav', 'audio/local/ui/contact_unlocked.wav']
+- ['audio/local/ui/fb_adequado.wav',
+-  'audio/local/ui/achievement_unlocked.wav',
+-  'audio/local/ui/contact_unlocked.wav']
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.117s
+
+FAILED (failures=2)
