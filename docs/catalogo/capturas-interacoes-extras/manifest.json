@@ -1,5 +1,5 @@
 {
- "descricao": "Capturas reais do motor Ren'Py 8.5.3 (1920x1080) das famílias extras: universidade, campeonato, cinema e sidequests (Prova e Mostra). Sem mock, sem imagem gerada, sem rede.",
+ "descricao": "Capturas reais do motor Ren'Py 8.5.3 das famílias extras: universidade, campeonato, cinema e sidequests (Prova e Mostra). Tamanho físico da janela solicitado pelo instrumento: 1920x1080; arquivos reais: PNG originais 2880x1620 e JPEG publicados 1440x810 (conferir por arquivo em original_png e publicado_jpeg). Sem mock, sem imagem gerada, sem rede.",
  "fonte": {
   "head_do_codigo": "6752d3891d7fb4c209a82169ad011af636447f20",
   "branch": "Felipe-Assis/catalogo-extras-capturas",
@@ -8,7 +8,14 @@
    "arquivo": "game/tests/catalogo_extras_capturas.rpy",
    "sha256": "839ad4a0d12aa2d8c712348673b1e069db79cc17df56dbed79ce125aa91ed365",
    "suite": "catalogo_extras_capturas",
-   "opt_in": true
+   "opt_in": true,
+   "commit_do_instrumento": "6752d3891d7fb4c209a82169ad011af636447f20",
+   "sha256_arquivo_fisico_worktree_crlf": "839ad4a0d12aa2d8c712348673b1e069db79cc17df56dbed79ce125aa91ed365",
+   "sha256_arquivo_fisico_origem": "cópia física do arquivo no worktree de captura (checkout Windows, finais de linha CRLF), medida com sha256sum e build_manifest.py logo depois da captura, com git status limpo no commit do instrumento",
+   "sha256_blob_git_lf": "5a6e10ef4eb522f7c7058b4d921f7665cc3a008aca685ff5d0b2bb13a2ea93c8",
+   "sha256_blob_git_origem": "conteúdo versionado em 6752d38 (23215 bytes, finais de linha LF), medido na retificação com git show 6752d38:game/tests/catalogo_extras_capturas.rpy",
+   "bytes_executados_pelo_renpy": "não medidos durante a execução; a equivalência entre a cópia física e o blob depende da normalização CRLF para LF, conferida na revisão independente",
+   "sha256_nota": "o campo sha256 acima é o registro original e tem o mesmo valor de sha256_arquivo_fisico_worktree_crlf"
   },
   "comando": "python renpy.py <worktree> test catalogo_extras_capturas --savedir <pasta-exclusiva-no-X> --overwrite-screenshots",
   "ambiente": {
@@ -2523,5 +2530,20 @@
     "transicoes": 0
    }
   }
- ]
+ ],
+ "dimensoes": {
+  "tamanho_fisico_solicitado": "1920x1080",
+  "png_original": "2880x1620",
+  "jpeg_publicado": "1440x810",
+  "nota": "As dimensões individuais de cada arquivo estão em original_png e publicado_jpeg; esta chave só distingue a configuração pedida da medida real."
+ },
+ "somente_texto_normal": {
+  "ids": [
+   "cinema_abertura_recusada",
+   "universidade_capacidade_corporativo",
+   "universidade_criterio_defeito_startup",
+   "universidade_criterio_testado_startup"
+  ],
+  "nota": "Estas quatro capturas existem só em texto normal; o instrumento não gera a variante `_maior` para elas. As outras 34 têm normal e maior. Nenhuma captura maior foi inferida."
+ }
 }
