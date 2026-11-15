@@ -145,6 +145,20 @@ init python:
                     return False
         return True
 
+init python:
+    def rw_emote_joice_caneta():
+        store.chosen_job = "saude"
+        joice_apresentar()
+        store.im_semana_atual = 1
+        store.im_bloco_atual = "principal"
+        store.im_local = joice_local(1)
+        store.joice_encontros = {}
+        store.caneta_emprestada_para = "joice"
+        store.item_caneta = False
+        renpy.hide_screen("quarto_ambiente")
+        renpy.scene()
+        renpy.show("bg campus_patio_dia") if renpy.has_image("bg campus_patio_dia") else renpy.show("bg escritorio_interior_tarde")
+
 label rw_emote_teste:
     $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
     "Emote na fala."
@@ -287,6 +301,14 @@ testsuite emotes_personagens:
         advance until "Fim do teste de reação."
         assert eval vn_emote_ativos() == []
 
+    testcase caneta_de_joice_no_encontro_real:
+        $ rw_emote_joice_caneta()
+        run Jump("joice_encontro")
+        advance until "Antes que eu esqueça: sua caneta." timeout 20
+        pause .1
+        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "lembranca_caneta")]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
     testcase todo_tipo_tem_arte_real:
         assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
 
@@ -315,6 +337,13 @@ testsuite inspecao_emotes:
         advance until screen "vn_folha"
         pause 0.5
         screenshot rw_insp.cap("emote_documento_" + rota)
+
+    testcase caneta_de_joice:
+        $ rw_emote_joice_caneta()
+        run Jump("joice_encontro")
+        advance until "Antes que eu esqueça: sua caneta." timeout 20
+        pause 0.5
+        screenshot rw_insp.cap("emote_joice_caneta")
 
     testcase tres_personagens:
         parameter rota = ["saude", "startup", "corporativo"]
