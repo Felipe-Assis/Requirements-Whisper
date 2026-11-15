@@ -1,0 +1,78 @@
+from pathlib import Path
+import difflib, hashlib, json, os, shutil, subprocess, sys
+
+root=Path('X:/dev-tmp/Requirements-Whisper/terra-legado-entre-cenas-20261115b').resolve()
+snap=(root/'snapshot').resolve(); evidence=(root/'evidencias').resolve()
+novo=(root/'novo').resolve(); antigos=(root/'antigos').resolve()
+for p in (snap,evidence,novo,antigos): assert p.parent == root and p.is_dir(),p
+src=Path.cwd(); old=Path('X:/dev-tmp/Requirements-Whisper/terra-mapa-20261114-red')
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+originals=['entre_False.json','entre_True.json','rwlegado-entre_False-LT1.save','rwlegado-entre_True-LT1.save']
+before=json.loads((evidence/'antigos_hashes_antes.json').read_text(encoding='utf8'))
+assert {n:sha(old/n) for n in originals} == before
+for x in ('False','True'):
+ a=antigos/('rwlegado-entre_'+x+'-LT1.save');b=antigos/('rwlegado-orig_'+x+'-LT1.save')
+ shutil.copy2(a,b);assert sha(a)==sha(b)==before['rwlegado-entre_'+x+'-LT1.save']
+fixture=snap/'game/tests/documentos_estudos_legado.rpy'; pristine=fixture.read_text(encoding='utf8')
+old_path='X:/dev-tmp/Requirements-Whisper/terra-mapa-20261114-red/'
+new_path=evidence.as_posix()+'/'
+assert pristine.count(old_path)==5
+code=pristine.replace(old_path,new_path)
+helper='''\ninit python:\n    def rw_rep_observar(tem, fase):\n        import json, os\n        valores = [dict(aprendizagem), sorted(registros), list(inventario), game_hour, game_minute, energia_diaria, im_minutos]\n        docs = [d["id"] for d in notebook_documentos("saude")]\n        assert valores == [dict(aprendizagem), sorted(registros), list(inventario), game_hour, game_minute, energia_diaria, im_minutos]\n        estado = {"valores": valores, "topicos": "sa_doc_topicos_tecnicos" in docs, "checklist": "sa_doc_checklist_testes" in docs, "anotacoes_disponiveis": sorted(anotacoes_disponiveis)}\n        with open(os.path.join(os.environ["RW_REPRO_DIR"], fase + "_" + str(tem) + ".json"), "w", encoding="utf-8") as arquivo:\n            json.dump(estado, arquivo, ensure_ascii=False, indent=2)\n\n'''
+code=code.replace('testsuite documentos_estudos_legado:',helper+'testsuite documentos_estudos_legado:',1)
+needle='        run FileSave("entre_" + str(tem_anotacoes), page="rwlegado", confirm=False)'
+assert code.count(needle)==1
+code=code.replace(needle,'        $ rw_rep_observar(tem_anotacoes, "criado")\n'+needle)
+needle='        $ renpy._rw_estudos_esperado = __import__("json").load(open("'+new_path+'entre_"'
+assert code.count(needle)==1
+code=code.replace(needle,'        $ rw_rep_observar(tem_anotacoes, "carregado")\n'+needle)
+needle='        assert eval not any(d["id"] == "sa_doc_checklist_testes" for d in notebook_documentos("saude"))'
+assert code.count(needle)==1
+code=code.replace(needle,needle+'\n        $ rw_rep_observar(tem_anotacoes, "verificado")')
+code+='''\n    testcase observar_anteriores:\n        parameter tem_anotacoes = [False, True]\n        run FileLoad("orig_" + str(tem_anotacoes), page="rwlegado", confirm=False)\n        pause until screen "say" timeout 8\n        $ rw_rep_observar(tem_anotacoes, "anterior_carregado")\n        assert eval ("anotacoes_tecnicas" in inventario) == tem_anotacoes\n        assert eval any(d["id"] == "sa_doc_topicos_tecnicos" for d in notebook_documentos("saude")) == tem_anotacoes\n        assert eval not any(d["id"] == "sa_doc_checklist_testes" for d in notebook_documentos("saude"))\n        $ rw_rep_observar(tem_anotacoes, "anterior_verificado")\n'''
+assert old_path not in code and 'terra-mapa-20261114-red' not in code
+fixture.write_text(code,encoding='utf8')
+(evidence/'instrumentacao.patch').write_text(''.join(difflib.unified_diff(pristine.splitlines(True),code.splitlines(True),fromfile='fixture-4a21144',tofile='fixture-copia-isolada')),encoding='utf8')
+scene_paths=['game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy','game/story/act5_implementacao/scene_19_testes_seguranca.rpy']
+current={p:(snap/p).read_bytes() for p in scene_paths}
+metadata={'snapshot':'4a21144','fontes_antigas':'b6d2a0f','fonte_scene18_igual':subprocess.run(['git','diff','--quiet','b6d2a0f','4a21144','--','game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy']).returncode==0,'fontes':{},'fixture_copiada_sha256':sha(fixture),'saida':str(root)}
+for p in scene_paths:
+ older=subprocess.check_output(['git','show','b6d2a0f:'+p]);metadata['fontes'][p]={'b6d2a0f':hashlib.sha256(older).hexdigest(),'4a21144':hashlib.sha256(current[p]).hexdigest()}
+py='C:/Program Files (x86)/renpy-8.5.3-sdk/lib/py3-windows-x86_64/python.exe';sdk='C:/Program Files (x86)/renpy-8.5.3-sdk/renpy.py'
+env=os.environ.copy();env.update({'TEMP':str(root),'TMP':str(root),'RENPY_DISABLE_BACKUPS':'I take responsibility for this.','RENPY_MULTIPERSISTENT':str(root/'multipersistent'),'RW_REPRO_DIR':str(evidence)})
+commands=[]
+print('PREFLIGHT snapshot',snap,'novo',novo,'antigos',antigos,'output',evidence,'old-path-in-fixture',old_path in code,flush=True)
+def run(case,savedir,log):
+ assert savedir.parent==root and snap.parent==root
+ cmd=[py,sdk,'--savedir',str(savedir),str(snap),'test','documentos_estudos_legado::'+case,'--hide-execution','testcases']
+ commands.append(cmd);print('RUN',case,'savedir',savedir,flush=True)
+ r=subprocess.run(cmd,cwd=str(root),env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ output=r.stdout.decode('utf8',errors='replace');(evidence/log).write_text(output,encoding='utf8')
+ print(output[-1100:],flush=True)
+ if r.returncode or '[rpytest] Status: PASSED' not in output: raise RuntimeError(case+' failed exit '+str(r.returncode))
+try:
+ try:
+  for p in scene_paths: (snap/p).write_bytes(subprocess.check_output(['git','show','b6d2a0f:'+p]))
+  run('gerar_saves_entre_cenas',novo,'01-gerar.log')
+ finally:
+  for p,b in current.items(): (snap/p).write_bytes(b)
+  assert all((snap/p).read_bytes()==b for p,b in current.items())
+ run('carregar_entre_cenas',novo,'02-carregar.log')
+ run('observar_anteriores',antigos,'03-anteriores.log')
+ result={}
+ for x in ('False','True'):
+  def read(prefix): return json.loads((evidence/(prefix+'_'+x+'.json')).read_text(encoding='utf8'))
+  made,loaded,checked,prior,priorchecked=map(read,('criado','carregado','verificado','anterior_carregado','anterior_verificado'))
+  assert made == loaded == checked
+  assert prior == priorchecked
+  result[x]={'novo':made,'copia_anterior':prior,'estados_iguais':made==prior}
+ (evidence/'comparacao.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+ print('COMPARACAO',json.dumps(result,ensure_ascii=False),flush=True)
+finally:
+ metadata['comandos']=commands
+ metadata['originais_apos']={n:sha(old/n) for n in originals}
+ metadata['originais_iguais']=(metadata['originais_apos']==before)
+ metadata['arquivos_evidencia']={p.name:sha(p) for p in evidence.iterdir() if p.is_file() and p.name!='metadados.json'}
+ (evidence/'metadados.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+ print('ORIGINAIS IGUAIS',metadata['originais_iguais'],flush=True)
+ if not metadata['originais_iguais']: raise RuntimeError('original evidence changed')

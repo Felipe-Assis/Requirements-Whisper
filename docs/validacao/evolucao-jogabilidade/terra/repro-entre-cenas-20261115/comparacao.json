@@ -1,0 +1,68 @@
+{
+  "False": {
+    "novo": {
+      "valores": [
+        {},
+        [],
+        [],
+        9,
+        14,
+        5,
+        0
+      ],
+      "topicos": false,
+      "checklist": false,
+      "anotacoes_disponiveis": []
+    },
+    "copia_anterior": {
+      "valores": [
+        {},
+        [],
+        [],
+        9,
+        14,
+        5,
+        0
+      ],
+      "topicos": false,
+      "checklist": false,
+      "anotacoes_disponiveis": []
+    },
+    "estados_iguais": true
+  },
+  "True": {
+    "novo": {
+      "valores": [
+        {},
+        [],
+        [
+          "anotacoes_tecnicas"
+        ],
+        9,
+        14,
+        5,
+        0
+      ],
+      "topicos": true,
+      "checklist": false,
+      "anotacoes_disponiveis": []
+    },
+    "copia_anterior": {
+      "valores": [
+        {},
+        [],
+        [
+          "anotacoes_tecnicas"
+        ],
+        9,
+        14,
+        5,
+        0
+      ],
+      "topicos": true,
+      "checklist": false,
+      "anotacoes_disponiveis": []
+    },
+    "estados_iguais": true
+  }
+}
