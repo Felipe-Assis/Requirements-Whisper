@@ -1,0 +1,44 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.objetos_uso
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + objetos_uso
+[rpytest] [exc]     - agua_nao_da_recompensa
+[rpytest] [exc]     - agua_nao_da_recompensa (0.006 s)
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='saude')
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='saude') (0.010 s)
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='startup')
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='startup') (0.012 s)
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='corporativo')
+[rpytest] [exc]     - reabastecer_so_no_cafe_aberto_da_semana(rota='corporativo') (0.013 s)
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='saude')
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='saude') (0.117 s)
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='startup')
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='startup') (0.063 s)
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='corporativo')
+[rpytest] [exc]     - emprestimo_presencial_sem_duplicata(rota='corporativo') (0.048 s)
+[rpytest] [exc]     - recusa_preserva_item
+[rpytest] [exc]     - recusa_preserva_item (0.082 s)
+[rpytest] [exc]     - emprestimo_sobrevive_save_e_devolve
+[rpytest] [exc]     - emprestimo_sobrevive_save_e_devolve (0.537 s)
+[rpytest] [exc]     - garrafa_modal_volta_para_mochila
+[rpytest] [exc]     - garrafa_modal_volta_para_mochila (0.292 s)
+[rpytest] [exc]     - devolver_aceita_rollback
+[rpytest] [exc]     - devolver_aceita_rollback (0.242 s)
+[rpytest] [exc]     - caneta_modal_nao_oferece_npc_distante
+[rpytest] [exc]     - caneta_modal_nao_oferece_npc_distante (0.245 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3176 |    12 passed |     0 xfailed |     0 failed |     0 xpassed |  3164 skipped |     0 not run
+[rpytest] Test hooks :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    67 |    67 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 22.115 s
+[rpytest] Status: PASSED

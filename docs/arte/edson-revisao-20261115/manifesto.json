@@ -1,0 +1,193 @@
+{
+  "base": "a14a381",
+  "tool": "Codex image_gen built-in",
+  "reference": "docs/reviews/2026-11-15-feedback-paralelo-startup/proposta-npcs-02.png",
+  "prompt_edson": "Edit target Edson sprite using only the right Edson bust of the approved sheet as identity reference: slightly darker skin, mature eyes and eyebrows, apparent age 35, short tightly curled hair with lower hairline, same moustache and goatee; navy crew-neck T-shirt beneath orange reflective safety vest for base costume. Preserve expression, gestures, phone, helmet, vest, trousers, boots, proportions, framing, simplified NPC style and genuine transparent background. For return costume retain the gray rolled-sleeve shirt and cargo trousers. One call per pose.",
+  "prompt_bottle": "Edit the existing game inventory object: make this exact bottle empty by removing all water and the horizontal waterline. Keep the blue translucent plastic material, highlights, cap, shape, proportions, framing and illustration style unchanged. The bottle must visibly be empty, without water inside; background must remain genuinely transparent. No text and no extra objects.",
+  "assets": [
+    {
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "reference_asset": "game/images/characters/co_solicitante/neutral.png",
+      "before_sha256": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2",
+      "after_sha256": "7461131ff46b4b34ebe9c1496605cd5009bdd15d518c74dc1cd67f72a9746ae1",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-55b5cbc5-9d5c-477f-9202-3d2e4e8271d4.png",
+      "source_sha256": "7461131ff46b4b34ebe9c1496605cd5009bdd15d518c74dc1cd67f72a9746ae1",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        213,
+        9,
+        810,
+        1517
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "reference_asset": "game/images/characters/co_solicitante/thinking.png",
+      "before_sha256": "f055305029c98e8cd8c9ee83a7be484c2e3c41cf0fcb8b330bfc6c8d1b3d8208",
+      "after_sha256": "a041e4d86df1ddde7c3ee76764366a6e75c04d8234dd66251efd0196cbeb28f5",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-37dae8dd-493a-4f50-b9bc-dc4bcda7541d.png",
+      "source_sha256": "a041e4d86df1ddde7c3ee76764366a6e75c04d8234dd66251efd0196cbeb28f5",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        206,
+        16,
+        817,
+        1517
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "reference_asset": "game/images/characters/co_solicitante/portrait.png",
+      "before_sha256": "1cac72e165b202cc42ce49684861cada0570402831be26f207b5303cb7f35d1f",
+      "after_sha256": "4434c4d6fa3aee5a9e845e0ee7463a62a7e2406945c480fb5ca7da5e43d2f08e",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-1fa303f9-b0fb-4448-94b7-73f7473b0f3c.png",
+      "source_sha256": "5df6874f7d31fc3c7cc7f978393319f93b926fefb55eb49713acb6ac7e72b7d7",
+      "dimensions": [
+        520,
+        430
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "alpha_bbox_gt128": [
+        4,
+        6,
+        520,
+        430
+      ],
+      "processing": "Downscaled to 520x430 using System.Drawing high-quality bicubic interpolation with alpha."
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "reference_asset": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "before_sha256": "022b047f4363a88f91deaa47d9af28bc881548a6509662025fa99f2b561dcf89",
+      "after_sha256": "9da8a2b0d0c2c88e99a20c7e1be6d873f49c80c5483dbfdc1ca4170c7dc47b48",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-a4aa84e3-fa31-4c51-b908-b20e8220e0c5.png",
+      "source_sha256": "9da8a2b0d0c2c88e99a20c7e1be6d873f49c80c5483dbfdc1ca4170c7dc47b48",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        208,
+        12,
+        814,
+        1517
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "reference_asset": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "before_sha256": "dc5bd9e1e36f37a8c9a558fcfe6e5018a7720fc22701642db75371baf9a1b447",
+      "after_sha256": "72b4d75e24a12d15305b2620be4ce3bfa1fae37b4de6c693f55fef9f2f631c6e",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-d6b644a6-ec6b-4eef-ad36-d831804cfcaf.png",
+      "source_sha256": "72b4d75e24a12d15305b2620be4ce3bfa1fae37b4de6c693f55fef9f2f631c6e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        208,
+        15,
+        812,
+        1515
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png",
+      "reference_asset": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png",
+      "before_sha256": "da7039462125f4b58096df529140c018ac5cac54277af6997d33a95130d0ffce",
+      "after_sha256": "5a66003addb9dbdcc96796a939a66f965dbba87b84e46b2170ed062bedc2e16a",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-4f90c85b-cfba-4d89-86ab-a722a3a62d1e.png",
+      "source_sha256": "5a66003addb9dbdcc96796a939a66f965dbba87b84e46b2170ed062bedc2e16a",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        203,
+        8,
+        811,
+        1516
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png",
+      "reference_asset": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png",
+      "before_sha256": "6a65bd610d92da155003f57fc89e0adef6fdf66758383126fecd7daf3997ac23",
+      "after_sha256": "330c7aefa876a8c9288801c4c2f12e46d7c061b04234cd98dea86b0155abacdc",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-40fb353a-f548-4489-8cb5-815f511ebfdb.png",
+      "source_sha256": "330c7aefa876a8c9288801c4c2f12e46d7c061b04234cd98dea86b0155abacdc",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        254
+      ],
+      "alpha_bbox_gt128": [
+        217,
+        13,
+        811,
+        1516
+      ],
+      "processing": "None"
+    },
+    {
+      "path": "game/images/evolucao/objetos/garrafinha_vazia.png",
+      "reference_asset": "game/images/evolucao/objetos/garrafinha.png",
+      "before_sha256": "548d4c357977039898ca19ae675135a6c1ca2bfcd77b1baac06875d449db79a3",
+      "after_sha256": "f521d7c9f4747759bc433d882081f830c76c7e16dfbe3e7ac638deb0261c39f5",
+      "source_imagegen": "C:\\Users\\Felipe\\.codex\\generated_images\\01a1decd-8b1b-7e93-a69e-c0efced23833\\exec-359177df-5057-4db2-9e24-4ee7d6c80a49.png",
+      "source_sha256": "f521d7c9f4747759bc433d882081f830c76c7e16dfbe3e7ac638deb0261c39f5",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "alpha_bbox_gt128": [
+        419,
+        74,
+        835,
+        1146
+      ],
+      "processing": "None"
+    }
+  ]
+}
