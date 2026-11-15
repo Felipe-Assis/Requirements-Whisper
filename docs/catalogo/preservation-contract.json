@@ -6,7 +6,8 @@
   "limitations": [
     "Nao substitui RenPy lint, playtest, save/load real ou teste da API.",
     "Presenca de declaracoes nao prova que o jogador consegue alcancar todos os caminhos.",
-    "Aliases do mesmo PNG nao representam arte nem roupa nova."
+    "Aliases do mesmo PNG nao representam arte nem roupa nova.",
+    "Currículo/portal e hover reconhecem somente os adaptadores e botões atuais, com comentários removidos e ações associadas ao ID; não interpretam Ren'Py arbitrário nem provam todo fluxo de navegação. Estruturas diferentes exigem revisão."
   ],
   "source_files": [
     "game/data/backgrounds.rpy",
@@ -21,6 +22,7 @@
     "game/data/routes.rpy",
     "game/logic/energia.rpy",
     "game/logic/intermissao.rpy",
+    "game/logic/inventory.rpy",
     "game/logic/learning.rpy",
     "game/python/chat_backend.rpy",
     "game/script.rpy",
@@ -30,6 +32,7 @@
     "game/scripts/mechanics/inventory_screen.rpy",
     "game/scripts/mechanics/mapa_screen.rpy",
     "game/scripts/mechanics/notebook_screen.rpy",
+    "game/scripts/mechanics/portal_vagas.rpy",
     "game/story/act1_descoberta/scene_1_quarto.rpy",
     "game/story/intermissoes/saude/mentoria_encontros.rpy",
     "game/story/intermissoes/startup/mentoria.rpy",
@@ -545,19 +548,16 @@
     {
       "id": "intro.inventory",
       "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
-      "description": "A introducao precisa manter as tres vagas, coleta dos itens e acesso a mochila.",
+      "description": "A introdução mantém coleta e mochila, currículo real e portal que só grava uma das três rotas após confirmar a candidatura.",
       "patterns": [
         "show screen inventory_button",
         "jump scene_2_escritorio",
-        "chosen_job = \"saude\"",
-        "chosen_job = \"startup\"",
-        "chosen_job = \"corporativo\"",
-        "add_to_inventory\\(\"notebook\"\\)",
-        "add_to_inventory\\(\"celular\"\\)",
-        "add_to_inventory\\(\"bloco_de_notas\"\\)",
-        "add_to_inventory\\(\"caneta\"\\)",
-        "add_to_inventory\\(\"mochila\"\\)",
-        "add_to_inventory\\(\"garrafinha\"\\)"
+        "^    \\$ add_to_inventory\\(\"notebook\"\\)\\s*$",
+        "^    \\$ add_to_inventory\\(\"celular\"\\)\\s*$",
+        "^    \\$ add_to_inventory\\(\"bloco_de_notas\"\\)\\s*$",
+        "^    \\$ add_to_inventory\\(\"caneta\"\\)\\s*$",
+        "^    \\$ add_to_inventory\\(\"mochila\"\\)\\s*$",
+        "^    \\$ add_to_inventory\\(\"garrafinha\"\\)\\s*$"
       ],
       "scope": "label scene_1_quarto:"
     },
@@ -567,8 +567,7 @@
       "description": "Mochila preserva PNG normal e aberto ao foco, ação e máscara, ancorada na HUD aprovada; revisão em docs/validacao/preservacao-favores-hud.md.",
       "patterns": [
         "idle \"item mochila_idle\"",
-        "hover \"item mochila_aberta_vazia_idle\"",
-        "action ShowMenu\\(\"inventory_screen\"\\)",
+        "^            hover mochila_hover_imagem\\(\\)\\s*$",
         "focus_mask True",
         "id \"hud_mochila\"",
         "at hud_mochila_escala",

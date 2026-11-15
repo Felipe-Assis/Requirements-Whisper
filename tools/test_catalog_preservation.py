@@ -62,16 +62,68 @@ class CatalogPreservationTests(unittest.TestCase):
             "game/data/characters.rpy": b"",
             "game/data/items.rpy": b"",
             "game/script.rpy": b"label start:\n    call scene_1_quarto from _scene_1_quarto\n    return\n",
+            "game/story/act1_descoberta/scene_1_quarto.rpy": '''label scene_1_quarto:
+    $ add_to_inventory("notebook")
+    $ add_to_inventory("celular")
+    $ add_to_inventory("bloco_de_notas")
+    $ add_to_inventory("caneta")
+    show screen inventory_button
+    call curriculo_preencher from _scene_1_curriculo
+    call portal_vagas_candidatura from _scene_1_portal_vagas
+    call convite_candidatura from _scene_1_convite
+    $ add_to_inventory("mochila")
+    $ add_to_inventory("garrafinha")
+    jump scene_2_escritorio
+''',
+            "game/scripts/mechanics/portal_vagas.rpy": '''label curriculo_preencher:
+    call screen curriculo_inicial
+    $ renpy.dynamic("curriculo_dados")
+    $ curriculo_dados = _return
+    if isinstance(curriculo_dados, dict) and curriculo_dados.get("genero") in CURRICULO_GENEROS:
+        $ player_name = curriculo_dados["nome"]
+        $ player_gender = curriculo_dados["genero"]
+    else:
+        call scene_1_quarto_curriculo_legado from _scene_1_curriculo_legado
+    return
+
+label portal_vagas_candidatura:
+    call screen portal_vagas
+    $ renpy.dynamic("portal_vaga_escolhida")
+    $ portal_vaga_escolhida = _return
+    if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
+        $ chosen_job = portal_vaga_escolhida
+        $ inventario_feedback("confirmacao", "ui_confirm", 1)
+        return portal_vaga_escolhida
+    return None
+
+screen portal_vagas():
+    if vista == "detalhe":
+        textbutton _("Enviar candidatura"):
+            id "portal_candidatar"
+            action Show("portal_confirmacao", rota=vaga["id"])
+
+screen portal_confirmacao(rota):
+    textbutton _("Confirmar candidatura"):
+        id "portal_confirmar"
+        action [Hide("portal_confirmacao"), Return(rota)]
+''',
+            "game/logic/inventory.rpy": '''init python:
+    def mochila_hover_imagem():
+        if mochila_estado() == "completa":
+            return "item mochila_aberta_completa_idle"
+        return "item mochila_aberta_vazia_idle"
+''',
             "game/scripts/mechanics/inventory_screen.rpy": '''screen inventory_button():
-    imagebutton:
-        idle "item mochila_idle"
-        hover "item mochila_aberta_vazia_idle"
-        action ShowMenu("inventory_screen")
-        focus_mask True
-        id "hud_mochila"
-        at hud_mochila_escala
-        xpos 22
-        ypos (HUD_TOPO + 6)
+    if inventory_enabled:
+        imagebutton:
+            idle "item mochila_idle"
+            hover mochila_hover_imagem()
+            action [Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]
+            focus_mask True
+            id "hud_mochila"
+            at hud_mochila_escala
+            xpos 22
+            ypos (HUD_TOPO + 6)
 ''',
             "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid):
     $ _contato = getattr(store, "contato_" + cid)
@@ -112,7 +164,7 @@ class CatalogPreservationTests(unittest.TestCase):
         for relative, data in manifests.items():
             self.write_fixture(relative, json.dumps(data))
         self.original_background_sha = sha(original_source)
-        rules = {"entry.intro", "inventory.hover", "contacts.flags", "chat.after_load"}
+        rules = {"entry.intro", "intro.inventory", "inventory.hover", "contacts.flags", "chat.after_load"}
         self.contract = {
             "schema_version": 1, "baseline_commit": "fixture-canonica-sem-aceite-do-produto",
             "source_files": list(sources),
@@ -320,8 +372,70 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         self.assertIn("entry.intro", {f["code"] for f in self.findings()})
 
     def test_removed_backpack_hover_fails(self):
-        self.change("game/scripts/mechanics/inventory_screen.rpy", 'hover "item mochila_aberta_vazia_idle"', 'hover "item mochila_idle"')
+        self.change("game/scripts/mechanics/inventory_screen.rpy", 'hover mochila_hover_imagem()', 'hover "item mochila_idle"')
         self.assertIn("inventory.hover", {f["code"] for f in self.findings()})
+
+    def test_intro_requires_collection_and_effective_portal_calls(self):
+        self.assertEqual([], self.findings())
+        relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        mutations = [(f'$ add_to_inventory("{item}")', f'# $ add_to_inventory("{item}")')
+                     for item in ("notebook", "celular", "bloco_de_notas", "caneta", "mochila", "garrafinha")]
+        mutations += [
+            ('call curriculo_preencher from _scene_1_curriculo', '# call curriculo_preencher from _scene_1_curriculo'),
+            ('call portal_vagas_candidatura from _scene_1_portal_vagas', '$ chosen_job = "saude" # call portal_vagas_candidatura from _scene_1_portal_vagas'),
+            ('call portal_vagas_candidatura from _scene_1_portal_vagas', 'if False:\n        call portal_vagas_candidatura from _scene_1_portal_vagas'),
+            ('call convite_candidatura from _scene_1_convite', '$ chosen_job = "startup"\n    call convite_candidatura from _scene_1_convite'),
+        ]
+        for old, new in mutations:
+            with self.subTest(mutation=new):
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
+    def test_portal_rejects_forced_route_and_confirmation_bypasses(self):
+        self.assertEqual([], self.findings())
+        relative = "game/scripts/mechanics/portal_vagas.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        for old, new in (
+            ('$ portal_vaga_escolhida = _return', '$ portal_vaga_escolhida = "saude"'),
+            ('$ chosen_job = portal_vaga_escolhida', '$ chosen_job = "startup"'),
+            ('if portal_vaga_escolhida in ("saude", "startup", "corporativo"):', 'if True:'),
+            ('call screen portal_vagas', '# call screen portal_vagas'),
+            ('call screen curriculo_inicial', '# call screen curriculo_inicial'),
+            ('action Show("portal_confirmacao", rota=vaga["id"])', 'action Return("saude") # Show("portal_confirmacao", rota=vaga["id"])'),
+            ('action [Hide("portal_confirmacao"), Return(rota)]', 'action NullAction() # [Hide("portal_confirmacao"), Return(rota)]'),
+            ('action [Hide("portal_confirmacao"), Return(rota)]', 'action If(False, Return(rota), NullAction())'),
+            ('id "portal_confirmar"', 'id "outro"'),
+            ('id "portal_confirmar"', 'id "portal_confirmar"\n        id "outro"'),
+            ('if vista == "detalhe":', 'if False: # if vista == "detalhe":'),
+            ('action [Hide("portal_confirmacao"), Return(rota)]', 'action [Hide("portal_confirmacao"), Return(rota)]\n        action None'),
+            ('action Show("portal_confirmacao", rota=vaga["id"])', 'action Show("portal_confirmacao", rota=vaga["id"])\n    textbutton "Bypass":\n        action Return("saude")'),
+        ):
+            with self.subTest(mutation=new):
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
+    def test_hover_requires_real_provider_and_action_list(self):
+        self.assertEqual([], self.findings())
+        paths = ("game/logic/inventory.rpy", "game/scripts/mechanics/inventory_screen.rpy")
+        originals = {p: (self.repo / p).read_text(encoding="utf-8") for p in paths}
+        for relative, old, new in (
+            (paths[0], 'mochila_estado() == "completa"', 'False'),
+            (paths[0], 'return "item mochila_aberta_completa_idle"', 'return "item mochila_idle"'),
+            (paths[0], 'return "item mochila_aberta_vazia_idle"', '# return "item mochila_aberta_vazia_idle"'),
+            (paths[1], 'hover mochila_hover_imagem()', 'hover "item mochila_idle" # mochila_hover_imagem()'),
+            (paths[1], 'hover mochila_hover_imagem()', 'hover mochila_hover_imagem()\n            hover "item mochila_idle"'),
+            (paths[1], 'action [Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]', 'action NullAction() # ShowMenu("inventory_screen")'),
+            (paths[1], 'ShowMenu("inventory_screen")', 'If(False, ShowMenu("inventory_screen"), None)'),
+            (paths[1], 'ShowMenu("inventory_screen")]', 'ShowMenu("inventory_screen")]\n            action None'),
+            (paths[1], 'if inventory_enabled:', 'if False: # if inventory_enabled:'),
+            (paths[1], 'id "hud_mochila"', 'id "hud_mochila"\n            id "ignorado"'),
+        ):
+            with self.subTest(mutation=new):
+                for path, text in originals.items():
+                    self.write_fixture(path, text)
+                self.write_fixture(relative, originals[relative].replace(old, new))
+                self.assertIn("inventory.hover", {f["code"] for f in self.findings()})
 
     def test_missing_asset_fails_without_removing_original(self):
         relative = "game/images/bg/transicao_metro.png"
