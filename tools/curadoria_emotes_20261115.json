@@ -1,0 +1,410 @@
+{
+ "about": "Curadoria editorial de emotes E7 (14/11/2026): cena, personagem que reage, motivo e emote. Aplicada por tools/apply_emote_curation.py em game/data/emotes_cenas.json; texto lido da linha atual. Momentos escolhidos onde o rosto/fala sozinhos não marcam bem a virada; silêncio continua sendo a regra nas leituras e decisões. Itens com sexto campo 'convivencia_encontro' têm a pessoa mostrada pelo label chamador (convivencia_encontro → convivencia_mostrar) e são conferidos por teste de motor.",
+ "items": [
+  [
+   "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+   53,
+   "doutora_2",
+   "frustracao",
+   "Relata a perda da entrevista inteira; frustração com o sistema atual."
+  ],
+  [
+   "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+   153,
+   "doutora_2",
+   "riso",
+   "Brincadeira da tela verdinha (risos); combina com a vocalização."
+  ],
+  [
+   "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+   40,
+   "developer_quality",
+   "ideia",
+   "Tem uma sugestão para o protagonista."
+  ],
+  [
+   "game/scripts/mechanics/reacoes_visuais.rpy",
+   38,
+   "developer_quality",
+   "ideia",
+   "Compreende entrada e resultado ao reler o requisito."
+  ],
+  [
+   "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+   51,
+   "developer_test",
+   "constrangimento",
+   "Conta que rodou limpeza na base errada."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   175,
+   "developer_ai",
+   "constrangimento",
+   "Confessa ter tentado hackear o próprio sistema."
+  ],
+  [
+   "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+   214,
+   "developer_quality",
+   "cansaco",
+   "Admite que revisar é chato depois da inspeção."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   31,
+   "developer_security",
+   "cansaco",
+   "Log, café, mais log."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   87,
+   "developer_management",
+   "surpresa",
+   "Estimativa 8 inesperada no planning poker."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   108,
+   "developer_test",
+   "duvida",
+   "Pede para lembrar a regra da HAD."
+  ],
+  [
+   "game/story/intermissoes/saude/s04.rpy",
+   143,
+   "doutora_1",
+   "preocupacao",
+   "Faz tudo duas vezes depois de já ter perdido fichas."
+  ],
+  [
+   "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+   199,
+   "doutora_1",
+   "reflexao",
+   "Pondera o trabalho manual que ainda vai fazer."
+  ],
+  [
+   "game/story/rota_startup/st_05_entrevista.rpy",
+   73,
+   "st_estudante",
+   "confusao",
+   "Achou que tinha perdido dinheiro e não achou como apagar."
+  ],
+  [
+   "game/story/rota_startup/st_09_historias.rpy",
+   37,
+   "st_mobile",
+   "constrangimento",
+   "'Rapidamente' era a palavra favorita dele."
+  ],
+  [
+   "game/story/rota_startup/st_10_almoco.rpy",
+   75,
+   "st_mentora",
+   "riso",
+   "Pelo menos é engraçada."
+  ],
+  [
+   "game/scripts/mechanics/reacoes_visuais.rpy",
+   54,
+   "st_mentora",
+   "ideia",
+   "Relê a regra de cancelamento e entende o que fica."
+  ],
+  [
+   "game/story/rota_startup/st_14_comemoracao.rpy",
+   64,
+   "st_qualidade",
+   "reflexao",
+   "Feliz, mas pondera que cadastro não é uso."
+  ],
+  [
+   "game/story/rota_startup/st_16_codificacao.rpy",
+   197,
+   "st_mobile",
+   "surpresa",
+   "O leitor de tela só diz 'botão'."
+  ],
+  [
+   "game/story/intermissoes/startup/s04.rpy",
+   61,
+   "st_ceo",
+   "alegria",
+   "Hoje deixa eu sorrir."
+  ],
+  [
+   "game/story/rota_corporativo/co_05_entrevista.rpy",
+   67,
+   "co_solicitante",
+   "frustracao",
+   "Técnico parado um dia inteiro na base."
+  ],
+  [
+   "game/story/rota_corporativo/co_07_cafe.rpy",
+   24,
+   "co_legado",
+   "constrangimento",
+   "'Culpado. Sexta à noite, 2010.'"
+  ],
+  [
+   "game/scripts/mechanics/reacoes_visuais.rpy",
+   69,
+   "co_qualidade",
+   "alivio",
+   "Relaxa os ombros ao saber de quem é a decisão."
+  ],
+  [
+   "game/story/rota_corporativo/co_14_comemoracao.rpy",
+   98,
+   "co_legado",
+   "afeto",
+   "Agradece a homenagem antes da aposentadoria."
+  ],
+  [
+   "game/story/rota_corporativo/co_16_codificacao.rpy",
+   61,
+   "co_legado",
+   "determinacao",
+   "Retoma o roteiro com calma antes de alterar o legado."
+  ],
+  [
+   "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+   104,
+   "co_mentora",
+   "reflexao",
+   "Pede para consultar o plano antes de agir."
+  ],
+  [
+   "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+   127,
+   "co_dev",
+   "preocupacao",
+   "Assume que o script de carga era dele."
+  ],
+  [
+   "game/story/joice.rpy",
+   49,
+   "joice",
+   "lembranca_caneta",
+   "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
+  ],
+  [
+   "game/story/joice.rpy",
+   205,
+   "joice",
+   "afeto",
+   "Agradece por levarem o trabalho dela a sério."
+  ],
+  [
+   "game/story/joice.rpy",
+   339,
+   "joice",
+   "constrangimento",
+   "Teve medo de não ter assunto sem os desenhos."
+  ],
+  [
+   "game/story/favores/01_mostra.rpy",
+   10,
+   "favor_helena",
+   "constrangimento",
+   "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
+  ],
+  [
+   "game/story/favores/01_mostra.rpy",
+   70,
+   "favor_helena",
+   "surpresa",
+   "Pergunta do público que não estava no ensaio."
+  ],
+  [
+   "game/story/favores/02_prova.rpy",
+   27,
+   "favor_helena",
+   "riso",
+   "Brinca que não ganha ponto por confundir a turma."
+  ],
+  [
+   "game/story/favores/10_portfolio.rpy",
+   28,
+   "favor_nara",
+   "alegria",
+   "Reconhece a própria voz no texto revisado."
+  ],
+  [
+   "game/story/favores/10_portfolio.rpy",
+   95,
+   "favor_nara",
+   "reflexao",
+   "Pondera a diferença entre o que viu primeiro e o que precisava fazer."
+  ],
+  [
+   "game/story/favores/11_catalogo.rpy",
+   13,
+   "favor_sergio",
+   "frustracao",
+   "Página promete peça que já não existe ('irmã gêmea')."
+  ],
+  [
+   "game/story/favores/11_catalogo.rpy",
+   47,
+   "favor_sergio",
+   "alegria",
+   "Trocou a página sozinho pela primeira vez."
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   38,
+   "favor_nina",
+   "riso",
+   "Brinca que compraria a vitrine inteira pelo cheiro.",
+   "convivencia_encontro"
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   112,
+   "favor_guto",
+   "ideia",
+   "Apresenta a teoria sobre comédia.",
+   "convivencia_encontro"
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   150,
+   "favor_malu",
+   "constrangimento",
+   "Jura que a lista de músicas não é para a aula.",
+   "convivencia_encontro"
+  ],
+  [
+   "game/story/intermissoes/convivencia.rpy",
+   342,
+   "st_npc_joana",
+   "reflexao",
+   "Quer reler um trecho do livro com calma.",
+   "convivencia_encontro"
+  ],
+  [
+   "game/story/joice.rpy",
+   311,
+   "joice",
+   "ideia",
+   "Percebe o problema da costura ao ver a peça em movimento."
+  ],
+  [
+   "game/story/rota_startup/st_04_preparacao.rpy",
+   89,
+   "st_mentora",
+   "afeto",
+   "Agradece a bebida oferecida."
+  ],
+  [
+   "game/story/rota_startup/st_07_social.rpy",
+   99,
+   "st_qualidade",
+   "afeto",
+   "Agradece a companhia no encontro."
+  ],
+  [
+   "game/story/rota_startup/st_13_arquitetura.rpy",
+   253,
+   "st_techlead",
+   "alivio",
+   "O registro ajudou a localizar o problema."
+  ],
+  [
+   "game/story/rota_startup/st_17_testes_seguranca.rpy",
+   198,
+   "st_qualidade",
+   "surpresa",
+   "Encontra o total incorreto depois de religar a rede."
+  ],
+  [
+   "game/story/rota_corporativo/co_04_preparacao.rpy",
+   63,
+   "co_legado",
+   "preocupacao",
+   "Reconhece o risco de conhecimento ficar com uma pessoa."
+  ],
+  [
+   "game/story/rota_corporativo/co_06_avaliacao.rpy",
+   78,
+   "co_qualidade",
+   "constrangimento",
+   "Admite ser autora do requisito."
+  ],
+  [
+   "game/story/rota_corporativo/co_14_comemoracao.rpy",
+   22,
+   "co_dev",
+   "ideia",
+   "Sugere um bolo para a surpresa."
+  ],
+  [
+   "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   41,
+   "developer_requirements",
+   "preocupacao",
+   "Esperava a chegada do protagonista."
+  ],
+  [
+   "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+   56,
+   "doutora_1",
+   "cansaco",
+   "Conta os dois dias gastos conferindo fichas."
+  ],
+  [
+   "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+   64,
+   "developer_ai",
+   "ideia",
+   "Oferece ajuda para simular fluxos com IA."
+  ],
+  [
+   "game/story/intermissoes/startup/s01.rpy",
+   94,
+   "st_mobile",
+   "riso",
+   "Brinca que o aparelho lento manda no trabalho."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s01.rpy",
+   39,
+   "co_dev",
+   "riso",
+   "Brinca que o pato encontra bugs antes dele."
+  ],
+  [
+   "game/story/intermissoes/corporativo/s01.rpy",
+   66,
+   "co_dev",
+   "constrangimento",
+   "Percebe que esqueceu de documentar a etapa."
+  ],
+  [
+   "game/story/intermissoes/saude/s01.rpy",
+   34,
+   "developer_management",
+   "confusao",
+   "Compara sentidos diferentes da palavra retorno."
+  ]
+ ],
+ "removidos_revisao_20261114": [
+  [
+   "game/story/rota_startup/st_18_lancamento.rpy",
+   253,
+   "st_estudante",
+   "alivio",
+   "A CG u5 entra na linha 251 e cobre os sprites; o sinal não apareceria (e não deve flutuar sobre a CG)."
+  ],
+  [
+   "game/story/joice.rpy",
+   269,
+   "joice",
+   "riso",
+   "Fala durante a CG j8_chuva (cg_mostrar duas linhas antes); a CG cobre o sprite e não recebe sinal solto."
+  ]
+ ]
+}

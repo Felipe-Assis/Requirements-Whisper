@@ -50,7 +50,7 @@
    "reason": "Confessa ter tentado hackear o próprio sistema."
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:205",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:214",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "cansaco",
@@ -210,7 +210,7 @@
    "reason": "Assume que o script de carga era dele."
   },
   {
-   "source": "game/story/joice.rpy:50",
+   "source": "game/story/joice.rpy:49",
    "speaker": "joice",
    "character": "joice",
    "emote": "lembranca_caneta",
@@ -218,7 +218,7 @@
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
-   "source": "game/story/joice.rpy:203",
+   "source": "game/story/joice.rpy:205",
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
@@ -226,7 +226,7 @@
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
-   "source": "game/story/joice.rpy:337",
+   "source": "game/story/joice.rpy:339",
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
@@ -326,12 +326,124 @@
    "mostrado_por": "convivencia_encontro"
   },
   {
-   "source": "game/story/joice.rpy:309",
+   "source": "game/story/joice.rpy:311",
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",
    "text": "A costura puxava. No papel eu só via a forma; com movimento, vi o problema.",
    "reason": "Percebe o problema da costura ao ver a peça em movimento."
+  },
+  {
+   "source": "game/story/rota_startup/st_04_preparacao.rpy:89",
+   "speaker": "st_mentora",
+   "character": "st_mentora",
+   "emote": "afeto",
+   "text": "Ah, obrigada! Sem açúcar, por favor. Quem trabalhou em atendimento de banco aprende a tomar café de qualquer jeito.",
+   "reason": "Agradece a bebida oferecida."
+  },
+  {
+   "source": "game/story/rota_startup/st_07_social.rpy:99",
+   "speaker": "st_qualidade",
+   "character": "st_qualidade",
+   "emote": "afeto",
+   "text": "Até amanhã, [player_name]. Obrigada pela companhia.",
+   "reason": "Agradece a companhia no encontro."
+  },
+  {
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:253",
+   "speaker": "st_techlead",
+   "character": "st_techlead",
+   "emote": "alivio",
+   "text": "Obrigado você, que anotou o horário. Sem isso eu ainda estaria procurando.",
+   "reason": "O registro ajudou a localizar o problema."
+  },
+  {
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:198",
+   "speaker": "st_qualidade",
+   "character": "st_qualidade",
+   "emote": "surpresa",
+   "text": "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
+   "reason": "Encontra o total incorreto depois de religar a rede."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_04_preparacao.rpy:63",
+   "speaker": "co_legado",
+   "character": "co_legado",
+   "emote": "preocupacao",
+   "text": "E eu não vou estar aqui para sempre. Se a resposta mora só na minha cabeça, o projeto tem um problema.",
+   "reason": "Reconhece o risco de conhecimento ficar com uma pessoa."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:78",
+   "speaker": "co_qualidade",
+   "character": "co_qualidade",
+   "emote": "constrangimento",
+   "text": "Próximo. Este é meu, confesso.",
+   "reason": "Admite ser autora do requisito."
+  },
+  {
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:22",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "ideia",
+   "text": "Bora! Tenho uma ideia de bolo que vai entrar para a história.",
+   "reason": "Sugere um bolo para a surpresa."
+  },
+  {
+   "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:41",
+   "speaker": "developer_requirements",
+   "character": "developer_requirements",
+   "emote": "preocupacao",
+   "text": "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?",
+   "reason": "Esperava a chegada do protagonista."
+  },
+  {
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:56",
+   "speaker": "doutora_1",
+   "character": "doutora_1",
+   "emote": "cansaco",
+   "text": "Passei dois dias conferindo fichas de papel para corrigir os números.",
+   "reason": "Conta os dois dias gastos conferindo fichas."
+  },
+  {
+   "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:64",
+   "speaker": "developer_ai",
+   "character": "developer_ai",
+   "emote": "ideia",
+   "text": "Se quiser simular alguns fluxos com IA, topo ajudar. Pode render ideias legais!",
+   "reason": "Oferece ajuda para simular fluxos com IA."
+  },
+  {
+   "source": "game/story/intermissoes/startup/s01.rpy:94",
+   "speaker": "st_mobile",
+   "character": "st_mobile",
+   "emote": "riso",
+   "text": "Então, mano: o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
+   "reason": "Brinca que o aparelho lento manda no trabalho."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s01.rpy:39",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "riso",
+   "text": "O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim.",
+   "reason": "Brinca que o pato encontra bugs antes dele."
+  },
+  {
+   "source": "game/story/intermissoes/corporativo/s01.rpy:66",
+   "speaker": "co_dev",
+   "character": "co_dev",
+   "emote": "constrangimento",
+   "text": "Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki.",
+   "reason": "Percebe que esqueceu de documentar a etapa."
+  },
+  {
+   "source": "game/story/intermissoes/saude/s01.rpy:34",
+   "speaker": "developer_management",
+   "character": "developer_management",
+   "emote": "confusao",
+   "text": "E 'retorno', para elas, é a consulta de acompanhamento. Para o [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião.",
+   "reason": "Compara sentidos diferentes da palavra retorno."
   }
  ]
 }
