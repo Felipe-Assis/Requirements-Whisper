@@ -1,7 +1,7 @@
 testsuite documentos_estudos:
     enabled False
     before testcase:
-        $ renpy._rw_estudos_prefs = (persistent.texto_maior, _preferences.transitions, _preferences.text_cps)
+        $ renpy._rw_estudos_prefs = (persistent.texto_maior, _preferences.transitions, _preferences.text_cps, _preferences.language)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -13,7 +13,8 @@ testsuite documentos_estudos:
         $ registros = set()
         $ sa_cadastro_aberta = False
     after testcase:
-        $ persistent.texto_maior, _preferences.transitions, _preferences.text_cps = renpy._rw_estudos_prefs
+        $ persistent.texto_maior, _preferences.transitions, _preferences.text_cps, renpy._rw_estudos_idioma_anterior = renpy._rw_estudos_prefs
+        $ renpy.change_language(renpy._rw_estudos_idioma_anterior)
 
     testcase cena_consulta_sem_credito:
         parameter caso = [("scene_17_tarde_estudos_tecnicos", "sa_doc_topicos_tecnicos", 5), ("scene_19_testes_seguranca", "sa_doc_checklist_testes", 8)]
@@ -86,3 +87,33 @@ testsuite documentos_estudos:
         assert eval not any(d["id"] == "sa_doc_checklist_testes" for d in notebook_documentos("saude"))
         $ registros.add("saude_reg_testes")
         assert eval all(any(d["id"] == doc for d in notebook_documentos("saude")) for doc in ("sa_doc_topicos_tecnicos", "sa_doc_checklist_testes"))
+
+    testcase documento_em_dois_idiomas:
+        parameter idioma = [None, "english"]
+        parameter maior = [False, True]
+        parameter caso = [("scene_17_tarde_estudos_tecnicos", "topicos"), ("scene_19_testes_seguranca", "checklist")]
+        $ persistent.texto_maior = maior
+        $ renpy.change_language(idioma)
+        run Jump(caso[0])
+        advance until screen "av_documento_tela" timeout 10
+        $ renpy._rw_estudos_antes = (dict(aprendizagem), set(registros), list(inventario), game_hour, game_minute, energia_diaria)
+        screenshot rw_insp.cap("idioma_" + (idioma or "pt") + "_" + caso[1], maior)
+        if eval idioma == "english":
+            if eval caso[1] == "topicos":
+                pause until "Study topics" timeout 2
+                pause until "Automated tests" timeout 2
+            else:
+                pause until "Testing checklist" timeout 2
+                pause until "Unit tests" timeout 2
+            pause until "Project notes · Reference material" timeout 2
+        else:
+            if eval caso[1] == "topicos":
+                pause until "Tópicos de estudo" timeout 2
+                pause until "Testes automatizados" timeout 2
+            else:
+                pause until "Checklist de testes" timeout 2
+                pause until "Testes de unidade" timeout 2
+            pause until "Anotações do projeto · Material de consulta" timeout 2
+        keysym "K_ESCAPE"
+        advance until screen "choice"
+        assert eval (dict(aprendizagem), set(registros), list(inventario), game_hour, game_minute, energia_diaria) == renpy._rw_estudos_antes
