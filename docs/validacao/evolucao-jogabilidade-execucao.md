@@ -78,6 +78,14 @@ Emotes continuam repertório cumulativo: pontuação, outros símbolos, rostos e
 
 Contrato de emotes recebido do Opus: 15 IDs curados (13 P1 e 2 P2), PNG RGBA 256×256, âncora centro-inferior `(128,244)`, contorno `#2b211c` de 9–11 px, sem texto essencial rasterizado e sem rabicho lateral. Destino: `game/images/evolucao/jogabilidade/emotes/<id>.png`. O piloto compara pontuação, rosto/gesto e balão antes de expandir os ilustrativos P1. Fallbacks do motor permitem desenvolver em paralelo, mas não substituem a integração dos assets finais selecionados.
 
+### Primeiro retorno da arte — parcial, sem aceite
+
+A tarefa `task_b9d3f439321d` / `ctx_a047704822b6` retornou `failed`, com piloto da mochila em `cc5ec44` na branch `Felipe-Assis/jogabilidade-arte-codex`. O follow-up `task_3d7b4faa1d3c` / `ctx_08ba4aba5360` já estava ativo no mesmo worker; a continuação foi encaminhada por esse dispatch, sem criar substituto.
+
+Relatório: mochila RGBA 1024×1024 com o kit completo, mas 12 pixels isolados de alpha na borda; emotes rejeitados por halos e par de notebooks rejeitado por silhuetas diferentes. O coordenador abriu o PNG da mochila e confirmou a representação dos cinco itens; isso não constitui aceite de transparência nem validação no motor. Nenhum desses recursos foi integrado na `main`.
+
+Decisão para continuação: notebooks devem partir de uma única base e variar apenas iluminação por edição, preservando perspectiva/silhueta/âncora. Emotes começam por piloto individual com transparência real e sem sombra/glow externo antes de expandir a família. Corrigir o alpha da mochila e registrar os checks. Não repetir geração independente de estados incompatíveis nem declarar a frente concluída com fallbacks.
+
 ## Evidências e limites
 
 Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
