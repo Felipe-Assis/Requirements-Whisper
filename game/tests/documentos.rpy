@@ -144,6 +144,20 @@ testsuite documentos_inspecao:
     after testcase:
         $ persistent.texto_maior = renpy._rw_doc_maior
 
+    testcase checklist:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        run Call("rw_checklist_teste")
+        pause until screen "av_documento_tela"
+        pause 0.3
+        screenshot rw_insp.cap("checklist", maior)
+        $ renpy.get_screen("av_documento_tela").scope["rolagem"].change(10000)
+        pause 0.3
+        screenshot rw_insp.cap("checklist_final", maior)
+        click id "av_documento_voltar"
+        pause until "Fim da consulta do checklist."
+
     testcase matriz_tres_rotas:
         parameter rota = ["saude", "startup", "corporativo"]
         parameter maior = [False, True]
