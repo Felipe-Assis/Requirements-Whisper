@@ -1737,6 +1737,114 @@
       "reviewed_sha256": "3496e23301ed73b6806a9eda7815e53dede2450cd297406dcd4b36155cb328b1",
       "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
       "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/st_techlead/neutral.png": {
+      "original_sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+      "reviewed_sha256": "3225880b9d7b24ae8326426b36028696fcb3c78c90c71a0b6cc9885b6308e367",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/st_techlead/thinking.png": {
+      "original_sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+      "reviewed_sha256": "01260d41a3d3bbacb76a817931f604a67d6345d9bf60bfaa48d676f6a07a5a7d",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/st_techlead/serious.png": {
+      "original_sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+      "reviewed_sha256": "0c1e560158c1ff6bcac81c1c57fb24c7812555af41af72f40071accdc1ab62aa",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/st_techlead/portrait.png": {
+      "original_sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+      "reviewed_sha256": "049252e01f21108afbc4b92352008812d511770e3107d375f9da89ab2eeb6aa0",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/evolucao/figurinos/st_techlead_retorno.png": {
+      "original_sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+      "reviewed_sha256": "5612b574b7387833fd8667eb16a3974ee406621ecb366660803c88cde133be24",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/co_solicitante/neutral.png": {
+      "original_sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "reviewed_sha256": "baf9286df519cab48096de1736d27f7b646428b8225e95eac5807f32707f1eb2",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/co_solicitante/thinking.png": {
+      "original_sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+      "reviewed_sha256": "f055305029c98e8cd8c9ee83a7be484c2e3c41cf0fcb8b330bfc6c8d1b3d8208",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/characters/co_solicitante/portrait.png": {
+      "original_sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+      "reviewed_sha256": "1cac72e165b202cc42ce49684861cada0570402831be26f207b5303cb7f35d1f",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
+    },
+    "game/images/evolucao/figurinos/co_solicitante_retorno.png": {
+      "original_sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+      "reviewed_sha256": "dc5bd9e1e36f37a8c9a558fcfe6e5018a7720fc22701642db75371baf9a1b447",
+      "justification": "Identidade, figurino e poses R28 revisados; o ensaio no motor cobre os contextos indicados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/otavio-edson-motor-review.md",
+      "evidence": [
+        {
+          "path": "docs/validacao/evolucao-jogabilidade/otavio-edson-arte-review.md",
+          "sha256": "0b81ca2a0b013a4ba6aa599ca3ba638a3aa7afa8efa8bbadfc5cb65ca2172bf2"
+        }
+      ]
     }
   },
   "archived_references": {
