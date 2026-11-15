@@ -4,13 +4,13 @@
 translate english scene_3_reuniao_inicial_32918e0b:
 
     # "Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto."
-    "Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto."
+    "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:9
 translate english scene_3_reuniao_inicial_66d4badd:
 
     # "O clima é leve, todos estão curiosos sobre como será trabalhar juntos."
-    "O clima é leve, todos estão curiosos sobre como será trabalhar juntos."
+    "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:15
 translate english scene_3_reuniao_inicial_718811d3:
@@ -214,7 +214,7 @@ translate english scene_3_reuniao_inicial_59ea5532:
 translate english scene_3_reuniao_inicial_9898ed3b:
 
     # "Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo."
-    "Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo."
+    "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}"
 
 translate english strings:
 

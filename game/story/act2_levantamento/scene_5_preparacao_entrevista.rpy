@@ -16,17 +16,17 @@ label scene_5_preparacao_entrevista:
     $ game_minute = 30
 
     $ advance_minutes(7)
-    "O alarme toca mais uma vez... Você percebe que perdeu a hora!"
+    "{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}" id scene_5_preparacao_entrevista_65501ec9
     play sound "audio/local/sfx/alarm_clock.ogg" volume .55
-    "Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus."
+    "{i}Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.{/i}" id scene_5_preparacao_entrevista_aa65b802
     stop sound fadeout .2
     $ advance_minutes(5)
 
     scene bg transito_manha
     with fade
     $ advance_minutes(20)
-    "Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto."
-    "O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto."
+    "{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}" id scene_5_preparacao_entrevista_fff45538
+    "{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}" id scene_5_preparacao_entrevista_093ee42c
     play sound "audio/effects/bus.ogg"
     pause 0.8
     $ advance_minutes(10)
@@ -50,17 +50,17 @@ label scene_5_preparacao_entrevista:
             developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
     $ advance_minutes(3)
 
-    "Você percebe um café recém-passado na copa da empresa."
+    "{i}Você percebe um café recém-passado na copa da empresa.{/i}" id scene_5_preparacao_entrevista_eef9f5cd
     menu (tipo="conversa"):
         "Deseja pegar um café para você e para [NOME_DEVELOPER_REQUIREMENTS]?"
         "Sim, pego dois cafés e ofereço um para ela.":
             $ add_friendship_point("developer_requirements", 1)
-            "Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS]."
+            "{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}" id scene_5_preparacao_entrevista_94aac7c8
             developer_requirements "Poxa, valeu! Começar o dia com café e boa companhia é ótimo."
         "Só pego para mim, preciso acordar!":
-            "Você pega seu café e sente o calor da xícara ajudar a despertar."
+            "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}" id scene_5_preparacao_entrevista_cdde4bbd
         "Prefiro não tomar café agora.":
-            "Você decide esperar mais um pouco antes de tomar café."
+            "{i}Você decide esperar mais um pouco antes de tomar café.{/i}" id scene_5_preparacao_entrevista_d796b2f2
     $ advance_minutes(2)
 
     hide developer_requirements
@@ -73,7 +73,7 @@ label scene_5_preparacao_entrevista:
     developer_requirements "Aliás, seu notebook já tem um roteiro inicial e o questionário clínico do Instituto. Mas se sentir confiança, pode improvisar e aprofundar onde achar necessário. Escuta ativa é tudo!"
     $ advance_minutes(5)
 
-    "Vocês atravessam juntos a praça do campus até o Instituto, onde as médicas atendem. O clima é de leve tensão, mas também de expectativa pelo que você pode aprender hoje."
+    "{i}Vocês atravessam juntos a praça do campus até o Instituto, onde as médicas atendem. O clima é de leve tensão, mas também de expectativa pelo que você pode aprender hoje.{/i}"
     hide developer_requirements
 
     # Transição/padding antes da próxima cena
@@ -81,6 +81,6 @@ label scene_5_preparacao_entrevista:
     scene black
     with fade
     $ advance_minutes(15)
-    "Alguns minutos depois, tudo pronto para começar a entrevista..."
+    "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}" id scene_5_preparacao_entrevista_35608a35
 
     return

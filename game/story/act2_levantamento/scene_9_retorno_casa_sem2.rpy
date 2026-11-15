@@ -35,11 +35,15 @@ label scene_9_retorno_casa_sem2:
     show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.7
 
-    "Você lê atentamente:\n• Problemas enfrentados no sistema atual\n• Demandas prioritárias da [NOME_DOUTORA_1] e da [NOME_DOUTORA_2]\n• Dilema entre relatórios e notificações\n• Sugestões de melhoria e integrações necessárias"
+    "{i}Você lê atentamente:{/i}"
+    $ anotacoes_disponiveis.add("sa_doc_anotacoes_sem2")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("sa_doc_anotacoes_sem2"))
+    window show
 
-    "Faz pequenas correções nos requisitos, anotando os exemplos reais que ouviu — como o histórico perdido quando o sistema travou no plantão e o dado alterado sem registro de quem mudou."
+    "{i}Faz pequenas correções nos requisitos, anotando os exemplos reais que ouviu — como o histórico perdido quando o sistema travou no plantão e o dado alterado sem registro de quem mudou.{/i}"
 
-    "Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia."
+    "{i}Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia.{/i}" id scene_9_retorno_casa_sem2_29b26bc1
     $ advance_minutes(10)
 
     "{i}Antes de dormir, abre o celular e lê algumas anotações antigas da disciplina de Engenharia de Software.{/i}"

@@ -31,7 +31,11 @@ label co_08_casa_sem2:
     show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.7
 
-    "Você relê as anotações da semana:\n• O episódio do Wellington e o dia de campo perdido\n• O que o [NOME_CO_SOLICITANTE] precisa: abrir o chamado pelo número e ver estado, quem pegou e o que foi feito\n• 18\% das ligações da central são cobrança de andamento\n• As quatro colunas: funcional, não funcional, restrição e desejo"
+    "{i}Você relê as anotações da semana:{/i}"
+    $ anotacoes_disponiveis.add("co_doc_anotacoes_sem2")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("co_doc_anotacoes_sem2"))
+    window show
     "{i}Você sublinha uma frase da [NOME_CO_MENTORA]: \"Quando duas fontes discordam, aí tem pergunta boa.\"{/i}"
     hide notebook
     $ advance_minutes(20)

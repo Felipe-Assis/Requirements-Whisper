@@ -21,21 +21,24 @@ label scene_13_retorno_casa_sem3:
     show item notebook_aberto as notebook at notebook_na_mesa
     pause 0.6
 
-    "Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:"
+    "{i}Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:{/i}" id scene_13_retorno_casa_sem3_d4782c6f
     window hide
     pause 0.8
     window show
 
     "\"Requisito bom não é só texto bonito, é clareza para todo mundo. Se o tester e o programador entendem igual, já ganhou metade da batalha!\""
 
-    "Você aproveita para anotar algumas dicas práticas que ouviu hoje:"
+    "{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}" id scene_13_retorno_casa_sem3_627b7074
     window hide
     pause 0.7
     window show
 
-    "• Use sempre verbos no infinitivo nos requisitos (ex: 'Permitir cadastro de paciente')\n• Critérios de aceitação devem ser objetivos e fáceis de testar\n• Prefira frases curtas e sem ambiguidade\n• Separe o que é necessidade real do usuário de opiniões ou desejos"
+    $ anotacoes_disponiveis.add("sa_doc_dicas_sem3")
+    window hide
+    call screen av_documento_tela(anotacoes_documento("sa_doc_dicas_sem3"))
+    window show
 
-    "Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:"
+    "{i}Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:{/i}" id scene_13_retorno_casa_sem3_8016b644
     window hide
     pause 0.7
     window show

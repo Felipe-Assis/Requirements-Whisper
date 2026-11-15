@@ -50,6 +50,10 @@ init python:
         d = im_deslocamento_info({"poi": poi})
         return (d["meio"], d["minutos"], d["imagem"], d["som"], d["volume"], d["som_chegada"])
 
+    def rw_im_foco_e_lugar():
+        foco = renpy.display.focus.get_focused()
+        return foco is not None and any(foco is renpy.get_widget("im_mapa", "im_lugar_" + lid) for lid in MAPA_LUGARES)
+
 # Labels auxiliares (só existem com a pasta de testes).
 label rw_teste_intermissoes(rota, modo="primeira", mapa=None):
     # Roda as 8 intermissões e os 7 pontos de parada da rota com o autopiloto.
@@ -77,7 +81,7 @@ label rw_teste_pista(pid):
 testsuite intermissoes:
     before testcase:
         python hide:
-            renpy._rw_im_prefs = (persistent.texto_maior, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
+            renpy._rw_im_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, MAPA_TEMPO_MARCADOR, MAPA_TEMPO_TRANSICAO, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -89,7 +93,7 @@ testsuite intermissoes:
         $ persistent.im_pular = False
         $ persistent.im_mapa_lista = False
         python hide:
-            persistent.texto_maior, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
+            persistent.texto_maior, persistent.vida_movimento, _preferences.transitions, store.MAPA_TEMPO_MARCADOR, store.MAPA_TEMPO_TRANSICAO, store.MAPA_TEMPO_CARTAO = renpy._rw_im_prefs
             del renpy._rw_im_prefs
 
     testcase dados_validos:
@@ -392,6 +396,34 @@ testsuite intermissoes:
         click id "im_interior_mapa"
         pause until screen "im_mapa"
         assert eval not renpy.get_screen("im_mapa").scope["lista"]
+
+    testcase mapa_teclado:
+        parameter maior = [False, True]
+        $ chosen_job = "startup"
+        $ persistent.texto_maior = maior
+        $ im_iniciar(3)
+        run Function(renpy.stop_skipping)
+        run Jump("rw_localidades_finais_mapa")
+        pause until screen "im_mapa"
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
+        run Function(renpy.display.focus.set_focused, None, None, None)
+        keysym "K_TAB" until eval rw_im_foco_e_lugar() timeout 10
+        assert eval not renpy.is_skipping()
+        keysym "K_RETURN"
+        pause until eval renpy.get_screen("im_mapa").scope["aberto"] is not None
+        keysym "K_BACKSPACE"
+        pause until eval renpy.get_screen("im_mapa").scope["aberto"] is None
+
+    testcase mapa_respeita_movimento_reduzido:
+        $ renpy._rw_im_movimento = persistent.vida_movimento
+        $ _preferences.transitions = 2
+        $ persistent.vida_movimento = False
+        assert eval not im_animacoes_ligadas()
+        $ persistent.vida_movimento = True
+        assert eval im_animacoes_ligadas()
+        $ _preferences.transitions = 0
+        assert eval not im_animacoes_ligadas()
+        $ persistent.vida_movimento = renpy._rw_im_movimento
     testcase pular_pela_preferencia:
         $ chosen_job = "corporativo"
         $ persistent.im_pular = True

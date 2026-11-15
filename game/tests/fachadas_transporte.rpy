@@ -1,5 +1,12 @@
 # Entradas reais do transporte, com estado de visita controlado; não altera agenda.
 init python:
+    def rw_ft_arquivos_iguais(a, b):
+        import hashlib
+        with open(a, "rb") as f:
+            primeiro = hashlib.sha256(f.read()).digest()
+        with open(b, "rb") as f:
+            return primeiro == hashlib.sha256(f.read()).digest()
+
     def rw_ft_bus_indisponivel(caminho, *args, **kwargs):
         if caminho and (caminho.startswith("images/bg/transicao_onibus") or "jogabilidade/transicoes/onibus_" in caminho):
             return False
@@ -88,7 +95,7 @@ label rw_variantes_save:
 testsuite fachadas_transporte:
     enabled False
     before testcase:
-        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO)
+        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, _preferences.get_mute("sfx"), persistent.vida_movimento)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -105,7 +112,8 @@ testsuite fachadas_transporte:
         $ im_minutos = 240
     after testcase:
         run Function(rw_ft_restaurar_fontes)
-        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO = renpy._rw_ft_prefs
+        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO, rw_ft_mute_antigo, persistent.vida_movimento = renpy._rw_ft_prefs
+        $ _preferences.set_mute("sfx", rw_ft_mute_antigo)
 
     testcase chegada_inicial_tem_percurso:
         parameter caso = [("predio_projeto", 13, 30), ("casarao", 9, 0), ("torre_vertice", 8, 50)]
@@ -340,6 +348,20 @@ testsuite fachadas_transporte:
         assert eval _im_minutos_do_dia() == rw_ft_inicio + rw_ft_info["minutos"]
         assert eval not rw_audio_in_transit
         assert eval "exterior" not in rw_audio_background()
+
+    testcase mute_nao_altera_trajeto:
+        parameter mudo = [False, True]
+        $ _preferences.set_mute("sfx", mudo)
+        $ _preferences.transitions = 0
+        $ rw_ft_poi = "favor_cine_foyer"
+        $ rw_ft_info = im_deslocamento_info({"poi": rw_ft_poi})
+        $ rw_ft_inicio = (_im_minutos_do_dia(), im_minutos, energia_diaria)
+        run Jump("rw_fachadas_deslocar")
+        pause until screen "cenario_endereco" timeout 15
+        assert eval _preferences.get_mute("sfx") == mudo
+        assert eval (_im_minutos_do_dia(), im_minutos, energia_diaria) == (rw_ft_inicio[0] + rw_ft_info["minutos"], rw_ft_inicio[1] - rw_ft_info["minutos"], rw_ft_inicio[2])
+        keysym "K_RETURN"
+        advance until "Interior depois da chegada."
 
 
 testsuite transicoes_r24_inspecao:
