@@ -185,9 +185,9 @@ def _contact_tile_valid(text):
         while parents and indent <= parents[-1][0]:
             parents.pop()
         conditions = [(header, n) for _, header, n in parents
-                      if header.startswith(("if ", "elif ", "else:"))]
+                      if re.match(r"(?:if|elif|else)\b", header)]
         # Esses blocos exigiriam interpretar outro fluxo, fora deste contrato.
-        if stripped.startswith(("python", "for ")):
+        if re.match(r"(?:python|for)\b", stripped):
             return False
         if stripped.startswith("$"):
             try:
@@ -198,9 +198,9 @@ def _contact_tile_valid(text):
                 if (isinstance(node, ast.Name) and node.id in writes
                         and isinstance(node.ctx, (ast.Store, ast.Del))):
                     writes[node.id].append((number, ast.dump(tree), conditions))
-        if stripped.startswith("action "):
+        if action_line := re.match(r"action\s+(.*)", stripped):
             try:
-                action = ast.parse(stripped[len("action "):], mode="eval").body
+                action = ast.parse(action_line[1], mode="eval").body
             except SyntaxError:
                 return False
             if not (isinstance(action, ast.Constant) and action.value is None):

@@ -233,6 +233,8 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('_disponivel = chat_contato_disponivel(cid)',
              '_disponivel = chat_contato_disponivel(cid)\n        $ outro = (_disponivel := True)'),
             ('_disponivel = chat_contato_disponivel(cid)',
+             '_disponivel = chat_contato_disponivel(cid)\n        for\t_disponivel in [True]:\n            pass'),
+            ('_disponivel = chat_contato_disponivel(cid)',
              '_disponivel = True\n        $ _ignorado = chat_contato_disponivel(cid)'),
             ('_contato = getattr(store, "contato_" + cid)', '_contato = True'),
             ('_contato = getattr(store, "contato_" + cid)',
@@ -249,6 +251,9 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('Call("chat_amigo")', 'Jump("chat_amigo")  # Call("chat_amigo")'),
             ('Call("chat_amigo")', """Text('Call("chat_amigo")')"""),
             ('Call("chat_amigo")', 'If(False, Call("chat_amigo"), None)'),
+            ('action Call("chat_amigo")',
+             'action Call("chat_amigo")\n            action\tJump("chat_amigo")'),
+            ('action Call("chat_amigo")', 'if\tFalse:\n                action Call("chat_amigo")'),
         ):
             with self.subTest(bypass=new):
                 self.write_fixture(relative, original.replace(old, new, 1))
