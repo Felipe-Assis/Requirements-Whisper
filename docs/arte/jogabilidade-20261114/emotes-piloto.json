@@ -1,9 +1,9 @@
 {
   "data": "2026-11-14",
   "ferramenta": "image_gen embutido do Codex",
-  "modelo": "n?o informado",
+  "modelo": "não informado",
   "referencia_estilo": "game/images/characters/developer_requirements/thinking.png",
-  "processamento": "Recorte retangular para remover margem excedente e pontos isolados fora da arte; redu??o Lanczos proporcional e coloca??o em canvas transparente 256x256, centro inferior. Sem altera??o criativa.",
+  "processamento": "Recorte retangular para remover margem excedente e pontos isolados fora da arte; redução Lanczos proporcional e colocação em canvas transparente 256x256, centro inferior. Sem alteração criativa.",
   "ancora": [
     128,
     244
@@ -140,7 +140,7 @@
         236
       ],
       "prompt": "Use case: illustration-story. Asset type: transparent game emote sprite atlas, for small reaction icons above character heads. Create a cohesive set of six distinct individual emotes in a precise regular 3-column by 2-row grid, each centered entirely within its own equal cell with generous empty margins, nothing crossing cell boundaries. Row 1: surprise as a bold exclamation mark, doubt as a bold question mark, reflection as three dots inside a simple thought bubble. Row 2: discovery as a small four-point glint, embarrassment as a sweat drop, affection as a heart. Legible silhouette at 64 pixels. Soft cream interior, dark warm brown outline with fine pale outer keyline for contrast over both light and dark scenes; subtle muted teal and terracotta accents. Warm hand-drawn illustrated visual novel style, clean consistent outlines, restrained simple shading. No faces, cats, yellow emoji, lettering, labels, frames, scenery or shadows outside symbols. Actual fully transparent background.",
-      "referencia": "gera??o original de cartela"
+      "referencia": "geração original de cartela"
     },
     {
       "id": "frustracao",
@@ -191,7 +191,7 @@
         235
       ],
       "prompt": "Use case: illustration-story. Asset type: transparent game emote sprite atlas, for small reaction icons above character heads. Create a cohesive set of six distinct individual emotes in a precise regular 3-column by 2-row grid, each centered entirely within its own equal cell with generous empty margins, nothing crossing cell boundaries. Row 1: surprise as a bold exclamation mark, doubt as a bold question mark, reflection as three dots inside a simple thought bubble. Row 2: discovery as a small four-point glint, embarrassment as a sweat drop, affection as a heart. Legible silhouette at 64 pixels. Soft cream interior, dark warm brown outline with fine pale outer keyline for contrast over both light and dark scenes; subtle muted teal and terracotta accents. Warm hand-drawn illustrated visual novel style, clean consistent outlines, restrained simple shading. No faces, cats, yellow emoji, lettering, labels, frames, scenery or shadows outside symbols. Actual fully transparent background.",
-      "referencia": "gera??o original de cartela"
+      "referencia": "geração original de cartela"
     },
     {
       "id": "confusao",
