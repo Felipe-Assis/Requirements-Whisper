@@ -1,0 +1,29 @@
+{
+  "data": "2026-11-14",
+  "assets": [
+    {
+      "id": "mochila_aberta_completa",
+      "arquivo": "game/images/evolucao/jogabilidade/mochila_aberta_completa.png",
+      "uso": "Mochila aberta na HUD ou inventário somente quando os cinco itens essenciais estiverem em posse; uso parcial permanece na arte vazia com texto.",
+      "dimensoes": [
+        1024,
+        1024
+      ],
+      "formato": "PNG RGBA 8-bit",
+      "sha256": "9000b148e9824762c484c73fca329af9660f4254f51881464a7f28b44b4e96c4",
+      "ferramenta": "image_gen embutido do Codex; modelo não informado",
+      "processamento": "Redução proporcional Lanczos de 1254x1254 para 1024x1024; sem alteração criativa posterior.",
+      "referencias": [
+        "game/images/items/mochila_aberta_vazia.png",
+        "game/images/evolucao/objetos/notebook.png",
+        "game/images/evolucao/objetos/bloco_de_notas.png",
+        "game/images/evolucao/objetos/celular.png",
+        "game/images/evolucao/objetos/garrafinha.png"
+      ],
+      "outra_referencia_visual": "game/images/evolucao/objetos/caneta.png foi inspecionada; caneta azul descrita no prompt, não passada como arquivo por limite de cinco imagens.",
+      "prompt": "Use case: precise-object-edit. Asset for a visual novel inventory HUD at 128x128. Image 1 is the exact open backpack reference: preserve its beige color, silhouette, straps, pockets, perspective, framing and outlined illustrated style. Replace its empty interior with exactly the five existing essentials visible and recognizable emerging from the opening: the dark laptop from image 2, teal spiral notepad from image 3, dark phone from image 4, a slim blue ballpoint pen, and blue water bottle from image 5. Arrange them simply without clutter, no extra objects, no lettering or logos. Keep full backpack within the square with comfortable margin. Remove the brown backdrop and produce genuine transparent background.",
+      "verificacao": "Inspeção visual a 128x128 sobre fundos claro e escuro; RGBA com alpha 0 e 255, quatro cantos transparentes. Os 12 pixels de borda a 1024px têm alpha 1/255 e desaparecem na borda após redução Lanczos a 128px; não foram perceptíveis nas composições inspecionadas. Notebook e caneta ficam pequenos a 128px; manter o conteúdo textual disponível.",
+      "estado": "piloto para integração e revisão humana; não integrado ao motor"
+    }
+  ]
+}
