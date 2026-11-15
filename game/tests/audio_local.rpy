@@ -280,6 +280,31 @@ testsuite audio_reacoes:
         assert eval not rw_audio_repetiu
         assert eval RW_AUDIO_LOG[rw_audio_n:].count(("feedback", "conclusao")) == 1
 
+    testcase api_real_de_aprendizagem_com_prioridade:
+        $ chosen_job = "saude"
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        $ rw_audio_rid = next(r["id"] for r in route_records() if r["id"] not in registros)
+        # Resultado (Sol) -> registro novo -> conquista, no mesmo passo.
+        $ aprendizagem_submeter("rw_audio_teste_decisao")
+        $ decisao("rw_audio_teste_decisao", True)
+        $ registrar(rw_audio_rid)
+        run Function(rw_audio_ui, "achievement_unlocked", 3)
+        $ rw_audio_seq = [e for e in RW_AUDIO_LOG[rw_audio_n:] if e[0] in ("feedback", "feedback_queued", "ui", "ui_queued")]
+        assert eval rw_audio_seq[:3] == [("feedback", "adequado"), ("feedback_queued", "registro"), ("ui_queued", "achievement_unlocked")]
+        # Reentrada da mesma decisão sem nova submissão fica silenciosa.
+        $ rw_audio_m = len(RW_AUDIO_LOG)
+        $ decisao("rw_audio_teste_decisao", True)
+        assert eval not any(k.startswith("feedback") for k, v in RW_AUDIO_LOG[rw_audio_m:])
+        # Apoio revelado uma vez soa; repetir a orientação não soa de novo.
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_ui_time = -10.0
+        $ rw_audio_m = len(RW_AUDIO_LOG)
+        $ aprendizagem_orientar("rw_audio_teste_apoio")
+        $ aprendizagem_orientar("rw_audio_teste_apoio")
+        assert eval [e for e in RW_AUDIO_LOG[rw_audio_m:] if e[0].startswith("feedback")] == [("feedback", "apoio")]
+
     testcase acesso_e_kit_tocam_o_som_de_acesso:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
         $ _rw_audio_ui_time = -10.0
