@@ -1,0 +1,82 @@
+{
+ "tocados": [
+  "audio/local/ui/fb_adequado.wav",
+  null,
+  "audio/local/ui/fb_registro.wav",
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/fb_registro.wav",
+  null
+ ],
+ "marca": 2,
+ "logo_apos_play": null,
+ "antes_do_mudo": [
+  "audio/local/ui/fb_adequado.wav",
+  2
+ ],
+ "registro_ao_desmutar": 1,
+ "sondas": [
+  [
+   "troca",
+   "audio/local/ui/fb_adequado.wav",
+   0.0
+  ],
+  [
+   "troca",
+   null,
+   0.047
+  ],
+  [
+   "marca",
+   null,
+   0.891
+  ],
+  [
+   "troca",
+   "audio/local/ui/fb_registro.wav",
+   0.907
+  ],
+  [
+   "troca",
+   "audio/local/ui/fb_adequado.wav",
+   0.954
+  ],
+  [
+   "troca",
+   "audio/local/ui/fb_registro.wav",
+   1.563
+  ],
+  [
+   "troca",
+   null,
+   1.969
+  ]
+ ],
+ "filas": null,
+ "log_marca": 7,
+ "decisoes": [
+  [
+   "feedback",
+   "adequado"
+  ],
+  [
+   "ui_queued",
+   "achievement_unlocked"
+  ],
+  [
+   "ui",
+   "contact_unlocked"
+  ],
+  [
+   "feedback",
+   "registro"
+  ],
+  [
+   "notice_requeued",
+   "['registro']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ]
+ ]
+}
