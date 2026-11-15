@@ -170,6 +170,8 @@ label im_ir_para_casa:
 label im_trajeto_telas(desl):
     # Caminhada do marcador e tela do meio (som com fade de 0,2 s), ou o
     # cartão de texto com as transições desligadas.
+    if desl.get("tela") and im_transicoes_ligadas() and not renpy.is_skipping():
+        $ im_preparar_variante(desl)
     $ rw_audio_transport(desl)
     if im_transicoes_ligadas():
         if desl["marcador"]:

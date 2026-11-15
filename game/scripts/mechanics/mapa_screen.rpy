@@ -344,7 +344,8 @@ init python:
     def im_transicao_fundo(desl):
         img = desl.get("imagem")
         if not img or not renpy.loadable(img):
-            raise Exception("Arte de transição ainda não entregue: %s" % img)
+            # O mapa situa o trecho sem sugerir uma rua ou hall errado.
+            return im_mapa_base()
         return Transform(img, xysize=(config.screen_width, config.screen_height), fit="cover")
 
     def im_resumo_caminho(r):
@@ -819,16 +820,16 @@ screen im_transicao(desl, cartao=False):
     default pode_pular = False
     timer 0.35 action SetScreenVariable("pode_pular", True)
     zorder 60
-    if cartao or desl.get("imagem") is None:
+    if cartao:
         add Solid("#101820")
         frame:
             style "nb_painel"
             align (0.5, 0.5)
             xmaximum 1400
-            text desl["texto_curto"] style "nb_texto" text_align 0.5
+            text desl["texto_curto"] style "nb_texto" text_align 0.5 id "im_transicao_cartao"
         timer MAPA_TEMPO_CARTAO action Return(True)
     else:
-        add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"])
+        add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
         frame:
             yalign 1.0
             xfill True

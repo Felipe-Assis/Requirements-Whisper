@@ -23,6 +23,22 @@ label rw_fachadas_viagem_inicial(caso):
     "Chegada inicial concluída."
     return
 
+label rw_fachadas_transicao_sem_arte:
+    call screen im_transicao(rw_ft_info, cartao=rw_ft_cartao)
+    "Transição sem arte específica concluída."
+    return
+
+label rw_variantes_save:
+    $ im_ultima_variante = {}
+    $ rw_var_a = {"meio": "onibus", "hora_fim": 540, "imagem": "images/bg/transicao_onibus_dia.png"}
+    $ im_preparar_variante(rw_var_a, lambda caminho: True)
+    $ rw_var_salva = rw_var_a["imagem"]
+    "Primeiro trajeto escolhido."
+    $ rw_var_b = {"meio": "onibus", "hora_fim": 550, "imagem": "images/bg/transicao_onibus_dia.png"}
+    $ im_preparar_variante(rw_var_b, lambda caminho: True)
+    "Segundo trajeto escolhido."
+    return
+
 testsuite fachadas_transporte:
     enabled False
     before testcase:
@@ -55,6 +71,86 @@ testsuite fachadas_transporte:
         keysym "K_RETURN"
         pause until "Chegada inicial concluída."
         assert eval (game_hour, game_minute) == caso[1:]
+
+    testcase transicao_sem_arte_tem_fundo:
+        parameter imagem = [None, "images/arquivo_inexistente.png"]
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["imagem"] = imagem
+        $ rw_ft_info["duracao"] = 30.0
+        $ rw_ft_cartao = False
+        run Call("rw_fachadas_transicao_sem_arte")
+        pause until screen "im_transicao"
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is not None
+        pause 0.4
+        keysym "K_RETURN"
+        pause until "Transição sem arte específica concluída."
+
+    testcase transicao_desligada_usa_cartao:
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_cartao = True
+        run Call("rw_fachadas_transicao_sem_arte")
+        pause until screen "im_transicao"
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_cartao") is not None
+        assert eval renpy.get_displayable("im_transicao", "im_transicao_ilustracao") is None
+
+    testcase fundos_por_meio_e_periodo:
+        parameter meio = ["onibus", "metro", "calcada", "campus", "elevador", "escada"]
+        parameter hora = [9, 16, 19]
+        parameter par = [("casarao", "orla"), ("torre_vertice", "torre_vertice")]
+        $ rw_ft_img = cenario_transicao(meio, hora * 60, hora * 60 + 10, par[0], par[1])
+        assert eval rw_ft_img is None or renpy.loadable(rw_ft_img)
+        assert eval im_transicao_fundo({"imagem": rw_ft_img}) is not None
+
+    testcase variantes_sem_repeticao:
+        parameter caso = [("onibus", 540, "onibus_dia_azul"), ("onibus", 1200, "onibus_noite_vermelho"), ("metro", 540, "metro_dia_plataforma"), ("metro", 1200, "metro_noite_vagao")]
+        assert eval "im_preparar_variante" in globals()
+        $ im_ultima_variante = {}
+        $ rw_var_a = {"meio": caso[0], "hora_fim": caso[1], "imagem": "images/bg/transicao_" + caso[0] + ".png"}
+        $ rw_var_b = dict(rw_var_a)
+        $ rw_var_primeira = im_preparar_variante(rw_var_a, lambda caminho: True)
+        assert eval rw_var_primeira.endswith(caso[2] + ".png")
+        assert eval im_preparar_variante(rw_var_a, lambda caminho: True) == rw_var_primeira
+        $ rw_var_segunda = im_preparar_variante(rw_var_b, lambda caminho: True)
+        assert eval rw_var_segunda != rw_var_primeira and rw_var_segunda == "images/bg/transicao_" + caso[0] + ".png"
+
+    testcase variante_indisponivel_preserva_fundo_existente:
+        $ im_ultima_variante = {}
+        $ rw_var_a = {"meio": "metro", "hora_fim": 1200, "imagem": "images/bg/transicao_metro.png"}
+        $ rw_var_escolha = im_preparar_variante(rw_var_a, lambda caminho: caminho == "images/bg/transicao_metro.png")
+        assert eval rw_var_escolha == "images/bg/transicao_metro.png"
+        assert eval im_ultima_variante["metro"] == rw_var_escolha
+
+    testcase variante_save_e_rollback:
+        run Jump("rw_variantes_save")
+        pause until "Primeiro trajeto escolhido."
+        run FileSave("rw_variante", confirm=False)
+        pause 0.3
+        advance until "Segundo trajeto escolhido."
+        assert eval rw_var_b["imagem"] != rw_var_salva
+        run Rollback()
+        pause until "Primeiro trajeto escolhido."
+        advance until "Segundo trajeto escolhido."
+        assert eval rw_var_b["imagem"] != rw_var_salva
+        run FileLoad("rw_variante", confirm=False)
+        pause until "Primeiro trajeto escolhido."
+        assert eval rw_var_a["imagem"] == rw_var_salva and im_ultima_variante["onibus"] == rw_var_salva
+        advance until "Segundo trajeto escolhido."
+        assert eval rw_var_b["imagem"] != rw_var_salva
+
+    testcase viagem_real_conserva_variante_no_save:
+        $ _preferences.transitions = 2
+        $ rw_ft_poi = "favor_republica_cozinha"
+        run Jump("rw_fachadas_deslocar")
+        pause until screen "im_transicao" timeout 15
+        $ renpy._rw_ft_variante = renpy.get_screen("im_transicao").scope["desl"]["imagem"]
+        assert eval renpy._rw_ft_variante == im_ultima_variante["onibus"]
+        run FileSave("rw_viagem_variante", confirm=False)
+        pause 0.2
+        run FileLoad("rw_viagem_variante", confirm=False)
+        pause until screen "im_transicao"
+        assert eval renpy.get_screen("im_transicao").scope["desl"]["imagem"] == renpy._rw_ft_variante
+        assert eval im_ultima_variante["onibus"] == renpy._rw_ft_variante
+        $ del renpy._rw_ft_variante
 
     testcase entrada_real_uma_viagem:
         parameter caso = [("saude", "scene_2_escritorio", "predio_projeto", 13, 30), ("startup", "st_01_chegada", "casarao", 9, 0), ("corporativo", "co_01_chegada", "torre_vertice", 8, 50)]
@@ -149,3 +245,31 @@ testsuite fachadas_transporte:
         assert eval _im_minutos_do_dia() == rw_ft_inicio + rw_ft_info["minutos"]
         assert eval not rw_audio_in_transit
         assert eval "exterior" not in rw_audio_background()
+
+
+testsuite transicoes_r24_inspecao:
+    enabled False
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ renpy.set_physical_size((1920, 1080))
+        $ chosen_job = "startup"
+        $ im_iniciar(5)
+        $ im_local = "campus_sala"
+
+    testcase fallback_e_cartao:
+        parameter cartao = [False, True]
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["imagem"] = None
+        $ rw_ft_info["duracao"] = 30.0
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ rw_ft_cartao = cartao
+        run Call("rw_fachadas_transicao_sem_arte")
+        pause until screen "im_transicao"
+        pause 0.4
+        screenshot rw_insp.cap("r24_cartao" if cartao else "r24_fallback")
+        keysym "K_RETURN"
+        pause until "Transição sem arte específica concluída."
