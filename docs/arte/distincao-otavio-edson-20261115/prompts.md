@@ -1,0 +1,19 @@
+﻿# Direção e prompts de geração
+
+Modelo não informado; ferramenta image_gen embutida, sem API externa. O inventário de bytes anterior é `inventario-antes.json`; a base no Git mantém os arquivos originais. A primeira referência de cada variante é o PNG antigo naquela pose, e a segunda é o piloto do mesmo personagem. As referências de estilo dos pilotos foram os sprites de Otávio/Edson e Emily; Joseph foi comparado, não usado como alvo nem modificado.
+
+## Piloto Otávio
+
+Use case: precise-object-edit. Image 1 is Otavio, the exact visual novel sprite to modify. Image 2 only shows the game's simplified illustrated line and shading style; do not copy that character. Edit image 1 only around head/facial hair: give Otavio very short close-cropped gray hair with a clearly visible flat soft top silhouette and low sides, and replace the full gray beard frame with a neat, narrower gray mustache and chin goatee, keeping cheeks mostly bare. Preserve his skin tone, age, round wire glasses, face proportions, kind expression, gray cardigan, navy polo, watch, cup, trousers, shoes, pose, proportions, framing and every other body detail. Clean simple cartoon adult proportions, thin dark line, flat colors and at most two simple shadow tones; hair and facial hair are simplified shapes, no individual strands, no wrinkles or photorealistic texture. Full body, head and shoes entirely visible, same framing, genuinely transparent background with no scene, no extra objects.
+
+## Piloto Edson
+
+Use case: precise-object-edit. Image 1 is Edson, the exact visual novel sprite to modify. Image 2 is style reference only; do not copy her. Edit only his hair and facial hair: give him a very short low afro with a distinctive simple curved textured silhouette, not bald, and a short neat mustache and a small discreet goatee rather than the full beard frame. Preserve ethnicity, exact skin tone, age, strong physique, friendly expression, orange high-visibility vest, navy polo, phone, white helmet, jeans, boots, stance, composition and all other details. Existing game style: adult cartoon with thin dark outlines, flat colors and one or two simple shadows, hair rendered as a few simple shapes, no detailed strands or photorealistic skin. Full body, entire head and boots visible on genuine transparent background, no scenery.
+
+## Variantes
+
+Em cada chamada individual, a instrução foi a seguinte, com `<identity>` preenchido por `very close-cropped gray hair with distinct simple flat top, low sides, narrow gray mustache and small chin goatee with bare cheeks` para Otávio e `very short low afro of simple curved shapes, short mustache and small discreet chin goatee, bare cheeks` para Edson. A frase final usou `Maintain the exact head-and-shoulder portrait framing.` para retratos e `Keep full body and feet fully visible.` para sprites:
+
+Use case: precise-object-edit. Image 1 is the exact target pose and outfit; image 2 is the approved visual identity reference for the SAME character. Edit image 1 only to carry image 2's <identity>. Preserve the target's exact expression, posture, clothes, skin tone, age, accessories, glasses where present, and every prop; preserve framing and proportions. Match the original game's adult cartoon aesthetic, thin dark outlines, simple flat color and 1-2 shadows, no photorealism, no hair strands, no texture. Preserve complete silhouette and true transparent background; no extra elements. <frase final>
+
+A palavra "approved" usada pelo prompt indica apenas o piloto selecionado pelo produtor como referência de consistência; não é aprovação humana. Os retratos foram reduzidos proporcionalmente a 520×430; sprites foram copiados sem redimensionamento. `saidas.json` registra originais, saídas, hashes e caixas alfa, e `pilotos-comparacao.png` documenta o antes/depois, com os originais sobre fundo claro e novas versões sobre fundo escuro. Não houve ensaio no motor.
