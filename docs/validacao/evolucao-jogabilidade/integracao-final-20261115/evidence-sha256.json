@@ -1,0 +1,513 @@
+[
+  {
+    "path": "baseline-interiores-5c8e4e6.txt",
+    "sha256": "1dd4bede640e829e4c717830fc378b3be6a78aed030a687d7a1de4577a9969a5",
+    "bytes": 402
+  },
+  {
+    "path": "candidate-fixture-review.json",
+    "sha256": "c5b4892e8bd7922e2cb6143bacf7ae76d02cc06b75050def43272658a422df0a",
+    "bytes": 397
+  },
+  {
+    "path": "candidate-fixture-review.txt",
+    "sha256": "467015c8f787caf6f49a1556318bef178bc36ddec4d78a6d6402986d875e2cea",
+    "bytes": 3963
+  },
+  {
+    "path": "candidate-test-interiores-795a5e9.py.txt",
+    "sha256": "77b517d2df9f40241116385cca22f938ae30b72f2ba4c1e4ba432becb15c5a97",
+    "bytes": 17979
+  },
+  {
+    "path": "catalog-gates-final.json",
+    "sha256": "41b0cb99cf180cc18e036e63ce96465dd07ae2452c67ebb432f6734855ebf54e",
+    "bytes": 670
+  },
+  {
+    "path": "final-integrity.json",
+    "sha256": "c7094c87eab6e7b9fb0b4ad1d58a60bb18dac147c977d5514d5cf44ecb81c928",
+    "bytes": 925
+  },
+  {
+    "path": "finalize-evidence.py.txt",
+    "sha256": "3dfb49bec4ff32ed600652dadff120924615f1ed6d04e349047cb0e2c97e1404",
+    "bytes": 4520
+  },
+  {
+    "path": "fluxo_real_corporativo.json",
+    "sha256": "d3d36acac342149196926124fd6254b937ff719251b7660595a608e462eb0c6d",
+    "bytes": 567
+  },
+  {
+    "path": "fluxo_real_saude.json",
+    "sha256": "a282ef937f8bd481578e7cae8af2eb05ebffc302773d6e1db430e5107a723685",
+    "bytes": 517
+  },
+  {
+    "path": "fluxo_real_startup.json",
+    "sha256": "ce118cf1983f37c8ee21bf5ed75b8ce7dc0221caca636d53873c95f81da82ec7",
+    "bytes": 558
+  },
+  {
+    "path": "full-index-final.txt",
+    "sha256": "cb0831bb7dcfdad59f091f8676d7553d1a165781ebf19855b9644b4fd7822d15",
+    "bytes": 299
+  },
+  {
+    "path": "hud_diagnostico_mouse.json",
+    "sha256": "55cbb58b27b4a229b8dac2fc90d5be3da204d8ddafeda198c88c3e7c882faa01",
+    "bytes": 96
+  },
+  {
+    "path": "hud_diagnostico_mouse_apos_transicao.json",
+    "sha256": "80457a45a6318d531062e848d09cde537f47dee9a009a7ffa1a9c659de4558c6",
+    "bytes": 40
+  },
+  {
+    "path": "hud_diagnostico_mouse_t0.json",
+    "sha256": "55cbb58b27b4a229b8dac2fc90d5be3da204d8ddafeda198c88c3e7c882faa01",
+    "bytes": 96
+  },
+  {
+    "path": "hud_diagnostico_mouse_t2.json",
+    "sha256": "b818dee3cd6ec2dab9c14dcf36e6513c61f36835928365e79342dfa4edc18a34",
+    "bytes": 97
+  },
+  {
+    "path": "integrated-checkpoints.json",
+    "sha256": "1e1af73b4d7f2aa3bb1ba8339bdd9ef6232116155173826813bf4a2997ca37b7",
+    "bytes": 600
+  },
+  {
+    "path": "locality-final.txt",
+    "sha256": "63769e779795190d62126caf7c46fd7cbdd178d1216f9125f6c6d55d78bf5d6f",
+    "bytes": 292
+  },
+  {
+    "path": "main-fixture-retest.txt",
+    "sha256": "1958e90337e882f52bcaf4120c0eeafb48a2442701b1d5c36445c0eaf0f0d845",
+    "bytes": 313
+  },
+  {
+    "path": "post-final-integrity.json",
+    "sha256": "2b91ff4024e1f887617a4be6357f1e2d6144a94e20081c8f41508f2e45c67218",
+    "bytes": 1280
+  },
+  {
+    "path": "preservation-final.json",
+    "sha256": "4154fe2852fdec3042d39c11e3a56b7c2a57a900f506ec1040f6bf773634646f",
+    "bytes": 394
+  },
+  {
+    "path": "preservation-final.txt",
+    "sha256": "bca9ffd39203b0f9eb90dbc7066470d47cce3a8e388e06cda80f120262df402b",
+    "bytes": 460
+  },
+  {
+    "path": "provenance.json",
+    "sha256": "2b698fb280329125ec06a76268860b78a8bfa800ba4b59d64a8c304d8a1a05d0",
+    "bytes": 2337
+  },
+  {
+    "path": "python-discover.txt",
+    "sha256": "87ada0b3451ed6d2f54b49651731b2469fa77ed4dea94a4d2c9e2d0ca1031583",
+    "bytes": 5416
+  },
+  {
+    "path": "python-once.py.txt",
+    "sha256": "249ef8c011da604f72a44e40322dc4de26560f3fd9040f1d2ad28944644f03e3",
+    "bytes": 3398
+  },
+  {
+    "path": "python-results.json",
+    "sha256": "9d079058244ded51eeb11b76e4f1e28755f009c68a7a3a4ec2a6e04a0010dc02",
+    "bytes": 15744
+  },
+  {
+    "path": "retest-hud-candidate.py.txt",
+    "sha256": "96a2b16e0861471d55feeef7a85d10b57240ae71324ca9b22fd4582b109d1e0a",
+    "bytes": 2372
+  },
+  {
+    "path": "review-candidate.py.txt",
+    "sha256": "d3e31c0bd4b14741007e3e9fc9c5535aff3bf919338d03a17eb3e589ef5989d1",
+    "bytes": 2328
+  },
+  {
+    "path": "sdk-agenda-observe-finally.json",
+    "sha256": "766db5c3ac84c9850f6089e8f9e2aff9593b272621e13ee4cb99a670814ec5f6",
+    "bytes": 283
+  },
+  {
+    "path": "sdk-agenda-observe-results.json",
+    "sha256": "d4d7aa605d5076fb9ba482a802cacd1472d0fac1b854c69f34538778355137f1",
+    "bytes": 989
+  },
+  {
+    "path": "sdk-agenda-observe.py.txt",
+    "sha256": "0d926c06f23049c42095dca89c50315fd046f07f518dc88e30e9017a78da8ca0",
+    "bytes": 2649
+  },
+  {
+    "path": "sdk-agenda_semanal-participar_cobra_custo_e_guarda_presenca_uma_vez.txt",
+    "sha256": "94b948ce1349f97bd9dc4a0c4cad429d806f7087ee1c1b2039224e201674d56a",
+    "bytes": 1531
+  },
+  {
+    "path": "sdk-agenda_semanal-reservar_por_clique_nao_fecha_calendario.txt",
+    "sha256": "18b6499f1ea564c0dc1ec48c7d47aba91f7c6cd1b0a185b15c3ac94f4c972237",
+    "bytes": 1507
+  },
+  {
+    "path": "sdk-chat_presenca.txt",
+    "sha256": "aae1734b96256ce26ae3ed475c65368f55bc6660e263bdd41d97d2823413b06e",
+    "bytes": 1380
+  },
+  {
+    "path": "sdk-diagnose-hud.py.txt",
+    "sha256": "9f37d7af1c5d48018c600c7e021a982e80048f52c96abf35863b9d3d5f76e796",
+    "bytes": 2658
+  },
+  {
+    "path": "sdk-dispositivos-caneta_emprestada_e_devolvida_com_aviso_proprio.txt",
+    "sha256": "1e2301c18f9a254f7d5e423d6466c1882a5e3cf2df4cbde983f6b0835c064026",
+    "bytes": 1522
+  },
+  {
+    "path": "sdk-dispositivos_emote.txt",
+    "sha256": "0e6b5331c862576f255187e08c98ed9405214b24ea67ecafdaec80b55e9d612a",
+    "bytes": 1394
+  },
+  {
+    "path": "sdk-documentos_estudos-documento_em_dois_idiomas.txt",
+    "sha256": "b7db9b4b5b3cfd5714b9c3dc5a58937b7229fe552ac2e7d5bfdd83c8553efda9",
+    "bytes": 1475
+  },
+  {
+    "path": "sdk-fachadas_transporte-mute_nao_altera_trajeto.txt",
+    "sha256": "4801f952b163497982c26c90159fb5685340baf094bd26a7aaf72ac4bda65d12",
+    "bytes": 1471
+  },
+  {
+    "path": "sdk-fachadas_transporte-narrativa_viagem_sem_fade.txt",
+    "sha256": "93e46e199109b3d2e17788f3ca71e5a5349d713f1fd6c94e30811e6873f0b149",
+    "bytes": 1478
+  },
+  {
+    "path": "sdk-finally.json",
+    "sha256": "f5d27364588d3ae4cfdf56f38537f1084bec64ca0ec5685a4b7f890e3a51e851",
+    "bytes": 284
+  },
+  {
+    "path": "sdk-hud-candidate.json",
+    "sha256": "43317b80f8acc6cfc93a7b4523380af79663359ebff3fd5dd414e654a814bc6b",
+    "bytes": 337
+  },
+  {
+    "path": "sdk-hud-candidate.txt",
+    "sha256": "cdccffd831d601c2d5657598c2a189984d1735dd9a739d4e23a0a092548d2827",
+    "bytes": 1415
+  },
+  {
+    "path": "sdk-hud-diagnostic-finally.json",
+    "sha256": "766db5c3ac84c9850f6089e8f9e2aff9593b272621e13ee4cb99a670814ec5f6",
+    "bytes": 283
+  },
+  {
+    "path": "sdk-hud-diagnostic-results.json",
+    "sha256": "e52f168dedc592ca471c1b09e8cc40972a0a9660174765ba81f226e1c9f635e9",
+    "bytes": 1017
+  },
+  {
+    "path": "sdk-hud-settled-finally.json",
+    "sha256": "766db5c3ac84c9850f6089e8f9e2aff9593b272621e13ee4cb99a670814ec5f6",
+    "bytes": 283
+  },
+  {
+    "path": "sdk-hud-settled-results.json",
+    "sha256": "b93a16c78d60604c65a0641e52e8b0eaa3432d9150742974043b37486fdf6bfe",
+    "bytes": 1025
+  },
+  {
+    "path": "sdk-hud-settled.py.txt",
+    "sha256": "e253f71af8d66050b8e8cef84a2cb83985a8b61f0771598e86803c147d92a6e5",
+    "bytes": 2655
+  },
+  {
+    "path": "sdk-hud_faixa_colisoes-escolha_esconde_avisos.txt",
+    "sha256": "1a8fa5dcc743264e1189e1e52ee01c8ac174f1f4e7e4c3276d6a2ec54a2aae31",
+    "bytes": 3116
+  },
+  {
+    "path": "sdk-hud_modal_controlado-mute_nao_muda_itens_nem_contatos.txt",
+    "sha256": "5ad91085e91fa7fa9b67cbd41642318c73120f8bc97a54f05b838b6b46bb8300",
+    "bytes": 1501
+  },
+  {
+    "path": "sdk-integracao_final_abertura.txt",
+    "sha256": "13f2ce0cfaa04d8c172d3a1407e37c86d1afcedd07d7dee47cd525cb16533fc0",
+    "bytes": 1416
+  },
+  {
+    "path": "sdk-integracao_final_observacoes-agenda_reserva_nao_e_presenca.txt",
+    "sha256": "7a0805dabc9fc052d4d0bfc1cf3143c7438ffb57975d884a231b8486d7e77889",
+    "bytes": 1516
+  },
+  {
+    "path": "sdk-integracao_final_observacoes-diagnostico_coordenada_mouse_e_teclado.txt",
+    "sha256": "e54e0c10e5e885842cb91a275583132d8bc48999b89beeb1c6074c5be29b10b1",
+    "bytes": 1544
+  },
+  {
+    "path": "sdk-integracao_final_observacoes-diagnostico_mouse_com_transicao_concluida.txt",
+    "sha256": "517675479b83eeae9eedc76f8f71f5922ef5d3232536daa17ba8009968cbb038",
+    "bytes": 1552
+  },
+  {
+    "path": "sdk-integracao_final_observacoes.txt",
+    "sha256": "5e6f9a43fdbbd778066e955d7c96c321d3bebf0f3435ccde49a3ebaa117adcaf",
+    "bytes": 1425
+  },
+  {
+    "path": "sdk-intermissoes-mapa_respeita_movimento_reduzido.txt",
+    "sha256": "b3fd0f18c2af8544b73844c04e7ab04986b4e3014a231c0448a7be16ab7e83d8",
+    "bytes": 1477
+  },
+  {
+    "path": "sdk-intermissoes-mapa_teclado.txt",
+    "sha256": "44b4a52de7652564aa207729c6cbe938fe5e144ba313d6e1b1d4a4ca8bf152fa",
+    "bytes": 1417
+  },
+  {
+    "path": "sdk-lint.txt",
+    "sha256": "4e0e57a68e45ac55247c93287b27269819368eb6e58b52d4f810d3ee2a590362",
+    "bytes": 1056
+  },
+  {
+    "path": "sdk-observations-finally.json",
+    "sha256": "766db5c3ac84c9850f6089e8f9e2aff9593b272621e13ee4cb99a670814ec5f6",
+    "bytes": 283
+  },
+  {
+    "path": "sdk-observations-results.json",
+    "sha256": "751ceefdc118d1b9ba2ebfba428766e854110eaa07bc46082da840af77733973",
+    "bytes": 898
+  },
+  {
+    "path": "sdk-observe.py.txt",
+    "sha256": "54a8e0af68afa5b78db08f2a5426e565589c35608af1f048ca8385f166a743fb",
+    "bytes": 2614
+  },
+  {
+    "path": "sdk-results.json",
+    "sha256": "a7ac3fcd2350d0a61f1d0d872b91384bd8c2a70d4df8f575582bd02b0b7df5fc",
+    "bytes": 15664
+  },
+  {
+    "path": "sdk-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa.txt",
+    "sha256": "0105082a0cd6bbbccbb961525e3fbcf075ecde02e67095c96999c4064c2276ba",
+    "bytes": 1564
+  },
+  {
+    "path": "sdk-revisao_aprendizagem-enter_mantido_nao_aplica_exemplo_de_oficina.txt",
+    "sha256": "8df573e77c8f1bac1444ca85ed93427db8d6c5a429be9f0f20ee5a66afb38091",
+    "bytes": 1534
+  },
+  {
+    "path": "sdk-selected.py.txt",
+    "sha256": "76cc74046c65823c85d62e3c1c21667cb1c5f825ca38121f983de8be3cfd9ff5",
+    "bytes": 3447
+  },
+  {
+    "path": "sdk-tutorial_guiado-percorrer_os_seis_passos_nas_telas_reais_sem_efeitos.txt",
+    "sha256": "7dcf901bb370bf072b4b5fd0d7dcf506ba524311e35f151294ac4580b694bee0",
+    "bytes": 1546
+  },
+  {
+    "path": "zz_final_observer.rpy.txt",
+    "sha256": "6b5b99fc0cff56fd1518c3d71206c03dff74d9efc3c8b7ed2ae43f8d46319b4c",
+    "bytes": 4597,
+    "original_instrumentation_sha256": "7287ac69dbb9a561a628b92420999a9ddb5ed9f5a0ba117755027031906b633a",
+    "normalization": "Trailing blank lines at EOF removed from archived text only; executed instrumentation unchanged."
+  },
+  {
+    "path": "zz_final_observe_more.rpy.txt",
+    "sha256": "9a99a33b7aa88938d268f20f26545c8fc0bece847c4bdaa465f77f72e24d56cf",
+    "bytes": 4133
+  },
+  {
+    "path": "zz_final_searchpath.rpy.txt",
+    "sha256": "d0ce084980cbb0a15e1b13b74a38da76c939e9147672e25b46fabbda93b0591a",
+    "bytes": 131
+  },
+  {
+    "path": "capturas/final_real_curriculo_preenchido_saude_maior.jpg",
+    "sha256": "be7f5c1e9500e04d40c05cac22324b2c754edf51939467967aaadf5428f307af",
+    "bytes": 96990,
+    "original_png_sha256": "56a9684b50fcb02deae479858ef0f9f12e04bbcd793830c82bec5513a8d20714",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_real_portal_lista_startup_maior.jpg",
+    "sha256": "715c86af7db8f70ba2ee134b6551bdf375939ddca646a39d62ff9e2dcc618d95",
+    "bytes": 111734,
+    "original_png_sha256": "4ebdacbb98cf3a523457d1a45bec042a8e453b61b6105e9540ecbee33e62ba2d",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_real_convite_corporativo_maior.jpg",
+    "sha256": "29892168a4cf2be766640171e9338d2fa1941b5e307d1e91077a93db6e85f77d",
+    "bytes": 92802,
+    "original_png_sha256": "d4c7dbe3c769d801fbdebe7cf0c49b85c8ec63a3a61e3445185e8ab7357b8a1e",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/review_destaque_sgc_outro_foco_maior.jpg",
+    "sha256": "749af3b006a5aba5a1379c41725db69f58c6a1410ffa32c6a821f4f8d667ab41",
+    "bytes": 196818,
+    "original_png_sha256": "5c61a869efdb2841d84548b5d4433963f6afe7f22bde8e6a736794eca2216616",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/review_oficina_teclado_saude_maior.jpg",
+    "sha256": "d902a7864b6b9d333105cfe8c226cc9d7c8f918d65b953aa00d9cfbfd142edde",
+    "bytes": 98153,
+    "original_png_sha256": "beb76895a5fe13387e5251f7ddda99376ac4794735af8d400b11abb7d3c5968f",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/idioma_english_checklist_maior.jpg",
+    "sha256": "b1874f2229bff2aed8f9f16bda88912e9ad028c42d1b69068a1f625ac18a4b5c",
+    "bytes": 111272,
+    "original_png_sha256": "0d82c76c3ff40fd8a8938359c139732b8a2f5f9525738bb7c86b06271f759b36",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/r29_narrativa_st_12_casa_sem3_reduzido.jpg",
+    "sha256": "8eacf7b29e547d46532a94af44042f2ada098dc6119a6cec93e14c9fe9c073de",
+    "bytes": 194027,
+    "original_png_sha256": "a17987a6b1e1c45620cb9f4e20b65eba94b3cfcceac6096eb5f96e4b08ad565f",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_mapa_painel_maior.jpg",
+    "sha256": "0d8f381b84f21eb243187c175a5e931cbca75d9aac3a98e57955751bfe4bc77d",
+    "bytes": 330858,
+    "original_png_sha256": "83e9da9b6075376ce186cd043ad6239cf0b2c59a31fd4802ca9f716c15bee20e",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_chat_emote_maior.jpg",
+    "sha256": "653b967b6800718ddf083ca915b0bb12f99dfa4db614ad551d7b58a4a5ff48cc",
+    "bytes": 106647,
+    "original_png_sha256": "4813e558f92c96cd33f4df676478ca252ddf1b4062a7ac29808fcbfa0c7abfd9",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_hud_mouse_normal_apos_transicao.jpg",
+    "sha256": "2660b20f1f75e6753028ea603d6e5554d36989cace8e7072c3eb85e9c97774e8",
+    "bytes": 199569,
+    "original_png_sha256": "52e9628da0a84c3cf5dbfdc53431349d3b2fb15fe5c64764a0f540b7cd6097f1",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "capturas/final_agenda_reserva_sem_presenca_maior.jpg",
+    "sha256": "a018fef412243d9fbc4719a5478ce56af33d456d8eaca3ce7abe3170ec3bc182",
+    "bytes": 138590,
+    "original_png_sha256": "e96da17cc4b6f446241be6c037fd0497f7e70bdc93a0da442c7b82c0aa0f6fbe",
+    "original_size": [
+      2880,
+      1620
+    ],
+    "preserved_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "path": "latest-main-equivalence.json",
+    "sha256": "b3b60f7f95206bbe4d0010fbef2dbb94d4bde703ddf229a642393e5d613beb43",
+    "bytes": 660
+  },
+  {
+    "path": "retention.json",
+    "sha256": "863fc9064e3403bf583ff3fafd465489bfa92ddda885d055febbb1580accabf2",
+    "bytes": 580
+  },
+  {
+    "path": "setup-lean.py.txt",
+    "sha256": "7e3d6505e459f7a062153bbd5ebf07d9f7daedd6e50f5703c5a4b677da1d6bc0",
+    "bytes": 3472
+  }
+]

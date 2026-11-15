@@ -1,0 +1,8 @@
+diagnostic_only_worker_head=5c8e4e6b776f9c74e984b36bdab394f1d9056ac2
+not_main_gate=true
+command=['C:\\Users\\Felipe\\.pyenv\\pyenv-win\\versions\\3.10.5\\python.exe', '-B', '-m', 'unittest', 'tools.test_interiores_exploracao.InteriorExplorationTests.test_opening_room_does_not_offer_empty_object_panel']
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

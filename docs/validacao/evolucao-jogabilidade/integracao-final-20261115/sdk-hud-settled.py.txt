@@ -1,0 +1,40 @@
+from pathlib import Path
+import subprocess, os, json, hashlib, time
+
+R = Path(__file__).resolve().parent
+S = R / 'sdk-main'
+E = Path('C:/Program Files (x86)/renpy-8.5.3-sdk')
+sources = json.loads((R / 'source-records.json').read_text('utf-8'))['sdk']
+manifest = json.loads((R / 'provenance.json').read_text('utf-8'))
+selectors = ['integracao_final_observacoes::diagnostico_mouse_com_transicao_concluida']
+env = os.environ.copy()
+env.update(RW_INSPECAO_DIR=str(R / 'captures'), RW_INSPECAO_FASE='final', RW_E8_MAIN_DIR=str(R), TEMP=str(R / 'sdk-temp'), TMP=str(R / 'sdk-temp'))
+(R / 'sdk-temp').mkdir(exist_ok=True)
+results = []
+def verify():
+    changed = [rec['path'] for rec in sources if hashlib.sha256((S / rec['path']).read_bytes()).hexdigest() != rec['sha256']]
+    assert not changed, changed
+try:
+    for selector in selectors:
+        verify()
+        assert 'legacy' not in selector and 'legado' not in selector or selector.startswith('revisao_aprendizagem::destaque_real_')
+        name = selector.replace('::', '-')
+        cmd = [str(E / 'lib/py3-windows-x86_64/python.exe'), str(E / 'renpy.py'), str(S)]
+        cmd += ['lint'] if selector == 'lint' else ['test', selector]
+        cmd += ['--savedir', str(R / ('save-' + name))]
+        if selector != 'lint':
+            cmd += ['--hide-execution', 'all', '--overwrite-screenshots']
+        start = time.monotonic()
+        with (R / ('sdk-' + name + '.txt')).open('w', encoding='utf-8') as log:
+            log.write('main_head=' + manifest['tested_head'] + '\nsources_sha256=' + manifest['sdk_sources_sha256'] + '\ncommand=' + repr(cmd) + '\n')
+            log.flush()
+            process = subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=300)
+        lines = (R / ('sdk-' + name + '.txt')).read_text('utf-8-sig').splitlines()
+        summary = [line for line in lines if any(t in line for t in ('Test cases :', 'Assertions :', 'Status:'))]
+        record = {'selector': selector, 'exit': process.returncode, 'seconds': round(time.monotonic() - start, 3), 'summary': summary, 'command': cmd}
+        results.append(record)
+        (R / 'sdk-hud-settled-results.json').write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8')
+        print(selector, 'exit', process.returncode, record['seconds'], 's', flush=True)
+finally:
+    verify()
+    (R / 'sdk-hud-settled-finally.json').write_text(json.dumps({'completed': len(results), 'tracked_sources_unchanged': True, 'sdk_secondary_savedir_in_x': str(S / 'game/saves'), 'cleanup': 'Archive small durable evidence; retain without repeating denied cleanup; no production SDK run'}) + '\n', encoding='utf-8')

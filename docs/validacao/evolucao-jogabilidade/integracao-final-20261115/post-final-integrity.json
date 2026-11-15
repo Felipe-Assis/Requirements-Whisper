@@ -1,0 +1,30 @@
+{
+  "main_current": "8c10409cdcd2e1b43a2006df9aa3afecf588c341",
+  "sdk_head": "879fb8bfa1cdafa9d060a733a78ad24a647e2109",
+  "sdk_sources_unchanged": 421,
+  "sdk_changed_sources": [],
+  "canonical_game_tools_changes_after_owner_fixes": [
+    "game/tests/hud_faixa.rpy",
+    "tools/test_interiores_exploracao.py"
+  ],
+  "asset_files_sha256_rechecked": 2001,
+  "asset_changes": [],
+  "canonical_savedir_before": {
+    "files": 116,
+    "digest": "6739aa1edad368129de32a58bc4d91c381e4159a6094fc813db49c6fa7131c15"
+  },
+  "canonical_savedir_after": {
+    "files": 116,
+    "digest": "a21f6633d6047f328ecd0f8fbc5dc28a9789e283735a36d317d8789a729516b1"
+  },
+  "savedir_unchanged": false,
+  "late_persistent_metadata": {
+    "bytes": 352436,
+    "mtime_ns": 1794727884101637600,
+    "attribution": "Coordinator reports temporal correlation with canonical lint at 07:31:24 UTC; precise causal attribution not proven; no semantic save reading, no restore. No prior payload SHA was collected."
+  },
+  "sdk_never_launched_canonical_by_this_worker": true,
+  "legacy_sdk_fixtures_executed": false,
+  "global_discover_count": 1,
+  "cleanup": "Retain exact exclusive run on known cleanup policy block; no repeated remove attempt; no old blocked root touched; no junctions or hardlinks created."
+}

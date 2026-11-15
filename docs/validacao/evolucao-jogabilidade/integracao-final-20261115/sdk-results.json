@@ -1,0 +1,368 @@
+[
+  {
+    "selector": "lint",
+    "exit": 0,
+    "seconds": 8.844,
+    "summary": [],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "lint",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-lint"
+    ]
+  },
+  {
+    "selector": "integracao_final_abertura",
+    "exit": 0,
+    "seconds": 20.047,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  3113 skipped |     0 not run",
+      "[rpytest] Assertions :    48 |    48 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "integracao_final_abertura",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-integracao_final_abertura",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "tutorial_guiado::percorrer_os_seis_passos_nas_telas_reais_sem_efeitos",
+    "exit": 0,
+    "seconds": 5.313,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "tutorial_guiado::percorrer_os_seis_passos_nas_telas_reais_sem_efeitos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-tutorial_guiado-percorrer_os_seis_passos_nas_telas_reais_sem_efeitos",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "revisao_aprendizagem::destaque_real_no_legado_com_foco_em_outra_alternativa",
+    "exit": 0,
+    "seconds": 6.719,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  3114 skipped |     0 not run",
+      "[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "revisao_aprendizagem::destaque_real_no_legado_com_foco_em_outra_alternativa",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "revisao_aprendizagem::enter_mantido_nao_aplica_exemplo_de_oficina",
+    "exit": 0,
+    "seconds": 8.016,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  3110 skipped |     0 not run",
+      "[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "revisao_aprendizagem::enter_mantido_nao_aplica_exemplo_de_oficina",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-revisao_aprendizagem-enter_mantido_nao_aplica_exemplo_de_oficina",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "documentos_estudos::documento_em_dois_idiomas",
+    "exit": 0,
+    "seconds": 23.218,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |  3108 skipped |     0 not run",
+      "[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "documentos_estudos::documento_em_dois_idiomas",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-documentos_estudos-documento_em_dois_idiomas",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "fachadas_transporte::narrativa_viagem_sem_fade",
+    "exit": 0,
+    "seconds": 30.891,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |  3107 skipped |     0 not run",
+      "[rpytest] Assertions :    54 |    54 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "fachadas_transporte::narrativa_viagem_sem_fade",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-fachadas_transporte-narrativa_viagem_sem_fade",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "intermissoes::mapa_teclado",
+    "exit": 0,
+    "seconds": 9.703,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  3114 skipped |     0 not run",
+      "[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "intermissoes::mapa_teclado",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-intermissoes-mapa_teclado",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "intermissoes::mapa_respeita_movimento_reduzido",
+    "exit": 0,
+    "seconds": 5.203,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "intermissoes::mapa_respeita_movimento_reduzido",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-intermissoes-mapa_respeita_movimento_reduzido",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "dispositivos::caneta_emprestada_e_devolvida_com_aviso_proprio",
+    "exit": 0,
+    "seconds": 5.453,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "dispositivos::caneta_emprestada_e_devolvida_com_aviso_proprio",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-dispositivos-caneta_emprestada_e_devolvida_com_aviso_proprio",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "agenda_semanal::reservar_por_clique_nao_fecha_calendario",
+    "exit": 0,
+    "seconds": 3.609,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "agenda_semanal::reservar_por_clique_nao_fecha_calendario",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-agenda_semanal-reservar_por_clique_nao_fecha_calendario",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "agenda_semanal::participar_cobra_custo_e_guarda_presenca_uma_vez",
+    "exit": 0,
+    "seconds": 4.594,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  3110 skipped |     0 not run",
+      "[rpytest] Assertions :    24 |    24 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "agenda_semanal::participar_cobra_custo_e_guarda_presenca_uma_vez",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-agenda_semanal-participar_cobra_custo_e_guarda_presenca_uma_vez",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "chat_presenca",
+    "exit": 0,
+    "seconds": 17.609,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  3110 skipped |     0 not run",
+      "[rpytest] Assertions :    21 |    21 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "chat_presenca",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-chat_presenca",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "dispositivos_emote",
+    "exit": 0,
+    "seconds": 9.594,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  3113 skipped |     0 not run",
+      "[rpytest] Assertions :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "dispositivos_emote",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-dispositivos_emote",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "hud_modal_controlado::mute_nao_muda_itens_nem_contatos",
+    "exit": 0,
+    "seconds": 4.578,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "hud_modal_controlado::mute_nao_muda_itens_nem_contatos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-hud_modal_controlado-mute_nao_muda_itens_nem_contatos",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "hud_faixa_colisoes::escolha_esconde_avisos",
+    "exit": 1,
+    "seconds": 10.828,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     0 passed |     0 xfailed |     1 failed |     0 xpassed |  3115 skipped |     0 not run",
+      "[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: FAILED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "hud_faixa_colisoes::escolha_esconde_avisos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-hud_faixa_colisoes-escolha_esconde_avisos",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "selector": "fachadas_transporte::mute_nao_altera_trajeto",
+    "exit": 0,
+    "seconds": 9.265,
+    "summary": [
+      "[rpytest] Test cases :  3116 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  3114 skipped |     0 not run",
+      "[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "fachadas_transporte::mute_nao_altera_trajeto",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-fachadas_transporte-mute_nao_altera_trajeto",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  }
+]

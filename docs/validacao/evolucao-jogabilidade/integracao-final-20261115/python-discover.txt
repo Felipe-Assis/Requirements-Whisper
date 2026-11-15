@@ -1,0 +1,79 @@
+main_head=c7d33c8c4fba467ea7738ba9003a0a3280f23002
+python=3.10.5 (tags/v3.10.5:f377153, Jun  6 2022, 16:14:13) [MSC v.1929 64 bit (AMD64)]
+command=python -m unittest discover -s tools -p test_*.py
+Only tempfile locations redirected; no assertions or product inputs patched; bytecode disabled.
+...............................................................................<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+.........................<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+.......<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+........................................................................s................................................................................................<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+.<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+.....................................................................................................................................................E.....................................................................................................................manha (1536, 1024) RGB ok
+tarde (1536, 1024) RGB ok
+noite (1536, 1024) RGB ok
+..............
+======================================================================
+ERROR: test_opening_room_does_not_offer_empty_object_panel (test_interiores_exploracao.InteriorExplorationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\Documents\GitHub\Renpy Projects\Requirements-Whisper\tools\test_interiores_exploracao.py", line 117, in test_opening_room_does_not_offer_empty_object_panel
+    self.assertFalse(self.ns['interior_exploracao_overlay_visivel']())
+  File "game/scripts/mechanics/interiores_exploracao.rpy", line 57, in interior_exploracao_overlay_visivel
+    return False
+  File "game/scripts/mechanics/interiores_exploracao.rpy", line 45, in sala_modal_por_cima
+    de tela não é documentado; se faltar, o resultado é "nenhuma" e valem as listas de cada botão."""
+AttributeError: 'types.SimpleNamespace' object has no attribute 'get_showing_tags'
+
+----------------------------------------------------------------------
+Ran 562 tests in 63.731s
+
+FAILED (errors=1, skipped=1)

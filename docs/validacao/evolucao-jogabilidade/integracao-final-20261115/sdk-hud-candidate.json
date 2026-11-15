@@ -1,0 +1,9 @@
+{
+  "candidate_not_main": "423ba575477c18a29bd48d28d0159f8e910e9268",
+  "target": "game/tests/hud_faixa.rpy",
+  "source_sha256": "e02f0ed7084597904906651e24e7e2b4d3fb729f53b37cdbc2677b80c4e207a7",
+  "only_changed_file": "game/tests/hud_faixa.rpy",
+  "original_sdk_snapshot_untouched": true,
+  "exit": 0,
+  "seconds": 93.82799999999406
+}

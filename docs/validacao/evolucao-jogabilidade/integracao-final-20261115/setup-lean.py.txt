@@ -1,0 +1,47 @@
+from pathlib import Path
+import subprocess, hashlib, json, shutil
+
+R = Path(__file__).resolve().parent
+C = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+B = '879fb8bfa1cdafa9d060a733a78ad24a647e2109'
+S = R / 'sdk-main'
+git = lambda *a: subprocess.check_output(['git', '-C', str(C), *a])
+records, sdk_records, media = [], [], []
+for row in git('ls-tree', '-r', B, '--', 'game', 'tools').decode().splitlines():
+    meta, rel = row.split('\t', 1)
+    mode, kind, oid = meta.split()
+    if Path(rel).suffix.lower() not in {'.wav', '.png', '.ogg', '.mp3'}:
+        p = C / rel
+        data, committed = p.read_bytes(), git('show', B + ':' + rel)
+        assert data.replace(b'\r\n', b'\n') == committed.replace(b'\r\n', b'\n'), rel
+        rec = {'path': rel, 'sha256': hashlib.sha256(data).hexdigest()}
+        records.append(rec)
+        if rel.startswith('game/'):
+            dst = S / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(data)
+            sdk_records.append(rec)
+    elif rel.startswith('game/'):
+        p = C / rel
+        stat = p.stat()
+        h = hashlib.sha1(('blob ' + str(stat.st_size) + '\0').encode())
+        sha = hashlib.sha256()
+        with p.open('rb') as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                h.update(block); sha.update(block)
+        assert h.hexdigest() == oid, rel
+        media.append({'path': rel, 'sha256': sha.hexdigest(), 'bytes': stat.st_size, 'mtime_ns': stat.st_mtime_ns})
+(S / 'game/tests/zz_final_searchpath.rpy').write_text('init -999 python:\n    config.searchpath.append(' + repr(str(C / 'game')) + ')\n', encoding='utf-8')
+digest = lambda rows: hashlib.sha256(json.dumps({x['path']: x['sha256'] for x in rows}, sort_keys=True).encode()).hexdigest()
+fonts = []
+for name in ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'TwemojiCOLRv0.ttf'):
+    p = Path('C:/Program Files (x86)/renpy-8.5.3-sdk/renpy/common') / name
+    fonts.append({'name': name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()})
+def save_meta():
+    root = C / 'game/saves'
+    files = sorted((str(p.relative_to(root)), p.stat().st_size, p.stat().st_mtime_ns) for p in root.rglob('*') if p.is_file())
+    return {'files': len(files), 'digest': hashlib.sha256(json.dumps(files).encode()).hexdigest()}
+summary = {'tested_branch': 'main', 'tested_head': B, 'game_tree': git('rev-parse', B + ':game').decode().strip(), 'canonical_checkout': str(C), 'python_runs_here_readonly': str(C), 'sdk_snapshot': str(S), 'sdk_sources_count': len(sdk_records), 'sdk_sources_sha256': digest(sdk_records), 'python_game_tools_count': len(records), 'python_game_tools_sha256': digest(records), 'asset_count': len(media), 'asset_bytes_readonly_not_copied': sum(x['bytes'] for x in media), 'asset_sha256': digest(media), 'fonts': fonts, 'canonical_savedir_before': save_meta(), 'canonical_dirty_tracked_before': git('status', '--porcelain', '--untracked-files=no').decode(), 'cleanup': 'All outputs and SDK primary/secondary saves in exclusive X run; unittest bytecode disabled and tempfile allocation redirected; archive small evidence; retain on existing policy block without retries.'}
+(R / 'source-records.json').write_text(json.dumps({'sdk': sdk_records, 'text': records, 'media': media}) + '\n', encoding='utf-8')
+(R / 'provenance.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(summary, indent=2))

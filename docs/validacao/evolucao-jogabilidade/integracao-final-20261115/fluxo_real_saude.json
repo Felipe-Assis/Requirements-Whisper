@@ -1,0 +1,26 @@
+{
+  "rota": "saude",
+  "labels": [
+    "quarto_pegar",
+    "quarto_pegar",
+    "curriculo_preencher",
+    "joice_apresentacao",
+    "portal_vagas_candidatura",
+    "convite_candidatura",
+    "tutorial_guiado",
+    "tutorial_guiado_passo",
+    "scene_2_escritorio",
+    "im_viagem_inicial",
+    "im_trajeto_telas",
+    "cenario_chegada"
+  ],
+  "hora_chegada": [
+    13,
+    30
+  ],
+  "nome": "Ana Beatriz de Oliveira",
+  "genero": "Feminino",
+  "texto_maior": true,
+  "legacy_profile": false,
+  "legacy_vaga": false
+}
