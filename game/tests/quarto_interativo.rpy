@@ -21,7 +21,7 @@ testsuite quarto_interativo:
         assert eval item_notebook and not item_celular
         assert eval renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         click id "quarto_obj_celular"
-        advance until screen "input"
+        advance until screen "curriculo_inicial"
         assert eval item_notebook and item_celular and item_bloco_de_notas and item_caneta
         assert eval chosen_job is None or chosen_job == ""
 
@@ -31,7 +31,7 @@ testsuite quarto_interativo:
         advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         keysym "K_TAB"
         keysym "K_RETURN"
-        advance until screen "input"
+        advance until screen "curriculo_inicial"
         $ quarto_hora_antes = (game_hour, game_minute)
         run Jump("rw_quarto_repetir")
         advance until "Objeto já guardado."

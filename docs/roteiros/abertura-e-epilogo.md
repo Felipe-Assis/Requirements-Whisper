@@ -22,15 +22,29 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_1_quarto` · linha 78 | Feminino | `player_gender = "Feminino"` |
-| `scene_1_quarto` · linha 80 | Masculino | `player_gender = "Masculino"` |
-| `scene_1_quarto` · linha 82 | Outro | `player_gender = "Outro"` |
-| `scene_1_quarto` · linha 113 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
-| `scene_1_quarto` · linha 119 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
-| `scene_1_quarto` · linha 124 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+| `scene_1_quarto_curriculo_legado` · linha 175 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto_curriculo_legado` · linha 177 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto_curriculo_legado` · linha 179 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto_vaga_legado` · linha 189 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto_vaga_legado` · linha 195 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto_vaga_legado` · linha 200 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
 
 </details>
 
+
+<details>
+<summary>Condições que abrem variantes</summary>
+
+Este índice permite localizar as ramificações condicionais além dos menus. A interpretação e os pré-requisitos principais estão no corpo da ficha.
+
+| Linha | Label | Condição da fonte |
+|---|---|---|
+| 102 | `scene_1_quarto` | `if _return == "saude"` |
+| 107 | `scene_1_quarto` | `elif _return == "startup"` |
+| 111 | `scene_1_quarto` | `elif _return == "corporativo"` |
+| 115 | `scene_1_quarto` | `else` |
+
+</details>
 
 
 <details>
@@ -49,11 +63,11 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 46 | `show item bloco_de_notas as bloco at objeto_detalhe` |
 | 52 | `show item caneta as caneta at objeto_detalhe` |
 | 67 | `show item notebook_aberto as notebook at notebook_na_mesa` |
-| 93 | `play sound "audio/effects/computer_typing.ogg"` |
-| 132 | `play sound "audio/effects/computer_typing.ogg"` |
-| 137 | `show expression "images/items/mochila.png" as mochila at left_zoom` |
-| 150 | `show item garrafinha as garrafinha at objeto_detalhe` |
-| 168 | `scene black with fade` |
+| 82 | `play sound "audio/effects/computer_typing.ogg"` |
+| 120 | `play sound "audio/effects/computer_typing.ogg"` |
+| 127 | `show expression "images/items/mochila.png" as mochila at left_zoom` |
+| 140 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 158 | `scene black with fade` |
 
 </details>
 
@@ -67,7 +81,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 26 | `scene_1_quarto` | `call quarto_pegar("notebook") from _quarto_pegar_notebook` |
 | 36 | `scene_1_quarto` | `call quarto_pegar("celular") from _quarto_pegar_celular` |
-| 106 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
+| 72 | `scene_1_quarto` | `call curriculo_preencher from _scene_1_curriculo` |
+| 95 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
+| 101 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
+| 116 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
+| 124 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
 
 </details>
 
