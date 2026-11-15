@@ -1,0 +1,28 @@
+label rw_catalogo_sprite:
+    $ tag, expressao, fundo = rw_catalogo_caso
+    $ renpy.scene()
+    $ renpy.show(("bg", fundo))
+    $ renpy.show((tag, expressao), at_list=[compasso_posicao(center_zoom) if tag.startswith("co_") else center_zoom])
+    "Inspe??o do personagem no ambiente da rota."
+    return
+
+testsuite catalogo_sprite_isolado:
+    enabled False
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Hide("quarto_ambiente")
+        $ _preferences.text_cps = 0
+        $ _preferences.transitions = 0
+    testcase expressoes_em_contexto:
+        parameter caso = [("npc_roommate", "neutral", "quarto_noite"), ("co_qualidade", "neutral", "central_atendimento_tarde"), ("co_qualidade", "serious", "central_atendimento_tarde"), ("co_qualidade", "thinking", "central_atendimento_tarde"), ("co_supervisora", "neutral", "central_atendimento_tarde"), ("co_supervisora", "thinking", "central_atendimento_tarde"), ("st_ceo", "neutral", "startup_coworking_tarde"), ("st_ceo", "thinking", "startup_coworking_tarde")]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_catalogo_caso = caso
+        run Jump("rw_catalogo_sprite")
+        advance until "Inspe??o do personagem no ambiente da rota."
+        assert eval renpy.showing((caso[0], caso[1]))
+        screenshot rw_insp.cap("sprite_" + caso[0] + "_" + caso[1], maior)

@@ -973,15 +973,9 @@
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "4d108b5bca19dd4f5c3b166d9fc52b0ec3109146983318d61b119bd04421dc4c",
-      "justification": "Intermissao integrada a Copa; im_ja_feita cobre calendario do favor sem alterar abertura.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/campeonato-2026-11-13/integracao/snapshot-final.json",
-          "sha256": "a873c4a0f712f64e0d17fb879713ab8cfeef7ccb2e81c7c58609914f8ac139bf"
-        }
-      ],
+      "reviewed_sha256": "ec2a59300bd753f6fc9ed160c9a534bf956b146d4902db2c2fbc7a27773ec49b",
+      "justification": "Retornos e variantes revisados; R29 prepara arte uma vez. O blob da revisão anterior não foi localizado.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/transicoes-contextuais-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "ef09b326cd3412d8b3c8a32e955032319d3038bbd85ffc897c02a58701a77418",
@@ -1002,14 +996,32 @@
           "reviewed_sha256": "d831a1537033a0444535ade9bf3bd7034a7ff259e90d42f0cad563685d30c2b2",
           "justification": "Extensões de favores nos locais, opções, custos e rótulos existentes; nomes de pessoas adicionais, resumo de amizade com ganho efetivo e aviso de conquista sem duplicação. Diff examinado pelo coordenador; fontes e manifestos históricos preservados.",
           "review_document": "docs/validacao/preservacao-favores-hud.md"
+        },
+        {
+          "reviewed_sha256": "4d108b5bca19dd4f5c3b166d9fc52b0ec3109146983318d61b119bd04421dc4c",
+          "justification": "Intermissao integrada a Copa; im_ja_feita cobre calendario do favor sem alterar abertura.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/campeonato-2026-11-13/integracao/snapshot-final.json",
+              "sha256": "a873c4a0f712f64e0d17fb879713ab8cfeef7ccb2e81c7c58609914f8ac139bf"
+            }
+          ]
         }
       ]
     },
     "game/data/items.rpy": {
       "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
-      "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
-      "justification": "Objetos detalhados em caminhos novos; aliases/inventário preservados, escala própria evita notebook no chão.",
-      "review_document": "docs/validacao/evolucao-integrada.md"
+      "reviewed_sha256": "8f3984d86bbca44bd0f6023101ad88cc5d5d95909a1369874a037384734ef499",
+      "justification": "Correção de dispositivos examinada no checkpoint a244687.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/dispositivos-fix1-review.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
+          "justification": "Objetos detalhados em caminhos novos; aliases/inventário preservados, escala própria evita notebook no chão.",
+          "review_document": "docs/validacao/evolucao-integrada.md"
+        }
+      ]
     },
     "game/data/character_names.rpy": {
       "original_sha256": "7ece7d21e8e3bfa69e23a8168a88642e3380b5898793125c23cada750ff627a6",
@@ -1077,15 +1089,9 @@
     },
     "game/story/intermissoes/startup/mentoria.rpy": {
       "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
-      "reviewed_sha256": "adc2873535596b0dcf897a046fc509b4f48c87f0fc72b9e83203d351d5282bc2",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
-        }
-      ],
+      "reviewed_sha256": "dff48b47552bd985f26a1242bad334aac927f7d111161054dcec6a493358e144",
+      "justification": "Ofertas opcionais após interação; ressalva de cobertura individual.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
@@ -1101,33 +1107,49 @@
           "reviewed_sha256": "f9908fc53c8ff310d0c5df16f2cec78e9ea04abdeb81945d3d392ee5020f6940",
           "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "adc2873535596b0dcf897a046fc509b4f48c87f0fc72b9e83203d351d5282bc2",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
     "game/story/intermissoes/saude/mentoria_encontros.rpy": {
       "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
-      "reviewed_sha256": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
-        }
-      ],
+      "reviewed_sha256": "b10c7858a2837edcd2d73382b2101697a4f9ea5cd8c45f4ec9a4d77b97634644",
+      "justification": "Sônia presente no balcão antes da oferta opcional; limites no parecer.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/sonia-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
           "justification": "Encenação e memória dos encontros; sequência de falas e menus preservada.",
           "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "reviewed_sha256": "e55e21389cbc17851cfe7032220c02ebcbab167269ac2f9451cdb98340b03bd6",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
     "game/data/friends_data.rpy": {
       "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
-      "reviewed_sha256": "8eba19bc00b5fde866d94dd89b3df40c24e876928cdb81a8d38be8554660b783",
-      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
-      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "reviewed_sha256": "1c36924634f2f6a7bf021bae82d2d837a47251132758c3f867a662eea891c17c",
+      "justification": "Comentários atualizados; valores e responsabilidade pela rede preservados.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "5d3ae53d95361667b9d8fea2770b91b580c83767f8f1254b23c6b568a78c78cd",
@@ -1138,14 +1160,19 @@
           "reviewed_sha256": "f6052c6397f25b37f02c31add7c14b0b92e73e86d4702b336d70ff418a51351f",
           "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "8eba19bc00b5fde866d94dd89b3df40c24e876928cdb81a8d38be8554660b783",
+          "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
         }
       ]
     },
     "game/data/mapa_cidade.rpy": {
       "original_sha256": "1b7a84c59f8486f69412cbf3199c353b7c04f4a29e35519e74542e0a8edf48a3",
-      "reviewed_sha256": "97acf1bf767fa5b7857b97408d621961953805c5d2f5e167b44a4b8f966feafa",
-      "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
-      "review_document": "docs/validacao/revisao-renomes-produtos.md",
+      "reviewed_sha256": "ba9b740af2f93ad250dd568ab047cf5ffd39d2eb1969e2af0c3ace69d9019f02",
+      "justification": "Durações e balão do Casarão revisados sem custo adicional.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "078acce6bf8624727bf272e2321ec08d4e0e212c394075b05663ca1107590e58",
@@ -1155,6 +1182,11 @@
         {
           "reviewed_sha256": "2f5d93861df7386e8d0329b88ac30171efd3c73202e702d48b9cacc134140af4",
           "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
+          "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "reviewed_sha256": "97acf1bf767fa5b7857b97408d621961953805c5d2f5e167b44a4b8f966feafa",
+          "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
         }
       ]
@@ -1197,21 +1229,42 @@
   "reviewed_asset_changes": {
     "game/images/characters/co_supervisora/neutral.png": {
       "original_sha256": "b96f3e565398ea507f2f9d74a3a01c8d364e85701e1743ae15d183943bfcc81f",
-      "reviewed_sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
-      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
-      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+      "reviewed_sha256": "5d54ea809b40869e337ec07ffc0204fefb853ede499e0b84bfae1d9741985423",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "123491b09633f1295b4cc92ea17aab89fdf11708e59894ec76618cff28edd04b",
+          "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+          "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+        }
+      ]
     },
     "game/images/characters/co_supervisora/portrait.png": {
       "original_sha256": "dcbd4f080452f64f031e9c81107a6f4ea0cf5953f4671b1403774c0d3342ddbf",
-      "reviewed_sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
-      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
-      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+      "reviewed_sha256": "75090aa4129730f79c36845daaaf51e33f8819775ca94d28eecd105752daff23",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "b1d7067985e6ae202b63a24f4fb344e6dc87f3ae8add41afe2902e5259f8ef1c",
+          "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+          "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+        }
+      ]
     },
     "game/images/characters/co_supervisora/thinking.png": {
       "original_sha256": "1bf650b141e0d1d824877ee52ea37492240d273bcdfd5f2551d6ac3a901a6d3c",
-      "reviewed_sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
-      "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
-      "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+      "reviewed_sha256": "25bc732b2af93b8fd92d388a26e6c47822bb80d1106194defc41494fee2d0bf1",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md",
+      "previous_reviews": [
+        {
+          "reviewed_sha256": "6baf2540d6a60a06865f6086f988c43c6c012d5cfea60f5cd908868fad389418",
+          "justification": "Acabamento revisto sem trocar identidade, expressão ou roupa; original conferido e preservado em docs/arte/harmonizacao-elenco-a-2026-11-10/originais/co_supervisora/.",
+          "review_document": "docs/plans/2026-11-10-fechamento-arte.md"
+        }
+      ]
     },
     "game/images/evolucao/interiores/saude_consultorio_dia.png": {
       "original_sha256": "5122078eea349398d2f56c13db37a306d7290d32ab8b800181fc616432bc9c5b",
@@ -1606,6 +1659,84 @@
         "path": "docs/arte/producao-cenarios-2026-11-12/_deprecated/originais-transito/transito_tarde.png",
         "sha256": "e3d5f2e2523c91bcc827f7005212ebc1fab96ebed3f029b7415ab2efc0d9c1ec"
       }
+    },
+    "game/images/characters/amigo/base.png": {
+      "original_sha256": "382553345869d4c4718b043f1d1c1273fcf8c1fab653fbf8d59ffd8668e06c73",
+      "reviewed_sha256": "c059c44d42dbdf0729b9287624849d467ea6abd4ce7cc1dccb7b73790413492c",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/amigo/portrait.png": {
+      "original_sha256": "1f91edb63201768cf6dacc1455b4dc62ffb0fb6c8dcec8fe60950b72dfa8ee8c",
+      "reviewed_sha256": "d22d1af1e70d6d9648ec9441b76e5a24da86e30dc78de7edcb2fb9c920c586e7",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/co_qualidade/neutral.png": {
+      "original_sha256": "9449efe9da51082938705f060f9a02be66d7bfc40af9fb343cb4c809014cb7a9",
+      "reviewed_sha256": "7a877fc84ed9b74230b466641651ff2c54bf35b991feeb4e77aebe780f1ca0a6",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/co_qualidade/portrait.png": {
+      "original_sha256": "fb4a2fa03b47bd0cc7be0bb20707b43eaad73357937cc4335e64932e99533796",
+      "reviewed_sha256": "8340e09c17ce189ae6cf3d01ed7b973f45568c43a18ea0830e04ce504d5690bd",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/co_qualidade/serious.png": {
+      "original_sha256": "0ea1d7dab4ab53d46ce140dec12d79f831b898f1116cd0293d4f4f5331d5f4fc",
+      "reviewed_sha256": "5486856b7c67c48a1c3d469bc3ac396c245192dbcb3d2198ce0ed3e5f44827aa",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/co_qualidade/thinking.png": {
+      "original_sha256": "9037aefd92120bfc993189b3a1283c3c07aab400c5fae983b0b6e7ace127c782",
+      "reviewed_sha256": "f9cc405117cec6e700bf715bf87069834faab851cace3705892beed2e6339e4b",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/st_ceo/neutral.png": {
+      "original_sha256": "7bc2d586d77343d5ab57434e797f4da30b42a8c7d70e2c32519909d6cba32074",
+      "reviewed_sha256": "9bdb73b375acf739f4309d59030c12b023aa2addf417ec615339bf3609c23b01",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/st_ceo/portrait.png": {
+      "original_sha256": "9beafc61370b52f3891e94ecd0bb99b3aa218604cc7c058a6b387c1f5744c0b8",
+      "reviewed_sha256": "cb11e74c62b929637c97df1bb518b7bb18965a23ae87457f7cb68be3ed2c7483",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/characters/st_ceo/thinking.png": {
+      "original_sha256": "3e1390f9ce998328a8b37a2eb68b460bfe6777ea4c2a99bca5f58602267ffcbb",
+      "reviewed_sha256": "ea2d4c5b106417c6644e8d0ef47f93c60e314943e42b99bfe95a790b29057893",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/evolucao/figurinos/co_qualidade_retorno.png": {
+      "original_sha256": "a670310a6422b696104b3ef4f295d74b2e52f28711983e5c5ce4b4c595cfdc7f",
+      "reviewed_sha256": "bd2b5f2f86648dc01eb74cbd8d1e56c259b4cf3feb02f8e0cca3192e09cbe82c",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/evolucao/figurinos/co_supervisora_retorno.png": {
+      "original_sha256": "a19294ea2e982fbf01de6dc140c52178596c66386c930406b66b3bd2427b4ffc",
+      "reviewed_sha256": "5bfbf20415b203bf15f7577e612c9b253b7b0f4f47c4388fb70e97ea5e0ca0b1",
+      "justification": "Arte examinada no motor; região entre as pernas revisada com janela oculta.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-supervisora-fix1/README.md"
+    },
+    "game/images/evolucao/figurinos/npc_roommate_retorno.png": {
+      "original_sha256": "41fb72e1ffcfad5b574ee6b259cfe9052f7dbf584047c7a63bc9f333fc2158cd",
+      "reviewed_sha256": "8f693941c3fcb151315d8d55303a05ed1fde5d4c54c682fd6efd2c4ea55b4d10",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
+    },
+    "game/images/evolucao/figurinos/st_ceo_retorno.png": {
+      "original_sha256": "74c6041d459d3103a24dc3940e46b4d2d5df7439ebd2959764767de17ee5fe6f",
+      "reviewed_sha256": "3496e23301ed73b6806a9eda7815e53dede2450cd297406dcd4b36155cb328b1",
+      "justification": "Arte examinada em contexto no motor; limites e recortes no ensaio.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/catalogo-arte-ensaio/README.md"
     }
   },
   "archived_references": {
