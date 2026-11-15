@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-15T05:54:45+00:00",
+  "generated_utc": "2026-11-15T05:59:48+00:00",
   "renpy": "8.5.3.26051504",
   "runner": "RenPy test",
   "captures": [
@@ -669,10 +669,46 @@
       "state": "After fix portal detail in larger text; HUD notices remain visible over page content.",
       "method": "RenPy 8.5.3 test-runner screenshot, JPEG reduced from 1920x1080 to 1440x810; copied unchanged",
       "command": "test objetos_sala_modal_capturas; RW_INSPECAO_FASE=antes|depois; output preserved in the integrated validation package"
+    },
+    {
+      "file": "r30_convite_corporativo.jpg",
+      "sha256": "49195282544b4152958d11f1eda0afc1a21d7ebbacf2d0a7027c76a5db3fed4e",
+      "width": 1440,
+      "height": 810,
+      "bytes": 71608,
+      "source_path": "docs/validacao/evolucao-jogabilidade/sonnet-objetos-modal/depois_convite.jpg",
+      "source_sha256": "49195282544b4152958d11f1eda0afc1a21d7ebbacf2d0a7027c76a5db3fed4e",
+      "head": "f780350",
+      "source_package_head": "0349ed9",
+      "source_test": "game/tests/objetos_sala_modal_capturas.rpy",
+      "source_test_head": "0349ed9",
+      "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "scene": "convite_resposta, rota Corporativo",
+      "state": "Resposta ao convite de est?gio corporativo; controle Objetos da sala oculto sob modal; avisos HUD ainda visiveis.",
+      "method": "RenPy 8.5.3 test-runner JPEG 1440x810 copied byte-for-byte from integrated validation source",
+      "command": "test objetos_sala_modal_capturas; estado depois; fonte documentada no README sonnet-objetos-modal"
+    },
+    {
+      "file": "r30_convite_corporativo_maior.jpg",
+      "sha256": "354d0cfc5675c72b3108618aa79ad649be0fa5554546d06f0d09686a35afc508",
+      "width": 1440,
+      "height": 810,
+      "bytes": 76514,
+      "source_path": "docs/validacao/evolucao-jogabilidade/sonnet-objetos-modal/depois_convite_maior.jpg",
+      "source_sha256": "354d0cfc5675c72b3108618aa79ad649be0fa5554546d06f0d09686a35afc508",
+      "head": "f780350",
+      "source_package_head": "0349ed9",
+      "source_test": "game/tests/objetos_sala_modal_capturas.rpy",
+      "source_test_head": "0349ed9",
+      "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "scene": "convite_resposta, rota Corporativo",
+      "state": "Resposta ao convite corporativo, texto maior; controle Objetos da sala oculto sob modal; avisos HUD ainda visiveis.",
+      "method": "RenPy 8.5.3 test-runner JPEG 1440x810 copied byte-for-byte from integrated validation source",
+      "command": "test objetos_sala_modal_capturas; estado depois; fonte documentada no README sonnet-objetos-modal"
     }
   ],
   "device_capture_head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
   "main_integration_head": "b29e2ef6a60a92a59b7017c3e15d9945bd9dac01",
   "catalog_merge_checkpoint": "1a3f476c0163929cdfb1b008737b0c58b8c9ce29",
-  "provenance_note": "R27 playtest attachment, R29 travel, Sonia offer, and R30 before/after sources are byte-preserved and attributed. R30 modal-control fix is integrated; separate HUD notice fix is under independent review and not in this main."
+  "provenance_note": "R27 playtest attachment, R29 travel, Sonia offer, R30 before/after and R30 convite sources are byte-preserved and attributed. R30 modal-control fix is integrated; separate HUD notice fix is under independent review and not in this main."
 }
