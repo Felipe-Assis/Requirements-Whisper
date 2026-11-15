@@ -1,0 +1,275 @@
+{
+  "base": "9f424a58dea1da8302f12015a8357736f885952b",
+  "assets": [
+    {
+      "path": "game/images/characters/co_solicitante/neutral.png",
+      "sha256": "185031ad90dcc9d492ba09170b4390257290bed086a724417fed93792f9ebea8",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        214,
+        24,
+        810,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/co_solicitante/portrait.png",
+      "sha256": "a4ababa305c18c48c0d52e4f7047aa98c15ff166d3b17ebf4787c8c3eef8eece",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        1,
+        10,
+        520,
+        430
+      ]
+    },
+    {
+      "path": "game/images/characters/co_solicitante/thinking.png",
+      "sha256": "ba2d6e4dd3d4bee46d767bdf516149e402dd3b1ced04e4463902c14c46f08c93",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        208,
+        24,
+        816,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_coding/neutral.png",
+      "sha256": "b1fabdfa463bddea492f1a6f8d924e5ed9454a42ad8145e706abc763150a7c3d",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        208,
+        24,
+        816,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_coding/portrait.png",
+      "sha256": "b2e06403fd1bf64ba6a4ce91120ce00d21015e925948340129f04f2f04cdf929",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        24,
+        10,
+        509,
+        430
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_coding/serious.png",
+      "sha256": "265cface91f822f76f6d8182089f146c78f000434993dc4ce85c9f92de39fd26",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        303,
+        24,
+        721,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/developer_coding/thinking.png",
+      "sha256": "8c790a2e7c02eafcf952f6ee6829d6f25a789b928d269cbde86aaeedaef8d38f",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        282,
+        24,
+        741,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/st_techlead/neutral.png",
+      "sha256": "576a6844dc846fd699eef69a56a8460fb97056a1c9b78b70e61c362e94d88b4e",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        240,
+        24,
+        784,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/st_techlead/portrait.png",
+      "sha256": "7dd253fff17a1aae525dcf2e91038a599ee46255f7de9c013656eee188bd26d6",
+      "size": [
+        520,
+        430
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        3,
+        10,
+        499,
+        430
+      ]
+    },
+    {
+      "path": "game/images/characters/st_techlead/serious.png",
+      "sha256": "a61a4daa31c2f0a1c50e745db437269b04145362d6dd31f2a1edaf0c9bfaec28",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        284,
+        24,
+        740,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/characters/st_techlead/thinking.png",
+      "sha256": "ed5c48dbe38c7455207fb4a1303de1d9f3be65f9e8603682060c508f172a9bc6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        269,
+        24,
+        755,
+        1514
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_base_positive.png",
+      "sha256": "f07985321fb3b070c9505ebc338600f356a04426aafd8d4ba0d7a2e09e297e5e",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        33,
+        21,
+        992,
+        1516
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno.png",
+      "sha256": "9f4ee2500637ef8cea5b401500b0631af5623bf996bf71eda67e9fdf0ca6925a",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        113,
+        21,
+        950,
+        1516
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_positive.png",
+      "sha256": "1a340bb9419e46703323fce6f049297cde57d2812647928a9b706cdf0895bbba",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        0,
+        19,
+        998,
+        1520
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/co_solicitante_retorno_thinking.png",
+      "sha256": "92019f92392e26f203f8bc5bc19f1cf69c64473ba0d8cf4609ad9aa1d6a4c885",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        0,
+        18,
+        984,
+        1519
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno.png",
+      "sha256": "98b5c03996f6ce1e2fad606aeb8e92ce57bd5c3a4b6e7a68872d3a4869dde4b9",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        65,
+        22,
+        1004,
+        1518
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_positive.png",
+      "sha256": "3c1af1ecb2ef003488429ec5fde9700037792fbdcfe4062b51552ea332e78fe6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        21,
+        22,
+        996,
+        1518
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_techlead_retorno_thinking.png",
+      "sha256": "5962543ac80c873ccbf41a1e5fa95582b93552e6bc74991b91c7f61567667c89",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        31,
+        16,
+        982,
+        1519
+      ]
+    }
+  ]
+}
