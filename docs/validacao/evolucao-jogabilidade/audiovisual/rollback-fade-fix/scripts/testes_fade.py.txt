@@ -1,0 +1,274 @@
+"""Fase RED: fixtures com janela de fade aberta só no teste e asserções por decisão.
+
+Aplica em game/tests/audio_local.rpy e tools/test_audio_sfx_runtime.py.
+"""
+from pathlib import Path
+
+
+def editar(caminho, trocas):
+    p = Path(caminho)
+    s = p.read_bytes().decode('utf-8').replace('\r\n', '\n')
+    for a, b, n in trocas:
+        assert s.count(a) == n, (caminho, a[:70], s.count(a))
+        s = s.replace(a, b)
+    p.write_bytes(s.replace('\n', '\r\n').encode('utf-8'))
+
+
+editar('game/tests/audio_local.rpy', [
+    # Sondas do registro (só leitura) logo depois do contato e do resultado.
+    ('''        "Caminho com contato":
+            $ rw_n3_sondar("no_contato")
+            $ rw_audio_ui("contact_unlocked", 2)
+            "D três."
+            $ rw_audio_feedback("adequado")
+            "D quatro."
+''', '''        "Caminho com contato":
+            $ rw_n3_sondar("no_contato")
+            $ rw_audio_ui("contact_unlocked", 2)
+            $ rw_n3_sondar_fila("apos_contato")
+            "D três."
+            $ rw_audio_feedback("adequado")
+            $ rw_n3_sondar_fila("apos_resultado")
+            "D quatro."
+''', 1),
+    # Casos antigos de rollback/load: a amostra do fade anterior não é
+    # reemissão; afirma-se sobre as decisões e sobre o canal depois do antigo.
+    ('''        # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
+        assert eval RW_AUDIO_ASSETS["ui"]["achievement_unlocked"] not in rw_n3_marcado()
+        assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+''', '''        # A conquista desfeita não volta; o contato novo, cortado pelo resultado, volta depois dele.
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+        assert eval rw_n3_marcado("fb_adequado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+''', 2),
+    ('''    testcase n3_mudo_nao_ressuscita_aviso_e_preserva_ganho_novo:''', '''    testcase n3_rollback_com_fade_aberto:
+        # Fixture: o rollback usa um fade longo (só aqui), então o SDK ainda
+        # informa a conquista desfeita quando contato e resultado novos chegam.
+        $ rw_n3_preparar("n3_rollback_fade")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        advance until screen "choice"
+        click "Caminho com conquista"
+        pause until "D dois."
+        $ rw_n3_fade_abrir(3.0)
+        keysym "rollback"
+        pause until screen "choice"
+        $ rw_n3_fade_fechar()
+        $ rw_n3_marcar()
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 3.0
+        $ rw_n3_encerrar()
+        # A janela estava aberta: o contato chegou com o SDK informando a conquista.
+        assert eval rw_n3_sonda("no_contato") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"]
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_fila("apos_resultado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_load_com_fade_aberto:
+        # Mesmo caso atravessando load: salva no menu, toca a conquista, carrega
+        # com fade longo e escolhe o contato enquanto o SDK ainda a informa.
+        $ rw_n3_preparar("n3_load_fade")
+        pause 0.3
+        $ rw_n3_observar()
+        run Jump("rw_n3_desfeito")
+        pause until "D um."
+        advance until screen "choice"
+        run FileSave("rw_n3_fade", page="rwaudio", confirm=False)
+        pause 0.3
+        click "Caminho com conquista"
+        pause until "D dois."
+        $ rw_n3_fade_abrir(3.0)
+        run FileLoad("rw_n3_fade", page="rwaudio", confirm=False)
+        pause until screen "choice" timeout 8
+        $ rw_n3_fade_fechar()
+        $ rw_n3_marcar()
+        click "Caminho com contato"
+        pause until "D três."
+        advance until "D quatro."
+        pause 3.0
+        $ rw_n3_encerrar()
+        assert eval rw_n3_sonda("no_contato") == RW_AUDIO_ASSETS["ui"]["achievement_unlocked"]
+        assert eval rw_n3_sem_desfeito("achievement_unlocked")
+        assert eval rw_n3_fila("apos_resultado") == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+        assert eval rw_n3_apos_antigo("achievement_unlocked")[-2:] == rw_n3_caminhos("fb_adequado", "contact_unlocked")
+
+    testcase n3_mudo_nao_ressuscita_aviso_e_preserva_ganho_novo:''', 1),
+    # Restaura o fade se um caso falhar com a janela aberta.
+    ('''            # Se um caso de mudo falhar no meio, devolve a preferência original.
+''', '''            if hasattr(renpy, "_rw_fade_antes"):
+                config.fadeout_audio = renpy._rw_fade_antes
+                del renpy._rw_fade_antes
+            # Se um caso de mudo falhar no meio, devolve a preferência original.
+''', 1),
+    ('''    def rw_n3_marcar():
+        renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+        rw_n3_sondar("marca")
+''', '''    def rw_n3_marcar():
+        renpy._rw_n3["marca"] = len(renpy._rw_n3["tocados"])
+        renpy._rw_n3["log_marca"] = len(RW_AUDIO_LOG)
+        rw_n3_sondar("marca")
+
+    def rw_n3_fade_abrir(segundos):
+        # Fade longo só na fixture: abre a janela em que o SDK ainda informa o som antigo.
+        renpy._rw_fade_antes = config.fadeout_audio
+        config.fadeout_audio = segundos
+
+    def rw_n3_fade_fechar():
+        config.fadeout_audio = renpy._rw_fade_antes
+        del renpy._rw_fade_antes
+
+    def rw_n3_sondar_fila(ponto):
+        # Registro do decisor (caminhos, na ordem) num ponto; só leitura.
+        if hasattr(renpy, "_rw_n3"):
+            renpy._rw_n3.setdefault("filas", {})[ponto] = [i["path"] for i in _rw_audio_notice_fila]
+
+    def rw_n3_fila(ponto):
+        return renpy._rw_n3.get("filas", {}).get(ponto)
+
+    def rw_n3_sonda(ponto):
+        for nome, tocando, _t in renpy._rw_n3.get("sondas", []):
+            if nome == ponto:
+                return tocando
+
+    def rw_n3_decisoes_marca():
+        return RW_AUDIO_LOG[renpy._rw_n3["log_marca"]:]
+
+    def rw_n3_sem_desfeito(nome):
+        # Depois da marca, nenhuma decisão toca ou reenfileira o aviso desfeito.
+        for tipo, valor in rw_n3_decisoes_marca():
+            if tipo == "notice_requeued" and nome in valor:
+                return False
+            if tipo in ("ui", "ui_queued", "feedback", "feedback_queued") and valor == nome:
+                return False
+        return True
+
+    def rw_n3_apos_antigo(nome):
+        # Canal depois da marca, sem lacunas e sem a amostra inicial do som
+        # antigo (o fade do SDK); o que vier depois é emissão nova.
+        seq = [t for t in renpy._rw_n3["tocados"][renpy._rw_n3["marca"]:] if t]
+        antigo = RW_AUDIO_ASSETS["ui"][nome]
+        while seq and seq[0] == antigo:
+            seq.pop(0)
+        return seq
+''', 1),
+    ('''                       "sondas": dados.get("sondas"),
+''', '''                       "sondas": dados.get("sondas"),
+                       "filas": dados.get("filas"),
+                       "log_marca": dados.get("log_marca"),
+''', 1),
+])
+
+editar('tools/test_audio_sfx_runtime.py', [
+    ('''        names = ('_rw_audio_notice_sincronizar', '_rw_audio_notice', 'rw_audio_ui', 'rw_audio_feedback')
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
+        self.assertEqual(len(functions), 4)
+''', '''        names = ('_rw_audio_notice_sincronizar', '_rw_audio_notice', 'rw_audio_ui', 'rw_audio_feedback')
+        opcionais = ('_rw_audio_notice_limpar', '_rw_audio_notice_ao_interagir')
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names + opcionais]
+        self.assertEqual(len([n for n in functions if n.name in names]), 4)
+        self.rollback = [False]
+''', 1),
+    ('''              'renpy': SimpleNamespace(get_filename_line=lambda: line[0], music=self.canal),
+''', '''              'renpy': SimpleNamespace(get_filename_line=lambda: line[0], music=self.canal,
+                                       in_rollback=lambda: self.rollback[0]),
+''', 1),
+    ('''    def get_playing(self, channel=None):
+        self._avancar()
+        if self.cortado is not None and self.clock[0] < self.fade_ate:
+            return self.cortado
+        return self.atual
+''', '''    def get_playing(self, channel=None):
+        self._avancar()
+        if self.cortado is not None and self.clock[0] < self.fade_ate:
+            return self.cortado
+        return self.atual
+
+    def _reportado(self):
+        if self.cortado is not None and self.clock[0] < self.fade_ate:
+            return self.cortado
+        return self.atual
+''', 1),
+    ('''        self.calls.append(('play', path))
+        self.cortado, self.fade_ate = self.atual, self.clock[0] + self.FADE
+''', '''        self.calls.append(('play', path))
+        self.cortado, self.fade_ate = self._reportado(), self.clock[0] + self.FADE
+''', 1),
+    ('''    def rollback(self):
+        self._avancar()
+        self.atual, self.fila, self.keep, self.cortado = None, [], 0, None
+''', '''    def rollback(self, fade=0.0):
+        # audio.rollback(): fadeout(config.fadeout_audio) nos canais sem loop.
+        # Durante o fade o SDK ainda informa o som antigo (até ele acabar).
+        self._avancar()
+        if self.atual is not None and fade > 0:
+            self.cortado = self.atual
+            self.fade_ate = min(self.clock[0] + fade, self.inicio + self.dur[self.atual])
+        else:
+            self.cortado = None
+        self.atual, self.fila, self.keep = None, [], 0
+''', 1),
+    ('''    def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):''', '''    def interacao_em_rollback(self, ns):
+        # O que o motor chama ao começar uma interação depois do rollback.
+        self.rollback[0] = True
+        ns.get('_rw_audio_notice_ao_interagir', lambda: None)()
+        self.rollback[0] = False
+
+    def limpar_no_load(self, ns):
+        # rw_audio_after_load: o helper de limpeza, ou o que o load fazia antes.
+        limpar = ns.get('_rw_audio_notice_limpar')
+        if limpar:
+            limpar()
+        else:
+            ns['_rw_audio_notice_fila'].clear()
+            ns['_rw_audio_notice_cortado'][0] = None
+
+    def test_rollback_com_fade_nao_ressuscita_e_preserva_contato(self):
+        # O SDK ainda informa a conquista desfeita quando contato e resultado chegam.
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        canal.interagir()
+        clock[0] += .05
+        canal.rollback(fade=3.0)
+        self.interacao_em_rollback(ns)
+        clock[0] += .05
+        self.assertEqual(canal.get_playing(), 'audio/local/ui/achievement_unlocked.wav')
+        line[0] = ('game/story/x.rpy', 2)
+        self.assertTrue(ns['rw_audio_ui']('contact_unlocked', 2))
+        canal.interagir()
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 3)
+        self.assertTrue(ns['rw_audio_feedback']('adequado'))
+        self.assertEqual([i['path'] for i in ns['_rw_audio_notice_fila']], self.caminhos('fb_adequado', 'contact_unlocked'))
+        clock[0] += 5
+        canal.get_playing()
+        self.assertEqual(canal.tocados, self.caminhos('achievement_unlocked', 'contact_unlocked',
+                                                      'fb_adequado', 'contact_unlocked'))
+        self.assertFalse(any(c[:2] == ('log', 'notice_requeued') and 'achievement_unlocked' in c[2] for c in calls))
+
+    def test_load_com_fade_contato_em_rajada_nao_se_perde(self):
+        # Load logo depois da conquista: o SDK ainda a informa; o contato chega
+        # dentro da rajada de 0,22 s dela e o resultado logo depois.
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        canal.interagir()
+        clock[0] += .05
+        canal.rollback(fade=3.0)
+        self.limpar_no_load(ns)
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 2)
+        self.assertTrue(ns['rw_audio_ui']('contact_unlocked', 2))
+        canal.interagir()
+        clock[0] += .05
+        line[0] = ('game/story/x.rpy', 3)
+        self.assertTrue(ns['rw_audio_feedback']('adequado'))
+        clock[0] += 5
+        canal.get_playing()
+        self.assertEqual(canal.tocados[-2:], self.caminhos('fb_adequado', 'contact_unlocked'))
+        self.assertNotIn('audio/local/ui/achievement_unlocked.wav', canal.tocados[1:])
+
+    def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):''', 1),
+])

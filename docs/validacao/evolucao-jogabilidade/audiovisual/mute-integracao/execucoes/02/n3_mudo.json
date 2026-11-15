@@ -1,0 +1,43 @@
+{
+ "tocados": [
+  "audio/local/ui/fb_adequado.wav",
+  null,
+  "audio/local/ui/fb_registro.wav",
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/fb_registro.wav",
+  null
+ ],
+ "marca": 2,
+ "logo_apos_play": null,
+ "antes_do_mudo": [
+  "audio/local/ui/fb_adequado.wav",
+  2
+ ],
+ "registro_ao_desmutar": 1,
+ "decisoes": [
+  [
+   "feedback",
+   "adequado"
+  ],
+  [
+   "ui_queued",
+   "achievement_unlocked"
+  ],
+  [
+   "ui",
+   "contact_unlocked"
+  ],
+  [
+   "feedback",
+   "registro"
+  ],
+  [
+   "notice_requeued",
+   "['registro']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ]
+ ]
+}

@@ -158,7 +158,8 @@ class MusicDirectionTests(unittest.TestCase):
         ns.update(store=SimpleNamespace(rw_audio_context=None, rw_audio_music_gain=.4),
                   renpy=renpy, _rw_audio_time=SimpleNamespace(monotonic=lambda: 100.),
                   _rw_audio_voice_time=0., _rw_audio_mix=None, rw_audio_music_volume=Mock(),
-                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}], _rw_audio_notice_cortado=['antigo.wav'])
+                  _rw_audio_notice_fila=[{'path': 'antigo.wav'}], _rw_audio_notice_cortado=['antigo.wav'],
+                  _rw_audio_feedback_state={'key': ('adequado', 1), 'time': 99.}, _rw_audio_ui_time=99., _rw_audio_ui_priority=3)
         renpy.music.get_playing.return_value = None
         ns['rw_audio_volumes']()
         ns['rw_audio_music_volume'].assert_any_call(.4, delay=.6)
@@ -170,6 +171,9 @@ class MusicDirectionTests(unittest.TestCase):
         # Avisos pendentes de antes do load não voltam depois dele.
         self.assertEqual(ns['_rw_audio_notice_fila'], [])
         self.assertEqual(ns['_rw_audio_notice_cortado'], [None])
+        # A rajada e a repetição de antes do load também não seguram avisos novos.
+        self.assertEqual((ns['_rw_audio_ui_time'], ns['_rw_audio_ui_priority']), (-10.0, 0))
+        self.assertEqual(ns['_rw_audio_feedback_state'], {'key': None, 'time': -10.0})
 
     def test_late_terrace_conversation_lowers_the_same_celebration(self):
         ns = rules(); f = ns['rw_audio_direction']

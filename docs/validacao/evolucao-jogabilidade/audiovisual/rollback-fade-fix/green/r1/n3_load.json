@@ -1,0 +1,86 @@
+{
+ "tocados": [
+  null,
+  "audio/local/ui/contact_unlocked.wav",
+  "audio/local/ui/fb_adequado.wav",
+  "audio/local/ui/contact_unlocked.wav",
+  null
+ ],
+ "marca": 1,
+ "logo_apos_play": null,
+ "antes_do_mudo": null,
+ "registro_ao_desmutar": null,
+ "sondas": [
+  [
+   "troca",
+   null,
+   0.0
+  ],
+  [
+   "marca",
+   null,
+   0.328
+  ],
+  [
+   "no_contato",
+   null,
+   0.344
+  ],
+  [
+   "troca",
+   "audio/local/ui/contact_unlocked.wav",
+   0.359
+  ],
+  [
+   "troca",
+   "audio/local/ui/fb_adequado.wav",
+   0.406
+  ],
+  [
+   "troca",
+   "audio/local/ui/contact_unlocked.wav",
+   0.969
+  ],
+  [
+   "troca",
+   null,
+   1.375
+  ]
+ ],
+ "filas": {
+  "apos_contato": [
+   "audio/local/ui/contact_unlocked.wav"
+  ],
+  "apos_resultado": [
+   "audio/local/ui/fb_adequado.wav",
+   "audio/local/ui/contact_unlocked.wav"
+  ]
+ },
+ "log_marca": 7,
+ "decisoes": [
+  [
+   "ui",
+   "achievement_unlocked"
+  ],
+  [
+   "context",
+   "('bg quarto_manha', 'saude', 'scene_1_quarto', 'filme_cidade_orbital', None, None, False, False)"
+  ],
+  [
+   "music",
+   "('audio/local/music/casa.ogg', 0.55, 1.0)"
+  ],
+  [
+   "ui",
+   "contact_unlocked"
+  ],
+  [
+   "notice_requeued",
+   "['contact_unlocked']"
+  ],
+  [
+   "feedback",
+   "adequado"
+  ]
+ ]
+}

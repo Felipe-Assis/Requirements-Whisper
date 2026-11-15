@@ -1,0 +1,42 @@
+from pathlib import Path
+
+p = Path('game/logic/audio_local.rpy')
+s = p.read_bytes().decode('utf-8').replace('\r\n', '\n')
+
+
+def troca(a, b):
+    global s
+    assert s.count(a) == 1, a[:60]
+    s = s.replace(a, b, 1)
+
+
+troca('''    def rw_audio_ui(name, priority=1):''', '''    def _rw_audio_notice_limpar():
+        """Esquece a apresentação de rw_notice: registro, som cortado, rajada e
+        repetição. Para quando o que ela guardava foi desfeito (load, rollback).
+        """
+        global _rw_audio_ui_time, _rw_audio_ui_priority
+        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
+        _rw_audio_ui_time, _rw_audio_ui_priority = -10.0, 0
+        _rw_audio_feedback_state.update(key=None, time=-10.0)
+
+    def _rw_audio_notice_ao_interagir():
+        # Interação começando em rollback: os avisos do registro foram desfeitos.
+        # O SDK só os tira do canal com fade, e enquanto isso ainda os informa;
+        # o decisor fica mudo durante o rollback (rw_audio_allowed).
+        if renpy.in_rollback():
+            _rw_audio_notice_limpar()
+
+    def rw_audio_ui(name, priority=1):''')
+
+troca('''        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
+        store.rw_audio_screens = None''', '''        _rw_audio_notice_limpar()
+        store.rw_audio_screens = None''')
+
+troca('''    renpy.music.register_channel("rw_notice", mixer="sfx", loop=False)
+''', '''    renpy.music.register_channel("rw_notice", mixer="sfx", loop=False)
+    config.interact_callbacks.append(_rw_audio_notice_ao_interagir)
+''')
+
+p.write_bytes(s.replace('\n', '\r\n').encode('utf-8'))

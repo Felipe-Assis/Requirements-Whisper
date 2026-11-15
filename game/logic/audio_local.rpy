@@ -123,6 +123,23 @@ init 20 python:
         rw_audio_log(kind, name)
         return True
 
+    def _rw_audio_notice_limpar():
+        """Esquece a apresentação de rw_notice: registro, som cortado, rajada e
+        repetição. Para quando o que ela guardava foi desfeito (load, rollback).
+        """
+        global _rw_audio_ui_time, _rw_audio_ui_priority
+        _rw_audio_notice_fila.clear()
+        _rw_audio_notice_cortado[0] = None
+        _rw_audio_ui_time, _rw_audio_ui_priority = -10.0, 0
+        _rw_audio_feedback_state.update(key=None, time=-10.0)
+
+    def _rw_audio_notice_ao_interagir():
+        # Interação começando em rollback: os avisos do registro foram desfeitos.
+        # O SDK só os tira do canal com fade, e enquanto isso ainda os informa;
+        # o decisor fica mudo durante o rollback (rw_audio_allowed).
+        if renpy.in_rollback():
+            _rw_audio_notice_limpar()
+
     def rw_audio_ui(name, priority=1):
         if not rw_audio_allowed():
             return False
@@ -552,8 +569,7 @@ init 20 python:
     def rw_audio_after_load():
         global _rw_audio_mix
         _rw_audio_mix = None
-        _rw_audio_notice_fila.clear()
-        _rw_audio_notice_cortado[0] = None
+        _rw_audio_notice_limpar()
         store.rw_audio_screens = None
         store.rw_audio_context = None
         store.rw_audio_legacy_seen = None
@@ -618,6 +634,7 @@ init 20 python:
         renpy.music.register_channel(_rw_ch, mixer="sfx", loop=True)
     renpy.music.register_channel("rw_ui", mixer="sfx", loop=False)
     renpy.music.register_channel("rw_notice", mixer="sfx", loop=False)
+    config.interact_callbacks.append(_rw_audio_notice_ao_interagir)
     config.play_channel = "rw_ui"
     style.button.activate_sound = RW_AUDIO_ASSETS["ui"]["ui_confirm"]
     style.button.hover_sound = RW_AUDIO_ASSETS["ui"]["ui_focus"]
