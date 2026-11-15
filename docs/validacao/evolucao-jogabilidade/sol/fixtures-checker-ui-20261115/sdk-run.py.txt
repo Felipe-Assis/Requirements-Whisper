@@ -1,0 +1,24 @@
+from pathlib import Path
+import subprocess,sys,json,os,time
+r=Path(__file__).resolve().parent
+sdk=Path("C:/Program Files (x86)/renpy-8.5.3-sdk")
+mode=sys.argv[1]
+selector=sys.argv[2] if mode == "test" else ""
+phase=(sys.argv[3] if len(sys.argv)>3 else "baseline") if mode == "test" else (sys.argv[2] if len(sys.argv)>2 else "baseline")
+name=phase+"-"+(selector or mode).replace("::","-")
+cmd=[str(sdk/"lib/py3-windows-x86_64/python.exe"),str(sdk/"renpy.py"),str(r/"sdk"),mode]
+if selector:cmd.append(selector)
+cmd += ["--savedir",str(r/("saves-"+name))]
+if mode=="test":cmd += ["--hide-execution","all","--overwrite-screenshots"]
+env=os.environ.copy();env.update(RW_INSPECAO_DIR=str(r/"captures"),RW_INSPECAO_FASE=phase,TEMP=str(r/"tmp"),TMP=str(r/"tmp"))
+(r/"tmp").mkdir(exist_ok=True)
+started=time.monotonic()
+try:
+ with (r/(name+".txt")).open("w",encoding="utf-8") as log:
+  log.write("base="+json.loads((r/"baseline.json").read_text())["base"]+"\ncommand="+repr(cmd)+"\n");log.flush()
+  result=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=240)
+finally:
+ (r/(name+"-finally.json")).write_text(json.dumps({"seconds":time.monotonic()-started,"exit":result.returncode if "result" in locals() else None,"cleanup":"owned new snapshot retained until evidence archived; old blocked snapshot read only"})+"\n")
+print(name,"exit",result.returncode)
+print("\n".join(line for line in (r/(name+".txt")).read_text(encoding="utf-8").splitlines() if "[rpytest]" in line or "error" in line.lower()))
+raise SystemExit(result.returncode)

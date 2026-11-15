@@ -1,0 +1,28 @@
+base=4b0c46e82740558ace68ec9afc8a615bf4f2cf0d
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\sdk', 'test', 'revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\saves-red-revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa', '--hide-execution', 'all', '--overwrite-screenshots']
+
+Full traceback:
+  File "renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+    ~~~~~~~~~~~~~~~^^
+  File "renpy/main.py", line 596, in main
+    run(restart)
+    ~~~^^^^^^^^^
+  File "renpy/main.py", line 92, in run
+    if not renpy.arguments.post_init():
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/arguments.py", line 355, in post_init
+    return commands[command]()
+           ~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 1014, in test_command
+    initialize(args.testcase)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "renpy/test/testexecution.py", line 108, in initialize
+    test_node = get_testcase_by_id(specified_test)
+                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/test/testexecution.py", line 318, in get_testcase_by_id
+    raise KeyError(f"TestCase {id} not found.")
+KeyError: 'TestCase revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa not found.'
+
+After initialization, but before game start.
+KeyError: 'TestCase revisao_aprendizagem.destaque_real_no_legado_com_foco_em_outra_alternativa not found.'

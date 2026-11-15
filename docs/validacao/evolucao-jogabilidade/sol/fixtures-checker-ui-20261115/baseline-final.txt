@@ -1,0 +1,2 @@
+base=4b0c46e82740558ace68ec9afc8a615bf4f2cf0d
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\sdk', 'lint', 'final', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\saves-baseline-final']

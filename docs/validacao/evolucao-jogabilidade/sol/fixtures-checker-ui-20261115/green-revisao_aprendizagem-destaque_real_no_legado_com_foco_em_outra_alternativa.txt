@@ -1,0 +1,80 @@
+base=4b0c46e82740558ace68ec9afc8a615bf4f2cf0d
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\sdk', 'test', 'revisao_aprendizagem::destaque_real_no_legado_com_foco_em_outra_alternativa', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-e8-fixtures-20261115a\\saves-green-revisao_aprendizagem-destaque_real_no_legado_com_foco_em_outra_alternativa', '--hide-execution', 'all', '--overwrite-screenshots']
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.revisao_aprendizagem::destaque_real_no_legado_com_foco_em_outra_alternativa
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1312, in execute
+    raise RenpyTestTimeoutError(msg)
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 35 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 35 seconds.
+File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\story\rota_corporativo\co_02_ciclo_legado.rpy", line 23, in script
+  call screen av_documento_tela(anotacoes_documento("co_doc_ciclo_legado"))
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 55, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 200, in testsuite revisao_aprendizagem
+    testcase destaque_real_no_legado_com_foco_em_outra_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 207, in testcase destaque_real_no_legado_com_foco_em_outra_alternativa(maior=False)
+    pause until "Compasso · Ciclo do sistema legado"
+
+====================
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1312, in execute
+    raise RenpyTestTimeoutError(msg)
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 35 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 35 seconds.
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\script.rpy", line 7, in script call
+    call scene_1_quarto from _scene_1_quarto
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\story\rota_corporativo\co_02_ciclo_legado.rpy", line 23, in script
+    call screen av_documento_tela(anotacoes_documento("co_doc_ciclo_legado"))
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 55, in testsuite global
+    testsuite revisao_aprendizagem:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 200, in testsuite revisao_aprendizagem
+    testcase destaque_real_no_legado_com_foco_em_outra_alternativa:
+  File "X:\dev-tmp\requirements-whisper\sol-e8-fixtures-20261115a\sdk\game\tests\revisao_aprendizagem.rpy", line 207, in testcase destaque_real_no_legado_com_foco_em_outra_alternativa(maior=True)
+    pause until "Compasso · Ciclo do sistema legado"
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   151 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   149 skipped |     0 not run
+[rpytest] Test cases :  3025 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |  3023 skipped |     0 not run
+[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 72.204 s [01:12]
+[rpytest] Status: FAILED

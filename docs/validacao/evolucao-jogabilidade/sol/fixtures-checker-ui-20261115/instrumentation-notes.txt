@@ -1,0 +1,5 @@
+Initial SDK selector used dot and exited with TestCase-not-found; corrected to :: before reproduction.
+Initial Windows filename contained :: and runner could not open its log; sanitized only the log filename.
+SDK embedded Python -m unittest exited No module named unittest; actual targeted unittest runs use installed Python 3.10.5.
+First fixture patch expected the full document title; actual screen separates product signature and short title, so that attempt timed out on the title. Corrected to rendered short title and verified first/last body lines.
+An empty PowerShell argument was dropped in an extra lint invocation; its selector became the report filename final in worker cwd. The 618-byte lint report was inspected then moved to this exclusive run directory as lint-extra-argument-report.txt, and lint was rerun with corrected runner argument handling. No residual final file remains in repository.

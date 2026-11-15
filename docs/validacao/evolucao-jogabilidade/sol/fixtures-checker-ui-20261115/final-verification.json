@@ -1,0 +1,20 @@
+{
+  "base_merge": "4b0c46e82740558ace68ec9afc8a615bf4f2cf0d",
+  "main_merged": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
+  "fixture_commit": "367d4a6fb25a52b81b014c559c778c17edd30504",
+  "checker_commit": "a4c4a7b8bc7da8d90fa5a95bb1ed8d351fd5ecb0",
+  "sources_checked": 394,
+  "source_changes_in_sdk": [
+    {
+      "path": "game/tests/revisao_aprendizagem.rpy",
+      "before": "2f6ebec7a1b832f3dca1a9487da57c7627ed76b49d36b8b20c6e70335aa1e74a",
+      "after": "6136fcbd11fcb347d26e0b3329eae73879ea361910968c44379f3ad91b5b2ea9"
+    }
+  ],
+  "changed_assets_copied": [],
+  "old_asset_snapshot_read_only": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\main-python",
+  "source_digest_final": "b7cfd13aea061cfe2df62c0fe44a3ddb402f8dff78a68ae9faf60ec48bd5d6b9",
+  "unittest_interpreter": "Python 3.10.5; SDK embedded interpreter has no unittest module",
+  "sdk_interpreter": "RenPy 8.5.3.26051504 Python 3.12.7",
+  "cleanup": "try/finally in SDK runner; archive small evidence then verify exact new run directory before one removal attempt; do not touch old blocked directory"
+}
