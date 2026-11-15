@@ -36,3 +36,11 @@ Limites: o foco por teclado não é observável no runner (`get_focused()` fica 
 ### Compatibilidade de save (script anterior)
 
 `game/tests/compatibilidade_vaga_legada.rpy` (opt-in): um slot salvo pelo script de `983d1df` dentro do menu antigo da vaga, num savedir de teste, é carregado pelo script atual. Resultado observado: o Ren'Py reposiciona na fala que apresenta as três oportunidades (último ponto de retorno antes do menu); nome, gênero, itens e hora são preservados; o avanço de 4 minutos é cobrado uma vez; a pessoa escolhe pelo portal. O menu antigo não reaparece nesse caminho (continua em `scene_1_quarto_vaga_legado`).
+
+### Correções da revisão (`a244687`, `e3f013b`)
+
+| Arquivo | Mostra |
+|---|---|
+| `mochila_dica_com_aviso`, `mochila_dica_com_aviso_maior` | Resumo da mochila legível abaixo do chip, com o aviso empurrado para baixo (sem sobreposição). |
+| `notebook_escritorio`, `notebook_escritorio_maior`, `notebook_cozinha` | `notebook_na_mesa` com âncora própria por fundo: mesa do escritório (acima da janela de fala em texto maior) e balcão da cozinha. Ajuste por captura; sem aprovação humana. |
+| `sonia_oferta_presente`, `sonia_oferta_presente_maior` | Menu da troca de contato com Sônia atrás do balcão, depois do retorno narrado ao balcão. |

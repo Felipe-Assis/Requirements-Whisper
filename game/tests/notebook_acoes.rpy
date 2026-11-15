@@ -181,7 +181,9 @@ testsuite notebook_leitura:
         assert not screen "tutorial_passo"
         run Show("notebook_registros")
         pause until screen "notebook_registros"
+        pause 0.3
         click id "notebook_aba_documentos"
+        pause 0.3
         click id "notebook_documento_st_doc_beta"
         pause 0.2
         assert eval renpy.get_widget("notebook_registros", "notebook_lista_lateral") is not None

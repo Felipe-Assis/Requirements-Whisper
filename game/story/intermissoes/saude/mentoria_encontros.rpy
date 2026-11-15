@@ -128,8 +128,15 @@ label im_saude_mentoria_3:
     doutora_2 "Então pode contar. Se for para a Sônia ter a agenda dela, eu mesma levo o café na reunião."
     hide doutora_2
     with dissolve
-    hide saude_npc_recepcao
+    # A troca só é oferecida com a Sônia presente: o jogador volta ao balcão antes de sair.
+    $ cenario_exibir("saude_recepcao")
+    "{i}Antes de sair, você passa de novo pelo balcão. Sônia levanta os olhos da agenda.{/i}"
+    show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()
+    with dissolve
     call convivencia_trocar_contato("saude_npc_recepcao")
+    hide saude_npc_recepcao
+    with dissolve
+    $ im_mostrar_local({"poi": im_local})
     return
 
 
