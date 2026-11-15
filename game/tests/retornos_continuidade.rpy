@@ -215,7 +215,7 @@ testsuite retornos_continuidade:
 
     testcase salvar_no_retorno_legado_nao_recobra:
         parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
-        run Call("rw_retorno_legado_preparado", caso[0], caso[1])
+        run Jump("rw_export_" + caso[0] + str(caso[1]))
         if eval caso == ("saude", 1):
             advance until "As luzes da cidade ainda estão na memória"
         elif eval caso == ("saude", 2):

@@ -1,4 +1,18 @@
-# Entradas reais do transporte, com estado de visita controlado; n?o altera agenda.
+# Entradas reais do transporte, com estado de visita controlado; não altera agenda.
+init python:
+    def rw_ft_textos_tela(nome):
+        raiz = renpy.get_screen(nome)
+        fila, vistos, textos = ([raiz] if raiz else []), set(), []
+        while fila:
+            item = fila.pop()
+            if item is None or id(item) in vistos:
+                continue
+            vistos.add(id(item))
+            if isinstance(item, Text):
+                textos.append(item.get_all_text())
+            fila.extend(item.visit())
+        return textos
+
 label rw_fachadas_deslocar:
     call im_deslocar({"poi": rw_ft_poi})
     $ im_mostrar_local({"poi": rw_ft_poi})
@@ -97,6 +111,7 @@ testsuite fachadas_transporte:
         parameter meio = ["onibus", "metro", "calcada", "campus", "elevador", "escada"]
         parameter hora = [9, 16, 19]
         parameter par = [("casarao", "orla"), ("torre_vertice", "torre_vertice")]
+        assert eval renpy.loadable(MAPA_CIDADE["base"])
         $ rw_ft_img = cenario_transicao(meio, hora * 60, hora * 60 + 10, par[0], par[1])
         assert eval rw_ft_img is None or renpy.loadable(rw_ft_img)
         assert eval im_transicao_fundo({"imagem": rw_ft_img}) is not None
@@ -119,6 +134,18 @@ testsuite fachadas_transporte:
         $ rw_var_escolha = im_preparar_variante(rw_var_a, lambda caminho: caminho == "images/bg/transicao_metro.png")
         assert eval rw_var_escolha == "images/bg/transicao_metro.png"
         assert eval im_ultima_variante["metro"] == rw_var_escolha
+
+    testcase artes_reais_alternam:
+        parameter caso = [("onibus", 540, "onibus_dia_azul"), ("onibus", 1200, "onibus_noite_vermelho"), ("metro", 540, "metro_dia_plataforma"), ("metro", 1200, "metro_noite_vagao")]
+        $ im_ultima_variante = {}
+        $ set_time(*_im_hm(caso[1]))
+        $ rw_var_t = {"meio": caso[0], "minutos": 10, "de": "casarao", "para": "republica"}
+        $ rw_var_a = _im_desl_info(rw_var_t, "Casarão", "República", None, True)
+        $ rw_var_b = _im_desl_info(rw_var_t, "Casarão", "República", None, True)
+        $ rw_var_nova = im_preparar_variante(rw_var_a)
+        $ rw_var_original = im_preparar_variante(rw_var_b)
+        assert eval rw_var_nova.endswith(caso[2] + ".png") and renpy.loadable(rw_var_nova)
+        assert eval rw_var_original != rw_var_nova and renpy.loadable(rw_var_original)
 
     testcase variante_save_e_rollback:
         run Jump("rw_variantes_save")
@@ -258,7 +285,11 @@ testsuite transicoes_r24_inspecao:
         $ renpy.set_physical_size((1920, 1080))
         $ chosen_job = "startup"
         $ im_iniciar(5)
-        $ im_local = "campus_sala"
+        $ im_local = "mesa"
+        $ show_clock = True
+        run Show("top_right_clock")
+        pause 0.2
+        assert eval hud_local_dados()["nome"] in rw_ft_textos_tela("top_right_clock")
 
     testcase fallback_e_cartao:
         parameter cartao = [False, True]
@@ -270,6 +301,24 @@ testsuite transicoes_r24_inspecao:
         run Call("rw_fachadas_transicao_sem_arte")
         pause until screen "im_transicao"
         pause 0.4
+        assert eval hud_local_dados()["nome"] not in rw_ft_textos_tela("top_right_clock")
         screenshot rw_insp.cap("r24_cartao" if cartao else "r24_fallback")
+        keysym "K_RETURN"
+        pause until "Transição sem arte específica concluída."
+
+    testcase artes_reais_com_hud:
+        parameter caso = [("onibus", 540, "onibus_dia_azul"), ("onibus", 1200, "onibus_noite_vermelho"), ("metro", 540, "metro_dia_plataforma"), ("metro", 1200, "metro_noite_vagao")]
+        $ im_ultima_variante = {}
+        $ set_time(*_im_hm(caso[1]))
+        $ rw_ft_info = _im_desl_info({"meio": caso[0], "minutos": 20, "de": "casarao", "para": "republica"}, "Casarão", "República", None, True)
+        $ im_preparar_variante(rw_ft_info)
+        assert eval rw_ft_info["imagem"].endswith(caso[2] + ".png") and renpy.loadable(rw_ft_info["imagem"])
+        $ rw_ft_info["duracao"] = 30.0
+        $ rw_ft_cartao = False
+        run Call("rw_fachadas_transicao_sem_arte")
+        pause until screen "im_transicao"
+        pause 0.4
+        assert eval hud_local_dados()["nome"] not in rw_ft_textos_tela("top_right_clock")
+        screenshot rw_insp.cap("r24_" + caso[2])
         keysym "K_RETURN"
         pause until "Transição sem arte específica concluída."
