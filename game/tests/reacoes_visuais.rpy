@@ -119,7 +119,10 @@ init python:
         caixas = []
         tamanho = VN_EMOTES_CONF["tamanho"]
         for item in vn_emote_ativos():
-            x, y = vn_emote_ancora(item["tag"])
+            ponto = vn_emote_ancora(item["tag"])
+            if ponto is None:
+                continue
+            x, y = ponto
             caixas.append((item["tag"], x - tamanho / 2, y - tamanho, x + tamanho / 2, y))
         return caixas
 
@@ -287,6 +290,43 @@ testsuite emotes_personagens:
         pause until "Emote na fala."
         assert eval len(vn_emote_ativos()) == 1
         assert eval not _vn_emote_movimento()
+        # O item desenhado recebeu o transform estático, não a entrada animada.
+        assert eval [i.get("animado") for i in vn_emote_ativos()] == [False]
+
+    testcase camera_real_leva_sinal_e_personagem_juntos:
+        $ persistent.vida_movimento = True
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ rw_emote_sem_camera = vn_emote_ancora(rw_emote_alvos[0])
+        $ cam_foco(0.3)
+        pause 1.2
+        # Tela na camada master: a mesma câmera transforma sprite e sinal.
+        assert eval renpy.get_screen("vn_emotes", layer="master") is not None
+        assert eval renpy.get_screen("vn_emotes", layer="screens") is None
+        # Mesmo espaço de coordenadas da câmera; só a respiração do sprite varia.
+        $ rw_emote_com_camera = vn_emote_ancora(rw_emote_alvos[0])
+        assert eval abs(rw_emote_com_camera[0] - rw_emote_sem_camera[0]) <= 6 and abs(rw_emote_com_camera[1] - rw_emote_sem_camera[1]) <= 6
+        assert eval len(vn_emote_ativos()) == 1
+        $ cam_reset(0)
+
+    testcase avisos_da_hud_nao_cobrem_o_sinal:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        $ add_contact("developer_ai")
+        $ add_contact("developer_security")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        assert eval len(_vn_emote_obstaculos()) >= 1
+        $ rw_emote_hud = _vn_emote_obstaculos()[-1]
+        $ rw_emote_ponto = vn_emote_ancora(rw_emote_alvos[0])
+        # Ou fica fora da coluna de avisos, ou espera oculto (nunca sob a HUD).
+        assert eval rw_emote_ponto is None or rw_emote_ponto[0] - 56 >= rw_emote_hud[2] or rw_emote_ponto[1] <= rw_emote_hud[1] or rw_emote_ponto[1] - 112 >= rw_emote_hud[3]
+        # Sem avisos, volta a aparecer junto da cabeça.
+        $ hud_avisos_limpar()
+        pause .2
+        assert eval vn_emote_ancora(rw_emote_alvos[0]) is not None
 
     testcase registro_editorial_por_fala:
         $ rw_emote_alvos = rw_emote_preparar("saude")
@@ -343,6 +383,26 @@ testsuite inspecao_emotes:
         python hide:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps = renpy._rw_em_insp
             del renpy._rw_em_insp
+
+    testcase camera_cam_foco:
+        $ persistent.vida_movimento = True
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ cam_foco(0.3, t=0.05)
+        pause 0.3
+        screenshot rw_insp.cap("emote_camera")
+        $ cam_reset(0)
+
+    testcase aviso_da_hud_a_esquerda:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ config.show("developer_requirements thinking", at_list=[left_zoom])
+        $ add_contact("developer_ai")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        pause 0.3
+        screenshot rw_insp.cap("emote_hud_oculto")
 
     testcase reacao_documento:
         parameter rota = ["saude", "startup", "corporativo"]

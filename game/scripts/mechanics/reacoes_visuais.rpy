@@ -147,6 +147,21 @@ init 1 python:
         centro = x + cx * largura
         return (centro - meia, y + topo * altura, centro + meia, y + topo * altura + 2 * meia)
 
+    def _vn_emote_obstaculos():
+        """Caixas da interface que o emote não pode cobrir."""
+        caixas = [tuple(o["box"]) for o in VN_EMOTES_CONF.get("obstaculos", ()) if renpy.get_screen(o["screen"])]
+        # Coluna de avisos da HUD (cartões à esquerda, abaixo da faixa superior).
+        if renpy.get_screen("hud_avisos") and not renpy.get_screen("im_mapa"):
+            try:
+                quantos = len(hud_visiveis())
+                topo = hud_avisos_topo()
+            except Exception:
+                quantos = 0
+            if quantos:
+                coluna = VN_EMOTES_CONF.get("hud_avisos", {"largura": 576, "altura_cartao": 108})
+                caixas.append((0, topo, coluna["largura"], topo + quantos * coluna["altura_cartao"]))
+        return caixas
+
     def vn_emote_ancora(tag):
         """Ponto (x, y) da base do emote para a cabeça visível de `tag`.
 
@@ -164,11 +179,18 @@ init 1 python:
         meia = (x1 - x0) / 2
         tamanho = VN_EMOTES_CONF["tamanho"]
         margem = VN_EMOTES_CONF["margem_lateral"]
-        vizinhas = [c for outro in renpy.get_showing_tags("master") if outro != tag
-                    for c in [vn_emote_cabeca(outro)] if c and outro in VN_EMOTES_CABECAS]
-        vizinhas += [tuple(o["box"]) for o in VN_EMOTES_CONF.get("obstaculos", ()) if renpy.get_screen(o["screen"])]
+        # Só sprites de pessoas com cabeça medida; a própria tela dos emotes
+        # também vive em master e não pode ser medida aqui (recursão).
+        vizinhas = [c for outro in renpy.get_showing_tags("master")
+                    if outro != tag and outro != "vn_emotes" and outro in VN_EMOTES_CABECAS
+                    for c in [vn_emote_cabeca(outro)] if c]
+        interface = _vn_emote_obstaculos()
         acima = topo - 6 - tamanho >= VN_EMOTES_CONF["margem_topo"]
         preferido = 1 if cabeca_x < config.screen_width / 2 else -1
+
+        def sobreposicao(caixa_emote, caixas):
+            return sum(max(0, min(caixa_emote[2], v[2]) - max(caixa_emote[0], v[0])) *
+                       max(0, min(caixa_emote[3], v[3]) - max(caixa_emote[1], v[1])) for v in caixas)
 
         def colocar(lado):
             if acima:
@@ -178,16 +200,22 @@ init 1 python:
                 base = max(VN_EMOTES_CONF["margem_topo"] + tamanho, topo + tamanho * .55)
             px = min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2)
             caixa_emote = (px - tamanho / 2, base - tamanho, px + tamanho / 2, base)
-            sobra = sum(max(0, min(caixa_emote[2], v[2]) - max(caixa_emote[0], v[0])) *
-                        max(0, min(caixa_emote[3], v[3]) - max(caixa_emote[1], v[1])) for v in vizinhas)
-            return sobra, int(px), int(base)
+            return sobreposicao(caixa_emote, interface), sobreposicao(caixa_emote, vizinhas), int(px), int(base)
 
-        opcoes = [colocar(preferido), colocar(-preferido)]
-        # Empate fica com o lado preferido (o primeiro).
-        melhor = min(opcoes, key=lambda o: o[0])
-        return melhor[1], melhor[2]
+        # Preferência: lado sem interface, depois sem cabeça vizinha; empate
+        # fica com o lado do centro (o primeiro).
+        melhor = min([colocar(preferido), colocar(-preferido)], key=lambda o: (o[0] > 0, o[1]))
+        if melhor[0] > 0:
+            # Os dois lados ficariam sob avisos da HUD: o sinal espera oculto
+            # (é complementar à fala) em vez de aparecer pela metade.
+            return None
+        return melhor[2], melhor[3]
 
     def _vn_emote_posicionar(trans, st, at, tag=None):
+        # Depois da saída o sinal já está invisível: para de pedir redesenho.
+        if st > VN_EMOTES_CONF["duracao"] + .9:
+            trans.alpha = 0.0
+            return None
         ponto = vn_emote_ancora(tag)
         if ponto is None:
             trans.alpha = 0.0
@@ -209,7 +237,8 @@ init 1 python:
         # Mesmo displayable enquanto o item vive: a entrada não recomeça a
         # cada redesenho da tela.
         if "desenho" not in item:
-            item["desenho"] = Transform(vn_emote_desenho(item["tipo"]),
+            item["animado"] = _vn_emote_movimento()
+            item["desenho"] = Transform(vn_emote_desenho(item["tipo"], item["animado"]),
                                         function=_vn_functools.partial(_vn_emote_posicionar, tag=item["tag"]))
         return item["desenho"]
 
@@ -274,6 +303,9 @@ init 1 python:
     config.after_load_callbacks.append(_vn_emote_apos_carregar)
 
 screen vn_emotes():
+    # Na camada dos sprites: a câmera (cam_foco, camera=True) e as coordenadas
+    # de get_image_bounds valem igualmente para o personagem e o sinal.
+    layer "master"
     zorder 4
     for item in vn_emote_ativos():
         add vn_emote_item(item)
