@@ -1,0 +1,46 @@
+[
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\capturas\\final\\resumo_sem_aviso.png",
+    "source_sha256": "5d89375bcbbfdff5d65318a37c028f3d8fdea3d13a7b5a1245ac404ed83061b4",
+    "archive": "resumo_sem_aviso.jpg",
+    "archive_sha256": "ad94611f360363ed538a3c1e307b99f87387362780347300c0cdb1194de6592f",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\capturas\\final\\resumo_sem_aviso_maior.png",
+    "source_sha256": "cb6e4effeeeb53719ff9c8e9ca54eef5a10381b7c79457a458dfd4fd31198e06",
+    "archive": "resumo_sem_aviso_maior.jpg",
+    "archive_sha256": "ea3da8b4304735e52858e86f56bb2384c2ede15f6703b42bf0fae40d198fb06c",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\capturas\\final\\resumo_aviso_retomado.png",
+    "source_sha256": "c240461b3454c13e07cdc5497a2ac8cfd3e94e6702e8e8f2913642d24bdb4d70",
+    "archive": "resumo_aviso_retomado.jpg",
+    "archive_sha256": "3511d25c929751b9adbcae55137cd4191dca221f4da0e33d98d9b6b9073336aa",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG 90, no crop or resize"
+  },
+  {
+    "source": "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\capturas\\final\\resumo_aviso_retomado_maior.png",
+    "source_sha256": "49ae45a9c759e4e4a9c407334c7c8f17dbf209f88c7e7c6db5e07995e2f88ec9",
+    "archive": "resumo_aviso_retomado_maior.jpg",
+    "archive_sha256": "b1eac310fb333d68cea538cc2bf605a88700bfbc72c5c967fce82ee48af2ac43",
+    "dimensions": [
+      2880,
+      1620
+    ],
+    "conversion": "JPEG 90, no crop or resize"
+  }
+]

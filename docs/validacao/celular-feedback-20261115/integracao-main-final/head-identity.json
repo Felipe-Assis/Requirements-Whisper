@@ -1,0 +1,8 @@
+{
+  "tested_head": "6437eb17839b5166eac48bbc207ada6079908199",
+  "main_head_after_run": "62795292d0f2b29a118fea6560460c24a6ca2ff0",
+  "tested_game_tree": "1bc9307e8cbfa8ec8722d28934f3223665e8a583",
+  "main_game_tree_after_run": "1bc9307e8cbfa8ec8722d28934f3223665e8a583",
+  "game_diff_after_run": [],
+  "same_game_tree": true
+}

@@ -1,0 +1,53 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.celular_feedback
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + celular_feedback
+[rpytest] [exc]     - dois_ganhos_preservam_totais_distintos
+[rpytest] [exc]     - dois_ganhos_preservam_totais_distintos (1.608 s)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=False)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=False) (6.401 s)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=True)
+[rpytest] [exc]     - resumo_pausa_avisos_sem_consumir_fila(maior=True) (6.308 s)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique(maior=False)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique(maior=False) (4.065 s)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique(maior=True)
+[rpytest] [exc]     - resposta_local_nao_chega_no_clique(maior=True) (4.083 s)
+[rpytest] [exc]     - entrada_remota_antes_do_retrato(efeitos=False)
+[rpytest] [exc]     - entrada_remota_antes_do_retrato(efeitos=False) (1.629 s)
+[rpytest] [exc]     - entrada_remota_antes_do_retrato(efeitos=True)
+[rpytest] [exc]     - entrada_remota_antes_do_retrato(efeitos=True) (1.740 s)
+[rpytest] [exc]     - pendente_salva_fecha_reabre_sem_duplicar
+[rpytest] [exc]     - pendente_salva_fecha_reabre_sem_duplicar (2.219 s)
+[rpytest] [exc]     - rollback_nao_deixa_aviso_da_linha_abandonada
+[rpytest] [exc]     - rollback_nao_deixa_aviso_da_linha_abandonada (1.706 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (47.729 s)
+[rpytest]   PASSED  celular_feedback     - (45.929 s)
+[rpytest]     PASSED  dois_ganhos_preservam_totais_distintos - (1.608 s)
+[rpytest]     PASSED  resumo_pausa_avisos_sem_consumir_fila(maior=False) - (6.401 s)
+[rpytest]     PASSED  resumo_pausa_avisos_sem_consumir_fila(maior=True) - (6.308 s)
+[rpytest]     PASSED  resposta_local_nao_chega_no_clique(maior=False) - (4.065 s)
+[rpytest]     PASSED  resposta_local_nao_chega_no_clique(maior=True) - (4.083 s)
+[rpytest]     PASSED  entrada_remota_antes_do_retrato(efeitos=False) - (1.629 s)
+[rpytest]     PASSED  entrada_remota_antes_do_retrato(efeitos=True) - (1.740 s)
+[rpytest]     PASSED  pendente_salva_fecha_reabre_sem_duplicar - (2.219 s)
+[rpytest]     PASSED  rollback_nao_deixa_aviso_da_linha_abandonada - (1.706 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   168 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   166 skipped |     0 not run
+[rpytest] Test cases :  3217 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |  3208 skipped |     0 not run
+[rpytest] Test hooks :    19 |    19 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    49 |    49 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 47.731 s
+[rpytest] Status: PASSED
