@@ -11,7 +11,7 @@ label co_03_casa_sem1:
 
         play music music_streets_focused fadein 1.5
         scene bg transito_noite
-        with fade
+        with (fade if im_animacoes_ligadas() else None)
 
         play sound "audio/effects/bus.ogg"
         "{i}Sexta-feira. O ônibus anda devagar pela avenida, e você repassa a semana.{/i}"
@@ -42,7 +42,7 @@ label co_03_casa_sem1:
     $ advance_minutes(30)
 
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}No quarto, você abre o notebook e revisa as anotações da semana.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa

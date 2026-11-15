@@ -9,7 +9,7 @@ label scene_4_retorno_casa:
         # Transição: ônibus/cidade à noite
         play music music_streets_focused fadein 1.8
         scene bg transito_noite
-        with dissolve
+        with (dissolve if im_animacoes_ligadas() else None)
 
         if not im_retorno_apresentado(1):
             $ advance_minutes(50)
@@ -25,7 +25,7 @@ label scene_4_retorno_casa:
     # Chegando em casa
     play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}" id scene_4_retorno_casa_4c537678
     show item notebook_aberto as notebook at notebook_na_mesa

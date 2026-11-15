@@ -484,8 +484,7 @@ init python:
         return r
 
     def im_transicoes_ligadas():
-        # Mesma preferência "Transições" do menu. Desligada: sem caminhada do
-        # marcador e sem imagem; só um cartão de texto curto.
+        # Mesma preferência "Transições" do menu. Desligada: cartão estático.
         return _preferences.transitions != 0
 
     def _im_duracao_transicao(minutos):

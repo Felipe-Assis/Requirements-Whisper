@@ -154,6 +154,14 @@
                ],
     "complementos_playtest": [
         {
+            "requisito": "R30",
+            "arquivo": "complemento-objetos-sobre-portal.png",
+            "original": "orca-paste-1794717223188-b4ccd37f-aafc-4d23-87c0-fac9f76cc27d.png",
+            "bytes": 936204,
+            "sha256": "efd60a3675e91cd40bef95673d685bb10f80540d05f68fa8a311076254933d99",
+            "finalidade": "Botão de objetos do cenário sobrepondo o portal de vagas"
+        },
+        {
             "requisito": "R27",
             "arquivo": "complemento-orientacao-destaque.png",
             "original": "orca-paste-1794707543562-e584b311-9bde-49b0-bf30-2292e9122846.png",
