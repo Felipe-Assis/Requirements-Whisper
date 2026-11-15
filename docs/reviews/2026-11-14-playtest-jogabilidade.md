@@ -160,6 +160,8 @@ A proposta usa dessas referências a clareza e a variedade das reações. Formas
 
 ### Complementos durante a implementação
 
+- **R28 — distinguir Joseph, Otávio e Edson:** o autor percebe semelhança de calvície, barba e tonalidade. Joseph está aprovado e deve permanecer como está. Diferenciar Otávio com maior atenção, por ter mais falas: cabelo curto/quase raspado e desenho próprio; para Edson, o autor sugeriu crespo/afro bem curto e delegou a decisão. Direção proposta pela coordenação: Otávio com topo curtíssimo grisalho e laterais baixas, barba mais estreita mantendo óculos e postura; Edson com crespo baixo e barba mais discreta, preservando porte/EPI. Manter identidades e tons de pele; distinção deve funcionar também pela silhueta e nos retratos pequenos. Atualizar poses/retratos/retornos coerentemente e auditar aparições em CG, sem alterar Joseph ou apenas trocar cores.
+
 - **R27 — orientação com alternativa destacada:** o autor aprovou a orientação e pediu que, ao revelá-la, a alternativa recomendada também fique destacada, por exemplo com texto no accent vigente (amarelo em Trabalho) e/ou negrito. O destaque deve continuar visível quando o hover/foco muda, sem depender só de cor. Não selecionar nem avançar automaticamente; o jogador confirma com clique. Quando houver mais de uma solução defensável declarada, preservar essa pluralidade. Conferir contraste, teclado, texto maior e limpeza do destaque no menu seguinte.
 
 ![Complemento do autor: alternativa recomendada em um menu da Compasso, com destaque azul atual e categoria Trabalho amarela](2026-11-14-playtest-jogabilidade/complemento-orientacao-destaque.png)
