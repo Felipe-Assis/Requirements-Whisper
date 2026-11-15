@@ -1,11 +1,11 @@
-python : ..............................................................
-At line:2 char:320
-+ ... TEXITCODE"; python -m unittest tools.test_ajuda_desafios tools.test_a ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (.................................:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-----------------------------------------------------------------------
-Ran 62 tests in 0.665s
-
-OK
+python : ..............................................................
+At line:2 char:320
++ ... TEXITCODE"; python -m unittest tools.test_ajuda_desafios tools.test_a ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+----------------------------------------------------------------------
+Ran 62 tests in 0.665s
+
+OK
