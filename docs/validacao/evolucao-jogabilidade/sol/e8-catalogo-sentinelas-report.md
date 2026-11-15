@@ -74,3 +74,55 @@ O passo 5 não foi executado: índices e provas antigas continuam como estavam. 
 Cada caso registrou `TemporaryDirectory.cleanup` antes de escrever a fixture. As fixtures foram removidas pelo cleanup normal do unittest, inclusive nas execuções RED; o diretório exclusivo de fixtures não existe ao final. Não houve hardlink, cópia de assets reais ou ambiente grande.
 
 Os logs e JSONs pequenos da execução, 125.912 bytes no inventário de retenção, ficam para a coordenação revisar no fechamento E8, junto às cópias solicitadas no diretório compartilhado. Não toquei pastas bloqueadas anteriores nem tentei contornar limpeza. Branch, checkpoint e worktree permanecem para integração/limpeza pela coordenação.
+
+## Fix 1 — achados I1/I2 da revisão de `0e12821`
+
+Base desta correção: `0e12821`; código em `8b128d8` e complemento de whitespace em `9455564`. Li integralmente `e8-sentinelas-review-report.md`. Não atualizei a base nem integrei main nesta rodada. Esta seção substitui a descrição anterior sobre excluir qualquer string com placeholder; o histórico do relatório foi preservado.
+
+### I1: uso de formatação, não aparência do nome
+
+O filtro antigo confundia `%c` de `100%completo.png` com formatação, mesmo quando a string era literal. Agora o checker mantém esse caminho entre os arquivos a conferir. Strings com `{...}` ou `%s` sem consumidor reconhecido também continuam verificáveis; não recebem exclusão silenciosa por parecerem templates.
+
+O reconhecimento é limitado a:
+
+- Literais de uma linha seguidos explicitamente de `.format(...)`, quando contêm campos entre chaves, ou do operador `%`, quando contêm `%`.
+- O contrato nomeado já existente: uma única declaração de `VN_EMOTE_ARTE` com o caminho exato `images/evolucao/jogabilidade/emotes/{}.png`, ao menos um consumidor `.format(...)` e nenhuma leitura sintática não formatada dessa constante. Strings e comentários não contam como consumidores. Não é um resolvedor genérico de variáveis ou de nomes de assets.
+
+Uma leitura adicional `bruto = VN_EMOTE_ARTE`, ou deixar o suposto consumidor apenas em uma string, faz o caminho voltar à conferência em vez de conceder PASS. O checker não cria `{}` no disco. Os 15 PNGs concretos permanecem na checagem separada de emotes.
+
+Os testes incluem `100%completo.png` ausente ao lado de quatro templates efetivamente formatados, outro literal ausente, `100%.png`, `%s` sem consumidor e `{literal}` sem formatação. Comentários com `% tipo`/`.format(tipo)` não escondem as ausências. Há também positivo do template contratado e negativos de falso consumidor e uso ambíguo.
+
+### I2: atribuições e ação efetivas no tile conhecido
+
+Os padrões independentes continuam sendo exigidos, mas deixaram de ser a única checagem de `contacts.flags`. O complemento estático específico do tile:
+
+- Remove comentários inline com tokenização, preservando `#` dentro de strings.
+- Examina apenas instruções Python de uma linha iniciadas por `$`, via AST, sem executá-las. Exige uma única escrita de cada flag e a atribuição canônica correspondente. Escritas adicionais, inclusive tuple/walrus, não podem sobrescrever getter/helper antes da guarda.
+- Usa indentação e a pilha de cabeçalhos para exigir que a ação ativa esteja dentro de `if _contato:` e `if _disponivel:`, na ordem, e que as atribuições precedam essas guardas no mesmo encadeamento. Uma guarda solta em outro bloco não basta.
+- Aceita a ação simples `Call("chat_amigo")` ou uma lista cujos elementos sejam os calls conhecidos de `SetVariable("amigo_selecionado", cid)`, `Hide("contacts_screen")` e um único `Call("chat_amigo")`, obrigatoriamente por último. `action None` é permitido como ramo desativado. Um Call em comentário, string ou dentro de `If(False, ...)` não é uma ação válida.
+
+Novos negativos reproduzem as duas sobrescritas mantendo getter/helper originais e `action Jump(...) # Call(...)`. Também cobrem guarda presente mas fora do bloco da ação, escrita por tuple/walrus e Call usado apenas como texto ou ramo condicional morto. Um segundo `action`, `if False` e `for` com tabulação entre palavras também não podem escapar do reconhecimento. O positivo usa a lista real de ações, comentário inline e uma string com `#`.
+
+**Limite preciso:** isto não interpreta Ren'Py nem prova todos os fluxos. O recognizer cobre o formato conhecido do tile, bindings diretos em `$` e ações simples indicadas acima; rejeita blocos `python` e `for` e ações fora dessas formas. Não segue efeitos indiretos de funções, rebindings externos de APIs ou macros e não prova alcance de cenas. Uma mudança legítima na estrutura/ações exige reavaliar a sentinela e seus testes. A semântica real de disponibilidade continua nos testes de `test_chat_roteiro`, não neste exame de texto/AST.
+
+### Red/green e verificações desta correção
+
+Execução exclusiva: `X:/dev-tmp/Requirements-Whisper/sol-e8-sentinelas-fix1-20261115a`. `RW_CATALOG_TEST_DIR=<execução>/fixtures`, `PYTHONIOENCODING=utf-8`, Python 3.10.5. Saídas capturadas com o código do subprocesso.
+
+| Comando | Resultado |
+| --- | --- |
+| `python -m unittest tools.test_catalog_preservation`, antes da implementação | RED: 22 casos, cinco falhas/subfalhas que reproduzem literal descartado, consumidor fictício e os três bypasses de contatos |
+| `python -m unittest tools.test_catalog_preservation.CatalogPreservationTests.test_bound_emote_template_requires_its_real_format_consumer`, após acrescentar leitura não formatada | RED: uma falha antes de restringir todas as leituras do template nomeado |
+| `python -m unittest tools.test_catalog_preservation.CatalogPreservationTests.test_contacts_reject_bypass_of_helper_or_known_contact`, com variantes de whitespace | RED: três subfalhas antes de reconhecer palavras-chave separadas por tabulação |
+| `python -m unittest tools.test_catalog_preservation tools.test_chat_roteiro tools.test_emotes.EmoteRegistryTests.test_catalog_has_reviewed_art_with_alpha_and_anchor_canvas` | GREEN: saída 0; **43 testes passaram**, 23 de preservação, 19 de chat e um caso que percorre os 15 PNGs reais |
+| `python tools/check_catalog_preservation.py --repo . --report <execução>/checker-after.json` | saída 2; **REVIEW, 543 verificações, zero erros e 30 ocorrências de revisão** |
+| `git diff --check 0e12821 HEAD` | saída 0 |
+| `git diff --exit-code 0e12821 HEAD -- game docs/catalogo docs/arte/catalogo-final-elenco-copa-2026-11-13` | saída 0; produção, contrato, históricos e índices intactos |
+
+O resultado JSON foi comparado integralmente ao checker final da rodada anterior: os 30 findings continuam iguais, inclusive mensagens e severidades. O contrato JSON inteiro é igual ao da base; nesta correção nem os patterns foram alterados. Não houve aceite ou atualização de hashes, `baseline_commit`, `previous_reviews`, provas antigas ou índices. Não houve suíte global ou execução no SDK, pois nenhum `.rpy` mudou.
+
+Evidências completas no diretório de coordenação, prefixo `e8-catalogo-sentinelas-fix1-`: `red.txt`, `red-uso-ambiguo.txt`, `red-whitespace.txt`, `tests.txt`, `checker-after.json`, `checker-after.txt`, `preservacao.json`, `fixtures.json`, `diff.patch` e `limpeza.json`. O diff de código para re-review é `0e12821..9455564`; o HEAD final também inclui esta atualização documental.
+
+As fixtures foram removidas pelo cleanup registrado no unittest, inclusive após RED; nenhuma pasta de fixture permanece. Os logs pequenos ficam como evidência solicitada até a revisão E8, sob responsabilidade da coordenação. Nenhum resíduo bloqueado anterior foi tocado, nenhuma exclusão alternativa foi tentada e nenhum worker, Docker, asset, branch ou worktree adicional foi criado.
+
+Restam a revisão independente desta correção e os passos 3/5 com os donos, fora deste lote. A oferta de Sônia e os ensaios de arte continuam sujeitos aos pareceres específicos; o estado REVIEW não foi convertido em aceite das fontes ou artes.
