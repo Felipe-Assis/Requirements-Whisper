@@ -1,0 +1,39 @@
+{
+  "base": "df61411 (codigo de jogo identico a b5da3d5)",
+  "asset_sha256": "5bfbf20415b203bf15f7577e612c9b253b7b0f4f47c4388fb70e97ea5e0ca0b1",
+  "capturas_originais_sha256": {
+    "oculta_central_atendimento_tarde.png": "3f6efafd6c57a44946240293b6e9cc163140936ad00456eac1a8ca169ebb3fdd",
+    "oculta_central_atendimento_noite.png": "59eb2fb96ac881eeab54d82f11ad63a7b5aec3b2bc69ecf8152b17406306e170",
+    "visivel_central_atendimento_tarde.png": "1ebb0fa012c46a6898b701fab32b4e8991d58e67b475690bf5961db22af64d37",
+    "visivel_central_atendimento_noite.png": "cbbf816c99b21e5f8c623efbe5c77951c1ba498f31d25fdcd486686232bb4629"
+  },
+  "saida_sha256": {
+    "instrumentacao.json": "c765a3cab7138f23e71c8feefe3b37fbc439b3f1e799274800ee5e36ce5e8f16",
+    "noite-integral.jpg": "be4ad89663541356f0e0a0fdda3971e07c0ed049403e8867bb1e7cea2630daf8",
+    "noite-recorte.png": "3dfec7c90956069f13fc8243dd913fd8e2b7781b6bdc2ade5fbc4da1cbd3e68a",
+    "tarde-integral.jpg": "afdaa1d99203616b4b9bc776f094a825d91cb2f63928867d7d870066bfa6f6d2",
+    "tarde-recorte.png": "db8dbd792291499b24d0e6f74ec118ffdb6df9e9235394ffcf306cee68b0700b"
+  },
+  "recorte_original_px": [
+    1380,
+    1000,
+    1510,
+    1150
+  ],
+  "resolucao_original": [
+    2880,
+    1620
+  ],
+  "alfa_amostra_original": {
+    "pixel_xy": [
+      530,
+      935
+    ],
+    "rgba": [
+      127,
+      127,
+      127,
+      2
+    ]
+  }
+}
