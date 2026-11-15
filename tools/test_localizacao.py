@@ -18,7 +18,63 @@ def fala_recuperada(line):
     return match[1], match[2].replace(r"\%", "%").replace("%%", "%")
 
 
+def falas_originais(block):
+    """Comentários `# fala` que descrevem uma fala ativa do bloco.
+
+    Ren'Py grava o original como comentário logo antes da linha traduzida.
+    Comentários seguidos só de outros comentários ou do fim do bloco (por
+    exemplo, o arquivo de falas removidas no fim de um arquivo) não são fala
+    executada e não entram na comparação.
+    """
+    linhas = [linha.strip() for linha in block.splitlines() if linha.strip()]
+    falas = []
+    for i, linha in enumerate(linhas):
+        if not linha.startswith("# "):
+            continue
+        seguinte = next((l for l in linhas[i + 1:] if not l.startswith("#")), None)
+        if seguinte is not None:
+            falas.append(fala_recuperada(linha[2:]))
+    return falas
+
+
+def blocos_narrativos(text):
+    return [(ident, block) for ident, block in
+            re.findall(r"^translate english (\w+):\s*\n(.*?)(?=^translate english |^# Falas removidas|\Z)", text, re.M | re.S)
+            if ident != "strings"]
+
+
+def strings_traduzidas():
+    """`old` → `new` de todos os blocos `translate english strings`."""
+    pares = {}
+    for path in ENGLISH.rglob("*.rpy"):
+        for old, new in re.findall(r"^    old (.+)\n    new (.+)", path.read_text(encoding="utf-8-sig"), re.M):
+            pares[ast.literal_eval(old)] = ast.literal_eval(new)
+    return pares
+
+
+def strings_do_jogo():
+    """Literais `_("...")` do jogo (fora de tl/ e tests/)."""
+    textos = set()
+    for path in (ROOT / "game").rglob("*.rpy"):
+        rel = path.relative_to(ROOT / "game").as_posix()
+        if rel.startswith(("tl/", "tests/")):
+            continue
+        for literal in re.findall(r'_\(("(?:\\.|[^"\\])*")\)', path.read_text(encoding="utf-8-sig")):
+            textos.add(ast.literal_eval(literal))
+    return textos
+
+
 class LocalizacaoTests(unittest.TestCase):
+    def test_parser_ignora_arquivo_de_falas_removidas_dentro_do_bloco(self):
+        bloco = ('\n    # "Fala atual"\n    "Fala atual"\n\n'
+                 '# Falas removidas em 2026-11-15:\n# cena_00000000  "Fala antiga"\n')
+        self.assertEqual([(None, '"Fala atual"')], falas_originais(bloco))
+        texto = 'translate english cena_11111111:\n' + bloco
+        self.assertEqual(['cena_11111111'], [i for i, _b in blocos_narrativos(texto)])
+        # Uma fala ativa com comentário divergente continua sendo detectada.
+        divergente = '\n    # "Fala de antes"\n    "Fala de antes"\n'
+        self.assertEqual([(None, '"Fala de antes"')], falas_originais(divergente))
+
     def test_placeholders_narrativos_ainda_correspondem_ao_roteiro(self):
         # O acervo recuperado repete o português; revisão editorial não pode manter a fala antiga.
         stale = []
@@ -27,12 +83,8 @@ class LocalizacaoTests(unittest.TestCase):
             if not source.exists():
                 continue
             current = {fala_recuperada(line) for line in source.read_text(encoding="utf-8-sig").splitlines()}
-            text = path.read_text(encoding="utf-8-sig")
-            for identifier, block in re.findall(r"^translate english (\w+):\s*\n(.*?)(?=^translate english |\Z)", text, re.M | re.S):
-                if identifier == "strings":
-                    continue
-                original = [fala_recuperada(line.strip()[2:]) for line in block.splitlines() if line.strip().startswith("# ")]
-                if any(fala and fala not in current for fala in original):
+            for identifier, block in blocos_narrativos(path.read_text(encoding="utf-8-sig")):
+                if any(fala and fala not in current for fala in falas_originais(block)):
                     stale.append(identifier)
         self.assertEqual([], stale, "Falas recuperadas sem correspondência no roteiro atual")
 
@@ -85,6 +137,29 @@ class LocalizacaoTests(unittest.TestCase):
                     self.assertTrue(item["previous_current_id"])
                     self.assertNotIn(item["previous_current_id"], active)
                     self.assertTrue(item["reason"].strip())
+
+    def test_reclassificacoes_tem_historico_e_prova(self):
+        snapshot = json.loads((ROOT / "docs/validacao/recuperacao-ingles-local.json").read_text(encoding="utf-8"))
+        active = {identifier for path in ENGLISH.rglob("*.rpy") for identifier in re.findall(r"^translate english (\w+):", path.read_text(encoding="utf-8-sig"), re.M)}
+        traduzidas = strings_traduzidas()
+        jogo = strings_do_jogo()
+        for item in snapshot["narrative_mapping"]:
+            if item["status"] == "migrado_para_strings":
+                with self.subTest(identifier=item["legacy_id"]):
+                    # A fala virou texto de documento: sem bloco narrativo ativo,
+                    # e cada destino existe no jogo e tem entrada traduzível.
+                    self.assertNotIn("current_id", item)
+                    self.assertNotIn(item["previous_current_id"], active)
+                    self.assertTrue(item["reason"].strip())
+                    self.assertTrue(item["destinos"])
+                    for destino in item["destinos"]:
+                        self.assertIn(destino, jogo, "Destino ausente do jogo")
+                        self.assertTrue(traduzidas.get(destino), "Destino sem tradução de strings")
+            for entrada in item.get("historico", []):
+                with self.subTest(identifier=item["legacy_id"], historico=entrada.get("data")):
+                    for campo in ("data", "de", "para", "motivo", "prova"):
+                        self.assertTrue(entrada.get(campo), campo)
+                    self.assertEqual(item["status"], item["historico"][-1]["para"]["status"])
 
 
 if __name__ == "__main__":

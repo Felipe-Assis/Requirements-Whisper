@@ -428,38 +428,134 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_4ba997c7",
-      "current_id": "scene_1_quarto_4ba997c7",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_4ba997c7",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_4ba997c7"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_cd595708",
-      "current_id": "scene_1_quarto_cd595708",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_cd595708",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_cd595708"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_dfc74cbf",
-      "current_id": "scene_1_quarto_dfc74cbf",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_dfc74cbf",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_dfc74cbf"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_f7c4b80f",
-      "current_id": "scene_1_quarto_f7c4b80f",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_f7c4b80f",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_f7c4b80f"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_4b5f6aa6",
-      "current_id": "scene_1_quarto_4b5f6aa6",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_4b5f6aa6",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_4b5f6aa6"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_dabbd332",
-      "current_id": "scene_1_quarto_dabbd332",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_1_quarto_dabbd332",
+      "reason": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_dabbd332"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+          "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15').",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -905,8 +1001,27 @@
     {
       "path": "story/act1_descoberta/scene_4_retorno_casa.rpy",
       "legacy_id": "scene_4_retorno_casa_8a3a301b",
-      "current_id": "scene_4_retorno_casa_8a3a301b",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_4_retorno_casa_8a3a301b",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_4_retorno_casa_8a3a301b"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "080b2d0: game/logic/correspondencia.rpy (sa_doc_anotacoes_sem1); tradução em game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy (strings).",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_4_retorno_casa.rpy",
@@ -3047,20 +3162,79 @@
     {
       "path": "story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
       "legacy_id": "scene_17_tarde_estudos_tecnicos_8a33bdde",
-      "current_id": "scene_17_tarde_estudos_tecnicos_8a33bdde",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_17_tarde_estudos_tecnicos_8a33bdde",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Testes automatizados",
+        "Métricas de qualidade de software"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_17_tarde_estudos_tecnicos_8a33bdde"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
       "legacy_id": "scene_17_tarde_estudos_tecnicos_7eb295e9",
-      "current_id": "scene_17_tarde_estudos_tecnicos_7eb295e9",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_17_tarde_estudos_tecnicos_7eb295e9",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Algoritmos de Machine Learning",
+        "Práticas de documentação"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_17_tarde_estudos_tecnicos_7eb295e9"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
       "legacy_id": "scene_17_tarde_estudos_tecnicos_583d7df7",
-      "current_id": "scene_17_tarde_estudos_tecnicos_583d7df7",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_17_tarde_estudos_tecnicos_583d7df7",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Revisão de código colaborativa"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_17_tarde_estudos_tecnicos_583d7df7"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
@@ -3713,56 +3887,227 @@
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_5637dbee",
-      "current_id": "scene_19_testes_seguranca_5637dbee",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_5637dbee",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "ByeByeFumo · Checklist de testes"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_5637dbee"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_c6815bd5",
-      "current_id": "scene_19_testes_seguranca_c6815bd5",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_c6815bd5",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Testes de unidade (funções críticas, validação de campos)"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_c6815bd5"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_8982b9cf",
-      "current_id": "scene_19_testes_seguranca_8982b9cf",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_8982b9cf",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_8982b9cf"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_51480005",
-      "current_id": "scene_19_testes_seguranca_51480005",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_51480005",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_51480005"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_ae417230",
-      "current_id": "scene_19_testes_seguranca_ae417230",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_ae417230",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_ae417230"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_3f323df8",
-      "current_id": "scene_19_testes_seguranca_3f323df8",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_3f323df8",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Cobertura de código (buscando alcançar acima de 80%)"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_3f323df8"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_404f97a2",
-      "current_id": "scene_19_testes_seguranca_404f97a2",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_404f97a2",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Testes de autenticação, redefinição de senha, e multi-fator"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_404f97a2"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_1809d6a8",
-      "current_id": "scene_19_testes_seguranca_1809d6a8",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_1809d6a8",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Verificação de logs, backups e anonimização de dados"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_1809d6a8"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
       "legacy_id": "scene_19_testes_seguranca_c215d6a6",
-      "current_id": "scene_19_testes_seguranca_c215d6a6",
-      "status": "mantido"
+      "status": "migrado_para_strings",
+      "previous_current_id": "scene_19_testes_seguranca_c215d6a6",
+      "reason": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+      "destinos": [
+        "Plano de resposta a incidentes"
+      ],
+      "historico": [
+        {
+          "data": "2026-11-15",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_19_testes_seguranca_c215d6a6"
+          },
+          "para": {
+            "status": "migrado_para_strings"
+          },
+          "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+          "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit.",
+          "revisao": "E8 i18n (Opus): current_id deixou de existir no runtime; classificação atualizada sem apagar o legacy_id."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
@@ -4516,5 +4861,5 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado."
 }
