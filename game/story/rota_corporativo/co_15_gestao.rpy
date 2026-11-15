@@ -62,7 +62,7 @@ label co_15_gestao:
 
     menu (tipo="trabalho", questao="co_ok_cab"):
         "Como levar a implantação ao CAB?"
-        "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis." (ajuda=True, orientacao=_("Isso. RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar.")):
+        "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
             $ co_acerto("co_ok_cab")
             co_qualidade "Isso. RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar."
             co_qualidade "Plano de rollback é a primeira coisa que eu leio. Se não tem, devolvo antes do CAB. Nada pessoal."
@@ -79,9 +79,9 @@ label co_15_gestao:
 
     if not co_ok_cab:
         co_mentora "Imagina você do outro lado da mesa, no CAB. O que precisa saber para aprovar uma mudança?"
-        menu (tipo="trabalho", questao="co_15_gestao_questao_2"):
+        menu (tipo="trabalho", questao="co_ok_cab"):
             "Como você reformula?"
-            "O que muda, o impacto, quando, como testamos e como voltamos." (ajuda=True, orientacao=_("Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo.")):
+            "O que muda, o impacto, quando, como testamos e como voltamos." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo."
                 co_qualidade "Te mando o modelo. É menos chato do que parece."
@@ -104,7 +104,7 @@ label co_15_gestao:
             $ co_erro("co_ok_risco")
             co_legado "Em março eu não estarei aqui. Risco com plano é risco gerenciado."
             co_legado "Risco comigo de sobreaviso é sorte. E sorte não entra em RFC."
-        "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem.")):
+        "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado neutral at compasso_posicao(left_zoom)
             co_legado "Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem."
@@ -116,9 +116,9 @@ label co_15_gestao:
 
     if not co_ok_risco:
         co_mentora "Como descobrir o problema antes da janela, e não durante?"
-        menu (tipo="trabalho", questao="co_15_gestao_questao_4"):
+        menu (tipo="trabalho", questao="co_ok_risco"):
             "Como você reformula?"
-            "Ensaiar com dados reais e combinar quando parar e como voltar." (ajuda=True, orientacao=_("Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado.")):
+            "Ensaiar com dados reais e combinar quando parar e como voltar." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
                 show co_legado neutral at compasso_posicao(left_zoom)
                 co_legado "Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado."
                 co_qualidade "Fica como risco na RFC, com o ensaio como resposta."

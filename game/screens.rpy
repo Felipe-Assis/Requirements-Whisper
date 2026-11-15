@@ -269,6 +269,13 @@ init python:
     def menu_ajudas(items):
         return [item for item in items if (getattr(item, "kwargs", None) or {}).get("ajuda") is True]
 
+    def menu_legenda(item, destaque=False, tipo=None):
+        if not destaque:
+            return item.caption
+        categoria = menu_tipo(item, tipo)
+        acento = MENU_TIPOS[categoria]["cor"] if categoria else gui.accent_color
+        return "{color=%s}{b}%s%s{/b}{/color}" % (acento, item.caption, __(" · Solução possível"))
+
 screen choice_selo(t, maior=False):
     $ selo = MENU_TIPOS[t]
     frame:
@@ -287,7 +294,11 @@ screen choice(items, tipo=None, questao=None):
     $ maior = texto_maior_ativo()
     $ altura_fala = (390 if maior else gui.textbox_height) + 42
     default orientacao_visivel = False
-    $ orientada = orientacao_visivel or (questao and questao in aprendizagem_apoios)
+    default orientacao_menu = None
+    # Usa o identificador da instrução, não seu tipo ("menu"/"say").
+    # O tipo pode ser o da interação anterior durante a restauração de um save.
+    $ menu_atual = renpy.game.context().current
+    $ orientada = (orientacao_visivel and orientacao_menu == menu_atual) or aprendizagem_orientacao_menu == (questao, menu_atual)
 
     ## Com texto maior ou muitas opções, a lista rola (roda do mouse ou
     ## Page Up/Page Down) em vez de ficar atrás da caixa de diálogo.
@@ -312,14 +323,16 @@ screen choice(items, tipo=None, questao=None):
         vbox:
             ypos 0
             yanchor 0.0
-            for i in items:
+            for indice, i in enumerate(items):
                 $ t = menu_tipo(i, tipo)
+                $ recomendada = orientada and i in menu_ajudas(items)
                 if t:
                     button:
-                        style "choice_button"
+                        style ("choice_orientada_button" if recomendada else "choice_button")
+                        id ("choice_opcao_%d" % indice)
                         left_padding 24
                         right_padding 110
-                        action i.action
+                        action [Function(aprendizagem_submeter, questao), i.action]
                         alt (__(MENU_TIPOS[t]["nome"]) + ": " + renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else ""))
                         selected orientada and i in menu_ajudas(items)
                         hbox:
@@ -329,13 +342,25 @@ screen choice(items, tipo=None, questao=None):
                                 xsize CHOICE_TEXTO_LARGURA[maior]
                                 fit_first "height"
                                 yalign 0.5
-                                text (i.caption + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else "")):
+                                text menu_legenda(i, recomendada, tipo):
+                                    id ("choice_texto_%d" % indice)
                                     style "choice_button_text"
                                     size (42 if maior else gui.choice_button_text_size)
                                     xalign 0.5
                                     text_align 0.5
                 else:
-                    textbutton (i.caption + (_(" · Solução possível") if orientada and i in menu_ajudas(items) else "")) action i.action selected (orientada and i in menu_ajudas(items)) text_size (42 if maior else gui.choice_button_text_size)
+                    button:
+                        style ("choice_orientada_button" if recomendada else "choice_button")
+                        id ("choice_opcao_%d" % indice)
+                        action [Function(aprendizagem_submeter, questao), i.action]
+                        selected recomendada
+                        alt (renpy.filter_text_tags(__(i.caption), allow=[]) + (_(" · Solução possível") if recomendada else ""))
+                        text menu_legenda(i, recomendada):
+                            id ("choice_texto_%d" % indice)
+                            style "choice_button_text"
+                            size (42 if maior else gui.choice_button_text_size)
+                            xalign 0.5
+                            text_align 0.5
             if orientada and menu_ajudas(items):
                 frame:
                     style "nb_documento"
@@ -362,7 +387,7 @@ screen choice(items, tipo=None, questao=None):
             id "choice_resolver"
             alt _("Revela uma solução possível e explica o motivo, sem escolher por você.")
             # Mantém o foco aqui: Enter segurado só repete a revelação.
-            action [Function(aprendizagem_orientar, questao), SetScreenVariable("orientacao_visivel", True)]
+            action [Function(aprendizagem_orientar, questao, menu_atual), SetScreenVariable("orientacao_menu", menu_atual), SetScreenVariable("orientacao_visivel", True)]
 
 
 style choice_vbox is vbox
@@ -381,6 +406,14 @@ style choice_button is default:
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+
+# O texto marcado conserva acento e peso em todos os estados; o fundo escuro
+# mantém contraste inclusive no foco, sem depender da faixa azul do botão comum.
+style choice_orientada_button is choice_button:
+    idle_background Solid("#17242f")
+    hover_background Solid("#243746")
+    selected_idle_background Solid("#17242f")
+    selected_hover_background Solid("#243746")
 
 ## Selo do tipo de menu: fundo escuro próprio, para continuar legível sobre a
 ## faixa azul clara da opção em foco.

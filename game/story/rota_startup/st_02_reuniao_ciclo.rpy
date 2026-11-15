@@ -81,7 +81,7 @@ label st_02_reuniao_ciclo:
 
     menu (tipo="trabalho", questao="st_d02_mvp"):
         st_mentora "Para a equipe, o que é um MVP?"
-        "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade." (ajuda=True, orientacao=_("Um app que só lança gasto e mostra o total, mas mostra o total certo, já ensina muita coisa. Um app com vinte telas e o total errado não ensina nada.")):
+        "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade." (ajuda=True, orientacao=_("O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.")):
             $ st_decidir("st_d02_mvp", True)
             st_mentora "Isso. O “mínimo” é sobre escopo, não sobre qualidade."
             st_mentora "Um app que só lança gasto e mostra o total, mas mostra o total certo, já ensina muita coisa. Um app com vinte telas e o total errado não ensina nada."
@@ -104,9 +104,9 @@ label st_02_reuniao_ciclo:
 
     if not st_d02_mvp:
         # Revisão orientada depois de um distrator.
-        menu (tipo="trabalho", questao="st_02_reuniao_ciclo_questao_2"):
+        menu (tipo="trabalho", questao="st_d02_mvp"):
             st_mentora "Junta o que eles disseram. O que sobra?"
-            "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?" (ajuda=True, orientacao=_("Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede.")):
+            "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?" (ajuda=True, orientacao=_("O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.")):
                 st_mentora "Exato. Pensa no total do mês."
                 st_mentora "Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede."
                 st_mentora "Medalha e tela bonita podem vir depois, se os dados pedirem."

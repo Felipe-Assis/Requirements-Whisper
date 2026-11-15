@@ -135,7 +135,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_1"):
         "Os relatórios de pesquisa da [NOME_DOUTORA_1] exportam dados de pacientes. O que o time faz?"
-        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True, orientacao=_("Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede.")):
+        "Anonimiza os dados antes da exportação: sem nome, CPF ou contato." (ajuda=True, orientacao=_("O relatório de pesquisa precisa dos indicadores, não da identificação dos pacientes. Retirar nome, CPF e contato reduz a exposição; uma senha sozinha mantém esses dados no arquivo.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede."
         "Coloca senha no arquivo exportado.":
@@ -146,7 +146,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_2"):
         "Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?"
-        "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True, orientacao=_("Exato. Em dado clínico, rastreabilidade é requisito, não luxo.")):
+        "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True, orientacao=_("O log relaciona a alteração ao usuário, momento, campo e valor anterior. Comparar backups pode mostrar a diferença, mas não demonstra por si quem realizou a mudança.")):
             $ s19_pontos_maturidade += 2
             developer_security "Exato. Em dado clínico, rastreabilidade é requisito, não luxo."
         "Restaurando o backup da véspera e comparando.":
@@ -157,7 +157,7 @@ label scene_19_testes_seguranca:
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_3"):
         "E se houver um vazamento de dados amanhã?"
-        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True, orientacao=_("Isso. Com o plano escrito, ninguém precisa improvisar sob pressão.")):
+        "Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto e os pacientes afetados." (ajuda=True, orientacao=_("Um plano de resposta define como conter o vazamento, avaliar seu impacto e comunicar os afetados. Isso permite agir com responsabilidades claras em vez de improvisar ou ocultar o incidente.")):
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Com o plano escrito, ninguém precisa improvisar sob pressão."
         "Corrigir a falha logo e avisar só se alguém perguntar.":

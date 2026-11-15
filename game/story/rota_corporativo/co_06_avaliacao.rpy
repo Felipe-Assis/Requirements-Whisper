@@ -60,16 +60,16 @@ label co_06_avaliacao:
             show co_qualidade serious at compasso_posicao(right_zoom)
             co_qualidade "No pico das 9h, se a consulta pesar no Oracle, a tela do atendente trava junto. São 140 pessoas paradas. Isso não é enfeite."
 
-        "Não funcional: define desempenho, com número, carga e momento." (ajuda=True, orientacao=_("Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar.")):
+        "Não funcional: define desempenho, com número, carga e momento." (ajuda=True, orientacao=_("Tempo de resposta sob uma carga e horário definidos descreve como a consulta deve funcionar. É qualidade mensurável, portanto requisito não funcional, e exige medição de desempenho.")):
             $ co_acerto("co_ok_class_nf")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar."
 
     if not co_ok_class_nf:
         co_qualidade "Pergunta que eu faço sempre: descreve uma ação ou um jeito de se comportar?"
-        menu (tipo="trabalho", questao="co_06_avaliacao_questao_2"):
+        menu (tipo="trabalho", questao="co_ok_class_nf"):
             "Esse item descreve o que o sistema faz ou como ele deve se comportar?"
-            "Como ele deve se comportar: é não funcional." (ajuda=True, orientacao=_("Pronto. Vai para a coluna dois, com teste de carga marcado.")):
+            "Como ele deve se comportar: é não funcional." (ajuda=True, orientacao=_("Tempo de resposta sob uma carga e horário definidos descreve como a consulta deve funcionar. É qualidade mensurável, portanto requisito não funcional, e exige medição de desempenho.")):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Pronto. Vai para a coluna dois, com teste de carga marcado."
 
@@ -81,7 +81,7 @@ label co_06_avaliacao:
     menu (tipo="trabalho", questao="co_ok_class_restricao"):
         "Que tipo de requisito é esse?"
 
-        "Restrição: limita a solução e vem do ambiente e da gestão de mudanças." (ajuda=True, orientacao=_("Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir.")):
+        "Restrição: limita a solução e vem do ambiente e da gestão de mudanças." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
             $ co_acerto("co_ok_class_restricao")
             show co_qualidade neutral at compasso_posicao(right_zoom)
             co_qualidade "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir."
@@ -98,9 +98,9 @@ label co_06_avaliacao:
 
     if not co_ok_class_restricao:
         co_qualidade "Pensa em quem mandou e no que isso impede."
-        menu (tipo="trabalho", questao="co_06_avaliacao_questao_4"):
+        menu (tipo="trabalho", questao="co_ok_class_restricao"):
             "Quem impôs essa regra e o que ela limita?"
-            "O ambiente e o CAB; limita a solução, então é restrição." (ajuda=True, orientacao=_("Isso. Coluna três.")):
+            "O ambiente e o CAB; limita a solução, então é restrição." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
                 show co_qualidade neutral at compasso_posicao(right_zoom)
                 co_qualidade "Isso. Coluna três."
 

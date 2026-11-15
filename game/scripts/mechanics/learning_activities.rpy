@@ -140,11 +140,15 @@ init python:
         cobertura = sum(1 for n in idx if n in sel)
         faltando = [__(itens[n]) for n in idx if n not in sel]
         anterior = store.planejamentos.get(pid)
+        questao = "st_d15_plano" if pid == "st_plano" else pid
+        # No legado não há ordem temporal do apoio: None conserva essa lacuna.
+        primeiro_apoio = anterior.get("primeira_com_apoio") if anterior else questao in getattr(store, "aprendizagem_apoios", set())
         store.planejamentos[pid] = {
             "selecionados": sel,
             "cobertura": cobertura,
             "total": len(idx),
             "primeira_cobertura": anterior["primeira_cobertura"] if anterior else cobertura,
+            "primeira_com_apoio": primeiro_apoio,
         }
         if hasattr(store, "universidade_registrar_operacao"):
             universidade_registrar_operacao(current_route(), "planejamento", {
@@ -514,8 +518,8 @@ screen escrita_evidencias_tela():
                     text _("Aponte um trecho exato do requisito ou do critério acima:") style "nb_texto" size tam
                     input value ScreenVariableInputValue("trecho") length 400 size tam xmaximum 1370
                     textbutton _("Conferir associação") style "nb_botao" id "evidencia_conferir" action Function(ui_manter_tela, escrita_conferir_associacao, criterio, trecho)
-                    text _("Consultar um arquivo ou localizar palavras não marca o checklist. A confirmação continua sendo sua revisão, sujeita à validação da equipe.") style "nb_dica" size tam xmaximum 1400
-            text retorno style "nb_texto" size tam xmaximum 1450 ypos 735 id "evidencia_resultado"
+            add Solid("#46606c") xysize (1450, 2) ypos 725
+            text (retorno or _("Associe um trecho exato; localizar palavras não marca o checklist nem aprova seu significado.")) style "nb_texto" size tam xmaximum 1450 ypos 745 id "evidencia_resultado"
             textbutton _("Voltar à revisão") style "nb_botao" ypos 835 id "evidencia_voltar" action Hide("escrita_evidencias_tela")
     key "game_menu" action Hide("escrita_evidencias_tela")
 
@@ -642,4 +646,4 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessario
                         text_size tam
                         id "planejamento_conferir"
                         sensitive (len(planejamento_sel) == limite)
-                        action Return(("conferir", None))
+                        action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]

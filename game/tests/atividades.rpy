@@ -155,4 +155,4 @@ testsuite atividades:
         click id "planejamento_concluir"
         advance until "Fim do teste de planejamento"
         assert eval _return == 2
-        assert eval planejamentos["rw_plano"] == {"selecionados": [0, 1], "cobertura": 2, "total": 2, "primeira_cobertura": 0}
+        assert eval planejamentos["rw_plano"] == {"selecionados": [0, 1], "cobertura": 2, "total": 2, "primeira_cobertura": 0, "primeira_com_apoio": False}

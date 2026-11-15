@@ -21,7 +21,27 @@ default registros = set()
 # False (precisou de revisão orientada). Só a primeira tentativa conta.
 default aprendizagem = {}
 
+# Adequação da resposta submetida, distinta da autonomia da primeira tentativa.
+# Ausente em saves anteriores: não reclassificar o histórico sem nova submissão.
+default aprendizagem_adequacao = {}
+
+# Token de submissão de UI, consumido pelo mutador e descartado no load.
+default aprendizagem_submissao = None
+
+# Qual menu teve sua orientação aberta: apresentação salva, sem passar o
+# destaque a outro menu que revise a mesma questão.
+default aprendizagem_orientacao_menu = None
+
 init python:
+
+    def aprendizagem_submeter(did):
+        store.aprendizagem_submissao = did
+
+    def aprendizagem_limpar_submissao():
+        store.aprendizagem_submissao = None
+
+    if "config" in globals():
+        config.after_load_callbacks.append(aprendizagem_limpar_submissao)
     from builtins import set as _aprendizagem_apoios_set
 
 # Conhecimento já visto não se desfaz ao voltar. O set Python é salvo, mas
@@ -41,7 +61,9 @@ default planejamentos = {}
 
 init python:
 
-    def aprendizagem_orientar(did):
+    def aprendizagem_orientar(did, menu_id=None):
+        if menu_id is not None:
+            store.aprendizagem_orientacao_menu = (did, menu_id)
         if did:
             nova = did not in store.aprendizagem_apoios
             store.aprendizagem_apoios.add(did)
@@ -126,17 +148,27 @@ init python:
         """
         Registra a PRIMEIRA tentativa da decisão `did`: True = escolha
         adequada sem apoio; False = precisou de revisão orientada. Chamadas
-        seguintes com o mesmo did não sobrescrevem. Devolve True se gravou.
+        seguintes com o mesmo did não sobrescrevem essa autonomia. Uma nova
+        submissão atualiza só a adequação narrativa; reentrada fica silenciosa.
+        Devolve True se gravou a primeira tentativa.
         Exemplo: $ decisao("st_entrevista_abertura", False)
         """
-        if "rw_audio_feedback" in globals():
-            rw_audio_feedback("adequado" if adequada else "revisar")
-        if "renpy" in globals():
-            renpy.notify(__("Adequado · veja o motivo na resposta da equipe.") if adequada else __("Precisa revisar · confira a consequência e a orientação da equipe."))
+        submetida = store.aprendizagem_submissao == did
+        aprendizagem_limpar_submissao()
+        if did not in store.aprendizagem or submetida:
+            store.aprendizagem_adequacao[did] = bool(adequada)
+            if "rw_audio_feedback" in globals():
+                rw_audio_feedback("adequado" if adequada else "revisar")
+            if "renpy" in globals():
+                renpy.notify(__("Adequado · veja o motivo na resposta da equipe.") if adequada else __("Precisa revisar · confira a consequência e a orientação da equipe."))
         if did in store.aprendizagem:
             return False
         store.aprendizagem[did] = bool(adequada) and did not in store.aprendizagem_apoios
         return True
+
+    def decisao_adequada(did):
+        """Consequência da resposta submetida; legado conserva sua leitura até responder."""
+        return store.aprendizagem_adequacao.get(did, store.aprendizagem.get(did, False))
 
     def resumo_decisoes():
         """(adequadas sem apoio, com apoio) entre as decisões registradas."""

@@ -44,9 +44,132 @@ class OrientacaoTests(unittest.TestCase):
         self.ns['aprendizagem_orientar']('q')
         self.ns['aprendizagem_orientar']('q')
         self.ns['decisao']('q', False)
+        self.ns['aprendizagem_submeter']('q')
         self.ns['decisao']('q', True)
         self.assertEqual(['apoio', 'revisar', 'adequado'], events)
         self.assertFalse(self.s.aprendizagem['q'])
+
+    def test_reentry_is_silent_but_explicit_resubmission_has_feedback(self):
+        events = []
+        self.ns['rw_audio_feedback'] = events.append
+        self.ns['decisao']('q', False)
+        self.ns['decisao']('q', False)
+        self.ns['decisao']('q', True)
+        self.assertEqual(['revisar'], events)
+        self.ns['aprendizagem_submeter']('q')
+        self.ns['decisao']('q', True)
+        self.ns['decisao']('q', True)
+        self.assertEqual(['revisar', 'adequado'], events)
+        self.assertFalse(self.s.aprendizagem['q'])
+        self.assertTrue(self.ns['decisao_adequada']('q'))
+
+    def test_guidance_emphasis_preserves_caption_and_has_contrast_in_focus(self):
+        source = (ROOT / 'game/screens.rpy').read_text(encoding='utf-8-sig')
+        block = source[source.index('    MENU_TIPOS ='):source.index('screen choice_selo')]
+        gui_source = (ROOT / 'game/gui.rpy').read_text(encoding='utf-8-sig')
+        accent = re.search(r"define gui.accent_color = '([^']+)'", gui_source).group(1)
+        ns = {'_': lambda s: s, '__': lambda s: s, 'gui': SimpleNamespace(accent_color=accent)}
+        exec(textwrap.dedent(block), ns)
+        def luminance(color):
+            rgb = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+            return sum(v * w for v, w in zip(linear, (.2126, .7152, .0722)))
+        style = source[source.index('style choice_orientada_button'):source.index('## Selo do tipo')]
+        backgrounds = set(re.findall(r'Solid\("(#[0-9a-f]+)"\)', style))
+        self.assertEqual(2, len(backgrounds))
+        for category in [None] + list(ns['MENU_TIPOS']):
+            item = SimpleNamespace(caption='Resultado verificável', kwargs={'tipo': category})
+            self.assertEqual(item.caption, ns['menu_legenda'](item, False))
+            label = ns['menu_legenda'](item, True)
+            self.assertIn('{b}', label)
+            self.assertIn('Solução possível', label)
+            color = re.search(r'\{color=(#[0-9a-f]+)\}', label).group(1)
+            for background in backgrounds:
+                high, low = sorted([luminance(color), luminance(background)], reverse=True)
+                self.assertGreaterEqual((high + .05) / (low + .05), 4.5, (category, background))
+
+    def test_adequacy_is_distinct_from_independence_and_legacy_is_not_rewritten(self):
+        for supported, correct in ((False, True), (True, True), (False, False)):
+            with self.subTest(supported=supported, correct=correct):
+                self.setUp()
+                if supported:
+                    self.ns['aprendizagem_orientar']('q')
+                self.ns['decisao']('q', correct)
+                self.assertEqual(correct, self.ns['decisao_adequada']('q'))
+                self.assertEqual(correct and not supported, self.s.aprendizagem['q'])
+                self.ns['decisao']('q', not correct)
+                self.assertEqual(correct, self.ns['decisao_adequada']('q'))
+        self.s.aprendizagem = {'legado_certo': True, 'legado_revisado': False}
+        self.s.aprendizagem_adequacao = {}
+        self.assertTrue(self.ns['decisao_adequada']('legado_certo'))
+        self.assertFalse(self.ns['decisao_adequada']('legado_revisado'))
+        self.ns['decisao']('legado_revisado', True)
+        self.assertEqual({}, self.s.aprendizagem_adequacao)
+        self.ns['aprendizagem_submeter']('legado_revisado')
+        self.ns['decisao']('legado_revisado', True)
+        self.assertTrue(self.ns['decisao_adequada']('legado_revisado'))
+        self.assertFalse(self.s.aprendizagem['legado_revisado'])
+
+
+class PlanejamentoAutonomiaTests(unittest.TestCase):
+    def setUp(self):
+        self.s = SimpleNamespace()
+        self.ns = {'store': self.s, '_': lambda x: x, '__': lambda x: x,
+                   'ROUTES': {'startup': {}}, 'route_team': lambda r: [],
+                   'get_friendship_point': lambda cid: 0}
+        load('game/logic/learning.rpy', self.ns)
+        load('game/scripts/mechanics/learning_activities.rpy', self.ns)
+        load('game/story/rota_startup/estado_startup.rpy', self.ns)
+        self.ns['renpy'] = SimpleNamespace(notify=lambda msg: None, retain_after_load=lambda: None)
+
+    def check_plan(self, support, first_correct=True, support_metric=False):
+        self.s.planejamento_sel = [0, 1] if first_correct else [2, 3]
+        if support == 'before':
+            self.ns['aprendizagem_orientar']('st_d15_plano')
+        self.ns['planejamento_conferir']('st_plano', self.ns['ST_PLANO_ITENS'], [0, 1])
+        self.ns['st_registrar_plano'](self.s.planejamentos['st_plano']['primeira_cobertura'])
+        if support == 'after':
+            self.ns['aprendizagem_orientar']('st_d15_plano')
+            self.s.planejamento_sel = [0, 1]
+            self.ns['planejamento_conferir']('st_plano', self.ns['ST_PLANO_ITENS'], [0, 1])
+            self.ns['st_registrar_plano'](2)
+        if support_metric:
+            self.ns['aprendizagem_orientar']('st_d15_metrica')
+        self.ns['st_decidir']('st_d15_metrica', True)
+        self.ns['st_checar_conquistas']()
+
+    def test_help_before_first_plan_is_not_independent_for_achievement(self):
+        self.check_plan('before')
+        self.assertEqual(2, self.s.planejamentos['st_plano']['primeira_cobertura'])
+        self.assertFalse(self.s.st_conq_foco)
+        self.assertTrue(self.s.planejamentos['st_plano']['primeira_com_apoio'])
+
+    def test_help_after_independent_success_does_not_erase_first_result(self):
+        self.check_plan('after')
+        self.assertFalse(self.s.planejamentos['st_plano']['primeira_com_apoio'])
+        self.assertTrue(self.s.st_conq_foco)
+
+    def test_wrong_first_plan_and_supported_metric_do_not_award_focus(self):
+        self.check_plan('after', first_correct=False)
+        self.assertFalse(self.s.st_conq_foco)
+        self.setUp()
+        self.check_plan(None, support_metric=True)
+        self.assertFalse(self.s.st_conq_foco)
+
+    def test_legacy_coverage_is_not_rewritten_or_existing_achievement_revoked(self):
+        self.s.st_plano_primeira_cobertura = 2
+        self.s.st_d15_metrica = True
+        self.s.aprendizagem = {'st_d15_plano': True, 'st_d15_metrica': True}
+        self.s.planejamentos['st_plano'] = {'selecionados': [0, 1], 'cobertura': 2, 'total': 2, 'primeira_cobertura': 2}
+        self.s.planejamento_sel = [2, 3]
+        self.ns['planejamento_conferir']('st_plano', self.ns['ST_PLANO_ITENS'], [0, 1])
+        self.assertEqual(2, self.s.planejamentos['st_plano']['primeira_cobertura'])
+        self.assertIsNone(self.s.planejamentos['st_plano']['primeira_com_apoio'])
+        self.ns['st_checar_conquistas']()
+        self.assertTrue(self.s.st_conq_foco)
+        self.s.aprendizagem['st_d15_plano'] = False
+        self.ns['st_checar_conquistas']()
+        self.assertTrue(self.s.st_conq_foco)
 
     def test_every_guided_teaching_menu_uses_the_decision_id(self):
         for path in (ROOT / 'game/story').rglob('*.rpy'):
@@ -65,6 +188,17 @@ class OrientacaoTests(unittest.TestCase):
                 self.assertIn('questao=', line, (path, n + 1))
                 if len(ids) == 1:
                     self.assertIn('questao="%s"' % ids.pop(), line, (path, n + 1))
+
+    def test_story_guidance_has_a_translatable_contextual_reason(self):
+        for path in (ROOT / 'game/story').rglob('*.rpy'):
+            for n, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines()):
+                if 'ajuda=True' not in line:
+                    continue
+                self.assertNotIn('Compare o efeito desta alternativa', line, (path, n + 1))
+                self.assertIn('orientacao=_(', line, (path, n + 1))
+                reason = re.search(r'orientacao=_\(("(?:[^"\\]|\\.)*")\)', line)
+                self.assertIsNotNone(reason, (path, n + 1))
+                self.assertGreater(len(reason.group(1)), 80, (path, n + 1))
 
 
 class AjudaTests(unittest.TestCase):

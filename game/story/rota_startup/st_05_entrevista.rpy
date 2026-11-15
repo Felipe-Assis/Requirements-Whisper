@@ -37,7 +37,7 @@ label st_05_entrevista:
     menu (tipo="trabalho", questao="st_d05_episodio"):
         "Como você começa?"
 
-        "[NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Posso. Foi semana passada, inclusive.")):
+        "[NOME_ST_ESTUDANTE], você pode contar a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
             $ st_decidir("st_d05_episodio", True)
             $ add_friendship_point("st_estudante", 1)
             st_estudante "Posso. Foi semana passada, inclusive."
@@ -49,7 +49,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) Essa pergunta oferece duas soluções prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que dói."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
-                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Ah, isso eu conto. Foi semana passada.")):
+                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
                     st_estudante "Ah, isso eu conto. Foi semana passada."
 
         "Você usaria mais se a tela tivesse menos botões?":
@@ -59,7 +59,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) Ela pode dizer sim por educação. Menos botões é uma hipótese nossa, não um relato dela."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
-                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Tá. Então deixa eu contar o que aconteceu semana passada.")):
+                "[NOME_ST_ESTUDANTE], me conta a última vez em que isso aconteceu?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
                     st_estudante "Tá. Então deixa eu contar o que aconteceu semana passada."
 
     $ advance_minutes(10)
@@ -81,7 +81,7 @@ label st_05_entrevista:
     menu (tipo="trabalho", questao="st_d05_ambiguidade"):
         "O que fazer com \"fácil\"?"
 
-        "Pergunto o que ela precisa conseguir fazer naquela situação." (ajuda=True, orientacao=_("Naquela hora? Apagar o almoço repetido, sem medo de apagar o certo. E ver o total voltar ao normal.")):
+        "Pergunto o que ela precisa conseguir fazer naquela situação." (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):
             $ st_decidir("st_d05_ambiguidade", True)
             st_estudante "Naquela hora? Apagar o almoço repetido, sem medo de apagar o certo. E ver o total voltar ao normal."
             show st_mentora neutral at left_zoom
@@ -93,7 +93,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) [NOME_ST_MOBILE] vai entender uma coisa, [NOME_ST_QUALIDADE] outra e a [NOME_ST_ESTUDANTE] uma terceira. Ninguém consegue testar \"fácil\"."
             menu (tipo="trabalho", questao="st_d05_ambiguidade"):
                 "Como você pergunta de novo?"
-                "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora.")):
+                "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):
                     st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora."
                     show st_mentora thinking at left_zoom
                     st_mentora "Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando."
@@ -104,7 +104,7 @@ label st_05_entrevista:
             st_mentora "(baixinho) Trocou um adjetivo por dois. O resultado esperado continua sem nome."
             menu (tipo="trabalho", questao="st_d05_ambiguidade"):
                 "Como você pergunta de novo?"
-                "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora.")):
+                "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):
                     st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora."
                     show st_mentora thinking at left_zoom
                     st_mentora "Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando."
@@ -128,7 +128,7 @@ label st_05_entrevista:
     menu (tipo="trabalho", questao="st_d05_conflito"):
         "Como você conduz a discordância?"
 
-        "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
+        "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
             $ st_decidir("st_d05_conflito", True)
             $ add_friendship_point("st_ceo", 1)
             $ add_friendship_point("st_estudante", 1)
@@ -141,7 +141,7 @@ label st_05_entrevista:
             st_mentora "Espera. Se a [NOME_ST_ESTUDANTE] sai daqui sem ser ouvida, os 800 do beta continuam desinstalando. E a métrica do [NOME_ST_CEO] cai junto."
             menu (tipo="trabalho", questao="st_d05_conflito"):
                 "Como você recomeça?"
-                "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
+                "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
                     $ add_friendship_point("st_estudante", 1)
 
         "Fico com a [NOME_ST_ESTUDANTE] e descarto o Open Finance.":
@@ -152,7 +152,7 @@ label st_05_entrevista:
             st_mentora "A vontade de não lançar tudo à mão é real, e o [NOME_ST_CEO] vai trazer o pedido de volta mais forte. Descartar não resolve."
             menu (tipo="trabalho", questao="st_d05_conflito"):
                 "Como você recomeça?"
-                "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Compare o efeito desta alternativa com o pedido antes de confirmar.")):
+                "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
                     $ add_friendship_point("st_ceo", 1)
 
     $ advance_minutes(20)

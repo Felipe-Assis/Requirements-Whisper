@@ -33,7 +33,7 @@ label st_06_classificacao:
     menu (tipo="trabalho", questao="st_d06_funcional"):
         "Em qual coluna vai este post-it?"
 
-        "Funcional: é um comportamento que o app executa." (ajuda=True, orientacao=_("Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total.")):
+        "Funcional: é um comportamento que o app executa." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
             $ st_decidir("st_d06_funcional", True)
             show st_qualidade neutral at right_zoom
             st_qualidade "Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total."
@@ -44,7 +44,7 @@ label st_06_classificacao:
             st_qualidade "Ele descreve uma ação e um resultado. Se fosse não funcional, eu mediria tempo ou carga, e não teria como testar a exclusão."
             menu (tipo="trabalho", questao="st_d06_funcional"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
                     st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou."
 
         "Ideia a validar.":
@@ -53,7 +53,7 @@ label st_06_classificacao:
             st_mentora "Já temos um episódio e nove avaliações. Isso é necessidade confirmada."
             menu (tipo="trabalho", questao="st_d06_funcional"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
                     show st_qualidade neutral at right_zoom
                     st_qualidade "Funcional. Ideia a validar é para o que ninguém contou ainda. Esse a [NOME_ST_ESTUDANTE] contou com valor e tudo."
 
@@ -64,7 +64,7 @@ label st_06_classificacao:
     menu (tipo="trabalho", questao="st_d06_nao_funcional"):
         "Como você classifica?"
 
-        "Não funcional, e precisa de número: abrir em até 2 segundos em 95%% das vezes, num celular de entrada com 4G." (ajuda=True, orientacao=_("Oxe, já veio com a medida! Com isso eu monto o teste amanhã.")):
+        "Não funcional, e precisa de número: abrir em até 2 segundos em 95%% das vezes, num celular de entrada com 4G." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
             $ st_decidir("st_d06_nao_funcional", True)
             show st_qualidade neutral at right_zoom
             st_qualidade "Oxe, já veio com a medida! Com isso eu monto o teste amanhã."
@@ -75,7 +75,7 @@ label st_06_classificacao:
             st_qualidade "A lista existir é funcional. A velocidade é uma qualidade, e qualidade se mede."
             menu (tipo="trabalho", questao="st_d06_nao_funcional"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem número, não tem como medir.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
                     st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem número, não tem como medir."
 
         "Não funcional, e \"rápido\" já é suficiente.":
@@ -84,7 +84,7 @@ label st_06_classificacao:
             st_qualidade "[NOME_ST_MOBILE] vai achar rápido no celular dele, de topo de linha. A [NOME_ST_ESTUDANTE], com o celular de 2019, não."
             menu (tipo="trabalho", questao="st_d06_nao_funcional"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
                     st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir."
 
     $ advance_minutes(25)
@@ -94,7 +94,7 @@ label st_06_classificacao:
     menu (tipo="trabalho", questao="st_d06_ideia"):
         "Onde ele entra?"
 
-        "Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD." (ajuda=True, orientacao=_("Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende.")):
+        "Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
             $ st_decidir("st_d06_ideia", True)
             show st_mentora neutral at left_zoom
             st_mentora "Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende."
@@ -105,7 +105,7 @@ label st_06_classificacao:
             st_mentora "Ninguém contou um episódio sobre isso ainda, e depende de um parceiro autorizado. Se virar obrigatório agora, ocupa o espaço da exclusão segura."
             menu (tipo="trabalho", questao="st_d06_ideia"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
                     show st_qualidade neutral at right_zoom
                     st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código."
 
@@ -115,7 +115,7 @@ label st_06_classificacao:
             st_mentora "A [NOME_ST_ESTUDANTE] não quer agora, com o total errado. A vontade de digitar menos aparece em seis avaliações. Fica como hipótese."
             menu (tipo="trabalho", questao="st_d06_ideia"):
                 "O que você faz com o post-it?"
-                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro.")):
+                "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
                     show st_qualidade neutral at right_zoom
                     st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro."
 

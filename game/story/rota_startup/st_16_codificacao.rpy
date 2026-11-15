@@ -42,7 +42,7 @@ label st_16_codificacao:
     menu (tipo="trabalho", questao="st_d16_abordagem"):
         "Como você implementa o cartão?"
 
-        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.")):
+        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
             $ st_escolher_abordagem("teste_pr")
             show st_techlead neutral at right_zoom
             st_techlead "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo."
@@ -68,7 +68,7 @@ label st_16_codificacao:
         menu (tipo="trabalho", questao="st_d16_abordagem"):
             "O que você ajusta no plano?"
 
-            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão." (ajuda=True, orientacao=_("E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar.")):
+            "Começo pelos dois testes da Bia e deixo o PR do tamanho do cartão." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
                 $ st_escolher_abordagem("teste_pr")
                 st_techlead "Perdemos meio dia, não dois."
                 st_techlead "E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar."
@@ -129,7 +129,7 @@ label st_16_codificacao:
     menu (tipo="trabalho", questao="st_d16_review"):
         "Que comentário você deixa no PR do Davi?"
 
-        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True, orientacao=_("E o teste do id repetido é literalmente o motivo do PR existir. Corrigindo.")):
+        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
             $ st_decidir("st_d16_review", True)
             show st_mobile serious at left_zoom
             st_mobile "Pô, nem vi. Botei esse log pra depurar e esqueci lá."
@@ -154,10 +154,10 @@ label st_16_codificacao:
         st_techlead "Vamos ler juntos. Primeiro, a linha do log: o que ela grava sobre a Bia?"
         st_techlead "Depois, o túnel: qual teste mostraria que o mesmo lançamento chegando duas vezes vira um gasto só?"
 
-        menu (tipo="trabalho", questao="st_16_codificacao_questao_4"):
+        menu (tipo="trabalho", questao="st_d16_review"):
             "Como você reescreve o comentário?"
 
-            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True, orientacao=_("{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}")):
+            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
                 "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}"
                 show st_mobile neutral at left_zoom
                 st_mobile "Agora sim. Sei onde, sei por quê e sei o que fazer. Corrigindo."

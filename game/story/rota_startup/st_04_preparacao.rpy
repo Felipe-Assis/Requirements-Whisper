@@ -43,7 +43,7 @@ label st_04_preparacao:
     menu (tipo="trabalho", questao="st_d04_roteiro"):
         "Como você prepara o roteiro?"
 
-        "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos." (ajuda=True, orientacao=_("Se a [NOME_ST_ESTUDANTE] contar algo que bate com os 14 post-its, ótimo. Se contar algo que não está em nenhum, melhor ainda.")):
+        "Perguntas abertas sobre situações recentes, com os dados das avaliações para confirmar o que ouvirmos." (ajuda=True, orientacao=_("Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.")):
             $ st_decidir("st_d04_roteiro", True)
             show st_mentora neutral at left_zoom
             st_mentora "Isso. Os dados dizem onde cavar; a conversa diz por quê."
@@ -56,7 +56,7 @@ label st_04_preparacao:
             st_qualidade "E se o desenho resolver a coisa errada, a gente só descobre depois de construir."
             menu (tipo="trabalho", questao="st_d04_roteiro"):
                 "Como você ajusta o roteiro?"
-                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver.")):
+                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.")):
                     show st_mentora neutral at left_zoom
                     st_mentora "Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver."
 
@@ -67,7 +67,7 @@ label st_04_preparacao:
             st_mentora "Pergunta de sim ou não fecha a conversa. A gente quer que ela abra."
             menu (tipo="trabalho", questao="st_d04_roteiro"):
                 "Como você ajusta o roteiro?"
-                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Perfeito. Com uma história de verdade, os números ganham sentido.")):
+                "Troco por perguntas sobre a última vez que o problema aconteceu e levo os números como apoio." (ajuda=True, orientacao=_("Perguntas abertas sobre episódios recentes revelam o que aconteceu sem sugerir a resposta. Cruzar o relato com as avaliações permite conferir a recorrência e investigar divergências.")):
                     show st_mentora neutral at left_zoom
                     st_mentora "Perfeito. Com uma história de verdade, os números ganham sentido."
 
