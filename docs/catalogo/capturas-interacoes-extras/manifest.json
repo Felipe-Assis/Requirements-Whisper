@@ -1,0 +1,2527 @@
+{
+ "descricao": "Capturas reais do motor Ren'Py 8.5.3 (1920x1080) das famílias extras: universidade, campeonato, cinema e sidequests (Prova e Mostra). Sem mock, sem imagem gerada, sem rede.",
+ "fonte": {
+  "head_do_codigo": "6752d3891d7fb4c209a82169ad011af636447f20",
+  "branch": "Felipe-Assis/catalogo-extras-capturas",
+  "base_main": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+  "instrumento": {
+   "arquivo": "game/tests/catalogo_extras_capturas.rpy",
+   "sha256": "839ad4a0d12aa2d8c712348673b1e069db79cc17df56dbed79ce125aa91ed365",
+   "suite": "catalogo_extras_capturas",
+   "opt_in": true
+  },
+  "comando": "python renpy.py <worktree> test catalogo_extras_capturas --savedir <pasta-exclusiva-no-X> --overwrite-screenshots",
+  "ambiente": {
+   "RW_INSPECAO_FASE": "extras",
+   "RW_INSPECAO_DIR": "<pasta-exclusiva-no-X>"
+  }
+ },
+ "total_capturas": 72,
+ "capturas_publicadas": 66,
+ "capturas": [
+  {
+   "id": "campeonato_documento_notebook",
+   "arquivo": "campeonato_documento_notebook.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "notebook_registros",
+   "tipo": "interacao",
+   "estado_observado": "documento da copa aberto no notebook, antes da consulta",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "fa5543242648b15691680e6cb53686bbfca04b87d0f3e23589cc43f6c16128e0",
+    "bytes": 806490,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "c0644f60e7aca01c530294dfc54172f5defa42ae9525c490ca8723ad9f968950",
+    "bytes": 95435,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_documento_notebook_maior",
+   "arquivo": "campeonato_documento_notebook_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "notebook_registros",
+   "tipo": "interacao",
+   "estado_observado": "documento da copa aberto no notebook, antes da consulta",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "c72451a01a9ee0743d6c7b49e9b134116817716ff0743bb26fbec47ce9e4fad6",
+    "bytes": 777501,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3ce5bc037af23a04a4ccde815f9b904ca83b081d9162a90603932f84dedda630",
+    "bytes": 92022,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_formulario_entrada",
+   "arquivo": "campeonato_formulario_entrada.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "entrada",
+   "estado_observado": "formulário da copa no encontro de conferência, antes de escolher o elenco",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "1a57e17dc85cf9772431bc594fe8f0c337271d95100cbeceddf7f7473d5b38e2",
+    "bytes": 724717,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "4942d1af0c21718aa825e276eb2f9b9fb56a8bb4c856ae8724e7ccabd7da62fd",
+    "bytes": 113394,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_formulario_entrada_maior",
+   "arquivo": "campeonato_formulario_entrada_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "entrada",
+   "estado_observado": "formulário da copa no encontro de conferência, antes de escolher o elenco",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "f3f6039e3ba4cbc5075ff733deab326b4e91b551d1cd6884619f36371f12665f",
+    "bytes": 755827,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "2eb9c7e134411045d0c2112fef7bc04e059a1cb5213e229872f56c0d3dc7fba9",
+    "bytes": 127097,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_formulario_rolado",
+   "arquivo": "campeonato_formulario_rolado.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "elenco de 5 escolhido; formulário rolado até o envio",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "5683cdb37e48fe649263c72d9ceefc5e6cb8bee11ec62c13a210f39db0336a48",
+    "bytes": 675752,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "0fe3709cf958561070f9ee205a11d09eec19801a931a1988be9317a19cbcdb0e",
+    "bytes": 91678,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_formulario_rolado_maior",
+   "arquivo": "campeonato_formulario_rolado_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "elenco de 5 escolhido; formulário rolado até o envio",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "3ae78908bfcfb92ac992f355ffad9da848a60dcbfdf5f2e1dfc852998d8bb0d3",
+    "bytes": 718910,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "f67a157520f6679f18e2aec723a20113f9b1678d6fe267bf4c9ddd805c0e9410",
+    "bytes": 105244,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_pedido_conferido",
+   "arquivo": "campeonato_pedido_conferido.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "resultado",
+   "estado_observado": "pedido conferido com Danilo; resultado mostrado na tela",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0,
+    "pedido": "validado",
+    "erros": []
+   },
+   "original_png": {
+    "sha256": "29744185ed346cf36d2bfb31403b00eb0c985d6c6618bc16a9b92aab84f08986",
+    "bytes": 698170,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "1ca2cd53820b889b18938aadfb668c83653851d77719c14ba3a36759b862cafe",
+    "bytes": 96981,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_pedido_conferido_maior",
+   "arquivo": "campeonato_pedido_conferido_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "resultado",
+   "estado_observado": "pedido conferido com Danilo; resultado mostrado na tela",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0,
+    "pedido": "validado",
+    "erros": []
+   },
+   "original_png": {
+    "sha256": "a8a9bc91fc415f8910c5b49f75cf1a53675a05ffba04a8b07648268942577747",
+    "bytes": 715663,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "af49e97101961df6a4ff40980a782b3d9eedd1cd8ff5ec36b0ef6b8501407535",
+    "bytes": 106336,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_pedido_enviado",
+   "arquivo": "campeonato_pedido_enviado.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "pedido enviado; ainda sem conferência de Danilo",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0,
+    "pedido": "recebido"
+   },
+   "original_png": {
+    "sha256": "000d7b00974adf0445a55bd0058c6208c604334e42711c01bd8168e16bb8d9d1",
+    "bytes": 688925,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "ffb83c80f87bf1d45f7149775b52d3bfd530310c92104c5d0fa215df4ee966e3",
+    "bytes": 93153,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_pedido_enviado_maior",
+   "arquivo": "campeonato_pedido_enviado_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "pedido enviado; ainda sem conferência de Danilo",
+   "testcase": "campeonato_formulario",
+   "fatos": {
+    "hora": "11:30",
+    "im_minutos": 180,
+    "energia_semana": 1,
+    "transicoes": 0,
+    "pedido": "recebido"
+   },
+   "original_png": {
+    "sha256": "11bc4f1cbce2b916a0a084163572662e8b460e737f3aef43652f071c0e3adf3e",
+    "bytes": 712464,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "a2a6672cbb0150d66ebe9b5a7cced6663135d55cb23e11993f91c9530b934d3d",
+    "bytes": 103474,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_avisos",
+   "arquivo": "campeonato_site_avisos.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "aba Avisos",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "a1652df2b190805f2deebea9ac12b639a1e392b15575bf62a1af8ed97c337d9f",
+    "bytes": 206835,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3fee700ea95fccc5a113fd561879b55895f4ef6619e1fc523d0f8141cb76b284",
+    "bytes": 43626,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_avisos_maior",
+   "arquivo": "campeonato_site_avisos_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "aba Avisos",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "adeb118c357a8fb28bd051c4cdd657ccc052f592d54d81e42a2f6a6ff695771d",
+    "bytes": 212483,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "5451a2360fe88786c7021c6966aded99022a146c4052e7c3929748e6c0c1b486",
+    "bytes": 46303,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_jogos",
+   "arquivo": "campeonato_site_jogos.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "consulta do site da copa, aba inicial",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "3078442490d814b5917e1bc8efb1374b4380e73229faa74338705691c1187798",
+    "bytes": 253157,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "fa496e2989af528615eb3fc57c401c9b86da2182c84dcb383023d46aaf68620c",
+    "bytes": 67479,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_jogos_maior",
+   "arquivo": "campeonato_site_jogos_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "consulta do site da copa, aba inicial",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "f7e1097b186c4d3954aa9a2db64ff335ef16a3380bb6bfd93e47d9b1e644aecd",
+    "bytes": 277746,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "87d5016c4f4f074c641ddb8439811594f49cfa2dbca472ca5c12738b35583b37",
+    "bytes": 76748,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_regulamento",
+   "arquivo": "campeonato_site_regulamento.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "regulamento aberto sobre o site",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "consulta_sem_custo": true
+   },
+   "original_png": {
+    "sha256": "b2ffd8a634d72113f439e9064926ef466e8b544a4438b4641288e64050267713",
+    "bytes": 264787,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "fd61a5e206f4bc174415b8b6a90836e71cad6453af577bac6176316d8b66c9b2",
+    "bytes": 80278,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "campeonato_site_regulamento_maior",
+   "arquivo": "campeonato_site_regulamento_maior.jpg",
+   "familia": "campeonato",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "copa_site",
+   "tipo": "interacao",
+   "estado_observado": "regulamento aberto sobre o site",
+   "testcase": "campeonato_consulta",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "consulta_sem_custo": true
+   },
+   "original_png": {
+    "sha256": "cf6a2cf10dc12df2b8e052dc7a10f6b942c1eaa00430da03125f1fcdc2ac040a",
+    "bytes": 294526,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "9cff946c171851a6f591bedd91431ac0da10604f76a97593009dc4d7b0051e4b",
+    "bytes": 91548,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_abertura_recusada",
+   "arquivo": "cinema_abertura_recusada.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "say",
+   "tipo": "interacao",
+   "estado_observado": "abertura opcional recusada: nenhum quadro, nenhum custo",
+   "testcase": "cinema_projecao_recusada",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "retorno": false
+   },
+   "original_png": {
+    "sha256": "677767b9964c32cf282a1d4e6f2530a9fd27b7b92822a3e709cfd2d6af8bb584",
+    "bytes": 3706038,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "952266e3cffe08550ff81e64d6d0c92e6131c5d76395f9e72a547d69fc45afae",
+    "bytes": 92541,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_convite_sessao",
+   "arquivo": "cinema_convite_sessao.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "entrada",
+   "estado_observado": "convite para assistir ao filme ou deixar a sessão para depois",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "185cee02167a33afcd09fc9596e6d73e2419baa716d4b516435a4fd212bb961e",
+    "bytes": 4688833,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "7c212ae83a5a09660855240d09ce12eb047726a7b5ff868f40d645297ab604b1",
+    "bytes": 114379,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_convite_sessao_maior",
+   "arquivo": "cinema_convite_sessao_maior.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "entrada",
+   "estado_observado": "convite para assistir ao filme ou deixar a sessão para depois",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "433728cfeb9d5341385ab3285507fed22ad0f7921427e124a2fc44f0c351b14a",
+    "bytes": 4629135,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "c04cf6027e62e17130a6f8036d2936cd078a11903d1d33f6cb9365aaba6b64e1",
+    "bytes": 116578,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_final",
+   "arquivo": "cinema_quadro_final.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "último quadro; o filme só conta como assistido ao avançar daqui",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "6b1e143488c1db3842a2282d0db542ddd96c3be40491812ece39584e913586f4",
+    "bytes": 4490450,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "a3d6894f11cb4f02468cece86caf9d31ddd17099fe7528343e2f9fc1534418e0",
+    "bytes": 122393,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_final_maior",
+   "arquivo": "cinema_quadro_final_maior.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "último quadro; o filme só conta como assistido ao avançar daqui",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "a62f3eec8d49beefc1c84934457c750a64acfdafe1402d6e90e6879f71b57fe2",
+    "bytes": 4481344,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "56d7f6b3df6b506d73772924cfe6e0b465ad15885054f85a8ead860ab8398e41",
+    "bytes": 123013,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_primeiro",
+   "arquivo": "cinema_quadro_primeiro.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "primeiro quadro da projeção; Próximo quadro ou Encerrar exibição",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "0f1bd12737d515b61170570ffcf907af173d59cf198d0ad374ea61a826d85cc5",
+    "bytes": 4464553,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "2ec0209c08f7cf5dbe7293b35012787a8424565d760c5ab8eb51b3f0bcf27d27",
+    "bytes": 119529,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_primeiro_maior",
+   "arquivo": "cinema_quadro_primeiro_maior.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "primeiro quadro da projeção; Próximo quadro ou Encerrar exibição",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "b4601baa34ac163bda79fb0528c251d5d42a9c6afccffae71f4c63f00dc33edb",
+    "bytes": 4454998,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "abacdbd6eb62a129a83c8ae5d570a568192bb90b453580775b7d4e9377a2693b",
+    "bytes": 120237,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_segundo",
+   "arquivo": "cinema_quadro_segundo.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "segundo quadro",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "b3a4c465b739da0dad509a232812dbf1e61f0d90e98ca331df44017b617a93b5",
+    "bytes": 4527452,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b0522d8ddee0ac53b7159c4cf96357a966d0a40c2da10262ece936056000e4c0",
+    "bytes": 122890,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_quadro_segundo_maior",
+   "arquivo": "cinema_quadro_segundo_maior.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "cinema_quadro",
+   "tipo": "interacao",
+   "estado_observado": "segundo quadro",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "06f7c9b9d916c75b2316b03ec26e51151f0865bc31b57d820a20b93d7d9e730c",
+    "bytes": 4517115,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "02ee061ba8f200f899a909aa6a89f14ea7f9f8eafb013ba297604a59f68a5550",
+    "bytes": 123447,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_resultado",
+   "arquivo": "cinema_resultado.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "say",
+   "tipo": "resultado",
+   "estado_observado": "sessão concluída; relógio e minutos do tempo livre inalterados pela exibição",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "assistido": true,
+    "retorno": true
+   },
+   "original_png": {
+    "sha256": "2c684923ddf6256fe42c51b87155fb82ff6d8e75cbfcf907f282ff1de0cb5919",
+    "bytes": 3496591,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "cdc3c3f8506ac04d22e069a01ef6b2c6d9ae745207704c3e24f9f8fa4daa67aa",
+    "bytes": 90234,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "cinema_resultado_maior",
+   "arquivo": "cinema_resultado_maior.jpg",
+   "familia": "cinema",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "say",
+   "tipo": "resultado",
+   "estado_observado": "sessão concluída; relógio e minutos do tempo livre inalterados pela exibição",
+   "testcase": "cinema_sessao_completa",
+   "fatos": {
+    "hora": "19:00",
+    "im_minutos": 60,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "assistido": true,
+    "retorno": true
+   },
+   "original_png": {
+    "sha256": "df2b96812ba5a1818c12adff5cae0c8957c622e7958445ec0763a8dba18981c5",
+    "bytes": 3192552,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "82c1db3e77ec5ef160e6a66bddb986c05fb0f3f4007d98868fdc4ba568d0f08d",
+    "bytes": 83065,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_convite",
+   "arquivo": "mostra_convite.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "entrada",
+   "estado_observado": "convite do favor: aceitar, conferir a agenda ou recusar; nada aceito ainda",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "aceito": false
+   },
+   "original_png": {
+    "sha256": "31d77c1346ace326a8953a8d5f60ccd8fd4d73cbb5f67aca88f20a976fa02bf9",
+    "bytes": 5048392,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b76a83601621df797dfa3705d203b7ade0336f40a684716a23d163fd16bce341",
+    "bytes": 141366,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_convite_maior",
+   "arquivo": "mostra_convite_maior.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "entrada",
+   "estado_observado": "convite do favor: aceitar, conferir a agenda ou recusar; nada aceito ainda",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "aceito": false
+   },
+   "original_png": {
+    "sha256": "e405d6e06c2ed210493840361ec8676d8317164ef3a81cd52af2c06ed28d49b0",
+    "bytes": 5012787,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b6afa6b803d2e9d0df67339b575764897527ead6ac294230eb659b9d4aecfd03",
+    "bytes": 145017,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_folha_entrada",
+   "arquivo": "mostra_folha_entrada.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "favor_folha",
+   "tipo": "entrada",
+   "estado_observado": "folha Os três cartões aberta, sem opção escolhida",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "adbf0fa0cfdcd4f5dc4abdbd5a7fd4d27a468d8ad2f419f40de32109c796396a",
+    "bytes": 791090,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3382f16ae71a11dcc09c18746f5084bd44fe63770f84bf240b2603433afec198",
+    "bytes": 90121,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_folha_entrada_maior",
+   "arquivo": "mostra_folha_entrada_maior.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "favor_folha",
+   "tipo": "entrada",
+   "estado_observado": "folha Os três cartões aberta, sem opção escolhida",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "d89843ff480daf01d49f1390ae5ac7b45a406083de56ef35fc9cd800341d3a57",
+    "bytes": 832257,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "882910fd97b4a5cd0c20fa5faafe6438eb123d3f1dd7cb4c45f57b4f45a6b315",
+    "bytes": 102159,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_folha_opcao",
+   "arquivo": "mostra_folha_opcao.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "favor_folha",
+   "tipo": "interacao",
+   "estado_observado": "opção escolhida: a prévia aparece e Confirmar escolha fica disponível (diferente da Prova)",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "selecionada_no_escopo": "problema"
+   },
+   "original_png": {
+    "sha256": "5a817659e711c7f00705106de3c2724c5f833490967e047e3ff54e1e9ed6d413",
+    "bytes": 790465,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "20821ea469baeb109f0073c3a9941d2b827ed6d22c1687e49493674fd6452224",
+    "bytes": 98376,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_folha_opcao_maior",
+   "arquivo": "mostra_folha_opcao_maior.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "favor_folha",
+   "tipo": "interacao",
+   "estado_observado": "opção escolhida: a prévia aparece e Confirmar escolha fica disponível (diferente da Prova)",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "selecionada_no_escopo": "problema"
+   },
+   "original_png": {
+    "sha256": "758784cf7e20a80c17ff7b68d35a5e514dcb1b38d24e314e60c11178db06ce84",
+    "bytes": 835352,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "598f619018b6f285d2915e38310265b58726fa454155ae8d4efdecfb8f57c8a8",
+    "bytes": 106347,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_papel",
+   "arquivo": "mostra_papel.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "favor aceito; escolha do papel na mostra (apresentar ou ajudar na montagem)",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "aceito": true
+   },
+   "original_png": {
+    "sha256": "65eab24cc78bbc55607b2c3aadb1854677858d5a71a8e3b3d086988ee5f6fae2",
+    "bytes": 5001224,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "142d84b2b6255dcade6101835795ccf29972d2698fa3f62a2eaabb3f8d77806e",
+    "bytes": 139276,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "mostra_papel_maior",
+   "arquivo": "mostra_papel_maior.jpg",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "favor aceito; escolha do papel na mostra (apresentar ou ajudar na montagem)",
+   "testcase": "mostra_cartoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "aceito": true
+   },
+   "original_png": {
+    "sha256": "3b546a32c0eb96c8764660bb536174c128de1831a70ce618c7189fbb7c36a13c",
+    "bytes": 5038469,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "eee121d6f576c887b4741259144c340531b0fefb4b70b32e6b59c9a358d2af61",
+    "bytes": 144616,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_entrega_escolha",
+   "arquivo": "prova_entrega_escolha.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "menu para entregar, rever ou guardar rascunho; nada entregue ainda",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "entregue": false
+   },
+   "original_png": {
+    "sha256": "c5d42e0eda18e185c6f299d7602bd0c56c918155e24abb358cccf047a5e0127a",
+    "bytes": 5056833,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "99acf1ef5305ea2fbb70ed34887423735c8760640c889c85b5d6613fa94b6ce2",
+    "bytes": 141834,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_entrega_escolha_maior",
+   "arquivo": "prova_entrega_escolha_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "menu para entregar, rever ou guardar rascunho; nada entregue ainda",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "entregue": false
+   },
+   "original_png": {
+    "sha256": "d9d650d36ac8b0336d61f1ceb26cba1a5a913985632a17c436fea82cfdaf13f6",
+    "bytes": 5018225,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "725669d3c82096bec4b29f989f4e47e9e3b8b645d0ddbffe34b883eb4d2a841f",
+    "bytes": 146484,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_entregue",
+   "arquivo": "prova_entregue.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "say",
+   "tipo": "resultado",
+   "estado_observado": "respostas entregues; nota original calculada e guardada",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "entregue": true,
+    "nota_original": 10,
+    "resposta_2": "ambiguidade"
+   },
+   "original_png": {
+    "sha256": "8d777d72271ac0496a979f29091ae049a9e829ca08a913a42fabe2ecb69d8924",
+    "bytes": 3778687,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "53e39dc0e84884fa1dabb57ebfd15ab65d035088bf2df377e0f52ede7e57f0f7",
+    "bytes": 111039,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_entregue_maior",
+   "arquivo": "prova_entregue_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "say",
+   "tipo": "resultado",
+   "estado_observado": "respostas entregues; nota original calculada e guardada",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "entregue": true,
+    "nota_original": 10,
+    "resposta_2": "ambiguidade"
+   },
+   "original_png": {
+    "sha256": "a9e2908c72ab2d7c3218c286f730fbcd226657c7c3f936c6e37a25bf5d392e0c",
+    "bytes": 3494109,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b3c00dbbfb5b548eaf4d5487309ab3d1857fa9a52ecfcfa514b640b9166d7179",
+    "bytes": 108916,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_folha_devolvida",
+   "arquivo": "prova_folha_devolvida.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "favor_folha",
+   "tipo": "interacao",
+   "estado_observado": "folha devolvida com a nota original; não altera a avaliação do estágio",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_original": 4
+   },
+   "original_png": {
+    "sha256": "88f01896284d5134e4d6b877f6ba8cc8d6e1718ea8ab58170635659582f73c82",
+    "bytes": 586208,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3b7f9ba67f43dbe1daa06d19ee55df0abd491c704c80450d0116fa9690c3be2c",
+    "bytes": 61612,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_folha_devolvida_maior",
+   "arquivo": "prova_folha_devolvida_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "favor_folha",
+   "tipo": "interacao",
+   "estado_observado": "folha devolvida com a nota original; não altera a avaliação do estágio",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_original": 4
+   },
+   "original_png": {
+    "sha256": "2ceb83c7af3c567d1173631df610efbb6ce4433410e95ea7f5ec3dfcf5104b60",
+    "bytes": 613669,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "caae4cae0530cb882bda834525b4369c2c94851ae9effb3237f01c2b7cac816c",
+    "bytes": 67945,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_oferta_acesso",
+   "arquivo": "prova_oferta_acesso.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "folha aceita; convite para conferir uma janela de visita (só depois, pela agenda)",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "item_folha_prova": true,
+    "acesso": null
+   },
+   "original_png": {
+    "sha256": "2b788eb2b8facaa25c81b9686888da47960c41170c745796c7f3e83bcad170ca",
+    "bytes": 5076805,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "7027bcbe39580f2f61df7be6d9fdd88815133e65dbf04600a8175117b84d3e88",
+    "bytes": 144753,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_oferta_acesso_maior",
+   "arquivo": "prova_oferta_acesso_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "folha aceita; convite para conferir uma janela de visita (só depois, pela agenda)",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "item_folha_prova": true,
+    "acesso": null
+   },
+   "original_png": {
+    "sha256": "9291778fa182bd23e333a4a0886958f1706c05731b5198dedc2d23b74afd2858",
+    "bytes": 5009750,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b9aab2729f6215f7cfc7ae6055fc0afbb418f980b9f1012fef06502974eabbb8",
+    "bytes": 147265,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_oferta_lembranca",
+   "arquivo": "prova_oferta_lembranca.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "revisão feita; Helena oferece a folha corrigida; aceitar ou deixar com ela",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_original": 4,
+    "nota_revisada": 10,
+    "item_folha_prova": false
+   },
+   "original_png": {
+    "sha256": "3a82cb3e8a60e2d641c5d8bf417c3589693acc7a35b079e58efd7152ea4defc5",
+    "bytes": 5073582,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "580838ebfdc6664ab3b90e46f3b8096fafa7720b483a4ad1a199c9d5dff510ba",
+    "bytes": 143570,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_oferta_lembranca_maior",
+   "arquivo": "prova_oferta_lembranca_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "revisão feita; Helena oferece a folha corrigida; aceitar ou deixar com ela",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_original": 4,
+    "nota_revisada": 10,
+    "item_folha_prova": false
+   },
+   "original_png": {
+    "sha256": "8af17837c3fec0d03642cb3dcebcd0d18a707056579d893258d1f1b84ab03b7f",
+    "bytes": 4991397,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3a8a6f6968c5a263ff6e0ca2ddbaa6815484a161a46d80cf0e41ad82dd96b08b",
+    "bytes": 144424,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_1_entrada",
+   "arquivo": "prova_questao_1_entrada.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "prova_questao",
+   "tipo": "entrada",
+   "estado_observado": "questão 1 aberta, sem opção escolhida",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "cbbbfe77caa073738e5823ed64c2fe8b042050de2b48ae481a193eef6396304a",
+    "bytes": 646872,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "8d911321c481289a2b0b3c520e1368f4674aacbcfae0fd473f0808a2cba68b02",
+    "bytes": 78078,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_1_entrada_maior",
+   "arquivo": "prova_questao_1_entrada_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "prova_questao",
+   "tipo": "entrada",
+   "estado_observado": "questão 1 aberta, sem opção escolhida",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "b8287d6540fa763a49b8d2c6ed535cdd78b8221a201cba6b24faa6cfb0cb392f",
+    "bytes": 691713,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "4755cb68595e4cbc4f37c8d01eca27cbf122b3a38a4b6d8687fbb5f8f76ba57f",
+    "bytes": 89107,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_1_opcao_clicada",
+   "arquivo": "prova_questao_1_opcao_clicada.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "prova_questao",
+   "tipo": "interacao",
+   "estado_observado": "opção clicada: a variável de tela selecionada fica definida, mas a folha não mostra a prévia e o botão Confirmar escolha continua desativado nesta tela (achado do motor, produto não alterado)",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "selecionada_no_escopo": "registro_verificacao"
+   },
+   "original_png": {
+    "sha256": "0ef1ecac9f5df0ba28dac4139dec38fd098985b9c3f5ae0d7823fcef886679d8",
+    "bytes": 646910,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "797553555baa59a9349b545b09069f6db6dd3448ecedd77af93775614276245a",
+    "bytes": 78063,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_1_opcao_clicada_maior",
+   "arquivo": "prova_questao_1_opcao_clicada_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "prova_questao",
+   "tipo": "interacao",
+   "estado_observado": "opção clicada: a variável de tela selecionada fica definida, mas a folha não mostra a prévia e o botão Confirmar escolha continua desativado nesta tela (achado do motor, produto não alterado)",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "selecionada_no_escopo": "registro_verificacao"
+   },
+   "original_png": {
+    "sha256": "a0587a41f25905c8552ae4339b63a0a67b91cb0ab7f16e664da8078f00a190d8",
+    "bytes": 691896,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "0c950e907be11cb8d3a28a784f569f324eacb9dc861c07a971832a84871bda5a",
+    "bytes": 89211,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_2_entrada",
+   "arquivo": "prova_questao_2_entrada.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "prova_questao",
+   "tipo": "entrada",
+   "estado_observado": "questão 2 aberta depois de Resolver comigo na 1 (caminho que avança); resposta 1 guardada",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "resposta_1": "registro_verificacao"
+   },
+   "original_png": {
+    "sha256": "6cd0326ff7b0077973bf0dd486768f85b1524913183bc9766ec81da678e6871e",
+    "bytes": 541497,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "5b0f48fa4620826a6268e8f8d144c4a3a6a9fb48755e43191d45869c80814ee0",
+    "bytes": 86554,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_questao_2_entrada_maior",
+   "arquivo": "prova_questao_2_entrada_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "prova_questao",
+   "tipo": "entrada",
+   "estado_observado": "questão 2 aberta depois de Resolver comigo na 1 (caminho que avança); resposta 1 guardada",
+   "testcase": "prova_questoes",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "resposta_1": "registro_verificacao"
+   },
+   "original_png": {
+    "sha256": "5c4a07a5625df7e89300f0aecfed534f6a3369d072187296e90d7fcb0e180027",
+    "bytes": 588914,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "388d30d35e7cc59d4d5ea19e4662ccfeb674b94dc9323c2a7f9803aef3569e9e",
+    "bytes": 101518,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_revisao_escolha",
+   "arquivo": "prova_revisao_escolha.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "escolha entre completar a resposta ou guardar a primeira versão",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_revisada": null
+   },
+   "original_png": {
+    "sha256": "c07cb36b48c22010edc2545a9994c69212bb83f7a111c1c15d5e216955ae33e8",
+    "bytes": 5050678,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "536bd7218fd85fdb80846e58c2d32b80a0eb3bd3711357c6f80cd2c979c6854e",
+    "bytes": 146004,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "prova_revisao_escolha_maior",
+   "arquivo": "prova_revisao_escolha_maior.jpg",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "choice",
+   "tipo": "interacao",
+   "estado_observado": "escolha entre completar a resposta ou guardar a primeira versão",
+   "testcase": "prova_devolutiva",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_revisada": null
+   },
+   "original_png": {
+    "sha256": "5508d663e5697381ab1e3afcc383a8ee39b81f767fa2016bd61dec1e91b0908c",
+    "bytes": 4971213,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "8826f8a5c31d57ed8e72ab76fea5da2a3157843783990dabe5ac8c418c1b22f7",
+    "bytes": 148898,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_capacidade_corporativo",
+   "arquivo": "universidade_capacidade_corporativo.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "tema capacidade com três cartões escolhidos; mostra a sobrecarga sem mudar o prazo",
+   "testcase": "universidade_capacidade_corporativo",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "minutos_selecionados": 105
+   },
+   "original_png": {
+    "sha256": "e347b1a18a12ba26eb7aff72a9b18119ac1fad8eadbc5de03ecdaffc518c1e32",
+    "bytes": 455985,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "3d6c42ab5bdce4cec31bb00ce83ca0692bfd6b87769de1015ae19aa6b35683f6",
+    "bytes": 110382,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_criterio_defeito_startup",
+   "arquivo": "universidade_criterio_defeito_startup.jpg",
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "critério experimentado: a troca de versão mostra um defeito antes do teste",
+   "testcase": "universidade_criterio_startup",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "startup",
+     "tema": "criterio",
+     "modo": "experimentar",
+     "ideia": "",
+     "ordem": [
+      "enfeite",
+      "lista",
+      "resposta"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": true,
+     "testado": false,
+     "guardado": false,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Troque a versão da folha e repita o cancelamento. A amostra do projeto não foi tocada."
+    }
+   },
+   "original_png": {
+    "sha256": "400bd17971556047a025534182e75c8048b3fa22aa9ed158ec34b83a76a4aab6",
+    "bytes": 410759,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "a0c0ee8db395b2c6f939e3690b04a15ccee1befde8e14a9ac44e7004fe039e63",
+    "bytes": 106028,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_criterio_testado_startup",
+   "arquivo": "universidade_criterio_testado_startup.jpg",
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "cancelar a troca prova o critério; versão testada",
+   "testcase": "universidade_criterio_startup",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "startup",
+     "tema": "criterio",
+     "modo": "experimentar",
+     "ideia": "",
+     "ordem": [
+      "enfeite",
+      "lista",
+      "resposta"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 2,
+     "defeito": true,
+     "testado": true,
+     "guardado": false,
+     "cartoes": [],
+     "interacoes": 2,
+     "feedback": "A tela disse Cancelado, mas um lembrete sumiu. A mensagem não basta para conferir os dados."
+    }
+   },
+   "original_png": {
+    "sha256": "57d6d9f892ba0b1af2dcf9ca28c38895b709f55c4980cc9137499eaf27902dcc",
+    "bytes": 406761,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "83a197951788ceef1e730e0de9bde61f96ed11fa5f01138c7b3838d3641c82de",
+    "bytes": 105267,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_entrada_corporativo",
+   "arquivo": "universidade_entrada_corporativo.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "aula aberta antes de escolher tema e modo",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "a592c62c93bf7549cf7d05d12c05c8809b0fbeba4f79245ae8376c4049a458a5",
+    "bytes": 418978,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "b2e46d53b6c7b1cb6c02b5b238199e611b66fd5d8abf04113cdaf3dd262f8bfa",
+    "bytes": 103263,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_entrada_corporativo_maior",
+   "arquivo": "universidade_entrada_corporativo_maior.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "aula aberta antes de escolher tema e modo",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "9af32d490c271933f5ccd7fa870e07208c15816b9e8b551c94ef0b572ae4188e",
+    "bytes": 425841,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "365be3811980aa70913baece92c7dc256e532286ae492f34de6929ea416813b9",
+    "bytes": 106231,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_entrada_saude",
+   "arquivo": "universidade_entrada_saude.jpg",
+   "familia": "universidade",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "folha da aula aberta (chamada direta do label), antes de escolher modo",
+   "testcase": "universidade_aula_saude",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   },
+   "original_png": {
+    "sha256": "30a5dbe906a8c0c931e26b68474ed928e26ad88307f3af48852ccb424a55af0d",
+    "bytes": 374793,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "16b0e918b5d84b6a3ca0a5412d371585ec1c3c2c24058701553f07355ed43454",
+    "bytes": 102091,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_entrada_saude_maior",
+   "arquivo": "universidade_entrada_saude_maior.jpg",
+   "familia": "universidade",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "folha da aula aberta (chamada direta do label), antes de escolher modo",
+   "testcase": "universidade_aula_saude",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   },
+   "original_png": {
+    "sha256": "e1393b531c72404f16467eb79aea39d96152c13eb80098cda2e943969cb069cb",
+    "bytes": 385198,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "593c99ceb97011ee8bc4811c4b74898890c9d0c4e3c6aec208d2d2dff347d2d8",
+    "bytes": 105051,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_entrada_startup",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "aula aberta antes de escolher tema e modo",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "a592c62c93bf7549cf7d05d12c05c8809b0fbeba4f79245ae8376c4049a458a5",
+    "bytes": 418978,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_entrada_corporativo",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  },
+  {
+   "id": "universidade_entrada_startup_maior",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "entrada",
+   "estado_observado": "aula aberta antes de escolher tema e modo",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0
+   },
+   "original_png": {
+    "sha256": "9af32d490c271933f5ccd7fa870e07208c15816b9e8b551c94ef0b572ae4188e",
+    "bytes": 425841,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_entrada_corporativo_maior",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  },
+  {
+   "id": "universidade_interacao_corporativo",
+   "arquivo": "universidade_interacao_corporativo.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "corporativo",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    }
+   },
+   "original_png": {
+    "sha256": "924a408ff3cd9248f7f7f4f1f1f970fd5c6bce827d0c6e09a035821b10e288cb",
+    "bytes": 423442,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "77f2f11f2163088299a6df1e423c714c4f310f0f50c6dfe27705c9a72ef6f28a",
+    "bytes": 106076,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_interacao_corporativo_maior",
+   "arquivo": "universidade_interacao_corporativo_maior.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "corporativo",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    }
+   },
+   "original_png": {
+    "sha256": "c1d06be956163b8a684823314e306a554684a400a742ccae638e5aacbf5dbf37",
+    "bytes": 427900,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "c392d6d060da2c9bc770812c88a973c3e7b9b623d895285e5c4b8ae29727c5f7",
+    "bytes": 109204,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_interacao_saude",
+   "arquivo": "universidade_interacao_saude.jpg",
+   "familia": "universidade",
+   "rota": "saude",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula_saude",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "saude",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    },
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   },
+   "original_png": {
+    "sha256": "140f3338b8d35fe83df42cd2d5d1144b73a95f219d2d90c7b8f32e8a4f1e3b8c",
+    "bytes": 382368,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "468fdc3f5c04edee20c0304a326f3fa5c331fd1ee46f8e620bbb99a0583ffcc5",
+    "bytes": 104933,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_interacao_saude_maior",
+   "arquivo": "universidade_interacao_saude_maior.jpg",
+   "familia": "universidade",
+   "rota": "saude",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula_saude",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "saude",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    },
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   },
+   "original_png": {
+    "sha256": "ef1e6ed46293b9924c3b097d3600e53ddef294dd5f23ce3c037483d51cffa331",
+    "bytes": 386131,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "ac511f711b000c947710506531042d4245abc10f05513ab16396f36b08e99fac",
+    "bytes": 108047,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_interacao_startup",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "normal",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "startup",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    }
+   },
+   "original_png": {
+    "sha256": "924a408ff3cd9248f7f7f4f1f1f970fd5c6bce827d0c6e09a035821b10e288cb",
+    "bytes": 423442,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_interacao_corporativo",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  },
+  {
+   "id": "universidade_interacao_startup_maior",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "maior",
+   "tela": "universidade_aula",
+   "tipo": "interacao",
+   "estado_observado": "modo exemplo e ideia de foco escolhidos; nada concluído",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "atividade": {
+     "rota": "startup",
+     "tema": "hierarquia",
+     "modo": "exemplo",
+     "ideia": "foco",
+     "ordem": [
+      "resposta",
+      "lista",
+      "enfeite"
+     ],
+     "pendente": false,
+     "antes": 3,
+     "depois": 3,
+     "defeito": false,
+     "testado": false,
+     "guardado": true,
+     "cartoes": [],
+     "interacoes": 1,
+     "feedback": "Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior."
+    }
+   },
+   "original_png": {
+    "sha256": "c1d06be956163b8a684823314e306a554684a400a742ccae638e5aacbf5dbf37",
+    "bytes": 427900,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_interacao_corporativo_maior",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  },
+  {
+   "id": "universidade_resultado_corporativo",
+   "arquivo": "universidade_resultado_corporativo.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "normal",
+   "tela": "",
+   "tipo": "resultado",
+   "estado_observado": "aula concluída: o relógio avança 60 min (18:30 para 19:30); minutos do tempo livre e energia já tinham sido cobrados ao abrir a aula, uma única vez; registro anotado",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "19:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "registro_novo": true,
+    "aplicacao": null
+   },
+   "original_png": {
+    "sha256": "6d00803164bc21014d0accdacf8b296e8d30bfa858e6757b1ddd5e11e491dae1",
+    "bytes": 4076872,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "d9c6b916c8e4ffd711736473479f647724fa50138399bbca683474e32a368251",
+    "bytes": 145676,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_resultado_corporativo_maior",
+   "arquivo": "universidade_resultado_corporativo_maior.jpg",
+   "familia": "universidade",
+   "rota": "corporativo",
+   "texto": "maior",
+   "tela": "",
+   "tipo": "resultado",
+   "estado_observado": "aula concluída: o relógio avança 60 min (18:30 para 19:30); minutos do tempo livre e energia já tinham sido cobrados ao abrir a aula, uma única vez; registro anotado",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "19:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "registro_novo": true,
+    "aplicacao": null
+   },
+   "original_png": {
+    "sha256": "3b071b34e543f9713a7f52adf257b0cfbbc723b90513b0af2382e296b482005e",
+    "bytes": 3784494,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "publicado_jpeg": {
+    "sha256": "131d40e25b0baf2bae06729467db85e51d7ebb9f47bd8d3ec4b175e32d9ac8e4",
+    "bytes": 139924,
+    "largura": 1440,
+    "altura": 810,
+    "qualidade": 72
+   }
+  },
+  {
+   "id": "universidade_resultado_startup",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "normal",
+   "tela": "",
+   "tipo": "resultado",
+   "estado_observado": "aula concluída: o relógio avança 60 min (18:30 para 19:30); minutos do tempo livre e energia já tinham sido cobrados ao abrir a aula, uma única vez; registro anotado",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "19:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "registro_novo": true,
+    "aplicacao": null
+   },
+   "original_png": {
+    "sha256": "6d00803164bc21014d0accdacf8b296e8d30bfa858e6757b1ddd5e11e491dae1",
+    "bytes": 4076872,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_resultado_corporativo",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  },
+  {
+   "id": "universidade_resultado_startup_maior",
+   "arquivo": null,
+   "familia": "universidade",
+   "rota": "startup",
+   "texto": "maior",
+   "tela": "",
+   "tipo": "resultado",
+   "estado_observado": "aula concluída: o relógio avança 60 min (18:30 para 19:30); minutos do tempo livre e energia já tinham sido cobrados ao abrir a aula, uma única vez; registro anotado",
+   "testcase": "universidade_aula",
+   "fatos": {
+    "hora": "19:30",
+    "im_minutos": 30,
+    "energia_semana": 7,
+    "transicoes": 0,
+    "registro_novo": true,
+    "aplicacao": null
+   },
+   "original_png": {
+    "sha256": "3b071b34e543f9713a7f52adf257b0cfbbc723b90513b0af2382e296b482005e",
+    "bytes": 3784494,
+    "largura": 2880,
+    "altura": 1620,
+    "guardado": "X (fora do repositório)"
+   },
+   "igual_a": "universidade_resultado_corporativo_maior",
+   "observacao": "mesmos bytes da captura citada: a tela é idêntica nesta rota; não foi duplicada."
+  }
+ ],
+ "estados_sem_imagem": [
+  {
+   "id": "universidade_resultado_saude",
+   "familia": "universidade",
+   "rota": "saude",
+   "estado_observado": "ideia guardada; a chamada direta não passa pela intermissão e por isso não cobra minutos nem energia",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "registro_novo": true,
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   }
+  },
+  {
+   "id": "universidade_resultado_saude_maior",
+   "familia": "universidade",
+   "rota": "saude",
+   "estado_observado": "ideia guardada; a chamada direta não passa pela intermissão e por isso não cobra minutos nem energia",
+   "fatos": {
+    "hora": "18:30",
+    "im_minutos": 90,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "registro_novo": true,
+    "instrumento": "label universidade_aula_aberta chamado direto"
+   }
+  },
+  {
+   "id": "prova_devolutiva_fim",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "estado_observado": "favor concluído; lembrança aceita, sem janela pedida",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_revisada": 10,
+    "item_folha_prova": true,
+    "acesso": false
+   }
+  },
+  {
+   "id": "prova_devolutiva_fim_maior",
+   "familia": "sidequest-prova",
+   "rota": "saude",
+   "estado_observado": "favor concluído; lembrança aceita, sem janela pedida",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0,
+    "nota_revisada": 10,
+    "item_folha_prova": true,
+    "acesso": false
+   }
+  },
+  {
+   "id": "mostra_folha_confirmada",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "estado_observado": "escolha confirmada; a conversa continua",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   }
+  },
+  {
+   "id": "mostra_folha_confirmada_maior",
+   "familia": "sidequest-mostra",
+   "rota": "saude",
+   "estado_observado": "escolha confirmada; a conversa continua",
+   "fatos": {
+    "hora": "15:00",
+    "im_minutos": 210,
+    "energia_semana": 8,
+    "transicoes": 0
+   }
+  }
+ ]
+}
