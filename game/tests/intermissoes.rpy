@@ -330,7 +330,10 @@ testsuite intermissoes:
         pause until screen "im_deslocamento"
         click pos (960, 540)
         pause until screen "im_transicao" timeout 5
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
@@ -345,7 +348,10 @@ testsuite intermissoes:
         click "Conversar com Davi"
         pause until screen "im_transicao" timeout 5
         assert eval IM_DIAG.telas[-1] == "cartao"
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
         click id "im_interior_mapa"
@@ -354,7 +360,10 @@ testsuite intermissoes:
         click id "im_encerrar"
         pause until screen "im_transicao" timeout 5
         assert eval IM_DIAG.telas[-1] == "cartao" and (game_hour, game_minute) == (17, 0)
+        pause 0.4
         click pos (960, 540)
+        pause until screen "cenario_endereco" timeout 5
+        keysym "K_RETURN"
         pause until screen "im_resumo" timeout 5
         assert eval (game_hour, game_minute) == (17, 0)
         click id "im_resumo_continuar"

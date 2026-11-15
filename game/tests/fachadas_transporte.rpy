@@ -41,16 +41,23 @@ testsuite fachadas_transporte:
 
     testcase protege_clique_herdado:
         parameter cartao = [False, True]
+        parameter teclado = [False, True]
         $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
         $ rw_ft_info["duracao"] = 30.0
         $ MAPA_TEMPO_CARTAO = 30.0
         $ rw_ft_cartao = cartao
         run Jump("rw_fachadas_transicao_direta")
         pause until screen "im_transicao"
-        click pos (960, 540)
+        if eval teclado:
+            keysym "K_RETURN"
+        else:
+            click pos (960, 540)
         assert screen "im_transicao"
         pause 0.4
-        click pos (960, 540)
+        if eval teclado:
+            keysym "K_RETURN"
+        else:
+            click pos (960, 540)
         pause until "Trajeto encerrado."
 
     testcase trajeto_entrada_save_retorno:
