@@ -1,4 +1,4 @@
-﻿# Direção e inventário de arte
+# Direção e inventário de arte
 
 O quarto usa madeira quente, tecidos azuis, luz suave e objetos ilustrados com contorno marrom fino. Os sprites combinam formas claras, cores suaves e sombras discretas. Para reações pequenas, simplificar a silhueta, manter contorno quente e uma margem clara para funcionar em fundos claros e escuros; evitar efeitos luminosos e detalhes que desapareçam a 112 px.
 
@@ -12,4 +12,4 @@ Referências examinadas: mochila aberta e fechada, cinco objetos, quarto de manh
 
 ## Continuação do piloto
 
-Após composição com o canal alpha real, verificou-se que o aparente halo escuro das prévias dos emotes era RGB sob alpha zero. Foram selecionados nove emotes e produzido um novo par de notebooks; conferir `emotes-piloto.json`, `notebooks.json`, `emotes-folha.png` e `notebook-qa.png`. As observações de rejeição acima referem-se às primeiras tentativas, não aos arquivos posteriores. Os notebooks têm dimensões iguais e enquadramento próximo, mas ainda precisam de calibração da posição e escala no motor e de revisão humana. Seis IDs de emote pedidos seguem sem PNG e podem usar o fallback do motor até nova produção.
+Após composição com o canal alpha real, verificou-se que o aparente halo escuro das prévias dos emotes era RGB sob alpha zero. Foram selecionados nove emotes e produzido um novo par de notebooks; conferir `emotes-piloto.json`, `notebooks.json`, `emotes-folha.png` e `notebook-qa.png`. As observações de rejeição acima referem-se às primeiras tentativas, não aos arquivos posteriores. Os notebooks têm dimensões iguais e enquadramento próximo, mas ainda precisam de calibração da posição e escala no motor e de revisão humana. Os 15 IDs pedidos têm PNG individual; a folha de conferência apresenta os 15 em ordem do contrato.
