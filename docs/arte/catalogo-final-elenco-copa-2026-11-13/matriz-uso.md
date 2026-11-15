@@ -21,20 +21,20 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/gui/button/radio_selected_foreground.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/button/slot_hover_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/gui/button/slot_idle_background.png | interface /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
-| game/gui/favores/academia.svg | interface / aceleradora, bandejao, torre_vertice |  | seletor dinâmico identificado |  |
+| game/gui/favores/academia.svg | interface / aceleradora, bandejao, instituto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/animais.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/campus_avesso.svg | interface / predio_projeto |  | seletor dinâmico identificado |  |
 | game/gui/favores/catalogo.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/cineclube.svg | interface / aceleradora, bandejao, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/concurso_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
 | game/gui/favores/copa_aterro.svg | interface / aterro |  | seletor dinâmico identificado |  |
-| game/gui/favores/feira.svg | interface / praca_campus |  | seletor dinâmico identificado |  |
+| game/gui/favores/feira.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/foto_joice.svg | interface / casa_joice, galeria, orla, praca_campus |  | seletor dinâmico identificado |  |
-| game/gui/favores/jantar.svg | interface / casarao, predio_projeto |  | seletor dinâmico identificado |  |
+| game/gui/favores/jantar.svg | interface / casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/mostra.svg | interface / aceleradora, casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/portfolio.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/prova.svg | interface / predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
-| game/gui/favores/varal_chuva.svg | interface / aterro |  | seletor dinâmico identificado |  |
+| game/gui/favores/varal_chuva.svg | interface / torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/favores/voluntariado.svg | interface / casarao, predio_projeto, torre_vertice |  | seletor dinâmico identificado |  |
 | game/gui/frame.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/gui/game_menu.png | interface /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -225,7 +225,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/bg/transicao_onibus.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus | seletor dinâmico identificado |  |
 | game/images/bg/transicao_onibus_dia.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_dia | seletor dinâmico identificado |  |
 | game/images/bg/transicao_onibus_noite.png | transição / academia, aceleradora, aterro, bandejao, cafe_esquina, casa_joice, casarao, cineclube, galeria, instituto, mercado, orla, pontes, praca_campus, predio_projeto, republica, subestacao, torre_vertice | transicao_onibus_noite | seletor dinâmico identificado |  |
-| game/images/bg/transito_botafogo_manha.png | cenário / casarao | bg transito_botafogo_manha, transito_botafogo_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/bg/transito_botafogo_manha.png | cenário /  | bg transito_botafogo_manha, transito_botafogo_manha | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/bg/transito_manha.png | cenário / aceleradora, casarao, predio_projeto, republica | bg transito_manha, transito_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/transito_noite.png | cenário / predio_projeto, republica | bg transito_noite, transito_noite | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/bg/transito_tarde.png | cenário / instituto, predio_projeto | bg transito_tarde, transito_tarde | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -273,14 +273,16 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/cgs/u2.png | CG / torre_vertice | cg_u2, u2 | seletor dinâmico identificado |  |
 | game/images/cgs/u5.png | CG / torre_vertice | cg_u5, u5 | seletor dinâmico identificado |  |
 | game/images/characters/aline/neutral.png | personagem / torre_vertice | neutral | seletor dinâmico identificado |  |
+| game/images/characters/aline/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/aline/positive.png | personagem / aceleradora, instituto, predio_projeto, republica | positive | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_neutral.png | personagem / aceleradora | retorno_neutral | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_positive.png | personagem / aceleradora, casarao, predio_projeto, republica | retorno_positive | seletor dinâmico identificado |  |
 | game/images/characters/aline/retorno_thinking.png | personagem / aceleradora, casarao, predio_projeto, republica | retorno_thinking | seletor dinâmico identificado |  |
 | game/images/characters/aline/thinking.png | personagem / aceleradora, casarao, instituto, mercado, predio_projeto, republica, subestacao, torre_vertice | thinking | seletor dinâmico identificado |  |
-| game/images/characters/amigo/base.png | personagem / aceleradora, casarao, instituto, predio_projeto, republica, torre_vertice | base, npc_roommate neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/characters/amigo/portrait.png | personagem / casarao, predio_projeto, republica, subestacao, torre_vertice | portrait | seletor dinâmico identificado |  |
+| game/images/characters/amigo/base.png | personagem / torre_vertice | base, npc_roommate neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/characters/amigo/portrait.png | personagem / torre_vertice | portrait | seletor dinâmico identificado |  |
 | game/images/characters/bento/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/characters/bento/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/bento/positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/bento/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/bento/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
@@ -314,18 +316,21 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/copa_danilo/b_copia.png | personagem / aterro | copa_danilo b_copia | seletor dinâmico identificado |  |
 | game/images/characters/copa_danilo/b_diferencas.png | personagem / aterro | copa_danilo b_diferencas | seletor dinâmico identificado |  |
 | game/images/characters/copa_danilo/b_escuta.png | personagem / aterro | copa_danilo b_escuta | seletor dinâmico identificado |  |
+| game/images/characters/copa_danilo/portrait.png | personagem / aterro | copa_danilo portrait | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/a_anotando.png | personagem / aterro | copa_renato a_anotando | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/a_narrando.png | personagem / aterro | copa_renato a_narrando | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/a_notebook.png | personagem / aterro | copa_renato a_notebook | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/b_celular.png | personagem / aterro | copa_renato b_celular | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/b_conversa.png | personagem / aterro | copa_renato b_conversa | seletor dinâmico identificado |  |
 | game/images/characters/copa_renato/b_seta.png | personagem / aterro | copa_renato b_seta | seletor dinâmico identificado |  |
+| game/images/characters/copa_renato/portrait.png | personagem / aterro | copa_renato portrait | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/a_aberto.png | personagem / aterro | copa_tomas a_aberto | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/a_comparando.png | personagem / aterro | copa_tomas a_comparando | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/a_prancheta.png | personagem / aterro | copa_tomas a_prancheta | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/b_banco.png | personagem / aterro | copa_tomas b_banco | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/b_cartao.png | personagem / aterro | copa_tomas b_cartao | seletor dinâmico identificado |  |
 | game/images/characters/copa_tomas/b_reserva.png | personagem / aterro | copa_tomas b_reserva | seletor dinâmico identificado |  |
+| game/images/characters/copa_tomas/portrait.png | personagem / aterro | copa_tomas portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_ai/concentrated.png | personagem / predio_projeto | concentrated, developer_ai concentrated | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/developer_ai/portrait.png | personagem / predio_projeto | developer_ai portrait | seletor dinâmico identificado |  |
 | game/images/characters/developer_ai/positive.png | personagem / predio_projeto, republica | developer_ai enthusiastic, developer_ai positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -418,6 +423,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/favor_nina/portrait.png | personagem / mercado |  | seletor dinâmico identificado |  |
 | game/images/characters/favor_nina/reacao.png | personagem / mercado | favor_nina reacao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/helena/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/characters/helena/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/helena/positive.png | personagem / aceleradora |  | seletor dinâmico identificado |  |
 | game/images/characters/helena/retorno_neutral.png | personagem / aceleradora |  | seletor dinâmico identificado |  |
 | game/images/characters/helena/retorno_positive.png | personagem / aceleradora |  | seletor dinâmico identificado |  |
@@ -442,36 +448,42 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/joice/passeio_thinking.png | personagem / casa_joice, galeria, orla, praca_campus | joice passeio_thinking, passeio_thinking | seletor dinâmico identificado |  |
 | game/images/characters/joice/portrait.png | personagem / casa_joice, galeria, orla, praca_campus | joice portrait | seletor dinâmico identificado |  |
 | game/images/characters/malu/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/characters/malu/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/retorno_thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/malu/thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/characters/nara/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/retorno_thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/nara/thinking.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_celia/neutral.png | personagem /  | saude_npc_celia neutral | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_celia/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_celia/positive.png | personagem /  | saude_npc_celia positive | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_celia/retorno_neutral.png | personagem /  | saude_npc_celia retorno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/retorno_positive.png | personagem /  | saude_npc_celia retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/retorno_thinking.png | personagem /  | saude_npc_celia retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_celia/thinking.png | personagem /  | saude_npc_celia thinking | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_ivo/neutral.png | personagem /  | saude_npc_ivo neutral | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_ivo/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_ivo/positive.png | personagem /  | saude_npc_ivo positive | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_ivo/retorno_neutral.png | personagem /  | saude_npc_ivo retorno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_ivo/retorno_positive.png | personagem /  | saude_npc_ivo retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_ivo/retorno_thinking.png | personagem /  | saude_npc_ivo retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/saude_npc_ivo/thinking.png | personagem /  | saude_npc_ivo thinking | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/neutral.png | personagem /  | saude_npc_recepcao neutral | seletor dinâmico identificado |  |
+| game/images/characters/saude_npc_recepcao/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/positive.png | personagem /  | saude_npc_recepcao positive | seletor dinâmico identificado |  |
 | game/images/characters/saude_npc_recepcao/retorno_neutral.png | personagem /  | saude_npc_recepcao retorno_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/saude_npc_recepcao/retorno_positive.png | personagem /  | saude_npc_recepcao retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/saude_npc_recepcao/retorno_thinking.png | personagem /  | saude_npc_recepcao retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/saude_npc_recepcao/thinking.png | personagem /  | saude_npc_recepcao thinking | seletor dinâmico identificado |  |
 | game/images/characters/sergio/neutral.png | personagem / torre_vertice |  | seletor dinâmico identificado |  |
+| game/images/characters/sergio/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/positive.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/retorno_neutral.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/sergio/retorno_positive.png | personagem /  |  | seletor dinâmico identificado |  |
@@ -492,18 +504,21 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/characters/st_mobile/serious.png | personagem / aceleradora, casarao, republica | st_mobile serious | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_mobile/thinking.png | personagem / aceleradora, casarao, republica | st_mobile thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/neutral.png | personagem /  | st_npc_italo neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_italo/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_italo/positive.png | personagem /  | st_npc_italo positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_italo/retorno_neutral.png | personagem /  | st_npc_italo retorno_neutral | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/retorno_positive.png | personagem /  | st_npc_italo retorno_positive | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/retorno_thinking.png | personagem /  | st_npc_italo retorno_thinking | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/characters/st_npc_italo/thinking.png | personagem /  | st_npc_italo thinking | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_joana/neutral.png | personagem /  | st_npc_joana neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_joana/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_joana/positive.png | personagem /  | st_npc_joana positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_joana/retorno_neutral.png | personagem /  | st_npc_joana retorno_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_joana/retorno_positive.png | personagem /  | st_npc_joana retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_joana/retorno_thinking.png | personagem /  | st_npc_joana retorno_thinking | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_joana/thinking.png | personagem /  | st_npc_joana thinking | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_rayane/neutral.png | personagem /  | st_npc_rayane neutral | seletor dinâmico identificado |  |
+| game/images/characters/st_npc_rayane/portrait.png | personagem /  |  | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_rayane/positive.png | personagem /  | st_npc_rayane positive | seletor dinâmico identificado |  |
 | game/images/characters/st_npc_rayane/retorno_neutral.png | personagem /  | st_npc_rayane retorno_neutral | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/characters/st_npc_rayane/retorno_positive.png | personagem /  | st_npc_rayane retorno_positive | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
@@ -642,6 +657,28 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/interiores/trocado_entrevista_dia.png | cenário / casarao | bg startup_sala_vidro_dia, trocado_entrevista_dia | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_entrevista_noite.png | cenário / casarao | bg startup_sala_vidro_noite, trocado_entrevista_noite | seletor dinâmico identificado |  |
 | game/images/evolucao/interiores/trocado_pasta_recibo.png | objeto / torre_vertice | trocado_pasta_recibo | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/afeto.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/alegria.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/alivio.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/cansaco.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/confusao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/constrangimento.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/determinacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/duvida.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/frustracao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/ideia.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/lembranca_caneta.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/preocupacao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/reflexao.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/emotes/riso.png | objeto / cafe_esquina, casa_joice |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/emotes/surpresa.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/mochila_aberta_completa.png | objeto /  | item mochila_aberta_completa, item mochila_aberta_completa_hover, item mochila_aberta_completa_idle, item mochila_aberta_completa_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/notebook_mesa_manha.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/notebook_mesa_noite.png | objeto /  |  | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
+| game/images/evolucao/jogabilidade/transicoes/metro_dia_plataforma.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/transicoes/metro_noite_vagao.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/transicoes/onibus_dia_azul.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/jogabilidade/transicoes/onibus_noite_vermelho.png | objeto /  |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/joice/amostras_tecido.png | objeto / casa_joice, galeria, orla, praca_campus | amostras_tecido | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/evolucao/joice/caderno_colecao.png | objeto / casa_joice, galeria, orla, praca_campus | caderno_colecao | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/joice/casa_chuva.png | cenário / casa_joice | bg joice_casa_chuva, casa_chuva | seletor dinâmico identificado |  |
@@ -650,7 +687,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/evolucao/joice/casa_tarde.png | cenário / casa_joice | bg joice_casa_tarde, casa_tarde | seletor dinâmico identificado |  |
 | game/images/evolucao/objetos/bloco_de_notas.png | objeto / torre_vertice | bloco_de_notas, item bloco_de_notas, item bloco_de_notas_hover, item bloco_de_notas_idle, item bloco_de_notas_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/caneta.png | objeto / cafe_esquina, casarao, predio_projeto, torre_vertice | caneta, item caneta, item caneta_hover, item caneta_idle, item caneta_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/evolucao/objetos/celular.png | objeto / aceleradora, aterro, casarao, instituto, predio_projeto, republica, subestacao, torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/evolucao/objetos/celular.png | objeto / aceleradora, aterro, casarao, cineclube, instituto, mercado, praca_campus, predio_projeto, republica, subestacao, torre_vertice | celular, item celular, item celular_hover, item celular_idle, item celular_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/garrafinha.png | objeto / torre_vertice | garrafinha, item garrafinha, item garrafinha_hover, item garrafinha_idle, item garrafinha_small | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/objetos/notebook.png | objeto / aterro, casarao, instituto, predio_projeto, republica, subestacao, torre_vertice | item notebook, item notebook_aberto, item notebook_aberto_hover, item notebook_aberto_idle, item notebook_aberto_small, item notebook_fechado, item notebook_fechado_hover, item notebook_fechado_idle, item notebook_fechado_small, item notebook_hover, item notebook_idle, notebook | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/evolucao/quarto/celular_manha.png | objeto / torre_vertice | celular_manha | consumidor estático identificado; condições preservadas nas ocorrências |  |
@@ -826,7 +863,7 @@ Todos os arquivos de imagem em game, exceto cache/saves; interface separada dos 
 | game/images/items/celular.png | objeto / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/clock.png | objeto /  | clock | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/garrafinha.png | objeto / republica |  | consumidor estático identificado; condições preservadas nas ocorrências |  |
-| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
+| game/images/items/mochila.png | objeto / aceleradora, aterro, cafe_esquina, casa_joice, casarao, cineclube, mercado, praca_campus, predio_projeto, republica, torre_vertice | item mochila, item mochila_hover, item mochila_idle, item mochila_small, mochila | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_aberta_vazia.png | objeto /  | item mochila_aberta_vazia, item mochila_aberta_vazia_hover, item mochila_aberta_vazia_idle, item mochila_aberta_vazia_small, mochila_aberta_vazia | consumidor estático identificado; condições preservadas nas ocorrências |  |
 | game/images/items/mochila_com_agua.png | objeto /  | item mochila_com_agua, item mochila_com_agua_hover, item mochila_com_agua_idle, item mochila_com_agua_small, mochila_com_agua | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
 | game/images/items/mochila_com_notebook.png | objeto /  | item mochila_com_notebook, item mochila_com_notebook_hover, item mochila_com_notebook_idle, item mochila_com_notebook_small, mochila_com_notebook | declaração/reserva; confirmar alcance | Conferir seletor ou cena antes de integrar/arquivar; ausência literal não prova desuso. |
