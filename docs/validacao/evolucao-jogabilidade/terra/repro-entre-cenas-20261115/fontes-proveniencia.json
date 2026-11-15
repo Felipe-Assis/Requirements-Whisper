@@ -1,0 +1,23 @@
+{
+  "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy": {
+    "b6_blob_sha256": "15f204da60e9a415abb1308fcac1845661cef04340ab36dd45dafa097e7e10b8",
+    "4a_blob_sha256": "fca470e48cf6b62028d166c0246bf6ff52848e274b3dbcc0bf70d4c36ac1cf8b",
+    "snapshot_restaurado_sha256": "675e4db4995824b1dbffc0f898c23b1e0e45ac6e695bc6cffd229b76a9409697",
+    "snapshot_normalizado_lf_sha256": "fca470e48cf6b62028d166c0246bf6ff52848e274b3dbcc0bf70d4c36ac1cf8b",
+    "b6_igual_4a": false
+  },
+  "game/story/act5_implementacao/scene_19_testes_seguranca.rpy": {
+    "b6_blob_sha256": "54d1077556fd54ade877d89a59a073533f4305b4e9d30c5b39a1f56e07096c16",
+    "4a_blob_sha256": "204b23528ad74d05e98ece4686afbc0332044729d0d7462320f6fecf68a981e5",
+    "snapshot_restaurado_sha256": "b80df7c20fcd7daf9434f6c0ce1a4d1361fb785718c39dcfbd4acf3206aad4ad",
+    "snapshot_normalizado_lf_sha256": "204b23528ad74d05e98ece4686afbc0332044729d0d7462320f6fecf68a981e5",
+    "b6_igual_4a": false
+  },
+  "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy": {
+    "b6_blob_sha256": "6dbe14fb06311c73855f2cbcdfbb0807b55b09a7124b4ca9b3c45eb3fa9e7a36",
+    "4a_blob_sha256": "6dbe14fb06311c73855f2cbcdfbb0807b55b09a7124b4ca9b3c45eb3fa9e7a36",
+    "snapshot_restaurado_sha256": "5ba0f6e068613721c36427a54294a225c743dcce8b2b090415fe060cef5359c6",
+    "snapshot_normalizado_lf_sha256": "6dbe14fb06311c73855f2cbcdfbb0807b55b09a7124b4ca9b3c45eb3fa9e7a36",
+    "b6_igual_4a": true
+  }
+}

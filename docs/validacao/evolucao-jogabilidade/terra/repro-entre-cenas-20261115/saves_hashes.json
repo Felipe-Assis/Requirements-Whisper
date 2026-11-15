@@ -1,0 +1,18 @@
+{
+  "False": {
+    "original": "267a70863f2b20d9f42bc3391afda4fc6403e8bf8fae4649027d3d0a9822725a",
+    "copia_leitura": "267a70863f2b20d9f42bc3391afda4fc6403e8bf8fae4649027d3d0a9822725a",
+    "origem_e_copia_iguais": true,
+    "novo_savedir": "df77cb4f7103c8b161559e164c10b93a62339e0b1b62cf2434ef94870cedf108",
+    "novo_game_local": "df77cb4f7103c8b161559e164c10b93a62339e0b1b62cf2434ef94870cedf108",
+    "copias_novas_iguais": true
+  },
+  "True": {
+    "original": "7d75cb44ee56f727f96fd02cf0951fb75afb796f135b3ee8b2cb49a3f01e77f8",
+    "copia_leitura": "7d75cb44ee56f727f96fd02cf0951fb75afb796f135b3ee8b2cb49a3f01e77f8",
+    "origem_e_copia_iguais": true,
+    "novo_savedir": "76fa55f0aada03c0ab9212ff90e154b0197e1d2a999273d8ac85de363c3f20c9",
+    "novo_game_local": "76fa55f0aada03c0ab9212ff90e154b0197e1d2a999273d8ac85de363c3f20c9",
+    "copias_novas_iguais": true
+  }
+}
