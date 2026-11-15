@@ -1,0 +1,561 @@
+{
+ "data": "2026-11-15",
+ "base": "7da77b6 (main integrada)",
+ "reclassificadas_no_mapeamento": [
+  {
+   "legacy_id": "scene_1_quarto_4ba997c7",
+   "id_anterior": "scene_1_quarto_4ba997c7",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_1_quarto_cd595708",
+   "id_anterior": "scene_1_quarto_cd595708",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_1_quarto_dfc74cbf",
+   "id_anterior": "scene_1_quarto_dfc74cbf",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_1_quarto_f7c4b80f",
+   "id_anterior": "scene_1_quarto_f7c4b80f",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_1_quarto_4b5f6aa6",
+   "id_anterior": "scene_1_quarto_4b5f6aa6",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_1_quarto_dabbd332",
+   "id_anterior": "scene_1_quarto_dabbd332",
+   "status_anterior": "mantido",
+   "status_atual": "arquivado_revisao_narrativa",
+   "id_atual": null,
+   "destinos": null,
+   "motivo": "Tutorial em texto substituído pelo guia interativo (game/scripts/mechanics/tutorial_guiado.rpy); a fala saiu de scene_1_quarto e o bloco ficou só como comentário no tl, para consulta.",
+   "prova": "fbde57b removeu a fala de game/story/act1_descoberta/scene_1_quarto.rpy; 85b9e7f comentou o bloco em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy ('# Falas removidas de scene_1_quarto em 2026-11-15')."
+  },
+  {
+   "legacy_id": "scene_4_retorno_casa_8a3a301b",
+   "id_anterior": "scene_4_retorno_casa_8a3a301b",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "080b2d0: game/logic/correspondencia.rpy (sa_doc_anotacoes_sem1); tradução em game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy (strings)."
+  },
+  {
+   "legacy_id": "scene_17_tarde_estudos_tecnicos_8a33bdde",
+   "id_anterior": "scene_17_tarde_estudos_tecnicos_8a33bdde",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Testes automatizados",
+    "Métricas de qualidade de software"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_17_tarde_estudos_tecnicos_7eb295e9",
+   "id_anterior": "scene_17_tarde_estudos_tecnicos_7eb295e9",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Algoritmos de Machine Learning",
+    "Práticas de documentação"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_17_tarde_estudos_tecnicos_583d7df7",
+   "id_anterior": "scene_17_tarde_estudos_tecnicos_583d7df7",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Revisão de código colaborativa"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_5637dbee",
+   "id_anterior": "scene_19_testes_seguranca_5637dbee",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "ByeByeFumo · Checklist de testes"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_c6815bd5",
+   "id_anterior": "scene_19_testes_seguranca_c6815bd5",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Testes de unidade (funções críticas, validação de campos)"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_8982b9cf",
+   "id_anterior": "scene_19_testes_seguranca_8982b9cf",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_51480005",
+   "id_anterior": "scene_19_testes_seguranca_51480005",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_ae417230",
+   "id_anterior": "scene_19_testes_seguranca_ae417230",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_3f323df8",
+   "id_anterior": "scene_19_testes_seguranca_3f323df8",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Cobertura de código (buscando alcançar acima de 80%)"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_404f97a2",
+   "id_anterior": "scene_19_testes_seguranca_404f97a2",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Testes de autenticação, redefinição de senha, e multi-fator"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_1809d6a8",
+   "id_anterior": "scene_19_testes_seguranca_1809d6a8",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Verificação de logs, backups e anonimização de dados"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  },
+  {
+   "legacy_id": "scene_19_testes_seguranca_c215d6a6",
+   "id_anterior": "scene_19_testes_seguranca_c215d6a6",
+   "status_anterior": "mantido",
+   "status_atual": "migrado_para_strings",
+   "id_atual": null,
+   "destinos": [
+    "Plano de resposta a incidentes"
+   ],
+   "motivo": "A fala de lista virou texto de documento consultável (strings _() com tradução própria); não há mais bloco narrativo.",
+   "prova": "df02065: game/logic/correspondencia.rpy (sa_material_estudos); tradução em game/tl/english/estudos_documentos.rpy; o bloco narrativo saiu do tl da cena no mesmo commit."
+  }
+ ],
+ "comentarios_tl_atualizados": [
+  {
+   "id": "scene_3_reuniao_inicial_32918e0b",
+   "id_atual": "scene_3_reuniao_inicial_32918e0b",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+   "comentario_antes": "\"Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.\"",
+   "comentario_depois": "\"{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_3_reuniao_inicial_66d4badd",
+   "id_atual": "scene_3_reuniao_inicial_66d4badd",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+   "comentario_antes": "\"O clima é leve, todos estão curiosos sobre como será trabalhar juntos.\"",
+   "comentario_depois": "\"{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_3_reuniao_inicial_9898ed3b",
+   "id_atual": "scene_3_reuniao_inicial_9898ed3b",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+   "comentario_antes": "\"Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.\"",
+   "comentario_depois": "\"{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_c297cdbb",
+   "id_atual": "scene_4_retorno_casa_c297cdbb",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.\"",
+   "comentario_depois": "\"{i}O dia chega ao fim e, depois de um longo expediente, você embarca no ônibus para casa.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_5f756954",
+   "id_atual": "scene_4_retorno_casa_5f756954",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.\"",
+   "comentario_depois": "\"{i}As luzes da cidade passam rápido pela janela enquanto você relembra tudo o que aconteceu hoje no escritório.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_4c537678",
+   "id_atual": "scene_4_retorno_casa_4c537678",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.\"",
+   "comentario_depois": "\"{i}De volta ao seu quarto, você senta na cama, tira o notebook da mochila e decide revisar as anotações do dia.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_86be03de",
+   "id_atual": "scene_4_retorno_casa_86be03de",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"Você abre o arquivo de anotações:\"",
+   "comentario_depois": "\"{i}Você abre o arquivo de anotações:{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_39927bd5",
+   "id_atual": "scene_4_retorno_casa_39927bd5",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.\"",
+   "comentario_depois": "\"{i}Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_815554b9",
+   "id_atual": "scene_4_retorno_casa_815554b9",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.\"",
+   "comentario_depois": "\"{i}Decide tomar um banho rápido e fazer um lanche, refletindo sobre os desafios e aprendizados do dia.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_5e3a40e0",
+   "id_atual": "scene_4_retorno_casa_5e3a40e0",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"No caminho para a cozinha, você cruza com seu colega de república.\"",
+   "comentario_depois": "\"{i}No caminho para a cozinha, você cruza com seu colega de república.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_4_retorno_casa_054ba4dc",
+   "id_atual": "scene_4_retorno_casa_054ba4dc",
+   "arquivo": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+   "comentario_antes": "\"Vocês conversam rapidamente e logo você volta para o quarto.\"",
+   "comentario_depois": "\"{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_65501ec9",
+   "id_atual": "scene_5_preparacao_entrevista_65501ec9",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"O alarme toca mais uma vez... Você percebe que perdeu a hora!\"",
+   "comentario_depois": "\"{i}O alarme toca mais uma vez... Você percebe que perdeu a hora!{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_aa65b802",
+   "id_atual": "scene_5_preparacao_entrevista_aa65b802",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.\"",
+   "comentario_depois": "\"{i}Num salto, você se veste, arruma a mochila às pressas e corre para não perder o ônibus.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_fff45538",
+   "id_atual": "scene_5_preparacao_entrevista_fff45538",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.\"",
+   "comentario_depois": "\"{i}Enquanto espera o ônibus, você sente aquele frio na barriga: hoje é dia de entrevistar os stakeholders do projeto.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_093ee42c",
+   "id_atual": "scene_5_preparacao_entrevista_093ee42c",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.\"",
+   "comentario_depois": "\"{i}O trânsito parece mais lento que o normal. Você aproveita para revisar rapidamente suas anotações no celular: perguntas sobre funcionalidades, fluxos, restrições e detalhes do dia a dia no Instituto.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_eef9f5cd",
+   "id_atual": "scene_5_preparacao_entrevista_eef9f5cd",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Você percebe um café recém-passado na copa da empresa.\"",
+   "comentario_depois": "\"{i}Você percebe um café recém-passado na copa da empresa.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_94aac7c8",
+   "id_atual": "scene_5_preparacao_entrevista_94aac7c8",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].\"",
+   "comentario_depois": "\"{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_cdde4bbd",
+   "id_atual": "scene_5_preparacao_entrevista_cdde4bbd",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Você pega seu café e sente o calor da xícara ajudar a despertar.\"",
+   "comentario_depois": "\"{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_d796b2f2",
+   "id_atual": "scene_5_preparacao_entrevista_d796b2f2",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Você decide esperar mais um pouco antes de tomar café.\"",
+   "comentario_depois": "\"{i}Você decide esperar mais um pouco antes de tomar café.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_5_preparacao_entrevista_35608a35",
+   "id_atual": "scene_5_preparacao_entrevista_35608a35",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+   "comentario_antes": "\"Alguns minutos depois, tudo pronto para começar a entrevista...\"",
+   "comentario_depois": "\"{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_7_avaliacao_requisitos_7812fad8",
+   "id_atual": "scene_7_avaliacao_requisitos_7812fad8",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+   "comentario_antes": "\"Você abre seu notebook e compartilha o resumo dos requisitos coletados.\"",
+   "comentario_depois": "\"{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_9_retorno_casa_sem2_29b26bc1",
+   "id_atual": "scene_9_retorno_casa_sem2_29b26bc1",
+   "arquivo": "game/tl/english/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+   "comentario_antes": "\"Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia.\"",
+   "comentario_depois": "\"{i}Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_13_retorno_casa_sem3_d4782c6f",
+   "id_atual": "scene_13_retorno_casa_sem3_d4782c6f",
+   "arquivo": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+   "comentario_antes": "\"Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:\"",
+   "comentario_depois": "\"{i}Ao reler cada item, você lembra de uma conversa recente com [NOME_DEVELOPER_QUALITY]:{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_13_retorno_casa_sem3_627b7074",
+   "id_atual": "scene_13_retorno_casa_sem3_627b7074",
+   "arquivo": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+   "comentario_antes": "\"Você aproveita para anotar algumas dicas práticas que ouviu hoje:\"",
+   "comentario_depois": "\"{i}Você aproveita para anotar algumas dicas práticas que ouviu hoje:{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_13_retorno_casa_sem3_8016b644",
+   "id_atual": "scene_13_retorno_casa_sem3_8016b644",
+   "arquivo": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+   "comentario_antes": "\"Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:\"",
+   "comentario_depois": "\"{i}Abre seu aplicativo de notas e compara com o material da disciplina de Engenharia de Software. Um trecho chama a atenção:{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_17_tarde_estudos_tecnicos_cb308762",
+   "id_atual": "scene_17_tarde_estudos_tecnicos_cb308762",
+   "arquivo": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+   "comentario_antes": "\"O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.\"",
+   "comentario_depois": "\"{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_17_tarde_estudos_tecnicos_366dfb95",
+   "id_atual": "scene_17_tarde_estudos_tecnicos_366dfb95",
+   "arquivo": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+   "comentario_antes": "\"Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.\"",
+   "comentario_depois": "\"{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_17_tarde_estudos_tecnicos_4baa9303",
+   "id_atual": "scene_17_tarde_estudos_tecnicos_4baa9303",
+   "arquivo": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+   "comentario_antes": "\"Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.\"",
+   "comentario_depois": "\"{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_21_avaliacao_final_038e0077",
+   "id_atual": "scene_21_avaliacao_final_038e0077",
+   "arquivo": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   "comentario_antes": "\"Você confere os slides, o protótipo rodando e revisa as anotações no notebook.\"",
+   "comentario_depois": "\"{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_21_avaliacao_final_9ba9ca26",
+   "id_atual": "scene_21_avaliacao_final_9ba9ca26",
+   "arquivo": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   "comentario_antes": "\"Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.\"",
+   "comentario_depois": "\"{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_21_avaliacao_final_41772c7a",
+   "id_atual": "scene_21_avaliacao_final_41772c7a",
+   "arquivo": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   "comentario_antes": "\"Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.\"",
+   "comentario_depois": "\"{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  },
+  {
+   "id": "scene_21_avaliacao_final_f4669367",
+   "id_atual": "scene_21_avaliacao_final_f4669367",
+   "arquivo": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+   "comentario_antes": "\"Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.\"",
+   "comentario_depois": "\"{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}\"",
+   "linha_ativa": "inalterada (já igual ao roteiro com itálico)",
+   "motivo": "Roteiro ganhou {i}…{/i} com o mesmo id explícito; o original comentado ficou desatualizado."
+  }
+ ],
+ "arquivos_tl_sha256": {
+  "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy": {
+   "antes": "3b1a290b649aa0719e1a909f3c09773928ee183babfcad08d86a73c823cba414",
+   "depois": "1fb67ac61bc45a779d24535e94b38d12e2da597ff2c069195793fbb0bc1d4f9d"
+  },
+  "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy": {
+   "antes": "bc4c5fbd4c4e44725f90eb03d71aa8a72fa293a1b30bc5465dbb164eb9d9c414",
+   "depois": "e15e8b3735d21b574372f9a8f80b5003275b8ed96e70c138dc8f0a1097cb6e4d"
+  },
+  "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy": {
+   "antes": "ae25104d8fdbbcf55688d1b169c1347efb335409f771d69ba0253e4ccb4ca791",
+   "depois": "23cd6303cd63f8c9e2f615020bbdabe39370f79a805fae5f2a5701e6156d110f"
+  },
+  "game/tl/english/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy": {
+   "antes": "035c82992681c3d61cb90e86ea078ec086731c3bc8e2ee87265fe2153e1166aa",
+   "depois": "124f0165313119f464faba3da36e3d89cdcf77f201f73bfbdc3dab170a34187b"
+  },
+  "game/tl/english/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy": {
+   "antes": "f51e3add0403c4697c670fec87943e756c9ebd8cd5e7c71b5e314ef993bf1ded",
+   "depois": "8e2d188aac42122e50d32a1c67945e545a078f4315101d98e565345bb4e3451e"
+  },
+  "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy": {
+   "antes": "9625af2c04600df62007db557e05975ff24d9fa35afa186b0f8d12b0eb5e483c",
+   "depois": "21456dd7a32d4875ceea6fe56f2209dec82a237e645bc818f4dd16c923070313"
+  },
+  "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy": {
+   "antes": "e9d1503969aebf29aa68df32cb42a1806cef616287ac2e794f51b24a38168ee4",
+   "depois": "2c7e4913f70cf7b185d50621484985a0085385d21876ccb94f8978828b7539aa"
+  },
+  "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy": {
+   "antes": "ce362c359703033a2a5f0e9c379442085e640c1378a7c14cbd1f8c34a1e3c11d",
+   "depois": "45d359cf9f4d1c977eedac7a1b9842526859dce95bfbf1b5e8bd961ae77e9623"
+  }
+ },
+ "linhas_ativas_tl": {
+  "arquivos": 38,
+  "linhas": 2461,
+  "sha256_antes": "6984d0efe438367f46255066300de62bfe5f1a3fabb9db788e5ebc93659f7c77",
+  "sha256_depois": "6984d0efe438367f46255066300de62bfe5f1a3fabb9db788e5ebc93659f7c77",
+  "diferentes": []
+ },
+ "snapshot_files": {
+  "quantidade": 36,
+  "sha256_canonico_antes": "384080c0c23da1321c95bea6c4fb18a966de446887a68274ee0674f40c6aa770",
+  "sha256_canonico_depois": "384080c0c23da1321c95bea6c4fb18a966de446887a68274ee0674f40c6aa770",
+  "iguais": true
+ }
+}
