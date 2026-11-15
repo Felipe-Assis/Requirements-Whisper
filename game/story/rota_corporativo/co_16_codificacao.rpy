@@ -31,7 +31,7 @@ label co_16_codificacao:
     with dissolve
     co_legado "Antes de digitar a primeira linha, me conta. Por onde você começa?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_abordagem"):
         "Como começar a mudança?"
 
         "Aproveitar e refatorar a tela de fechamento do SGC, que é confusa.":
@@ -41,7 +41,7 @@ label co_16_codificacao:
             co_legado "São 4 mil linhas sem teste. Você mudaria o escopo da RFC e o risco de regressão sem ninguém pedir."
             co_legado "A RFC que vai ao CAB fala da camada, não do JSF. Mexer na tela antiga seria outra mudança, com outro risco."
 
-        "Escrever primeiro testes de caracterização do que o SGC faz hoje, inclusive a rotina das 72 h, e depois fazer a mudança pequena na camada." (ajuda=True):
+        "Escrever primeiro testes de caracterização do que o SGC faz hoje, inclusive a rotina das 72 h, e depois fazer a mudança pequena na camada." (ajuda=True, orientacao=_("Testes de caracterização registram o comportamento que o SGC já executa, inclusive as 72 horas. Eles permitem conferir se uma alteração pequena preservou as regras existentes.")):
             $ co_acerto("co_ok_abordagem")
             show co_legado neutral at compasso_posicao(left_zoom)
             with dissolve
@@ -59,10 +59,10 @@ label co_16_codificacao:
         show co_legado thinking at compasso_posicao(left_zoom)
         with dissolve
         co_legado "Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?"
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_abordagem"):
             "Como você reformula?"
 
-            "Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada." (ajuda=True):
+            "Testes que mostram o comportamento atual, inclusive a rotina das 72 h. Depois, a mudança pequena na camada." (ajuda=True, orientacao=_("Testes de caracterização registram o comportamento que o SGC já executa, inclusive as 72 horas. Eles permitem conferir se uma alteração pequena preservou as regras existentes.")):
                 show co_legado neutral at compasso_posicao(left_zoom)
                 with dissolve
                 co_legado "Agora sim. Teste de caracterização registra o que o código faz hoje, mesmo que esteja errado."
@@ -138,7 +138,7 @@ label co_16_codificacao:
     hide tela_farol
     with dissolve
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_review"):
         "Que comentário você faz no pull request?"
 
         "Aprovo: os testes passaram e o [NOME_CO_DEV] tem mais experiência.":
@@ -155,7 +155,7 @@ label co_16_codificacao:
             co_dev "Valeu, ajusto. Mas olha: passou batido que a API aceita descrição vazia vinda da integração."
             co_dev "A tela bloqueia, mas a integração do SGC passa direto."
 
-        "A regra está só na tela. A API também precisa recusar descrição vazia, com um teste para isso." (ajuda=True):
+        "A regra está só na tela. A API também precisa recusar descrição vazia, com um teste para isso." (ajuda=True, orientacao=_("A integração pode chamar a API sem usar a tela. Por isso a descrição obrigatória precisa ser validada no servidor, com teste direto da API, para impedir publicação que contorne a interface.")):
             $ co_acerto("co_ok_review")
             show co_dev thinking at compasso_posicao(right_zoom)
             with dissolve
@@ -166,10 +166,10 @@ label co_16_codificacao:
         show co_dev thinking at compasso_posicao(right_zoom)
         with dissolve
         co_dev "Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] faria. Por onde mais um chamado pode ser resolvido, além da tela?"
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_review"):
             "Como você reformula o comentário?"
 
-            "Pela API da integração. A validação precisa estar no servidor, com um teste que chame a API com descrição vazia." (ajuda=True):
+            "Pela API da integração. A validação precisa estar no servidor, com um teste que chame a API com descrição vazia." (ajuda=True, orientacao=_("A integração pode chamar a API sem usar a tela. Por isso a descrição obrigatória precisa ser validada no servidor, com teste direto da API, para impedir publicação que contorne a interface.")):
                 co_dev "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama."
 
     "{i}[NOME_CO_DEV] escreve o teste novo. Ele falha, como devia. A regra vai para o servidor, e o teste passa.{/i}"

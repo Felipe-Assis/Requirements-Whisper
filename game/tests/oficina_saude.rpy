@@ -22,6 +22,20 @@ testsuite oficina_saude:
         $ bugs_detectados = 2
         $ tempo_gasto = 4
 
+    testcase orientacao_preserva_ensaio_e_entrega:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_sa_antes = (list(sa_cadastro_ordem), dict(sa_cadastro_resultados), dict(projeto_entregas), dict(aprendizagem))
+        run Jump("rw_teste_oficina_saude_ui")
+        advance until screen "sa_oficina_cadastro_tela"
+        click id "sa_cadastro_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        assert eval rw_sa_antes == (list(sa_cadastro_ordem), dict(sa_cadastro_resultados), dict(projeto_entregas), dict(aprendizagem))
+        screenshot rw_insp.cap("orientacao_oficina_saude", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "aprendizagem_oficina_orientacao"
+        assert screen "sa_oficina_cadastro_tela"
+
     testcase gravacao_antes_da_recusa:
         $ sa_teste = sa_cadastro_executar(["gravar", "validar", "duplicidade"], "nome_ausente")
         assert eval sa_teste["resultado"] == "nome_ausente"

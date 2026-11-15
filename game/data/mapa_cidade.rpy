@@ -146,7 +146,7 @@ init python:
     # Duração (s) da caminhada do marcador e da tela de transição por minutos
     # de trajeto: (até N min, segundos).
     MAPA_TEMPO_MARCADOR = 1.0
-    MAPA_TEMPO_TRANSICAO = [(0, 1.0), (10, 1.5), (25, 1.8), (999, 2.0)]
+    MAPA_TEMPO_TRANSICAO = [(0, 2.5), (10, 2.5), (25, 2.5), (999, 2.5)]
     # Com "Transições: desligadas": cartão de texto curto.
     MAPA_TEMPO_CARTAO = 1.0
 

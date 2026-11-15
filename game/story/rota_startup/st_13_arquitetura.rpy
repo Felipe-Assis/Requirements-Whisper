@@ -65,7 +65,7 @@ label st_13_arquitetura:
     st_techlead "Então, [player_name]. Como você evitaria o gasto duplicado?"
     call pista_lembrar("st_p_tunel") from _pl_st13_idempotencia
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d13_idempotencia"):
         "Como evitar o gasto duplicado?"
 
         "Bloquear lançamentos quando o celular estiver sem internet.":
@@ -73,11 +73,11 @@ label st_13_arquitetura:
             show st_mobile serious at right_zoom
             st_mobile "A Bia lança no ônibus e no bandejão, justamente onde o sinal some. Sem poder salvar, ela esquece o gasto e o total fica errado para menos."
             st_techlead "Trocamos um total alto demais por um total baixo demais. Pensa no número do pedido da pizza."
-            menu (tipo="trabalho"):
-                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d13_idempotencia"):
+                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                     st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
 
-        "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True):
+        "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
             $ st_decidir("st_d13_idempotencia", True)
             show st_techlead neutral at center_zoom
             st_techlead "Isso tem nome: idempotência. Pode repetir à vontade que o resultado é o mesmo."
@@ -87,8 +87,8 @@ label st_13_arquitetura:
             show st_techlead thinking at center_zoom
             st_techlead "E os dois cafés de R$ 5 que a Bia toma no mesmo dia? Viram um só. Trocamos um erro por outro."
             st_mobile "Valor e data não dizem quem é quem. Precisa de algo que seja só daquele lançamento."
-            menu (tipo="trabalho"):
-                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d13_idempotencia"):
+                "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                     st_techlead "Isso. Agora o servidor consegue reconhecer um pedido repetido."
 
     show st_techlead neutral at center_zoom
@@ -105,26 +105,26 @@ label st_13_arquitetura:
     st_techlead "Agora os dados. O Gasto tem o id que nasce no celular, o valor, a data, a categoria, a origem, que pode ser manual ou banco, quando foi criado e quando foi excluído."
     st_techlead "Antes de seguir, uma pergunta que parece boba. Como a gente guarda o valor?"
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="st_d13_valor"):
         "Como guardar o valor do gasto?"
 
         "Texto, do jeito que aparece na tela: “R$ 20,00”.":
             $ st_decidir("st_d13_valor", False)
             show st_mobile serious at right_zoom
             st_mobile "Aí pra somar o total eu converto tudo de volta. E na hora de ordenar, R$ 100 aparece antes de R$ 20, porque o texto compara letra por letra."
-            menu (tipo="trabalho"):
-                "Guardo em centavos inteiros e formato só na tela." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d13_valor"):
+                "Guardo em centavos inteiros e formato só na tela." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
                     st_techlead "Isso. O banco guarda número; a tela mostra o “R$”."
 
         "Número decimal de ponto flutuante, que já aceita os centavos.":
             $ st_decidir("st_d13_valor", False)
             st_techlead "Some 0,10 com 0,20 no computador e veja o que dá. Dá 0,30000000000000004."
             st_techlead "Num lançamento, ninguém percebe. Em mil, o centavo some ou aparece do nada. E é justamente de total errado que a Bia reclama."
-            menu (tipo="trabalho"):
-                "Guardo em centavos inteiros e formato só na tela." (ajuda=True):
+            menu (tipo="trabalho", questao="st_d13_valor"):
+                "Guardo em centavos inteiros e formato só na tela." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
                     st_techlead "Isso. Conta com inteiro não tem sobra."
 
-        "Número inteiro em centavos: R$ 20,00 vira 2000." (ajuda=True):
+        "Número inteiro em centavos: R$ 20,00 vira 2000." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
             $ st_decidir("st_d13_valor", True)
             show st_techlead neutral at center_zoom
             st_techlead "Exato. Dinheiro em float é como medir farinha com régua. Centavo é inteiro."
@@ -169,7 +169,7 @@ label st_13_arquitetura:
     jump st_13_negociacao
 
 label st_13_negociacao:
-    menu (tipo="negociacao"):
+    menu (tipo="negociacao", questao="st_d13_acordo"):
         "Como você conduz o pedido do Vinícius?"
 
         "Incluir a importação e manter o prazo, sem falar de capacidade.":
@@ -190,7 +190,7 @@ label st_13_negociacao:
             st_mentora "A necessidade continua lá: seis avaliações pedem pra digitar menos. Precisamos decidir quando investigar, não se ela existe."
             jump st_13_negociacao
 
-        "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação." (ajuda=True):
+        "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação." (ajuda=True, orientacao=_("Base primeiro preserva a exclusão segura e a correção do duplicado na entrega. A importação fica como investigação e protótipo de consentimento; o custo é adiar o recurso sem prometer integração pronta.")):
             "{i}Acordo proposto: entregar na 1.0 a exclusão segura e a correção do duplicado. A importação vira investigação: no demo day, mostramos o protótipo do consentimento como próximo passo, sem dados reais e sem data prometida.{/i}"
             show st_ceo thinking at right_zoom
             st_ceo "Um protótipo do consentimento... Investidor gosta de ver que a gente sabe o próximo passo. E eu não prometo data que não posso cumprir."
@@ -202,7 +202,7 @@ label st_13_negociacao:
                 "Confirmar o acordo com Vinícius, Davi e Tainá.":
                     $ st_confirmar_acordo("base_primeiro")
 
-        "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada." (ajuda=True):
+        "Propor “investigar agora”: Otávio estuda a parceria por uma semana e a data da 1.0 é renegociada." (ajuda=True, orientacao=_("Investigar a parceria agora reduz a incerteza da importação. O custo é renegociar a data da entrega, preservando a exclusão segura, o caso limite e a correção do duplicado, sem prometer tudo no mesmo prazo.")):
             "{i}Acordo proposto: Otávio investiga a parceria por uma semana agora; a data da 1.0 é renegociada, preservando a exclusão segura, o caso limite e a correção do duplicado. Se não couber antes do semestre, a importação fica para depois.{/i}"
             show st_mobile neutral at center_zoom
             st_mobile "Uma semana dá pra saber se o parceiro existe e quanto custa. Construir, não dá. Mas a base fica protegida."

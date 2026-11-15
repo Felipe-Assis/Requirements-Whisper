@@ -17,8 +17,29 @@ label rw_agenda_interacao:
     "Agenda fechada pelo jogador."
     return
 
+label rw_agenda_inspecao:
+    window hide
+    call screen agenda_semanal(semana=rw_agenda_semana, fechar_com_return=True)
+    window auto
+    "Fim da consulta à agenda."
+    return
+
+label rw_agenda_noite_inspecao:
+    call agenda_noite(3, "terca", mesmo_dia=True)
+    "Fim da noite de inspeção."
+    return
+
 testsuite agenda_semanal:
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
+            renpy._rw_agenda_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.im_pular, persistent.vida_movimento, _preferences.get_mute("sfx"))
+            _preferences.text_cps = 0
+            _preferences.transitions = 0
+            persistent.im_pular = False
+            persistent.vida_movimento = False
+            _preferences.set_mute("sfx", True)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -31,6 +52,69 @@ testsuite agenda_semanal:
         $ chosen_job = "startup"
         $ agenda_semana_atual = 2
         $ im_semana_atual = 0
+        $ agenda_preparar_semana(2)
+
+    after testcase:
+        $ persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.im_pular, persistent.vida_movimento, rw_agenda_mute = renpy._rw_agenda_prefs
+        $ _preferences.set_mute("sfx", rw_agenda_mute)
+
+    testcase oportunidade_visivel_sem_reserva_ficticia:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter semana = [2, 3, 5]
+        parameter maior = [False, True]
+        $ chosen_job = rota
+        $ persistent.texto_maior = maior
+        $ agenda_preparar_semana(2)
+        $ rw_agenda_semana = semana
+        $ rw_agenda_antes = dict(agenda_semanas.get(rota, {}))
+        run Jump("rw_agenda_inspecao")
+        advance until screen "agenda_semanal"
+        assert not screen "say"
+        assert eval agenda_semanas.get(rota, {}) == rw_agenda_antes
+        screenshot rw_insp.cap("agenda_" + rota + "_s" + str(semana), maior)
+        if eval semana == 5 or (rota == "saude" and semana == 2):
+            assert eval renpy.get_widget("agenda_semanal", "agenda_grupo_terca") is None
+            assert eval not agenda_reservar(semana, "terca", "grupo")
+        else:
+            assert eval renpy.get_widget("agenda_semanal", "agenda_grupo_terca") is not None
+        keysym "K_ESCAPE"
+        advance until "Fim da consulta à agenda."
+
+    testcase noite_oculta_fala_e_retorna:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter maior = [False, True]
+        $ chosen_job = rota
+        $ persistent.texto_maior = maior
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "terca", "grupo")
+        $ set_time(18, 30)
+        run Jump("rw_agenda_noite_inspecao")
+        advance until screen "im_noite_escolha"
+        assert not screen "say"
+        screenshot rw_insp.cap("noite_" + rota, maior)
+        keysym "K_ESCAPE"
+        advance until "Fim da noite de inspeção."
+        assert screen "say"
+        assert eval "terca" in agenda_estado(3)["fechadas"] and not agenda_estado(3)["realizadas"]
+
+    testcase participar_cobra_custo_e_guarda_presenca_uma_vez:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter atividade = ["grupo", "aula"]
+        $ chosen_job = rota
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "quinta", atividade) if atividade == "aula" else agenda_reservar(3, "terca", atividade)
+        $ set_time(18, 30)
+        $ energia_semana = 8
+        $ im_iniciar(3, bloco="quinta" if atividade == "aula" else "terca")
+        $ rw_agenda_op = im_preparar(3, ("acao", "campus_sala", atividade, "campus_sala"))
+        $ im_pagar_acao(rw_agenda_op)
+        $ im_pagar_acao(rw_agenda_op)
+        $ im_aplicar_recompensa(rw_agenda_op)
+        $ im_aplicar_recompensa(rw_agenda_op)
+        assert eval energia_semana == 7 and im_minutos == (30 if atividade == "aula" else 45)
+        assert eval agenda_estado(3)["realizadas"][im_bloco_atual] == atividade
+        assert eval (game_hour, game_minute) == ((19, 30) if atividade == "aula" else (19, 15))
+        assert eval any(d["id"] == "agenda_%s_3" % rota and "Presença" not in d["estado"] for d in agenda_documentos())
 
     testcase conflito_preserva_reserva:
         $ agenda_reservar(2, "terca", "grupo")

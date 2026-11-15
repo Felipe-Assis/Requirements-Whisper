@@ -12,7 +12,7 @@
 #   3. marcador "Você";
 #   4. balões (compacto sem foco, expandido com foco);
 #   5. painel do lugar escolhido, barra superior e rodapé.
-# "Ver como lista" (e "Texto maior") troca o mapa por uma lista navegável.
+# "Ver como lista" troca o mapa por uma lista navegável.
 #
 # Retornos: im_mapa -> ("acao", poi, acao, alvo) ou "encerrar";
 # im_abertura_cartao -> "mapa" ou "pular"; as outras -> True.
@@ -344,7 +344,8 @@ init python:
     def im_transicao_fundo(desl):
         img = desl.get("imagem")
         if not img or not renpy.loadable(img):
-            raise Exception("Arte de transição ainda não entregue: %s" % img)
+            # O mapa situa o trecho sem sugerir uma rua ou hall errado.
+            return im_mapa_base()
         return Transform(img, xysize=(config.screen_width, config.screen_height), fit="cover")
 
     def im_resumo_caminho(r):
@@ -471,7 +472,7 @@ screen im_mapa(semana):
     zorder 50
     default foco = im_foco_inicial(semana)
     default aberto = None
-    default lista = bool(persistent.im_mapa_lista) or texto_maior_ativo()
+    default lista = False
     $ est = im_mapa_estado(semana)
 
     if lista:
@@ -816,17 +817,19 @@ screen im_transicao(desl, cartao=False):
     # Enter ou Espaço pulam. Fundo: images/bg/transicao_<meio>.png ou, até a
     # arte chegar, o bg "fundo" de MAPA_MEIOS.
     modal True
+    default pode_pular = False
+    timer 0.35 action SetScreenVariable("pode_pular", True)
     zorder 60
-    if cartao or desl.get("imagem") is None:
+    if cartao:
         add Solid("#101820")
         frame:
             style "nb_painel"
             align (0.5, 0.5)
             xmaximum 1400
-            text desl["texto_curto"] style "nb_texto" text_align 0.5
+            text desl["texto_curto"] style "nb_texto" text_align 0.5 id "im_transicao_cartao"
         timer MAPA_TEMPO_CARTAO action Return(True)
     else:
-        add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"])
+        add im_transicao_fundo(desl) at im_zoom_lento(desl["duracao"]) id "im_transicao_ilustracao"
         frame:
             yalign 1.0
             xfill True
@@ -840,14 +843,15 @@ screen im_transicao(desl, cartao=False):
                 # Na volta para casa o tempo livre já acabou: o relógio não anda.
                 if desl.get("relogio", True):
                     add DynamicDisplayable(im_relogio_anim, desl["hora_ini"], desl["hora_fim"], desl["duracao"]) yalign 0.5
-                text _("Clique para pular.") style "nb_dica" yalign 0.5
+                text _("Clique ou pressione Enter para pular o deslocamento.") style "nb_dica" yalign 0.5
         timer desl["duracao"] action Return(True)
-    button:
-        xysize (config.screen_width, config.screen_height)
-        background None
-        alt desl["texto"]
-        action Return(True)
-    key "dismiss" action Return(True)
+    if pode_pular:
+        button:
+            xysize (config.screen_width, config.screen_height)
+            background None
+            alt desl["texto"]
+            action Return(True)
+        key "dismiss" action Return(True)
 
 
 # ---------------- abertura, fechamento e parada ----------------

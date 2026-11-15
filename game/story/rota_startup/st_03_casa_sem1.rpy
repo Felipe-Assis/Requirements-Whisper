@@ -1,6 +1,14 @@
 label st_03_casa_sem1:
     # Fora do coworking: a equipe toda pode receber mensagem.
     $ set_available("all")
+    if im_retorno_apresentado(1):
+        scene bg quarto_noite
+        with fade
+        "{i}De volta à república, você guarda as coisas e descansa depois da semana.{/i}"
+        jump .sabado
+    # Um save antigo que pulou a intermissão ainda precisa voltar na sexta.
+    jump .volta_pulada_legada
+label .retorno_legado:
     $ set_time(19, 30)
 
     play music music_streets_focused fadein 1.5
@@ -9,7 +17,8 @@ label st_03_casa_sem1:
 
     "{i}Sexta-feira, sete e meia da noite. O ônibus de volta está cheio, mas você consegue um lugar na janela.{/i}"
     "{i}No colo, um pacote de biscoito comprado na saída do coworking: R$ 7. Hora de cumprir o combinado com a Tainá e lançar tudo no beta.{/i}"
-    $ advance_minutes(10)
+    if not im_retorno_apresentado(1):
+        $ advance_minutes(10)
     "{i}Você abre o GranaGo, toca no mais, digita 7,00, escolhe Lanche e toca em Salvar.{/i}"
     play sound "audio/effects/bus.ogg"
     "{i}O ônibus entra no túnel. A tela congela, com a rodinha girando.{/i}"
@@ -21,12 +30,13 @@ label st_03_casa_sem1:
     "{i}É a avaliação que a Lorena leu na segunda: “lancei o almoço duas vezes e não consigo apagar”. Só que agora o lanche é seu.{/i}"
     $ st_viu_duplicado = True
     "{i}Antes que esqueça, você anota no celular: “Sexta, 19h40, dentro do túnel. Sem sinal, toquei Salvar duas vezes. Lanche duplicado, total R$ 14 a mais.”{/i}"
-    $ advance_minutes(30)
+    if not im_retorno_apresentado(1):
+        $ advance_minutes(30)
 
+label .chegou:
     play music music_home_reflecting fadein 2.0
     scene bg quarto_noite
     with fade
-    $ advance_minutes(20)
 
     "{i}Em casa, você larga a mochila na cadeira e abre o notebook para revisar a semana.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa
@@ -85,4 +95,43 @@ label st_03_casa_sem1:
 
     "{i}Fim da Semana 1\n\nUm MVP é pequeno no escopo, não na qualidade. E o problema dos estudantes acabou de acontecer com você.{/i}"
 
+    return
+
+
+label st_03_casa_sem1.volta_pulada_legada:
+    $ set_time(19, 15)
+    scene bg transito_noite
+    with fade
+    "{i}Na sexta, você pega o ônibus para voltar do coworking à república.{/i}"
+    $ advance_minutes(15)
+    call cenario_chegada("republica", forcar=True) from _st_s1_casa_legada
+    scene bg quarto_noite
+    with fade
+    "{i}Em casa, você guarda as coisas e descansa depois da semana.{/i}"
+    jump st_03_casa_sem1.sabado
+
+label st_03_casa_sem1.sabado:
+    if not st_viu_duplicado:
+        scene black
+        with fade
+        centered "Sábado · Semana 1\n\nDepois de uma saída pessoal, você volta do casarão em Botafogo para a república."
+        $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")
+        $ st_sabado_minutos, st_sabado_meio = im_trajeto_lugares("casarao", "republica")
+        $ set_time(*_im_hm(19 * 60 + 40 - st_sabado_minutos))
+        $ st_sabado_desl = _im_desl_info({"minutos": st_sabado_minutos, "meio": st_sabado_meio, "de": "casarao", "para": "republica"}, __(MAPA_LUGARES["casarao"]["nome"]), __(MAPA_LUGARES["republica"]["nome"]), None, cobra=True)
+        $ st_sabado_desl["marcador"] = False
+        call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto
+        $ advance_minutes(st_sabado_minutos)
+        scene expression im_transicao_fundo(st_sabado_desl) as bg
+        call st_incidente_onibus from _st_sabado_incidente
+        call cenario_chegada("republica", forcar=True) from _st_sabado_chegada
+    jump st_03_casa_sem1.chegou
+
+label st_incidente_onibus:
+    "{i}No ônibus, você abre o GranaGo para lançar o pacote de biscoito de R$ 7 que comprou nessa saída pessoal.{/i}"
+    "{i}Você toca no mais, digita 7,00, escolhe Lanche e toca em Salvar. No túnel, a tela congela; depois de esperar, você toca em Salvar outra vez.{/i}"
+    "{i}Quando o sinal volta, o lanche aparece duas vezes e o total subiu R$ 14. Arrastar, segurar e abrir o item não revela uma opção de excluir.{/i}"
+    "{i}É a avaliação que a Lorena leu na segunda, agora com o seu próprio lanche. Você anota: sábado, 19h40, no túnel, sem sinal, dois toques em Salvar e gasto duplicado.{/i}"
+    $ st_incidente_sabado = True
+    $ st_viu_duplicado = True
     return

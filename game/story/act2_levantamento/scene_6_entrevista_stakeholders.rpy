@@ -28,13 +28,13 @@ label scene_6_entrevista_stakeholders:
     "{i}Você abre o notebook com o roteiro da entrevista e o formulário de história clínica. É sua chance de ouvir com atenção e entender o que elas precisam.{/i}"
 
     # PRIMEIRA PERGUNTA: abrir pedindo um episódio concreto.
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d6_abertura"):
         "Como você começa a entrevista?"
         "Pergunto quais funções elas gostariam de ter no sistema novo.":
             $ decisao("saude_d6_abertura", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "(baixinho) Uma lista de funções ajuda, mas cada pedido chega sem o motivo. Sem saber o problema por trás, a gente pode construir a função errada."
-        "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento." (ajuda=True):
+        "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento." (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
             if decisao("saude_d6_abertura", True):
                 $ add_friendship_point("doutora_2", 1)
         "Pergunto se preferem um sistema com uma tela só ou com várias abas.":
@@ -42,10 +42,10 @@ label scene_6_entrevista_stakeholders:
             show developer_requirements thinking at left_zoom
             developer_requirements "(baixinho) Essa pergunta já traz a solução pronta. Elas podem escolher uma das opções sem contar o que realmente atrapalha."
 
-    if not aprendizagem.get("saude_d6_abertura"):
-        menu (tipo="trabalho"):
+    if not decisao_adequada("saude_d6_abertura"):
+        menu (tipo="trabalho", questao="saude_d6_abertura"):
             "Como você reformula a pergunta?"
-            "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?" (ajuda=True):
+            "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?" (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
                 pass
 
     doutora_2 "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente."
@@ -57,7 +57,7 @@ label scene_6_entrevista_stakeholders:
     $ advance_minutes(4)
 
     show developer_requirements positive at left_zoom
-    if aprendizagem.get("saude_d6_abertura"):
+    if decisao_adequada("saude_d6_abertura"):
         developer_requirements "Viu como um caso real rende? Já sabemos quem sofre, o que acontece e o que se perde."
     else:
         developer_requirements "Agora sim. Com um caso real, sabemos quem sofre, o que acontece e o que se perde."
@@ -99,7 +99,7 @@ label scene_6_entrevista_stakeholders:
     "{i}Você volta ao cadastro, que apareceu na fala das duas.{/i}"
     doutora_2 "No fim das contas, o que eu queria mesmo é um cadastro mais prático."
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d6_ambiguidade"):
         "O que fazer com a palavra \"prático\"?"
         "Anoto \"o cadastro deve ser prático\" e deixo a equipe decidir o que isso quer dizer.":
             $ decisao("saude_d6_ambiguidade", False)
@@ -109,13 +109,13 @@ label scene_6_entrevista_stakeholders:
             $ decisao("saude_d6_ambiguidade", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "(baixinho) Isso já é uma solução, e pode cortar campos que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\"."
-        "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue." (ajuda=True):
+        "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue." (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
             $ decisao("saude_d6_ambiguidade", True)
 
-    if not aprendizagem.get("saude_d6_ambiguidade"):
-        menu (tipo="trabalho"):
+    if not decisao_adequada("saude_d6_ambiguidade"):
+        menu (tipo="trabalho", questao="saude_d6_ambiguidade"):
             "Como você esclarece o pedido?"
-            "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?" (ajuda=True):
+            "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
                 pass
 
     doutora_2 "Digitar de novo o que o sistema já tem das visitas anteriores. O endereço podia completar pelo CEP. E quero ver os campos obrigatórios marcados antes de clicar em salvar, não depois."

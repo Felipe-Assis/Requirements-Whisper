@@ -1,0 +1,83 @@
+python : FF
+At line:2 char:32
++ ... NG='utf-8'; python -m unittest tools.test_ajuda_desafios.OrientacaoTe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FF:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+======================================================================
+FAIL: test_saude_negotiation_explains_distinct_timing_and_costs (tools.test_ajuda_desafios.OrientacaoTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_ajuda_desafios.py", line 23,
+in test_saude_negotiation_explains_distinct_timing_and_costs
+    self.assertNotEqual(later, now, 'Investigar agora não pode explicar entrega da base primeiro.')
+AssertionError: 'entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. a integração continua
+registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.' == 'entregar autosave e
+escalas primeiro preserva o trabalho combinado e os testes. a integração continua registrada para investigação; a
+limitação é adiar esse novo recurso sem prometer uma data.' : Investigar agora não pode explicar entrega da base
+primeiro.
+
+======================================================================
+FAIL: test_preferences_reuses_optional_tutorial_screen (tools.test_ajuda_desafios.OrientacaoTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_ajuda_desafios.py", line 34,
+in test_preferences_reuses_optional_tutorial_screen
+    self.assertRegex(preferences, r'if renpy.has_screen\("tutorial_rever_botao"\):\s+use (?:expression
+)?"?tutorial_rever_botao"?')
+AssertionError: Regex didn't match: 'if renpy.has_screen\\("tutorial_rever_botao"\\):\\s+use (?:expression
+)?"?tutorial_rever_botao"?' not found in 'screen preferences():\n\n    tag menu\n\n    use
+game_menu(_("Preferências"), scroll="viewport"):\n\n        vbox:\n\n            hbox:\n                box_wrap
+True\n\n                if renpy.variant("pc") or renpy.variant("web"):\n\n                    vbox:\n
+       style_prefix "radio"\n                        label _("Tela")\n                        textbutton _("Janela")
+action Preference("display", "window")\n                        textbutton _("Tela cheia") action
+Preference("display", "fullscreen")\n\n                vbox:\n                    style_prefix "check"\n
+     label _("Pular")\n                    textbutton _("Texto não lido") action Preference("skip", "toggle")\n
+            textbutton _("Após escolhas") action Preference("after choices", "toggle")\n\n                vbox:\n
+              style_prefix "radio"\n                    label _("Idioma")\n                    textbutton
+_("Português") action Language(None)\n                    textbutton _("English (parcial)") action
+Language("english")\n                    text _("As três rotas ainda não foram revisadas em inglês.") size 22 xmaximum
+410\n\n                ## Acessibilidade: o estado vem escrito no botão, não só na cor.\n                ## A
+explicação fica ao lado dos botões, visível sem rolar.\n                vbox:\n                    style_prefix
+"check"\n                    xsize 1300\n                    label _("Acessibilidade")\n                    hbox:\n
+                    spacing 40\n                        vbox:\n                            xsize 520\n
+           textbutton (_("Texto maior: sim") if persistent.texto_maior else _("Texto maior: não")):\n
+              id "pref_texto_maior"\n                                action ToggleField(persistent, "texto_maior")\n
+                         textbutton (_("Texto instantâneo: sim") if _preferences.text_cps == 0 else _("Texto
+instantâneo: não")):\n                                id "pref_texto_instantaneo"\n
+selected (_preferences.text_cps == 0)\n                                action If(_preferences.text_cps == 0,
+Preference("text speed", 40), Preference("text speed", 0))\n                            textbutton (_("Transições:
+desligadas") if _preferences.transitions == 0 else _("Transições: ligadas")):\n                                id
+"pref_sem_transicoes"\n                                action InvertSelected(Preference("transitions", "toggle"))\n
+                        textbutton (_("Destacar quem fala: sim") if persistent.fala_destaque else _("Destacar quem
+fala: não")):\n                                id "pref_fala_destaque"\n                                action
+ToggleField(persistent, "fala_destaque")\n                            textbutton (_("Movimento dos personagens: sim")
+if persistent.vida_movimento else _("Movimento dos personagens: não")):\n                                id
+"pref_vida_movimento"\n                                action ToggleField(persistent, "vida_movimento")\n
+              if renpy.has_screen("vn_emote_preferencia"):\n                                use expression
+"vn_emote_preferencia"\n                        text _("Texto maior aumenta falas, nomes, escolhas, histórico e as
+telas de atividades. Sem transições desliga as transições do Ren\'Py; algumas animações das cenas podem continuar.
+Destacar quem fala escurece um pouco quem está em silêncio. Movimento dos personagens liga a respiração e a câmera;
+vale a partir do próximo personagem que entrar em cena. Teclado: setas movem o foco, Enter confirma, Esc abre e fecha
+menus."):\n                            size 24\n                            color "#cccccc"\n
+  xsize 700\n                            yalign 0.0\n\n            null height (4 * gui.pref_spacing)\n\n
+hbox:\n                style_prefix "slider"\n                box_wrap True\n\n                vbox:\n\n
+     label _("Velocidade do texto")\n\n                    bar value Preference("text speed")\n\n
+label _("Tempo do avanço automático")\n\n                    bar value Preference("auto-forward time")\n\n
+   vbox:\n\n                    if config.has_music:\n                        label _("Volume da música")\n\n
+              hbox:\n                            bar value Preference("music volume")\n\n                    if
+config.has_sound:\n\n                        label _("Volume dos efeitos")\n\n                        hbox:\n
+                  bar value Preference("sound volume")\n\n                            if config.sample_sound:\n
+                        textbutton _("Testar") action Play("sound", config.sample_sound)\n\n\n                    if
+config.has_voice:\n                        label _("Volume da voz")\n\n                        hbox:\n
+           bar value Preference("voice volume")\n\n                            if config.sample_voice:\n
+                 textbutton _("Testar") action Play("voice", config.sample_voice)\n\n                    if
+config.has_music or config.has_sound or config.has_voice:\n                        null height gui.pref_spacing\n\n
+                    textbutton _("Silenciar tudo"):\n                            action Preference("all mute",
+"toggle")\n                            style "mute_all_button"\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=2)

@@ -4,7 +4,7 @@
 
 label co_01_chegada:
     $ set_available()
-    $ set_time(8, 50)
+    call im_viagem_inicial("torre_vertice", 8, 50) from _im_viagem_inicial_corporativo
 
     play music music_office_motivated fadein 1.5
     call cenario_chegada("torre_vertice", forcar=True) from _cn_co_chegada

@@ -144,3 +144,8 @@ Para cada novo asset, registrar origem, licença/consentimento aplicável, dimen
 O jogador consegue escolher a vaga sabendo seu contexto, usar o tutorial sem adivinhar, ler o checklist inteiro, identificar seu prédio e acompanhar a volta para casa. Entende a diferença entre reserva e presença; consegue explicar por que uma resposta foi adequada e qual foi confirmada após ajuda. Percebe a devolução da caneta e a chegada de mensagens. Ouve reações variadas nos trechos expressivos, com intervalos apropriados e sem fadiga. Reconhece os emotes e quem reagiu, sem perder a leitura da fala ou do rosto. Essas condições devem ser verificadas nas três campanhas, em texto normal/maior, movimento reduzido, emotes desativados e com os sons desligados também.
 
 [Plano por entregas e verificações](../superpowers/plans/2026-11-14-evolucao-jogabilidade.md).
+# Complementos aprovados durante a execução
+
+O chat atual foi apontado pelo autor como uma boa direção. Aplicar ao notebook a mesma clareza de contexto e ação: abrir mensagem ou documento, examinar anexo/evidência e escolher o próximo passo, preservando as consequências dos sistemas existentes. A moldura do dispositivo sozinha não encerra essa evolução.
+
+As viagens precisam de fundo válido em todos os caminhos com transições habilitadas. Ampliar a biblioteca com ônibus diurno azul, ônibus noturno vermelho, plataforma de metrô diurna e interior de vagão noturno, com composições diferentes e arte consistente. A seleção respeita meio, período, continuidade da mesma viagem e alternativa de carregamento. Investigar separadamente os fundos ausentes relatados pelo autor; novas imagens não comprovam a correção do defeito.

@@ -1,0 +1,25 @@
+﻿{
+    "utc":  "2026-11-15T01:20:53.1968838Z",
+    "retained":  "X:/dev-tmp/Requirements-Whisper/sol-aprendizagem-agenda-20261114a",
+    "retained_files":  103,
+    "retained_bytes":  77407865,
+    "reason":  "Remove-Item com verificações prévias rejeitado integralmente pela ferramenta: blocked by policy",
+    "owner":  "Coordenador",
+    "next_action":  "Preservar como resíduo identificado; não contornar o bloqueio por outro terminal ou ferramenta",
+    "docker":  "Nenhum recurso criado ou modificado",
+    "worktree":  "Preservado para integração pelo coordenador",
+    "disks":  [
+                  {
+                      "Name":  "C",
+                      "Used":  916914655232,
+                      "Free":  82188476416
+                  },
+                  {
+                      "Name":  "X",
+                      "Used":  658711764992,
+                      "Free":  341474545664
+                  }
+              ],
+    "retention_authorized":  true,
+    "review":  "Fechamento desta execução pelo coordenador"
+}

@@ -36,6 +36,7 @@ default st_acertos = 0
 default st_decisoes = set()
 
 default st_viu_duplicado = False
+default st_incidente_sabado = False
 
 default st_d02_mvp = False
 default st_d04_roteiro = False
@@ -193,6 +194,7 @@ init 2 python:
     def st_decidir(did, adequada):
         """Registra a primeira tentativa da decisão did; devolve adequada."""
         if did in store.st_decisoes:
+            decisao(did, adequada)
             return adequada
         store.st_decisoes.add(did)
         if adequada:
@@ -260,7 +262,10 @@ init 2 python:
             "st_conq_inspetor": st_contar("st_d11_ambiguo", "st_d11_ausente", "st_d11_inconsistente") >= 2,
             "st_conq_rascunho": s.st_escrita_concluida,
             "st_conq_acordo": s.st_acordo_confirmado and s.st_acordo_ruins == 0,
-            "st_conq_foco": s.st_plano_primeira_cobertura == 2 and s.st_d15_metrica,
+            "st_conq_foco": (s.st_plano_primeira_cobertura == 2 and s.st_d15_metrica
+                and not s.planejamentos.get("st_plano", {}).get("primeira_com_apoio", False)
+                and s.aprendizagem.get("st_d15_plano", True)
+                and s.aprendizagem.get("st_d15_metrica", True)),
             "st_conq_revisor": s.st_abordagem_primeira == "teste_pr" and s.st_d16_review,
             "st_conq_guardiao": s.st_d17_token and s.st_d17_exclusao,
             "st_conq_lancamento": s.st_d18_rollout,

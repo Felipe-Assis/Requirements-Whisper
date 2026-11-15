@@ -21,6 +21,12 @@ default planejamento_resultado = {}
 
 init python:
 
+    OFICINA_ORIENTACOES = {
+        "saude": _("Confira os dados e a duplicidade antes de gravar. Se a ficha for recusada, a amostra deve permanecer igual. A alternativa sem CPF exige confirmação clínica; não deduza essa regra só pelo teste."),
+        "startup": _("Compare a lista e o total ao cancelar, confirmar e desfazer. Uma solução possível só remove o lançamento depois da confirmação e restaura o mesmo ID ao desfazer. Cancelar deve preservar a amostra."),
+        "corporativo": _("Compare chamado, perfil, solução e histórico antes e depois. A descrição vazia deve preservar o chamado; o perfil sem permissão não deve publicar. Na reabertura, confira prazo, motivo e preservação da solução anterior."),
+    }
+
     ESCRITA_PERGUNTAS = [
         _("Fica claro quem age?"),
         _("As condições que limitam a ação estão escritas?"),
@@ -38,7 +44,29 @@ init python:
             status = "pendente"
         store.escritas[eid] = {"req": req, "crit": crit, "checks": checks, "status": status,
                                "marcas": [bool(m) for m in store.escrita_marcas]}
+        texto_atual = desescapar_texto(req) + "\n" + desescapar_texto(crit)
+        evidencias = {i: trecho for i, trecho in store.escrita_atual.get("evidencias", {}).items() if trecho and trecho in texto_atual}
+        if evidencias:
+            store.escritas[eid]["evidencias"] = evidencias
         return status
+
+    def escrita_associar_evidencia(criterio, trecho):
+        # Localizar um trecho não interpreta seu significado nem marca o checklist.
+        texto = "\n".join(desescapar_texto(store.escrita_atual.get(campo, "")) for campo in ("req", "crit"))
+        trecho = (trecho or "").strip()
+        if criterio not in range(len(ESCRITA_PERGUNTAS)) or not trecho or trecho not in texto:
+            return False
+        store.escrita_atual.setdefault("evidencias", {})[criterio] = trecho
+        if "renpy" in globals():
+            renpy.retain_after_load()
+        return True
+
+    def escrita_conferir_associacao(criterio, trecho):
+        if escrita_associar_evidencia(criterio, trecho):
+            retorno = __("Trecho localizado e associado. Confira se ele sustenta o critério; o jogo não avalia o significado do texto.")
+        else:
+            retorno = __("Precisa revisar: o trecho deve aparecer no requisito ou no critério. Copie as palavras que sustentam sua análise.")
+        renpy.set_screen_variable("retorno", retorno, screen="escrita_evidencias_tela")
 
     def escrita_marcas_salvas(eid):
         # Marcas da autoavaliação guardadas em escritas[eid]. Saves anteriores
@@ -112,11 +140,15 @@ init python:
         cobertura = sum(1 for n in idx if n in sel)
         faltando = [__(itens[n]) for n in idx if n not in sel]
         anterior = store.planejamentos.get(pid)
+        questao = "st_d15_plano" if pid == "st_plano" else pid
+        # No legado não há ordem temporal do apoio: None conserva essa lacuna.
+        primeiro_apoio = anterior.get("primeira_com_apoio") if anterior else questao in getattr(store, "aprendizagem_apoios", set())
         store.planejamentos[pid] = {
             "selecionados": sel,
             "cobertura": cobertura,
             "total": len(idx),
             "primeira_cobertura": anterior["primeira_cobertura"] if anterior else cobertura,
+            "primeira_com_apoio": primeiro_apoio,
         }
         if hasattr(store, "universidade_registrar_operacao"):
             universidade_registrar_operacao(current_route(), "planejamento", {
@@ -153,6 +185,7 @@ label exercicio_escrita(eid, pedido):
         "Escreva com suas palavras. Pode ser breve. Depois você mesmo vai revisar o rascunho."
 
 label .redigir:
+    window hide
     $ escrita_texto_editor = desescapar_texto(escrita_atual["req"])
     call screen escrita_input(_("Quem pode fazer o quê, e sob quais condições?"), pedido, 1, desescapar_texto(escrita_atual["req"]), eid=eid)
     $ escrita_atual["req"] = escapar_texto(_return)
@@ -162,10 +195,12 @@ label .redigir:
 
     call screen escrita_revisao(pedido)
     if _return == "reescrever":
+        window auto
         jump .redigir
 
     $ escrita_atual["status"] = escrita_guardar(eid, _return)
     $ rw_audio_activity = rw_audio_activity_before
+    window auto
     if escrita_atual["status"] == "confirmado":
         "Rascunho guardado como confirmado por você. O jogo não avalia o significado do texto: o próximo passo seria revisar com a equipe e com quem fez o pedido."
     else:
@@ -185,7 +220,8 @@ label atividade_planejamento(pid, itens, necessarios, capacidade=2):
     $ planejamento_sel = []
 
 label .escolher:
-    call screen planejamento_quadro(pid, itens, capacidade)
+    window hide
+    call screen planejamento_quadro(pid, itens, capacidade, necessarios=necessarios)
     $ planejamento_escolha = _return
     if planejamento_escolha[0] == "resolver":
         $ planejamento_resultado = planejamento_resolver(pid, itens, necessarios, capacidade)
@@ -194,10 +230,37 @@ label .escolher:
         jump .escolher
     else:
         $ planejamento_resultado = planejamento_conferir(pid, itens, necessarios)
-    call screen planejamento_quadro(pid, itens, capacidade, True)
+    call screen planejamento_quadro(pid, itens, capacidade, True, necessarios=necessarios)
     if _return == "revisar":
         jump .escolher
+    window auto
     return planejamento_resultado["cobertura"]
+
+screen aprendizagem_oficina_orientacao(rota, etapa="resolucao", em_cena=True):
+    modal True
+    zorder 190
+    add Solid("#070d13ed")
+    frame:
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 1450
+        padding (40, 32)
+        vbox:
+            spacing 24
+            text _("Orientação · solução possível") style "nb_titulo"
+            text OFICINA_ORIENTACOES[rota] style "nb_texto" size (34 if texto_maior_ativo() else 28) xmaximum 1320
+            text _("Seu ensaio continua como estava. Você pode voltar e experimentar ou aplicar o exemplo com apoio. A evidência produzida será de ensaio; publicar exige Revisar entrega.") style "nb_dica" size (32 if texto_maior_ativo() else 27) xmaximum 1320
+            textbutton _("Voltar e experimentar") style "nb_botao" id "oficina_orientacao_voltar" default_focus True action Hide("aprendizagem_oficina_orientacao")
+            textbutton _("Aplicar exemplo e ensaiar com apoio"):
+                style "nb_botao"
+                id "oficina_orientacao_aplicar"
+                if rota == "saude":
+                    action [Hide("aprendizagem_oficina_orientacao"), (Return("resolver") if em_cena else Call("sa_cadastro_ajuda", reabrir=True, from_current=True))]
+                elif rota == "startup":
+                    action [Function(ui_manter_tela, st_gastos_resolver), Hide("aprendizagem_oficina_orientacao")]
+                else:
+                    action [Function(ui_manter_tela, co_farol_resolver, etapa), Hide("aprendizagem_oficina_orientacao")]
+    key "game_menu" action Hide("aprendizagem_oficina_orientacao")
 
 
 # -------------------------------
@@ -368,6 +431,7 @@ screen escrita_revisao(pedido):
                             add Solid("#d5ddd6") xsize 960 ysize 2
                             text _("CA · Critério de aceitação") style "doc_secao" size tam
                             text (escrita_atual["crit"] or _("Campo ainda vazio")) style "doc_texto" size tam xmaximum 960
+                            textbutton _("Associar critérios e evidências") style "doc_botao" text_size (tam - 2) id "escrita_evidencias" action Show("escrita_evidencias_tela")
                 frame:
                     style "doc_margem"
                     xsize 598
@@ -415,11 +479,56 @@ screen escrita_revisao(pedido):
                         id "escrita_pendente"
                         action Return("pendente")
 
-screen planejamento_quadro(pid, itens, capacidade=2, conferido=False):
+screen escrita_evidencias_tela():
+    modal True
+    zorder 185
+    default criterio = 0
+    default trecho = ""
+    default retorno = ""
+    $ tam = 34 if texto_maior_ativo() else 28
+    add Solid("#070d13ed")
+    frame:
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 1600
+        ysize 950
+        padding (36, 28)
+        fixed:
+            text _("Checklist · critério e evidência") style "nb_titulo"
+            viewport:
+                ypos 85
+                ysize 640
+                mousewheel True
+                pagekeys True
+                scrollbars "vertical"
+                style_prefix "nb"
+                vbox:
+                    spacing 16
+                    grid 2 2:
+                        spacing 16
+                        for i, pergunta in enumerate(ESCRITA_PERGUNTAS):
+                            textbutton __(pergunta) style "nb_botao" text_size tam xsize 710 text_xmaximum 650 id ("evidencia_criterio_%d" % i) selected criterio == i action [SetScreenVariable("criterio", i), SetScreenVariable("trecho", escrita_atual.get("evidencias", {}).get(i, "")), SetScreenVariable("retorno", "")]
+                    frame:
+                        style "nb_documento"
+                        xsize 1450
+                        vbox:
+                            spacing 12
+                            text escrita_atual.get("req", "") style "nb_documento_texto" size tam xmaximum 1360
+                            text escrita_atual.get("crit", "") style "nb_documento_texto" size tam xmaximum 1360
+                    text _("Aponte um trecho exato do requisito ou do critério acima:") style "nb_texto" size tam
+                    input value ScreenVariableInputValue("trecho") length 400 size tam xmaximum 1370
+                    textbutton _("Conferir associação") style "nb_botao" id "evidencia_conferir" action Function(ui_manter_tela, escrita_conferir_associacao, criterio, trecho)
+            add Solid("#46606c") xysize (1450, 2) ypos 725
+            text (retorno or _("Associe um trecho exato; localizar palavras não marca o checklist nem aprova seu significado.")) style "nb_texto" size tam xmaximum 1450 ypos 745 id "evidencia_resultado"
+            textbutton _("Voltar à revisão") style "nb_botao" ypos 835 id "evidencia_voltar" action Hide("escrita_evidencias_tela")
+    key "game_menu" action Hide("escrita_evidencias_tela")
+
+screen planejamento_quadro(pid, itens, capacidade=2, conferido=False, necessarios=None):
     modal True
     zorder 130
     on "show" action Function(renpy.retain_after_load)
     default rolagem_candidatos = ui.adjustment()
+    default orientacao = False
     key "alt_K_DOWN" action Function(planejamento_rolar, rolagem_candidatos, 360)
     key "alt_K_UP" action Function(planejamento_rolar, rolagem_candidatos, -360)
     $ tam = 34 if texto_maior_ativo() else 28
@@ -467,6 +576,8 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False):
                                 vbox:
                                     spacing 14
                                     xsize 765
+                                    if not coluna and (orientacao or ("st_d15_plano" if pid == "st_plano" else pid) in aprendizagem_apoios):
+                                        text (_("Solução possível: ") + ", ".join(__(itens[i]) for i in planejamento_indices(itens, necessarios or [])) + _(". Preserve as necessidades antes dos extras; selecione os cartões e confira o plano.")) style "doc_meta" size (tam - 4) xmaximum 710
                                     for i, item in enumerate(itens):
                                         if (i in planejamento_sel) == coluna:
                                             frame:
@@ -524,15 +635,15 @@ screen planejamento_quadro(pid, itens, capacidade=2, conferido=False):
                             action Return("concluir")
                 else:
                     text (_("Capacidade preenchida. Retire um cartão para abrir vaga. Alt + setas rola candidatos.") if len(planejamento_sel) == limite else _("Preencha as vagas para conferir. Alt + setas rola candidatos; Page Up / Down rola selecionados.")) style "doc_meta" size (tam - 4) xmaximum 1680
-                    textbutton _("Resolver comigo"):
+                    textbutton _("Ver uma orientação"):
                         style "doc_botao"
                         text_size tam
                         id "planejamento_resolver"
-                        alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                        action Return(("resolver", None))
+                        alt _("Revela uma solução possível sem selecionar cartões nem conferir o plano.")
+                        action [Function(aprendizagem_orientar, ("st_d15_plano" if pid == "st_plano" else pid)), SetScreenVariable("orientacao", True)]
                     textbutton _("Conferir este plano"):
                         style "doc_botao"
                         text_size tam
                         id "planejamento_conferir"
                         sensitive (len(planejamento_sel) == limite)
-                        action Return(("conferir", None))
+                        action [Function(aprendizagem_submeter, ("st_d15_plano" if pid == "st_plano" else pid)), Return(("conferir", None))]

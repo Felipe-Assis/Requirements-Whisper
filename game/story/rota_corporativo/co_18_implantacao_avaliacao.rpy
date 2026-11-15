@@ -76,7 +76,7 @@ label co_18_implantacao_avaliacao:
     # Pista de ajudar a Ingrid no ensaio (semana 7). Fora da contagem.
     call pista_lembrar("co_p_parada") from _pl_co18_janela
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_janela"):
         "Faltam menos de duas horas de janela. O que fazer?"
 
         "Corrigir os registros na mão direto no banco de produção.":
@@ -84,7 +84,7 @@ label co_18_implantacao_avaliacao:
             co_qualidade "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, não temos como explicar o que mudou."
             co_qualidade "E às duas da manhã, com sono, o UPDATE erra."
 
-        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True):
+        "Seguir o plano: reverter só a carga do histórico, que é um passo independente, ligar o Compasso com o que passou nos testes, registrar um problema e reagendar a carga." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
             $ co_acerto("co_ok_janela")
             hide co_dev
             show co_mentora neutral at compasso_posicao(right_zoom)
@@ -102,10 +102,10 @@ label co_18_implantacao_avaliacao:
         show co_mentora thinking at compasso_posicao(right_zoom)
         with dissolve
         co_mentora "Calma. O que o plano aprovado diz para esse caso?"
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_janela"):
             "Como você reformula?"
 
-            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True):
+            "Passou do critério de parada: volta o passo 4, segue o resto e registra o problema." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
                 show co_mentora neutral at compasso_posicao(right_zoom)
                 with dissolve
                 co_mentora "Isso. A carga é um passo independente. Ela volta sozinha, e o resto segue."

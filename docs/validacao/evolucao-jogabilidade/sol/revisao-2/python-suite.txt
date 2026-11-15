@@ -1,0 +1,260 @@
+manha (1536, 1024) RGB ok
+
+tarde (1536, 1024) RGB ok
+
+noite (1536, 1024) RGB ok
+
+..............................................................................<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+<unknown>:1: DeprecationWarning: invalid escape sequence '\%'
+
+...................................E.................................F.F...........Fs..........................................................................................................................................................................................warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/arquivos.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/interface-falha-fora-do-lote.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-baseline.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-final.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-python.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-runtime.txt', LF will be replaced by CRLF the next time Git touches it
+...warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/arquivos.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/interface-falha-fora-do-lote.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-baseline.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-final.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-python.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-runtime.txt', LF will be replaced by CRLF the next time Git touches it
+..warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/arquivos.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/interface-falha-fora-do-lote.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-baseline.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/lint-final.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-python.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/validacao/evolucao-jogabilidade/sol/revisao-1/testes-runtime.txt', LF will be replaced by CRLF the next time Git touches it
+......................warning: in the working copy of 'game/demo.rpy', LF will be replaced by CRLF the next time Git touches it
+..................................................................................................................................................
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='act2_levantamento/scene_7_avaliacao_requisitos')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='act3_especificacao/scene_12_especificacao_requisitos')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='rota_startup/st_06_classificacao')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='rota_startup/st_11_inspecao')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='rota_corporativo/co_06_avaliacao')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_story_work_has_social_boundaries (test_audio_activity_direction.ActivityDirectionTests) (scene='rota_corporativo/co_11_inspecao')
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_activity_direction.py", line 63, in test_story_work_has_social_boundaries
+
+    self.assertLess(source.index('rw_audio_direct("foco")'), source.index('menu (tipo="trabalho")'))
+
+ValueError: substring not found
+
+
+
+======================================================================
+
+ERROR: test_transition_sources_and_events_are_real (test_audio_transition_runtime.DayTransitionTests)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_audio_transition_runtime.py", line 52, in test_transition_sources_and_events_are_real
+
+    self.assertEqual(cue['text'], re.sub(r'\{[^}]*\}', '', ast.literal_eval(source.strip())))
+
+  File "C:\Users\Felipe\.pyenv\pyenv-win\versions\3.10.5\lib\ast.py", line 62, in literal_eval
+
+    node_or_string = parse(node_or_string.lstrip(" \t"), mode='eval')
+
+  File "C:\Users\Felipe\.pyenv\pyenv-win\versions\3.10.5\lib\ast.py", line 50, in parse
+
+    return compile(source, filename, mode, flags,
+
+  File "<unknown>", line 1
+
+    if not agenda_noite_disponivel(semana, noite):
+
+    ^^
+
+SyntaxError: invalid syntax
+
+
+
+======================================================================
+
+FAIL: test_baseline_passes (test_catalog_preservation.CatalogPreservationTests)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 142, in test_baseline_passes
+
+    self.assertEqual([], self.findings())
+
+AssertionError: Lists differ: [] != [{'code': 'source.review_drift', 'path': '[6289 chars]o.'}]
+
+
+
+Second list contains 30 additional elements.
+
+First extra element 0:
+
+{'code': 'source.review_drift', 'path': 'game/logic/intermissao.rpy', 'severity': 'review', 'message': 'A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.'}
+
+
+
+Diff is 7331 characters long. Set self.maxDiff to None to see it.
+
+
+
+======================================================================
+
+FAIL: test_future_source_change_still_requires_review (test_catalog_preservation.CatalogPreservationTests)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 108, in test_future_source_change_still_requires_review
+
+    self.assertEqual("REVIEW", report["status"])
+
+AssertionError: 'REVIEW' != 'FAIL'
+
+- REVIEW
+
++ FAIL
+
+
+
+
+
+======================================================================
+
+FAIL: test_reviewed_source_pair_passes_without_rewriting_history (test_catalog_preservation.CatalogPreservationTests)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-sol\tools\test_catalog_preservation.py", line 100, in test_reviewed_source_pair_passes_without_rewriting_history
+
+    self.assertEqual([], self.findings())
+
+AssertionError: Lists differ: [] != [{'code': 'source.review_drift', 'path': '[6289 chars]o.'}]
+
+
+
+Second list contains 30 additional elements.
+
+First extra element 0:
+
+{'code': 'source.review_drift', 'path': 'game/logic/intermissao.rpy', 'severity': 'review', 'message': 'A fonte difere tanto do original quanto da revisão registrada. Nova revisão explícita necessária.'}
+
+
+
+Diff is 7331 characters long. Set self.maxDiff to None to see it.
+
+
+
+----------------------------------------------------------------------
+
+Ran 523 tests in 83.247s
+
+
+
+FAILED (failures=3, errors=7, skipped=1)
