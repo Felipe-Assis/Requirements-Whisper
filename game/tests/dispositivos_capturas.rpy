@@ -58,3 +58,32 @@ testsuite dispositivos_capturas:
         click id "portal_comparar"
         pause 0.3
         screenshot rw_insp.cap("portal_comparar", maior)
+
+    testcase guia:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ add_to_inventory("mochila")
+        $ add_to_inventory("notebook")
+        $ add_to_inventory("celular")
+        $ add_to_inventory("caneta")
+        $ add_to_inventory("bloco_de_notas")
+        $ renpy.show_screen("inventory_button")
+        run Jump("rw_tutorial_teste")
+        pause until screen "tutorial_passo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_1_mochila", maior)
+        click id "tutorial_proximo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_2_kit", maior)
+        click id "tutorial_proximo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_3_celular", maior)
+        click id "tutorial_proximo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_4_disponibilidade", maior)
+        click id "tutorial_proximo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_5_notebook", maior)
+        click id "tutorial_proximo"
+        pause 0.4
+        screenshot rw_insp.cap("guia_6_retorno", maior)

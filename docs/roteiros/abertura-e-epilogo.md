@@ -22,12 +22,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_1_quarto_curriculo_legado` · linha 175 | Feminino | `player_gender = "Feminino"` |
-| `scene_1_quarto_curriculo_legado` · linha 177 | Masculino | `player_gender = "Masculino"` |
-| `scene_1_quarto_curriculo_legado` · linha 179 | Outro | `player_gender = "Outro"` |
-| `scene_1_quarto_vaga_legado` · linha 189 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
-| `scene_1_quarto_vaga_legado` · linha 195 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
-| `scene_1_quarto_vaga_legado` · linha 200 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+| `scene_1_quarto_curriculo_legado` · linha 172 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto_curriculo_legado` · linha 174 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto_curriculo_legado` · linha 176 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto_vaga_legado` · linha 186 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto_vaga_legado` · linha 192 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto_vaga_legado` · linha 197 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
 
 </details>
 
@@ -66,8 +66,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 82 | `play sound "audio/effects/computer_typing.ogg"` |
 | 120 | `play sound "audio/effects/computer_typing.ogg"` |
 | 127 | `show expression "images/items/mochila.png" as mochila at left_zoom` |
-| 140 | `show item garrafinha as garrafinha at objeto_detalhe` |
-| 158 | `scene black with fade` |
+| 137 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 155 | `scene black with fade` |
 
 </details>
 
@@ -86,6 +86,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 101 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
 | 116 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
 | 124 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
+| 131 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
 
 </details>
 

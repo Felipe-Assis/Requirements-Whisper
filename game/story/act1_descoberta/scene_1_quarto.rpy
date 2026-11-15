@@ -127,12 +127,9 @@ label scene_1_quarto:
     show expression "images/items/mochila.png" as mochila at left_zoom
     "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
     $ add_to_inventory("mochila")
-    "Ao acessar a MOCHILA (canto esquerdo superior) você verá seus itens"
-    "Na mochila, você pode acessar seu CELULAR e visualizar seus CONTATOS"
-    "Pode clicar em um CONTATO para conversar com seu amigo!"
-    "E também é possível visualizar o seu nível de AMIZADE."
-    "No entanto, você não pode mandar mensagens em alguns momentos."
-    "Exemplo, não faz sentido enviar mensagens quando estiver no mesmo cômodo que a pessoa."
+    # Guia pulável pelas telas reais; pode ser revisto nas Preferências.
+    call tutorial_guiado from _scene_1_guia
+    "Você pode rever esse guia de uso nas Preferências, quando quiser."
     pause 0.6
     hide mochila
 
