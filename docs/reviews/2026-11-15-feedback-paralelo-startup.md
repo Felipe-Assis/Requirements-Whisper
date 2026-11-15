@@ -3,13 +3,13 @@
 Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-11-15-feedback-paralelo-startup/`.
 
 - [x] Registrar os relatos e preservar as capturas.
-- [ ] **Em andamento:** corrigir posição das consultas e investigar enquadramento e continuidade ao terminar a semana.
+- [x] Corrigir posição das consultas e investigar enquadramento e continuidade ao terminar a semana. Frente até `3037d47` integrada na main: consulta compacta no canto com personagens, câmera restaurada, sábado com saída contextualizada, HUD sem local anterior na chegada e resumo. Composição com celular `6a408f7` validada em snapshot: 20 casos e lint aprovados; logs e hashes preservados. Timeout histórico de save não reproduzido em três matrizes 6/6; causa desconhecida registrada.
 - [x] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna. Commit `d08fe29` integrado; três testes Python repetidos na main passaram. Oito casos/15 asserções no SDK isolado têm log e capturas em `docs/arte/terraco-diurno-20261115/`; coordenação conferiu dia às 15h, noite às 18h e festa original.
 - [x] Apresentar nova proposta de Edson, sem substituir suas poses.
 - [x] Obter aprovação de Edson antes de propagar seu novo desenho: proposta 2 aprovada no feedback seguinte.
 - [x] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos. Sete PNGs em `a2d8c80`, integrados na main. Contratos de Edson/Otávio e figurinos: 16 testes Python passaram na integração; capturas de pose neutra e retorno conferidas. Evidências em `docs/arte/edson-revisao-20261115/`.
 - [x] Propagar a barba cheia de Otávio, aprovada pelo autor, preservando expressões e figurinos. Sete assets em `a14a381`, integrados na main; 15 testes Python passaram novamente na integração. Capturas de cena, retorno e chat conferidas pela coordenação; 42 casos/68 asserções no motor reportados com log preservado. Isso não cobre todos os enquadramentos da campanha.
-- [ ] Revisar, testar, integrar na main local e registrar limpeza e limitações.
+- [ ] **Em andamento:** concluir ajuste dos avisos no resumo, atualizar catálogo e fechar validação e limpeza do conjunto.
 
 ## Relatos
 
