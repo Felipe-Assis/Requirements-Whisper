@@ -3,42 +3,49 @@
     "selector": "retornos_continuidade::startup_mensagem_sinal_antes_da_fala",
     "exit": 0,
     "log": "0-retornos_continuidade-startup_mensagem_sinal_antes_da_fala.txt",
-    "sha256": "0899eda43d09444521e4b1c53903677f29bac0d73338fbc3439d765f8ada61c9"
+    "sha256_saida_original": "0899eda43d09444521e4b1c53903677f29bac0d73338fbc3439d765f8ada61c9",
+    "sha256_git_blob": "49bdd14b7a03a91f81af47a16c4eb546b512dc4734adb15bc304ea3661b66354"
   },
   {
     "selector": "retornos_continuidade::salvar_no_retorno_legado_nao_recobra",
     "exit": 0,
     "log": "1-retornos_continuidade-salvar_no_retorno_legado_nao_recobra.txt",
-    "sha256": "75ea80b384d4e81f7dd325bd43e59298577fcadba6d1a01ed8d2a2b3b1d01c81"
+    "sha256_saida_original": "75ea80b384d4e81f7dd325bd43e59298577fcadba6d1a01ed8d2a2b3b1d01c81",
+    "sha256_git_blob": "79a1e90067f1259108efcce3d56aeb6f51092965854f67790a0d6957a6465dea"
   },
   {
     "selector": "retornos_continuidade::startup_incidente_e_outro_dia",
     "exit": 0,
     "log": "2-retornos_continuidade-startup_incidente_e_outro_dia.txt",
-    "sha256": "34058867f3c90ef406e9413ab333e12757e4d9721092be5363b0a0bc1ff73ed9"
+    "sha256_saida_original": "34058867f3c90ef406e9413ab333e12757e4d9721092be5363b0a0bc1ff73ed9",
+    "sha256_git_blob": "e3a371ccf8a51e8c25d21d42b3ffa978a88393dbb2fbee76791218b1bc0f8d1f"
   },
   {
     "selector": "intermissoes::ponto_de_parada",
     "exit": 0,
     "log": "3-intermissoes-ponto_de_parada.txt",
-    "sha256": "72e03b087a1050add64e16091b0250979831b572eac7d378ac1a33d3f6ac7601"
+    "sha256_saida_original": "72e03b087a1050add64e16091b0250979831b572eac7d378ac1a33d3f6ac7601",
+    "sha256_git_blob": "8c6135ccf8de6ccd29200362a1c54e4225c5f750ecd59cab3fce963d99d51c59"
   },
   {
     "selector": "intermissoes::ponto_salvo_avanca_uma_vez",
     "exit": 0,
     "log": "4-intermissoes-ponto_salvo_avanca_uma_vez.txt",
-    "sha256": "2a261e1605eabb2abe6251dd88ae2256422835fa58b7e340817aa59f322f1dc4"
+    "sha256_saida_original": "2a261e1605eabb2abe6251dd88ae2256422835fa58b7e340817aa59f322f1dc4",
+    "sha256_git_blob": "c868b073e43bc24f25d850349cbeeef3cf956e44293f1c7e170c1e7ced2e351d"
   },
   {
     "selector": "conteudos_localidades_visual::consulta_permanece_com_personagem",
     "exit": 0,
     "log": "5-conteudos_localidades_visual-consulta_permanece_com_personagem.txt",
-    "sha256": "2f1c51081acc8f81042269de1717e1558cf83f0320aec5a9953ba08eb1f1fccd"
+    "sha256_saida_original": "2f1c51081acc8f81042269de1717e1558cf83f0320aec5a9953ba08eb1f1fccd",
+    "sha256_git_blob": "0b966d13701a6dfb9af34d6873fe4fe214bac2f43413c4a4dbdb13d4205af85a"
   },
   {
     "selector": "lint",
     "exit": 0,
     "log": "6-lint.txt",
-    "sha256": "d503a5af08f1f2f42be25b57ea8880d8f3541ec5202528f6fab7c22d6c250845"
+    "sha256_saida_original": "d503a5af08f1f2f42be25b57ea8880d8f3541ec5202528f6fab7c22d6c250845",
+    "sha256_git_blob": "333bd07ff7073c0a5718018f761086902add4ce0942269bd3b9092b7a83e873c"
   }
 ]
