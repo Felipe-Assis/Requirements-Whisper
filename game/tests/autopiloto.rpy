@@ -830,6 +830,10 @@ init 999 python in autopiloto:
                 nome = ap.rng.choice(["Bia", "Caio [x]", "{b}Duda", ""])
                 genero = ap.rng.choice(["Feminino", "Masculino", "Outro"])
             valor = store.curriculo_sanitizar(nome, genero)
+        elif renpy.get_screen("tutorial_passo"):
+            # Guia de uso: no modo "primeira" percorre as seis etapas; nos demais, pula.
+            _tela("tutorial_passo")
+            valor = "proximo" if ap.modo == "primeira" else "pular"
         elif renpy.get_screen("convite_resposta"):
             _tela("convite_resposta")
             valor = True

@@ -9,6 +9,18 @@
 # Estilos:  chat_log_viewport / chat_send_button / *_msg_frame -> ui/styles/chat_styles.rpy
 
 init python:
+    # Gancho para emotes no celular: provedores fn(contato_id, historico) que
+    # devolvem um displayable (cerca de 64x64) ou None. Sem provedor, nada
+    # aparece. O balão do retrato é o contexto; não há emote em toda mensagem.
+    CHAT_EMOTE_PROVEDORES = []
+
+    def chat_emote(contato_id):
+        for provedor in CHAT_EMOTE_PROVEDORES:
+            emote = provedor(contato_id, store.chat_history)
+            if emote is not None:
+                return emote
+        return None
+
     def chat_rolar_para_o_fim(adj):
         # Chamado pelo viewport a cada layout. Só desce quando o conteúdo
         # cresce (mensagem nova), para não impedir a pessoa de rolar para cima.
@@ -88,7 +100,13 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     hbox:
                         xsize 784
                         spacing 18
-                        add Transform(retrato_atual, xysize=(88, 88), fit="contain") id "chat_retrato" yalign 0.5
+                        fixed:
+                            xysize (88, 88)
+                            yalign 0.5
+                            add Transform(retrato_atual, xysize=(88, 88), fit="contain") id "chat_retrato"
+                            $ emote_celular = chat_emote(chat_contato_ativo)
+                            if emote_celular is not None:
+                                add emote_celular pos (50, -16) id "chat_emote"
                         vbox:
                             yalign 0.5
                             spacing 2

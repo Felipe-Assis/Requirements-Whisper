@@ -48,11 +48,12 @@ init python:
     def rw_hud_limpar():
         hud_avisos_limpar()
 
+    # O mesmo evento aparece com o nome do cue (ui) ou do contrato de feedback.
     def rw_toques():
-        return sum(1 for k, v in RW_AUDIO_LOG if k == "ui" and v == "message_new")
+        return sum(1 for k, v in RW_AUDIO_LOG if v in ("message_new", "mensagem"))
 
-    def rw_log_audio(valor):
-        return sum(1 for k, v in RW_AUDIO_LOG if k == "ui" and v == valor)
+    def rw_log_audio(*valores):
+        return sum(1 for k, v in RW_AUDIO_LOG if v in valores)
 
 testsuite dispositivos:
     before testcase:
@@ -122,7 +123,7 @@ testsuite dispositivos:
         assert eval rw_devolvida and item_caneta and not caneta_emprestada_para
         assert eval [a["titulo"] for a in rw_hud_avisos()] == ["Caneta devolvida"]
         assert eval rw_hud_avisos()[0]["tipo"] == "retorno" and rw_hud_avisos()[0]["voo"] and rw_hud_avisos()[0]["img"] == "item caneta"
-        assert eval rw_log_audio("item_return") >= 1
+        assert eval rw_log_audio("item_return", "item_devolvido") >= 1
 
     testcase devolver_de_novo_ou_sem_emprestimo_nao_duplica_nada:
         $ item_caneta = True

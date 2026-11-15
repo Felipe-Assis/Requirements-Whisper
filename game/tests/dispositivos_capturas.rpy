@@ -133,3 +133,24 @@ testsuite dispositivos_capturas:
         screenshot rw_insp.cap("celular_historico_longo", maior)
         click id "chat_fechar"
         advance until "Você fecha o app de conversas."
+
+    testcase notebook:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ registrar("st_reg_mvp")
+        $ registrar("st_reg_metricas")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.4
+        screenshot rw_insp.cap("notebook_registros", maior)
+        click id "notebook_aba_documentos"
+        pause 0.3
+        screenshot rw_insp.cap("notebook_documentos", maior)
+        click id "notebook_aba_mensagens"
+        pause 0.3
+        screenshot rw_insp.cap("notebook_mensagens", maior)
+        click id "notebook_aba_conquistas"
+        pause 0.3
+        screenshot rw_insp.cap("notebook_conquistas", maior)
