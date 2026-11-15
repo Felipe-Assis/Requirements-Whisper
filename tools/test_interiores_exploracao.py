@@ -14,6 +14,8 @@ class InteriorExplorationTests(unittest.TestCase):
         self.quarto = False
         self.aberto = True
         self.joice_aqui = True
+        # Telas à vista além do quarto: tag -> objeto de tela (`modal` como no Ren'Py).
+        self.telas = {}
         self.store = SimpleNamespace(
             im_local='ambulatorio', im_semana_atual=4, im_bloco_atual='principal',
             im_minutos=120, game_hour=14, game_minute=0, energia_semana=8,
@@ -26,7 +28,7 @@ class InteriorExplorationTests(unittest.TestCase):
             interior_joice_agua_autorizada=False, interior_exploracao_selecoes={})
         self.ns = dict(store=self.store, current_route=lambda: self.route,
             _=lambda s: s, __=lambda s: s,
-            renpy=SimpleNamespace(get_screen=lambda name: self.quarto and name == 'quarto_ambiente'),
+            renpy=SimpleNamespace(get_screen=self._get_screen, get_showing_tags=self._get_showing_tags),
             im_dados=lambda semana: {'dia': 'Sexta'} if semana else None,
             im_pois=lambda semana: [{'id': self.store.im_local, 'estado': 'aberto' if self.aberto else 'fechado'}],
             im_quem_esta=lambda poi, semana: self.presentes,
@@ -40,6 +42,23 @@ class InteriorExplorationTests(unittest.TestCase):
         load_init('game/logic/interiores_integracao.rpy', self.ns)
         load_init('game/data/interiores_exploracao.rpy', self.ns)
         load_init('game/logic/interiores_exploracao.rpy', self.ns)
+
+    def _telas_a_vista(self):
+        telas = dict(self.telas)
+        if self.quarto:
+            telas['quarto_ambiente'] = SimpleNamespace(modal=False)
+        return telas
+
+    # Mesma forma das APIs do Ren'Py usadas pelo código de produção (renpy.get_screen e
+    # renpy.get_showing_tags); a camada é ignorada porque o fixture só tem a "screens".
+    def _get_screen(self, name, layer=None, tag_only=False):
+        return self._telas_a_vista().get(name)
+
+    def _get_showing_tags(self, layer='master', sort=False):
+        return list(self._telas_a_vista()) if sort else set(self._telas_a_vista())
+
+    def mostrar_tela(self, tag, modal):
+        self.telas[tag] = SimpleNamespace(modal=modal)
 
     def go(self, sala, rota=None):
         if rota:
@@ -115,6 +134,33 @@ class InteriorExplorationTests(unittest.TestCase):
         self.ns['config'] = SimpleNamespace(overlay_screens=[])
         load_init('game/scripts/mechanics/interiores_exploracao.rpy', self.ns)
         self.assertFalse(self.ns['interior_exploracao_overlay_visivel']())
+
+    def _quarto_com_objetos(self):
+        self.go('quarto')
+        self.ns['config'] = SimpleNamespace(overlay_screens=[])
+        load_init('game/scripts/mechanics/interiores_exploracao.rpy', self.ns)
+        self.assertTrue(self.ns['interior_exploracao_overlay_visivel']())
+
+    def test_object_button_is_suspended_under_any_modal_screen_and_returns(self):
+        self._quarto_com_objetos()
+        for modal in ('portal_vagas', 'curriculo_inicial', 'tela_futura_qualquer'):
+            self.mostrar_tela(modal, modal=True)
+            self.assertFalse(self.ns['interior_exploracao_overlay_visivel'](), modal)
+            self.assertTrue(self.ns['sala_modal_por_cima']())
+            del self.telas[modal]
+            self.assertTrue(self.ns['interior_exploracao_overlay_visivel'](), modal)
+            self.assertFalse(self.ns['sala_modal_por_cima']())
+
+    def test_non_modal_screens_and_the_room_itself_do_not_suspend_the_button(self):
+        self._quarto_com_objetos()
+        self.mostrar_tela('hud_avisos', modal=False)
+        self.assertTrue(self.ns['interior_exploracao_overlay_visivel']())
+        self.mostrar_tela('im_interior', modal=True)
+        self.assertFalse(self.ns['sala_modal_por_cima']())
+        self.assertTrue(self.ns['sala_modal_por_cima'](ignorar=()))
+        self.mostrar_tela('im_mapa', modal=True)
+        self.assertTrue(self.ns['sala_modal_por_cima']())
+        self.assertFalse(self.ns['sala_modal_por_cima'](ignorar=('im_interior', 'im_mapa')))
 
     def test_unowned_bottle_never_appears_or_gets_filled_at_joice_house(self):
         self.go('joice_casa')
