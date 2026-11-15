@@ -1,0 +1,47 @@
+{
+  "base": "f065f4fdc2588eba9481d5182d5542d8565d7fe6",
+  "fonte_e_fixture_sha256_fisico": {
+    "game/story/intermissoes/saude/mentoria_encontros.rpy": "914e7965e6fd087948f61ada80695b323dc4808482e3f47c833795deff4f007e",
+    "game/tests/sonia_enquadramento.rpy": "e0951ce692e726e0f0b0b16e6ed744f901ba83ff7ee03eec0e8947b657727392"
+  },
+  "originais": "X:/dev-tmp/Requirements-Whisper/terra-sonia-20261115a",
+  "capturas": [
+    {
+      "arquivo": "antes_normal.jpg",
+      "sha256": "369efbb5c40800b869871f5bd1c2fbcb3a93262266ca0385b43e98089efb970c",
+      "bytes": 248394,
+      "original_sha256": "8f390a92606c3ecae9bd3d30c7d10a53212ce446179cba75102579ba65a10945",
+      "original_bytes": 4678176,
+      "fase": "antes",
+      "texto": "normal"
+    },
+    {
+      "arquivo": "antes_maior.jpg",
+      "sha256": "0c627d36cc0e3bd1990424105f1eb152655809190c7f55930ba48a9c8ee73594",
+      "bytes": 250276,
+      "original_sha256": "d704985bc49cd4416d8e74977fb860bb4ce8084a322e823c4a7d1fc4e825dfbd",
+      "original_bytes": 4603449,
+      "fase": "antes",
+      "texto": "maior"
+    },
+    {
+      "arquivo": "depois_normal.jpg",
+      "sha256": "43064903011d60c7d355f670b48b482f3fbef02b60212b98291cff4d43108984",
+      "bytes": 253739,
+      "original_sha256": "5965d207587ffc92082f59d6de0a0818879dc205c941da3a4afd916282bb115a",
+      "original_bytes": 4720136,
+      "fase": "depois",
+      "texto": "normal"
+    },
+    {
+      "arquivo": "depois_maior.jpg",
+      "sha256": "57a2e85fe5c91c76d109ef38c37891cdc5d5084a8e9ab72fbaa545ae62d59d0b",
+      "bytes": 256162,
+      "original_sha256": "c24ff6aec9cf241a682615e117f6434b2247af5aa0b53cb33ac2c884c710b307",
+      "original_bytes": 4646983,
+      "fase": "depois",
+      "texto": "maior"
+    }
+  ],
+  "observacao": "Teste chama a cena real diretamente; o cabecalho Mesa da equipe vem da preparacao e nao prova deslocamento ate o ambulatorio."
+}
