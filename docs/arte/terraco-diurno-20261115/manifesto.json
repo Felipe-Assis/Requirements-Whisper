@@ -1,0 +1,29 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "edit lighting-weather",
+  "base": "f37a95b",
+  "checkout_head": "e4a608be946a5b1f45fe2e8a061a5009c582f38c",
+  "prompt": "prompt.txt",
+  "generated_source": "C:/Users/Felipe/.codex/generated_images/01a1decd-4343-72a1-9dc3-8dc73578682a/exec-9edf832e-eb3c-48d8-8291-84265bb04b43.png",
+  "copied_without_reencoding": true,
+  "assets": [
+    {
+      "path": "game/images/bg/startup_terraco_noite.png",
+      "sha256": "7938c9321537fcd5b9edddc20e7f4810af29e1e74df1de1f0cfeb9d4e3b13cce",
+      "bytes": 2631779,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "game/images/evolucao/interiores/startup_terraco_dia.png",
+      "sha256": "6b7adbea24f9a484b86e85d5122d70b0f99e7d70ca83ebadaed7a9dcb2b3413b",
+      "bytes": 2920585,
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  ]
+}

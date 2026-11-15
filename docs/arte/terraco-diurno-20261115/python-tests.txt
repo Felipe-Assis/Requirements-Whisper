@@ -1,0 +1,8 @@
+test_arte_e_original_conferem_com_manifesto (tools.test_terraco_diurno.TerracoDiurno) ... ok
+test_festa_e_alias_original_preservados (tools.test_terraco_diurno.TerracoDiurno) ... ok
+test_poi_usa_par_dia_noite (tools.test_terraco_diurno.TerracoDiurno) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.030s
+
+OK
