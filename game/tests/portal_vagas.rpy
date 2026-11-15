@@ -183,3 +183,50 @@ testsuite portal_vagas:
         advance until eval item_garrafinha
         assert eval item_mochila
         assert eval (game_hour * 60 + game_minute) - (rw_portal_t0[0] * 60 + rw_portal_t0[1]) == 5
+
+# Integração com a viagem inicial da Terra: candidatura -> resposta -> guia ->
+# trajeto (origem -> percurso -> chegada) -> relógio na hora prometida pelo convite.
+init python:
+    def rw_trajeto_visto():
+        return bool(IM_DIAG.telas)
+
+    def rw_minutos():
+        return store.game_hour * 60 + store.game_minute
+
+testsuite portal_integracao:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 90
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    testcase convite_guia_trajeto_e_chegada_na_hora_prometida:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ IM_DIAG.telas[:] = []
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "quarto_objetos"
+        click id "quarto_pegar"
+        advance until screen "curriculo_inicial"
+        click id "curriculo_genero_Outro"
+        click id "curriculo_continuar"
+        advance until screen "choice"
+        click "Responder depois"
+        advance until screen "portal_vagas"
+        click id ("portal_detalhes_" + rota)
+        click id "portal_candidatar"
+        click id "portal_confirmar"
+        advance until screen "convite_resposta"
+        # Nenhum trajeto antes de "Preparar a saída".
+        assert eval not rw_trajeto_visto()
+        click id "convite_continuar"
+        advance until screen "tutorial_passo"
+        click id "tutorial_pular"
+        advance until eval rw_trajeto_visto() timeout 60
+        # Depois do trajeto o relógio marca a hora do convite (a chegada).
+        advance until eval rw_minutos() >= portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1] timeout 60
+        assert eval rw_minutos() == portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1]

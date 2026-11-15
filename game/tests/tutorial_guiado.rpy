@@ -127,3 +127,40 @@ testsuite tutorial_guiado:
         advance until "Teste concluído."
         assert eval rw_tutorial_sem_telas_reais()
         assert eval rw_tutorial_estado() == rw_tut_antes
+
+# Preferências (hook guardado em screens.rpy): o botão aparece, só atua com partida
+# em curso e reabre o guia sem alterar a partida.
+testsuite tutorial_preferencias:
+    before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 30
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+
+    testcase menu_inicial_mostra_o_botao_desativado:
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is not None
+        assert eval not renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive()
+        keysym "K_ESCAPE"
+
+    testcase partida_em_curso_reabre_o_guia_sem_efeitos:
+        run Start()
+        pause until screen "say"
+        $ add_to_inventory("mochila")
+        $ renpy._rw_tut_antes = rw_tutorial_estado()
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive()
+        click id "pref_rever_guia"
+        pause until screen "tutorial_passo"
+        assert eval renpy.get_screen("tutorial_passo").scope["rever"]
+        click id "tutorial_proximo"
+        click id "tutorial_pular"
+        pause until screen "preferences"
+        assert not screen "tutorial_passo"
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        assert eval rw_tutorial_estado() == renpy._rw_tut_antes
