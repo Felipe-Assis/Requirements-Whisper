@@ -132,13 +132,8 @@ init 1 python:
         duracao = VN_EMOTES_CONF["duracao"]
         return At(corpo, vn_emote_entrada(duracao) if animado else vn_emote_estatico(duracao))
 
-    def vn_emote_ancora(tag):
-        """Ponto (x, y) da base do emote para a cabeça visível de `tag`.
-
-        Usa os limites atuais do sprite (posição, zoom, transformações) e a
-        proporção medida no alpha da pose. Fica acima e ao lado da cabeça,
-        do lado do centro da tela; sem espaço sob a HUD, vai para o lado.
-        """
+    def vn_emote_cabeca(tag):
+        """Caixa (x0, y0, x1, y1) da cabeça visível de `tag`, ou None."""
         if not renpy.showing(tag, layer="master"):
             return None
         limites = renpy.get_image_bounds(tag, layer="master")
@@ -148,20 +143,48 @@ init 1 python:
         dados = VN_EMOTES_CABECAS.get(tag, {})
         atributos = " ".join(renpy.get_attributes(tag, layer="master") or ())
         cx, topo, cabeca = dados.get("poses", {}).get(atributos) or dados.get("default") or (.5, .03, .22)
+        meia = cabeca * largura / 2
+        centro = x + cx * largura
+        return (centro - meia, y + topo * altura, centro + meia, y + topo * altura + 2 * meia)
+
+    def vn_emote_ancora(tag):
+        """Ponto (x, y) da base do emote para a cabeça visível de `tag`.
+
+        Usa os limites atuais do sprite (posição, zoom, transformações) e a
+        proporção medida no alpha da pose. Fica acima e ao lado da cabeça; o
+        lado preferido é o do centro da tela, mas cede para o lado livre quando
+        a cabeça vizinha ficaria sob o sinal (quem reagiu não pode ser confundido).
+        Sem espaço sob a HUD, o sinal vai para o lado da cabeça.
+        """
+        caixa = vn_emote_cabeca(tag)
+        if caixa is None:
+            return None
+        x0, topo, x1, _ = caixa
+        cabeca_x = (x0 + x1) / 2
+        meia = (x1 - x0) / 2
         tamanho = VN_EMOTES_CONF["tamanho"]
         margem = VN_EMOTES_CONF["margem_lateral"]
-        cabeca_x = x + cx * largura
-        cabeca_y = y + topo * altura
-        lado = 1 if cabeca_x < config.screen_width / 2 else -1
-        base = cabeca_y - 6
-        if base - tamanho >= VN_EMOTES_CONF["margem_topo"]:
-            px = cabeca_x + lado * tamanho * .35
-        else:
-            # Pouco espaço acima: ao lado da cabeça, sem cobrir o rosto.
-            px = cabeca_x + lado * (cabeca * largura / 2 + tamanho * .45)
-            base = max(VN_EMOTES_CONF["margem_topo"] + tamanho, cabeca_y + tamanho * .55)
-        px = min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2)
-        return int(px), int(base)
+        vizinhas = [c for outro in renpy.get_showing_tags("master") if outro != tag
+                    for c in [vn_emote_cabeca(outro)] if c and outro in VN_EMOTES_CABECAS]
+        acima = topo - 6 - tamanho >= VN_EMOTES_CONF["margem_topo"]
+        preferido = 1 if cabeca_x < config.screen_width / 2 else -1
+
+        def colocar(lado):
+            if acima:
+                px, base = cabeca_x + lado * tamanho * .35, topo - 6
+            else:
+                px = cabeca_x + lado * (meia + tamanho * .45)
+                base = max(VN_EMOTES_CONF["margem_topo"] + tamanho, topo + tamanho * .55)
+            px = min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2)
+            caixa_emote = (px - tamanho / 2, base - tamanho, px + tamanho / 2, base)
+            sobra = sum(max(0, min(caixa_emote[2], v[2]) - max(caixa_emote[0], v[0])) *
+                        max(0, min(caixa_emote[3], v[3]) - max(caixa_emote[1], v[1])) for v in vizinhas)
+            return sobra, int(px), int(base)
+
+        opcoes = [colocar(preferido), colocar(-preferido)]
+        # Empate fica com o lado preferido (o primeiro).
+        melhor = min(opcoes, key=lambda o: o[0])
+        return melhor[1], melhor[2]
 
     def _vn_emote_posicionar(trans, st, at, tag=None):
         ponto = vn_emote_ancora(tag)

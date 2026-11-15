@@ -100,3 +100,201 @@ testsuite inspecao_reacoes_visuais:
         assert eval rw_vn_tamanho_preservado(rw_vn_tags)
         pause 0.3
         screenshot rw_insp.cap("reacao_" + rota, maior)
+
+# ---------------------------------------------------------------------------
+# Emotes (E7): exibição/remoção sem estado, âncora, preferências e ciclo de vida.
+# ---------------------------------------------------------------------------
+init python:
+    RW_EMOTE_TERCEIRO = {"saude": "developer_ai thinking", "startup": "st_mobile neutral",
+                         "corporativo": "co_legado neutral"}
+
+    def rw_emote_preparar(rota, tres=False):
+        tags = rw_vn_preparar(rota)
+        if tres:
+            config.show(RW_EMOTE_TERCEIRO[rota], at_list=[center_zoom])
+            tags = tags + (RW_EMOTE_TERCEIRO[rota].split()[0],)
+        return tags
+
+    def rw_emote_caixas():
+        caixas = []
+        tamanho = VN_EMOTES_CONF["tamanho"]
+        for item in vn_emote_ativos():
+            x, y = vn_emote_ancora(item["tag"])
+            caixas.append((item["tag"], x - tamanho / 2, y - tamanho, x + tamanho / 2, y))
+        return caixas
+
+    def rw_emote_caixas_validas(caixas):
+        topo = VN_EMOTES_CONF["margem_topo"]
+        for i, (tag, x0, y0, x1, y1) in enumerate(caixas):
+            if x0 < 0 or x1 > config.screen_width or y0 < topo - 1:
+                return False
+            # Não desce sobre o rosto: base no máximo ~0,6 emote abaixo do topo da cabeça.
+            bx, by, bw, bh = renpy.get_image_bounds(tag, layer="master")
+            cabeca = VN_EMOTES_CABECAS.get(tag, {}).get("default", (.5, .03, .22))
+            if y1 > by + cabeca[1] * bh + VN_EMOTES_CONF["tamanho"] * .6:
+                return False
+            for outro in caixas[i + 1:]:
+                if not (x1 <= outro[1] or outro[3] <= x0 or y1 <= outro[2] or outro[4] <= y0):
+                    return False
+            # O sinal não pousa sobre a cabeça de outra pessoa em cena.
+            for vizinho in renpy.get_showing_tags("master"):
+                if vizinho == tag or vizinho not in VN_EMOTES_CABECAS:
+                    continue
+                c = vn_emote_cabeca(vizinho)
+                if c and not (x1 <= c[0] or c[2] <= x0 or y1 <= c[1] or c[3] <= y0):
+                    return False
+        return True
+
+label rw_emote_teste:
+    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    "Emote na fala."
+    "Fala seguinte."
+    $ vn_emote_mostrar(rw_emote_alvos[0], "duvida")
+    $ vn_emote_mostrar(rw_emote_alvos[1], "reflexao")
+    if len(rw_emote_alvos) > 2:
+        $ vn_emote_mostrar(rw_emote_alvos[2], "riso")
+    "Três reações."
+    "Reação registrada."
+    "Fim do teste de emote."
+    return
+
+testsuite emotes_personagens:
+    before testcase:
+        python hide:
+            renpy._rw_em_prefs = (persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes,
+                                  _preferences.text_cps, _preferences.transitions)
+            _preferences.text_cps = 0
+            persistent.vn_emotes = True
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            (persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes,
+             _preferences.text_cps, _preferences.transitions) = renpy._rw_em_prefs
+            del renpy._rw_em_prefs
+
+    testcase aparece_na_fala_e_some_sem_mudar_estado:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_emote_alvos = rw_emote_preparar(rota, tres=True)
+        $ rw_vn_antes = rw_vn_estado()
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["surpresa"]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+        assert eval rw_vn_estado() == rw_vn_antes
+        advance until "Fala seguinte."
+        assert eval vn_emote_ativos() == []
+        advance until "Três reações."
+        assert eval len(vn_emote_ativos()) == 3
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+        advance until "Fim do teste de emote."
+        assert eval vn_emote_ativos() == []
+        assert eval rw_vn_estado() == rw_vn_antes
+
+    testcase ancora_acompanha_posicao_e_zoom:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ rw_emote_p1 = vn_emote_ancora(rw_emote_alvos[0])
+        $ config.show("developer_requirements thinking", at_list=[center_zoom])
+        pause .2
+        $ rw_emote_p2 = vn_emote_ancora(rw_emote_alvos[0])
+        assert eval rw_emote_p1[0] < rw_emote_p2[0]
+        $ config.show("developer_requirements thinking", at_list=[Transform(xalign=.5, yalign=1.0, zoom=.45)])
+        pause .2
+        $ rw_emote_p3 = vn_emote_ancora(rw_emote_alvos[0])
+        # Sprite menor: cabeça mais baixa, emote acompanha.
+        assert eval rw_emote_p3[1] > rw_emote_p2[1]
+        assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase sem_alvo_desativado_e_tipo_desconhecido_nao_mostram:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        assert eval vn_emote_mostrar("joice", "surpresa") is False
+        assert eval vn_emote_mostrar(rw_emote_alvos[0], "tipo_que_nao_existe") is False
+        $ persistent.vn_emotes = False
+        assert eval vn_emote_mostrar(rw_emote_alvos[0], "surpresa") is False
+        $ persistent.vn_emotes = True
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        $ persistent.vn_emotes = False
+        assert eval vn_emote_ativos() == []
+        $ persistent.vn_emotes = True
+        $ renpy.hide(rw_emote_alvos[0])
+        assert eval vn_emote_ativos() == []
+
+    testcase modal_skip_load_e_rollback_removem:
+        $ rw_emote_alvos = rw_emote_preparar("startup")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        assert eval len(vn_emote_ativos()) == 1
+        run Show("inventory_screen")
+        pause .1
+        assert eval vn_emote_ativos() == []
+        run Hide("inventory_screen")
+        pause .1
+        $ config.skipping = "fast"
+        assert eval vn_emote_ativos() == []
+        $ config.skipping = None
+        run Function(_vn_emote_apos_carregar)
+        assert eval vn_emote_ativos() == []
+        advance until "Três reações."
+        assert eval len(vn_emote_ativos()) == 2
+        advance until "Reação registrada."
+        keysym "rollback"
+        pause until "Três reações."
+        pause .1
+        assert eval vn_emote_ativos() == []
+
+    testcase movimento_reduzido_usa_sinal_estatico:
+        $ persistent.vida_movimento = False
+        $ rw_emote_alvos = rw_emote_preparar("corporativo")
+        run Jump("rw_emote_teste")
+        pause until "Emote na fala."
+        assert eval len(vn_emote_ativos()) == 1
+        assert eval not _vn_emote_movimento()
+
+    testcase registro_editorial_por_fala:
+        $ rw_emote_alvos = rw_emote_preparar("saude")
+        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "ideia", "reason": "teste"})
+        run Jump("rw_emote_teste")
+        advance until "Reação registrada."
+        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [(rw_emote_alvos[1], "ideia")]
+        advance until "Fim do teste de emote."
+        assert eval vn_emote_ativos() == []
+        $ VN_EMOTES_CENAS.pop()
+
+    testcase todo_tipo_tem_arte_real:
+        assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
+
+testsuite inspecao_emotes:
+    enabled False
+    before testcase:
+        python hide:
+            renpy._rw_em_insp = (persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps)
+            _preferences.text_cps = 0
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        python hide:
+            persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps = renpy._rw_em_insp
+            del renpy._rw_em_insp
+
+    testcase tres_personagens:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_emote_alvos = rw_emote_preparar(rota, tres=True)
+        run Jump("rw_emote_teste")
+        advance until "Três reações."
+        pause 0.5
+        screenshot rw_insp.cap("emotes_" + rota, maior)
