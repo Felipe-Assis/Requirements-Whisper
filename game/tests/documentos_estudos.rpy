@@ -76,3 +76,13 @@ testsuite documentos_estudos:
             prefixes = ("scene_17_tarde_estudos_tecnicos_", "scene_19_testes_seguranca_", "scene_21_avaliacao_final_")
             renpy._rw_estudos_orfaos = [ident for ident, lang in renpy.game.script.translator.language_translates if lang == "english" and ident.startswith(prefixes) and ident not in renpy.game.script.translator.default_translates]
         assert eval not renpy._rw_estudos_orfaos
+
+    testcase marcos_legados_de_disponibilidade:
+        $ anotacoes_disponiveis = set()
+        $ inventario = []
+        assert eval not any(d["id"] in ("sa_doc_topicos_tecnicos", "sa_doc_checklist_testes") for d in notebook_documentos("saude"))
+        $ inventario.append("anotacoes_tecnicas")
+        assert eval any(d["id"] == "sa_doc_topicos_tecnicos" for d in notebook_documentos("saude"))
+        assert eval not any(d["id"] == "sa_doc_checklist_testes" for d in notebook_documentos("saude"))
+        $ registros.add("saude_reg_testes")
+        assert eval all(any(d["id"] == doc for d in notebook_documentos("saude")) for doc in ("sa_doc_topicos_tecnicos", "sa_doc_checklist_testes"))

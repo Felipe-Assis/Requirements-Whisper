@@ -124,7 +124,11 @@ init python:
                 documentos.append(anotacoes_documento(doc_id))
         if rota == "saude":
             for doc_id in ("sa_doc_topicos_tecnicos", "sa_doc_checklist_testes"):
-                if doc_id in store.anotacoes_disponiveis or "saude_reg_testes" in store.registros:
+                # Estas variáveis só são criadas após as listas nas cenas originais.
+                marco_legado = ((doc_id == "sa_doc_topicos_tecnicos" and
+                    ("anotacoes_tecnicas" in store.inventario or hasattr(store, "acertos_quiz")))
+                    or (doc_id == "sa_doc_checklist_testes" and hasattr(store, "testes_realizados")))
+                if doc_id in store.anotacoes_disponiveis or "saude_reg_testes" in store.registros or marco_legado:
                     documentos.append(sa_material_estudos(doc_id))
         if rota == "saude" and (store.sa_checklist_disponivel or "saude_reg_inspecao" in store.registros):
             documentos.append(sa_checklist_documento())
