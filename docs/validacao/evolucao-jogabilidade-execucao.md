@@ -9,7 +9,7 @@ Autorização: autor aprovou o plano e pediu implementação orquestrada com Sol
 TodoWrite não está exposto nesta sessão. Esta lista e as tarefas do Orca registram o andamento persistente.
 
 - [x] Conferir autorização, plano, dependências e alterações preexistentes.
-- [ ] **Em andamento:** implementar as quatro frentes isoladas, com testes e relatórios próprios.
+- [ ] **Em andamento:** implementar as frentes isoladas de código, audiovisual e arte, com testes e relatórios próprios.
 - [ ] Revisar cada frente e corrigir achados antes da integração.
 - [ ] Integrar as frentes, completar E8 e validar as três campanhas.
 - [ ] Revisar o conjunto, integrar na `main` local e limpar recursos próprios.
@@ -24,6 +24,7 @@ Run Orca: `run_1468f91d1609`. Briefs e relatórios de coordenação: `X:\dev-tmp
 | Aprendizagem e agenda | Sol (`gpt-6.1-sol`) | E5/E6; E1 em janela e painel das noites | Início ainda não confirmado: `task_83ce84ccb6ca` / `ctx_b075e1ef0d34` |
 | Dispositivos | Sonnet | E3/E4, abertura, tutorial, celular, notebook e objetos | Despachado: `task_c485113ad3ab` / `ctx_999dfb850d3d` |
 | Audiovisual | Opus | E7, sons, vocalizações, emotes próprios e curadoria | Despachado: `task_fed5b6cd9a3d` / `ctx_ff6d9b82c010` |
+| Arte gerada | Codex Terra (`gpt-6.1-terra`) + imagegen | Bitmaps padronizados para objetos/emotes e lacunas reais das interfaces | Despachado: `task_b9d3f439321d` / `ctx_a047704822b6` |
 | Revisão e integração | Coordenador + revisor independente | Revisão por frente e E8 | Pendente |
 
 Cada implementador faz commits na própria branch e reporta evidências. O coordenador integra na branch principal local somente após revisão; sem push. Workers não iniciam outros reviewers ou subagentes para evitar duplicação. A revisão independente é disparada pelo coordenador sobre o diff completo da frente.
@@ -64,6 +65,16 @@ Cada implementador faz commits na própria branch e reporta evidências. O coord
 Decisão: executar frentes em paralelo em worktrees separados, conforme o pedido explícito de múltiplos workers. A ordem linear do plano passa a ser ordem de integração; dependências de estado e API continuam sendo verificadas antes de aceitar cada integração. Custo se houver incompatibilidade: rebase/correção dirigida, sem sobrescrever trabalho de outra frente.
 
 Decisão: considerar aprovada a direção e suas variantes reversíveis dentro da implementação. Protótipos e capturas serão produzidos para revisão concreta; não interromper o trabalho para pedir aprovação de cada cor, símbolo ou duração já delimitada pelo plano.
+
+## Complemento: produção de arte via Codex
+
+O autor pediu explicitamente orquestrar a geração de imagens para manter a padronização. A frente Codex de arte usa a skill imagegen e a ferramenta embutida, com referências do jogo; não usa fallback de API paga nem síntese durante a partida. Propriedade exclusiva: `game/images/evolucao/jogabilidade/` e `docs/arte/jogabilidade-20261114/`. Worktree: `C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-arte-codex`.
+
+Sonnet fornece o contrato de consumo em `sonnet-pedidos-arte.json`; Opus fornece o de emotes em `opus-pedidos-arte.json`, ambos no diretório de coordenação. A arte segue inventário → guia visual comum → piloto → inspeção → produção necessária → integração no motor. Referências, prompts, dimensões, transparência, estados e hashes ficam no manifesto permanente. Não considerar concluída a interface com fallback provisório quando já foi selecionado um bitmap final.
+
+Pedidos recebidos do Sonnet: mochila aberta completa; notebook apoiado na mesa em manhã/noite, com mesma âncora e perspectiva. Portal, tutorial e molduras de dispositivos reutilizam marcas/arte atuais e screen language quando adequado; texto, botões e rótulos continuam nativos. Sonnet possui também `game/scripts/mechanics/arte_objetos.rpy` para corrigir `notebook_na_mesa`, mantendo seu identificador; Terra conserva as chamadas das cenas e comunica necessidades de integração.
+
+Emotes continuam repertório cumulativo: pontuação, outros símbolos, rostos estilizados e balões podem coexistir. Opus possui semântica, curadoria e runtime; Codex produz os bitmaps necessários sem duplicar a implementação do renderer. Não gerar uma imagem apenas para substituir um ícone simples que já funciona de modo consistente em vetor/código.
 
 ## Evidências e limites
 
