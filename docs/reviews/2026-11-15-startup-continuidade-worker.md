@@ -26,3 +26,26 @@ A consulta voltou a ficar disponível com personagens. O rótulo compacto ocupa 
 O timeout de save/load registrado acima não foi reproduzido: a matriz original passou 6/6 em um savedir novo e 6/6 no savedir anterior. O caso anterior usava um único slot para seis parâmetros; agora cada par rota/semana usa seu próprio slot e o teste confere rota e retorno apresentado logo após carregar; essa matriz também passou 6/6. O isolamento elimina uma fonte possível de interferência, mas não prova a causa do timeout observado; não foi identificado defeito reproduzível no save de produção.
 
 Testes pontuais adicionais no mesmo snapshot: consulta com personagem 1/1, seis viradas semanais nas três rotas 6/6, incidente com câmera inicialmente aproximada 1/1, e chegada e resumo 1/1. As capturas e procedência estão em `2026-11-15-startup-continuidade-capturas/README.md`; a do resumo evidencia aviso de energia sobre o título, encaminhado ao responsável pelo HUD. A validação final da mensagem remota continua dependente do commit definitivo do helper do outro worker.
+
+## Auditoria de viradas entre semanas
+
+O cartão passa a representar a primeira cena datada conhecida após o ponto de parada, com o relógio atualizado antes de abri-lo. A tabela usa a semana de origem; a semana de destino é a seguinte. O sábado da Startup semana 1 continua dentro de `st_03`, depois da sexta e antes do incidente.
+
+| Rota e origem | Destino, dia e hora | Cenário |
+| --- | --- | --- |
+| Startup 1 | `st_04`, segunda 09:30 | coworking |
+| Startup 2 | `st_09`, segunda 09:00 | coworking |
+| Startup 3 | `st_13`, segunda 10:00 | coworking |
+| Startup 4 | `st_15`, segunda 09:30 | sala de reuniões |
+| Startup 5 | `st_16`, terça 10:00 | coworking |
+| Startup 6 | `st_17`, quarta 09:00 | coworking |
+| Startup 7 | `st_18`, segunda 09:00 | coworking |
+| Corporativo 1 e 2 | `co_04` / `co_09`, segunda 09:00 | escritório |
+| Corporativo 3 | `co_13`, terça 09:00 | sala de reuniões |
+| Corporativo 4 | `co_15`, segunda 09:00 | sala de reuniões |
+| Corporativo 5 | `co_16`, segunda 09:00 | escritório |
+| Corporativo 6 | `co_17`, segunda 09:15 | escritório |
+| Corporativo 7 | intermissão 8, sexta 18:00 | escritório noturno |
+| Saúde 2 | noite de terça na semana 3, 18:30, apenas quando disponível, ainda não concluída e não pulada | campus noturno |
+
+As demais viradas da Saúde não receberam dia inventado: o roteiro não o fixa e `docs/design/intermissoes-saude.md` ressalva que S6-S8 variam conforme a história. Se a noite de terça não estiver disponível, a semana 3 também não recebe esse cartão. O teste `intermissoes::ponto_de_parada` passou 10/10, verificando dia, semana, relógio e fundo nas três rotas; `saude_sem_noite_nao_inventa_dia` e `saude_noite_pulada_nao_inventa_campus` passaram 1/1 cada e `startup_incidente_e_outro_dia` passou 1/1 com câmera previamente aproximada; `ponto_salvo_avanca_uma_vez` passou 1/1 com save/load antes da virada.
