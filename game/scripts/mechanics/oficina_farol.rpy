@@ -216,12 +216,12 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 text co_farol_resumo()["pendencia"] style "compasso_meta" size tam
             hbox:
                 spacing 24
-                textbutton _("Resolver comigo"):
+                textbutton _("Ver uma orientação"):
                     id "co_farol_resolver"
                     style "compasso_botao"
                     text_size tam
-                    alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                    action Function(ui_manter_tela, co_farol_resolver, etapa)
+                    alt _("Explica uma solução possível sem mudar seu ensaio.")
+                    action [Function(aprendizagem_orientar, "oficina_corporativo_" + etapa), Show("aprendizagem_oficina_orientacao", rota="corporativo", etapa=etapa, em_cena=em_cena)]
                 textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
                     id "co_farol_sair"
                     style "compasso_botao"
@@ -236,7 +236,9 @@ label co_oficina_resolucao:
     $ co_farol_iniciar()
     co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. A rotina das 72 h também entra; o fuso do Norte continua fora desta RFC."
     $ rw_audio_activity = True
+    window hide
     call screen co_oficina_farol("resolucao")
+    window auto
     $ rw_audio_activity = rw_audio_activity_before
     if co_farol_testes_prontos():
         co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
@@ -254,7 +256,9 @@ label co_oficina_perfis:
     co_qualidade "Agora tente a operação por fora da tela: Edson em chamado alheio, atendente em outro setor e atendente na trilha. Quero ver a recusa e quem tentou."
     $ co_farol_perfis_abertos = True
     $ rw_audio_activity = True
+    window hide
     call screen co_oficina_farol("perfis")
+    window auto
     $ rw_audio_activity = rw_audio_activity_before
     if all(co_farol_testes.get(caso) == "passou" for caso, titulo in CO_FAROL_PERFIS):
         co_qualidade "Nesta versão, as três tentativas foram negadas na operação e registradas. Isso é evidência da bancada; a regressão da RFC ainda tem seu próprio roteiro."
@@ -269,7 +273,9 @@ label co_oficina_reabertura:
     $ co_farol_preparar_reabertura()
     co_solicitante "Na amostra do Wellington eu consigo conferir o que aparece de cada lado. Vou escrever o motivo da reabertura, como fiz no celular."
     $ rw_audio_activity = True
+    window hide
     call screen co_oficina_farol("reabertura")
+    window auto
     $ rw_audio_activity = rw_audio_activity_before
     if co_farol_resumo()["reaberto"]:
         co_solicitante "Voltou Em atendimento, e a solução anterior ficou guardada. Agora a central tem o motivo para investigar."

@@ -1,0 +1,37 @@
+﻿{
+    "existe":  true,
+    "ancestrais":  [
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp\\Requirements-Whisper"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\dev-tmp"
+                       },
+                       {
+                           "reparse":  false,
+                           "caminho":  "X:\\"
+                       }
+                   ],
+    "caminho":  "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c",
+    "discos":  [
+                   {
+                       "Name":  "C",
+                       "Free":  81409347584,
+                       "Used":  917693784064
+                   },
+                   {
+                       "Name":  "X",
+                       "Free":  345127428096,
+                       "Used":  655058882560
+                   }
+               ],
+    "revisao":  "fechamento",
+    "responsavel":  "coordenacao",
+    "status":  "exclusao bloqueada pela politica; sem nova tentativa"
+}

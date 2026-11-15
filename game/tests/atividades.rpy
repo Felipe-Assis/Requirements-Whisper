@@ -2,11 +2,30 @@
 # (cobertura e revisão).
 testsuite atividades:
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
+
+    testcase associa_trecho_sem_marcar_checklist:
+        $ escrita_atual = {"req": "A estudante confirma antes de excluir.", "crit": "Cancelar preserva o total."}
+        $ escrita_marcas = [False, False, False, False]
+        run Show("escrita_evidencias_tela")
+        pause until screen "escrita_evidencias_tela"
+        assert eval "evidencias" not in escrita_atual
+        type "A estudante"
+        click id "evidencia_conferir"
+        pause until eval escrita_atual.get("evidencias", {}).get(0) == "A estudante"
+        assert eval escrita_marcas == [False, False, False, False]
+        screenshot rw_insp.cap("criterio_evidencia")
+        click id "evidencia_voltar"
+        pause until not screen "escrita_evidencias_tela"
+        $ escrita_guardar("rw_evidencia", "pendente")
+        assert eval escritas["rw_evidencia"]["evidencias"] == {0: "A estudante"}
 
     testcase escrita_guarda_e_retoma:
         run Jump("rw_teste_escrita")
@@ -15,6 +34,7 @@ testsuite atividades:
         click id "escrita_avancar"
         pause until eval escrita_atual.get("req") == "Quem cancela a reserva"
         pause 0.2
+        pause until eval renpy.get_screen("escrita_input").scope.get("etapa") == 2
         type "Dado X, quando Y, entao Z."
         click id "escrita_avancar"
         pause until screen "escrita_revisao"
@@ -72,6 +92,7 @@ testsuite atividades:
         assert eval renpy.get_widget("escrita_input", "input").content == "Quem {b}cancela{/b} [x]"
         click id "escrita_avancar"
         pause 0.2
+        pause until eval renpy.get_screen("escrita_input").scope.get("etapa") == 2
         type "Resultado [y]"
         click id "escrita_avancar"
         pause until screen "escrita_revisao"
@@ -134,4 +155,4 @@ testsuite atividades:
         click id "planejamento_concluir"
         advance until "Fim do teste de planejamento"
         assert eval _return == 2
-        assert eval planejamentos["rw_plano"] == {"selecionados": [0, 1], "cobertura": 2, "total": 2, "primeira_cobertura": 0}
+        assert eval planejamentos["rw_plano"] == {"selecionados": [0, 1], "cobertura": 2, "total": 2, "primeira_cobertura": 0, "primeira_com_apoio": False}

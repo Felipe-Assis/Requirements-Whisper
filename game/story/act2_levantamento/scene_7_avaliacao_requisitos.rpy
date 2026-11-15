@@ -25,11 +25,11 @@ label scene_7_avaliacao_requisitos:
     "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}" id scene_7_avaliacao_requisitos_7812fad8
     show developer_requirements neutral at left_zoom
     # A avaliação lê as duas decisões da scene_6 (primeira tentativa).
-    if aprendizagem.get("saude_d6_abertura") and aprendizagem.get("saude_d6_ambiguidade"):
+    if decisao_adequada("saude_d6_abertura") and decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "Você começou pedindo um caso concreto e não aceitou \"prático\" sem perguntar o que isso queria dizer. Foi daí que vieram os melhores detalhes."
-    elif aprendizagem.get("saude_d6_abertura"):
+    elif decisao_adequada("saude_d6_abertura"):
         developer_requirements "Começar pedindo um caso concreto foi o ponto alto. No \"prático\", você precisou de um empurrão, mas chegou a tarefas que dá para conferir."
-    elif aprendizagem.get("saude_d6_ambiguidade"):
+    elif decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "Você destrinchou o \"prático\" muito bem. Na abertura, precisou de ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."
     elif "saude_d6_abertura" in aprendizagem:
         developer_requirements "Você precisou de ajuda nas duas perguntas-chave, e tudo bem: as respostas vieram. Na próxima entrevista, tente abrir pedindo um caso real."
@@ -59,13 +59,13 @@ label scene_7_avaliacao_requisitos:
     $ rw_audio_direct("foco")
     # ITEM 1: funcional
     "Item 1: \"Calcular a carga tabágica a partir dos cigarros por dia e dos anos de fumo.\""
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d7_carga_tabagica"):
         "1 de 3 · Como você classifica esse item?"
         "Requisito não funcional.":
             $ decisao("saude_d7_carga_tabagica", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "Não funcional fala de como o sistema se comporta, como rapidez ou segurança. Aqui temos uma função: entra o consumo, sai a carga tabágica."
-        "Requisito funcional." (ajuda=True):
+        "Requisito funcional." (ajuda=True, orientacao=_("Calcular a carga tabágica descreve uma ação do sistema: receber os dados de consumo e produzir um resultado. Por isso é funcional e pode ser testado executando o cálculo.")):
             $ decisao("saude_d7_carga_tabagica", True)
             show developer_requirements positive at left_zoom
             developer_requirements "Isso. É algo que o sistema faz: recebe dados e devolve um resultado. Dá até para escrever um teste com números."
@@ -74,17 +74,17 @@ label scene_7_avaliacao_requisitos:
             show developer_requirements thinking at left_zoom
             developer_requirements "A [NOME_DOUTORA_1] pediu isso por um motivo concreto: hoje o cálculo é feito à mão. Quando há uma necessidade clara por trás, não é só desejo."
 
-    if not aprendizagem.get("saude_d7_carga_tabagica"):
-        menu (tipo="trabalho"):
+    if not decisao_adequada("saude_d7_carga_tabagica"):
+        menu (tipo="trabalho", questao="saude_d7_carga_tabagica"):
             "Reveja a classificação:"
-            "É funcional: descreve uma ação do sistema, com entrada e resultado." (ajuda=True):
+            "É funcional: descreve uma ação do sistema, com entrada e resultado." (ajuda=True, orientacao=_("Calcular a carga tabágica descreve uma ação do sistema: receber os dados de consumo e produzir um resultado. Por isso é funcional e pode ser testado executando o cálculo.")):
                 developer_requirements "Exato. Vamos ao próximo."
 
     call vn_reacao_saude from _vn_saude_classificacao
 
     # ITEM 2: não funcional
     "Item 2: \"Abrir o prontuário em menos de 2 segundos, mesmo com 100 pessoas usando o sistema.\""
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d7_desempenho"):
         "2 de 3 · Como você classifica esse item?"
         "Desejo da equipe clínica.":
             $ decisao("saude_d7_desempenho", False)
@@ -94,20 +94,20 @@ label scene_7_avaliacao_requisitos:
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at right_zoom
             developer_quality "Abrir o prontuário é a função. O que este item acrescenta é o tempo e a carga, e isso é qualidade de desempenho."
-        "Requisito não funcional." (ajuda=True):
+        "Requisito não funcional." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
             $ decisao("saude_d7_desempenho", True)
             show developer_quality positive at right_zoom
             developer_quality "Certo! Fala de desempenho e já vem com número e condição de carga. Dá para medir."
 
-    if not aprendizagem.get("saude_d7_desempenho"):
-        menu (tipo="trabalho"):
+    if not decisao_adequada("saude_d7_desempenho"):
+        menu (tipo="trabalho", questao="saude_d7_desempenho"):
             "Reveja a classificação:"
-            "É não funcional: diz como o sistema precisa se comportar, com uma medida." (ajuda=True):
+            "É não funcional: diz como o sistema precisa se comportar, com uma medida." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
                 developer_quality "Isso. E repare que ele já nasce testável."
 
     # ITEM 3: desejo
     "Item 3, o comentário da [NOME_DOUTORA_2] na saída: \"Deixar a tela inicial verdinha, porque combina com saúde.\""
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="saude_d7_tela_verde"):
         "3 de 3 · Como você classifica esse item?"
         "Requisito não funcional de aparência.":
             $ decisao("saude_d7_tela_verde", False)
@@ -117,15 +117,15 @@ label scene_7_avaliacao_requisitos:
             $ decisao("saude_d7_tela_verde", False)
             show developer_requirements thinking at left_zoom
             developer_requirements "A cor não muda o que o sistema faz. É preferência, sem um problema por trás."
-        "Desejo, para confirmar depois." (ajuda=True):
+        "Desejo, para confirmar depois." (ajuda=True, orientacao=_("A preferência pela cor ainda não foi confirmada pelas médicas como necessidade do atendimento. Registrá-la como desejo evita transformar uma opinião em obrigação sem validação.")):
             $ decisao("saude_d7_tela_verde", True)
             show developer_requirements positive at left_zoom
             developer_requirements "Isso. Não há necessidade por trás, só preferência. A gente anota e confirma com as duas antes de decidir."
 
-    if not aprendizagem.get("saude_d7_tela_verde"):
-        menu (tipo="trabalho"):
+    if not decisao_adequada("saude_d7_tela_verde"):
+        menu (tipo="trabalho", questao="saude_d7_tela_verde"):
             "Reveja a classificação:"
-            "É desejo: anoto e confirmo com as médicas antes de virar requisito." (ajuda=True):
+            "É desejo: anoto e confirmo com as médicas antes de virar requisito." (ajuda=True, orientacao=_("A preferência pela cor ainda não foi confirmada pelas médicas como necessidade do atendimento. Registrá-la como desejo evita transformar uma opinião em obrigação sem validação.")):
                 developer_requirements "Combinado. Desejo não se joga fora, só não entra na frente do que é necessário."
 
     $ advance_minutes(6)

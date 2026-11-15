@@ -1,0 +1,52 @@
+diff --git a/game/tests/revisao_aprendizagem.rpy b/game/tests/revisao_aprendizagem.rpy
+index 5893453..46178f1 100644
+--- a/game/tests/revisao_aprendizagem.rpy
++++ b/game/tests/revisao_aprendizagem.rpy
+@@ -32,0 +33,7 @@ init python in rw_sol_review:
++    def sem_guia_opcional(consultar):
++        def sem_guia(nome, *args, **kwargs):
++            if nome == "tutorial_rever_botao":
++                return False
++            return consultar(nome, *args, **kwargs)
++        return sem_guia
++
+@@ -57,0 +65,2 @@ testsuite revisao_aprendizagem:
++            renpy._rw_review_has_screen = renpy.has_screen
++            renpy._rw_review_guia_registrado = renpy.has_screen("tutorial_rever_botao")
+@@ -64,0 +74,2 @@ testsuite revisao_aprendizagem:
++        # Também restaura em falhas; a definição real da tela nunca sai do registro.
++        $ renpy.has_screen = renpy._rw_review_has_screen
+@@ -115 +126 @@ testsuite revisao_aprendizagem:
+-    testcase preferencias_funcionam_sem_tela_do_guia_isolado:
++    testcase preferencias_funcionam_com_guia_opcional:
+@@ -117,0 +129 @@ testsuite revisao_aprendizagem:
++        parameter simular_ausencia = [False, True]
+@@ -120 +132,4 @@ testsuite revisao_aprendizagem:
+-        assert eval not renpy.has_screen("tutorial_rever_botao")
++        if eval simular_ausencia:
++            $ renpy.has_screen = rw_sol_review.sem_guia_opcional(renpy._rw_review_has_screen)
++        assert eval renpy.has_screen("tutorial_rever_botao") == (renpy._rw_review_guia_registrado and not simular_ausencia)
++        assert eval renpy.has_screen("preferences") and renpy._rw_review_has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
+@@ -126 +141,15 @@ testsuite revisao_aprendizagem:
+-        assert eval renpy.get_widget("preferences", "pref_rever_guia") is None
++        if eval renpy._rw_review_guia_registrado and not simular_ausencia:
++            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is not None
++            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive() == (not menu_inicial)
++            if not eval menu_inicial:
++                $ renpy._rw_review_partida = (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
++                click id "pref_rever_guia"
++                pause until screen "tutorial_passo"
++                assert eval renpy.get_screen("tutorial_passo").scope["rever"]
++                keysym "K_ESCAPE"
++                pause until screen "preferences"
++                assert not screen "tutorial_passo"
++                assert eval renpy._rw_review_partida == (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
++                assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
++        else:
++            assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is None
+@@ -133 +161,0 @@ testsuite revisao_aprendizagem:
+-        screenshot rw_insp.cap("review2_preferencias_sem_guia_" + str(menu_inicial), maior)
+@@ -138,0 +167,3 @@ testsuite revisao_aprendizagem:
++        $ renpy.has_screen = renpy._rw_review_has_screen
++        assert eval renpy.has_screen is renpy._rw_review_has_screen and renpy.has_screen("tutorial_rever_botao") == renpy._rw_review_guia_registrado
++        assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
