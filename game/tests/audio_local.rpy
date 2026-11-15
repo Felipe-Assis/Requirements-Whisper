@@ -226,6 +226,7 @@ testsuite audio_reacoes:
 
     testcase feedback_tem_dono_prioridade_e_skip:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "adequado")
         run Function(rw_audio_feedback, "confirmacao")
@@ -242,6 +243,7 @@ testsuite audio_reacoes:
 
     testcase conquista_logo_apos_resultado_entra_na_fila:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "adequado")
@@ -253,6 +255,7 @@ testsuite audio_reacoes:
 
     testcase item_depois_de_concluir_favor_nao_corta:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_ui, "favor_complete", 3)
@@ -265,6 +268,7 @@ testsuite audio_reacoes:
         run Function(favor_iniciar, "portfolio")
         pause .2
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         $ rw_audio_concluiu = favor_concluir("portfolio", "revisao_recebida_por_nara")
@@ -283,6 +287,7 @@ testsuite audio_reacoes:
     testcase api_real_de_aprendizagem_com_prioridade:
         $ chosen_job = "saude"
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         $ rw_audio_rid = next(r["id"] for r in route_records() if r["id"] not in registros)
@@ -299,14 +304,45 @@ testsuite audio_reacoes:
         assert eval not any(k.startswith("feedback") for k, v in RW_AUDIO_LOG[rw_audio_m:])
         # Apoio revelado uma vez soa; repetir a orientação não soa de novo.
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_m = len(RW_AUDIO_LOG)
         $ aprendizagem_orientar("rw_audio_teste_apoio")
         $ aprendizagem_orientar("rw_audio_teste_apoio")
         assert eval [e for e in RW_AUDIO_LOG[rw_audio_m:] if e[0].startswith("feedback")] == [("feedback", "apoio")]
 
+    testcase n3_resultado_preempta_sem_apagar_avisos_pendentes:
+        # Conquista (3) tocando, contato (2) na fila, resultado (4) chega.
+        # Observa a sequência real tocada no canal rw_notice (SDK 8.5.3).
+        $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
+        $ _rw_audio_ui_time = -10.0
+        $ renpy.music.stop(channel="rw_notice")
+        pause 0.3
+        $ rw_audio_n = len(RW_AUDIO_LOG)
+        python hide:
+            renpy._rw_n3_seq = []
+            def _rw_n3_observa():
+                atual = renpy.music.get_playing(channel="rw_notice")
+                if atual and (not renpy._rw_n3_seq or renpy._rw_n3_seq[-1] != atual):
+                    renpy._rw_n3_seq.append(atual)
+            renpy._rw_n3_observa = _rw_n3_observa
+            config.periodic_callbacks.append(_rw_n3_observa)
+        run Function(rw_audio_ui, "achievement_unlocked", 3)
+        run Function(rw_audio_ui, "contact_unlocked", 2)
+        run Function(rw_audio_feedback, "adequado")
+        pause 4.0
+        python hide:
+            config.periodic_callbacks.remove(renpy._rw_n3_observa)
+            import json as _j, os as _o
+            open(_o.path.join(config.savedir, "n3-sequencia.json"), "w", encoding="utf-8").write(_j.dumps({"tocados": renpy._rw_n3_seq, "decisoes": [list(map(str, e)) for e in RW_AUDIO_LOG[rw_audio_n:]]}, ensure_ascii=False, indent=1))
+        $ rw_n3_ui = RW_AUDIO_ASSETS["ui"]
+        # Depois do resultado, a conquista interrompida e o contato ainda tocam, nessa ordem.
+        assert eval renpy._rw_n3_seq[renpy._rw_n3_seq.index(rw_n3_ui["fb_adequado"]):] == [rw_n3_ui["fb_adequado"], rw_n3_ui["achievement_unlocked"], rw_n3_ui["contact_unlocked"]]
+
     testcase acesso_e_kit_tocam_o_som_de_acesso:
         $ _rw_audio_feedback_state.update(until=0.0, priority=0, key=None, time=-10.0)
+        $ _rw_audio_notice_fila.clear()
         $ _rw_audio_ui_time = -10.0
         $ rw_audio_n = len(RW_AUDIO_LOG)
         run Function(rw_audio_feedback, "acesso")

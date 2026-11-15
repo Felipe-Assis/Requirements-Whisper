@@ -167,6 +167,17 @@ label rw_emote_convivencia(cid, rotulo):
     call expression rotulo
     return
 
+# N2: a pessoa de favor_pessoa precisa vir do que está em cena, também
+# depois de load ou rollback que atravesse a troca de pessoa.
+label rw_emote_n2:
+    $ favor_historia_pessoa("helena", "neutral")
+    "Helena chega."
+    $ vn_emote_mostrar("favor_helena", "surpresa")
+    "Helena reage."
+    $ favor_historia_pessoa("malu", "neutral")
+    "Malu chega."
+    return
+
 label rw_emote_favor:
     $ favor_historia_pessoa("helena", "neutral")
     $ vn_emote_mostrar("favor_helena", "surpresa")
@@ -399,6 +410,41 @@ testsuite emotes_personagens:
         pause .1
         assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "lembranca_caneta")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
+
+    testcase n2_load_atravessando_troca_de_pessoa:
+        $ rw_emote_alvos = rw_emote_preparar("startup")
+        $ renpy.hide(rw_emote_alvos[0])
+        $ renpy.hide(rw_emote_alvos[1])
+        run Jump("rw_emote_n2")
+        pause until "Helena chega."
+        run FileSave("rw_n2", page="rwemote", confirm=False)
+        pause 0.3
+        advance until "Malu chega."
+        run FileLoad("rw_n2", page="rwemote", confirm=False)
+        pause until "Helena chega." timeout 8
+        # Em cena está Helena; pedido para Malu não pode usar a medida de outra pessoa.
+        assert eval _vn_emote_alvo("favor_helena") == "favor_pessoa"
+        assert eval _vn_emote_alvo("favor_malu") is None
+        assert eval vn_emote_cabeca("favor_pessoa") is not None
+        # Primeira reação depois do load, antes de nova chamada ao wrapper.
+        advance until "Helena reage."
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "surpresa")]
+
+    testcase n2_rollback_atravessando_troca_de_pessoa:
+        $ rw_emote_alvos = rw_emote_preparar("startup")
+        $ renpy.hide(rw_emote_alvos[0])
+        $ renpy.hide(rw_emote_alvos[1])
+        run Jump("rw_emote_n2")
+        advance until "Malu chega."
+        keysym "rollback"
+        pause until "Helena reage."
+        keysym "rollback"
+        pause until "Helena chega."
+        assert eval _vn_emote_alvo("favor_helena") == "favor_pessoa"
+        assert eval _vn_emote_alvo("favor_malu") is None
+        # Avançar de novo até a reação: o sinal precisa ser o de Helena.
+        advance until "Helena reage."
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "surpresa")]
 
     testcase favor_pessoa_generica_resolve_quem_esta_em_cena:
         $ rw_emote_alvos = rw_emote_preparar("startup")

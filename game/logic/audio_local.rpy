@@ -21,6 +21,7 @@ init 20 python:
     import json as _rw_audio_json
     import re as _rw_audio_re
     import time as _rw_audio_time
+    import collections as _rw_audio_collections
 
     RW_AUDIO = _rw_audio_json.loads(renpy.file("data/audio_local.json").read().decode("utf-8"))
     RW_AUDIO_ASSETS = RW_AUDIO["assets"]
@@ -32,6 +33,9 @@ init 20 python:
     # Alternância só da apresentação: não entra em save e reinicia com a partida.
     _rw_audio_turns = {}
     _rw_audio_feedback_state = {"until": 0.0, "priority": 0, "key": None, "time": -10.0}
+    # O que está tocando ou na fila de rw_notice, com início/fim previstos.
+    # Só apresentação: fora do save e do rollback, limpo no load.
+    _rw_audio_notice_fila = _rw_audio_collections.deque()
     RW_AUDIO_LOG = []
     _rw_audio_ui_time = -10.0
     _rw_audio_ui_priority = 0
@@ -71,6 +75,9 @@ init 20 python:
         seconds = _rw_audio_feedback_seconds.get(path)
         if seconds is None:
             seconds = _rw_audio_feedback_seconds[path] = _rw_audio_seconds(path)
+        fila = _rw_audio_notice_fila
+        while fila and fila[0]["fim"] <= now:
+            del fila[0]
         busy = now < state["until"] and priority < state["priority"]
         burst = now - _rw_audio_ui_time < .22 and priority <= _rw_audio_ui_priority
         if busy or burst:
@@ -78,11 +85,29 @@ init 20 python:
                 rw_audio_log(kind + "_suppressed", (name, "masked" if busy else "debounce"))
                 return False
             renpy.music.queue(path, channel="rw_notice", loop=False, relative_volume=volume)
-            state["until"] = max(state["until"], now) + seconds
+            inicio = max(state["until"], now)
+            fila.append({"path": path, "volume": volume, "name": name, "priority": priority, "inicio": inicio, "fim": inicio + seconds})
+            state["until"] = inicio + seconds
             rw_audio_log(kind + "_queued", name)
             return True
+        # play() do SDK interrompe o som atual e esvazia a fila do canal. Ganhos
+        # (prioridade >= 2) ainda não iniciados voltam depois deste som, na ordem
+        # original. O ganho interrompido volta do início só se perdeu para uma
+        # prioridade maior; trocado por um par, não se repete.
+        voltam = [item for item in fila
+                  if item["priority"] >= 2 and (item["inicio"] > now or item["priority"] < priority)]
+        fila.clear()
         renpy.music.play(path, channel="rw_notice", loop=False, relative_volume=volume)
-        state["until"], state["priority"] = now + seconds, priority
+        fim = now + seconds
+        fila.append({"path": path, "volume": volume, "name": name, "priority": priority, "inicio": now, "fim": fim})
+        for item in voltam:
+            renpy.music.queue(item["path"], channel="rw_notice", loop=False, relative_volume=item["volume"])
+            item["inicio"], item["fim"] = fim, fim + item["fim"] - item["inicio"]
+            fim = item["fim"]
+            fila.append(item)
+        if voltam:
+            rw_audio_log("notice_requeued", [item["name"] for item in voltam])
+        state["until"], state["priority"] = fim, priority
         _rw_audio_ui_time, _rw_audio_ui_priority = now, priority
         rw_audio_log(kind, name)
         return True
@@ -516,6 +541,7 @@ init 20 python:
     def rw_audio_after_load():
         global _rw_audio_mix
         _rw_audio_mix = None
+        _rw_audio_notice_fila.clear()
         store.rw_audio_screens = None
         store.rw_audio_context = None
         store.rw_audio_legacy_seen = None

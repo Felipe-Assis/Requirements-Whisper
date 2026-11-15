@@ -64,6 +64,7 @@ class FeedbackPriorityTests(unittest.TestCase):
                                         queue=lambda path, **kw: calls.append(('queue', path)))),
               '_rw_audio_time': SimpleNamespace(monotonic=lambda: clock[0]),
               '_rw_audio_feedback_state': {'until': 0.0, 'priority': 0, 'key': None, 'time': -10.0},
+              '_rw_audio_notice_fila': [],
               '_rw_audio_feedback_seconds': {'audio/local/ui/fb_adequado.wav': .62,
                                              'audio/local/ui/fb_confirmacao.wav': .16,
                                              'audio/local/ui/fb_registro.wav': .4,
@@ -135,6 +136,70 @@ class FeedbackPriorityTests(unittest.TestCase):
         clock[0] += .05
         self.assertFalse(ns['rw_audio_ui']('fb_confirmacao', 1))
         self.assertIsNone(ns['rw_audio_feedback']('acesso_inexistente'))
+
+
+class NoticePreemptionQueueTests(unittest.TestCase):
+    """N3: prioridade maior toca já, mas não apaga avisos ganhos pendentes.
+
+    SDK falso com a semântica do 8.5.3: `play` para o som atual e esvazia a
+    fila do canal; `queue` acrescenta (ou toca, com o canal vazio).
+    """
+
+    def runtime(self):
+        ns, calls, clock, line = FeedbackPriorityTests.runtime(self)
+        canal = {'atual': None, 'fila': []}
+
+        def play(path, **kw):
+            calls.append(('play', path))
+            canal['atual'], canal['fila'] = path, []
+
+        def queue(path, **kw):
+            calls.append(('queue', path))
+            if canal['atual'] is None:
+                canal['atual'] = path
+            else:
+                canal['fila'].append(path)
+
+        ns['renpy'].music.play, ns['renpy'].music.queue = play, queue
+        ns['RW_AUDIO_ASSETS']['ui']['contact_unlocked'] = 'audio/local/ui/contact_unlocked.wav'
+        ns['_rw_audio_feedback_seconds']['audio/local/ui/contact_unlocked.wav'] = .35
+        return ns, calls, clock, line, canal
+
+    def test_resultado_preempta_mas_conquista_e_contato_continuam_na_fila(self):
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        clock[0] += .1
+        ns['rw_audio_ui']('contact_unlocked', 2)
+        clock[0] += .05
+        self.assertTrue(ns['rw_audio_feedback']('adequado'))
+        # O resultado toca já; a conquista interrompida e o contato pendente
+        # voltam depois dele, na ordem em que foram pedidos.
+        self.assertEqual(canal['atual'], 'audio/local/ui/fb_adequado.wav')
+        self.assertEqual(canal['fila'], ['audio/local/ui/achievement_unlocked.wav', 'audio/local/ui/contact_unlocked.wav'])
+        self.assertIn(('log', 'notice_requeued', ['achievement_unlocked', 'contact_unlocked']), calls)
+
+    def test_confirmacao_interrompida_nao_volta_e_fila_terminada_nao_repete(self):
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_ui']('fb_confirmacao', 1)
+        clock[0] += .05
+        ns['rw_audio_feedback']('adequado')
+        self.assertEqual(canal['fila'], [])
+        # Depois que a fila inteira já tocou, um novo resultado não repete nada.
+        clock[0] += 5
+        line[0] = ('game/story/x.rpy', 2)
+        ns['rw_audio_ui']('achievement_unlocked', 3)
+        clock[0] += 5
+        ns['rw_audio_feedback']('adequado')
+        self.assertEqual(canal['fila'], [])
+
+    def test_par_que_corta_outro_par_nao_faz_o_cortado_repetir(self):
+        ns, calls, clock, line, canal = self.runtime()
+        ns['rw_audio_feedback']('registro')
+        clock[0] += .3
+        line[0] = ('game/story/x.rpy', 2)
+        ns['rw_audio_feedback']('registro')
+        self.assertEqual(canal['atual'], 'audio/local/ui/fb_registro.wav')
+        self.assertEqual(canal['fila'], [])
 
 
 if __name__ == '__main__':
