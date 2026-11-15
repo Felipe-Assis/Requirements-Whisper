@@ -82,6 +82,10 @@ Contrato de emotes recebido do Opus: 15 IDs curados (13 P1 e 2 P2), PNG RGBA 256
 
 Ainda não há implementação nem resultado de teste desta execução. Cada frente deve regenerar baseline e validar seu código. Não confundir os resultados documentais da revisão com validação de runtime.
 
+Contrato E5/E4 → E7: Opus expõe `rw_audio_feedback(evento)` para `confirmacao`, `adequado`, `revisar`, `apoio`, `registro`, `item_recebido`, `item_emprestado`, `item_devolvido`, `mensagem`, `missao`, `conclusao`, `fim_dia`. O dono do retorno/mutação chama a API, sem som duplicado por outro caminho; não criar novo bus de ouvintes. `INVENTARIO_EVENTOS` atual recebe apenas `item_name`, sem tipo. Consumidores devem preservar idempotência e a distinção entre consulta e evento real.
+
+Bloqueio informado pelo Terra: a revisão automática rejeitou o comando combinado de teste Ren'Py e limpeza de `X:\dev-tmp\Requirements-Whisper\terra-mapa-20261114-red` antes de executar; nenhum diretório havia sido criado. Orientação: não tentar a exclusão por outra ferramenta ou pelo coordenador. Separar execução não destrutiva do teste, restaurar ambiente em `finally` e preservar a saída necessária ao diagnóstico, com caminho/origem/motivo no relatório. Responsável pela revisão dessa retenção: coordenador, no fechamento da entrega. Baseline do lint Terra informado como sem diagnósticos; aguardar relatório de evidência antes de aceitar a frente.
+
 Os quatro checkouts Orca estão em `C:\Users\Felipe\orca\workspaces\Requirements-Whisper\jogabilidade-{terra,sol,sonnet,opus}`. Sonnet/Opus retornaram `ready`; Terra consta `ready` no inventário. Sol consta vivo, mas o Orca ainda não observou o início do turno; uma leitura da tela mostrou o brief no compositor. Não reenviar o brief nem criar substituto sem prova do estado. Acompanhar a recuperação pela mesma tarefa/dispatch, conforme os recibos do Orca.
 
 Nenhum Docker é necessário. Não remover recursos de outras sessões. O checkout principal já continha arquivos e alterações de outras atividades, registrados pelo `git status` inicial; permanecem sob responsabilidade de seus autores.
