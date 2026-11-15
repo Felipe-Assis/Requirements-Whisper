@@ -264,3 +264,12 @@ testsuite dispositivos_capturas:
         pause until "Notebook em outro cenário."
         pause 0.4
         screenshot rw_insp.cap("notebook_" + cenario, maior)
+
+    testcase sonia_oferta:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ contato_saude_npc_recepcao = False
+        run Jump("rw_sonia_cena")
+        advance until screen "choice"
+        pause 0.5
+        screenshot rw_insp.cap("sonia_oferta_presente", maior)
