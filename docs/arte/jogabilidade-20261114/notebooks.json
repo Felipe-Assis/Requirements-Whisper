@@ -1,0 +1,36 @@
+{
+  "data": "2026-11-14",
+  "ferramenta": "image_gen embutido do Codex",
+  "modelo": "n?o informado",
+  "referencias": [
+    "game/images/evolucao/quarto/notebook_fechado_manha.png",
+    "game/images/evolucao/objetos/notebook.png",
+    "game/images/evolucao/quarto/quarto_manha_base.png",
+    "game/images/evolucao/quarto/quarto_noite_base.png",
+    "notebook de manh? gerado como base da vers?o noturna"
+  ],
+  "processamento": "Mesmo recorte retangular 1305x955 e redu??o proporcional Lanczos para 900x659 em ambas variantes.",
+  "verificacao": "Composi??o sobre cen?rio e fundos claro e escuro em notebook-qa.png; cores e enquadramento conferidos visualmente. A posi??o e a escala finais requerem ajuste e revis?o no motor. Ambas t?m pixels esparsos nas bordas; inspecionar no motor. Sem aprova??o humana.",
+  "assets": [
+    {
+      "id": "notebook_mesa_manha",
+      "arquivo": "game/images/evolucao/jogabilidade/notebook_mesa_manha.png",
+      "dimensoes": [
+        900,
+        659
+      ],
+      "sha256": "65cb39a50dd182bb95d29f36957e68097e74f497d265a721737ed4b654011d3d",
+      "prompt": "Use case: illustration-story. An isolated dark slate laptop opened on the bedroom desk, matching device identity in references 1 and 2 and the warm daylight of room reference 3. The desk is viewed nearly from the front, only a little above tabletop: show the base of the open laptop as a shallow foreshortened trapezoid, and the dark blank screen upright above it, with convincing hinges. Show the complete single device filling most of the canvas, straight-on with centered base, subtle contact shadow directly below it. No desk, no room, no text, no logos. Clean transparent alpha background with generous margins on every side; nothing touches the canvas borders."
+    },
+    {
+      "id": "notebook_mesa_noite",
+      "arquivo": "game/images/evolucao/jogabilidade/notebook_mesa_noite.png",
+      "dimensoes": [
+        900,
+        659
+      ],
+      "sha256": "836db8bca56cf5b096af5067f40bd8b88b213c3875504c1c43e0df7d2f9b8359",
+      "prompt": "Use case: lighting-weather. The first image is the exact open laptop to edit. Change only its lighting to subdued cool blue evening, with soft warm reflected light like the room in image 2. Preserve exact proportions, outline, scale, position, size, margins, keyboard, shape and perspective of image 1; only change lighting and remove the golden daylight reflections on the blank dark screen. Do not add objects or scenery. Transparent alpha background."
+    }
+  ]
+}

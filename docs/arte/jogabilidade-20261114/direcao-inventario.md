@@ -9,3 +9,7 @@ O quarto usa madeira quente, tecidos azuis, luz suave e objetos ilustrados com c
 - Emotes: gerar família original conforme os 15 IDs pedidos pela frente audiovisual. Duas cartelas e um sinal isolado gerados no piloto apresentaram halo/fundo indesejado; não foram selecionados. Não há atlas ou PNG de emote aprovado nesta entrega.
 
 Referências examinadas: mochila aberta e fechada, cinco objetos, quarto de manhã/noite, notebook fechado na mesa e folha de sprites em `docs/arte/convivencia-2026-11-14/qa/sprite-1.png`. Não há alteração de marcas, originais ou runtime. A revisão humana e a verificação dentro do motor continuam pendentes.
+
+## Continuação do piloto
+
+Após composição com o canal alpha real, verificou-se que o aparente halo escuro das prévias dos emotes era RGB sob alpha zero. Foram selecionados nove emotes e produzido um novo par de notebooks; conferir `emotes-piloto.json`, `notebooks.json`, `emotes-folha.png` e `notebook-qa.png`. As observações de rejeição acima referem-se às primeiras tentativas, não aos arquivos posteriores. Os notebooks têm dimensões iguais e enquadramento próximo, mas ainda precisam de calibração da posição e escala no motor e de revisão humana. Seis IDs de emote pedidos seguem sem PNG e podem usar o fallback do motor até nova produção.
