@@ -35,8 +35,27 @@ init python:
                      "devolver": __("Seu mentor devolveu a caneta. Ela voltou para a mochila.")}
         renpy.notify(mensagens[acao])
 
+    # Telas modais que são a própria sala e não cobrem seus controles.
+    SALA_TELAS_BASE = ("im_interior",)
+
+    def sala_modal_por_cima():
+        """Há alguma tela modal além da sala? Portal, currículo, convite, guia, trajeto, agenda...
+        Vale para qualquer tela nova sem entrar numa lista: os controles da sala (objetos e portas) ficam
+        acima das telas de zorder baixo e, sem isso, apareceriam sobre elas. O atributo `modal` do objeto
+        de tela não é documentado; se faltar, o resultado é "nenhuma" e valem as listas de cada botão."""
+        for tag in renpy.get_showing_tags("screens", sort=True):
+            if tag in SALA_TELAS_BASE:
+                continue
+            tela = renpy.get_screen(tag, "screens")
+            modal = getattr(tela, "modal", False)
+            if tela is not None and modal and not callable(modal):
+                return True
+        return False
+
     def interior_exploracao_overlay_visivel():
         if not (renpy.get_screen("im_interior") or renpy.get_screen("quarto_ambiente")):
+            return False
+        if sala_modal_por_cima():
             return False
         if any(renpy.get_screen(s) for s in ("choice", "input", "quarto_objetos", "interior_observar", "interior_explorar", "inventory_screen", "notebook_registros", "objeto_uso")):
             return False
