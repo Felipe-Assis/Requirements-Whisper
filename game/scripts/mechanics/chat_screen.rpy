@@ -81,10 +81,13 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     $ pode_enviar = (remoto and contato_disponivel and not is_waiting and user_input.strip() != "")
     $ assuntos = chat_roteiro_assuntos(chat_contato_ativo)
     $ opcoes = chat_roteiro_opcoes(chat_contato_ativo)
+    $ pendente_local = chat_roteiro_pendente(chat_contato_ativo)
 
     # O resultado da thread só entra no histórico na interação principal,
     # depois de conferir o contato e a requisição que abriram a conversa.
     timer 0.1 repeat True action Function(drain_pending_response)
+    if not remoto and pendente_local:
+        timer 1.0 action Function(ui_manter_tela, chat_roteiro_entregar, chat_contato_ativo, pendente_local)
 
     add Solid("#000000b0")
 
@@ -167,10 +170,12 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         style "chat_log_viewport"
                         style_prefix "nb"
                         id "chat_log"
-                        ysize (300 if maior else 330)
+                        ysize (390 if maior else 420)
                         yadjustment chat_adj
                         draggable True
                         mousewheel True
+                        pagekeys True
+                        vscrollbar_keyboard_focus True
                         scrollbars "vertical"
                         vscrollbar_unscrollable "hide"
 
@@ -198,7 +203,9 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                             style "assistant_msg_frame"
                                             text chat_texto_literal(msg) style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
 
-                    if is_waiting:
+                    if pendente_local and not remoto:
+                        text _("[char_name] está digitando...") style "nb_dica" size tam id "chat_digitando_local"
+                    elif is_waiting:
                         hbox:
                             spacing 18
                             text _("[char_name] está digitando...") style "nb_dica" size tam yalign 0.5
@@ -213,13 +220,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     add Solid("#99ccff55") ysize 2 xsize 784
                     if not contato_disponivel:
                         text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
-                    elif not remoto:
+                    elif not remoto and not pendente_local:
                         if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
                             viewport:
                                 id "chat_escolhas_rolagem"
                                 style_prefix "nb"
-                                ysize (200 if maior else 190)
+                                ymaximum (170 if maior else 150)
+                                yinitial 0.0
                                 mousewheel True
                                 draggable True
                                 pagekeys True

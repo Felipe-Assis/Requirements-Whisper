@@ -35,7 +35,7 @@ label co_12_casa_sem3:
     "{i}Três linhas. Parecem simples, mas pegaram defeitos que iam virar semanas de retrabalho.{/i}"
 
     $ advance_minutes(40)
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("co_legado") from _feedback_co_12_casa_sem3_39
     show co_legado portrait at retrato_remoto
     with dissolve
     co_legado "(mensagem no grupo da equipe) Achei no armário uma foto do lançamento do SGC, 2008. Repararam no cabelo? Eu também tinha."
@@ -50,6 +50,7 @@ label co_12_casa_sem3:
         "Dá para colocar essa foto no wiki do SGC?":
             $ add_friendship_point("co_qualidade", 1)
             hide co_legado
+            call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53
             show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem no grupo da equipe) Mais um ponto para a documentação. Coloca com data e nomes, [NOME_CO_LEGADO]. Foto sem legenda daqui a dez anos é mistério."

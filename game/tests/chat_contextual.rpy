@@ -27,6 +27,7 @@ testsuite chat_contextual:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.2
         $ rw_chat_primeira = list(chat_history)
         assert eval len(chat_historicos["st_mentora"]) == 2
@@ -37,6 +38,7 @@ testsuite chat_contextual:
         advance until screen "chat_with_backend"
         assert eval chat_history == []
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.2
         assert eval len(chat_historicos["st_mobile"]) == 2
         click id "chat_fechar"
@@ -59,6 +61,7 @@ testsuite chat_contextual:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.2
         $ renpy._rw_chat_salvo = list(chat_history)
         assert eval len(renpy._rw_chat_salvo) == 2
@@ -74,6 +77,7 @@ testsuite chat_contextual:
         assert screen "chat_with_backend"
         assert eval chat_roteiro_opcoes("st_mentora")
         click id "chat_escolha_continuar"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         assert eval len(chat_history) == 4
         assert eval not chat_roteiro_escolher("st_mentora", "apresentacao", "continuar")
         keysym "K_ESCAPE"

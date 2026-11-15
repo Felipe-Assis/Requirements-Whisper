@@ -41,6 +41,7 @@ testsuite interface:
         # O chat padrão é roteirizado: a pessoa escolhe o assunto, sem rede nem campo de texto.
         assert eval not chat_remoto_ativado
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.2
         assert eval len(chat_history) == 2 and chat_history[0][0] == "user" and chat_history[0][1]
         assert eval chat_history[1][0] == "assistant" and chat_history[1][1]

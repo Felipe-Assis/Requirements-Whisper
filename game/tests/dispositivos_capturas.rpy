@@ -129,6 +129,7 @@ testsuite dispositivos_capturas:
         pause 0.4
         screenshot rw_insp.cap("celular_vazio", maior)
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.4
         screenshot rw_insp.cap("celular_conversa", maior)
         python:
@@ -251,6 +252,7 @@ testsuite dispositivos_capturas:
         run Jump("chat_amigo")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.5
         screenshot rw_insp.cap("celular_emote", maior)
 

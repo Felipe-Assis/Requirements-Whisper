@@ -133,10 +133,10 @@ label scene_20_deploy_final:
                 $ inventario.append("badge_devops")
 
     # Intervenção divertida: ligação do stakeholder (mensagem no celular)
-    play sound "audio/effects/cell_vibration.ogg"
     show item celular as celular_deploy at objeto_detalhe
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
     hide celular_deploy
+    call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_20_deploy_final_140
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!"
     hide developer_requirements

@@ -114,7 +114,7 @@ label co_11_inspecao:
 
     hide co_mentora
     hide co_qualidade
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("co_supervisora") from _feedback_co_11_inspecao_118
     show co_supervisora portrait at retrato_remoto
     with dissolve
     co_supervisora "(mensagem) A rotina fica. Sem ela minha fila de senha explode. Mas quero a frase \"Encerrado automaticamente após 72 h sem retorno do solicitante\" no campo Solução."

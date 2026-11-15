@@ -398,6 +398,11 @@ init 10 python:
 
     def hud_conquistas_checar():
         """Interação a interação: avisa o que passou a constar como obtido."""
+        # A fila visual é NoRollback. Ao voltar, descarte os avisos da linha
+        # abandonada antes de ela poder ser percorrida de novo. Os ganhos no
+        # store continuam seguindo o rollback normal, sem limite artificial.
+        if renpy.in_rollback() or renpy.game.after_rollback:
+            hud_avisos_limpar()
         # Voltar ao menu principal encerra a partida: avisos dela não passam para a próxima.
         if main_menu and hud_fila.itens:
             hud_avisos_limpar()

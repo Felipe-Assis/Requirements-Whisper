@@ -40,7 +40,7 @@ label co_08_casa_sem2:
     hide notebook
     $ advance_minutes(20)
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44
     show co_dev portrait at retrato_remoto
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
@@ -57,6 +57,7 @@ label co_08_casa_sem2:
         "Encaminho ao [NOME_CO_LEGADO] pedindo a história completa.":
             $ add_friendship_point("co_legado", 1)
             hide co_dev
+            call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60
             show co_legado portrait at retrato_remoto
             with dissolve
             "{i}Dez minutos depois, chega uma mensagem do [NOME_CO_LEGADO]. É longa.{/i}"

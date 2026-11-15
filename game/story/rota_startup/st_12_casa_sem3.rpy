@@ -51,7 +51,7 @@ label st_12_casa_sem3:
     $ st_checar_conquistas()
     $ advance_minutes(30)
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_qualidade") from _feedback_st_12_casa_sem3_55
     show st_qualidade portrait at retrato_remoto
     with dissolve
     st_qualidade "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?"
