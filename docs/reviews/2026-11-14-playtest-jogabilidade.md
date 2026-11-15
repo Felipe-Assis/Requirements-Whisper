@@ -159,6 +159,12 @@ A proposta usa dessas referências a clareza e a variedade das reações. Formas
 
 ### Complementos durante a implementação
 
+- **R27 — orientação com alternativa destacada:** o autor aprovou a orientação e pediu que, ao revelá-la, a alternativa recomendada também fique destacada, por exemplo com texto no accent vigente (amarelo em Trabalho) e/ou negrito. O destaque deve continuar visível quando o hover/foco muda, sem depender só de cor. Não selecionar nem avançar automaticamente; o jogador confirma com clique. Quando houver mais de uma solução defensável declarada, preservar essa pluralidade. Conferir contraste, teclado, texto maior e limpeza do destaque no menu seguinte.
+
+![Complemento do autor: alternativa recomendada em um menu da Compasso, com destaque azul atual e categoria Trabalho amarela](2026-11-14-playtest-jogabilidade/complemento-orientacao-destaque.png)
+
+O PNG original foi preservado separadamente no manifesto, sem renumerar as 21 capturas iniciais.
+
 - **R24 — transições sem fundo:** o autor relata telas sem imagem entre localidades. Investigar o caminho real, horário, preferência e carregamento antes de atribuir causa. Com transições habilitadas, todo percurso deve ter fundo válido e alternativa visual compatível com o meio e o período.
 - **R25 — ações no notebook:** o autor aprovou a direção atual do chat como referência de interação. O notebook ainda precisa evoluir nas ações: mensagem, anexo, documento, evidência e próximo passo devem formar fluxos compreensíveis, com retorno ao contexto e consequência real. Consultar um arquivo não concede conclusão ou acerto.
 - **R26 — variedade de transporte:** criar mais imagens de ônibus e metrô, variando ângulo, veículo, cor e cenário, além de dia/noite. Selecionar conforme o trajeto, evitando repetição imediata sem trocar o meio de transporte ou mudar a imagem de uma mesma viagem durante load/rollback. São novos pedidos textuais, sem novos anexos de playtest.
