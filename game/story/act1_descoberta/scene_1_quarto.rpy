@@ -68,19 +68,8 @@ label scene_1_quarto:
     pause 0.6
     $ advance_minutes(3)
 
-    # Nome opcional (vazio vira Alex). O nome aparece nas falas, então { e [
-    # não podem entrar: viram tags ou interpolação do Ren'Py.
-    $ player_name = renpy.input(_("Nome do personagem (opcional; tecle Enter para usar Alex):"), length=24, exclude="{}[]\\")
-    $ player_name = player_name.replace("{", "").replace("[", "").strip() or "Alex"
-
-    menu:
-        "Qual seu gênero?"
-        "Feminino":
-            $ player_gender = "Feminino"
-        "Masculino":
-            $ player_gender = "Masculino"
-        "Outro":
-            $ player_gender = "Outro"
+    # Formulário do currículo na janela do notebook (nome opcional: vazio vira Alex).
+    call curriculo_preencher from _scene_1_curriculo
     $ advance_minutes(2)
 
     # A idade não é mais pedida (player_age segue com o default "").
@@ -108,41 +97,39 @@ label scene_1_quarto:
     with dissolve
     $ advance_minutes(4)
 
-    menu:
-        "Para qual vaga deseja se candidatar?"
-        "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade":
-            $ chosen_job = "saude"
-            "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
-            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
-            "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
-            "A possibilidade de aprendizado técnico e impacto social é ainda maior."
-        "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
-            $ chosen_job = "startup"
-            "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
-            "Startups costumam ser ambientes dinâmicos e cheios de desafios."
-            "Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?"
-        "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
-            $ chosen_job = "corporativo"
-            "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
-            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional."
-            "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
+    # Portal: comparar e abrir detalhes não escolhem nada; só a candidatura confirmada.
+    call portal_vagas_candidatura from _scene_1_portal_vagas
+    if _return == "saude":
+        "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
+        "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}" id scene_1_quarto_391c4e45
+        "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
+        "A possibilidade de aprendizado técnico e impacto social é ainda maior."
+    elif _return == "startup":
+        "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
+        "Startups costumam ser ambientes dinâmicos e cheios de desafios."
+        "Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?"
+    elif _return == "corporativo":
+        "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
+        "Uma grande empresa, com processos definidos e sistemas que não podem parar."
+        "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
+    else:
+        call scene_1_quarto_vaga_legado from _scene_1_vaga_legado
     $ advance_minutes(4)
 
     "Você anota todos os detalhes da vaga e finaliza a candidatura pelo notebook."
     play sound "audio/effects/computer_typing.ogg"
     $ advance_minutes(1)
 
-    "Depois de terminar, sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio."
+    "Pouco depois, uma resposta chega à sua caixa de entrada."
+    call convite_candidatura from _scene_1_convite
+    "Depois de ler, você sente que merece um pouco de organização. Hora de preparar tudo para o novo desafio." id scene_1_quarto_a31140ae
     # Adicionando a mochila agora, como gesto simbólico de se preparar para sair
     show expression "images/items/mochila.png" as mochila at left_zoom
     "Você pega sua mochila preferida, pronta para receber todos os itens essenciais."
     $ add_to_inventory("mochila")
-    "Ao acessar a MOCHILA (canto esquerdo superior) você verá seus itens"
-    "Na mochila, você pode acessar seu CELULAR e visualizar seus CONTATOS"
-    "Pode clicar em um CONTATO para conversar com seu amigo!"
-    "E também é possível visualizar o seu nível de AMIZADE."
-    "No entanto, você não pode mandar mensagens em alguns momentos."
-    "Exemplo, não faz sentido enviar mensagens quando estiver no mesmo cômodo que a pessoa."
+    # Guia pulável pelas telas reais; pode ser revisto nas Preferências.
+    call tutorial_guiado from _scene_1_guia
+    "Você pode rever esse guia de uso nas Preferências, quando quiser."
     pause 0.6
     hide mochila
 
@@ -162,7 +149,7 @@ label scene_1_quarto:
     $ advance_minutes(2)
 
     stop music fadeout 1.5
-    "Agora é só esperar a resposta das empresas..."
+    "Tudo pronto. Agora é só sair a tempo para o convite." id scene_1_quarto_1cfa7337
     pause 0.8
     hide screen quarto_ambiente
     scene black with fade
@@ -170,3 +157,46 @@ label scene_1_quarto:
     pause 1.2
 
     jump scene_2_escritorio
+
+
+# Formulário original (input + menu). Fica como alternativa se a tela do
+# currículo devolver algo inválido, e preserva o caminho de saves antigos.
+label scene_1_quarto_curriculo_legado:
+    # Nome opcional (vazio vira Alex). O nome aparece nas falas, então { e [
+    # não podem entrar: viram tags ou interpolação do Ren'Py.
+    $ player_name = renpy.input(_("Nome do personagem (opcional; tecle Enter para usar Alex):"), length=24, exclude="{}[]\\")
+    $ player_name = player_name.replace("{", "").replace("[", "").strip() or "Alex"
+
+    menu:
+        "Qual seu gênero?"
+        "Feminino":
+            $ player_gender = "Feminino"
+        "Masculino":
+            $ player_gender = "Masculino"
+        "Outro":
+            $ player_gender = "Outro"
+    $ advance_minutes(2)
+    return
+
+
+# Menu original das três vagas. Só roda se o portal não devolver uma rota.
+label scene_1_quarto_vaga_legado:
+    menu:
+        "Para qual vaga deseja se candidatar?"
+        "1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade":
+            $ chosen_job = "saude"
+            "Você sente um frio na barriga, mas a ideia de contribuir em um projeto que pode impactar a vida das pessoas te anima."
+            "{i}Projeto: Desenvolvimento do ByeByeFumo – sistema web para acompanhamento clínico de pacientes do [NOME_INSTITUTO_SAUDE].{/i}"
+            "O desafio é grande: envolverá desde a coleta de requisitos com profissionais de saúde até o desenvolvimento de dashboards e integração com app móvel."
+            "A possibilidade de aprendizado técnico e impacto social é ainda maior."
+        "2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira":
+            $ chosen_job = "startup"
+            "{i}Vaga: estágio em desenvolvimento mobile na GranaGo, que faz o app de mesmo nome para universitários controlarem os gastos do mês.{/i}"
+            "Startups costumam ser ambientes dinâmicos e cheios de desafios."
+            "Quem sabe seja a chance de crescer rápido e aprender com um time enxuto e criativo?"
+        "3. Estágio em manutenção de sistemas legados em uma grande corporação nacional":
+            $ chosen_job = "corporativo"
+            "{i}Vaga: estágio no Grupo Vértice, distribuidora de energia, na equipe que mantém o SGC, o sistema de chamados internos usado desde 2008.{/i}"
+            "Estabilidade, benefícios e a experiência de atuar em uma empresa tradicional." id scene_1_quarto_824b7f29
+            "Talvez seja uma boa forma de entender a rotina e os processos de equipes grandes."
+    return

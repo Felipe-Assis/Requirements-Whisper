@@ -126,7 +126,7 @@ label scene_18_codificacao_implementacao:
     if not finalizou_no_escritorio:
         play sound "audio/effects/abrindo_porta.ogg"
         scene bg transito_noite
-        with fade
+        with (fade if im_animacoes_ligadas() else None)
         $ set_time(19, 40)
         "{i}Já é noite quando você deixa o escritório, com o corpo cansado e o notebook na mochila. Ainda falta terminar parte do módulo...{/i}"
         menu (tipo="trabalho"):
@@ -134,7 +134,7 @@ label scene_18_codificacao_implementacao:
             "Virar a noite e entregar tudo ainda hoje.":
                 play music music_home_reflecting fadein 1.3
                 scene bg quarto_noite
-                with fade
+                with (fade if im_animacoes_ligadas() else None)
                 "{i}Em casa, você abre o notebook na escrivaninha e segue sem pausa, entre um café e outro.{/i}"
                 $ set_time(3, 10)
                 "{i}Passa das três da manhã quando o último teste fica verde. Você fecha o notebook, mas a cabeça não desliga.{/i}"

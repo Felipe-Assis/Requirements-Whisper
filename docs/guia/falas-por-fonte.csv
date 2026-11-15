@@ -374,21 +374,21 @@ joice;Character;game/story/favores/09_foto_joice.rpy;favor_historia_foto_joice_c
 joice;Character;game/story/favores/09_foto_joice.rpy;favor_jardim_escolher_nome;3;215, 217, 222
 joice;Character;game/story/favores/09_foto_joice.rpy;favor_jardim_joice_cena;11;154, 161, 163, 167, 170, 172, 181, 183, 187, 189, 191
 joice;Character;game/story/joice.rpy;joice_apresentacao;2;13, 14
-joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;9;395, 397, 399, 406, 413, 415, 417, 419, 422
-joice;Character;game/story/joice.rpy;joice_encontro;6;42, 43, 50, 70, 74, 77
-joice;Character;game/story/joice.rpy;joice_semana_1;9;87, 96, 98, 105, 109, 114, 117, 122, 125
-joice;Character;game/story/joice.rpy;joice_semana_2;9;133, 135, 138, 146, 148, 161, 163, 167, 169
-joice;Character;game/story/joice.rpy;joice_semana_3;8;183, 186, 188, 193, 194, 200, 201, 203
-joice;Character;game/story/joice.rpy;joice_semana_4;9;210, 212, 214, 222, 229, 232, 234, 237, 239
-joice;Character;game/story/joice.rpy;joice_semana_5;8;246, 249, 251, 255, 269, 271, 275, 277
-joice;Character;game/story/joice.rpy;joice_semana_6;9;285, 287, 290, 301, 303, 307, 309, 315, 317
-joice;Character;game/story/joice.rpy;joice_semana_7;7;326, 333, 334, 337, 342, 346, 350
-joice;Character;game/story/joice.rpy;joice_semana_8;5;361, 363, 367, 374, 377
+joice;Character;game/story/joice.rpy;joice_compartilhar_projeto;9;397, 399, 401, 408, 415, 417, 419, 421, 424
+joice;Character;game/story/joice.rpy;joice_encontro;6;42, 43, 49, 71, 75, 78
+joice;Character;game/story/joice.rpy;joice_semana_1;9;88, 97, 99, 106, 110, 115, 118, 124, 127
+joice;Character;game/story/joice.rpy;joice_semana_2;9;135, 137, 140, 148, 150, 163, 165, 169, 171
+joice;Character;game/story/joice.rpy;joice_semana_3;8;185, 188, 190, 195, 196, 202, 203, 205
+joice;Character;game/story/joice.rpy;joice_semana_4;9;212, 214, 216, 224, 231, 234, 236, 239, 241
+joice;Character;game/story/joice.rpy;joice_semana_5;8;248, 251, 253, 257, 271, 273, 277, 279
+joice;Character;game/story/joice.rpy;joice_semana_6;9;287, 289, 292, 303, 305, 309, 311, 317, 319
+joice;Character;game/story/joice.rpy;joice_semana_7;7;328, 335, 336, 339, 344, 348, 352
+joice;Character;game/story/joice.rpy;joice_semana_8;5;363, 365, 369, 376, 379
 narracao;narracao;game/script.rpy;start;2;27, 55
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_noite;3;156, 158, 166
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;agenda_planejar_proxima;1;127
 narracao;narracao;game/scripts/mechanics/agenda_semanal.rpy;campus_descansar;1;199
-narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;2;194, 197
+narracao;narracao;game/scripts/mechanics/chat_screen.rpy;chat_amigo;2;260, 263
 narracao;narracao;game/scripts/mechanics/cinema_projecao.rpy;cinema_curta;1;123
 narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;im_generico_abertura;3;203, 204, 206
 narracao;narracao;game/scripts/mechanics/intermissao_fluxo.rpy;pista_lembrar;1;191
@@ -403,7 +403,8 @@ narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_corporati
 narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_saude;2;38, 41
 narracao;narracao;game/scripts/mechanics/reacoes_visuais.rpy;vn_reacao_startup;2;54, 57
 narracao;narracao;game/scripts/mechanics/universidade.rpy;universidade_aula_aberta;4;3, 7, 11, 13
-narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;38;13, 17, 25, 28, 35, 38, 45, 47, 53, 62, 66, 92, 95, 107, 115, 116, 117, 118, 121, 122, 123, 126, 127, 128, 131, 135, 138, 140, 141, 142, 143, 144, 145, 151, 160, 161, 165, 169
+narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;34;13, 17, 25, 28, 35, 38, 45, 47, 53, 62, 66, 81, 84, 96, 103, 104, 105, 106, 108, 109, 110, 112, 113, 114, 119, 123, 125, 128, 132, 138, 147, 148, 152, 156
+narracao;narracao;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;10;188, 189, 190, 191, 194, 195, 196, 199, 200, 201
 narracao;narracao;game/story/act1_descoberta/scene_2_escritorio.rpy;scene_2_escritorio;5;11, 17, 30, 106, 107
 narracao;narracao;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;4;11, 12, 119, 143
 narracao;narracao;game/story/act1_descoberta/scene_4_retorno_casa.rpy;scene_4_retorno_casa;18;12, 13, 24, 29, 34, 38, 45, 50, 55, 60, 65, 71, 72, 73, 76, 77, 83, 90
@@ -713,17 +714,17 @@ narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversa
 narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_techlead;2;40, 54
 narracao;narracao;game/story/intermissoes/startup/s08.rpy;im_startup_s8_observar_bandejao;11;111, 120, 121, 122, 126, 129, 130, 131, 132, 133, 143
 narracao;narracao;game/story/joice.rpy;joice_apresentacao;3;8, 15, 19
-narracao;narracao;game/story/joice.rpy;joice_compartilhar_projeto;3;407, 409, 420
+narracao;narracao;game/story/joice.rpy;joice_compartilhar_projeto;3;409, 411, 422
 narracao;narracao;game/story/joice.rpy;joice_convite_legado;1;28
-narracao;narracao;game/story/joice.rpy;joice_encontro;2;45, 51
-narracao;narracao;game/story/joice.rpy;joice_semana_1;6;86, 90, 97, 104, 110, 127
-narracao;narracao;game/story/joice.rpy;joice_semana_2;8;137, 147, 153, 155, 162, 173, 174, 176
-narracao;narracao;game/story/joice.rpy;joice_semana_3;4;182, 185, 196, 204
-narracao;narracao;game/story/joice.rpy;joice_semana_4;1;226
-narracao;narracao;game/story/joice.rpy;joice_semana_5;6;245, 248, 256, 263, 270, 279
-narracao;narracao;game/story/joice.rpy;joice_semana_6;4;289, 295, 302, 310
-narracao;narracao;game/story/joice.rpy;joice_semana_7;4;323, 325, 327, 352
-narracao;narracao;game/story/joice.rpy;joice_semana_8;3;358, 360, 378
+narracao;narracao;game/story/joice.rpy;joice_encontro;2;45, 52
+narracao;narracao;game/story/joice.rpy;joice_semana_1;6;87, 91, 98, 105, 111, 129
+narracao;narracao;game/story/joice.rpy;joice_semana_2;8;139, 149, 155, 157, 164, 175, 176, 178
+narracao;narracao;game/story/joice.rpy;joice_semana_3;4;184, 187, 198, 206
+narracao;narracao;game/story/joice.rpy;joice_semana_4;1;228
+narracao;narracao;game/story/joice.rpy;joice_semana_5;6;247, 250, 258, 265, 272, 281
+narracao;narracao;game/story/joice.rpy;joice_semana_6;4;291, 297, 304, 312
+narracao;narracao;game/story/joice.rpy;joice_semana_7;4;325, 327, 329, 354
+narracao;narracao;game/story/joice.rpy;joice_semana_8;3;360, 362, 380
 narracao;narracao;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;13;12, 13, 17, 18, 35, 65, 70, 72, 75, 99, 106, 107, 143
 narracao;narracao;game/story/rota_corporativo/co_02_ciclo_legado.rpy;co_02_ciclo_legado;11;14, 20, 21, 22, 29, 30, 92, 128, 129, 143, 156
 narracao;narracao;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;14;14, 15, 16, 28, 31, 41, 45, 46, 47, 54, 72, 75, 80, 90
@@ -768,7 +769,8 @@ npc_roommate;Character;game/story/favores/05_jantar.rpy;favor_historia_jantar_ce
 npc_roommate;Character;game/story/intermissoes/convivencia.rpy;convivencia_rafa_praca;4;298, 301, 303, 304
 npc_roommate;Character;game/story/rota_corporativo/co_03_casa_sem1.rpy;co_03_casa_sem1;3;26, 30, 33
 npc_roommate;Character;game/story/rota_startup/st_03_casa_sem1.rpy;st_03_casa_sem1;2;66, 71
-pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto;2;77, 112
+pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_curriculo_legado;1;171
+pergunta_menu;interface;game/story/act1_descoberta/scene_1_quarto.rpy;scene_1_quarto_vaga_legado;1;185
 pergunta_menu;interface;game/story/act1_descoberta/scene_3_reuniao_inicial.rpy;scene_3_reuniao_inicial;3;41, 100, 127
 pergunta_menu;interface;game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy;scene_5_preparacao_entrevista;2;43, 55
 pergunta_menu;interface;game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy;scene_6_entrevista_stakeholders;6;32, 47, 81, 103, 117, 130

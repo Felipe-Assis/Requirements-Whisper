@@ -819,6 +819,33 @@ init 999 python in autopiloto:
             _tela("escrita_input")
             etapa = renpy.get_screen("escrita_input").scope.get("etapa", 1)
             valor = _texto_escrita(etapa)
+        elif renpy.get_screen("curriculo_inicial"):
+            # Mesmo retorno do botão "Salvar currículo": os dados passam pela sanitização real.
+            _tela("curriculo_inicial")
+            if ap.modo == "primeira":
+                nome, genero = "Ana", "Feminino"
+            elif ap.modo == "ultima":
+                nome, genero = "", "Outro"
+            else:
+                nome = ap.rng.choice(["Bia", "Caio [x]", "{b}Duda", ""])
+                genero = ap.rng.choice(["Feminino", "Masculino", "Outro"])
+            valor = store.curriculo_sanitizar(nome, genero)
+        elif renpy.get_screen("tutorial_passo"):
+            # Guia de uso: no modo "primeira" percorre as seis etapas; nos demais, pula.
+            _tela("tutorial_passo")
+            valor = "proximo" if ap.modo == "primeira" else "pular"
+        elif renpy.get_screen("convite_resposta"):
+            _tela("convite_resposta")
+            valor = True
+        elif renpy.get_screen("portal_confirmacao"):
+            # Só a candidatura confirmada devolve a rota (o botão Confirmar faz o mesmo Return).
+            _tela("portal_confirmacao")
+            renpy.hide_screen("portal_confirmacao")
+            valor = ap.rota
+        elif renpy.get_screen("portal_vagas"):
+            _tela("portal_vagas")
+            valor = None
+            renpy.show_screen("portal_confirmacao", rota=ap.rota)
         elif renpy.get_screen("input"):
             _tela("input")
             if ap.modo == "primeira":

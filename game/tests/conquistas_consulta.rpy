@@ -61,6 +61,8 @@ testsuite conquistas_consulta:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Jump("scene_17_tarde_estudos_tecnicos")
+        advance until screen "av_documento_tela"
+        keysym "K_ESCAPE"
         advance until screen "choice"
         click "Deve ser objetivo, mensurável e validável."
         advance until screen "choice"

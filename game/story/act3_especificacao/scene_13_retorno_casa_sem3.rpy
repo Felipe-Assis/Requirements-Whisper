@@ -6,7 +6,7 @@ label scene_13_retorno_casa_sem3:
 
     play music music_streets_focused fadein 1.0
     scene bg transito_noite
-    with dissolve
+    with (dissolve if im_animacoes_ligadas() else None)
 
     $ advance_minutes(32)
     "{i}Mais um fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
@@ -14,7 +14,7 @@ label scene_13_retorno_casa_sem3:
 
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ advance_minutes(20)
 
     "{i}De volta ao seu quarto, você larga a mochila e liga o notebook para revisar o documento finalizado durante o expediente.{/i}"

@@ -14,13 +14,35 @@ transform objeto_detalhe:
     yanchor 0.5
     ypos 360
 
+# Notebook apoiado numa superfície do cenário. As cenas continuam usando
+# `show item notebook_aberto as notebook at notebook_na_mesa`; o transform troca
+# o objeto genérico (vista frontal, que flutuava sobre o fundo) pelo recorte com
+# base em perspectiva e sombra de contato, de manhã ou à noite. A ancoragem é a
+# base do laptop sobre o tampo (1920×1080) e depende do fundo em cena: o quarto
+# é o padrão; escritório e cozinha têm a sua própria superfície.
+init python:
+    # fundo em cena (nome da imagem "bg ...") -> (xpos, ypos, zoom) da base do laptop
+    NOTEBOOK_ANCORAS = {
+        "bg escritorio_interior_tarde_ocupado": (1166, 620, 0.17),
+        "bg cozinha_noite": (800, 580, 0.19),
+    }
+    NOTEBOOK_ANCORA_PADRAO = (1712, 602, 0.25)
+
+    def notebook_ancora_atual():
+        for fundo, ancora in NOTEBOOK_ANCORAS.items():
+            if renpy.showing(fundo):
+                return ancora
+        return NOTEBOOK_ANCORA_PADRAO
+
+    def notebook_ancorar(trans, st, at):
+        trans.xpos, trans.ypos, trans.zoom = notebook_ancora_atual()
+        return None
+
 transform notebook_na_mesa:
-    # A base do laptop apoia no tampo, à direita da cadeira (quarto 1920×1080).
+    contains renpy.displayable("item notebook_mesa")
     xanchor 0.5
     yanchor 1.0
-    xpos 1695
-    ypos 595
-    zoom 0.48
+    function notebook_ancorar
 
 screen memoria_do_dia():
     zorder 8

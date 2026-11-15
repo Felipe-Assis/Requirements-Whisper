@@ -1,8 +1,9 @@
 # O notebook continua dono dos estilos, foco e retorno das consultas.
 screen av_documento_conteudo(documento, tam, papel=False):
-    $ titulo_curto = documento["titulo"].partition(" · ")[2] or documento["titulo"]
+    $ titulo = __(documento["titulo"])
+    $ titulo_curto = titulo.partition(" · ")[2] or titulo
     use produto_assinatura(documento["rota"], titulo_curto, tam)
-    text (documento["origem"] + " · " + documento["estado"]) style ("nb_documento_meta" if papel else "nb_dica") size tam
+    text (__(documento["origem"]) + " · " + __(documento["estado"])) style ("nb_documento_meta" if papel else "nb_dica") size tam
     text documento["corpo"] style ("nb_documento_texto" if papel else "nb_texto") size tam id "av_documento_corpo"
     for titulo, conteudo in documento["linhas"]:
         frame:

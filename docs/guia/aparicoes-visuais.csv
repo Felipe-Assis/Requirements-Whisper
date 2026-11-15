@@ -1260,46 +1260,46 @@ st_ceo;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_ceo;21
 st_ceo;game/story/intermissoes/startup/s08.rpy;im_startup_s8_conversar_st_ceo;219;;show por tag literal;show st_ceo neutral
 joice;game/story/joice.rpy;joice_encontro;40;if not joice_conhecida;show por tag literal;show joice campus_neutral at campus_enquadramento()
 joice;game/story/joice.rpy;joice_encontro;46;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice at campus_enquadramento()"
-joice;game/story/joice.rpy;joice_encontro;69;if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7);expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_1;89;;show por tag literal;show joice campus_laugh
-joice;game/story/joice.rpy;joice_semana_1;103;;show por tag literal;show joice campus_thinking
-joice;game/story/joice.rpy;joice_semana_1;108;;show por tag literal;show joice campus_thinking
-joice;game/story/joice.rpy;joice_semana_1;113;;show por tag literal;show joice campus_caring
-joice;game/story/joice.rpy;joice_semana_1;116;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_neutral
-joice;game/story/joice.rpy;joice_semana_1;121;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_positive
-joice;game/story/joice.rpy;joice_semana_1;124;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_positive
-joice;game/story/joice.rpy;joice_semana_1;126;;show por tag literal;show joice campus_positive
-joice;game/story/joice.rpy;joice_semana_2;136;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_2;145;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_2;151;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_2;170;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_3;187;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_3;199;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_3;202;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_4;213;;show por tag literal;show joice campus_thinking
-joice;game/story/joice.rpy;joice_semana_4;221;;show por tag literal;show joice campus_caring
-joice;game/story/joice.rpy;joice_semana_4;233;;show por tag literal;show joice campus_laugh
-joice;game/story/joice.rpy;joice_semana_4;235;;show por tag literal;show joice campus_neutral
-joice;game/story/joice.rpy;joice_semana_4;238;;show por tag literal;show joice campus_positive
-joice;game/story/joice.rpy;joice_semana_5;250;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_5;262;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_5;278;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_6;288;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_6;314;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_6;316;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_7;336;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_7;341;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_7;345;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_7;351;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_semana_8;362;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_semana_8;373;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_semana_8;375;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;393;"if joice_previa is not None; if _return";expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;396;"if joice_previa is not None; if _return";expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;405;if joice_fato is None;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;411;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;418;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
-joice;game/story/joice.rpy;joice_compartilhar_projeto;421;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_encontro;70;if not joice_convite_casa and not joice_prefere_fora and im_semana_atual in (1, 2, 4, 7);expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_1;90;;show por tag literal;show joice campus_laugh
+joice;game/story/joice.rpy;joice_semana_1;104;;show por tag literal;show joice campus_thinking
+joice;game/story/joice.rpy;joice_semana_1;109;;show por tag literal;show joice campus_thinking
+joice;game/story/joice.rpy;joice_semana_1;114;;show por tag literal;show joice campus_caring
+joice;game/story/joice.rpy;joice_semana_1;117;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_neutral
+joice;game/story/joice.rpy;joice_semana_1;123;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_positive
+joice;game/story/joice.rpy;joice_semana_1;126;"if item_caneta and not caneta_emprestada_para and ""joice"" not in caneta_gestos";show por tag literal;show joice campus_positive
+joice;game/story/joice.rpy;joice_semana_1;128;;show por tag literal;show joice campus_positive
+joice;game/story/joice.rpy;joice_semana_2;138;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_2;147;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_2;153;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_2;172;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_3;189;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_3;201;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_3;204;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_4;215;;show por tag literal;show joice campus_thinking
+joice;game/story/joice.rpy;joice_semana_4;223;;show por tag literal;show joice campus_caring
+joice;game/story/joice.rpy;joice_semana_4;235;;show por tag literal;show joice campus_laugh
+joice;game/story/joice.rpy;joice_semana_4;237;;show por tag literal;show joice campus_neutral
+joice;game/story/joice.rpy;joice_semana_4;240;;show por tag literal;show joice campus_positive
+joice;game/story/joice.rpy;joice_semana_5;252;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_5;264;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_5;280;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_6;290;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_6;316;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_6;318;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_7;338;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_7;343;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_7;347;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_7;353;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_semana_8;364;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_semana_8;375;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_semana_8;377;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;395;"if joice_previa is not None; if _return";expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;398;"if joice_previa is not None; if _return";expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;407;if joice_fato is None;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;413;;expression / tag declarada;"show expression joice_sprite(""thinking"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;420;;expression / tag declarada;"show expression joice_sprite(""neutral"") as joice"
+joice;game/story/joice.rpy;joice_compartilhar_projeto;423;;expression / tag declarada;"show expression joice_sprite(""positive"") as joice"
 co_mentora;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;21;;show por tag literal;show co_mentora neutral at compasso_posicao(center_zoom)
 co_mentora;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;37;;show por tag literal;show co_mentora neutral at compasso_posicao(left_zoom)
 co_legado;game/story/rota_corporativo/co_01_chegada.rpy;co_01_chegada;38;;show por tag literal;show co_legado neutral at compasso_posicao(right_zoom)

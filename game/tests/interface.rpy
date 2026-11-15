@@ -27,16 +27,22 @@ testsuite interface:
             del renpy._rw_prefs
 
     testcase chat_offline_sem_rede:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 30
         run Start()
         pause until screen "say"
         $ chosen_job = "startup"
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
         $ amigo_selecionado = "st_mentora"
         run Jump("chat_amigo")
         advance until screen "chat_with_backend"
-        type "Oi, tudo bem?"
-        keysym "K_RETURN"
+        # O chat padrão é roteirizado: a pessoa escolhe o assunto, sem rede nem campo de texto.
+        assert eval not chat_remoto_ativado
+        click id "chat_assunto_apresentacao"
         pause 0.2
-        assert eval len(chat_history) == 2 and tuple(chat_history[0]) == ("user", "Oi, tudo bem?")
+        assert eval len(chat_history) == 2 and chat_history[0][0] == "user" and chat_history[0][1]
         assert eval chat_history[1][0] == "assistant" and chat_history[1][1]
         assert eval not is_waiting and pending_response is None
         click "Fechar"
@@ -50,12 +56,11 @@ testsuite interface:
         click id "quarto_obj_notebook"
         advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         click id "quarto_obj_celular"
-        advance until screen "input"
-        keysym "K_RETURN"
-        advance until screen "choice"
-        assert eval player_name == "Alex"
-        click "Feminino"
+        advance until screen "curriculo_inicial"
+        click id "curriculo_genero_Feminino"
+        click id "curriculo_continuar"
         advance until eval player_gender == "Feminino"
+        assert eval player_name == "Alex"
         assert eval player_age == ""
 
     testcase nome_sem_tags:
@@ -64,10 +69,11 @@ testsuite interface:
         click id "quarto_obj_notebook"
         advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
         click id "quarto_obj_celular"
-        advance until screen "input"
+        advance until screen "curriculo_inicial"
         type "Ana [x]\\"
-        keysym "K_RETURN"
-        advance until screen "choice"
+        click id "curriculo_genero_Outro"
+        click id "curriculo_continuar"
+        advance until eval player_gender == "Outro"
         assert eval player_name == "Ana x"
 
     testcase preferencias_acessibilidade:

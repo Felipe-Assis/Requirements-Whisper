@@ -12,7 +12,7 @@ label st_01_chegada:
 
     $ localidades_conteudo_limpar()
     scene bg startup_coworking_manha
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     $ cg_mostrar("u1")
 
     "{i}A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.{/i}"

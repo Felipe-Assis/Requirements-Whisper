@@ -876,21 +876,18 @@ screen im_deslocamento(semana, desl):
 
 
 screen im_transicao(desl, cartao=False):
-    # Tela do trajeto (ônibus, metrô, calçada, elevador...) com o relógio
-    # correndo; cartao=True (transições desligadas): só o texto. Clique,
-    # Enter ou Espaço pulam. Fundo: images/bg/transicao_<meio>.png ou, até a
-    # arte chegar, o bg "fundo" de MAPA_MEIOS.
+    # O cartão preserva o contexto do trajeto, sem movimento nem relógio animado.
     modal True
     default pode_pular = False
     timer 0.35 action SetScreenVariable("pode_pular", True)
     zorder 60
     if cartao:
-        add Solid("#101820")
+        add im_transicao_fundo(desl) id "im_transicao_ilustracao"
         frame:
             style "nb_painel"
             align (0.5, 0.5)
             xmaximum 1400
-            text desl["texto_curto"] style "nb_texto" text_align 0.5 id "im_transicao_cartao"
+            text desl["texto_curto"] style "nb_texto" size (34 if texto_maior_ativo() else 28) text_align 0.5 id "im_transicao_cartao"
         timer MAPA_TEMPO_CARTAO action Return(True)
     else:
         if im_animacoes_ligadas():
@@ -909,7 +906,10 @@ screen im_transicao(desl, cartao=False):
                     text desl["texto"] style "nb_texto"
                 # Na volta para casa o tempo livre já acabou: o relógio não anda.
                 if desl.get("relogio", True):
-                    add DynamicDisplayable(im_relogio_anim, desl["hora_ini"], desl["hora_fim"], desl["duracao"]) yalign 0.5
+                    if im_animacoes_ligadas():
+                        add DynamicDisplayable(im_relogio_anim, desl["hora_ini"], desl["hora_fim"], desl["duracao"]) yalign 0.5
+                    else:
+                        text (im_hora_texto(_im_hm(desl["hora_ini"])) + " → " + im_hora_texto(_im_hm(desl["hora_fim"]))) size 40 bold True color "#ffffff" yalign 0.5
                 text _("Clique ou pressione Enter para pular o deslocamento.") style "nb_dica" yalign 0.5
         timer desl["duracao"] action Return(True)
     if pode_pular:

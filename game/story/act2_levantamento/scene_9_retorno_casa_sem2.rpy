@@ -12,7 +12,7 @@ label scene_9_retorno_casa_sem2:
             $ game_minute = 00
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
-        with dissolve
+        with (dissolve if im_animacoes_ligadas() else None)
 
         if not im_retorno_apresentado(2):
             $ advance_minutes(35)
@@ -29,7 +29,7 @@ label scene_9_retorno_casa_sem2:
 
     play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}Já no seu quarto, você coloca a mochila sobre a cama, abre o notebook e revisa cada anotação feita ao longo do dia.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa

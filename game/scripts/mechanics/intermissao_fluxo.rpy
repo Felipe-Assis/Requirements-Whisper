@@ -124,8 +124,7 @@ label im_visitar(semana, pid):
 label im_deslocar(op):
     # O marcador anda no mapa (~1 s), depois a tela de transição (2,5 s) com
     # som e relógio correndo (mapa-cidade.md §7). Clique, Enter ou Espaço
-    # pulam. Com "Transições: desligadas": sem caminhada nem imagem, só um
-    # cartão de texto de 1 s.
+    # pulam. Com "Transições: desligadas": cartão contextual estático de 1 s.
     $ renpy.dynamic("im_desl")
     $ im_desl = im_deslocamento_info(op)
     if im_desl is None:
@@ -168,9 +167,8 @@ label im_ir_para_casa:
 
 
 label im_trajeto_telas(desl):
-    # Caminhada do marcador e tela do meio (som com fade de 0,2 s), ou o
-    # cartão de texto com as transições desligadas.
-    if desl.get("tela") and im_transicoes_ligadas() and not renpy.is_skipping():
+    # Caminhada e tela do meio, ou cartão contextual com transições desligadas.
+    if desl.get("tela") and not renpy.is_skipping():
         $ im_preparar_variante(desl)
     $ rw_audio_transport(desl)
     if im_transicoes_ligadas():

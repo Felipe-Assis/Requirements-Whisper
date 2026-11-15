@@ -41,11 +41,19 @@ init python:
                         for p in im_pois(store.im_semana_atual))
                 and destinatario in im_quem_esta(store.im_local, store.im_semana_atual))
 
+    def caneta_evento(tipo, quem):
+        # Só depois de uma mutação verdadeira: o aviso e o som saem uma vez.
+        for ouvinte in list(INVENTARIO_MOVIMENTOS):
+            ouvinte(tipo, "caneta", quem)
+        inventario_feedback("item_emprestado" if tipo == "emprestada" else "item_devolvido",
+                            "item_lend" if tipo == "emprestada" else "item_return")
+
     def emprestar_caneta(destinatario):
         if not pode_emprestar_caneta(destinatario):
             return False
         store.item_caneta = False
         store.caneta_emprestada_para = destinatario
+        caneta_evento("emprestada", destinatario)
         return True
 
     def devolver_caneta(destinatario):
@@ -54,6 +62,7 @@ init python:
         store.item_caneta = True
         store.caneta_emprestada_para = ""
         store.caneta_gestos.add(destinatario)
+        caneta_evento("devolvida", destinatario)
         return True
 
     def objeto_estado(item_id):
