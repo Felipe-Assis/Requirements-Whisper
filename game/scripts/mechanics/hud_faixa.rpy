@@ -91,7 +91,8 @@ init 10 python:
         """Local do tempo livre, se houver um. Fora do tempo livre a cena não informa o lugar."""
         # Mapa e interior têm cabeçalho próprio com o lugar; o chip serve às cenas do tempo livre.
         if (not store.im_semana_atual or not store.im_local
-                or renpy.get_screen("im_mapa") or renpy.get_screen("im_interior")):
+                or renpy.get_screen("im_mapa") or renpy.get_screen("im_interior")
+                or renpy.get_screen("im_resumo")):
             return None
         poi = im_poi(store.im_local)
         if not poi:

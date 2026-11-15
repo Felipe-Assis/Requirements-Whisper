@@ -436,14 +436,56 @@ testsuite intermissoes:
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar
 
     testcase ponto_de_parada:
+        parameter caso = [("startup", 2, "segunda", (9, 0), "startup_coworking_manha"), ("startup", 5, "terca", (10, 0), "startup_coworking_manha"), ("corporativo", 3, "terca", (9, 0), "torre_reuniao_dia"), ("corporativo", 7, "sexta", (18, 0), "compasso_escritorio_noite_ocupado"), ("saude", 2, "terca", (18, 30), "campus_sala_noite")]
+        parameter hora_anterior = [(7, 0), (21, 45)]
+        $ persistent.im_pular = False
+        $ chosen_job = caso[0]
+        $ set_time(*hora_anterior)
+        run Call("im_ponto_parada", caso[1])
+        pause until screen "choice"
+        click "Continuar com a agenda atual."
+        pause until screen "im_parada"
+        assert eval str(caso[1] + 1) in save_name
+        click id "im_parada_continuar"
+        pause until screen "im_indicador_dia"
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == caso[2]
+        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == caso[1] + 1
+        assert eval (game_hour, game_minute) == caso[3]
+        assert eval renpy.get_screen("im_indicador_dia").scope["fundo"] == caso[4]
+        keysym "K_RETURN"
+        pause until eval not renpy.get_screen("im_indicador_dia")
+
+    testcase ponto_salvo_avanca_uma_vez:
+        $ persistent.im_pular = False
         $ chosen_job = "startup"
+        $ set_time(21, 45)
         run Call("im_ponto_parada", 2)
         pause until screen "choice"
         click "Continuar com a agenda atual."
         pause until screen "im_parada"
-        assert eval save_name == "Semana 3 · GranaGo"
+        run FileSave("rw_virada_ponto", confirm=False)
+        pause 0.3
+        run FileLoad("rw_virada_ponto", confirm=False)
+        pause until screen "im_parada"
+        assert eval (game_hour, game_minute) == (21, 45)
         click id "im_parada_continuar"
-        pause until eval not renpy.get_screen("im_parada")
+        pause until screen "im_indicador_dia"
+        assert eval (game_hour, game_minute) == (9, 0)
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == "segunda"
+        keysym "K_RETURN"
+        pause until not screen "im_indicador_dia"
+
+    testcase saude_sem_noite_nao_inventa_dia:
+        $ chosen_job = "saude"
+        $ im_noites_inicio = {}
+        assert eval im_cena_semana_seguinte("saude", 2) is None
+        assert eval im_cena_semana_seguinte("saude", 5) is None
+
+    testcase saude_noite_pulada_nao_inventa_campus:
+        $ chosen_job = "saude"
+        $ im_noites_inicio = {"saude": 3}
+        $ persistent.im_pular = True
+        assert eval im_cena_semana_seguinte("saude", 2) is None
 
     # As 8 intermissões de cada rota, chamadas direto, com o autopiloto na
     # prioridade (mentoria > observar > ajudar > ...).

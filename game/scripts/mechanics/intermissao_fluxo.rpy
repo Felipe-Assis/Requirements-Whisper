@@ -160,6 +160,7 @@ label im_ir_para_casa:
             $ im_registro_bloco()["retorno_apresentado"] = True
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_casa
+    $ im_local = ""
     call cenario_chegada("republica") from _cenario_chegada_casa
     $ im_tocar_som(im_desl["som_chegada"])
     $ im_registro_bloco()["retorno_apresentado"] = True
@@ -193,7 +194,85 @@ label im_ponto_parada(semana):
     $ im_parada_novos = im_parada_preparar(semana)
     $ renpy.force_autosave()
     call screen im_parada(semana, im_parada_novos)
+    $ renpy.dynamic("im_proxima_cena")
+    $ im_proxima_cena = im_cena_semana_seguinte(current_route(), semana)
+    if im_proxima_cena:
+        # set_time só detecta o novo dia quando a hora recua.
+        if (game_hour, game_minute) <= im_proxima_cena[1]:
+            $ rw_player_new_day()
+        $ set_time(*im_proxima_cena[1])
+        call im_indicador_dia(im_proxima_cena[0], semana + 1, im_proxima_cena[2], im_proxima_cena[3]) from _im_dia_proxima_semana
+
     return
+
+
+init python:
+    def im_cena_semana_seguinte(rota, semana):
+        # Dia, hora, fundo e lugar correspondem à primeira cena realmente datada.
+        cenas = {
+            "startup": {
+                1: ("segunda", (9, 30), "startup_coworking_manha", _("Coworking")),
+                2: ("segunda", (9, 0), "startup_coworking_manha", _("Coworking")),
+                3: ("segunda", (10, 0), "startup_coworking_manha", _("Coworking")),
+                4: ("segunda", (9, 30), "casarao_reuniao_dia", _("Sala de reuniões")),
+                5: ("terca", (10, 0), "startup_coworking_manha", _("Coworking")),
+                6: ("quarta", (9, 0), "startup_coworking_manha", _("Coworking")),
+                7: ("segunda", (9, 0), "startup_coworking_manha", _("Coworking")),
+            },
+            "corporativo": {
+                1: ("segunda", (9, 0), "compasso_escritorio_manha_ocupado", _("Escritório")),
+                2: ("segunda", (9, 0), "compasso_escritorio_manha_ocupado", _("Escritório")),
+                3: ("terca", (9, 0), "torre_reuniao_dia", _("Sala de reuniões")),
+                4: ("segunda", (9, 0), "torre_reuniao_dia", _("Sala de reuniões")),
+                5: ("segunda", (9, 0), "compasso_escritorio_manha_ocupado", _("Escritório")),
+                6: ("segunda", (9, 15), "compasso_escritorio_manha_ocupado", _("Escritório")),
+                7: ("sexta", (18, 0), "compasso_escritorio_noite_ocupado", _("Escritório")),
+            },
+        }
+        if rota == "saude" and semana == 2 and not persistent.im_pular and agenda_noite_disponivel(3, "terca") and not im_bloco_concluido(3, "terca"):
+            return ("terca", (18, 30), "campus_sala_noite", _("Campus"))
+        return cenas.get(rota, {}).get(semana)
+
+label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
+    # O avanço rápido não deve ficar preso em cartões temporizados.
+    if not renpy.is_skipping():
+        call screen im_indicador_dia(dia, semana, fundo, contexto)
+    return
+
+transform im_dia_entrada:
+    alpha 0.0
+    linear 0.8 alpha 1.0
+
+screen im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None):
+    modal True
+    zorder 200
+    add ("bg " + fundo)
+    if im_animacoes_ligadas():
+        add Solid("#15212b55") at im_dia_entrada
+    else:
+        add Solid("#15212b55")
+    $ nome_dia = {"sabado": _("Sábado"), "segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira"), "sexta": _("Sexta-feira")}[dia]
+    frame:
+        style "nb_painel"
+        xalign 0.5
+        yalign 0.38
+        xmaximum 1100
+        padding (52, 32)
+        vbox:
+            spacing 8
+            xalign 0.5
+            text (nome_dia + " - " + _("Semana {n}").format(n=semana)):
+                id "im_dia_titulo"
+                style "nb_titulo"
+                text_align 0.5
+            text ((contexto or _("República")) + " - " + im_hora_texto((game_hour, game_minute))) style "nb_texto" text_align 0.5 xalign 0.5
+    timer (2.8 if im_animacoes_ligadas() else 1.4) action Return()
+    key "dismiss" action Return()
+    button:
+        xfill True
+        yfill True
+        background None
+        action Return()
 
 
 label pista_lembrar(pid):

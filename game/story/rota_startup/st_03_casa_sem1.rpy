@@ -1,4 +1,5 @@
 label st_03_casa_sem1:
+    $ cam_reset(0)
     # Fora do coworking: a equipe toda pode receber mensagem.
     $ set_available("all")
     if im_retorno_apresentado(1):
@@ -53,7 +54,7 @@ label .chegou:
     with dissolve
     $ advance_minutes(15)
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_mentora") from _st_s1_mensagem_mentora
     show st_mentora portrait at retrato_remoto
     with dissolve
     st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
@@ -101,7 +102,7 @@ label .chegou:
 
 
 label st_03_casa_sem1.volta_pulada_legada:
-    $ set_time(19, 15)
+    $ time_at_least(19, 15)
     scene bg transito_noite
     with (fade if im_animacoes_ligadas() else None)
     "{i}Na sexta, você pega o ônibus para voltar do coworking à república.{/i}"
@@ -114,9 +115,16 @@ label st_03_casa_sem1.volta_pulada_legada:
 
 label st_03_casa_sem1.sabado:
     if not st_viu_duplicado:
-        scene black
+        $ cam_reset(0)
+        $ set_time(9, 0)
+        scene bg quarto_manha
+        with (Dissolve(0.8) if im_animacoes_ligadas() else None)
+        call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado
+        "{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}"
+        $ set_time(19, 0)
+        scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
         with fade
-        centered "Sábado · Semana 1\n\nDepois de uma saída pessoal, você volta do casarão em Botafogo para a república."
+        "{i}Ao anoitecer, depois da saída, você compra um pacote de biscoito e deixa o casarão para pegar o ônibus de volta.{/i}"
         $ renpy.dynamic("st_sabado_desl", "st_sabado_minutos", "st_sabado_meio")
         $ st_sabado_minutos, st_sabado_meio = im_trajeto_lugares("casarao", "republica")
         $ set_time(*_im_hm(19 * 60 + 40 - st_sabado_minutos))

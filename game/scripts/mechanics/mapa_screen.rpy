@@ -375,13 +375,9 @@ init python:
         return None
 
     def im_relogio_anim(st, at, ini, fim, dur):
-        # Avança em passos de 5 min ao longo da tela de transição.
-        t = min(1.0, st / dur) if dur else 1.0
-        m = int(ini + (fim - ini) * t)
-        if t < 1.0:
-            m -= (m - ini) % 5
-        texto = "%s → %s" % (im_hora_texto(_im_hm(ini)), im_hora_texto(_im_hm(m)))
-        return Text(texto, size=40, bold=True, color="#ffffff"), (None if t >= 1.0 else 0.05)
+        # A chegada prevista permanece visível durante toda a viagem.
+        texto = _("Saída: {inicio}\nChegada: {fim}").format(inicio=im_hora_texto(_im_hm(ini)), fim=im_hora_texto(_im_hm(fim)))
+        return Text(texto, size=28, bold=True, color="#ffffff"), None
 
     def im_transicao_fundo(desl):
         img = desl.get("imagem")

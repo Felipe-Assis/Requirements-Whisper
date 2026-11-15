@@ -148,7 +148,7 @@ init python:
         if store.main_menu or store._menu or store.cg_ativa:
             return False
         if any(renpy.get_screen(s) for s in ("choice", "input", "favor_folha", "artefatos_vivos_tela",
-                "st_produto_previa", "inventory_screen", "notebook_registros", "favor_explorar")):
+                "st_produto_previa", "inventory_screen", "notebook_registros", "favor_explorar", "game_menu")):
             return False
         # Não competir com os artefatos que a fala exige mostrar.
         if any(renpy.showing(tag) for tag in ("st_painel", "st_kanban", "tela_painel", "cg")):
@@ -159,12 +159,13 @@ screen conteudos_localidades(local, etapa):
     zorder 64
     $ conteudo = localidades_conteudo(local, etapa)
     if conteudo and localidades_conteudo_visivel(local):
-        textbutton (_("Consultar: ") + conteudo["titulo"]):
+        textbutton _("Consultar"):
             id "localidades_consultar"
             style "nb_botao"
-            xpos 180
-            ypos 195
-            xmaximum 720
+            xalign 1.0
+            xoffset -20
+            ypos 105
+            alt (_("Consultar: ") + conteudo["titulo"])
             text_size (30 if texto_maior_ativo() else 25)
             action Call("localidades_conteudo_inspecionar", local, etapa, _return, from_current=True)
 

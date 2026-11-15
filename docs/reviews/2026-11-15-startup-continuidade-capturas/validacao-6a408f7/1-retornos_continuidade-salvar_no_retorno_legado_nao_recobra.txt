@@ -1,0 +1,20 @@
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\startup-continuidade-worker-a9c6\\verify-6a\\snapshot', 'test', 'retornos_continuidade::salvar_no_retorno_legado_nao_recobra', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\startup-continuidade-worker-a9c6\\verify-6a\\save-1', '--hide-execution', 'all', '--overwrite-screenshots']
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.retornos_continuidade::salvar_no_retorno_legado_nao_recobra
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3198 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |  3192 skipped |     0 not run
+[rpytest] Test hooks :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    12 |    12 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 14.079 s
+[rpytest] Status: PASSED 
+

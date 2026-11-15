@@ -52,7 +52,7 @@ label rw_export_corporativo2:
 
 testsuite retornos_continuidade:
     before testcase:
-        $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps)
+        $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
         $ renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -64,7 +64,7 @@ testsuite retornos_continuidade:
 
     after testcase:
         run Function(rw_ft_restaurar_fontes)
-        $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps = renpy._rw_ret_prefs
+        $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento = renpy._rw_ret_prefs
 
     testcase pular_ainda_apresenta_uma_volta:
         parameter rota = ["saude", "startup", "corporativo"]
@@ -86,6 +86,31 @@ testsuite retornos_continuidade:
         assert eval im_retorno_apresentado(semana)
         assert eval im_registro_semana(semana)["pulada"]
 
+    testcase startup_mensagem_sinal_antes_da_fala:
+        $ chosen_job = "startup"
+        $ st_viu_duplicado = True
+        run Call("st_03_casa_sem1.chegou")
+        advance until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        advance until "Embaixo, você cola a anotação"
+        keysym "K_RETURN"
+        pause until screen "mensagem_recebida_aviso"
+        assert eval mensagem_remota_corrente == "st_mentora"
+        advance until "Primeira semana fechada"
+        assert eval mensagem_remota_corrente == "st_mentora"
+
+    testcase indicador_mudanca_de_dia:
+        parameter movimentos = [False, True]
+        $ persistent.vida_movimento = movimentos
+        $ _preferences.transitions = 2 if movimentos else 0
+        run Call("im_indicador_dia", "sabado", 1)
+        pause until screen "im_indicador_dia"
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == "sabado"
+        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == 1
+        assert eval renpy.get_widget("im_indicador_dia", "im_dia_titulo") is not None
+        keysym "K_RETURN"
+        pause until not screen "im_indicador_dia"
+
     testcase startup_incidente_e_outro_dia:
         $ chosen_job = "startup"
         $ im_iniciar(1)
@@ -93,8 +118,14 @@ testsuite retornos_continuidade:
         $ set_time(17, 0)
         $ _preferences.transitions = 0
         $ rw_sabado_antes = (im_feitas["startup"][1]["minutos_usados"], energia_diaria)
+        $ persistent.vida_movimento = True
+        $ cam_foco(0.3, z=1.2, t=0)
+        assert eval cam_ativo
         run Call("st_03_casa_sem1")
         advance until "Sábado · Semana 1"
+        assert eval (game_hour, game_minute) == (9, 0) and not cam_ativo
+        advance until "Ao anoitecer"
+        assert eval (game_hour, game_minute) == (19, 0)
         advance until screen "im_transicao"
         $ rw_sabado_info = renpy.get_screen("im_transicao").scope["desl"]
         assert eval (rw_sabado_info["de"], rw_sabado_info["para"], rw_sabado_info["meio"]) == ("casarao", "republica", "onibus")
@@ -210,6 +241,7 @@ testsuite retornos_continuidade:
         assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
         keysym "K_RETURN"
         pause until screen "im_resumo"
+        assert eval hud_local_dados() is None
         click id "im_resumo_continuar"
         pause until "Intermissão pulada concluída."
         assert eval im_retorno_apresentado(semana)
@@ -269,10 +301,11 @@ testsuite retornos_continuidade:
             advance until "Você relembra a volta de sexta"
         else:
             advance until "Na volta, você repassou"
-        run FileSave("rw_retorno_legado", confirm=False)
+        run FileSave("rw_retorno_legado_%s_%s" % caso, confirm=False)
         pause 0.3
-        run FileLoad("rw_retorno_legado", confirm=False)
+        run FileLoad("rw_retorno_legado_%s_%s" % caso, confirm=False)
         pause until screen "say"
+        assert eval chosen_job == caso[0] and im_retorno_apresentado(caso[1])
         if eval caso[0] == "saude" and caso[1] == 1:
             advance until "De volta ao seu quarto"
         elif eval caso[0] == "saude":

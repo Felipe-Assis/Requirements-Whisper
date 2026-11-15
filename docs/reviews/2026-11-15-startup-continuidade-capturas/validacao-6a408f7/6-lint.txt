@@ -1,0 +1,18 @@
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\startup-continuidade-worker-a9c6\\verify-6a\\snapshot', 'lint', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\startup-continuidade-worker-a9c6\\verify-6a\\save-6']
+﻿Ren'Py 8.5.3.26051504 lint report, generated at: Sun Nov 15 08:29:06 2026
+
+
+Statistics:
+
+The game contains 6,617 dialogue blocks, containing 105,785 words and 610,704
+characters, for an average of 16.0 words and 92 characters per block.
+
+The english translation contains 535 dialogue blocks, containing 8,345 words
+and 53,669 characters, for an average of 15.6 words and 100 characters per
+block.
+
+The game contains 418 menus, 570 images, and 162 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
