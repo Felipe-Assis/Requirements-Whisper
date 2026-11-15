@@ -285,6 +285,23 @@ testsuite revisao_percursos:
         screenshot rw_insp.cap("alcance_oficina_isr_ug", maior)
         run Hide("sa_oficina_cadastro_tela")
 
+    testcase consulta_agenda_nao_inventa_passagem:
+        parameter rota = ["saude", "startup", "corporativo"]
+        run Start()
+        pause until screen "say"
+        $ chosen_job = rota
+        $ im_noites_inicio.clear()
+        $ im_semana_atual = 3
+        $ rw_consulta_antes = (game_hour, game_minute, energia_semana, dict(im_feitas), dict(im_blocos))
+        run Show("agenda_semanal", semana=3)
+        pause until screen "agenda_semanal"
+        assert eval not agenda_editavel(3, "terca") and not agenda_noite_disponivel(3, "terca")
+        assert eval rw_consulta_antes == (game_hour, game_minute, energia_semana, dict(im_feitas), dict(im_blocos))
+        keysym "K_ESCAPE"
+        pause until not screen "agenda_semanal"
+        $ agenda_preparar_semana(4)
+        assert eval agenda_noite_disponivel(4, "terca") and not agenda_noite_disponivel(3, "terca")
+
     testcase cobertura_consolidada:
         $ rw_alcance = rw_percursos.consolidar()
         assert eval rw_alcance["lugares_faltantes"] == []

@@ -1,0 +1,92 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.revisao_aprendizagem
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + revisao_aprendizagem
+[rpytest] [exc]     - feedback_exige_nova_submissao_apos_reentrada
+[rpytest] [exc]     - feedback_exige_nova_submissao_apos_reentrada (1.266 s)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='base_primeiro', maior=False)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='base_primeiro', maior=False) (1.683 s)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='base_primeiro', maior=True)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='base_primeiro', maior=True) (1.335 s)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='investigar_agora', maior=False)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='investigar_agora', maior=False) (1.273 s)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='investigar_agora', maior=True)
+[rpytest] [exc]     - saude_negociacao_orienta_dois_custos_e_preserva_acordo(acordo='investigar_agora', maior=True) (1.323 s)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=False, maior=False)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=False, maior=False) (0.383 s)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=False, maior=True)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=False, maior=True) (0.377 s)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=True, maior=False)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=True, maior=False) (1.360 s)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=True, maior=True)
+[rpytest] [exc]     - preferencias_funcionam_sem_tela_do_guia_isolado(menu_inicial=True, maior=True) (1.390 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=False, multiplas=False)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=False, multiplas=False) (3.237 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=False, multiplas=True)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=False, multiplas=True) (3.031 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=True, multiplas=False)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=True, multiplas=False) (3.141 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=True, multiplas=True)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=False, maior=True, multiplas=True) (2.907 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=False, multiplas=False)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=False, multiplas=False) (3.145 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=False, multiplas=True)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=False, multiplas=True) (3.093 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=True, multiplas=False)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=True, multiplas=False) (3.300 s)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=True, multiplas=True)
+[rpytest] [exc]     - destaque_nao_depende_do_foco_e_nao_vaza_para_menu_seguinte(tipado=True, maior=True, multiplas=True) (2.896 s)
+[rpytest] [exc]     - destaque_real_no_legado_com_foco_em_outra_alternativa(maior=False)
+[rpytest] [exc]     - destaque_real_no_legado_com_foco_em_outra_alternativa(maior=False) (1.548 s)
+[rpytest] [exc]     - destaque_real_no_legado_com_foco_em_outra_alternativa(maior=True)
+[rpytest] [exc]     - destaque_real_no_legado_com_foco_em_outra_alternativa(maior=True) (1.361 s)
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(False, True))
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(False, True)) (0.216 s)
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(True, True))
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(True, True)) (0.130 s)
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(False, False))
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(False, False)) (0.139 s)
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(True, False))
+[rpytest] [exc]     - entrevista_distingue_adequacao_e_autonomia(caso=(True, False)) (0.158 s)
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='sem_apoio')
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='sem_apoio') (0.048 s)
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='apoio_antes')
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='apoio_antes') (0.053 s)
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='apoio_depois')
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='apoio_depois') (0.044 s)
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='erro_depois')
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='erro_depois') (0.050 s)
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='metrica_apoiada')
+[rpytest] [exc]     - conquista_foco_respeita_primeira_tentativa(caso='metrica_apoiada') (0.040 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='saude', maior=False)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='saude', maior=False) (0.977 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='saude', maior=True)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='saude', maior=True) (0.606 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='startup', maior=False)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='startup', maior=False) (0.604 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='startup', maior=True)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='startup', maior=True) (0.638 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='corporativo', maior=False)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='corporativo', maior=False) (0.615 s)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='corporativo', maior=True)
+[rpytest] [exc]     - enter_mantido_nao_aplica_exemplo_de_oficina(rota='corporativo', maior=True) (0.579 s)
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=False)
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=False) (0.734 s)
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=True)
+[rpytest] [exc]     - checklist_inicio_fim_e_resultado_fixo(maior=True) (0.760 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2454 |    36 passed |     0 xfailed |     0 failed |     0 xpassed |  2418 skipped |     0 not run
+[rpytest] Test hooks :    73 |    73 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :   148 |   148 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 52.699 s
+[rpytest] Status: PASSED

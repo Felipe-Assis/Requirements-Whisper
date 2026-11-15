@@ -1,9 +1,14 @@
 # Testes da ajuda pela interface, além das regras isoladas em tools/.
 label rw_teste_ajuda_menu:
-    menu (tipo="trabalho"):
+    $ rw_ajuda_chamadas = 0
+    menu (tipo="trabalho", questao="rw_ajuda"):
         "Uma resposta que não atende ao pedido":
+            $ rw_ajuda_chamadas += 1
+            $ decisao("rw_ajuda", False)
             $ rw_ajuda_menu = "distrator"
         "Uma resposta adequada" (ajuda=True):
+            $ rw_ajuda_chamadas += 1
+            $ decisao("rw_ajuda", True)
             $ rw_ajuda_menu = "adequada"
     "Fim do menu com ajuda."
     return
@@ -35,9 +40,12 @@ testsuite ajuda_desafios:
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 45
-            renpy._rw_ajuda_prefs = (_preferences.text_cps, persistent.texto_maior)
+            renpy._rw_ajuda_prefs = (_preferences.text_cps, persistent.texto_maior, _preferences.transitions, persistent.vida_movimento, _preferences.get_mute("sfx"))
             _preferences.text_cps = 0
             persistent.texto_maior = False
+            _preferences.transitions = 0
+            persistent.vida_movimento = False
+            _preferences.set_mute("sfx", True)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -45,18 +53,83 @@ testsuite ajuda_desafios:
         pause until screen "say"
 
     after testcase:
-        $ _preferences.text_cps, persistent.texto_maior = renpy._rw_ajuda_prefs
+        $ _preferences.text_cps, persistent.texto_maior, _preferences.transitions, persistent.vida_movimento, rw_ajuda_mute = renpy._rw_ajuda_prefs
+        $ _preferences.set_mute("sfx", rw_ajuda_mute)
         $ del renpy._rw_ajuda_prefs
 
-    testcase menu_reutiliza_ramo_adequado:
+    testcase menu_orienta_sem_confirmar:
         parameter maior = [False, True]
+        parameter resposta = ["Uma resposta adequada", "Uma resposta que não atende ao pedido"]
         $ persistent.texto_maior = maior
         run Jump("rw_teste_ajuda_menu")
         advance until screen "choice"
         screenshot rw_insp.cap("ajuda_menu", maior)
         click id "choice_resolver"
+        assert screen "choice"
+        assert eval rw_ajuda_chamadas == 0 and "rw_ajuda" not in aprendizagem
+        python hide:
+            import renpy.pygame as pygame
+            # Eventos de repetição de Enter, como ao manter a tecla pressionada.
+            for repeticao in range(3):
+                pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, scancode=pygame.K_RETURN, unicode="\r", mod=0, repeat=True, test=True))
+            pygame.event.post(pygame.event.Event(pygame.KEYUP, key=pygame.K_RETURN, scancode=pygame.K_RETURN, mod=0, repeat=False, test=True))
+        pause 0.2
+        assert eval rw_ajuda_chamadas == 0
+        run FileSave("rw_ajuda_apoio", confirm=False)
+        pause 0.2
+        run FileLoad("rw_ajuda_apoio", confirm=False)
+        pause until screen "choice"
+        assert eval "rw_ajuda" in aprendizagem_apoios
+        screenshot rw_insp.cap("ajuda_revelada_" + str(resposta == "Uma resposta adequada"), maior)
+        if eval resposta == "Uma resposta adequada":
+            click "Uma resposta adequada"
+        else:
+            click "Uma resposta que não atende ao pedido"
         advance until "Fim do menu com ajuda."
-        assert eval rw_ajuda_menu == "adequada"
+        assert eval rw_ajuda_chamadas == 1 and aprendizagem["rw_ajuda"] is False
+
+    testcase orientacao_nao_vira_tentativa_autonoma_ao_voltar:
+        run Jump("rw_teste_ajuda_menu")
+        advance until screen "choice"
+        click id "choice_resolver"
+        click "Uma resposta adequada"
+        advance until "Fim do menu com ajuda."
+        run Rollback()
+        pause 0.2
+        assert eval "rw_ajuda" in aprendizagem_apoios
+        if screen "choice":
+            click "Uma resposta adequada"
+            advance until "Fim do menu com ajuda."
+        assert eval aprendizagem.get("rw_ajuda") is False
+
+    testcase orientacao_no_contexto_das_tres_rotas:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        if eval rota == "saude":
+            run Jump("scene_6_entrevista_stakeholders")
+        elif eval rota == "startup":
+            run Jump("st_06_classificacao")
+        else:
+            run Jump("co_06_avaliacao")
+        advance until screen "choice"
+        $ rw_questao_antes = dict(aprendizagem)
+        click id "choice_resolver"
+        assert screen "choice"
+        assert eval aprendizagem == rw_questao_antes
+        screenshot rw_insp.cap("orientacao_contexto_" + rota)
+
+    testcase dois_acordos_defensaveis_continuam_disponiveis:
+        $ chosen_job = "corporativo"
+        run Jump("co_13_arquitetura.negociar")
+        advance until screen "choice"
+        assert eval len(menu_ajudas(renpy.get_screen("choice").scope["items"])) == 2
+        $ rw_negociacao_antes = dict(aprendizagem)
+        click id "choice_resolver"
+        assert eval aprendizagem == rw_negociacao_antes
+        screenshot rw_insp.cap("orientacao_dois_acordos")
+        click "Investigar o WhatsApp agora e renegociar a data de liberação."
+        advance until screen "choice"
+        assert eval co_negociacao_opcao == "investigar_agora"
 
     testcase ambiguidade_desde_inicio:
         run Jump("rw_amb_saude")
@@ -83,6 +156,11 @@ testsuite ajuda_desafios:
         click id "planejamento_item_2"
         pause until eval planejamento_sel == [2]
         click id "planejamento_resolver"
+        assert eval planejamento_sel == [2] and "rw_plano" not in planejamentos
+        click id "planejamento_item_2"
+        click id "planejamento_item_0"
+        click id "planejamento_item_1"
+        click id "planejamento_conferir"
         pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         assert eval planejamento_sel == [0, 1] and planejamento_resultado["cobertura"] == 2
         click id "planejamento_concluir"
@@ -94,9 +172,13 @@ testsuite ajuda_desafios:
         run Jump("rw_teste_ajuda_saude")
         advance until screen "sa_oficina_cadastro_tela"
         click id "sa_cadastro_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        click id "oficina_orientacao_aplicar"
         advance until screen "sa_oficina_cadastro_tela"
         assert eval sa_cadastro_provisorio_confirmado() and sa_cadastro_pronto()
         click id "sa_cadastro_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        click id "oficina_orientacao_aplicar"
         advance until screen "sa_oficina_cadastro_tela"
         assert eval set(sa_cadastro_resultados) == set(SA_CADASTRO_CASOS)
         click id "sa_cadastro_continuar"
@@ -117,10 +199,14 @@ testsuite ajuda_desafios:
         advance until screen "st_gastos_tela"
         screenshot rw_insp.cap("ajuda_granago_" + parcial, maior)
         click id "st_gastos_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        click id "oficina_orientacao_aplicar"
         pause until eval st_gastos_pronto()
         assert eval st_gastos_antes_valido(st_oficina_gastos["antes"])
         $ rw_ajuda_revisao = st_oficina_gastos["revisao"]
         click id "st_gastos_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        click id "oficina_orientacao_aplicar"
         assert eval st_oficina_gastos["revisao"] == rw_ajuda_revisao
         click id "st_gastos_guardar"
         advance until "Retorno da bancada GranaGo."
@@ -154,6 +240,8 @@ testsuite ajuda_desafios:
         click id "notebook_revisitar_bancada"
         pause until screen "sa_oficina_cadastro_tela"
         click id "sa_cadastro_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        click id "oficina_orientacao_aplicar"
         pause until eval not renpy.get_screen("sa_oficina_cadastro_tela")
         assert not screen "notebook_registros"
         assert screen "say"

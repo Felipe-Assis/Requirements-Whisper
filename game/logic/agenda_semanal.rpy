@@ -35,7 +35,7 @@ init python:
         estado = agenda_estado(semana, rota, criar=False) or {}
         legada_em_curso = (rota not in store.im_noites_inicio and
             bool(store.im_feitas.get(rota) or store.im_semana_atual))
-        return (1 <= semana <= 8 and noite in AGENDA_NOITES
+        return (agenda_noite_disponivel(semana, noite, rota)
                 and noite not in estado.get("realizadas", {})
                 and noite not in estado.get("fechadas", [])
                 and semana >= agenda_semana_visivel()
@@ -87,7 +87,7 @@ init python:
         return True
 
     def agenda_realizar(semana, noite, atividade, rota=None):
-        if noite not in AGENDA_NOITES or atividade not in AGENDA_ATIVIDADES:
+        if not agenda_noite_disponivel(semana, noite, rota) or atividade not in AGENDA_ATIVIDADES:
             return False
         estado = agenda_estado(semana, rota)
         if noite in estado["realizadas"]:
@@ -153,6 +153,24 @@ init python:
             return __("Planejamento: as noites desta semana não são inseridas em uma partida já iniciada.")
         return __("Planejamento: esta semana mantém os encontros do roteiro. A agenda não cria novas noites.")
 
+    def agenda_proxima_oportunidade(semana, rota=None):
+        for proxima in range(max(semana + 1, agenda_semana_visivel()), 9):
+            if any(agenda_editavel(proxima, noite, rota) for noite in AGENDA_NOITES):
+                return __("Próxima oportunidade: semana {n}, terça e quinta no campus.").format(n=proxima)
+        return __("Não há outra noite de campus disponível nesta partida. Os encontros do roteiro continuam.")
+
+    def agenda_efeito(atividade):
+        # Usa o mesmo custo da execução; reservar não o cobra.
+        dados = getattr(store, "IM_ACOES", {}).get(atividade, {})
+        minutos = dados.get("min", 60 if atividade == "aula" else 45)
+        energia = abs(dados.get("energia", -1))
+        efeito = __("Vivência universitária") if atividade == "aula" else __("Conversa e amizade, dentro do limite semanal")
+        return __("Ao participar: {min} min · {energia} de energia · {efeito}. Não aprova exercícios técnicos.").format(min=minutos, energia=energia, efeito=efeito)
+
+    def agenda_rotulo_atividade(opcao):
+        sufixo = " · " + __("{n} min").format(n=opcao["min_acao"])
+        return opcao["rotulo"].removesuffix(sufixo)
+
     def agenda_documentos(rota=None):
         rota = rota or current_route()
         documentos = []
@@ -160,6 +178,8 @@ init python:
             linhas = [__("Semana {n}").format(n=semana), agenda_motivo_semana(semana, rota)]
             for noite in AGENDA_NOITES:
                 linhas.append("\n" + agenda_noite_nome(noite))
+                if not agenda_noite_disponivel(semana, noite, rota):
+                    linhas.append(__("Consulta histórica · sem encontro executável correspondente. Reservas e acordos antigos foram preservados."))
                 linhas.append(__("Reserva: {atividade}").format(atividade=agenda_resumo_escolha(estado["reservas"].get(noite))))
                 acordo = estado["acordo"]
                 linhas.append(__("Acordo: {atividade}").format(atividade=(agenda_resumo_escolha(acordo.get(noite)) if acordo is not None else __("Ainda não confirmado"))))

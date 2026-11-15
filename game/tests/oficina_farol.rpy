@@ -16,6 +16,20 @@ testsuite oficina_farol:
         $ chosen_job = "corporativo"
         $ co_farol_iniciar()
 
+    testcase orientacao_preserva_ensaio_e_entrega:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_co_antes = (dict(co_farol_evidencias), dict(projeto_entregas), dict(aprendizagem))
+        run Jump("rw_teste_oficina_farol")
+        advance until screen "co_oficina_farol"
+        click id "co_farol_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        assert eval rw_co_antes == (dict(co_farol_evidencias), dict(projeto_entregas), dict(aprendizagem))
+        screenshot rw_insp.cap("orientacao_oficina_corporativo", maior)
+        click id "oficina_orientacao_voltar"
+        pause until not screen "aprendizagem_oficina_orientacao"
+        assert screen "co_oficina_farol"
+
     testcase descricao_vazia_recusa_sem_mutacao:
         $ antes = co_farol_registros
         $ depois, resultado = co_farol_executar(antes, "48213", " \n  ", "atomico")

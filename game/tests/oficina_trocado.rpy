@@ -23,6 +23,21 @@ label rw_teste_trocado_interface:
     return
 
 testsuite oficina_trocado:
+    testcase orientacao_preserva_ensaio_e_entrega:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ st_gastos_iniciar()
+        $ rw_st_antes = (st_oficina_gastos["revisao"], len(st_oficina_gastos["linhas"]), dict(projeto_entregas), dict(aprendizagem))
+        run Jump("rw_teste_oficina_trocado")
+        advance until screen "st_gastos_tela"
+        click id "st_gastos_resolver"
+        pause until screen "aprendizagem_oficina_orientacao"
+        assert eval rw_st_antes == (st_oficina_gastos["revisao"], len(st_oficina_gastos["linhas"]), dict(projeto_entregas), dict(aprendizagem))
+        screenshot rw_insp.cap("orientacao_oficina_startup", maior)
+        click id "oficina_orientacao_voltar"
+        pause until not screen "aprendizagem_oficina_orientacao"
+        assert screen "st_gastos_tela"
+
     before testcase:
         python hide:
             renpy._rw_trocado_texto = persistent.texto_maior

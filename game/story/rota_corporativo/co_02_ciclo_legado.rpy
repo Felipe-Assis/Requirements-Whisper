@@ -59,7 +59,7 @@ label co_02_ciclo_legado:
     co_mentora "[player_name], o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"
     $ advance_minutes(10)
 
-    menu (tipo="trabalho"):
+    menu (tipo="trabalho", questao="co_ok_manutencao"):
         "Antes de mexer no SGC, qual é o primeiro passo?"
 
         "Reescrever o SGC do zero numa tecnologia nova, para não herdar problemas.":
@@ -67,7 +67,7 @@ label co_02_ciclo_legado:
             co_legado "A gente herdaria o pior problema: não saber o que o velho fazia. Tem regra lá dentro que nenhum documento cita."
             co_legado "Foi isso que matou a reescrita de 2016."
 
-        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar." (ajuda=True):
+        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar." (ajuda=True, orientacao=_("Conhecer os fluxos atuais permite identificar o que deve continuar funcionando. Os testes de regressão tornam essa preservação verificável antes de alterar o legado.")):
             $ co_acerto("co_ok_manutencao")
             co_mentora "Mudar sem saber o que existe é apostar. Primeiro a gente conhece, depois a gente protege, aí sim a gente muda."
             co_mentora "E a regressão avisa se algo que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."
@@ -79,10 +79,10 @@ label co_02_ciclo_legado:
 
     if not co_ok_manutencao:
         co_mentora "Tudo bem, é para isso que a gente conversa. O que precisamos saber antes de mudar qualquer coisa?"
-        menu (tipo="trabalho"):
+        menu (tipo="trabalho", questao="co_ok_manutencao"):
             "Como você reformula?"
 
-            "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar." (ajuda=True):
+            "Primeiro descobrir o que o sistema faz hoje e como vamos perceber se algo parar de funcionar." (ajuda=True, orientacao=_("Conhecer os fluxos atuais permite identificar o que deve continuar funcionando. Os testes de regressão tornam essa preservação verificável antes de alterar o legado.")):
                 co_mentora "Isso. Conhecer o comportamento atual e ter testes que avisam se ele quebrar. Aí a mudança deixa de ser aposta."
 
     co_dev "Tá bom, tá bom. Primeiro explora o mapa, depois entra na fase nova."

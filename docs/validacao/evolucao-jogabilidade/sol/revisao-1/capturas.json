@@ -1,0 +1,212 @@
+[
+  {
+    "arquivo": "review_destaque_sgc_outro_foco.jpg",
+    "sha256": "bcfc7dc28c2391a88b8afdfab113b7506a65562d1e3cd9f443868668f5344270",
+    "original": "review_destaque_sgc_outro_foco.png",
+    "sha256_original": "7ea808c9d5319914ee4aafdc82dfa5840fe49fb4d26c47a6bae60b1b568b2a24",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_destaque_sgc_outro_foco_maior.jpg",
+    "sha256": "d7ebddd83a99fd3271cc6e6c86c0b002d41e8fe6c52ad750ad8c8d8da82e971e",
+    "original": "review_destaque_sgc_outro_foco_maior.png",
+    "sha256_original": "a61da109d4b7d64823b6448d08880927f1a60c9c356e29e4179b114436d35ee6",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_destaque_outro_foco_True_True_maior.jpg",
+    "sha256": "fb0ee1abb18512af5ca80bb21bcec95bc4d905dffd09c101fdb3ece6235e7527",
+    "original": "review_destaque_outro_foco_True_True_maior.png",
+    "sha256_original": "09809ce38f4fd425966470b02ea86366910184724bd51e8c7a618dbea56468ca",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_destaque_foco_True_False.jpg",
+    "sha256": "d9d4901bc4cff943d396be33329714b499bf04fd340fb1d9f392c849695e921d",
+    "original": "review_destaque_foco_True_False.png",
+    "sha256_original": "027f8e26fc7353ecc256c2ded8bb476a8cc61ec0156b2b7541edc142972ceb46",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_destaque_outro_foco_False_True_maior.jpg",
+    "sha256": "67269d1cd5225ee497c97be1d658776d9e2140c4e9979cac8639b07d2458d939",
+    "original": "review_destaque_outro_foco_False_True_maior.png",
+    "sha256_original": "5424f7e68a683010a59953c9a839899a56f35a8e649518dd39550f1ef8088fe8",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_evidencia_inicio_maior.jpg",
+    "sha256": "fc9ae952b8b85bb9b19e11c2bd309b455c5bf3d4e6d2d128d8ebe0aa5324e454",
+    "original": "review_evidencia_inicio_maior.png",
+    "sha256_original": "05301c98316e38046f61b93b118d0e5e94e326de71f03fd8a0fa79720f9760bd",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_evidencia_fim_maior.jpg",
+    "sha256": "a94ec7a2cf3030dc007701e012194cb36fbbe3d8a01df2da3c5ef9f6154676f8",
+    "original": "review_evidencia_fim_maior.png",
+    "sha256_original": "0276e131f5a5175792e412bc536b625dddd9660e24e9d900e66d6eabba3ab52d",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_evidencia_resultado_maior.jpg",
+    "sha256": "9af6f59290b8904545b8da8c4d793e896df58ea3c290bb8eb51e66c589ae41ee",
+    "original": "review_evidencia_resultado_maior.png",
+    "sha256_original": "e619db528503fc80bf16a3866e138bf1f57b6f33c05f1a5fceecc18842a2d878",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_oficina_teclado_saude_maior.jpg",
+    "sha256": "f90066e53cec962e025f41ef843bcc7c88218878c293459fb36292db6b065e22",
+    "original": "review_oficina_teclado_saude_maior.png",
+    "sha256_original": "beb76895a5fe13387e5251f7ddda99376ac4794735af8d400b11abb7d3c5968f",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_oficina_teclado_startup_maior.jpg",
+    "sha256": "e52cb32759dd7d80812217156e2279fb8e5f149d95199e03e3fa3309c71a1237",
+    "original": "review_oficina_teclado_startup_maior.png",
+    "sha256_original": "39841370ba4227a312d1d4a43203acc98d336a1ea68eac450f8a45ce0df82111",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "review_oficina_teclado_corporativo_maior.jpg",
+    "sha256": "becca2cc2282129134e3446a315295bd7d549a4cf57791f53b8b5d43c1266f6e",
+    "original": "review_oficina_teclado_corporativo_maior.png",
+    "sha256_original": "c9ecee76f30ab17af5805adc95f7dff527cecf3674d11a752c83b5027644d245",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_saude.jpg",
+    "sha256": "c8065592a6b97341605d1c0cd76ce77718e1f85c3090e6778e554785daeedf92",
+    "original": "orientacao_contexto_saude.png",
+    "sha256_original": "eba951107bd33eb128799be869449ab88085517ea842afdb21ffb0ef4cc4dceb",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_startup.jpg",
+    "sha256": "dbd0be7339b5acdbcef63488a1b038ba5d2a25162c7666ba401ea8a3cc605e26",
+    "original": "orientacao_contexto_startup.png",
+    "sha256_original": "f8f3e744e9cd31583d88ae33c45732b1e0a3cacd106822cbc45ad6066c9e2a67",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_contexto_corporativo.jpg",
+    "sha256": "9e861738f356d221a87e1e0a1e1b31afc7e8dd6a71f3dad78ef0e074d21e30aa",
+    "original": "orientacao_contexto_corporativo.png",
+    "sha256_original": "02d579b98ae080902509dba269609615518c186460a234588065865b1de358dc",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  },
+  {
+    "arquivo": "orientacao_dois_acordos.jpg",
+    "sha256": "208a77faeefe92b1ef37a71d4a215f45b98c84b0e594de58997830cae9cd08ca",
+    "original": "orientacao_dois_acordos.png",
+    "sha256_original": "abbdcfea7d05caa9df1d81f9d5268cbb8c2f991c66c37847a898914702d73ed2",
+    "dimensao_original": [
+      2880,
+      1620
+    ],
+    "dimensao_evidencia": [
+      1280,
+      720
+    ]
+  }
+]
