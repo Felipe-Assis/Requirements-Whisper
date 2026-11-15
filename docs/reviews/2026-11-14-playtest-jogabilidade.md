@@ -48,9 +48,9 @@ IDs R01–R20 seguem os vinte tópicos numerados do relato, não a numeração d
 | R20 | Imagem 21, sem descrição textual adicional: painel de atividades atrás de caixa vazia de diálogo. | `im_noite_escolha` não declara ocultação da janela; usa painel de 850 px e viewport. **Hipótese visual:** janela `say` permanece acima da tela chamada. | Reproduzir a composição e garantir janela oculta/restaurada na entrada/saída. Rodapé e ações precisam ficar acessíveis. Remover “15 min · 15 min” no rótulo quando custo e detalhe duplicam duração. P0. |
 | R21 | Pedido geral: poucas pistas de acerto e sons de HUD fracos/sem personalidade; referência de sensação a Zelda. | `decisao` guarda primeira tentativa; `rw_audio_ui` já fornece eventos e priorização. Existir evento/arquivo não comprova que uma escolha dê retorno claro. Não houve audição nesta revisão. | Resposta adequada, revisão, apoio, registro e conclusão devem ter sinais diferentes; retorno no contexto e som curto original. Escolhas pessoais não recebem certo/errado. P1. |
 | R22 | **Complemento do autor:** até S4 da Saúde, poucas interjeições, “humns”, risos e longos intervalos sem feedback sonoro. | `rw_audio_character` usa prefixos de texto, cues com correspondência exata e espaçamento mínimo de três linhas por pessoa. Os logs distinguem reprodução/supressão; edição de texto pode deixar um cue sem correspondência. Não foi medida a densidade real. | Revisar cobertura e disparo, escutar S1–S4 e depois todas as rotas; adicionar gestos de voz contextualizados e variantes por personagem. Não resolver só aumentando volume ou tocando voz a cada fala. P1. |
-| R23 | **Complemento do autor:** em algumas reações, exibir emotes acima da cabeça, como exclamação, dúvida e pensamento; desenvolver iconografia própria e revisar as interações para introduzi-la. Sem nova imagem de referência. | `reacoes_visuais.rpy` já contém reações de cena e `vn_sinal_releitura`, três pontos desenhados em posição fixa junto de um documento. Isso não constitui um sistema de emotes ancorados à cabeça. Há testes em `game/tests/reacoes_visuais.rpy` que verificam exibição/remoção sem mudar o estado. | Ampliar essa base com família visual própria, âncoras por personagem/pose e inserção editorial nas três rotas e encontros comuns; sincronizar com expressão e vocalização quando fizer sentido. P1 para expressividade, sem sinal obrigatório a cada fala. |
+| R23 | **Complemento do autor:** em algumas reações, exibir emotes acima da cabeça, como exclamação, dúvida e pensamento; desenvolver iconografia própria e revisar as interações para introduzi-la. Duas referências visuais adicionais anexadas abaixo. | `reacoes_visuais.rpy` já contém reações de cena e `vn_sinal_releitura`, três pontos desenhados em posição fixa junto de um documento. Isso não constitui um sistema de emotes ancorados à cabeça. Há testes em `game/tests/reacoes_visuais.rpy` que verificam exibição/remoção sem mudar o estado. | Ampliar essa base com família visual própria, âncoras por personagem/pose e inserção editorial nas três rotas e encontros comuns; sincronizar com expressão e vocalização quando fizer sentido. P1 para expressividade, sem sinal obrigatório a cada fala. |
 
-**Esclarecimento do autor sobre R23:** `?`, `!` e `...` são apenas exemplos. A iconografia deve explorar outras reações, símbolos e gestos gráficos conforme as interações do jogo, sem ficar limitada a esses três sinais ou à pontuação.
+**Esclarecimento do autor sobre R23:** `?`, `!` e `...` são apenas exemplos. A iconografia deve explorar outras reações, símbolos e gestos gráficos conforme as interações do jogo, sem ficar limitada a esses três sinais ou à pontuação. No complemento seguinte, o autor também admite emojis redesenhados e simplificados na direção de arte do jogo e balões de pensamento com conteúdo. As duas cartelas anexadas abaixo são referências de possibilidades, sem obrigação de usar tudo.
 
 ## Respostas às dúvidas do relato
 
@@ -143,9 +143,20 @@ Arquivos copiados sem edição de `X:\dev-tmp\_sys` para [anexos persistentes](2
 
 [Direção de evolução](../design/2026-11-14-evolucao-jogabilidade.md) · [Plano de execução](../superpowers/plans/2026-11-14-evolucao-jogabilidade.md).
 
+## Referências adicionais de emotes
+
+Estas duas imagens complementam R23 e não são capturas do jogo nem novos defeitos. Originais preservados sem edição; a seção `referencias_emotes` do [manifesto](2026-11-14-playtest-jogabilidade/manifesto.json) registra arquivos, origem, tamanhos e hashes. Os 21 anexos do playtest mantêm a numeração original.
+
+![Referência do autor: gatos ilustrados com afeto, tristeza, raiva, riso, cumprimento e encantamento](2026-11-14-playtest-jogabilidade/referencia-emotes-01.png)
+
+![Referência do autor: variedade de rostos e emoções em uma cartela de emojis](2026-11-14-playtest-jogabilidade/referencia-emotes-02.png)
+
+A proposta usa dessas referências a clareza e a variedade das reações. Formas, cores e simplificação serão próprias do jogo. Emojis estilizados, sinais abstratos e balões de pensamento são alternativas a selecionar conforme cada interação; a inclusão das cartelas não significa copiar seus desenhos ou aplicar todos os exemplos.
+
 ## Verificação desta entrega documental
 
 - 21 PNGs originais, total de 81.288.753 bytes; hashes SHA-256 e tamanhos conferidos contra os anexos de origem. O manifesto fica junto das imagens.
+- Duas referências adicionais de emotes preservadas e verificadas separadamente no mesmo manifesto, sem alterar os 21 números das capturas originais.
 - Links locais dos três documentos conferidos e `git diff --check` sem erros. R01–R23 cobertos no registro e nas entregas do plano, incluindo o complemento de emotes.
 - Runtime, assets do jogo e seus testes não foram alterados; lint, campanha e audição não foram executados nesta entrega documental. As verificações de jogo descritas no plano são trabalho futuro.
 - Nenhum worktree, branch de trabalho, ambiente de teste ou temporário descartável criado. Os anexos são documentação permanente solicitada pelo autor; os originais do relato no TEMP compartilhado foram preservados. Alterações preexistentes de outras atividades foram preservadas.

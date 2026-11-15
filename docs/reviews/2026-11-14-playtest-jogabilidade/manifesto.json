@@ -151,5 +151,23 @@
                        "bytes":  2795314,
                        "sha256":  "68d0bc0c3308ed711bf7ddc18575c2529fa2f658caaf6ee703d54c39c7cb66a3"
                    }
-               ]
+               ],
+    "referencias_emotes":  [
+                               {
+                                   "referencia":  1,
+                                   "arquivo":  "referencia-emotes-01.png",
+                                   "original":  "orca-paste-1794701389878-a7188437-7260-40ce-9f63-902165746099.png",
+                                   "bytes":  725140,
+                                   "sha256":  "46a0c9024c00a93ccf2874cc9a361454c482c373ca2c61299d3e4f624f19fa63",
+                                   "finalidade":  "Referencia visual enviada pelo autor para R23; nao e asset do jogo"
+                               },
+                               {
+                                   "referencia":  2,
+                                   "arquivo":  "referencia-emotes-02.png",
+                                   "original":  "orca-paste-1794701400125-b177bae6-a4ba-47d1-8cd7-af07a16f13ad.png",
+                                   "bytes":  348448,
+                                   "sha256":  "e50502bbdc7a690c74cb03ba8534deeb70c26da2b5e9a2ddf723a0c4e931742d",
+                                   "finalidade":  "Referencia visual enviada pelo autor para R23; nao e asset do jogo"
+                               }
+                           ]
 }
