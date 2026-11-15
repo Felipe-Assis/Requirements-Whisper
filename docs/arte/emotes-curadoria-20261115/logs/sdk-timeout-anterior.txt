@@ -1,0 +1,49 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.emotes_personagens
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+Full traceback:
+  File "renpy/test/testexecution.py", line 549, in update
+    node_executor.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testexecution.py", line 471, in execute
+    self.node_state = self.node.execute(self.node_state, elapsed)
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/test/testast.py", line 1312, in execute
+    raise RenpyTestTimeoutError(msg)
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 8 seconds.
+
+While running game code:
+renpy.test.types.RenpyTestTimeoutError: Until Statement timed out after 8 seconds.
+File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\script.rpy", line 7, in script call
+  call scene_1_quarto from _scene_1_quarto
+File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\story\act1_descoberta\scene_1_quarto.rpy", line 13, in script
+  "BIP BIP BIP... O som do alarme ecoa pelo quarto iluminado pela manhã."
+
+During testcase execution:
+  File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\tests\global.rpy", line 4, in None
+    testsuite global:
+  File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\tests\reacoes_visuais.rpy", line 220, in testsuite global
+    testsuite emotes_personagens:
+  File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\tests\reacoes_visuais.rpy", line 414, in testsuite emotes_personagens
+    testcase n2_load_atravessando_troca_de_pessoa:
+  File "X:\dev-tmp\requirements-whisper\emotes-curadoria-worker-20261115\snapshot\game\tests\reacoes_visuais.rpy", line 424, in testcase n2_load_atravessando_troca_de_pessoa
+    pause until "Helena chega." timeout 8
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   164 |     0 passed |     0 xfailed |     2 failed |     0 xpassed |   162 skipped |     0 not run
+[rpytest] Test cases :  3175 |    26 passed |     0 xfailed |     1 failed |     0 xpassed |  3148 skipped |     0 not run
+[rpytest] Test hooks :    55 |    55 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :   116 |   116 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 59.700 s
+[rpytest] Status: FAILED 
+
