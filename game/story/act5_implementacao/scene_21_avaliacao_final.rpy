@@ -17,7 +17,7 @@ label scene_21_avaliacao_final:
     if energia_cansaco():
         developer_management "E, [player_name]: ontem foi puxado. Hoje você só precisa contar o que fizemos, do jeito que viveu."
 
-    "Você confere os slides, o protótipo rodando e revisa as anotações no notebook."
+    "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}" id scene_21_avaliacao_final_038e0077
 
     if sa_cadastro_aberta:
         show developer_requirements thinking at right_zoom2
@@ -70,13 +70,13 @@ label scene_21_avaliacao_final:
 
     # Apresentação: decisões técnicas e flags
     if "docker" in inventario or "badge_devops" in inventario:
-        "Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes."
+        "{i}Você destaca a adoção de novas tecnologias que facilitam o uso e a manutenção do sistema, mesmo que explique de maneira simples para os presentes.{/i}" id scene_21_avaliacao_final_9ba9ca26
         $ resultado_tech = "DevOps"
     elif "badge_team_work" in inventario:
-        "Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia."
+        "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}" id scene_21_avaliacao_final_41772c7a
         $ resultado_tech = "Teamwork"
     else:
-        "Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema."
+        "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}" id scene_21_avaliacao_final_f4669367
         $ resultado_tech = "Padrao"
 
     if _sa_avaliacao["status"] == "consistente":

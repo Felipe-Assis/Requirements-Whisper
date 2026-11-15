@@ -24,60 +24,6 @@ translate english scene_19_testes_seguranca_9d3b689f:
     # "{i}No notebook, você abre o checklist de testes:{/i}"
     "{i}No notebook, você abre o checklist de testes:{/i}"
 
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:23
-translate english scene_19_testes_seguranca_5637dbee:
-
-    # "\"Checklist:"
-    "\"Checklist:"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:24
-translate english scene_19_testes_seguranca_c6815bd5:
-
-    # "• Testes de unidade (funções críticas, validação de campos)"
-    "• Testes de unidade (funções críticas, validação de campos)"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:25
-translate english scene_19_testes_seguranca_8982b9cf:
-
-    # "• Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"
-    "• Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:26
-translate english scene_19_testes_seguranca_51480005:
-
-    # "• Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"
-    "• Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:27
-translate english scene_19_testes_seguranca_ae417230:
-
-    # "• Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"
-    "• Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:28
-translate english scene_19_testes_seguranca_3f323df8:
-
-    # "• Cobertura de código (buscando alcançar acima de 80%%)"
-    "• Cobertura de código (buscando alcançar acima de 80%%)"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:29
-translate english scene_19_testes_seguranca_404f97a2:
-
-    # "• Testes de autenticação, redefinição de senha, e multi-fator"
-    "• Testes de autenticação, redefinição de senha, e multi-fator"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:30
-translate english scene_19_testes_seguranca_1809d6a8:
-
-    # "• Verificação de logs, backups e anonimização de dados"
-    "• Verificação de logs, backups e anonimização de dados"
-
-# game/story/act5_implementacao/scene_19_testes_seguranca.rpy:31
-translate english scene_19_testes_seguranca_c215d6a6:
-
-    # "• Plano de resposta a incidentes"
-    "• Plano de resposta a incidentes"
-
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:46
 translate english scene_19_testes_seguranca_c43d49ff:
 

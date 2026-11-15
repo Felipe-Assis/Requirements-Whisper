@@ -48,6 +48,28 @@ init python:
             "origem": _("Revisão de requisitos"), "estado": _("Texto em análise"), "corpo": corpo,
             "linhas": [], "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
 
+    def sa_material_estudos(doc_id):
+        materiais = {
+            "sa_doc_topicos_tecnicos": (_("ByeByeFumo · Tópicos de estudo"), [
+                _("Testes automatizados"), _("Métricas de qualidade de software"),
+                _("Algoritmos de Machine Learning"), _("Práticas de documentação"),
+                _("Revisão de código colaborativa")]),
+            "sa_doc_checklist_testes": (_("ByeByeFumo · Checklist de testes"), [
+                _("Testes de unidade (funções críticas, validação de campos)"),
+                _("Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"),
+                _("Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"),
+                _("Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"),
+                _("Cobertura de código (buscando alcançar acima de 80%)"),
+                _("Testes de autenticação, redefinição de senha, e multi-fator"),
+                _("Verificação de logs, backups e anonimização de dados"),
+                _("Plano de resposta a incidentes")]),
+        }
+        titulo, itens = materiais[doc_id]
+        return {"id": doc_id, "rota": "saude", "titulo": titulo,
+            "origem": _("Anotações do projeto"), "estado": _("Material de consulta"),
+            "corpo": "", "linhas": [(str(i + 1), item) for i, item in enumerate(itens)],
+            "limite": _("A consulta não registra uma resposta nem comprova aprendizagem.")}
+
     def anotacoes_documento(doc_id):
         dados = {
             "sa_doc_anotacoes_sem1": ("saude", _("ByeByeFumo · Anotações da primeira semana"), _("• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas")),
@@ -100,6 +122,10 @@ init python:
         for doc_id, marco in anotacoes.get(rota, []):
             if doc_id in store.anotacoes_disponiveis or marco in store.registros:
                 documentos.append(anotacoes_documento(doc_id))
+        if rota == "saude":
+            for doc_id in ("sa_doc_topicos_tecnicos", "sa_doc_checklist_testes"):
+                if doc_id in store.anotacoes_disponiveis or "saude_reg_testes" in store.registros:
+                    documentos.append(sa_material_estudos(doc_id))
         if rota == "saude" and (store.sa_checklist_disponivel or "saude_reg_inspecao" in store.registros):
             documentos.append(sa_checklist_documento())
         if rota == "saude":

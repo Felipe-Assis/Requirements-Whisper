@@ -42,17 +42,9 @@ label scene_19_testes_seguranca:
     "{i}No notebook, você abre o checklist de testes:{/i}"
     window hide
     pause 1.2
+    $ anotacoes_disponiveis.add("sa_doc_checklist_testes")
+    call screen av_documento_tela(sa_material_estudos("sa_doc_checklist_testes"))
     window show
-
-    "\"Checklist:"
-    "• Testes de unidade (funções críticas, validação de campos)"
-    "• Testes de integração (cadastro, autenticação, notificações, exportação de relatórios)"
-    "• Validação de permissões de acesso (papéis de usuário, RBAC, fluxos administrativos)"
-    "• Testes de injeção (SQL Injection, XSS, campos editáveis e uploads)"
-    "• Cobertura de código (buscando alcançar acima de 80\%)"
-    "• Testes de autenticação, redefinição de senha, e multi-fator"
-    "• Verificação de logs, backups e anonimização de dados"
-    "• Plano de resposta a incidentes"
 
     $ testes_realizados = []
     $ checklist_opcoes = ["unidade", "integracao", "permissoes", "injeção", "cobertura", "autenticacao", "logs", "backup"]
