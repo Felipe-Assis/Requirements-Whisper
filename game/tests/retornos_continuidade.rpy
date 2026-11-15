@@ -52,7 +52,7 @@ label rw_export_corporativo2:
 
 testsuite retornos_continuidade:
     before testcase:
-        $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps)
+        $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
         $ renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -64,7 +64,7 @@ testsuite retornos_continuidade:
 
     after testcase:
         run Function(rw_ft_restaurar_fontes)
-        $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps = renpy._rw_ret_prefs
+        $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento = renpy._rw_ret_prefs
 
     testcase pular_ainda_apresenta_uma_volta:
         parameter rota = ["saude", "startup", "corporativo"]
@@ -85,6 +85,31 @@ testsuite retornos_continuidade:
         assert eval IM_DIAG.telas[rw_retorno_telas:] == ["cartao"]
         assert eval im_retorno_apresentado(semana)
         assert eval im_registro_semana(semana)["pulada"]
+
+    testcase startup_mensagem_sinal_antes_da_fala:
+        $ chosen_job = "startup"
+        $ st_viu_duplicado = True
+        run Call("st_03_casa_sem1.chegou")
+        advance until screen "av_documento_tela"
+        keysym "K_ESCAPE"
+        advance until "Embaixo, você cola a anotação"
+        keysym "K_RETURN"
+        pause until screen "mensagem_recebida_aviso"
+        assert eval mensagem_remota_corrente == "st_mentora"
+        advance until "Primeira semana fechada"
+        assert eval mensagem_remota_corrente == "st_mentora"
+
+    testcase indicador_mudanca_de_dia:
+        parameter movimentos = [False, True]
+        $ persistent.vida_movimento = movimentos
+        $ _preferences.transitions = 2 if movimentos else 0
+        run Call("im_indicador_dia", "sabado", 1)
+        pause until screen "im_indicador_dia"
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == "sabado"
+        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == 1
+        assert eval renpy.get_widget("im_indicador_dia", "im_dia_titulo") is not None
+        keysym "K_RETURN"
+        pause until not screen "im_indicador_dia"
 
     testcase startup_incidente_e_outro_dia:
         $ chosen_job = "startup"

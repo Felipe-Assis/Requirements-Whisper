@@ -436,14 +436,19 @@ testsuite intermissoes:
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar
 
     testcase ponto_de_parada:
+        parameter caso = [(2, "segunda"), (5, "terca"), (6, "quarta")]
         $ chosen_job = "startup"
-        run Call("im_ponto_parada", 2)
+        run Call("im_ponto_parada", caso[0])
         pause until screen "choice"
         click "Continuar com a agenda atual."
         pause until screen "im_parada"
-        assert eval save_name == "Semana 3 · GranaGo"
+        assert eval save_name == "Semana %s · GranaGo" % (caso[0] + 1)
         click id "im_parada_continuar"
-        pause until eval not renpy.get_screen("im_parada")
+        pause until screen "im_indicador_dia"
+        assert eval renpy.get_screen("im_indicador_dia").scope["dia"] == caso[1]
+        assert eval renpy.get_screen("im_indicador_dia").scope["semana"] == caso[0] + 1
+        keysym "K_RETURN"
+        pause until eval not renpy.get_screen("im_indicador_dia")
 
     # As 8 intermissões de cada rota, chamadas direto, com o autopiloto na
     # prioridade (mentoria > observar > ajudar > ...).

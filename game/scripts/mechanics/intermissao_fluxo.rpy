@@ -194,7 +194,51 @@ label im_ponto_parada(semana):
     $ im_parada_novos = im_parada_preparar(semana)
     $ renpy.force_autosave()
     call screen im_parada(semana, im_parada_novos)
+    if current_route() == "startup":
+        call im_indicador_dia({5: "terca", 6: "quarta"}.get(semana, "segunda"), semana + 1) from _im_dia_proxima_semana
     return
+
+
+label im_indicador_dia(dia, semana):
+    # O avanço rápido não deve ficar preso em cartões temporizados.
+    if not renpy.is_skipping():
+        call screen im_indicador_dia(dia, semana)
+    return
+
+transform im_dia_entrada:
+    alpha 0.0
+    linear 0.8 alpha 1.0
+
+screen im_indicador_dia(dia, semana):
+    modal True
+    zorder 200
+    add "bg quarto_manha"
+    if im_animacoes_ligadas():
+        add Solid("#15212b55") at im_dia_entrada
+    else:
+        add Solid("#15212b55")
+    $ nome_dia = {"sabado": _("Sábado"), "segunda": _("Segunda-feira"), "terca": _("Terça-feira"), "quarta": _("Quarta-feira")}[dia]
+    frame:
+        style "nb_painel"
+        xalign 0.5
+        yalign 0.38
+        xmaximum 1100
+        padding (52, 32)
+        vbox:
+            spacing 8
+            xalign 0.5
+            text (nome_dia + " - " + _("Semana {n}").format(n=semana)):
+                id "im_dia_titulo"
+                style "nb_titulo"
+                text_align 0.5
+            text _("Um novo dia começa na república.") style "nb_texto" text_align 0.5 xalign 0.5
+    timer (2.8 if im_animacoes_ligadas() else 1.4) action Return()
+    key "dismiss" action Return()
+    button:
+        xfill True
+        yfill True
+        background None
+        action Return()
 
 
 label pista_lembrar(pid):

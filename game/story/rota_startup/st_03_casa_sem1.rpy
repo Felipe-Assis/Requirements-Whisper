@@ -54,7 +54,7 @@ label .chegou:
     with dissolve
     $ advance_minutes(15)
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_mentora") from _st_s1_mensagem_mentora
     show st_mentora portrait at retrato_remoto
     with dissolve
     st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
@@ -118,7 +118,8 @@ label st_03_casa_sem1.sabado:
         $ cam_reset(0)
         $ set_time(9, 0)
         scene bg quarto_manha
-        with fade
+        with (Dissolve(0.8) if im_animacoes_ligadas() else None)
+        call im_indicador_dia("sabado", 1) from _st_s1_dia_sabado
         "{i}Sábado · Semana 1. Você acorda na república e sai para resolver assuntos pessoais em Botafogo.{/i}"
         $ set_time(19, 0)
         scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
