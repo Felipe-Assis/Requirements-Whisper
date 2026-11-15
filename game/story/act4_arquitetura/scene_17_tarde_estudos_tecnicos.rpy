@@ -17,11 +17,9 @@ label scene_17_tarde_estudos_tecnicos:
 
     window hide
     pause 0.7
+    $ anotacoes_disponiveis.add("sa_doc_topicos_tecnicos")
+    call screen av_documento_tela(sa_material_estudos("sa_doc_topicos_tecnicos"))
     window show
-
-    "• Testes automatizados\n• Métricas de qualidade de software\n"
-    "• Algoritmos de Machine Learning\n• Práticas de documentação\n"
-    "• Revisão de código colaborativa"
 
     # Minijogo didático: quiz de revisão rápida
     "{i}Você resolve testar seus conhecimentos com um quiz rápido no notebook:{/i}"
@@ -75,14 +73,14 @@ label scene_17_tarde_estudos_tecnicos:
                     "Portabilidade está relacionada à capacidade de rodar em outros ambientes."
 
             "Você acerta [acertos_extra] de 2 perguntas no quiz extra."
-            "O tempo voa enquanto você revisa conceitos e testa seus conhecimentos."
+            "{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}" id scene_17_tarde_estudos_tecnicos_cb308762
 
             # Padding de estudo — transição para noite
             scene bg escritorio_interior_noite
             with fade
             $ advance_minutes(32)
         "Prefiro avançar para as próximas tarefas.":
-            "Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco."
+            "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95
 
     # Estatísticas/resumo de desempenho do estudo
     $ total_acertos = acertos_quiz
@@ -121,7 +119,7 @@ label scene_17_tarde_estudos_tecnicos:
             $ inventario.append("notebook_ml_exemplo")
             hide developer_ai
         "Vou pesquisar por conta própria por enquanto.":
-            "Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe."
+            "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303
 
     show developer_test enthusiastic at left_zoom
     developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
