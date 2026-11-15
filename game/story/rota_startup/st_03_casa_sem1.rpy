@@ -122,8 +122,7 @@ label st_03_casa_sem1.sabado:
         $ st_sabado_desl["marcador"] = False
         call im_trajeto_telas(st_sabado_desl) from _st_sabado_trajeto
         $ advance_minutes(st_sabado_minutos)
-        if st_sabado_desl["imagem"]:
-            scene expression cenario_cobrir(st_sabado_desl["imagem"]) as bg
+        scene expression im_transicao_fundo(st_sabado_desl) as bg
         call st_incidente_onibus from _st_sabado_incidente
         call cenario_chegada("republica", forcar=True) from _st_sabado_chegada
     jump st_03_casa_sem1.chegou

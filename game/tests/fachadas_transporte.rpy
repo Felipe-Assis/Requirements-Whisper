@@ -1,5 +1,31 @@
 # Entradas reais do transporte, com estado de visita controlado; não altera agenda.
 init python:
+    def rw_ft_bus_indisponivel(caminho, *args, **kwargs):
+        if caminho and (caminho.startswith("images/bg/transicao_onibus") or "jogabilidade/transicoes/onibus_" in caminho):
+            return False
+        return renpy._rw_ft_loadable_original(caminho, *args, **kwargs)
+
+    def rw_ft_cenario_sem_onibus(meio, inicio, fim, origem=None, destino=None):
+        if meio == "onibus":
+            return renpy._rw_ft_bus_caminho
+        return renpy._rw_ft_cenario_original(meio, inicio, fim, origem, destino)
+
+    def rw_ft_restaurar_fontes():
+        if hasattr(renpy, "_rw_ft_loadable_original"):
+            renpy.loadable = renpy._rw_ft_loadable_original
+            del renpy._rw_ft_loadable_original
+        if hasattr(renpy, "_rw_ft_cenario_original"):
+            store.cenario_transicao = renpy._rw_ft_cenario_original
+            del renpy._rw_ft_cenario_original
+        if hasattr(renpy, "_rw_ft_bus_caminho"):
+            del renpy._rw_ft_bus_caminho
+
+    def rw_ft_evento_enter(down, repeat=False):
+        pg = renpy.pygame
+        tipo = pg.KEYDOWN if down else pg.KEYUP
+        pg.event.post(pg.event.Event(tipo, unicode="\r", key=pg.K_RETURN,
+                                    scancode=pg.K_RETURN, mod=0, repeat=repeat, test=True))
+
     def rw_ft_textos_tela(nome):
         raiz = renpy.get_screen(nome)
         fila, vistos, textos = ([raiz] if raiz else []), set(), []
@@ -32,6 +58,12 @@ label rw_fachadas_transicao_direta:
     "Trajeto encerrado."
     return
 
+label rw_fachadas_enter_segurado:
+    "Segure Enter antes do trajeto."
+    call screen im_transicao(rw_ft_info, cartao=rw_ft_cartao)
+    "Trajeto após tecla segurada."
+    return
+
 label rw_fachadas_viagem_inicial(caso):
     call im_viagem_inicial(*caso)
     "Chegada inicial concluída."
@@ -56,7 +88,7 @@ label rw_variantes_save:
 testsuite fachadas_transporte:
     enabled False
     before testcase:
-        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, MAPA_TEMPO_CARTAO)
+        $ renpy._rw_ft_prefs = (_preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO)
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -72,7 +104,8 @@ testsuite fachadas_transporte:
         $ im_local = "campus_sala"
         $ im_minutos = 240
     after testcase:
-        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, MAPA_TEMPO_CARTAO = renpy._rw_ft_prefs
+        run Function(rw_ft_restaurar_fontes)
+        $ _preferences.transitions, _preferences.text_cps, _preferences.skip_unseen, _preferences.afm_enable, MAPA_TEMPO_CARTAO = renpy._rw_ft_prefs
 
     testcase chegada_inicial_tem_percurso:
         parameter caso = [("predio_projeto", 13, 30), ("casarao", 9, 0), ("torre_vertice", 8, 50)]
@@ -222,6 +255,41 @@ testsuite fachadas_transporte:
             keysym "K_RETURN"
         else:
             click pos (960, 540)
+        pause until "Trajeto encerrado."
+
+    testcase enter_mantido_nao_pula:
+        parameter cartao = [False, True]
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["duracao"] = 30.0
+        $ MAPA_TEMPO_CARTAO = 30.0
+        $ rw_ft_cartao = cartao
+        run Jump("rw_fachadas_enter_segurado")
+        pause until "Segure Enter antes do trajeto."
+        run Function(rw_ft_evento_enter, True)
+        pause until screen "im_transicao"
+        pause 0.5
+        run Function(rw_ft_evento_enter, True, True)
+        pause 0.1
+        run Function(rw_ft_evento_enter, True, True)
+        pause 0.1
+        assert screen "im_transicao"
+        run Function(rw_ft_evento_enter, False)
+        pause 0.1
+        assert screen "im_transicao"
+        click pos (960, 540)
+        pause until "Trajeto após tecla segurada."
+
+    testcase auto_respeita_duracao:
+        parameter cartao = [False, True]
+        $ rw_ft_info = im_deslocamento_info({"poi": "bandejao"})
+        $ rw_ft_info["duracao"] = 2.5
+        $ MAPA_TEMPO_CARTAO = 2.5
+        $ rw_ft_cartao = cartao
+        $ _preferences.afm_enable = True
+        run Jump("rw_fachadas_transicao_direta")
+        pause until screen "im_transicao"
+        pause 0.7
+        assert screen "im_transicao"
         pause until "Trajeto encerrado."
 
     testcase trajeto_entrada_save_retorno:

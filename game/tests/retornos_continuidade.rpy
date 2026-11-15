@@ -63,6 +63,7 @@ testsuite retornos_continuidade:
         $ _preferences.text_cps = 0
 
     after testcase:
+        run Function(rw_ft_restaurar_fontes)
         $ persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps = renpy._rw_ret_prefs
 
     testcase pular_ainda_apresenta_uma_volta:
@@ -112,6 +113,43 @@ testsuite retornos_continuidade:
         assert eval st_viu_duplicado and st_incidente_sabado and (game_hour, game_minute) == (19, 40)
         keysym "K_RETURN"
         advance until "Em casa, você larga a mochila"
+        assert eval st_viu_duplicado and (game_hour, game_minute) == (19, 40)
+        assert eval (im_feitas["startup"][1]["minutos_usados"], energia_diaria) == rw_sabado_antes
+
+    testcase sabado_sem_artes_de_onibus:
+        parameter transicoes = [0, 2]
+        parameter caminho = [None, "images/bg/transicao_onibus_inexistente.png"]
+        $ chosen_job = "startup"
+        $ im_iniciar(1)
+        $ im_encerrar(1)
+        $ set_time(17, 0)
+        $ _preferences.transitions = transicoes
+        $ rw_sabado_antes = (im_feitas["startup"][1]["minutos_usados"], energia_diaria)
+        $ renpy._rw_ft_cenario_original = cenario_transicao
+        $ renpy._rw_ft_loadable_original = renpy.loadable
+        $ renpy._rw_ft_bus_caminho = caminho
+        $ store.cenario_transicao = rw_ft_cenario_sem_onibus
+        $ renpy.loadable = rw_ft_bus_indisponivel
+        run Call("st_03_casa_sem1")
+        advance until "Sábado · Semana 1"
+        advance until screen "im_transicao"
+        assert eval renpy.get_screen("im_transicao").scope["desl"]["imagem"] == caminho
+        assert eval renpy.get_screen("im_transicao").scope["cartao"] == (transicoes == 0)
+        assert not screen "cenario_endereco"
+        advance until "No ônibus, você abre o GranaGo"
+        assert eval renpy.showing("bg")
+        assert not screen "cenario_endereco"
+        assert eval not st_viu_duplicado and (game_hour, game_minute) == (19, 40)
+        advance until "É a avaliação que a Lorena leu"
+        keysym "K_RETURN"
+        pause until screen "cenario_endereco"
+        assert eval renpy.get_screen("cenario_endereco").scope["lugar"] == "republica"
+        assert eval st_viu_duplicado and st_incidente_sabado and (game_hour, game_minute) == (19, 40)
+        run Function(rw_ft_restaurar_fontes)
+        run FileSave("rw_sabado_sem_arte", confirm=False)
+        pause 0.3
+        run FileLoad("rw_sabado_sem_arte", confirm=False)
+        pause until screen "cenario_endereco"
         assert eval st_viu_duplicado and (game_hour, game_minute) == (19, 40)
         assert eval (im_feitas["startup"][1]["minutos_usados"], energia_diaria) == rw_sabado_antes
 

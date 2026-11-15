@@ -4,7 +4,7 @@ label st_01_chegada:
     call im_viagem_inicial("casarao", 9, 0) from _im_viagem_inicial_startup
     play music music_office_motivated fadein 1.5
     call cenario_chegada("casarao", forcar=True) from _cn_st_chegada
-    "{i}Você desce perto do metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
+    "{i}Você desce do ônibus perto da estação de metrô e encontra o casarão: fachada antiga, janelas em arco e uma plaquinha de coworking no portão.{/i}"
     $ localidades_conteudo_limpar()
     scene expression cenario_cobrir(cenario_transicao("escada", 540, 545))
     play sound "audio/effects/steps.ogg"
