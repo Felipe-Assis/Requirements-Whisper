@@ -1,0 +1,46 @@
+test_atributos_do_ingles_resolvem (tools.test_localizacao.LocalizacaoTests.test_atributos_do_ingles_resolvem) ... ok
+test_interpolacoes_e_tags_das_strings_preservadas (tools.test_localizacao.LocalizacaoTests.test_interpolacoes_e_tags_das_strings_preservadas) ... ok
+test_orfaos_recuperaveis_ficam_fora_do_runtime (tools.test_localizacao.LocalizacaoTests.test_orfaos_recuperaveis_ficam_fora_do_runtime) ... ok
+test_parser_ignora_arquivo_de_falas_removidas_dentro_do_bloco (tools.test_localizacao.LocalizacaoTests.test_parser_ignora_arquivo_de_falas_removidas_dentro_do_bloco) ... ok
+test_placeholder_ativo_defasado_com_comentario_correto (tools.test_localizacao.LocalizacaoTests.test_placeholder_ativo_defasado_com_comentario_correto) ... FAIL
+test_placeholder_ativo_desatualizado_continua_detectado (tools.test_localizacao.LocalizacaoTests.test_placeholder_ativo_desatualizado_continua_detectado) ... ok
+test_placeholders_narrativos_ainda_correspondem_ao_roteiro (tools.test_localizacao.LocalizacaoTests.test_placeholders_narrativos_ainda_correspondem_ao_roteiro) ... ok
+test_reclassificacoes_tem_historico_e_prova (tools.test_localizacao.LocalizacaoTests.test_reclassificacoes_tem_historico_e_prova) ... ok
+test_snapshot_permite_recuperar_todos_os_fontes (tools.test_localizacao.LocalizacaoTests.test_snapshot_permite_recuperar_todos_os_fontes) ... ok
+test_strings_nao_duplicam_chave_entre_arquivos (tools.test_localizacao.LocalizacaoTests.test_strings_nao_duplicam_chave_entre_arquivos) ... ok
+test_traducao_inglesa_legitima_continua_aceita (tools.test_localizacao.LocalizacaoTests.test_traducao_inglesa_legitima_continua_aceita) ... FAIL
+
+======================================================================
+FAIL: test_placeholder_ativo_defasado_com_comentario_correto (tools.test_localizacao.LocalizacaoTests.test_placeholder_ativo_defasado_com_comentario_correto)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>\tools\test_localizacao.py", line 101, in test_placeholder_ativo_defasado_com_comentario_correto
+    self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(tl, roteiro))
+AssertionError: Lists differ: ['cena_aaaaaaaa'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'cena_aaaaaaaa'
+
+- ['cena_aaaaaaaa']
++ []
+
+======================================================================
+FAIL: test_traducao_inglesa_legitima_continua_aceita (tools.test_localizacao.LocalizacaoTests.test_traducao_inglesa_legitima_continua_aceita)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>\tools\test_localizacao.py", line 119, in test_traducao_inglesa_legitima_continua_aceita
+    self.assertEqual(["cena_aaaaaaaa"], placeholders_desatualizados(sem_nome, roteiro))
+AssertionError: Lists differ: ['cena_aaaaaaaa'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'cena_aaaaaaaa'
+
+- ['cena_aaaaaaaa']
++ []
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.281s
+
+FAILED (failures=2)

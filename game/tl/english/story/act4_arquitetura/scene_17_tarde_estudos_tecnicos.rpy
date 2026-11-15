@@ -105,13 +105,13 @@ translate english scene_17_tarde_estudos_tecnicos_6d9ef931:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:74
 translate english scene_17_tarde_estudos_tecnicos_cb308762:
 
-    # "O tempo voa enquanto você revisa conceitos e testa seus conhecimentos."
+    # "{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}"
     "{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:81
 translate english scene_17_tarde_estudos_tecnicos_366dfb95:
 
-    # "Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco."
+    # "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}"
     "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:91
@@ -165,7 +165,7 @@ translate english scene_17_tarde_estudos_tecnicos_0acf9764:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:120
 translate english scene_17_tarde_estudos_tecnicos_4baa9303:
 
-    # "Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe."
+    # "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}"
     "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:123
