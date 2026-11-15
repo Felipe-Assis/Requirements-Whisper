@@ -1,0 +1,11 @@
+# Revisão independente — digest do catálogo d030ac0
+
+**SPEC: APROVADO. QUALIDADE: APROVADA** para a árvore de entrada identificada; nenhum achado Critical, Important ou Minor no diff. A aprovação não implica que o índice permanecerá atual após novas mudanças nas fontes documentais.
+
+O commit d030ac0 tem c7d33c8 como pai e altera somente docs/catalogo/integral-data.js. Comparei os dados antes/depois: apenas meta, stats e documents mudam; são quatro documentos acrescentados, nenhum removido ou alterado entre os existentes, e a única contagem alterada é documents, de 1.221 para 1.225. Os demais grupos e assets permanecem iguais. As quatro novas entradas coincidem com o relato. O ledger já incluído mudou de SHA-256 normalizado 381ed31ab19201b17fa2dc47edf63248c333a711839de86c32dbd64c569da7b8 em efaf2b5 para ea8015a38884037e3e4be48557fe3fcb604a0d24498308d59586cc87abcfbde7 em c7d33c8.
+
+O sourceDigest passa de f96bf8a3515f5822bc5abbcf581b77bdd9988baa9a23233c65ce77ff421be3ae para 93906caa1a440d86ff228bde17333e7656e14783828bf6687f60065f05fb6dc4, com 3.831 entradas e revisão de jogo 5e2fe1b8161443a6655818ed233c8b8088a2ea27. Executei duas vezes, sem escrita, build_full_catalog.py --check no checkout limpo d030ac0: ambas terminaram com exit 0 e índice atualizado. Isso demonstra reprodução determinística nas duas execuções para esta árvore, não para entradas futuras. SHA-256 do blob do índice é cfe8c0d1f507f446316e914e68a610144639f5ea874df1c90de764abf074f4b2.
+
+Contrato, localidades e as duas matrizes não mudam no intervalo. Os JSONs preservados do checker registram PASS, 571 verificações, zero erros ou revisões; o resultado de localidades é relato do autor e suas saídas permanecem iguais. O checker é estático, sem inferência de playtest ou cobertura total.
+
+**Ordem de integração:** o ledger e os documentos de validação pertencem a generatedFrom. A coordenação deve preservar o parecer e concluir o último registro do ledger antes de regenerar o índice final na mesma entrega, depois conferir novamente --check; um novo documento ou append posterior volta a alterar as entradas. O contrato não está em generatedFrom e continua sujeito ao checker separado. Não editei produto, testes ou índices e não executei SDK.

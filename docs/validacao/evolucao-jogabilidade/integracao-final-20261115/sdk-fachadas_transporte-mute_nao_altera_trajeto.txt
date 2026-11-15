@@ -1,0 +1,21 @@
+main_head=879fb8bfa1cdafa9d060a733a78ad24a647e2109
+sources_sha256=d5ae9346b4e7889af3697c877bb932d5b9772e8414fec02b5e579b9336b35b94
+command=['C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe', 'C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py', 'X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main', 'test', 'fachadas_transporte::mute_nao_altera_trajeto', '--savedir', 'X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-fachadas_transporte-mute_nao_altera_trajeto', '--hide-execution', 'all', '--overwrite-screenshots']
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.fachadas_transporte::mute_nao_altera_trajeto
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   160 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   158 skipped |     0 not run
+[rpytest] Test cases :  3116 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  3114 skipped |     0 not run
+[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 7.069 s
+[rpytest] Status: PASSED

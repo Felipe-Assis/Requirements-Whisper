@@ -1,0 +1,16 @@
+{
+  "root": "X:\\dev-tmp\\Requirements-Whisper\\sol-integracao-final-20261115a",
+  "bytes_at_final_measurement": 248021459,
+  "reparse_points": 0,
+  "processes_python_or_renpy_using_root": 0,
+  "recursive_cleanup_attempted": false,
+  "reason": "Avoid repeating previous tool-policy-denied cleanup; no alternative deletion mechanism",
+  "coordinator_responsible": true,
+  "review": "closing review of task_76a879158791",
+  "old_blocked_roots_untouched": true,
+  "free_bytes": {
+    "C": 75271938048,
+    "X": 319879569408
+  },
+  "checked_utc": "2026-11-15T07:36:27.940569+00:00"
+}

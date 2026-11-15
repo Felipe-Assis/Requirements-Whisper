@@ -1,0 +1,12 @@
+{
+  "candidate": "795a5e9449bbc07bbf1d89d9c04b7560b03bd103",
+  "candidate_sha256": "77b517d2df9f40241116385cca22f938ae30b72f2ba4c1e4ba432becb15c5a97",
+  "main_product_head_at_review": "a06ee0205f0a0a133a44dbfe6d94d04b13bec038",
+  "tests": 24,
+  "failures": 0,
+  "errors": 0,
+  "mutation_expected_failures": 1,
+  "mutation_errors": 0,
+  "candidate_not_main": true,
+  "main_files_modified": false
+}

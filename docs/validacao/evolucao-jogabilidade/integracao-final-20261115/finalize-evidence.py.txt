@@ -1,0 +1,52 @@
+from pathlib import Path
+import json, hashlib, subprocess, shutil
+from PIL import Image
+
+R = Path(__file__).resolve().parent
+C = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+D = Path('docs/validacao/evolucao-jogabilidade/integracao-final-20261115')
+D.mkdir(parents=True, exist_ok=True)
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+records = json.loads((R / 'source-records.json').read_text('utf-8'))
+manifest = json.loads((R / 'provenance.json').read_text('utf-8'))
+sdk_changes = [x['path'] for x in records['sdk'] if sha(R / 'sdk-main' / x['path']) != x['sha256']]
+current_changes = [x['path'] for x in records['text'] if sha(C / x['path']) != x['sha256']]
+media_changes = []
+for x in records['media']:
+    p = C / x['path']
+    stat = p.stat()
+    if stat.st_size != x['bytes'] or stat.st_mtime_ns != x['mtime_ns']:
+        media_changes.append(x['path'])
+    assert sha(p) == x['sha256'], x['path']
+savedir = C / 'game/saves'
+files = sorted((str(p.relative_to(savedir)), p.stat().st_size, p.stat().st_mtime_ns) for p in savedir.rglob('*') if p.is_file())
+after_save = {'files': len(files), 'digest': hashlib.sha256(json.dumps(files).encode()).hexdigest()}
+assert not sdk_changes and not media_changes
+final = {'main_current': subprocess.check_output(['git', '-C', str(C), 'rev-parse', 'HEAD']).decode().strip(), 'sdk_head': manifest['tested_head'], 'sdk_sources_unchanged': len(records['sdk']), 'sdk_changed_sources': sdk_changes, 'canonical_game_tools_changes_after_owner_fixes': current_changes, 'asset_files_sha256_rechecked': len(records['media']), 'asset_changes': media_changes, 'canonical_savedir_before': manifest['canonical_savedir_before'], 'canonical_savedir_after': after_save, 'savedir_unchanged': after_save == manifest['canonical_savedir_before'], 'late_persistent_metadata': {'bytes': (savedir / 'persistent').stat().st_size, 'mtime_ns': (savedir / 'persistent').stat().st_mtime_ns, 'attribution': 'Coordinator reports temporal correlation with canonical lint at 07:31:24 UTC; precise causal attribution not proven; no semantic save reading, no restore. No prior payload SHA was collected.'}, 'sdk_never_launched_canonical_by_this_worker': True, 'legacy_sdk_fixtures_executed': False, 'global_discover_count': 1, 'cleanup': 'Retain exact exclusive run on known cleanup policy block; no repeated remove attempt; no old blocked root touched; no junctions or hardlinks created.'}
+(R / 'post-final-integrity.json').write_text(json.dumps(final, indent=2) + '\n', encoding='utf-8')
+evidence = []
+for src in R.iterdir():
+    if not src.is_file() or src.name in {'setup.py', 'setup-lean.py', 'source-records.json'}:
+        continue
+    if src.suffix not in {'.json', '.txt', '.py'}:
+        continue
+    dst = D / (src.name + '.txt' if src.suffix == '.py' else src.name)
+    text = src.read_text('utf-8-sig')
+    dst.write_text('\n'.join(line.rstrip() for line in text.splitlines()).rstrip() + '\n', encoding='utf-8', newline='\n')
+    evidence.append({'path': dst.name, 'sha256': sha(dst), 'bytes': dst.stat().st_size})
+for src in (R / 'sdk-main/game/tests').glob('zz_final_*.rpy'):
+    dst = D / (src.name + '.txt')
+    dst.write_text(src.read_text('utf-8'), encoding='utf-8', newline='\n')
+    evidence.append({'path': dst.name, 'sha256': sha(dst), 'bytes': dst.stat().st_size})
+selected = ['final_real_curriculo_preenchido_saude_maior', 'final_real_portal_lista_startup_maior', 'final_real_convite_corporativo_maior', 'review_destaque_sgc_outro_foco_maior', 'review_oficina_teclado_saude_maior', 'idioma_english_checklist_maior', 'r29_narrativa_st_12_casa_sem3_reduzido', 'final_mapa_painel_maior', 'final_chat_emote_maior', 'final_hud_mouse_normal_apos_transicao', 'final_agenda_reserva_sem_presenca_maior']
+(D / 'capturas').mkdir(exist_ok=True)
+for name in selected:
+    src = R / 'captures/final' / (name + '.png')
+    dst = D / 'capturas' / (name + '.jpg')
+    with Image.open(src) as im:
+        original_size = im.size
+        im.convert('RGB').resize((1280, 720), Image.Resampling.LANCZOS).save(dst, quality=88)
+    evidence.append({'path': 'capturas/' + dst.name, 'sha256': sha(dst), 'bytes': dst.stat().st_size, 'original_png_sha256': sha(src), 'original_size': original_size, 'preserved_size': [1280, 720]})
+(D / 'evidence-sha256.json').write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(final, indent=2))
+print('evidence_count', len(evidence), 'bytes', sum(p.stat().st_size for p in D.rglob('*') if p.is_file()))

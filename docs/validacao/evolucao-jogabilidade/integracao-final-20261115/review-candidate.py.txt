@@ -1,0 +1,28 @@
+from pathlib import Path
+import subprocess, sys, types, unittest, hashlib, json, contextlib
+
+R = Path(__file__).resolve().parent
+C = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+REV = '795a5e9449bbc07bbf1d89d9c04b7560b03bd103'
+source = subprocess.check_output(['git', '-C', str(C), 'show', REV + ':tools/test_interiores_exploracao.py'])
+path = R / 'candidate-test-interiores-795a5e9.py'
+path.write_bytes(source)
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(C))
+module = types.ModuleType('review_fixture_795a5e9')
+# Match the committed module's asset-root convention, without changing any main file.
+module.__file__ = str(C / 'tools/test_interiores_exploracao.py')
+exec(compile(source, str(path), 'exec'), module.__dict__)
+with (R / 'candidate-fixture-review.txt').open('w', encoding='utf-8') as log:
+    log.write('candidate_commit=' + REV + '\nsource_sha256=' + hashlib.sha256(source).hexdigest() + '\nNot integrated main; exact committed module loaded in an isolated process, asset context is canonical main.\n')
+    result = unittest.TextTestRunner(stream=log, verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(module))
+    class Mutated(module.InteriorExplorationTests):
+        def _quarto_com_objetos(self):
+            super()._quarto_com_objetos()
+            self.ns['sala_modal_por_cima'] = lambda *args, **kwargs: False
+    log.write('\nMUTATION PROBE: helper forced False after loading; expect a failing assertion.\n')
+    mutation = unittest.TextTestRunner(stream=log, verbosity=2).run(unittest.TestSuite([Mutated('test_object_button_is_suspended_under_any_modal_screen_and_returns')]))
+summary = {'candidate': REV, 'candidate_sha256': hashlib.sha256(source).hexdigest(), 'main_product_head_at_review': subprocess.check_output(['git', '-C', str(C), 'rev-parse', 'HEAD']).decode().strip(), 'tests': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors), 'mutation_expected_failures': len(mutation.failures), 'mutation_errors': len(mutation.errors), 'candidate_not_main': True, 'main_files_modified': False}
+assert result.wasSuccessful() and len(mutation.failures) == 1 and not mutation.errors
+(R / 'candidate-fixture-review.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(summary, indent=2))

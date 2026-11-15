@@ -1,0 +1,17 @@
+# Re-revisão independente Luna — checkpoint 822761a
+
+**SPEC: APROVADO para o checkpoint parcial. QUALIDADE: APROVADA com uma ressalva Minor de proveniência histórica.** O catálogo continua em desenvolvimento; não é uma aprovação de cobertura integral ou da branch que avançar depois deste checkpoint.
+
+## Achados anteriores
+
+- **I1 resultado Saúde — ADDRESSED.** Abri oficina_saude_resultado.png: o rastro mostra a duplicata recusada após gravação e a ficha F-DEMO-03 permanecendo na cópia de ensaio. O arquivo tem SHA-256 67f33b2a9079b04971c9c3bc342a9a3253be6b597d14b7f352e962cc570e5bfd, diferente do estado de ordem cfe462e42015e07de2286ec575b4c3eaa2a4b58e1ace21cba04988b51b21b590. O teste de origem afirma ordem, resultado, gravação indevida e aumento da cópia antes da captura; a legenda e o manifesto não a apresentam como sucesso de produção.
+- **Minor UTF-8 — ADDRESSED no conteúdo verificado.** HTML, JS e manifesto decodificam como UTF-8, sem caractere de substituição ou padrões de mojibake conferidos; o relatório compartilhado também está legível. Os dados de algumas entradas usam texto ASCII sem acento, mas não permanecem os pontos de interrogação que substituíam letras.
+- **Minor proveniência das capturas antigas — NOT ADDRESSED integralmente.** Em docs/catalogo/capturas-interacoes/manifesto.json, por exemplo oficina_saude_entrada.png e oficina_saude_ordem.png ainda declaram head 85a31e7 e source_test game/tests/catalogo_interacoes_capturas.rpy, que não existe nesse HEAD. O SHA do teste 38df6fb16748afa34d9cbf1085fc2a12e8d86286fc84d1537835589e31f298ab coincide com o blob em 53f15ee, permitindo recuperar a instrumentação por investigação, mas o registro não explicita esse commit ou que o teste estava adicional à base. Acrescentar a origem da instrumentação nesses registros preservaria a distinção entre produção e fixture; é pendência documental, sem bloquear este checkpoint parcial.
+
+## Evidências e limites
+
+O resultado novo registra production_head ee62576 e instrumentation_commit 77940b7; o SHA do teste coincide com o blob desse commit e o diff entre as referências toca em game apenas a fixture. Os 60 arquivos do manifesto conferem em SHA-256 e tamanho com os blobs de 822761a. O jogo fora de game/tests não difere entre 3f406a6 e 822761a, coerente com o relato das capturas de agenda, mapa e R28; capturas históricas mantêm suas origens próprias. Conferi 69 links locais de dados, incluindo os quatro fragmentos, sem alvo ausente.
+
+No Orca Browser usei arquivos HTML, CSS, JS e capturas iguais aos do checkpoint, sem alterar a aba de outro worker; o manifesto físico do worktree difere do merge apenas em metadado e não foi usado para conferir hashes. A 390×844 medi largura de documento 390, busca Farol e filtro de família produziram um resultado, Enter abriu a galeria e Escape a fechou, e o console consultado estava vazio. A árvore mostra 24 entradas, 14 capturadas e 10 documentadas; o estado capturado não significa que todas as variantes de uma família foram capturadas. Inspecionei também imagens de resultado Saúde, reserva e painel de local. A reserva não demonstra presença, e o painel não demonstra deslocamento.
+
+Os resultados Ren'Py e lint constam do relatório do autor; não executei SDK, rede ou campanha integral. Permanecem captura de presença efetiva, seleção de transporte, favores, escrita, entregas e demais interações indicadas na matriz, além de aprovação humana quando requerida. Não considero essas ausências, explicitadas no lote parcial, defeito bloqueador do checkpoint.

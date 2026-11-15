@@ -1,0 +1,24 @@
+[
+  {
+    "selector": "integracao_final_observacoes",
+    "exit": 0,
+    "seconds": 14.766,
+    "summary": [
+      "[rpytest] Test cases :  3119 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  3116 skipped |     0 not run",
+      "[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | ",
+      "[rpytest] Status: PASSED "
+    ],
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\sdk-main",
+      "test",
+      "integracao_final_observacoes",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-integracao-final-20261115a\\save-integracao_final_observacoes",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "main_integrated_head": "0af635c6a65afa5c9ce1eb54bcd95c7f69b21a45",
+  "only_game_tools_changes_since_sdk_snapshot": [
+    "game/tests/hud_faixa.rpy",
+    "tools/test_interiores_exploracao.py"
+  ],
+  "runtime_product_unchanged_excluding_tests": true,
+  "interiores_fix_exact_commit": "795a5e9449bbc07bbf1d89d9c04b7560b03bd103",
+  "hud_fix_exact_commit": "423ba575477c18a29bd48d28d0159f8e910e9268",
+  "main_contains_exact_reviewed_files": true,
+  "hud_candidate_sdk_sources_sha256": "c40a519fa873aab4441b523dd1a99dec45578a6533503a226808eac1d30e3b9e",
+  "no_new_global_discover_or_full_sdk": true
+}

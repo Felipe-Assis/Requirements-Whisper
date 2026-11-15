@@ -1,0 +1,36 @@
+from pathlib import Path
+import subprocess, shutil, hashlib, json, os, time
+
+R = Path(__file__).resolve().parent
+C = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+REV = '423ba575477c18a29bd48d28d0159f8e910e9268'
+TARGET = 'game/tests/hud_faixa.rpy'
+S = R / 'sdk-hud-candidate'
+E = Path('C:/Program Files (x86)/renpy-8.5.3-sdk')
+assert not subprocess.check_output(['git', '-C', str(C), 'diff', '879fb8b', '6afb020', '--', 'game'])
+source = subprocess.check_output(['git', '-C', str(C), 'show', REV + ':' + TARGET])
+records = json.loads((R / 'source-records.json').read_text('utf-8'))['sdk']
+for rec in records:
+    dst = S / rec['path']
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if rec['path'] == TARGET:
+        dst.write_bytes(source)
+    else:
+        shutil.copyfile(R / 'sdk-main' / rec['path'], dst)
+        assert hashlib.sha256(dst.read_bytes()).hexdigest() == rec['sha256']
+shutil.copyfile(R / 'sdk-main/game/tests/zz_final_searchpath.rpy', S / 'game/tests/zz_final_searchpath.rpy')
+cmd = [str(E / 'lib/py3-windows-x86_64/python.exe'), str(E / 'renpy.py'), str(S), 'test', 'hud_faixa_colisoes', '--savedir', str(R / 'save-hud-candidate'), '--hide-execution', 'all', '--overwrite-screenshots']
+env = os.environ.copy()
+env.update(RW_INSPECAO_DIR=str(R / 'hud-candidate-captures'), RW_INSPECAO_FASE='candidate', TEMP=str(R / 'sdk-temp'), TMP=str(R / 'sdk-temp'))
+started = time.monotonic()
+result = None
+try:
+    with (R / 'sdk-hud-candidate.txt').open('w', encoding='utf-8') as log:
+        log.write('candidate_not_main=' + REV + '\nsource_sha256=' + hashlib.sha256(source).hexdigest() + '\ncommand=' + repr(cmd) + '\n')
+        log.flush()
+        result = subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=180)
+finally:
+    summary = {'candidate_not_main': REV, 'target': TARGET, 'source_sha256': hashlib.sha256(source).hexdigest(), 'only_changed_file': TARGET, 'original_sdk_snapshot_untouched': True, 'exit': result.returncode if result else None, 'seconds': time.monotonic() - started}
+    (R / 'sdk-hud-candidate.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(summary, indent=2))
+print('\n'.join(line for line in (R / 'sdk-hud-candidate.txt').read_text('utf-8').splitlines() if any(t in line for t in ('Test cases :', 'Assertions :', 'Status:'))))
