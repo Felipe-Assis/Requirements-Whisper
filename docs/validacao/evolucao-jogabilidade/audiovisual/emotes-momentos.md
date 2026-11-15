@@ -68,3 +68,8 @@ Capturas geradas por `test inspecao_emotes` e reduzidas para 1280 px:
 - [Joice devolve a caneta](emote_joice_caneta.jpg): balão com caneta e reticências no encontro real. O fundo de escritório é do teste, não do campus.
 
 Essas capturas mostram posição, sobreposição e legibilidade no tamanho real. Elas não substituem a avaliação de ritmo, de excesso ao longo de uma campanha ou de clareza para quem joga.
+
+### Rodada 1 da revisão
+
+- [Câmera real](emote_camera.jpg): o `!` de Emily em `left_zoom` com `cam_foco(0.3)`. O sinal está na camada `master` e acompanha a cabeça sob a câmera.
+- [Aviso da HUD à esquerda](emote_hud_oculto.jpg): o cartão "Contato adicionado" bloqueia os dois lados da cabeça de Emily, então o sinal espera oculto em vez de aparecer pela metade.
