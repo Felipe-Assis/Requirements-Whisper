@@ -1,0 +1,74 @@
+﻿[
+    {
+        "source":  "cgs-final-optional.txt",
+        "archived":  "cgs-final-optional.txt",
+        "sha256":  "f324a9f0f9bbb0e4ef1666e5af688d093926dfbe123f6a98c0a3f7888558e897",
+        "bytes":  438
+    },
+    {
+        "source":  "lint-final.txt",
+        "archived":  "lint-final.txt",
+        "sha256":  "949c06d1f198c965589753514ed8e78dafc38750d9e1488929f5968a37978888",
+        "bytes":  618
+    },
+    {
+        "source":  "provenance.json",
+        "archived":  "provenance.json",
+        "sha256":  "fcea46cdc8808a8a645a7ecf55875b61bbe930c44bfa4c74da3d8959a9abdc1b",
+        "bytes":  2374
+    },
+    {
+        "source":  "python-discover.txt",
+        "archived":  "python-discover.txt",
+        "sha256":  "964dba0f353ea76d930178cd8fe843203b2a527dc169444acde43225c68d0042",
+        "bytes":  2701
+    },
+    {
+        "source":  "python-once.py",
+        "archived":  "python-once.py.txt",
+        "sha256":  "66201d9936ac2e978dd7be84466fcd7fa3baad715a24be2d0b7d140c50701e5c",
+        "bytes":  3440
+    },
+    {
+        "source":  "python-results.json",
+        "archived":  "python-results.json",
+        "sha256":  "59a72bee814b81afe7557ddfca86c4f33d520727a35e59d297a57f928193fdcf",
+        "bytes":  16733
+    },
+    {
+        "source":  "retention-inventory.json",
+        "archived":  "retention-inventory.json",
+        "sha256":  "2f07cdd15d44288c0544df71a4ffa71ef9b91b455f35333d72af9cf93fccbc4e",
+        "bytes":  27969
+    },
+    {
+        "source":  "retention-inventory.py",
+        "archived":  "retention-inventory.py.txt",
+        "sha256":  "8a58980bd740ee722952a1b95d50834d0bb04df4cb3570e04c43b5be0d319eb1",
+        "bytes":  3515
+    },
+    {
+        "source":  "savedir-final-integrity.json",
+        "archived":  "savedir-final-integrity.json",
+        "sha256":  "a3f782edf73956d5407a73c490f260e8bb6eb9cc7a51781f56fcaf3846b87e9a",
+        "bytes":  270
+    },
+    {
+        "source":  "setup-lean.py",
+        "archived":  "setup-lean.py.txt",
+        "sha256":  "0ae2e1dfd05167b5c3210f332b3dba64a3d02d26ba6ca1621d5529dd11d1b670",
+        "bytes":  3519
+    },
+    {
+        "source":  "setup.log",
+        "archived":  "setup.log",
+        "sha256":  "81095362d2154df54036819821c665d0556c99a20f299954e016786788f75972",
+        "bytes":  4750
+    },
+    {
+        "source":  "source-records.json",
+        "archived":  "source-records.json",
+        "sha256":  "ba2e1f8a4fd1fded227297161a4b3405baca95f245129f66b698e24c2d136cd6",
+        "bytes":  503346
+    }
+]

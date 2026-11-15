@@ -9,10 +9,24 @@ Autorização: autor aprovou o plano e pediu implementação orquestrada com Sol
 TodoWrite não está exposto nesta sessão. Esta lista e as tarefas do Orca registram o andamento persistente.
 
 - [x] Conferir autorização, plano, dependências e alterações preexistentes.
-- [ ] **Em andamento:** implementar as frentes isoladas de código, audiovisual e arte, com testes e relatórios próprios.
-- [ ] Revisar cada frente e corrigir achados antes da integração.
-- [ ] Integrar as frentes, completar E8 e validar as três campanhas.
-- [ ] Revisar o conjunto, integrar na `main` local e limpar recursos próprios.
+- [x] Implementar as frentes isoladas de código, audiovisual e arte, com testes e relatórios próprios.
+- [x] Revisar cada frente e corrigir achados antes da integração.
+- [x] Integrar as frentes e executar verificações representativas nas três campanhas; limites de cobertura permanecem documentados.
+- [ ] **Em andamento:** fechar a rodada adicional de 15/11, catálogo atualizado, verificação final e registro de limpeza e exceções.
+
+### Estado atual da rodada adicional de 15/11
+
+- [x] Preservar feedback, capturas e aprovações em `docs/reviews/2026-11-15-feedback-paralelo-startup.md` e `2026-11-15-feedback-celular-reacoes.md`.
+- [x] Integrar barba cheia de Otávio, proposta aprovada de Edson e garrafa vazia, com manifestos e capturas.
+- [x] Integrar terraço diurno, consultas no canto, continuidade do retorno e cartões de mudança de dia nas passagens datadas auditadas.
+- [x] Integrar chat com espera local de um segundo e histórico maior, sinal antes das mensagens e correção de avisos após rollback.
+- [x] Integrar 79 momentos de emotes e recalibrar âncoras das artes atuais, mantendo a iconografia existente.
+- [x] Integrar pausa dos avisos durante o resumo e evidências da composição com o HUD de local, sem alterar ganhos reais.
+- [ ] Atualizar e conferir catálogo HTML com capturas reais atuais (Luna).
+- [ ] Concluir checagem do código integrado e atualizar inventários gerados depois da documentação.
+- [ ] Fechar os recursos restantes com exceções explícitas; nenhuma exclusão bloqueada será contornada.
+
+As tabelas e mensagens abaixo registram a execução histórica; seus estados iniciais não substituem este acompanhamento atual. Não houve playthrough humano completo nem escuta humana de todos os sons. Saves reais não podem ser removidos ou restaurados para limpar testes.
 
 ## Orquestração e propriedade
 

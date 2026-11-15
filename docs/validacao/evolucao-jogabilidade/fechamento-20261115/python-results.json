@@ -1,0 +1,326 @@
+{
+  "head_start": "f37a95b9bd39cc02d0ade7a8723f2550b7d4e619",
+  "head_end": "f37a95b9bd39cc02d0ade7a8723f2550b7d4e619",
+  "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+  "game_tree": "72f0a0c2d31bb9623016f7a1a750e2734c0c6539",
+  "seconds": 69.703,
+  "tests": 581,
+  "failures": [],
+  "errors": [],
+  "skipped": [
+    [
+      "test_manifestos_e_monitor_na_entrega_final (test_cgs.Arte.test_manifestos_e_monitor_na_entrega_final)",
+      "só com RW_CGS_FINAL=1"
+    ]
+  ],
+  "successful": true,
+  "changed_game_tools_files": [],
+  "catalog_inputs_changed": [],
+  "temp_requests": [
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpg_jd6mfp"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpclm86tjx"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp0x1z60aq"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpq__s0n_w"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\trilhas-situacoes\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpcilltp8r"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpof534tkf"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpl312uie2"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpejrfzj6k"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpwxq3r0wu"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmprg71asbn"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\ocorrencias-2026-11-13",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmphddee0e_"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-f1tlb4nq"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-mka9dl8w"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-1tcye2k5"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-dzx7pts1"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-be9oo8dq"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-p4f_ow6v"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-kmr9ni6l"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-h7bg5pat"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-6924i73j"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-ju5e2pdb"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-vc9w3pgs"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-_3zorgyw"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-u1ai77yl"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-x4th_owh"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-us7vd1w1"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-u53hpw6k"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-37044ihn"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-ev3mtc3w"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-pve_18q7"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-bq4qapnf"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-06zst7eb"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-s7b3xk05"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-nnzpkeah"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-7dii6u80"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-3l_f8o1u"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-dton6a54"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-7e3ts45t"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-jrsqhwbc"
+    },
+    {
+      "requested": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\catalog",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\case-zap1_2lh"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-g4p31fg9"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-1jch7uic"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-d0fo5bjg"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-0aheaozt"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-mm2j7z7z"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-ok7zmqxk"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-awm2qlgj"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\manifesto-teste-8237tod4"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpi3ztymxp"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpnlhad0mu"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpydzfpd6e"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpkczrjz7y"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpc6qio1au"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp7r8znrcw"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmphun2nur_"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp3faw50a8"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpubtbkqqo"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpvnperd2k"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpbmcewp_r"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp5qk_wq7b"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpjlgestzi"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp81admxxq"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp6pun6f3f"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpqu9_r5u8"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp3_5mnfay"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp74_6fyu7"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpzilblv4u"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpjf_mgwru"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmp9wgn2owx"
+    },
+    {
+      "requested": "X:\\dev-tmp\\Requirements-Whisper\\atlas-integral\\tests",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmppdvcws9c"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmppbkcv_h1"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\tmpc3ed8qze"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\story-docs-r_zgdlr1"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\story-docs-aejy6n11"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\story-docs-5ciwk3uz"
+    },
+    {
+      "requested": "None",
+      "actual": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\unit-temp\\story-docs-a9ngn91j"
+    }
+  ],
+  "temporary_files_remaining": []
+}

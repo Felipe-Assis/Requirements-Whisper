@@ -1,0 +1,43 @@
+﻿from pathlib import Path
+import re, os, json, hashlib, subprocess, datetime
+R=Path('X:/dev-tmp/Requirements-Whisper/coordenacao-fechamento-20261115a')
+C=Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+P=Path('X:/dev-tmp/Requirements-Whisper')
+texts=[(str(C/'docs/validacao/evolucao-jogabilidade-execucao.md'),(C/'docs/validacao/evolucao-jogabilidade-execucao.md').read_text('utf-8'))]
+Q=P/'evolucao-jogabilidade-20261114-coordenacao'
+texts += [(str(p),p.read_text('utf-8-sig',errors='replace')) for p in Q.glob('*.md')]
+refs={}
+pattern=re.compile(r'X:[/\\]dev-tmp[/\\]Requirements-Whisper[/\\]([A-Za-z0-9_.-]+)',re.I)
+for source,content in texts:
+ for name in pattern.findall(content):
+  refs.setdefault(name.casefold(),{'name':name,'sources':set()})['sources'].add(source)
+def measure(root):
+ total=count=links=0; stack=[root]; errors=[]
+ while stack:
+  base=stack.pop()
+  try:
+   with os.scandir(base) as entries:
+    for e in entries:
+     try:
+      st=e.stat(follow_symlinks=False)
+      if getattr(st,'st_file_attributes',0)&0x400: links+=1; continue
+      if e.is_dir(follow_symlinks=False): stack.append(Path(e.path))
+      elif e.is_file(follow_symlinks=False): total+=st.st_size; count+=1
+     except OSError as ex: errors.append(type(ex).__name__+': '+e.path)
+  except OSError as ex: errors.append(type(ex).__name__+': '+str(base))
+ return {'bytes_without_following_reparse_points':total,'files':count,'reparse_points_not_followed':links,'errors':errors}
+rows=[]
+for rec in sorted(refs.values(),key=lambda r:r['name'].lower()):
+ p=P/rec['name']
+ if p.is_dir(): rows.append({'path':str(p),**measure(p),'why_preserved':'Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.','sources':sorted(rec['sources'])})
+worktrees=[]
+for name,reason in [('jogabilidade-arte-codex','Pre-existing untracked files 0 and n; no disposal authority inferred.'),('jogabilidade-sol','Secondary savedir retained; no semantic inspection or disposal of ambiguous saves.'),('jogabilidade-terra','Secondary savedir retained; ambiguous saves preserved.'),('jogabilidade-luna-catalogo','Secondary persistent retained; original data preserved.' )]:
+ p=Path('C:/Users/Felipe/orca/workspaces/Requirements-Whisper')/name
+ if p.exists():
+  head=subprocess.check_output(['git','-C',str(p),'rev-parse','HEAD'],text=True).strip()
+  status=subprocess.check_output(['git','-C',str(p),'status','--porcelain'],text=True)
+  contained=subprocess.run(['git','-C',str(C),'merge-base','--is-ancestor',head,'main']).returncode==0
+  worktrees.append({'path':str(p),'head':head,'contained_in_main':contained,'status':status,'why_preserved':reason,**measure(p)})
+out={'measured_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'owner':'coordinator run_1468f91d1609','review_date':'2026-11-22 or before any future deletion','method':'Read-only metadata traversal; reparse points never followed; no save payloads read. Existing blocked/unknown resources were not deleted.','preserved_worktrees':worktrees,'referenced_existing_temp_roots':rows}
+(R/'retention-inventory.json').write_text(json.dumps(out,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'roots':len(rows),'worktrees':len(worktrees),'bytes_counted_without_crossing_links':sum(r['bytes_without_following_reparse_points'] for r in rows),'traversal_errors':sum(len(r['errors']) for r in rows)},ensure_ascii=True))

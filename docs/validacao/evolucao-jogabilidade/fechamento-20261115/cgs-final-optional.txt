@@ -1,0 +1,11 @@
+﻿C:\Python312\python.exe : .
+At line:2 char:60
++ ... _FINAL='1'; C:\Python312\python.exe -B -m unittest tools.test_cgs.Art ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

@@ -1,0 +1,35 @@
+{
+  "tested_branch": "main",
+  "tested_head": "f37a95b9bd39cc02d0ade7a8723f2550b7d4e619",
+  "game_tree": "72f0a0c2d31bb9623016f7a1a750e2734c0c6539",
+  "canonical_checkout": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper",
+  "python_runs_here_readonly": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper",
+  "sdk_snapshot": "X:\\dev-tmp\\requirements-whisper\\coordenacao-fechamento-20261115a\\sdk-main",
+  "sdk_sources_count": 426,
+  "sdk_sources_sha256": "b6ae846a835bb82182dcaabcde45a07c544c7d48f8108d64f0ef8244f0ec26f1",
+  "python_game_tools_count": 557,
+  "python_game_tools_sha256": "1b270cfb6c19a670ad840a9b0ca7ed26ff89b541aa62acfd823b8b8d5c0c7ae7",
+  "asset_count": 2001,
+  "asset_bytes_readonly_not_copied": 1597889409,
+  "asset_sha256": "1f911171b05e25ed170df79ef9635727035767da8ac37cba2d2917ec40119ce6",
+  "fonts": [
+    {
+      "name": "DejaVuSans.ttf",
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    },
+    {
+      "name": "DejaVuSans-Bold.ttf",
+      "sha256": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167"
+    },
+    {
+      "name": "TwemojiCOLRv0.ttf",
+      "sha256": "9a893e9fe925b66e0cde8dd9cc4d4dfb76491aec8c549387a4db7ffc379de22d"
+    }
+  ],
+  "canonical_savedir_before": {
+    "files": 116,
+    "digest": "a21f6633d6047f328ecd0f8fbc5dc28a9789e283735a36d317d8789a729516b1"
+  },
+  "canonical_dirty_tracked_before": " M .claude/CONVENTIONS.md\n M .claude/README.md\n M .claude/agents/chat-backend-agent.md\n M .claude/agents/i18n-tl-agent.md\n M .claude/agents/refactor-restructure-agent.md\n M .claude/agents/renpy-lint-doctor.md\n M .claude/agents/renpy-migration-853-agent.md\n M .claude/agents/renpy-reference-validator.md\n M .claude/agents/scene-author-agent.md\n M .claude/agents/screen-ui-agent.md\n M CLAUDE.md\n M docs/catalogo/amostras-audio/previa_transicoes.ogg\n D docs/migracao-renpy-8.5.3.md\n M docs/plans/2026-06-06-migracao-e-reestruturacao.md\n M docs/plans/2026-06-06-refatoracao-manutenibilidade.md\n D docs/pontos-criticos.md\n D docs/reestruturacao-projeto.md\n",
+  "cleanup": "All outputs and SDK primary/secondary saves in exclusive X run; unittest bytecode disabled and tempfile allocation redirected; archive small evidence; retain on existing policy block without retries."
+}

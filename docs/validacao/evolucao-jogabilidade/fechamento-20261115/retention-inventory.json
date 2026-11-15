@@ -1,0 +1,485 @@
+{
+  "measured_utc": "2026-11-15T10:19:41.590878+00:00",
+  "owner": "coordinator run_1468f91d1609",
+  "review_date": "2026-11-22 or before any future deletion",
+  "method": "Read-only metadata traversal; reparse points never followed; no save payloads read. Existing blocked/unknown resources were not deleted.",
+  "preserved_worktrees": [
+    {
+      "path": "C:\\Users\\Felipe\\orca\\workspaces\\Requirements-Whisper\\jogabilidade-arte-codex",
+      "head": "8c73370fbba0896d4b5c7918f59ce99b01c86672",
+      "contained_in_main": true,
+      "status": "?? 0\n?? n\n",
+      "why_preserved": "Pre-existing untracked files 0 and n; no disposal authority inferred.",
+      "bytes_without_following_reparse_points": 5274660305,
+      "files": 9797,
+      "reparse_points_not_followed": 0,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\Felipe\\orca\\workspaces\\Requirements-Whisper\\jogabilidade-sol",
+      "head": "6d9b70aa498ed5e84cfb4bc75392d157d1f99dd2",
+      "contained_in_main": true,
+      "status": "",
+      "why_preserved": "Secondary savedir retained; no semantic inspection or disposal of ambiguous saves.",
+      "bytes_without_following_reparse_points": 5335262588,
+      "files": 10533,
+      "reparse_points_not_followed": 0,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\Felipe\\orca\\workspaces\\Requirements-Whisper\\jogabilidade-terra",
+      "head": "ce2b554f35ac1553c49d75a49fc0454901da97ee",
+      "contained_in_main": true,
+      "status": "",
+      "why_preserved": "Secondary savedir retained; ambiguous saves preserved.",
+      "bytes_without_following_reparse_points": 5347997642,
+      "files": 10602,
+      "reparse_points_not_followed": 0,
+      "errors": []
+    },
+    {
+      "path": "C:\\Users\\Felipe\\orca\\workspaces\\Requirements-Whisper\\jogabilidade-luna-catalogo",
+      "head": "db41fc5a020c36f2b99ee83ff9c66031ecb0ccaa",
+      "contained_in_main": true,
+      "status": "",
+      "why_preserved": "Secondary persistent retained; original data preserved.",
+      "bytes_without_following_reparse_points": 5344337145,
+      "files": 10679,
+      "reparse_points_not_followed": 0,
+      "errors": []
+    }
+  ],
+  "referenced_existing_temp_roots": [
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\catalogo-extras-20261115",
+      "bytes_without_following_reparse_points": 1416183086,
+      "files": 1108,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\catalogo-extras-capturas-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\catalogo-extras-capturas-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao",
+      "bytes_without_following_reparse_points": 3935013,
+      "files": 302,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\arte-review-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\codex-arte-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-sentinelas-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\luna-catalogo-interacoes-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\opus-audiovisual-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\opus-review-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-aprendizagem-agenda-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-aprendizagem-agenda-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-review-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sonnet-dispositivos-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-continuidade-brief.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\extras-gerador-fix1-20261115",
+      "bytes_without_following_reparse_points": 182009851,
+      "files": 344,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-extras-metadados-gerador-fix1-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\extras-gerador-fix2-20261115",
+      "bytes_without_following_reparse_points": 14379047,
+      "files": 137,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-extras-metadados-gerador-fix2-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\luna-interacoes-20261115",
+      "bytes_without_following_reparse_points": 3379102376,
+      "files": 2953,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\luna-catalogo-fix1-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\luna-catalogo-interacoes-brief.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\luna-catalogo-interacoes-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\r28-motor-20261115-codex02",
+      "bytes_without_following_reparse_points": 4006163169,
+      "files": 3043,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\codex-otavio-edson-motor-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-aprendizagem-agenda-20261114a",
+      "bytes_without_following_reparse_points": 77407865,
+      "files": 103,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-aprendizagem-agenda-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-catalogo-20261115a",
+      "bytes_without_following_reparse_points": 131659,
+      "files": 12,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-auditoria-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-checker-fix1-20261115a",
+      "bytes_without_following_reparse_points": 24017,
+      "files": 14,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-fixtures-checker-ui-fix1-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-fixtures-20261115a",
+      "bytes_without_following_reparse_points": 109192854,
+      "files": 946,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-fixtures-checker-ui-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a",
+      "bytes_without_following_reparse_points": 5401166028,
+      "files": 10660,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-fixtures-checker-ui-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-main-curriculo-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-sentinelas-20261115a",
+      "bytes_without_following_reparse_points": 125912,
+      "files": 11,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-sentinelas-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-sentinelas-fix1-20261115a",
+      "bytes_without_following_reparse_points": 20217,
+      "files": 10,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-sentinelas-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-integracao-final-20261115a",
+      "bytes_without_following_reparse_points": 248022729,
+      "files": 1935,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-fixture-hud-sincronia-review-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-fixture-interiores-fix-review-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-integracao-final-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-integracao-preferencias-20261115a",
+      "bytes_without_following_reparse_points": 104117461,
+      "files": 862,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-integracao-preferencias-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-luna-final-fix1-review-20261115a",
+      "bytes_without_following_reparse_points": 143123,
+      "files": 3,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-luna-final-fix1-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-luna-final-review-20261115a",
+      "bytes_without_following_reparse_points": 150667,
+      "files": 3,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-luna-final-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-prova-confirmacao-20261115a",
+      "bytes_without_following_reparse_points": 67565867,
+      "files": 1068,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-prova-confirmacao-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-review-fixes-20261114b",
+      "bytes_without_following_reparse_points": 150000885,
+      "files": 154,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-aprendizagem-agenda-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c",
+      "bytes_without_following_reparse_points": 140672422,
+      "files": 104,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\sol-aprendizagem-agenda-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\sonnet-catalogo-extras-wt",
+      "bytes_without_following_reparse_points": 5298426753,
+      "files": 10346,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\catalogo-extras-capturas-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-catalogo-20261115a",
+      "bytes_without_following_reparse_points": 3351875904,
+      "files": 2898,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-reconciliacao-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-catalogo-digest-fix2-20261115a",
+      "bytes_without_following_reparse_points": 5444,
+      "files": 5,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-digest-fix2-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-catalogo-eol-fix1-20261115a",
+      "bytes_without_following_reparse_points": 14959,
+      "files": 6,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-eol-fix1-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-catalogo-final-20261115a",
+      "bytes_without_following_reparse_points": 5285,
+      "files": 3,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-final-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-entregas-capturas-20261115a",
+      "bytes_without_following_reparse_points": 53234760,
+      "files": 932,
+      "reparse_points_not_followed": 2,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\catalogo-entregas-capturas-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-estudos-20261115",
+      "bytes_without_following_reparse_points": 8351552,
+      "files": 9,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-continuidade-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-fixtures-20261115",
+      "bytes_without_following_reparse_points": 30476492,
+      "files": 23,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-fixtures-integracao-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-fixtures-integracao-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-idiomas-20261115",
+      "bytes_without_following_reparse_points": 12398376,
+      "files": 29,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-continuidade-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-titulos-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-legado-entre-cenas-20261115b",
+      "bytes_without_following_reparse_points": 1608303716,
+      "files": 2819,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-entre-cenas-reproducao-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-mapa-20261114-red",
+      "bytes_without_following_reparse_points": 2509022923,
+      "files": 628,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\docs\\validacao\\evolucao-jogabilidade-execucao.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-i18n-reconciliacao-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-continuidade-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-fixtures-integracao-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-review-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-transicoes-contextuais-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-r29-20261115",
+      "bytes_without_following_reparse_points": 682710682,
+      "files": 120,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\terra-transicoes-contextuais-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-sonia-20261115a",
+      "bytes_without_following_reparse_points": 54604318,
+      "files": 989,
+      "reparse_points_not_followed": 2,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-sonia-enquadramento-report.md",
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-sonia-enquadramento-review-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-sonia-contrato-20261115a",
+      "bytes_without_following_reparse_points": 1501,
+      "files": 3,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-sonia-contrato-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\terra-supervisora-fix1-20261115a",
+      "bytes_without_following_reparse_points": 1629537361,
+      "files": 2823,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-catalogo-supervisora-fix1-report.md"
+      ]
+    },
+    {
+      "path": "X:\\dev-tmp\\Requirements-Whisper\\uni-saude-diag-20261115",
+      "bytes_without_following_reparse_points": 2535281,
+      "files": 47,
+      "reparse_points_not_followed": 0,
+      "errors": [],
+      "why_preserved": "Referenced by task evidence or retention reports; no renewed deletion of rejected targets. Includes historical references; ownership is not inferred from the folder name.",
+      "sources": [
+        "X:\\dev-tmp\\Requirements-Whisper\\evolucao-jogabilidade-20261114-coordenacao\\e8-universidade-saude-diagnostico-report.md"
+      ]
+    }
+  ]
+}
