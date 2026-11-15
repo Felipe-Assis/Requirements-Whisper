@@ -1,6 +1,6 @@
 # Evolução da jogabilidade: agir, perceber e continuar
 
-**Estado:** proposta para revisão do autor; nenhuma alteração de runtime executada nesta entrega. **Origem:** [playtest de 14/11/2026 e 21 imagens](../reviews/2026-11-14-playtest-jogabilidade.md), incluindo o complemento sobre poucas vocalizações até S4 da Saúde. **Abrangência:** abertura, Saúde, GranaGo, Compasso, cidade, campus, Joice, favores e encerramentos.
+**Estado:** proposta para revisão do autor; nenhuma alteração de runtime executada nesta entrega. **Origem:** [playtest de 14/11/2026 e 21 imagens](../reviews/2026-11-14-playtest-jogabilidade.md), incluindo os complementos sobre poucas vocalizações até S4 da Saúde e emotes acima dos personagens. **Abrangência:** abertura, Saúde, GranaGo, Compasso, cidade, campus, Joice, favores e encerramentos.
 
 ## Direção e alternativas
 
@@ -107,6 +107,18 @@ Curar concordância, hesitação, dúvida, percepção, riso curto e surpresa pa
 
 Hipótese de densidade para ensaio: uma reação a cada 4–8 falas elegíveis num diálogo expressivo, com silêncio deliberado em leitura, tensão, documento e concentração. Isso não é quota global nem timer que toca sozinho durante leitura lenta. Comparar amostras de 5–10 minutos por rota, em ritmo normal e rápido; registrar maior intervalo entre reações, oportunidades perdidas e repetição. Ajustar após ouvir. Backend de texto remoto não implica nova síntese de voz durante o jogo.
 
+### Emotes de personagem — iconografia própria
+
+Criar uma pequena família desenhada para o jogo, com traço, espessura, contorno e proporções consistentes com a arte e legibilidade sobre fundos claros/escuros. Núcleo inicial: **exclamação** para surpresa/percepção súbita; **interrogação** para dúvida; **três pontos** para reflexão/hesitação. A distinção vem da forma e do contexto, não apenas da cor. Não depender de emoji do sistema ou de fonte colorida. Ícones simples podem ser vetoriais ou formas desenhadas pelo motor; não exigem geração de imagem raster.
+
+O emote pertence à pessoa que reage, que pode ser diferente de quem fala. Fica acima e ligeiramente ao lado da cabeça, ancorado à pose/posição real; acompanha entrada, mudança de posição, zoom e câmera. Respeitar margens da tela e desviar da HUD, do rosto e de outros balões. Metadados de cabeça só onde os limites do sprite, inclusive margens transparentes e penteados, não bastarem. Personagem ausente não recebe emote solto no cenário. No celular, usar o retrato ou o próprio balão como contexto, se necessário, em vez de procurar uma cabeça inexistente.
+
+Exibir em momentos escritos de reação, sem atribuir pontuação ou sinalizar automaticamente a resposta correta. Curadoria inicial: percepção de um problema, pergunta inesperada, pausa antes de uma decisão e compreensão após explicação. Revisar as interações da Saúde, GranaGo, Compasso, Joice e favores; não disparar por toda ocorrência de `!`, `?` ou reticências no texto. O silêncio e a expressão do rosto continuam recursos válidos. Preferir um emote por vez; reações simultâneas só quando necessárias e legíveis.
+
+Proposta para ensaio: entrada suave e permanência de 0,8–1,4 s, sincronizada com o início do gesto/fala, sem exigir espera. Com movimento reduzido, sinal estático; disponibilizar opção para desativar emotes. Informação essencial permanece em fala, descrição ou estado da atividade. Ao avançar a reação, trocar a cena, abrir uma tela modal, pular ou carregar, remover o sinal transitório; rollback não pode deixá-lo preso ou reproduzir uma fila antiga.
+
+Reutilizar `game/scripts/mechanics/reacoes_visuais.rpy`, preservando o sinal de releitura de documento e os labels existentes. Validar primeiro uma cena de dois personagens e uma de três, em posições distintas, com expressão, emote e vocalização combinados. Depois distribuir os sinais com uma lista de momentos por cena, evitando excesso ou uma mesma animação repetida. O aceite exige reconhecer surpresa/dúvida/reflexão, identificar quem reagiu e manter leitura/foco intactos, inclusive em texto maior e com som desligado.
+
 ## Produção de recursos
 
 | Recurso | Reutilização | Produção condicionada ao protótipo |
@@ -117,11 +129,12 @@ Hipótese de densidade para ensaio: uma reação a cada 4–8 falas elegíveis n
 | Notebook na mesa | Fundo e objeto existente | Recortes com luz/perspectiva manhã/noite se ajuste não bastar |
 | Transporte | Fundos e meios cadastrados | Completar lacunas reais; conferir os cartões vazios das capturas |
 | Feedback | Eventos e canais locais | Nova família de sinais e variantes de reações selecionadas |
+| Emotes | Reações visuais e testes existentes | Família própria de exclamação, interrogação e reflexão; âncoras e animações leves |
 
 Para cada novo asset, registrar origem, licença/consentimento aplicável, dimensões/duração, uso e revisão; aproveitar `docs/arte/` e os manifests existentes. Nunca substituir um original por um teste sem preservar a fonte. Assets de dispositivo não precisam de texto rasterizado.
 
 ## Critério para aceitar a evolução
 
-O jogador consegue escolher a vaga sabendo seu contexto, usar o tutorial sem adivinhar, ler o checklist inteiro, identificar seu prédio e acompanhar a volta para casa. Entende a diferença entre reserva e presença; consegue explicar por que uma resposta foi adequada e qual foi confirmada após ajuda. Percebe a devolução da caneta e a chegada de mensagens. Ouve reações variadas nos trechos expressivos, com intervalos apropriados e sem fadiga. Essas condições devem ser verificadas nas três campanhas, em texto normal/maior e com os sons desligados também.
+O jogador consegue escolher a vaga sabendo seu contexto, usar o tutorial sem adivinhar, ler o checklist inteiro, identificar seu prédio e acompanhar a volta para casa. Entende a diferença entre reserva e presença; consegue explicar por que uma resposta foi adequada e qual foi confirmada após ajuda. Percebe a devolução da caneta e a chegada de mensagens. Ouve reações variadas nos trechos expressivos, com intervalos apropriados e sem fadiga. Reconhece os emotes e quem reagiu, sem perder a leitura da fala ou do rosto. Essas condições devem ser verificadas nas três campanhas, em texto normal/maior, movimento reduzido, emotes desativados e com os sons desligados também.
 
 [Plano por entregas e verificações](../superpowers/plans/2026-11-14-evolucao-jogabilidade.md).

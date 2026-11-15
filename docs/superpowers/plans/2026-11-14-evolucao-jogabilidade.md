@@ -8,7 +8,7 @@
 
 **Tecnologia:** Ren'Py 8.5.3/Python 3.12, screen language, imagens e OGG locais, verificadores Python e testes no motor já existentes.
 
-**Especificação:** [direção proposta](../../design/2026-11-14-evolucao-jogabilidade.md). **Evidências:** [relato R01–R22 e galeria](../../reviews/2026-11-14-playtest-jogabilidade.md). **Estado:** plano proposto, tarefas abaixo ainda não executadas.
+**Especificação:** [direção proposta](../../design/2026-11-14-evolucao-jogabilidade.md). **Evidências:** [relato R01–R23 e galeria](../../reviews/2026-11-14-playtest-jogabilidade.md). **Estado:** plano proposto, tarefas abaixo ainda não executadas.
 
 ## Restrições globais
 
@@ -34,7 +34,7 @@
 E1 legibilidade e camadas → E2 continuidade e mapa
 → E3 abertura e guia → E4 dispositivos e objetos
 → E5 ajuda e feedback → E6 agenda
-→ E7 produção/integração sonora → E8 cobertura das três rotas
+→ E7 áudio e emotes dos personagens → E8 cobertura das três rotas
 ```
 
 E7 pode começar com inventário e amostras após E2; sua integração de resultados depende dos eventos de E5. Não produzir todo o pacote de arte/áudio antes de validar o primeiro trecho. Saúde S1–S4 serve de piloto; o aceite final inclui Saúde S5–S8, GranaGo e Compasso S1–S8 e conteúdo comum. Nenhuma etapa depende de criar um sistema genérico de “minigames”.
@@ -133,25 +133,33 @@ E7 pode começar com inventário e amostras após E2; sua integração de result
 - [ ] Jogar reservas diferentes nas três rotas; conferir minutos/energia e documentos gerados. Recalcular orçamento se algum custo/janela for alterado; não prometer concluir todos os favores.
 - [ ] Rodar matriz/testes/lint, atualizar guia e commit.
 
-## E7 — Sons de ação e presença dos personagens (P1)
+## E7 — Sons de ação, vocalizações e emotes dos personagens (P1)
 
-**Cobertura:** R11, R13, R21, **R22**. **Dependências:** E2 para transporte; E4/E5 para integração final.
+**Cobertura:** R11, R13, R21, **R22, R23**. **Dependências:** E2 para transporte; E4/E5 para integração final.
 
 **Arquivos:** `game/logic/audio_local.rpy`, `audio_crossfade.rpy`; `game/data/audio_local.json`, `audio_voice_cues.json`, `audio_sfx_cues.json`, `audio_transition_cues.json`; assets em `game/audio/local/` conforme caminhos efetivos do manifest. Usar `tools/audio/README.md` e scripts de inventário/produção/mix existentes. Ampliar `tools/test_audio_sfx_runtime.py`, `test_audio_transition_runtime.py`, `test_audio_npc_direction.py`, `game/tests/audio_direction.rpy` e `audio_local.rpy`.
 
 **Contrato:** som vem de evento real com semântica definida, não de getter/render. Reações respeitam personagem, contexto, antirrepetição e preferências. Não adicionar síntese em runtime nem tratar quantidade de arquivos como prova de uso.
 
+**Arquivos dos emotes:** ampliar `game/scripts/mechanics/reacoes_visuais.rpy` e `game/tests/reacoes_visuais.rpy`; integrar chamadas editoriais nas cenas sob `game/story/`. Preferência em `game/screens.rpy` e no local de preferências já adotado; desenhos próprios em `game/gui/emotes/` caso use arquivos. Não renomear os labels de reação existentes nem substituir o sinal de releitura de documento por um emote de pessoa.
+
+**Interface proposta:** `vn_emote_mostrar(personagem, tipo)` aceita tag canônica do personagem e `surpresa|duvida|reflexao`; sem personagem visível, não mostra sinal flutuante. `vn_emote_limpar()` remove a apresentação transitória sem alterar partida. As funções não registram acerto, amizade, tempo ou posse.
+
 - [ ] Inventariar por evento e personagem os arquivos atuais, gatilhos, volumes, supressões e variantes. Priorizar Saúde S1–S4; conferir se cues de texto exato ainda encontram as falas atuais.
 - [ ] Executar trecho normal com logs de cue elegível, disparo/supressão e arquivo; ouvir com música/ambiência. Registrar o maior intervalo entre reações e quais oportunidades de concordância, dúvida, percepção e risos ficaram silenciosas. Não usar autopiloto acelerado para decidir ritmo/volume.
 - [ ] Produzir um piloto original de confirmação, adequado, revisão, retorno de item, conclusão e fim do dia; identidade comum com intensidades distintas. Comparar com o mix atual em trecho jogável antes de substituir o conjunto.
 - [ ] Selecionar/produzir variantes dos gestos de voz mais usados por personagem. Curar contexto e alternância; usar a hipótese de uma reação a cada 4–8 falas elegíveis para ensaio, sem timer automático, sem fala em todo balão e sem eliminar silêncio dirigido.
+- [ ] Desenhar a família própria `!`, `?` e `...`, com contorno legível e sem emoji de sistema; conferir folha conjunta em fundo claro/escuro. Documentar formas, uso, dimensões e autoria. Ensaiar permanência de 0,8–1,4 s e entrada suave, sem espera obrigatória.
+- [ ] Implementar ancoragem acima da cabeça por tag/pose, acompanhando posição, zoom e câmera; ajustar margens e evitar rosto/HUD. Testar dois e três personagens, penteados e alturas diferentes, personagem reagindo sem estar falando e ausência do alvo.
+- [ ] Curar os momentos de surpresa, dúvida e reflexão em cada rota e nos encontros de Joice/favores; combinar com expressão e som onde adequado. Chamadas explícitas, sem disparo genérico pela pontuação das falas e sem sinal a cada linha. Produzir lista cena → personagem → motivo → emote para validar a distribuição.
+- [ ] Ampliar testes de reações: exibição/remoção sem mudança de estado; avanço/troca de cena/modal, save/load, skip e rollback sem sinal residual. Com movimento reduzido, sinal estático; com emotes desativados, sem sinal e sem perda de informação. Conferir texto maior e sons desligados, além de sobreposição e foco no motor.
 - [ ] Integrar sinais aprovados a aquisição/devolução, mensagem, decisão e missão com prioridades; preservar mixers, mute, supressão em skip/rollback e caudas de transporte. Testar que confirmação não mascara um resultado e que rolar histórico não toca nova voz.
 - [ ] Escutar amostras de 5–10 min de cada campanha, mais Joice/favor e encerramento; testar avanço normal/rápido, fone/alto-falante. Conferir identidade vocal, repetição, picos/clipping e inteligibilidade. Documentar o que depende de avaliação humana e o que foi medido.
 - [ ] Registrar proveniência/licença, aprovação das amostras, caminhos e hashes; atualizar `docs/guia/audio.md` e catálogo somente após integração. Testes direcionados/lint e commit.
 
 ## E8 — Aplicar ao jogo inteiro e fechar a validação (P1/P2)
 
-**Cobertura:** todos os R01–R22. **Dependências:** E1–E7.
+**Cobertura:** todos os R01–R23. **Dependências:** E1–E7.
 
 **Arquivos:** cenas sob `game/story/act1_descoberta/` até `act5_implementacao/`, `rota_startup/`, `rota_corporativo/`, `intermissoes/`, `favores/`, `joice.rpy` e `epilogue/`; oficinas, documentos e dados correspondentes. Ampliar `game/tests/ponta_a_ponta.rpy`, `revisao_percursos.rpy`, `rotas.rpy` e autopiloto. Criar `docs/validacao/evolucao-jogabilidade-<data>.md` e atualizar os guias relacionados.
 
@@ -160,8 +168,8 @@ E7 pode começar com inventário e amostras após E2; sua integração de result
 - [ ] Dar contexto específico por rota: fluxo clínico fictício, lançamentos/exclusão GranaGo, chamados/perfis/publicação Compasso. Reutilizar fatos/artefatos já escritos e manter o resultado final baseado em entrega/evidência atual.
 - [ ] Validar cada favor e cenário comum que empresta/devolve item, troca local ou recebe mensagem; confirmar destinos, presença, horários, acessos restritos e efeitos no mundo. Aumentar ludicidade sem extrapolar o orçamento de uma única partida.
 - [ ] Jogar as três campanhas do início ao epílogo com percursos que cubram acerto, erro, ajuda, reserva/ausência, lista/mapa e pular tempo livre. Complementar com testes de saves antigos e ramificações não cobertas pelo percurso principal.
-- [ ] Fazer revisão visual e escuta dirigida nas mudanças de semana, dispositivos, HUD, oficinas e encerramentos; comparar com as 21 evidências e R22. Capturas/testes não substituem avaliação de leitura e ritmo.
-- [ ] Publicar matriz R01–R22 → cenas corrigidas → teste → captura/escuta → limite pendente. Rodar verificação final, commitar e integrar na `main` local; limpar somente temporários e worktrees próprios conforme as regras do projeto.
+- [ ] Fazer revisão visual e escuta dirigida nas mudanças de semana, dispositivos, HUD, oficinas e encerramentos; comparar com as 21 evidências, R22 e R23. Conferir a distribuição dos emotes, quem reage, clareza e excesso. Capturas/testes não substituem avaliação de leitura e ritmo.
+- [ ] Publicar matriz R01–R23 → cenas corrigidas → teste → captura/escuta → limite pendente. Rodar verificação final, commitar e integrar na `main` local; limpar somente temporários e worktrees próprios conforme as regras do projeto.
 
 ## Comandos e evidências de verificação
 
