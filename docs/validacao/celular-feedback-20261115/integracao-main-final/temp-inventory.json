@@ -1,0 +1,69 @@
+﻿{
+    "task":  "task_9231c3d06910",
+    "paths":  [
+                  {
+                      "path":  "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1",
+                      "exists":  true,
+                      "files":  1372,
+                      "bytes":  227052964,
+                      "reparse_points":  0,
+                      "reason":  "Previously blocked deletion; not retried per coordinator instruction",
+                      "owner":  "Coordinator",
+                      "review_date":  "2026-11-15"
+                  },
+                  {
+                      "path":  "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run2",
+                      "exists":  true,
+                      "files":  1229,
+                      "bytes":  24478465,
+                      "reparse_points":  0,
+                      "reason":  "Previously blocked deletion; not retried per coordinator instruction",
+                      "owner":  "Coordinator",
+                      "review_date":  "2026-11-15"
+                  },
+                  {
+                      "path":  "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run3",
+                      "exists":  true,
+                      "files":  1225,
+                      "bytes":  27370471,
+                      "reparse_points":  0,
+                      "reason":  "Previously blocked deletion; not retried per coordinator instruction",
+                      "owner":  "Coordinator",
+                      "review_date":  "2026-11-15"
+                  },
+                  {
+                      "path":  "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final",
+                      "exists":  true,
+                      "files":  1249,
+                      "bytes":  45672060,
+                      "reparse_points":  0,
+                      "reason":  "Raw final evidence retained for coordinator review; cleanup after review",
+                      "owner":  "Coordinator",
+                      "review_date":  "2026-11-15"
+                  }
+              ],
+    "active_task_processes":  [
+
+                              ],
+    "docker":  "Not used; none created or removed",
+    "removed_worktrees":  [
+
+                          ],
+    "removed_branches":  [
+
+                         ],
+    "worktree_retained":  "C:/Users/Felipe/orca/workspaces/Requirements-Whisper/celular-feedback-fix",
+    "worktree_reason":  "Coordinator closes after final report and integration",
+    "volumes":  [
+                    {
+                        "Name":  "C",
+                        "Free":  79372050432,
+                        "Used":  919731081216
+                    },
+                    {
+                        "Name":  "X",
+                        "Free":  308656967680,
+                        "Used":  691529342976
+                    }
+                ]
+}

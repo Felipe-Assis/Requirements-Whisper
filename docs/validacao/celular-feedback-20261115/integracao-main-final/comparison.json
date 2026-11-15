@@ -1,0 +1,11 @@
+{
+  "equal": true,
+  "categories": {
+    "snapshot_sources": true,
+    "canonical_sources": true,
+    "generated_searchpath": true,
+    "fonts": true,
+    "real_savedirs": true
+  },
+  "main_head_after": "62795292d0f2b29a118fea6560460c24a6ca2ff0"
+}

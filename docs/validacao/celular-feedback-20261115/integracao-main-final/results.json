@@ -1,0 +1,84 @@
+[
+  {
+    "target": "lint",
+    "log": "lint.log",
+    "exit": 0,
+    "pid": 43116,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\sdk",
+      "lint",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\saves"
+    ]
+  },
+  {
+    "target": "celular_feedback",
+    "log": "celular_feedback.log",
+    "exit": 0,
+    "pid": 55244,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\sdk",
+      "test",
+      "celular_feedback",
+      "--report-detailed",
+      "--overwrite-screenshots",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\saves"
+    ]
+  },
+  {
+    "target": "retornos_continuidade::startup_mensagem_sinal_antes_da_fala",
+    "log": "startup_sinal.log",
+    "exit": 0,
+    "pid": 41280,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\sdk",
+      "test",
+      "retornos_continuidade::startup_mensagem_sinal_antes_da_fala",
+      "--report-detailed",
+      "--overwrite-screenshots",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\saves"
+    ]
+  },
+  {
+    "target": "intermissoes::ponto_salvo_avanca_uma_vez",
+    "log": "ponto_salvo.log",
+    "exit": 0,
+    "pid": 49412,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\sdk",
+      "test",
+      "intermissoes::ponto_salvo_avanca_uma_vez",
+      "--report-detailed",
+      "--overwrite-screenshots",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\saves"
+    ]
+  },
+  {
+    "target": "emotes_personagens::n2_load_atravessando_troca_de_pessoa",
+    "log": "emotes_n2_load.log",
+    "exit": 0,
+    "pid": 51832,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\sdk",
+      "test",
+      "emotes_personagens::n2_load_atravessando_troca_de_pessoa",
+      "--report-detailed",
+      "--overwrite-screenshots",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\integracao-main-final\\saves"
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+from pathlib import Path
+import subprocess, hashlib, json, os, re
+
+run = Path('X:/dev-tmp/requirements-whisper/celular-feedback-20261115/integracao-main-final')
+snapshot = run / 'sdk'
+canonical = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+sdk = Path('C:/Program Files (x86)/renpy-8.5.3-sdk')
+git = lambda *args: subprocess.check_output(['git', *args])
+target = git('rev-parse', 'main').decode().strip()
+assert git('-C', str(canonical), 'rev-parse', 'HEAD').decode().strip() == target
+assert not git('-C', str(canonical), 'diff', '--name-only', target, '--', 'game')
+run.mkdir(parents=True, exist_ok=True)
+(run / 'tmp').mkdir(exist_ok=True)
+records = []
+for rel in git('ls-tree', '-r', '--name-only', target, '--', 'game').decode().splitlines():
+    if not rel.endswith('.rpy'):
+        continue
+    data = git('show', target + ':' + rel)
+    dst = snapshot / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    assert (canonical / rel).read_bytes().replace(b'\r\n', b'\n') == data.replace(b'\r\n', b'\n')
+    records.append({'path': rel, 'sha256': hashlib.sha256(data).hexdigest()})
+generated = snapshot / 'game/zz_final_assets.rpy'
+generated.write_text('init -999 python:\n    config.searchpath.append(' + repr(str(canonical / 'game')) + ')\n', encoding='utf-8')
+font_paths = [sdk / 'renpy/common' / name for name in ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'TwemojiCOLRv0.ttf')]
+for rel in git('ls-tree', '-r', '--name-only', target, '--', 'game').decode().splitlines():
+    if Path(rel).suffix.lower() in ('.ttf', '.otf'):
+        font_paths.append(canonical / rel)
+save_name = re.search(r'define config.save_directory = "([^"]+)"', git('show', target + ':game/options.rpy').decode()).group(1)
+real_saves = [canonical / 'game/saves', Path(os.environ['APPDATA']) / 'RenPy' / save_name]
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def save_meta(path):
+    rows = sorted((str(p.relative_to(path)), p.stat().st_size, p.stat().st_mtime_ns) for p in path.rglob('*') if p.is_file()) if path.exists() else []
+    return {'path': str(path), 'exists': path.exists(), 'files': len(rows), 'metadata_sha256': hashlib.sha256(json.dumps(rows).encode()).hexdigest()}
+
+def proof():
+    return {'snapshot_sources': {r['path']: digest(snapshot / r['path']) for r in records},
+            'canonical_sources': {r['path']: digest(canonical / r['path']) for r in records},
+            'generated_searchpath': digest(generated),
+            'fonts': {str(p): digest(p) for p in font_paths},
+            'real_savedirs': [save_meta(p) for p in real_saves]}
+
+before = proof()
+(run / 'before.json').write_text(json.dumps(before, indent=2), encoding='utf-8')
+(run / 'sources.json').write_text(json.dumps({'tested_head': target, 'source': 'Git objects at frozen main HEAD; no overlays',
+    'canonical': str(canonical), 'snapshot': str(snapshot), 'records': records,
+    'generated_test_infrastructure': str(generated)}, indent=2), encoding='utf-8')
+print('Frozen HEAD:', target, 'sources:', len(records), flush=True)
+env = dict(os.environ, RENPY_PATH_TO_SAVES=str(run / 'secondary'),
+           RW_INSPECAO_DIR=str(run / 'capturas'), RW_INSPECAO_FASE='final',
+           SDL_AUDIODRIVER='dummy', RENPY_RENDERER='angle2',
+           TEMP=str(run / 'tmp'), TMP=str(run / 'tmp'), PYTHONDONTWRITEBYTECODE='1')
+targets = [('lint', 'lint'), ('celular_feedback', 'celular_feedback'),
+    ('retornos_continuidade::startup_mensagem_sinal_antes_da_fala', 'startup_sinal'),
+    ('intermissoes::ponto_salvo_avanca_uma_vez', 'ponto_salvo'),
+    ('emotes_personagens::n2_load_atravessando_troca_de_pessoa', 'emotes_n2_load')]
+results = []
+active = None
+try:
+    for suite, name in targets:
+        cmd = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py'), str(snapshot)]
+        cmd += ['lint'] if suite == 'lint' else ['test', suite, '--report-detailed', '--overwrite-screenshots']
+        cmd += ['--savedir', str(run / 'saves')]
+        with (run / (name + '.log')).open('w', encoding='utf-8') as log:
+            active = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
+            (run / 'active.json').write_text(json.dumps({'pid': active.pid, 'command': cmd, 'owner': 'task_9231c3d06910'}), encoding='utf-8')
+            code = active.wait(timeout=300)
+        results.append({'target': suite, 'log': name + '.log', 'exit': code, 'pid': active.pid, 'command': cmd})
+        active = None
+        (run / 'results.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
+        print(name, code, flush=True)
+finally:
+    if active is not None and active.poll() is None:
+        active.terminate()
+        active.wait(timeout=15)
+    after = proof()
+    (run / 'after.json').write_text(json.dumps(after, indent=2), encoding='utf-8')
+    (run / 'comparison.json').write_text(json.dumps({'equal': before == after,
+        'categories': {key: before[key] == after[key] for key in before},
+        'main_head_after': git('rev-parse', 'main').decode().strip()}, indent=2), encoding='utf-8')
+    (run / 'retention.json').write_text(json.dumps({'owner': 'task_9231c3d06910', 'path': str(run),
+        'reason': 'Retain for coordinator final review; archive evidence before cleanup', 'review_date': '2026-11-15'}, indent=2), encoding='utf-8')
+assert before == after, 'Source, font or real-save metadata changed; inspect before/after'
+raise SystemExit(any(result['exit'] for result in results))
