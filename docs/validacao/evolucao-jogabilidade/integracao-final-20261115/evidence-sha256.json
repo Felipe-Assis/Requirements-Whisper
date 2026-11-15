@@ -326,8 +326,10 @@
   },
   {
     "path": "zz_final_observer.rpy.txt",
-    "sha256": "7287ac69dbb9a561a628b92420999a9ddb5ed9f5a0ba117755027031906b633a",
-    "bytes": 4598
+    "sha256": "6b5b99fc0cff56fd1518c3d71206c03dff74d9efc3c8b7ed2ae43f8d46319b4c",
+    "bytes": 4597,
+    "original_instrumentation_sha256": "7287ac69dbb9a561a628b92420999a9ddb5ed9f5a0ba117755027031906b633a",
+    "normalization": "Trailing blank lines at EOF removed from archived text only; executed instrumentation unchanged."
   },
   {
     "path": "zz_final_observe_more.rpy.txt",

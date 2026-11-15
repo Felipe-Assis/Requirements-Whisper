@@ -87,4 +87,3 @@ testsuite integracao_final_abertura:
         assert eval rw_minutos() == portal_vaga(rota)["convite_hora"][0] * 60 + portal_vaga(rota)["convite_hora"][1]
         assert eval "scene_1_quarto_curriculo_legado" not in rw_final.labels and "scene_1_quarto_vaga_legado" not in rw_final.labels
         $ rw_final.record("fluxo_real_" + rota, {"rota": rota, "labels": list(rw_final.labels), "hora_chegada": [game_hour, game_minute], "nome": player_name, "genero": player_gender, "texto_maior": persistent.texto_maior, "legacy_profile": "scene_1_quarto_curriculo_legado" in rw_final.labels, "legacy_vaga": "scene_1_quarto_vaga_legado" in rw_final.labels})
-
