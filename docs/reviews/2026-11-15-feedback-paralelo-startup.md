@@ -1,0 +1,27 @@
+# Feedback paralelo: Startup e revisão dos NPCs
+
+Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-11-15-feedback-paralelo-startup/`.
+
+- [x] Registrar os relatos e preservar as capturas.
+- [ ] **Em andamento:** corrigir posição das consultas e investigar enquadramento e continuidade ao terminar a semana.
+- [ ] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna.
+- [x] Apresentar nova proposta de Edson, sem substituir suas poses.
+- [ ] Obter aprovação de Edson antes de propagar seu novo desenho.
+- [ ] Propagar a barba cheia de Otávio, aprovada pelo autor, preservando expressões e figurinos.
+- [ ] Revisar, testar, integrar na main local e registrar limpeza e limitações.
+
+## Relatos
+
+1. O botão “Consultar: GranaGo · painel da equipe” cobre personagens. Mover consultas para uma área de canto, respeitando HUD, falas, escolhas e demais janelas. Captura 01.
+2. O terraço noturno aparece às 15h. Criar variação de dia, com outra iluminação e ocupação coerente, sem substituir a arte da festa noturna. Captura 02.
+3. A passagem de fim da semana 1 da Startup mostra fundo preto e texto cortado/deslocado. Investigar também a transformação/câmera herdada. Captura 03.
+4. Rever a sequência resumo do tempo livre → casa → viagem novamente para casa. A segunda saída, quando necessária ao incidente do GranaGo, deve ser mostrada e contextualizada; evitar retornos duplicados, relógio regressivo e custos inconsistentes. Capturas 04–07. O resumo ainda mostra o local antigo sobre a fachada da república.
+5. Otávio aprovado com barba cheia. Para Edson, propor aparência de cerca de 35 anos, pele um pouco mais escura, olhos e sobrancelhas mais adequados e linha frontal do cabelo mais baixa e natural. Rever a semelhança das polos: os personagens pertencem a organizações diferentes, portanto não pressupor uniforme comum. Proposta com camiseta de trabalho sob o colete; aprovação ainda pendente.
+
+## Referências de arte
+
+`proposta-npcs-01.png`: primeira proposta; Otávio aprovado. `proposta-npcs-02.png`: Edson revisado; conceito para avaliação, não asset de produção. Ambas geradas com imagegen embutido a partir dos sprites do jogo, mantendo traço estilizado, sem realismo.
+
+## Causas iniciais encontradas
+
+O botão de consulta usa `xpos 180 / ypos 195` em `conteudos_localidades.rpy`. O terraço tem somente `startup_terraco_noite` no POI. `st_03_casa_sem1.sabado` acrescenta uma viagem após o retorno da sexta, introduzida por `centered` sobre `scene black`. A correção deve considerar o fluxo narrativo completo e saves anteriores, não apenas ocultar telas.
