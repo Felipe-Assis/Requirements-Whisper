@@ -35,14 +35,14 @@ label scene_21_avaliacao_final:
 
     # Transição: trajeto até o instituto
     scene bg transito_tarde
-    with dissolve
+    with (dissolve if im_animacoes_ligadas() else None)
     $ set_time(14, 0)
     play sound "audio/effects/bus.ogg"
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 
     # Chegada ao Instituto
     call cenario_chegada("instituto", forcar=True) from _cn_avaliacao_instituto
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
     play sound "audio/effects/passos.ogg"
     "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
 

@@ -12,7 +12,7 @@ label co_08_casa_sem2:
 
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
-        with fade
+        with (fade if im_animacoes_ligadas() else None)
 
         play sound "audio/effects/bus.ogg"
         "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
@@ -25,7 +25,7 @@ label co_08_casa_sem2:
 
     play music music_home_dreamy fadein 1.5
     scene bg quarto_noite
-    with fade
+    with (fade if im_animacoes_ligadas() else None)
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
     show item notebook_aberto as notebook at notebook_na_mesa
