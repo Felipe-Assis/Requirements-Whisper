@@ -1,0 +1,76 @@
+from pathlib import Path
+import os
+import sys
+import subprocess
+import json
+import hashlib
+import tempfile
+import contextlib
+import unittest
+import time
+
+RUN = Path(__file__).resolve().parent
+PROJECT = RUN / "main-python"
+OWNED = RUN / "python-temp"
+OWNED.mkdir(exist_ok=True)
+os.environ.update(TEMP=str(OWNED), TMP=str(OWNED),
+                  RW_CATALOG_TEST_DIR=str(OWNED / "catalog-fixtures"),
+                  PYTHONIOENCODING="utf-8")
+os.chdir(PROJECT)
+sys.path.insert(0, str(PROJECT))
+HEAD = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
+assert HEAD == "1ef35e044abe088e23949bdfdd8fe0ad148d3fdc"
+source_paths = [p for p in subprocess.check_output(["git", "ls-files", "-z"]).decode().strip("\0").split("\0")
+                if p.startswith(("game/", "tools/")) and p.endswith((".rpy", ".py", ".json"))]
+before = {p: hashlib.sha256((PROJECT / p).read_bytes()).hexdigest() for p in source_paths}
+source_digest = hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()
+old_tempdir = tempfile.tempdir
+old_mkdtemp, old_mkstemp = tempfile.mkdtemp, tempfile.mkstemp
+temp_requests = []
+
+def owned_mkdtemp(suffix=None, prefix=None, dir=None):
+    path = old_mkdtemp(suffix=suffix, prefix=prefix, dir=str(OWNED))
+    temp_requests.append({"requested_parent": str(dir), "actual": path})
+    return path
+
+def owned_mkstemp(suffix=None, prefix=None, dir=None, text=False):
+    result = old_mkstemp(suffix=suffix, prefix=prefix, dir=str(OWNED), text=text)
+    temp_requests.append({"requested_parent": str(dir), "actual": result[1]})
+    return result
+
+started = time.monotonic()
+result = None
+try:
+    tempfile.tempdir = str(OWNED)
+    tempfile.mkdtemp, tempfile.mkstemp = owned_mkdtemp, owned_mkstemp
+    with (RUN / "python-discover.txt").open("w", encoding="utf-8") as output:
+        output.write(f"source_branch=main tested_commit={HEAD}\n")
+        output.write(f"snapshot={PROJECT}\nsource_files_sha256={source_digest}\n")
+        provenance = json.loads((RUN / "proveniencia-main.json").read_text(encoding="utf-8"))
+        output.write("font_DejaVuSans_sha256=" + provenance["sdk_fonts"][0]["sha256"] + "\n")
+        output.write("command=python -m unittest discover -s tools -p test_*.py\n")
+        output.write("Only temporary-directory allocation is redirected to this execution; assertions and product inputs are unchanged.\n\n")
+        output.flush()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            program = unittest.main(module=None,
+                argv=["unittest", "discover", "-s", "tools", "-p", "test_*.py"],
+                exit=False)
+            result = program.result
+finally:
+    tempfile.mkdtemp, tempfile.mkstemp = old_mkdtemp, old_mkstemp
+    tempfile.tempdir = old_tempdir
+    changed_sources = [p for p in source_paths if hashlib.sha256((PROJECT / p).read_bytes()).hexdigest() != before[p]]
+    tracked_changes = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"]).decode()
+    summary = {"source_branch": "main", "tested_commit": HEAD, "snapshot": str(PROJECT),
+               "source_files_sha256": source_digest, "seconds": round(time.monotonic() - started, 3),
+               "tests": result.testsRun if result else None,
+               "failures": [str(case) for case, _ in result.failures] if result else None,
+               "errors": [str(case) for case, _ in result.errors] if result else None,
+               "skipped": [(str(case), reason) for case, reason in result.skipped] if result else None,
+               "successful": result.wasSuccessful() if result else False,
+               "source_changes": changed_sources, "tracked_changes": tracked_changes,
+               "temp_requests": temp_requests,
+               "remaining_temporary_files": [str(p) for p in OWNED.rglob("*") if p.is_file()]}
+    (RUN / "python-resultados.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({k: v for k, v in summary.items() if k not in ("temp_requests", "skipped")}, ensure_ascii=False, indent=2))
+raise SystemExit(0 if result and result.wasSuccessful() else 1)

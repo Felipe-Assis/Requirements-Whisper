@@ -1,0 +1,90 @@
+[
+  {
+    "id": "intro.inventory",
+    "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+    "patterns": [
+      {
+        "pattern": "show screen inventory_button",
+        "matches": true
+      },
+      {
+        "pattern": "jump scene_2_escritorio",
+        "matches": true
+      },
+      {
+        "pattern": "chosen_job = \"saude\"",
+        "matches": false
+      },
+      {
+        "pattern": "chosen_job = \"startup\"",
+        "matches": false
+      },
+      {
+        "pattern": "chosen_job = \"corporativo\"",
+        "matches": false
+      },
+      {
+        "pattern": "add_to_inventory\\(\"notebook\"\\)",
+        "matches": true
+      },
+      {
+        "pattern": "add_to_inventory\\(\"celular\"\\)",
+        "matches": true
+      },
+      {
+        "pattern": "add_to_inventory\\(\"bloco_de_notas\"\\)",
+        "matches": true
+      },
+      {
+        "pattern": "add_to_inventory\\(\"caneta\"\\)",
+        "matches": true
+      },
+      {
+        "pattern": "add_to_inventory\\(\"mochila\"\\)",
+        "matches": true
+      },
+      {
+        "pattern": "add_to_inventory\\(\"garrafinha\"\\)",
+        "matches": true
+      }
+    ]
+  },
+  {
+    "id": "inventory.hover",
+    "path": "game/scripts/mechanics/inventory_screen.rpy",
+    "patterns": [
+      {
+        "pattern": "idle \"item mochila_idle\"",
+        "matches": true
+      },
+      {
+        "pattern": "hover \"item mochila_aberta_vazia_idle\"",
+        "matches": false
+      },
+      {
+        "pattern": "action ShowMenu\\(\"inventory_screen\"\\)",
+        "matches": false
+      },
+      {
+        "pattern": "focus_mask True",
+        "matches": true
+      },
+      {
+        "pattern": "id \"hud_mochila\"",
+        "matches": true
+      },
+      {
+        "pattern": "at hud_mochila_escala",
+        "matches": true
+      },
+      {
+        "pattern": "xpos 22\\b",
+        "matches": true
+      },
+      {
+        "pattern": "ypos \\(HUD_TOPO \\+ 6\\)",
+        "matches": true
+      }
+    ]
+  }
+]

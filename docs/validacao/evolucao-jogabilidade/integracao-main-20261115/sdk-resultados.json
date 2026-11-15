@@ -1,0 +1,353 @@
+[
+  {
+    "suite": "lint",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 9.406,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "lint",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-lint"
+    ],
+    "summary": []
+  },
+  {
+    "suite": "portal_integracao",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 16.078,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "portal_integracao",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-portal_integracao",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  2958 skipped |     0 not run",
+      "[rpytest] Test hooks :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :     6 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "portal_vagas",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 34.641,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "portal_vagas",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-portal_vagas",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    16 passed |     0 xfailed |     0 failed |     0 xpassed |  2945 skipped |     0 not run",
+      "[rpytest] Test hooks :    17 |    17 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    78 |    78 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "tutorial_preferencias",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 6.453,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "tutorial_preferencias",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-tutorial_preferencias",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2959 skipped |     0 not run",
+      "[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :     6 |     6 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "tutorial_guiado",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 20.375,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "tutorial_guiado",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-tutorial_guiado",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |  2952 skipped |     0 not run",
+      "[rpytest] Test hooks :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    35 |    35 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "dispositivos",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 20.157,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "dispositivos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2951 skipped |     0 not run",
+      "[rpytest] Test hooks :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    32 |    32 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "dispositivos_feedback",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 12.0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "dispositivos_feedback",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos_feedback",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |  2956 skipped |     0 not run",
+      "[rpytest] Test hooks :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    10 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "dispositivos_emote",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 9.469,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "dispositivos_emote",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos_emote",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |  2958 skipped |     0 not run",
+      "[rpytest] Test hooks :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :     7 |     7 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "dispositivos_sem_duplicacao",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 7.25,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "dispositivos_sem_duplicacao",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos_sem_duplicacao",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2959 skipped |     0 not run",
+      "[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "dispositivos_mute_emotes",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 7.672,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "dispositivos_mute_emotes",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-dispositivos_mute_emotes",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  2959 skipped |     0 not run",
+      "[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "revisao_aprendizagem",
+    "exit_code": 1,
+    "status": "FAILED",
+    "seconds": 120.125,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "revisao_aprendizagem",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-revisao_aprendizagem",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    38 passed |     0 xfailed |     2 failed |     0 xpassed |  2921 skipped |     0 not run",
+      "[rpytest] Test hooks :    81 |    81 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :   196 |   196 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: FAILED"
+    ]
+  },
+  {
+    "suite": "documentos_estudos",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 42.969,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "documentos_estudos",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-documentos_estudos",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    17 passed |     0 xfailed |     0 failed |     0 xpassed |  2944 skipped |     0 not run",
+      "[rpytest] Test hooks :    35 |    35 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    49 |    49 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "audio_local",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 23.093,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "audio_local",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-audio_local",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2951 skipped |     0 not run",
+      "[rpytest] Test hooks :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    25 |    25 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "audio_reacoes",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 21.985,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "audio_reacoes",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-audio_reacoes",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |    10 passed |     0 xfailed |     0 failed |     0 xpassed |  2951 skipped |     0 not run",
+      "[rpytest] Test hooks :    21 |    21 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    34 |    34 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  },
+  {
+    "suite": "e8_main_abertura_real",
+    "exit_code": 0,
+    "status": "PASSED",
+    "seconds": 21.297,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\Requirements-Whisper\\sol-e8-main-20261115a\\sdk-main",
+      "test",
+      "e8_main_abertura_real",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\sol-e8-main-20261115a\\saves-e8_main_abertura_real",
+      "--hide-execution",
+      "all",
+      "--overwrite-screenshots"
+    ],
+    "summary": [
+      "[rpytest] Test cases :  2961 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |  2957 skipped |     0 not run",
+      "[rpytest] Test hooks :     9 |     9 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run",
+      "[rpytest] Assertions :    26 |    26 passed |     0 xfailed |     0 failed |     0 xpassed |",
+      "[rpytest] Status: PASSED"
+    ]
+  }
+]
