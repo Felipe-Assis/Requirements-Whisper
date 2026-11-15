@@ -1,0 +1,35 @@
+from pathlib import Path
+import subprocess, hashlib, json
+
+run = Path('X:/dev-tmp/requirements-whisper/celular-feedback-20261115/run3')
+snapshot = run / 'sdk'
+canonical = Path('C:/Users/Felipe/Documents/GitHub/Renpy Projects/Requirements-Whisper')
+target = '2ce2beb6a144fcfb3ea4d92f83695032bb9268da'
+git = lambda *args: subprocess.check_output(['git', *args])
+base = git('show', '8b02252:game/scripts/mechanics/hud_faixa.rpy')
+expected = base.replace(b'"interior_observar", "quarto_objetos")', b'"interior_observar", "quarto_objetos", "im_resumo")')
+expected = expected.replace(b'"im_deslocamento", "im_transicao", "im_resumo",', b'"im_deslocamento", "im_transicao",')
+assert expected != base
+assert expected == git('show', target + ':game/scripts/mechanics/hud_faixa.rpy')
+assert git('-C', str(canonical), 'diff', '--name-only', target, '--', 'game') == b''
+records = []
+for rel in git('ls-tree', '-r', '--name-only', target, '--', 'game', 'tools').decode().splitlines():
+    if not rel.endswith('.rpy') and rel != 'tools/test_hud_resumo.py':
+        continue
+    data = git('show', target + ':' + rel)
+    original = hashlib.sha256(data).hexdigest()
+    if rel == 'game/tests/celular_feedback.rpy':
+        needle = b'        assert eval hud_avisos_esperam()\n'
+        assert data.count(needle) == 1
+        data = data.replace(needle, needle + b'        assert eval hud_local_dados() is None\n')
+    path = snapshot / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    records.append({'path': rel, 'commit_sha256': original, 'snapshot_sha256': hashlib.sha256(data).hexdigest()})
+(snapshot / 'game/zz_feedback_paths.rpy').write_text('init -999 python:\n    config.searchpath.append(' + repr(str(canonical / 'game')) + ')\n', encoding='utf-8')
+(run / 'sources.json').write_text(json.dumps({'requested_base': '8b02252', 'fix_commit': 'c982a3b',
+    'tested_composition': target, 'hud_production_equals_8b_plus_two_line_fix': True,
+    'canonical_game_tracked_diff': [], 'assets_read_from': str(canonical / 'game'),
+    'test_only_overlay': 'One assertion that hud_local_dados is None while im_resumo is open; no production overlay',
+    'records': records}, indent=2), encoding='utf-8')
+print('Snapshot:', snapshot, 'files:', len(records))

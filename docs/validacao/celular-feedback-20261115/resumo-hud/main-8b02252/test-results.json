@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "celular_feedback::resumo_pausa_avisos_sem_consumir_fila",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run3\\sdk",
+      "test",
+      "celular_feedback::resumo_pausa_avisos_sem_consumir_fila",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run3\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "celular_feedback::rollback_nao_deixa_aviso_da_linha_abandonada",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run3\\sdk",
+      "test",
+      "celular_feedback::rollback_nao_deixa_aviso_da_linha_abandonada",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run3\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  }
+]

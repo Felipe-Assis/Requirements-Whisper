@@ -1,0 +1,2011 @@
+{
+  "requested_base": "8b02252",
+  "fix_commit": "c982a3b",
+  "tested_composition": "2ce2beb6a144fcfb3ea4d92f83695032bb9268da",
+  "hud_production_equals_8b_plus_two_line_fix": true,
+  "canonical_game_tracked_diff": [],
+  "assets_read_from": "C:\\Users\\Felipe\\Documents\\GitHub\\Renpy Projects\\Requirements-Whisper\\game",
+  "test_only_overlay": "One assertion that hud_local_dados is None while im_resumo is open; no production overlay",
+  "records": [
+    {
+      "path": "game/data/ambiguidade_dados.rpy",
+      "commit_sha256": "31dec8ef59e7364799cf520be96fb1b00bf675fa11db43f467f94b486e770681",
+      "snapshot_sha256": "31dec8ef59e7364799cf520be96fb1b00bf675fa11db43f467f94b486e770681"
+    },
+    {
+      "path": "game/data/audio_library.rpy",
+      "commit_sha256": "fcfb5e1fcd01f1fa7fc37cad768daf89ffcb6f3edc50656f70b695974b824be5",
+      "snapshot_sha256": "fcfb5e1fcd01f1fa7fc37cad768daf89ffcb6f3edc50656f70b695974b824be5"
+    },
+    {
+      "path": "game/data/backgrounds.rpy",
+      "commit_sha256": "3bd35d269aa5da6f71b55df90efcdd92a4b0970014407da7205d28db176c686b",
+      "snapshot_sha256": "3bd35d269aa5da6f71b55df90efcdd92a4b0970014407da7205d28db176c686b"
+    },
+    {
+      "path": "game/data/campeonato.rpy",
+      "commit_sha256": "14fe9862af19bb669615fbe5d9e2ed54dd6e53670915c3d3b9c9583795c1c808",
+      "snapshot_sha256": "14fe9862af19bb669615fbe5d9e2ed54dd6e53670915c3d3b9c9583795c1c808"
+    },
+    {
+      "path": "game/data/campus_rotina.rpy",
+      "commit_sha256": "4574815f51d0f7885fdf215d010486239607d776cfa980b3315227d8f9f94e7c",
+      "snapshot_sha256": "4574815f51d0f7885fdf215d010486239607d776cfa980b3315227d8f9f94e7c"
+    },
+    {
+      "path": "game/data/cenarios_novos.rpy",
+      "commit_sha256": "d68a7c44da0dc87d1b1a535deae09f82b8fdddbdfde8a61420ad6e60b520bebf",
+      "snapshot_sha256": "d68a7c44da0dc87d1b1a535deae09f82b8fdddbdfde8a61420ad6e60b520bebf"
+    },
+    {
+      "path": "game/data/cgs.rpy",
+      "commit_sha256": "c901c3046d915c73c118af1e4cbcd15dc959cbf9eeae1c1b097708f712567835",
+      "snapshot_sha256": "c901c3046d915c73c118af1e4cbcd15dc959cbf9eeae1c1b097708f712567835"
+    },
+    {
+      "path": "game/data/character_names.rpy",
+      "commit_sha256": "3f7397105710ea60af26b6ee30dce41ff2119d6a676a5c9a207aa648b46fd012",
+      "snapshot_sha256": "3f7397105710ea60af26b6ee30dce41ff2119d6a676a5c9a207aa648b46fd012"
+    },
+    {
+      "path": "game/data/characters.rpy",
+      "commit_sha256": "48f1c9ae2c040caf7261562290a29e919b64cd4266a1c9ebab7d5198459301b6",
+      "snapshot_sha256": "48f1c9ae2c040caf7261562290a29e919b64cd4266a1c9ebab7d5198459301b6"
+    },
+    {
+      "path": "game/data/chat_fatos.rpy",
+      "commit_sha256": "6323dc58456a256f8cd73cd72019af917ea24ea63c46f80eb0c05a8827b54bfe",
+      "snapshot_sha256": "6323dc58456a256f8cd73cd72019af917ea24ea63c46f80eb0c05a8827b54bfe"
+    },
+    {
+      "path": "game/data/chat_roteiros.rpy",
+      "commit_sha256": "1f9c312ee34a814e8c570e90849857d087d1b763dc794102bd58b50eab459945",
+      "snapshot_sha256": "1f9c312ee34a814e8c570e90849857d087d1b763dc794102bd58b50eab459945"
+    },
+    {
+      "path": "game/data/cidade_aberta.rpy",
+      "commit_sha256": "a45800293f31d57141f0a65c01020dc243d61046dcbef0144a17308f62c708c5",
+      "snapshot_sha256": "a45800293f31d57141f0a65c01020dc243d61046dcbef0144a17308f62c708c5"
+    },
+    {
+      "path": "game/data/contatos_cidade.rpy",
+      "commit_sha256": "154efaac4911d8a96c8a499cf3ce68323a019af62dccc3d37eec2e97bd5e5c39",
+      "snapshot_sha256": "154efaac4911d8a96c8a499cf3ce68323a019af62dccc3d37eec2e97bd5e5c39"
+    },
+    {
+      "path": "game/data/convivencia.rpy",
+      "commit_sha256": "410cfffb9d0230a8a5b99167ceb3c5344ecef9909beba74f78450f028196b232",
+      "snapshot_sha256": "410cfffb9d0230a8a5b99167ceb3c5344ecef9909beba74f78450f028196b232"
+    },
+    {
+      "path": "game/data/favores.rpy",
+      "commit_sha256": "dac56e95b28e4522bda2c0cdc0ea1cf54edb565c28c3a3d9c0dff8a4692c71c0",
+      "snapshot_sha256": "dac56e95b28e4522bda2c0cdc0ea1cf54edb565c28c3a3d9c0dff8a4692c71c0"
+    },
+    {
+      "path": "game/data/favores_corpos.rpy",
+      "commit_sha256": "1546ce4c77ce72f6f0f45d67fc22bdb809bdc13c3cccf60797897a91caed0ca6",
+      "snapshot_sha256": "1546ce4c77ce72f6f0f45d67fc22bdb809bdc13c3cccf60797897a91caed0ca6"
+    },
+    {
+      "path": "game/data/favores_historias.rpy",
+      "commit_sha256": "98e73d6013540c359fafc0e90d7afb5fe95965d84656a22e4f3fe0b05b667595",
+      "snapshot_sha256": "98e73d6013540c359fafc0e90d7afb5fe95965d84656a22e4f3fe0b05b667595"
+    },
+    {
+      "path": "game/data/favores_mundo.rpy",
+      "commit_sha256": "8936d0a1671d70c6d9edc81184474ce55445f45a9afca493b311adb1b7951a2f",
+      "snapshot_sha256": "8936d0a1671d70c6d9edc81184474ce55445f45a9afca493b311adb1b7951a2f"
+    },
+    {
+      "path": "game/data/figurinos_expressoes.rpy",
+      "commit_sha256": "e26122acf8f2e1d2c18c1deaddcaab53d5cf47c148da0e6d1e481f6f46330912",
+      "snapshot_sha256": "e26122acf8f2e1d2c18c1deaddcaab53d5cf47c148da0e6d1e481f6f46330912"
+    },
+    {
+      "path": "game/data/figurinos_integracao.rpy",
+      "commit_sha256": "87bcaf826098c4fbaf00d757ddbb27194d0e6ce84108644a76814168e3d1e24e",
+      "snapshot_sha256": "87bcaf826098c4fbaf00d757ddbb27194d0e6ce84108644a76814168e3d1e24e"
+    },
+    {
+      "path": "game/data/friends_data.rpy",
+      "commit_sha256": "af64ffecbbee5f3544086f41aab3e02c71e12e4e16542cbe7faa2704bd493006",
+      "snapshot_sha256": "af64ffecbbee5f3544086f41aab3e02c71e12e4e16542cbe7faa2704bd493006"
+    },
+    {
+      "path": "game/data/interiores_exploracao.rpy",
+      "commit_sha256": "e4612fe68329b310635d5c9ed7eadf2ba9f293e4ee88d24c9ef389a9e652fb07",
+      "snapshot_sha256": "e4612fe68329b310635d5c9ed7eadf2ba9f293e4ee88d24c9ef389a9e652fb07"
+    },
+    {
+      "path": "game/data/intermissoes_corporativo.rpy",
+      "commit_sha256": "c8c2e3afc2b5650e78d58d0bd03528f9cafb8c7443dbd94b39b9ddd67f679c28",
+      "snapshot_sha256": "c8c2e3afc2b5650e78d58d0bd03528f9cafb8c7443dbd94b39b9ddd67f679c28"
+    },
+    {
+      "path": "game/data/intermissoes_saude.rpy",
+      "commit_sha256": "2001bcb71b80570b1f3aef5ad5204a0a62ab5261ba96932224734cd61b9975b2",
+      "snapshot_sha256": "2001bcb71b80570b1f3aef5ad5204a0a62ab5261ba96932224734cd61b9975b2"
+    },
+    {
+      "path": "game/data/intermissoes_startup.rpy",
+      "commit_sha256": "c5beb361d148a71f45bc36fe3704df37240853b3809f54920b30515ea7a4fa1a",
+      "snapshot_sha256": "c5beb361d148a71f45bc36fe3704df37240853b3809f54920b30515ea7a4fa1a"
+    },
+    {
+      "path": "game/data/items.rpy",
+      "commit_sha256": "78f3f9daeb849394ecd99f79dad66f50470b7346306696e0363a3077c35a467c",
+      "snapshot_sha256": "78f3f9daeb849394ecd99f79dad66f50470b7346306696e0363a3077c35a467c"
+    },
+    {
+      "path": "game/data/joice.rpy",
+      "commit_sha256": "e3206050695bd08f77f79d0deef1fad80529dadcde6263ad6cec67d0bca69a81",
+      "snapshot_sha256": "e3206050695bd08f77f79d0deef1fad80529dadcde6263ad6cec67d0bca69a81"
+    },
+    {
+      "path": "game/data/mapa_cidade.rpy",
+      "commit_sha256": "79ad3e4bfc31428b4c3ee8d16a059b049c3297b1882abf8f3ac4df698a882916",
+      "snapshot_sha256": "79ad3e4bfc31428b4c3ee8d16a059b049c3297b1882abf8f3ac4df698a882916"
+    },
+    {
+      "path": "game/data/music_player.rpy",
+      "commit_sha256": "3ae3a549c72d093ba79eb399600277e2ae537d9665fa76e21fedd85d665b7670",
+      "snapshot_sha256": "3ae3a549c72d093ba79eb399600277e2ae537d9665fa76e21fedd85d665b7670"
+    },
+    {
+      "path": "game/data/rastreabilidade_dados.rpy",
+      "commit_sha256": "c01bbdf8b8b4ae4589abd196920b432eb2a33f10988eb2a89fa10ac333fc2ea0",
+      "snapshot_sha256": "c01bbdf8b8b4ae4589abd196920b432eb2a33f10988eb2a89fa10ac333fc2ea0"
+    },
+    {
+      "path": "game/data/routes.rpy",
+      "commit_sha256": "0f5445aa3f3abdffe6983866801c68772b9934cf5dba9c9e32ff0c90a41cf7fb",
+      "snapshot_sha256": "0f5445aa3f3abdffe6983866801c68772b9934cf5dba9c9e32ff0c90a41cf7fb"
+    },
+    {
+      "path": "game/data/universidade.rpy",
+      "commit_sha256": "ea9020fb45280420333d1d48af36a1d78bd808073026dd0e169eb84291b6bbdc",
+      "snapshot_sha256": "ea9020fb45280420333d1d48af36a1d78bd808073026dd0e169eb84291b6bbdc"
+    },
+    {
+      "path": "game/gui.rpy",
+      "commit_sha256": "370ea85f7af957005332f81b95b41a2ba6bffd794cb846541cf46ac7facd7a0d",
+      "snapshot_sha256": "370ea85f7af957005332f81b95b41a2ba6bffd794cb846541cf46ac7facd7a0d"
+    },
+    {
+      "path": "game/logic/agenda_semanal.rpy",
+      "commit_sha256": "9e3b0ac2c798f3b20842a23f68c1d49f7575a51bdb32af0b985155ae172978ed",
+      "snapshot_sha256": "9e3b0ac2c798f3b20842a23f68c1d49f7575a51bdb32af0b985155ae172978ed"
+    },
+    {
+      "path": "game/logic/artefatos_vivos.rpy",
+      "commit_sha256": "92f922ae568ebdc1e0efb538907938291279b73e25931d27c9416bed7220ff24",
+      "snapshot_sha256": "92f922ae568ebdc1e0efb538907938291279b73e25931d27c9416bed7220ff24"
+    },
+    {
+      "path": "game/logic/audio_crossfade.rpy",
+      "commit_sha256": "9fb19cf5ff866dbb057d426d23e1ea33af056691ba91adccd31ff8e242032bca",
+      "snapshot_sha256": "9fb19cf5ff866dbb057d426d23e1ea33af056691ba91adccd31ff8e242032bca"
+    },
+    {
+      "path": "game/logic/audio_local.rpy",
+      "commit_sha256": "f1927fee64114f2d841dfc5c9d28a187a882f7cad4d5bdb7314942842619abea",
+      "snapshot_sha256": "f1927fee64114f2d841dfc5c9d28a187a882f7cad4d5bdb7314942842619abea"
+    },
+    {
+      "path": "game/logic/avaliacao_projeto.rpy",
+      "commit_sha256": "ea5ffea31b30ede451471d61f3a20f32a856c46b37c8a4de99a2c92fa83740cf",
+      "snapshot_sha256": "ea5ffea31b30ede451471d61f3a20f32a856c46b37c8a4de99a2c92fa83740cf"
+    },
+    {
+      "path": "game/logic/campeonato.rpy",
+      "commit_sha256": "6cff05a730914a3674afaf65ae08036d0b48445bc136aa837a06cb1c1cb44f7b",
+      "snapshot_sha256": "6cff05a730914a3674afaf65ae08036d0b48445bc136aa837a06cb1c1cb44f7b"
+    },
+    {
+      "path": "game/logic/celina_cena.rpy",
+      "commit_sha256": "77eb266ba103a0fc4a379f17300641025828e6342bfaafdb7ddd41636d329751",
+      "snapshot_sha256": "77eb266ba103a0fc4a379f17300641025828e6342bfaafdb7ddd41636d329751"
+    },
+    {
+      "path": "game/logic/cenarios_novos.rpy",
+      "commit_sha256": "dc6c8b700f45238d0a0fd382de065ac05f4f6f253c3e33013b706c6f41775134",
+      "snapshot_sha256": "dc6c8b700f45238d0a0fd382de065ac05f4f6f253c3e33013b706c6f41775134"
+    },
+    {
+      "path": "game/logic/chat_contexto.rpy",
+      "commit_sha256": "c4368d5552cf5a57b16f7cb9342dfe77ba6d52b03b2904e401714697bf99d644",
+      "snapshot_sha256": "c4368d5552cf5a57b16f7cb9342dfe77ba6d52b03b2904e401714697bf99d644"
+    },
+    {
+      "path": "game/logic/chat_roteiro.rpy",
+      "commit_sha256": "74ccf257f3cb948638861880c0cc8c4b397066b73d7eb6b90062368ed72bc16a",
+      "snapshot_sha256": "74ccf257f3cb948638861880c0cc8c4b397066b73d7eb6b90062368ed72bc16a"
+    },
+    {
+      "path": "game/logic/cidade_aberta.rpy",
+      "commit_sha256": "433c4e81aae4d4999788866610b337abf59973db6982559e07685001011f9b42",
+      "snapshot_sha256": "433c4e81aae4d4999788866610b337abf59973db6982559e07685001011f9b42"
+    },
+    {
+      "path": "game/logic/convivencia.rpy",
+      "commit_sha256": "d66c6f1393848c5f1e8bd05af50fee0ca4493807e3b71bb7ade6a93b252e761f",
+      "snapshot_sha256": "d66c6f1393848c5f1e8bd05af50fee0ca4493807e3b71bb7ade6a93b252e761f"
+    },
+    {
+      "path": "game/logic/correspondencia.rpy",
+      "commit_sha256": "e3049372031a3cd7ae68a483d9301ceb427d200ba63f71ea95549958750cacf7",
+      "snapshot_sha256": "e3049372031a3cd7ae68a483d9301ceb427d200ba63f71ea95549958750cacf7"
+    },
+    {
+      "path": "game/logic/energia.rpy",
+      "commit_sha256": "141afe71d9cbddf94808eb022784f45267a96292bde6b4cb8c92fb92d83f1450",
+      "snapshot_sha256": "141afe71d9cbddf94808eb022784f45267a96292bde6b4cb8c92fb92d83f1450"
+    },
+    {
+      "path": "game/logic/entrega_projeto.rpy",
+      "commit_sha256": "82826f23df981de5eec65b872897e01cdbd3179a8ddc5ea61ed50dbe704a2431",
+      "snapshot_sha256": "82826f23df981de5eec65b872897e01cdbd3179a8ddc5ea61ed50dbe704a2431"
+    },
+    {
+      "path": "game/logic/favores.rpy",
+      "commit_sha256": "617bbadc7d1547e918fc2215682be48a25e6da6217141b2fb803561256d8ceea",
+      "snapshot_sha256": "617bbadc7d1547e918fc2215682be48a25e6da6217141b2fb803561256d8ceea"
+    },
+    {
+      "path": "game/logic/favores_mundo.rpy",
+      "commit_sha256": "6e422e34c4c1d43b344056f428236ccfb58887c2370bbef38bfe415059092b1a",
+      "snapshot_sha256": "6e422e34c4c1d43b344056f428236ccfb58887c2370bbef38bfe415059092b1a"
+    },
+    {
+      "path": "game/logic/friendship.rpy",
+      "commit_sha256": "2f9c983afd2acc3573fd443203bb34e49493cabbe31d4fee0afbc84ffb33fa42",
+      "snapshot_sha256": "2f9c983afd2acc3573fd443203bb34e49493cabbe31d4fee0afbc84ffb33fa42"
+    },
+    {
+      "path": "game/logic/interiores_exploracao.rpy",
+      "commit_sha256": "7d4c6608264952a46bad920e11eaeee7877a896f5ecec6bd4e9b21b636566782",
+      "snapshot_sha256": "7d4c6608264952a46bad920e11eaeee7877a896f5ecec6bd4e9b21b636566782"
+    },
+    {
+      "path": "game/logic/interiores_integracao.rpy",
+      "commit_sha256": "c34e4aed48482e626e4b762b4d4af7c8a70c847872fa7ca78fcf869df6c7e996",
+      "snapshot_sha256": "c34e4aed48482e626e4b762b4d4af7c8a70c847872fa7ca78fcf869df6c7e996"
+    },
+    {
+      "path": "game/logic/intermissao.rpy",
+      "commit_sha256": "d07ba7244e03189cc514d5d3f2bfde9261e9c9fb3b81ffd47ae4ba29c6b3ea37",
+      "snapshot_sha256": "d07ba7244e03189cc514d5d3f2bfde9261e9c9fb3b81ffd47ae4ba29c6b3ea37"
+    },
+    {
+      "path": "game/logic/inventory.rpy",
+      "commit_sha256": "bd09a8e6de821c42949dfde083aea3c9e8dc086464fd6046f3ff492fb9d01a8d",
+      "snapshot_sha256": "bd09a8e6de821c42949dfde083aea3c9e8dc086464fd6046f3ff492fb9d01a8d"
+    },
+    {
+      "path": "game/logic/joice.rpy",
+      "commit_sha256": "6ac1f300a9177993beb018a5bb495ca111268973ef37ce6b54dcaa1123c83804",
+      "snapshot_sha256": "6ac1f300a9177993beb018a5bb495ca111268973ef37ce6b54dcaa1123c83804"
+    },
+    {
+      "path": "game/logic/joice_previa.rpy",
+      "commit_sha256": "97f4bb5c265e919ee6d122f2ee8655bcd27ebbbb139ee4172b1c347fe968c1f5",
+      "snapshot_sha256": "97f4bb5c265e919ee6d122f2ee8655bcd27ebbbb139ee4172b1c347fe968c1f5"
+    },
+    {
+      "path": "game/logic/learning.rpy",
+      "commit_sha256": "2f12e01a56a86e1e8c7f94173e60656b6c02872a72880c75d13a5bc3767d50f5",
+      "snapshot_sha256": "2f12e01a56a86e1e8c7f94173e60656b6c02872a72880c75d13a5bc3767d50f5"
+    },
+    {
+      "path": "game/logic/mundo_rotina.rpy",
+      "commit_sha256": "2e05eceb7dc6fed5b774a48d4aaf558596174390055b8afbae14934d6003bc79",
+      "snapshot_sha256": "2e05eceb7dc6fed5b774a48d4aaf558596174390055b8afbae14934d6003bc79"
+    },
+    {
+      "path": "game/logic/music_player.rpy",
+      "commit_sha256": "3db435664e98ab550656e5e42a15476d1afa6940a87dd7caf49c21cdda8da75e",
+      "snapshot_sha256": "3db435664e98ab550656e5e42a15476d1afa6940a87dd7caf49c21cdda8da75e"
+    },
+    {
+      "path": "game/logic/objetos_uso.rpy",
+      "commit_sha256": "19ba41d4068cd8ecccaae37c3784c13d7daa7590a700649b34061c136054c259",
+      "snapshot_sha256": "19ba41d4068cd8ecccaae37c3784c13d7daa7590a700649b34061c136054c259"
+    },
+    {
+      "path": "game/logic/oficina_farol.rpy",
+      "commit_sha256": "ad383af6ced7f76295e6fa3a149d31f05a7070b508eab71856513d81eb28dda7",
+      "snapshot_sha256": "ad383af6ced7f76295e6fa3a149d31f05a7070b508eab71856513d81eb28dda7"
+    },
+    {
+      "path": "game/logic/oficina_saude.rpy",
+      "commit_sha256": "9abbe7ae6a36a108cad088a4597547253405ebbd3d18f65bf41c67c8fbca01ff",
+      "snapshot_sha256": "9abbe7ae6a36a108cad088a4597547253405ebbd3d18f65bf41c67c8fbca01ff"
+    },
+    {
+      "path": "game/logic/oficina_trocado.rpy",
+      "commit_sha256": "98840a80ba66217d12f8b011031bd1dc71ddbda9aaa6001dff238bd03f6f0d9e",
+      "snapshot_sha256": "98840a80ba66217d12f8b011031bd1dc71ddbda9aaa6001dff238bd03f6f0d9e"
+    },
+    {
+      "path": "game/logic/presenca_elenco.rpy",
+      "commit_sha256": "1557bf5bf3bfe5409615c0b912907781c7303776a8691a4b0cfdc72595804d92",
+      "snapshot_sha256": "1557bf5bf3bfe5409615c0b912907781c7303776a8691a4b0cfdc72595804d92"
+    },
+    {
+      "path": "game/logic/retornos_pessoas.rpy",
+      "commit_sha256": "ca8676ec9b4d50d83a402b4a40a9530ce6478bbfb91e982d418ff5e6d257c2a8",
+      "snapshot_sha256": "ca8676ec9b4d50d83a402b4a40a9530ce6478bbfb91e982d418ff5e6d257c2a8"
+    },
+    {
+      "path": "game/logic/state_flags.rpy",
+      "commit_sha256": "a7e0f0c7bad8f6e503206c107f2f950b0ff468cdee39ea306eca956a3752ac91",
+      "snapshot_sha256": "a7e0f0c7bad8f6e503206c107f2f950b0ff468cdee39ea306eca956a3752ac91"
+    },
+    {
+      "path": "game/logic/state_player.rpy",
+      "commit_sha256": "f144264f3173f633dc352a74e776c8578d24192747914e0b2fe46ee710d4a494",
+      "snapshot_sha256": "f144264f3173f633dc352a74e776c8578d24192747914e0b2fe46ee710d4a494"
+    },
+    {
+      "path": "game/logic/state_progress.rpy",
+      "commit_sha256": "b33083ac0ef6e6943e9961bee7cad026add55174beed925f8f1f3f2ae9ffbf9b",
+      "snapshot_sha256": "b33083ac0ef6e6943e9961bee7cad026add55174beed925f8f1f3f2ae9ffbf9b"
+    },
+    {
+      "path": "game/logic/state_time.rpy",
+      "commit_sha256": "3791efd56479f73f893328e6cbf9d296b0bba8b6ae04340fa617e8286d8d69ce",
+      "snapshot_sha256": "3791efd56479f73f893328e6cbf9d296b0bba8b6ae04340fa617e8286d8d69ce"
+    },
+    {
+      "path": "game/logic/universidade.rpy",
+      "commit_sha256": "04d308ee4bcf1dcbef25ecdff7452a387e5350ebe60a663ae220a7b4171811cb",
+      "snapshot_sha256": "04d308ee4bcf1dcbef25ecdff7452a387e5350ebe60a663ae220a7b4171811cb"
+    },
+    {
+      "path": "game/options.rpy",
+      "commit_sha256": "e9481a3004dc7aa4d35e772cd43d2b7fa4201d15245b136d37bc7f69ff4ec542",
+      "snapshot_sha256": "e9481a3004dc7aa4d35e772cd43d2b7fa4201d15245b136d37bc7f69ff4ec542"
+    },
+    {
+      "path": "game/python/chat_backend.rpy",
+      "commit_sha256": "2cbdb30210dd56c42fef7d85c20fa99ea64fd2a8e41115d26760c0edf9131db4",
+      "snapshot_sha256": "2cbdb30210dd56c42fef7d85c20fa99ea64fd2a8e41115d26760c0edf9131db4"
+    },
+    {
+      "path": "game/python/user_id.rpy",
+      "commit_sha256": "34d989b2acb46a9f0a28d3d1e883505403f9cec1e89fc967d45d1c2ffe6510ed",
+      "snapshot_sha256": "34d989b2acb46a9f0a28d3d1e883505403f9cec1e89fc967d45d1c2ffe6510ed"
+    },
+    {
+      "path": "game/screens.rpy",
+      "commit_sha256": "57a2ab9c7588f32c3a26173fd442058023361ca6d8e313d41c95251db794ff95",
+      "snapshot_sha256": "57a2ab9c7588f32c3a26173fd442058023361ca6d8e313d41c95251db794ff95"
+    },
+    {
+      "path": "game/script.rpy",
+      "commit_sha256": "7f1e0f6d30cddcc63dc97627ee6a306f71fadb9558552b25c91d7785fb5af1e1",
+      "snapshot_sha256": "7f1e0f6d30cddcc63dc97627ee6a306f71fadb9558552b25c91d7785fb5af1e1"
+    },
+    {
+      "path": "game/scripts/mechanics/agenda_semanal.rpy",
+      "commit_sha256": "d504d92ee303f9e022bc30c8ae1e9fe5f9123d0aabaf15d91211ed629563c481",
+      "snapshot_sha256": "d504d92ee303f9e022bc30c8ae1e9fe5f9123d0aabaf15d91211ed629563c481"
+    },
+    {
+      "path": "game/scripts/mechanics/ambiguidade.rpy",
+      "commit_sha256": "2532704ffe1a858724d4fe09ef282a420f36e12cdc939acbd552ef20ad02b06a",
+      "snapshot_sha256": "2532704ffe1a858724d4fe09ef282a420f36e12cdc939acbd552ef20ad02b06a"
+    },
+    {
+      "path": "game/scripts/mechanics/arte_objetos.rpy",
+      "commit_sha256": "79c702851d02cbbdd2a9625421ac24acbc45320c586384112b8a3acbc686bd13",
+      "snapshot_sha256": "79c702851d02cbbdd2a9625421ac24acbc45320c586384112b8a3acbc686bd13"
+    },
+    {
+      "path": "game/scripts/mechanics/artefatos_vivos.rpy",
+      "commit_sha256": "a183bbe6ff55ef620ea58ab5cc830ac18861fff11bd3861c4867e18855532898",
+      "snapshot_sha256": "a183bbe6ff55ef620ea58ab5cc830ac18861fff11bd3861c4867e18855532898"
+    },
+    {
+      "path": "game/scripts/mechanics/campeonato.rpy",
+      "commit_sha256": "dd097786a8d2358627a1ea43dd6331c4dedf9a46e2db7d9344d35433309ce7d9",
+      "snapshot_sha256": "dd097786a8d2358627a1ea43dd6331c4dedf9a46e2db7d9344d35433309ce7d9"
+    },
+    {
+      "path": "game/scripts/mechanics/cgs.rpy",
+      "commit_sha256": "4136442d32f817db07602a88c9f02f8019d469600789882c86fa6d5383ec5a6a",
+      "snapshot_sha256": "4136442d32f817db07602a88c9f02f8019d469600789882c86fa6d5383ec5a6a"
+    },
+    {
+      "path": "game/scripts/mechanics/chat_screen.rpy",
+      "commit_sha256": "4bc0582c428c3e4788d1f06cece4c46ae4e887c44394bf9ff0cdc821274a7ab8",
+      "snapshot_sha256": "4bc0582c428c3e4788d1f06cece4c46ae4e887c44394bf9ff0cdc821274a7ab8"
+    },
+    {
+      "path": "game/scripts/mechanics/cinema_projecao.rpy",
+      "commit_sha256": "f7d6f689c2b57fd2c797e030934eee1713e111031401812f78dabf6b4fc73684",
+      "snapshot_sha256": "f7d6f689c2b57fd2c797e030934eee1713e111031401812f78dabf6b4fc73684"
+    },
+    {
+      "path": "game/scripts/mechanics/clock_screen.rpy",
+      "commit_sha256": "d843b721bb78ea5222f0d280a6f28864424f9967d18b84ed88f3fc0fcdcbf2ca",
+      "snapshot_sha256": "d843b721bb78ea5222f0d280a6f28864424f9967d18b84ed88f3fc0fcdcbf2ca"
+    },
+    {
+      "path": "game/scripts/mechanics/conquistas_consulta.rpy",
+      "commit_sha256": "600d7367d52e009815ed97768a63d78d719b0609fcfd058f8a3bd5e5a914de0d",
+      "snapshot_sha256": "600d7367d52e009815ed97768a63d78d719b0609fcfd058f8a3bd5e5a914de0d"
+    },
+    {
+      "path": "game/scripts/mechanics/contacts_screen.rpy",
+      "commit_sha256": "00125f618f47b372158731d5cd06ce09dee46d989ff2561e57d97601d2c95a2c",
+      "snapshot_sha256": "00125f618f47b372158731d5cd06ce09dee46d989ff2561e57d97601d2c95a2c"
+    },
+    {
+      "path": "game/scripts/mechanics/conteudos_localidades.rpy",
+      "commit_sha256": "924cec6625491a0b1c1a5f9a57fd1cb4d93b5b265193cf4cb0264bbcedb72260",
+      "snapshot_sha256": "924cec6625491a0b1c1a5f9a57fd1cb4d93b5b265193cf4cb0264bbcedb72260"
+    },
+    {
+      "path": "game/scripts/mechanics/coworking_tela.rpy",
+      "commit_sha256": "d609e4d8210b4865c9ae19045adc6f5403d455ed95c94984433053f406b731fc",
+      "snapshot_sha256": "d609e4d8210b4865c9ae19045adc6f5403d455ed95c94984433053f406b731fc"
+    },
+    {
+      "path": "game/scripts/mechanics/documento_styles.rpy",
+      "commit_sha256": "651d6cd6e582ca1d632bec645ebc55f52c9a956f2fa38a5cef81bf0dab566443",
+      "snapshot_sha256": "651d6cd6e582ca1d632bec645ebc55f52c9a956f2fa38a5cef81bf0dab566443"
+    },
+    {
+      "path": "game/scripts/mechanics/entrega_projeto.rpy",
+      "commit_sha256": "5437883473f3f69d532962766395a276fd2379847fd16f57ec4f8696c31607ae",
+      "snapshot_sha256": "5437883473f3f69d532962766395a276fd2379847fd16f57ec4f8696c31607ae"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_interacao.rpy",
+      "commit_sha256": "c48ec24777df00a98c89e37e1d3de3c00a6525bfecca5dd508fa527d3e6484b5",
+      "snapshot_sha256": "c48ec24777df00a98c89e37e1d3de3c00a6525bfecca5dd508fa527d3e6484b5"
+    },
+    {
+      "path": "game/scripts/mechanics/favores_screen.rpy",
+      "commit_sha256": "ac45da1dfd9d04fb2bc15c2ddf4621eea3b821801a7263d267c16eb52f28580c",
+      "snapshot_sha256": "ac45da1dfd9d04fb2bc15c2ddf4621eea3b821801a7263d267c16eb52f28580c"
+    },
+    {
+      "path": "game/scripts/mechanics/hud_faixa.rpy",
+      "commit_sha256": "697080d777308df51024d6b5bcd727bc5993fac646054fe36b45a5658b862113",
+      "snapshot_sha256": "697080d777308df51024d6b5bcd727bc5993fac646054fe36b45a5658b862113"
+    },
+    {
+      "path": "game/scripts/mechanics/informacoes_cenarios.rpy",
+      "commit_sha256": "daef8c72ba23edba2e117dc09daa32ad9fff20d76a0adc94e529950d6ef851c9",
+      "snapshot_sha256": "daef8c72ba23edba2e117dc09daa32ad9fff20d76a0adc94e529950d6ef851c9"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_exploracao.rpy",
+      "commit_sha256": "c34986e85e82478eb6136408cd42e503f193c7b4df353917cd5ecac6251174b5",
+      "snapshot_sha256": "c34986e85e82478eb6136408cd42e503f193c7b4df353917cd5ecac6251174b5"
+    },
+    {
+      "path": "game/scripts/mechanics/interiores_integracao.rpy",
+      "commit_sha256": "a3a4c7b5e2f3b1e155a5936a4e40fdfabfa539bde8eec90f5e3a6c71a4840a32",
+      "snapshot_sha256": "a3a4c7b5e2f3b1e155a5936a4e40fdfabfa539bde8eec90f5e3a6c71a4840a32"
+    },
+    {
+      "path": "game/scripts/mechanics/intermissao_fluxo.rpy",
+      "commit_sha256": "10b2d6d84e768e6f03b252c63356989de30fc5f60de30939cf54a97e9d7628d8",
+      "snapshot_sha256": "10b2d6d84e768e6f03b252c63356989de30fc5f60de30939cf54a97e9d7628d8"
+    },
+    {
+      "path": "game/scripts/mechanics/inventory_screen.rpy",
+      "commit_sha256": "71ac5eb34ecf518e01cfe01557631a3a4cf366912ace0e0686036cda7779f4c9",
+      "snapshot_sha256": "71ac5eb34ecf518e01cfe01557631a3a4cf366912ace0e0686036cda7779f4c9"
+    },
+    {
+      "path": "game/scripts/mechanics/joice.rpy",
+      "commit_sha256": "447946abae91544e196bbfa6f7db94b2a3f5992262bd641e610c9d95139fb1b0",
+      "snapshot_sha256": "447946abae91544e196bbfa6f7db94b2a3f5992262bd641e610c9d95139fb1b0"
+    },
+    {
+      "path": "game/scripts/mechanics/joice_previa.rpy",
+      "commit_sha256": "a7fc80a304c7add4b7f760c57dcec658266b80a2e21272059913b4bc1daabb93",
+      "snapshot_sha256": "a7fc80a304c7add4b7f760c57dcec658266b80a2e21272059913b4bc1daabb93"
+    },
+    {
+      "path": "game/scripts/mechanics/learning_activities.rpy",
+      "commit_sha256": "b36c855f7134c13bae57ab4c4eedbf75c63b3fead26222f99fff45ffe7d442d0",
+      "snapshot_sha256": "b36c855f7134c13bae57ab4c4eedbf75c63b3fead26222f99fff45ffe7d442d0"
+    },
+    {
+      "path": "game/scripts/mechanics/mapa_screen.rpy",
+      "commit_sha256": "a920a92aff798beb9ed3118c9658d896e56bfb2d9dab0ed8427d72295e7d82a3",
+      "snapshot_sha256": "a920a92aff798beb9ed3118c9658d896e56bfb2d9dab0ed8427d72295e7d82a3"
+    },
+    {
+      "path": "game/scripts/mechanics/materiais_cenas.rpy",
+      "commit_sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654",
+      "snapshot_sha256": "c5319cfc8d0cd6745986689ee19f9bcb95edc35e251163e081fe3d839296a654"
+    },
+    {
+      "path": "game/scripts/mechanics/mensagens_recebidas.rpy",
+      "commit_sha256": "e3b8dc8cbcb4ca02effb44873f806420fa6a60060030d8deda12e1047c09dcda",
+      "snapshot_sha256": "e3b8dc8cbcb4ca02effb44873f806420fa6a60060030d8deda12e1047c09dcda"
+    },
+    {
+      "path": "game/scripts/mechanics/mundo_rotina.rpy",
+      "commit_sha256": "2c17599df57cb8afb45a2ed4f480041bd2b8f753744e63f2004c8379535612e2",
+      "snapshot_sha256": "2c17599df57cb8afb45a2ed4f480041bd2b8f753744e63f2004c8379535612e2"
+    },
+    {
+      "path": "game/scripts/mechanics/music_player.rpy",
+      "commit_sha256": "18a16d55235f75e55d74366df6764850c653da1891245cd091c1e94871cdb8d3",
+      "snapshot_sha256": "18a16d55235f75e55d74366df6764850c653da1891245cd091c1e94871cdb8d3"
+    },
+    {
+      "path": "game/scripts/mechanics/notebook_screen.rpy",
+      "commit_sha256": "71a7f746842238f75b16900e3897e5c76d80c41865f3be95dfe6b69ca8cd8616",
+      "snapshot_sha256": "71a7f746842238f75b16900e3897e5c76d80c41865f3be95dfe6b69ca8cd8616"
+    },
+    {
+      "path": "game/scripts/mechanics/objetos_uso.rpy",
+      "commit_sha256": "859dc9cac89168a2f42053923450256e0ed7124f53862991d57bdb61370c3b8e",
+      "snapshot_sha256": "859dc9cac89168a2f42053923450256e0ed7124f53862991d57bdb61370c3b8e"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_farol.rpy",
+      "commit_sha256": "2954b7eab8fe4af7d73d74efef5f0eb076f4c2c68e9887246c578604063b3191",
+      "snapshot_sha256": "2954b7eab8fe4af7d73d74efef5f0eb076f4c2c68e9887246c578604063b3191"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_saude.rpy",
+      "commit_sha256": "f687dc151021053d342816783bc31ef70d7c2944181d8a85cdcfb5c8aced4d91",
+      "snapshot_sha256": "f687dc151021053d342816783bc31ef70d7c2944181d8a85cdcfb5c8aced4d91"
+    },
+    {
+      "path": "game/scripts/mechanics/oficina_trocado.rpy",
+      "commit_sha256": "d0e0256d41d464e01671ca810b1aa4a01230251c12539b3d06dc16d6aa8f3832",
+      "snapshot_sha256": "d0e0256d41d464e01671ca810b1aa4a01230251c12539b3d06dc16d6aa8f3832"
+    },
+    {
+      "path": "game/scripts/mechanics/portal_vagas.rpy",
+      "commit_sha256": "deeda6c10922185167f6f0e1f00acc1d6899f924ec63d6fd2a78c28482070434",
+      "snapshot_sha256": "deeda6c10922185167f6f0e1f00acc1d6899f924ec63d6fd2a78c28482070434"
+    },
+    {
+      "path": "game/scripts/mechanics/quarto_objetos.rpy",
+      "commit_sha256": "5af7b4415c2b277323e71dad28e8400d6871ea2fdd6a4a2b55af9df5b989b4f0",
+      "snapshot_sha256": "5af7b4415c2b277323e71dad28e8400d6871ea2fdd6a4a2b55af9df5b989b4f0"
+    },
+    {
+      "path": "game/scripts/mechanics/rastreabilidade.rpy",
+      "commit_sha256": "e5f736c366e9043f7746fc21c53f9f0c59fd829ba9eb096dd3a3eecdd7b1c923",
+      "snapshot_sha256": "e5f736c366e9043f7746fc21c53f9f0c59fd829ba9eb096dd3a3eecdd7b1c923"
+    },
+    {
+      "path": "game/scripts/mechanics/reacoes_visuais.rpy",
+      "commit_sha256": "b1d348db13dcf5076748538ef187875656cc6f561df3221797d20d2e34017fd5",
+      "snapshot_sha256": "b1d348db13dcf5076748538ef187875656cc6f561df3221797d20d2e34017fd5"
+    },
+    {
+      "path": "game/scripts/mechanics/tutorial_guiado.rpy",
+      "commit_sha256": "7b17a8afb0dcd8ab785432a89d5128d1336442186488ff5ad0cd2e0b85e7a20e",
+      "snapshot_sha256": "7b17a8afb0dcd8ab785432a89d5128d1336442186488ff5ad0cd2e0b85e7a20e"
+    },
+    {
+      "path": "game/scripts/mechanics/universidade.rpy",
+      "commit_sha256": "a577d070b951415b38502ee0f40db0dfd8ffa0a70eb9183fe119ff862fb1d5cc",
+      "snapshot_sha256": "a577d070b951415b38502ee0f40db0dfd8ffa0a70eb9183fe119ff862fb1d5cc"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_1_quarto.rpy",
+      "commit_sha256": "3d6b367728cd5994fe61e4e4e36b1b988139734e15535b76a7b70d25594b67c7",
+      "snapshot_sha256": "3d6b367728cd5994fe61e4e4e36b1b988139734e15535b76a7b70d25594b67c7"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_2_escritorio.rpy",
+      "commit_sha256": "68411c959927c3afc30c85edc9eb450b02f32fa7db4bf6f3dcd59399172fd794",
+      "snapshot_sha256": "68411c959927c3afc30c85edc9eb450b02f32fa7db4bf6f3dcd59399172fd794"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+      "commit_sha256": "994d8b1909846d138d73fb2876c0696c9e02736a46a956751ff98bbc3014dfe6",
+      "snapshot_sha256": "994d8b1909846d138d73fb2876c0696c9e02736a46a956751ff98bbc3014dfe6"
+    },
+    {
+      "path": "game/story/act1_descoberta/scene_4_retorno_casa.rpy",
+      "commit_sha256": "231f24be2f21267cf70a2a35cf2c7635195e71e5d184efe705053efe337048ad",
+      "snapshot_sha256": "231f24be2f21267cf70a2a35cf2c7635195e71e5d184efe705053efe337048ad"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+      "commit_sha256": "f61bf7a9b633ed3fefca5f9bb09796b8e4286571929b4d6a44b87425110d78bb",
+      "snapshot_sha256": "f61bf7a9b633ed3fefca5f9bb09796b8e4286571929b4d6a44b87425110d78bb"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "commit_sha256": "346ce331cca606057f8739b45d0d1747bd68f53454c7246a62d4edbc2fae264b",
+      "snapshot_sha256": "346ce331cca606057f8739b45d0d1747bd68f53454c7246a62d4edbc2fae264b"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "commit_sha256": "e05433f005ad03920d2d7022b824fcdb1199c500248482801734e6211b6100dc",
+      "snapshot_sha256": "e05433f005ad03920d2d7022b824fcdb1199c500248482801734e6211b6100dc"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
+      "commit_sha256": "4a3b87c06750c7b8a7b0f2b5d71546e557c9984d55684085ecf794364123e7fd",
+      "snapshot_sha256": "4a3b87c06750c7b8a7b0f2b5d71546e557c9984d55684085ecf794364123e7fd"
+    },
+    {
+      "path": "game/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "commit_sha256": "8e59eb185b6597e52428d100898e3738cf81822b619ed2407dc5406118adc4d8",
+      "snapshot_sha256": "8e59eb185b6597e52428d100898e3738cf81822b619ed2407dc5406118adc4d8"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "commit_sha256": "ebfa03615da615df2b6eeedfd71d34013cb71bae1cfbeff57c56d8b426844376",
+      "snapshot_sha256": "ebfa03615da615df2b6eeedfd71d34013cb71bae1cfbeff57c56d8b426844376"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+      "commit_sha256": "589dc8213a1eaadc6133b10efb3b3cae9827f1519df36fd156b212fb070c652d",
+      "snapshot_sha256": "589dc8213a1eaadc6133b10efb3b3cae9827f1519df36fd156b212fb070c652d"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "commit_sha256": "96e34d02eb07fdd4f79a753d9a96367e1b54b98afa7090a65986319a6512fa23",
+      "snapshot_sha256": "96e34d02eb07fdd4f79a753d9a96367e1b54b98afa7090a65986319a6512fa23"
+    },
+    {
+      "path": "game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "commit_sha256": "1872b86c8c83087f4b496f7e75ef82e38854ac24ed0829841e433415a470520d",
+      "snapshot_sha256": "1872b86c8c83087f4b496f7e75ef82e38854ac24ed0829841e433415a470520d"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "commit_sha256": "fc780081c230b34a0115a345699c80e6ffba5f9797d322a122c3ad8edf4fea4b",
+      "snapshot_sha256": "fc780081c230b34a0115a345699c80e6ffba5f9797d322a122c3ad8edf4fea4b"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+      "commit_sha256": "4be1b5ca894dd8059372111cc7d620cf1f7ad8eef0e16920628f0fb6516103a3",
+      "snapshot_sha256": "4be1b5ca894dd8059372111cc7d620cf1f7ad8eef0e16920628f0fb6516103a3"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+      "commit_sha256": "95665d87a6a0fe04811364d502f04ea3fae1e75c5235d16bb4ba59c9a9c7309a",
+      "snapshot_sha256": "95665d87a6a0fe04811364d502f04ea3fae1e75c5235d16bb4ba59c9a9c7309a"
+    },
+    {
+      "path": "game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "commit_sha256": "fca470e48cf6b62028d166c0246bf6ff52848e274b3dbcc0bf70d4c36ac1cf8b",
+      "snapshot_sha256": "fca470e48cf6b62028d166c0246bf6ff52848e274b3dbcc0bf70d4c36ac1cf8b"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+      "commit_sha256": "142f678fc6f543e456e46de205ba5ba7fdf3f79e54064f9c1acd1a24c25f2086",
+      "snapshot_sha256": "142f678fc6f543e456e46de205ba5ba7fdf3f79e54064f9c1acd1a24c25f2086"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "commit_sha256": "00f58fd20a3f5a9bd7b505c567d3d931ea38a26e05c74e4a2be215b0e98a0594",
+      "snapshot_sha256": "00f58fd20a3f5a9bd7b505c567d3d931ea38a26e05c74e4a2be215b0e98a0594"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "commit_sha256": "204b23528ad74d05e98ece4686afbc0332044729d0d7462320f6fecf68a981e5",
+      "snapshot_sha256": "204b23528ad74d05e98ece4686afbc0332044729d0d7462320f6fecf68a981e5"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+      "commit_sha256": "b8df2cc98fa298a261b25e838082c47bcf4fd7c75dda4f679d58528aa2989d84",
+      "snapshot_sha256": "b8df2cc98fa298a261b25e838082c47bcf4fd7c75dda4f679d58528aa2989d84"
+    },
+    {
+      "path": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "commit_sha256": "09ba5dc57582481157c02ae79b53f8a44978080675b78ed16e36883c0b1297d5",
+      "snapshot_sha256": "09ba5dc57582481157c02ae79b53f8a44978080675b78ed16e36883c0b1297d5"
+    },
+    {
+      "path": "game/story/epilogue/scene_epilogo_conquistas_final.rpy",
+      "commit_sha256": "56392836b594c771774064a4884983ae1f1edc3e59e47ee96c3f4a723bec7282",
+      "snapshot_sha256": "56392836b594c771774064a4884983ae1f1edc3e59e47ee96c3f4a723bec7282"
+    },
+    {
+      "path": "game/story/favores/00_comum.rpy",
+      "commit_sha256": "f370a2e71b2f56c52f33aa0cb9ec870c1081895e3418ca4fa9ef2ea59a2f683b",
+      "snapshot_sha256": "f370a2e71b2f56c52f33aa0cb9ec870c1081895e3418ca4fa9ef2ea59a2f683b"
+    },
+    {
+      "path": "game/story/favores/01_mostra.rpy",
+      "commit_sha256": "e61bce5afadb356dfc459502c9445f5caf3f4f7350646a13977ecfb1fbc093ff",
+      "snapshot_sha256": "e61bce5afadb356dfc459502c9445f5caf3f4f7350646a13977ecfb1fbc093ff"
+    },
+    {
+      "path": "game/story/favores/02_prova.rpy",
+      "commit_sha256": "84ecf2e5eb608d3b0346ec4fb304ee83f24ccac9c73fc70b597eda6eeb9ea8ee",
+      "snapshot_sha256": "84ecf2e5eb608d3b0346ec4fb304ee83f24ccac9c73fc70b597eda6eeb9ea8ee"
+    },
+    {
+      "path": "game/story/favores/03_concurso_joice.rpy",
+      "commit_sha256": "7ac8576e1bb4cb8513d5feca9632667408bb2e7b032a4140f76f23198c6a2c18",
+      "snapshot_sha256": "7ac8576e1bb4cb8513d5feca9632667408bb2e7b032a4140f76f23198c6a2c18"
+    },
+    {
+      "path": "game/story/favores/04_feira.rpy",
+      "commit_sha256": "d1628ab01f392280acd8f4c09fddbbafd8a79920b01e94e4fe442237a89e0a6c",
+      "snapshot_sha256": "d1628ab01f392280acd8f4c09fddbbafd8a79920b01e94e4fe442237a89e0a6c"
+    },
+    {
+      "path": "game/story/favores/05_jantar.rpy",
+      "commit_sha256": "24dd70cca99f0e8a866c0b38dab63a5c9de4af57a1a38574597cc5d2715608e4",
+      "snapshot_sha256": "24dd70cca99f0e8a866c0b38dab63a5c9de4af57a1a38574597cc5d2715608e4"
+    },
+    {
+      "path": "game/story/favores/06_cineclube.rpy",
+      "commit_sha256": "2e04ec1b812cc625299ab6385faa8d18101eed5218cfef8b6813a21181f4c0c0",
+      "snapshot_sha256": "2e04ec1b812cc625299ab6385faa8d18101eed5218cfef8b6813a21181f4c0c0"
+    },
+    {
+      "path": "game/story/favores/07_varal.rpy",
+      "commit_sha256": "bcb88ee6075d29e26fcc9ebda0d92b106205c197ac5f2d751e9790fcc9043a05",
+      "snapshot_sha256": "bcb88ee6075d29e26fcc9ebda0d92b106205c197ac5f2d751e9790fcc9043a05"
+    },
+    {
+      "path": "game/story/favores/08_campus_avesso.rpy",
+      "commit_sha256": "47fcda84c975d783496252437705fae602badf8832d7cd2bf87411b88107df6d",
+      "snapshot_sha256": "47fcda84c975d783496252437705fae602badf8832d7cd2bf87411b88107df6d"
+    },
+    {
+      "path": "game/story/favores/09_foto_joice.rpy",
+      "commit_sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2",
+      "snapshot_sha256": "09525f8f887f98c3d1707054f8281a92f8ba3170f28df3fc0b1846d1d384aaf2"
+    },
+    {
+      "path": "game/story/favores/10_portfolio.rpy",
+      "commit_sha256": "f39d99957a40cf11a3ccd50214b5323451d173b7c4fe69e4a0b29c6dfabd42ae",
+      "snapshot_sha256": "f39d99957a40cf11a3ccd50214b5323451d173b7c4fe69e4a0b29c6dfabd42ae"
+    },
+    {
+      "path": "game/story/favores/11_catalogo.rpy",
+      "commit_sha256": "54d5ca28077828b46f8dc06fc3022db2e70742bb6eefd59bbc86f035affa374a",
+      "snapshot_sha256": "54d5ca28077828b46f8dc06fc3022db2e70742bb6eefd59bbc86f035affa374a"
+    },
+    {
+      "path": "game/story/favores/12_academia.rpy",
+      "commit_sha256": "912686538e5effc5bce7af27aec9c3cc82f39fb15eaeb5b022d4103c4a577631",
+      "snapshot_sha256": "912686538e5effc5bce7af27aec9c3cc82f39fb15eaeb5b022d4103c4a577631"
+    },
+    {
+      "path": "game/story/favores/13_voluntariado.rpy",
+      "commit_sha256": "a6941fc70372a8ccffc7e772b0c54c6323d4f69cc13fe4abae03097966bd1a95",
+      "snapshot_sha256": "a6941fc70372a8ccffc7e772b0c54c6323d4f69cc13fe4abae03097966bd1a95"
+    },
+    {
+      "path": "game/story/favores/14_animais.rpy",
+      "commit_sha256": "fc43cac8f63574ce52b00511071183853bbd8da8a83a2d170bb6ed4db6a8e64e",
+      "snapshot_sha256": "fc43cac8f63574ce52b00511071183853bbd8da8a83a2d170bb6ed4db6a8e64e"
+    },
+    {
+      "path": "game/story/favores/15_epilogo.rpy",
+      "commit_sha256": "1a4820b5c7d66585956af2b422c60b3a552fa7ba6eefb4c26a544e1c88ca4a21",
+      "snapshot_sha256": "1a4820b5c7d66585956af2b422c60b3a552fa7ba6eefb4c26a544e1c88ca4a21"
+    },
+    {
+      "path": "game/story/favores/16_campeonato.rpy",
+      "commit_sha256": "9b3b7463426baf064986602c9660b65af7b70503d5a9b9a49f23dcc513415d07",
+      "snapshot_sha256": "9b3b7463426baf064986602c9660b65af7b70503d5a9b9a49f23dcc513415d07"
+    },
+    {
+      "path": "game/story/interiores/cenarios_novos.rpy",
+      "commit_sha256": "971c28a61cdc9160e4ed724b6fda5b7609d8b983011631ce5626ba420843fddd",
+      "snapshot_sha256": "971c28a61cdc9160e4ed724b6fda5b7609d8b983011631ce5626ba420843fddd"
+    },
+    {
+      "path": "game/story/interiores/cidade_aberta.rpy",
+      "commit_sha256": "3f9d17c21f24b4b2953e32ab74f256451bade667f38a240c6cd45b9fbfa5b9be",
+      "snapshot_sha256": "3f9d17c21f24b4b2953e32ab74f256451bade667f38a240c6cd45b9fbfa5b9be"
+    },
+    {
+      "path": "game/story/interiores/retornos_exploracao.rpy",
+      "commit_sha256": "9a764f68bfefa82e3ce154921bf008f56d19f327321a2f06abdced17d123739d",
+      "snapshot_sha256": "9a764f68bfefa82e3ce154921bf008f56d19f327321a2f06abdced17d123739d"
+    },
+    {
+      "path": "game/story/intermissoes/convivencia.rpy",
+      "commit_sha256": "ecffc93926876361de008ef6d9b49cdc83d51af4b629524dd5bcf3a75abb46e7",
+      "snapshot_sha256": "ecffc93926876361de008ef6d9b49cdc83d51af4b629524dd5bcf3a75abb46e7"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/mentoria.rpy",
+      "commit_sha256": "6a04eddd33804ed77addfd3be191aac8d9f39900bc30392b10997d9b9e1f22b2",
+      "snapshot_sha256": "6a04eddd33804ed77addfd3be191aac8d9f39900bc30392b10997d9b9e1f22b2"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s01.rpy",
+      "commit_sha256": "3c121a1642a15df84a6770b058e9e1e40e1642da015337b3603744a471982aa5",
+      "snapshot_sha256": "3c121a1642a15df84a6770b058e9e1e40e1642da015337b3603744a471982aa5"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s02.rpy",
+      "commit_sha256": "ef67cebf9e5d225db875a94b38171b736583baa16ae869b8edc494e99c93caf9",
+      "snapshot_sha256": "ef67cebf9e5d225db875a94b38171b736583baa16ae869b8edc494e99c93caf9"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s03.rpy",
+      "commit_sha256": "4cff627972e8839be93e97877bf24988fbd5b0e95e1ea6299d9901a8e1469bd2",
+      "snapshot_sha256": "4cff627972e8839be93e97877bf24988fbd5b0e95e1ea6299d9901a8e1469bd2"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s04.rpy",
+      "commit_sha256": "6d6ef9e2b3803b5a803051f7821104acef9c132c88ca1d4d6f4405f3278af647",
+      "snapshot_sha256": "6d6ef9e2b3803b5a803051f7821104acef9c132c88ca1d4d6f4405f3278af647"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s05.rpy",
+      "commit_sha256": "8e1a186482dbabbbfa93b64d2211252e3162951fec3d89e2b8db412cf0b569aa",
+      "snapshot_sha256": "8e1a186482dbabbbfa93b64d2211252e3162951fec3d89e2b8db412cf0b569aa"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s06.rpy",
+      "commit_sha256": "cdb9d357ee938697dff341c9d4d1b321720bfdc5850f549d2039bd69a8973037",
+      "snapshot_sha256": "cdb9d357ee938697dff341c9d4d1b321720bfdc5850f549d2039bd69a8973037"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s07.rpy",
+      "commit_sha256": "dc8cd0537d36949b641395773d43ced367bd9aeb59074a7b84ea1a3c8c75f4a9",
+      "snapshot_sha256": "dc8cd0537d36949b641395773d43ced367bd9aeb59074a7b84ea1a3c8c75f4a9"
+    },
+    {
+      "path": "game/story/intermissoes/corporativo/s08.rpy",
+      "commit_sha256": "8b83f051f7341b034df1aec9f1d79c9f32a2f6a83fd17c2deaef0a95ecf23dfd",
+      "snapshot_sha256": "8b83f051f7341b034df1aec9f1d79c9f32a2f6a83fd17c2deaef0a95ecf23dfd"
+    },
+    {
+      "path": "game/story/intermissoes/presenca_elenco.rpy",
+      "commit_sha256": "e4d17ed947e8bd1fde2bd9f49173e8a685522323844e92df45b9a4b9173f3ea7",
+      "snapshot_sha256": "e4d17ed947e8bd1fde2bd9f49173e8a685522323844e92df45b9a4b9173f3ea7"
+    },
+    {
+      "path": "game/story/intermissoes/saude/comum.rpy",
+      "commit_sha256": "3bc4a67901f6930a932a7527685fa5b8cce7585350bb4ec1cfb48fa7c49d4eba",
+      "snapshot_sha256": "3bc4a67901f6930a932a7527685fa5b8cce7585350bb4ec1cfb48fa7c49d4eba"
+    },
+    {
+      "path": "game/story/intermissoes/saude/mentoria_encontros.rpy",
+      "commit_sha256": "e0aea193587e9f51aa1bbea768b75afa80ece16b556e9f51b3f49b5157cc70c7",
+      "snapshot_sha256": "e0aea193587e9f51aa1bbea768b75afa80ece16b556e9f51b3f49b5157cc70c7"
+    },
+    {
+      "path": "game/story/intermissoes/saude/retornos_pessoas.rpy",
+      "commit_sha256": "6c0b8a031a705e8f0008450ce5d844ac505b8ee530a3f809fc3a909bb5f75487",
+      "snapshot_sha256": "6c0b8a031a705e8f0008450ce5d844ac505b8ee530a3f809fc3a909bb5f75487"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s01.rpy",
+      "commit_sha256": "b062b36320fedd837a2f5cbc5a0639db30b0b6075302cf5fe14f8cf68fc5ac7e",
+      "snapshot_sha256": "b062b36320fedd837a2f5cbc5a0639db30b0b6075302cf5fe14f8cf68fc5ac7e"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s02.rpy",
+      "commit_sha256": "9535cd52f22a0b1da65dd30a572a6ae007357c9cd3417bc67161480e6154978d",
+      "snapshot_sha256": "9535cd52f22a0b1da65dd30a572a6ae007357c9cd3417bc67161480e6154978d"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s03.rpy",
+      "commit_sha256": "049e4ce6e72d3693ac9ab23d9e99baf5f35330434c732ce3491d49999f2a215a",
+      "snapshot_sha256": "049e4ce6e72d3693ac9ab23d9e99baf5f35330434c732ce3491d49999f2a215a"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s04.rpy",
+      "commit_sha256": "86d1486ec8ff5a2aa1bbef0aa9d3bd78fe3ca746e65139e04431f546b35ef6bf",
+      "snapshot_sha256": "86d1486ec8ff5a2aa1bbef0aa9d3bd78fe3ca746e65139e04431f546b35ef6bf"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s05.rpy",
+      "commit_sha256": "4adca0c065a1721b6c54660b6b9c03d5db05621652ced2c631a3501a744dd548",
+      "snapshot_sha256": "4adca0c065a1721b6c54660b6b9c03d5db05621652ced2c631a3501a744dd548"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s06.rpy",
+      "commit_sha256": "a7ae9335843ffa09f5f106431f86bef1310a4a3cd8cd76e8a47160fd35342153",
+      "snapshot_sha256": "a7ae9335843ffa09f5f106431f86bef1310a4a3cd8cd76e8a47160fd35342153"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s07.rpy",
+      "commit_sha256": "143a62bcb126128b3246fd9214f37f4f76edccb57782466425db946d503e23dc",
+      "snapshot_sha256": "143a62bcb126128b3246fd9214f37f4f76edccb57782466425db946d503e23dc"
+    },
+    {
+      "path": "game/story/intermissoes/saude/s08.rpy",
+      "commit_sha256": "5a4ea856fae11ac00c8a6f4b1edf940c29fc1d7a7ec2037490166c4f593c2d7c",
+      "snapshot_sha256": "5a4ea856fae11ac00c8a6f4b1edf940c29fc1d7a7ec2037490166c4f593c2d7c"
+    },
+    {
+      "path": "game/story/intermissoes/startup/mentoria.rpy",
+      "commit_sha256": "d37ac2e364224b6849b8c5612ae05d9ec0bfcd42bb092e754a07da22e4c96ab4",
+      "snapshot_sha256": "d37ac2e364224b6849b8c5612ae05d9ec0bfcd42bb092e754a07da22e4c96ab4"
+    },
+    {
+      "path": "game/story/intermissoes/startup/retornos_pessoas.rpy",
+      "commit_sha256": "83371b67adbe0a5a3288ba7a7d5ba802371f8f1f74780cd9ddef711719e0c9ef",
+      "snapshot_sha256": "83371b67adbe0a5a3288ba7a7d5ba802371f8f1f74780cd9ddef711719e0c9ef"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s01.rpy",
+      "commit_sha256": "4c455469afc2a4567bf1f3f8b13ff771bd28d9f5db7f275539869d5d5598fecd",
+      "snapshot_sha256": "4c455469afc2a4567bf1f3f8b13ff771bd28d9f5db7f275539869d5d5598fecd"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s02.rpy",
+      "commit_sha256": "b079fb085bf2d3c1116989d309921bc19d6fb06a29ed183979e8c71012f51517",
+      "snapshot_sha256": "b079fb085bf2d3c1116989d309921bc19d6fb06a29ed183979e8c71012f51517"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s03.rpy",
+      "commit_sha256": "2563efe45c820e2d51e72dff86fd548491281800637eea1e6efe0a6a3b675d45",
+      "snapshot_sha256": "2563efe45c820e2d51e72dff86fd548491281800637eea1e6efe0a6a3b675d45"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s04.rpy",
+      "commit_sha256": "31db143672199f97f7af16ccd65143ac8ef6b3480ede7849e9bfd72c329f35bb",
+      "snapshot_sha256": "31db143672199f97f7af16ccd65143ac8ef6b3480ede7849e9bfd72c329f35bb"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s05.rpy",
+      "commit_sha256": "a85826c24e6eb8e964fe34b38b2fea7c9a630d6efc10b38f455bd08f172ba58d",
+      "snapshot_sha256": "a85826c24e6eb8e964fe34b38b2fea7c9a630d6efc10b38f455bd08f172ba58d"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s06.rpy",
+      "commit_sha256": "51a7ed7591890c06f1b964026066344ab87063c21fbea5f54e2f3708bf5ca449",
+      "snapshot_sha256": "51a7ed7591890c06f1b964026066344ab87063c21fbea5f54e2f3708bf5ca449"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s07.rpy",
+      "commit_sha256": "8ffa1b6c631fc3ed9d0c675732154424db309089a7eaec4055149e73e8b06aa5",
+      "snapshot_sha256": "8ffa1b6c631fc3ed9d0c675732154424db309089a7eaec4055149e73e8b06aa5"
+    },
+    {
+      "path": "game/story/intermissoes/startup/s08.rpy",
+      "commit_sha256": "e7b9ffcf0e027d5e31eed43026b90df8689f1857d232f451acef43b65f645be5",
+      "snapshot_sha256": "e7b9ffcf0e027d5e31eed43026b90df8689f1857d232f451acef43b65f645be5"
+    },
+    {
+      "path": "game/story/joice.rpy",
+      "commit_sha256": "b8c31778886a2269c77a22dfda5bbbbd4350b5f6da1c8b0e63e1c4becc566123",
+      "snapshot_sha256": "b8c31778886a2269c77a22dfda5bbbbd4350b5f6da1c8b0e63e1c4becc566123"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_01_chegada.rpy",
+      "commit_sha256": "97ed3b6b31e917f491907f8693208abf482df4c648091035e81ed7e931215072",
+      "snapshot_sha256": "97ed3b6b31e917f491907f8693208abf482df4c648091035e81ed7e931215072"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
+      "commit_sha256": "7dc93e978c62205ba65f50d2588b791ace6c66cd0ae913e03459facfd62860e5",
+      "snapshot_sha256": "7dc93e978c62205ba65f50d2588b791ace6c66cd0ae913e03459facfd62860e5"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_03_casa_sem1.rpy",
+      "commit_sha256": "d29946e9b650e0727f5acc792899212154be7c7a1daba77bc6781ed9666d679f",
+      "snapshot_sha256": "d29946e9b650e0727f5acc792899212154be7c7a1daba77bc6781ed9666d679f"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_04_preparacao.rpy",
+      "commit_sha256": "3dd2b13f071d410880d1d4d09a885403406f849f58c466346b9d1d2fc3aebd35",
+      "snapshot_sha256": "3dd2b13f071d410880d1d4d09a885403406f849f58c466346b9d1d2fc3aebd35"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_05_entrevista.rpy",
+      "commit_sha256": "c7933c420dde79ef43d6baca56b7e49394453b6534bc38942ac44e6c75b993a0",
+      "snapshot_sha256": "c7933c420dde79ef43d6baca56b7e49394453b6534bc38942ac44e6c75b993a0"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_06_avaliacao.rpy",
+      "commit_sha256": "71c1d4c55663830ea45c109bd9e7aee4368bc0103bd3af81f4bf5e6bb56684f7",
+      "snapshot_sha256": "71c1d4c55663830ea45c109bd9e7aee4368bc0103bd3af81f4bf5e6bb56684f7"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_07_cafe.rpy",
+      "commit_sha256": "3bceb512705cf473b594e312d0153c8d5c8e6c97c332843fcff5fa54eeb7a136",
+      "snapshot_sha256": "3bceb512705cf473b594e312d0153c8d5c8e6c97c332843fcff5fa54eeb7a136"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_08_casa_sem2.rpy",
+      "commit_sha256": "b180506103a113c1dbbe40b7cce34da33ba4daf69e5c4ddf9eef506d226764d0",
+      "snapshot_sha256": "b180506103a113c1dbbe40b7cce34da33ba4daf69e5c4ddf9eef506d226764d0"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_09_historias.rpy",
+      "commit_sha256": "3bbaec746507a05b76f65e53de00d1b9391d8c8dfaa318f5a0ce1c49bfeef475",
+      "snapshot_sha256": "3bbaec746507a05b76f65e53de00d1b9391d8c8dfaa318f5a0ce1c49bfeef475"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_10_almoco.rpy",
+      "commit_sha256": "3065321f8c4c07880b6c440fa9246b1094aa54ed10133a734a1c031735c794a6",
+      "snapshot_sha256": "3065321f8c4c07880b6c440fa9246b1094aa54ed10133a734a1c031735c794a6"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_11_inspecao.rpy",
+      "commit_sha256": "548eba940f52297b96a6a7a0e87134e27b081591f5d43340a7d3fb9f745321b5",
+      "snapshot_sha256": "548eba940f52297b96a6a7a0e87134e27b081591f5d43340a7d3fb9f745321b5"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_12_casa_sem3.rpy",
+      "commit_sha256": "dced5fee9b55f95e3cb8577484e61d4124d8aa5e76db07017dacd4df106a335a",
+      "snapshot_sha256": "dced5fee9b55f95e3cb8577484e61d4124d8aa5e76db07017dacd4df106a335a"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_13_arquitetura.rpy",
+      "commit_sha256": "1fe091fc781610de0d7dd78805a96ebd63e5f8299d24709badb5a401bca86109",
+      "snapshot_sha256": "1fe091fc781610de0d7dd78805a96ebd63e5f8299d24709badb5a401bca86109"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_14_comemoracao.rpy",
+      "commit_sha256": "00453cfb1859bded84cf40e982de4a2ff77f0178f4b5bf2406859297c7873129",
+      "snapshot_sha256": "00453cfb1859bded84cf40e982de4a2ff77f0178f4b5bf2406859297c7873129"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_15_gestao.rpy",
+      "commit_sha256": "8dbbfbbc5817986034690975be9f42474333912c1a7ef84f82fee694b5460610",
+      "snapshot_sha256": "8dbbfbbc5817986034690975be9f42474333912c1a7ef84f82fee694b5460610"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_16_codificacao.rpy",
+      "commit_sha256": "88bb9015a9b6c0ecde1ffd107807431383d3beabf3a6bde4ce390792cc4ff815",
+      "snapshot_sha256": "88bb9015a9b6c0ecde1ffd107807431383d3beabf3a6bde4ce390792cc4ff815"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_17_testes_seguranca.rpy",
+      "commit_sha256": "23c0bb78e402ff2e8f45ef85eb5bd4a0066728d5790c8e02077982bc12ecf28e",
+      "snapshot_sha256": "23c0bb78e402ff2e8f45ef85eb5bd4a0066728d5790c8e02077982bc12ecf28e"
+    },
+    {
+      "path": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
+      "commit_sha256": "398269c8816e1e0f4b1d960c838e3d3639b4f636b4cc311f9c6b8f6375337373",
+      "snapshot_sha256": "398269c8816e1e0f4b1d960c838e3d3639b4f636b4cc311f9c6b8f6375337373"
+    },
+    {
+      "path": "game/story/rota_corporativo/estado_corporativo.rpy",
+      "commit_sha256": "1163ec21587c5fc545d4fab4073d11e4dd6938ca51270b0525b606d8e3bcf4fe",
+      "snapshot_sha256": "1163ec21587c5fc545d4fab4073d11e4dd6938ca51270b0525b606d8e3bcf4fe"
+    },
+    {
+      "path": "game/story/rota_corporativo/rota_corporativo.rpy",
+      "commit_sha256": "de7ca014e10b1129db52b4bb7caea9a63752aad8f11703ade1d31a60274c4625",
+      "snapshot_sha256": "de7ca014e10b1129db52b4bb7caea9a63752aad8f11703ade1d31a60274c4625"
+    },
+    {
+      "path": "game/story/rota_startup/estado_startup.rpy",
+      "commit_sha256": "7c3e338d4077d7034e4c8a815a361d1bf1225f49eac3e3b2f7c32a101d0f2d89",
+      "snapshot_sha256": "7c3e338d4077d7034e4c8a815a361d1bf1225f49eac3e3b2f7c32a101d0f2d89"
+    },
+    {
+      "path": "game/story/rota_startup/rota_startup.rpy",
+      "commit_sha256": "adbaa350c92201ece68320f1d33307260581c23a21cd40d4ca162fc50bfbf499",
+      "snapshot_sha256": "adbaa350c92201ece68320f1d33307260581c23a21cd40d4ca162fc50bfbf499"
+    },
+    {
+      "path": "game/story/rota_startup/st_01_chegada.rpy",
+      "commit_sha256": "1c4b366de689f4ab7ea363fd41eb30e35294bce614ef9ba8fef3eabd95a42fe8",
+      "snapshot_sha256": "1c4b366de689f4ab7ea363fd41eb30e35294bce614ef9ba8fef3eabd95a42fe8"
+    },
+    {
+      "path": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
+      "commit_sha256": "469a0a17c88cf4b0677d22b31355af904f8950733b5c1968ef6be342828d35a6",
+      "snapshot_sha256": "469a0a17c88cf4b0677d22b31355af904f8950733b5c1968ef6be342828d35a6"
+    },
+    {
+      "path": "game/story/rota_startup/st_03_casa_sem1.rpy",
+      "commit_sha256": "383f4c2fd3908cee40b776bdeabf5e2d67b482441a5c625b6411692f0a8ced19",
+      "snapshot_sha256": "383f4c2fd3908cee40b776bdeabf5e2d67b482441a5c625b6411692f0a8ced19"
+    },
+    {
+      "path": "game/story/rota_startup/st_04_preparacao.rpy",
+      "commit_sha256": "d0a1ed111c5226ca3e2cab95cb31ef52203bc89f968c0808af640a8049bc5a73",
+      "snapshot_sha256": "d0a1ed111c5226ca3e2cab95cb31ef52203bc89f968c0808af640a8049bc5a73"
+    },
+    {
+      "path": "game/story/rota_startup/st_05_entrevista.rpy",
+      "commit_sha256": "c93a40a621e015844c413e3905e69f2139802418ec99fad4c77249e2e03a29fd",
+      "snapshot_sha256": "c93a40a621e015844c413e3905e69f2139802418ec99fad4c77249e2e03a29fd"
+    },
+    {
+      "path": "game/story/rota_startup/st_06_classificacao.rpy",
+      "commit_sha256": "e23bc1ba70b5dacdd8f09c235a783496cfc991c157b38fec0a34be194c7305fb",
+      "snapshot_sha256": "e23bc1ba70b5dacdd8f09c235a783496cfc991c157b38fec0a34be194c7305fb"
+    },
+    {
+      "path": "game/story/rota_startup/st_07_social.rpy",
+      "commit_sha256": "436cbc820901d406c29c1d72217c18e9a82d0cdac9c4afd8c752804a92b12c32",
+      "snapshot_sha256": "436cbc820901d406c29c1d72217c18e9a82d0cdac9c4afd8c752804a92b12c32"
+    },
+    {
+      "path": "game/story/rota_startup/st_08_casa_sem2.rpy",
+      "commit_sha256": "5bf94f8eaafee733f6579f7b63f96829c053a9ae700ecfa10e7300ce8c3a3dba",
+      "snapshot_sha256": "5bf94f8eaafee733f6579f7b63f96829c053a9ae700ecfa10e7300ce8c3a3dba"
+    },
+    {
+      "path": "game/story/rota_startup/st_09_historias.rpy",
+      "commit_sha256": "5dcd0f304cf40e7157200049d8d0eedad24ef0b35bd3a087555ca700bd549b63",
+      "snapshot_sha256": "5dcd0f304cf40e7157200049d8d0eedad24ef0b35bd3a087555ca700bd549b63"
+    },
+    {
+      "path": "game/story/rota_startup/st_10_almoco.rpy",
+      "commit_sha256": "1b4ca5bb1b08d10cc5572af33d6e45e02ba0dd0fb6f44d16d0242db851f284fa",
+      "snapshot_sha256": "1b4ca5bb1b08d10cc5572af33d6e45e02ba0dd0fb6f44d16d0242db851f284fa"
+    },
+    {
+      "path": "game/story/rota_startup/st_11_inspecao.rpy",
+      "commit_sha256": "63156b59db323fc707c887767451a772f209ec43c0cdc773152c101208acedd7",
+      "snapshot_sha256": "63156b59db323fc707c887767451a772f209ec43c0cdc773152c101208acedd7"
+    },
+    {
+      "path": "game/story/rota_startup/st_12_casa_sem3.rpy",
+      "commit_sha256": "78d7d66f0cdbbc9187f1f83c16ef18f68332cd94cd33ad0579a19e489a45b1c1",
+      "snapshot_sha256": "78d7d66f0cdbbc9187f1f83c16ef18f68332cd94cd33ad0579a19e489a45b1c1"
+    },
+    {
+      "path": "game/story/rota_startup/st_13_arquitetura.rpy",
+      "commit_sha256": "9025516d55f07007c2ac6bcf55f059f2a1e633d8f2b5a6c858b0f320fe0a812c",
+      "snapshot_sha256": "9025516d55f07007c2ac6bcf55f059f2a1e633d8f2b5a6c858b0f320fe0a812c"
+    },
+    {
+      "path": "game/story/rota_startup/st_14_comemoracao.rpy",
+      "commit_sha256": "dee86d0fafbd8891ca5d7fceaf83492be803a081ba80803c1c5c4338da08ad68",
+      "snapshot_sha256": "dee86d0fafbd8891ca5d7fceaf83492be803a081ba80803c1c5c4338da08ad68"
+    },
+    {
+      "path": "game/story/rota_startup/st_15_gestao.rpy",
+      "commit_sha256": "42a9fec559dae31c7da1dae3be1b008c8d7c38c88e73af305e53717a057aac42",
+      "snapshot_sha256": "42a9fec559dae31c7da1dae3be1b008c8d7c38c88e73af305e53717a057aac42"
+    },
+    {
+      "path": "game/story/rota_startup/st_16_codificacao.rpy",
+      "commit_sha256": "ec9a928464959c8a019ce2ce6f235ee8d51a156c5253d60ca11c3eb3b62880d2",
+      "snapshot_sha256": "ec9a928464959c8a019ce2ce6f235ee8d51a156c5253d60ca11c3eb3b62880d2"
+    },
+    {
+      "path": "game/story/rota_startup/st_17_testes_seguranca.rpy",
+      "commit_sha256": "bb441620bbbaff73aaae223cc447dff58d6f450bb7152cc330c5fcff1a2a1984",
+      "snapshot_sha256": "bb441620bbbaff73aaae223cc447dff58d6f450bb7152cc330c5fcff1a2a1984"
+    },
+    {
+      "path": "game/story/rota_startup/st_18_lancamento.rpy",
+      "commit_sha256": "eb3d94b9caaa37464cedcc4b574ef5966a23935386760a89524017a651f8912f",
+      "snapshot_sha256": "eb3d94b9caaa37464cedcc4b574ef5966a23935386760a89524017a651f8912f"
+    },
+    {
+      "path": "game/tests/abertura_joice.rpy",
+      "commit_sha256": "21d1f3f2d2f51015453dde473a0fd3b7b28969521be37fb937f29987c5374fee",
+      "snapshot_sha256": "21d1f3f2d2f51015453dde473a0fd3b7b28969521be37fb937f29987c5374fee"
+    },
+    {
+      "path": "game/tests/agenda_semanal.rpy",
+      "commit_sha256": "d22b38b3a1a41d33109485a0448d67b667bfec448d17829ccda851261592c534",
+      "snapshot_sha256": "d22b38b3a1a41d33109485a0448d67b667bfec448d17829ccda851261592c534"
+    },
+    {
+      "path": "game/tests/ajuda_desafios.rpy",
+      "commit_sha256": "41dd1e5bdc8c378ad9088a1a870db6976c50a0785b70fdd42ee1c57334c44de8",
+      "snapshot_sha256": "41dd1e5bdc8c378ad9088a1a870db6976c50a0785b70fdd42ee1c57334c44de8"
+    },
+    {
+      "path": "game/tests/arte_objetos.rpy",
+      "commit_sha256": "429b012705f42322dd4f8da2cace7cf5c0d02f1dd64c798183237826df8d20d6",
+      "snapshot_sha256": "429b012705f42322dd4f8da2cace7cf5c0d02f1dd64c798183237826df8d20d6"
+    },
+    {
+      "path": "game/tests/artefatos_vivos.rpy",
+      "commit_sha256": "b30b9867a65a4a0c239673342d6513026de60f10f377a9a3b559c010c39254ad",
+      "snapshot_sha256": "b30b9867a65a4a0c239673342d6513026de60f10f377a9a3b559c010c39254ad"
+    },
+    {
+      "path": "game/tests/atividades.rpy",
+      "commit_sha256": "2518f1b5a2bc80e820474fdf20cfd03e8f8c847d9f16f689231662a08cd84734",
+      "snapshot_sha256": "2518f1b5a2bc80e820474fdf20cfd03e8f8c847d9f16f689231662a08cd84734"
+    },
+    {
+      "path": "game/tests/audio_cenarios.rpy",
+      "commit_sha256": "fce5da8d3682986a218d7cb98e21a079235dc4b7c29bbecad3b1d834837ded10",
+      "snapshot_sha256": "fce5da8d3682986a218d7cb98e21a079235dc4b7c29bbecad3b1d834837ded10"
+    },
+    {
+      "path": "game/tests/audio_direction.rpy",
+      "commit_sha256": "feb62e330221f15b978ed3d9e79b7425d119e02a40749480db5bb3fbe49cfc40",
+      "snapshot_sha256": "feb62e330221f15b978ed3d9e79b7425d119e02a40749480db5bb3fbe49cfc40"
+    },
+    {
+      "path": "game/tests/audio_favor_piloto.rpy",
+      "commit_sha256": "f525971fc4d7be12d69f244016b0aa3d7cbf69df3106af9a55f03d06e9ed96c2",
+      "snapshot_sha256": "f525971fc4d7be12d69f244016b0aa3d7cbf69df3106af9a55f03d06e9ed96c2"
+    },
+    {
+      "path": "game/tests/audio_favores.rpy",
+      "commit_sha256": "7ee11bff0385e98073cc9ae0564eb0ce539f9043aef53089572aafebc519fcba",
+      "snapshot_sha256": "7ee11bff0385e98073cc9ae0564eb0ce539f9043aef53089572aafebc519fcba"
+    },
+    {
+      "path": "game/tests/audio_favores_entrega.rpy",
+      "commit_sha256": "31155b3e5bfdc99799760c79b2b18b60d7f4757371814d80f270effd47512b0b",
+      "snapshot_sha256": "31155b3e5bfdc99799760c79b2b18b60d7f4757371814d80f270effd47512b0b"
+    },
+    {
+      "path": "game/tests/audio_local.rpy",
+      "commit_sha256": "02278c87ab8d0a59f8813c68afcc3d0d14abf2aa30bd37e38c8789f4361d75f9",
+      "snapshot_sha256": "02278c87ab8d0a59f8813c68afcc3d0d14abf2aa30bd37e38c8789f4361d75f9"
+    },
+    {
+      "path": "game/tests/autopiloto.rpy",
+      "commit_sha256": "4910b4d68f3be945058fa5425fe3cba78fc891b534560e07e4422200c563eb8d",
+      "snapshot_sha256": "4910b4d68f3be945058fa5425fe3cba78fc891b534560e07e4422200c563eb8d"
+    },
+    {
+      "path": "game/tests/avaliacao_projeto.rpy",
+      "commit_sha256": "7809a879db78c2ac669cf4fbb8ba16d22601bc9cc35fd344fecd5a8aeb85c097",
+      "snapshot_sha256": "7809a879db78c2ac669cf4fbb8ba16d22601bc9cc35fd344fecd5a8aeb85c097"
+    },
+    {
+      "path": "game/tests/avatares_favores.rpy",
+      "commit_sha256": "f2c94b47b2f22bfa680542cb9c83d7417e486d07d16517215fcf5db5cc7ec413",
+      "snapshot_sha256": "f2c94b47b2f22bfa680542cb9c83d7417e486d07d16517215fcf5db5cc7ec413"
+    },
+    {
+      "path": "game/tests/campeonato.rpy",
+      "commit_sha256": "b6944988ba212084d82f443d120950536638b5ba6a5d48918b104de6e74bf3d8",
+      "snapshot_sha256": "b6944988ba212084d82f443d120950536638b5ba6a5d48918b104de6e74bf3d8"
+    },
+    {
+      "path": "game/tests/capturas_interiores_casa.rpy",
+      "commit_sha256": "44a294f41b71511f3993e731a7c26c65d51738297056d350750f2e6df06dda9e",
+      "snapshot_sha256": "44a294f41b71511f3993e731a7c26c65d51738297056d350750f2e6df06dda9e"
+    },
+    {
+      "path": "game/tests/catalogo_entregas_capturas.rpy",
+      "commit_sha256": "74fb72fe430f5a5581c83a764467547b3184632c1d986c76cd1198a9b74b8df4",
+      "snapshot_sha256": "74fb72fe430f5a5581c83a764467547b3184632c1d986c76cd1198a9b74b8df4"
+    },
+    {
+      "path": "game/tests/catalogo_extras_capturas.rpy",
+      "commit_sha256": "5a6e10ef4eb522f7c7058b4d921f7665cc3a008aca685ff5d0b2bb13a2ea93c8",
+      "snapshot_sha256": "5a6e10ef4eb522f7c7058b4d921f7665cc3a008aca685ff5d0b2bb13a2ea93c8"
+    },
+    {
+      "path": "game/tests/catalogo_interacoes_capturas.rpy",
+      "commit_sha256": "78998d84f5a2681bc270fb310702d08092f5635c165c5970444e4cdabce6ed94",
+      "snapshot_sha256": "78998d84f5a2681bc270fb310702d08092f5635c165c5970444e4cdabce6ed94"
+    },
+    {
+      "path": "game/tests/celular_feedback.rpy",
+      "commit_sha256": "46389397d64be27399f1e08743f0e5142d59e100cc38edb00ff59e6c4aa29e35",
+      "snapshot_sha256": "c3100c9ba0516fa668d58a779db9f7d5cae41c2ab0c1fcbec710143b220052ad"
+    },
+    {
+      "path": "game/tests/cenarios_novos.rpy",
+      "commit_sha256": "27689dc6a88cf61f8be7e88f50cd75d19f432b1086ddc7c673bf78254f9bd164",
+      "snapshot_sha256": "27689dc6a88cf61f8be7e88f50cd75d19f432b1086ddc7c673bf78254f9bd164"
+    },
+    {
+      "path": "game/tests/cenarios_vida.rpy",
+      "commit_sha256": "373e51faea1388be8fb5628d27d3149e3dccc09e4f79abea45240b8ad053f7d9",
+      "snapshot_sha256": "373e51faea1388be8fb5628d27d3149e3dccc09e4f79abea45240b8ad053f7d9"
+    },
+    {
+      "path": "game/tests/cgs.rpy",
+      "commit_sha256": "2817fe0e642ca1eeaa296b16654ba2cca242a2d834fd03c1d9354a6ff8a6fcb2",
+      "snapshot_sha256": "2817fe0e642ca1eeaa296b16654ba2cca242a2d834fd03c1d9354a6ff8a6fcb2"
+    },
+    {
+      "path": "game/tests/cgs_favores_reuso.rpy",
+      "commit_sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a",
+      "snapshot_sha256": "ab14f6addc42f21ddc0908dfe6e627e529eae2ca2d86754b02e48927900f4a9a"
+    },
+    {
+      "path": "game/tests/cgs_favores_sete.rpy",
+      "commit_sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c",
+      "snapshot_sha256": "5a15acd9578e3b69348709368d24d442c906857209afb7e99db8623fb39ad24c"
+    },
+    {
+      "path": "game/tests/chat_contextual.rpy",
+      "commit_sha256": "915c04348849392c78de1adceae336c998e07b94a5e9a335c4bd1fc0f7350b96",
+      "snapshot_sha256": "915c04348849392c78de1adceae336c998e07b94a5e9a335c4bd1fc0f7350b96"
+    },
+    {
+      "path": "game/tests/chat_presenca.rpy",
+      "commit_sha256": "d583cb459ea641e6cf6bfac1773f8bbcfeabd8b804b4c240060ce2845c2c4a20",
+      "snapshot_sha256": "d583cb459ea641e6cf6bfac1773f8bbcfeabd8b804b4c240060ce2845c2c4a20"
+    },
+    {
+      "path": "game/tests/chat_roteiro.rpy",
+      "commit_sha256": "cde701644f3e5d2a374cdd77aa8a473f4f915e233e29c43f3602add97d02d82a",
+      "snapshot_sha256": "cde701644f3e5d2a374cdd77aa8a473f4f915e233e29c43f3602add97d02d82a"
+    },
+    {
+      "path": "game/tests/cidade_aberta.rpy",
+      "commit_sha256": "22411ca9001a533953dfb64a32441840b6620342ad88c994685b46c025c1e7b2",
+      "snapshot_sha256": "22411ca9001a533953dfb64a32441840b6620342ad88c994685b46c025c1e7b2"
+    },
+    {
+      "path": "game/tests/cinema_localidades.rpy",
+      "commit_sha256": "d36f3459abea5dcde37147867dfc11e641a05097d10a1ea04beec1d88d4bbc65",
+      "snapshot_sha256": "d36f3459abea5dcde37147867dfc11e641a05097d10a1ea04beec1d88d4bbc65"
+    },
+    {
+      "path": "game/tests/colega_jantar.rpy",
+      "commit_sha256": "cfc5b97ad3824339351ceb0f8aa982b0583340f20ca639799b92b82059bf2e57",
+      "snapshot_sha256": "cfc5b97ad3824339351ceb0f8aa982b0583340f20ca639799b92b82059bf2e57"
+    },
+    {
+      "path": "game/tests/compatibilidade_continuidade.rpy",
+      "commit_sha256": "3ab926ecdf9854707024923d31f51f9703c36bc60eb34d9417e1a9edac6bd2d3",
+      "snapshot_sha256": "3ab926ecdf9854707024923d31f51f9703c36bc60eb34d9417e1a9edac6bd2d3"
+    },
+    {
+      "path": "game/tests/compatibilidade_vaga_legada.rpy",
+      "commit_sha256": "6e9294b2773e0963e2b6770981a39433f8dc562b7d694239944025ef9e9020f2",
+      "snapshot_sha256": "6e9294b2773e0963e2b6770981a39433f8dc562b7d694239944025ef9e9020f2"
+    },
+    {
+      "path": "game/tests/conquistas_consulta.rpy",
+      "commit_sha256": "ce7ca00dc31a238cb942138d2958fa4a1bb76a9edf8ab7a81884bbd0bf33b70d",
+      "snapshot_sha256": "ce7ca00dc31a238cb942138d2958fa4a1bb76a9edf8ab7a81884bbd0bf33b70d"
+    },
+    {
+      "path": "game/tests/contatos_completos.rpy",
+      "commit_sha256": "4c2c55cec7f8f1eaf3fcd0e63e41d2c3abff75dd1ada05aae7bcb40a47876a76",
+      "snapshot_sha256": "4c2c55cec7f8f1eaf3fcd0e63e41d2c3abff75dd1ada05aae7bcb40a47876a76"
+    },
+    {
+      "path": "game/tests/conteudos_localidades.rpy",
+      "commit_sha256": "6f75f8ddd596da70c7aba93907c2399747cf24a09d57efcef5901f534eae81fb",
+      "snapshot_sha256": "6f75f8ddd596da70c7aba93907c2399747cf24a09d57efcef5901f534eae81fb"
+    },
+    {
+      "path": "game/tests/convivencia.rpy",
+      "commit_sha256": "9b748786dae0b4fc399ca56b1744db8495c5780bafbbf0de76d9bac4bc7edf87",
+      "snapshot_sha256": "9b748786dae0b4fc399ca56b1744db8495c5780bafbbf0de76d9bac4bc7edf87"
+    },
+    {
+      "path": "game/tests/corpos_favores.rpy",
+      "commit_sha256": "aecb7ca81f6930c35c6d76de260ce44af0894a4b17d16d3370a0a12a27cbd9ff",
+      "snapshot_sha256": "aecb7ca81f6930c35c6d76de260ce44af0894a4b17d16d3370a0a12a27cbd9ff"
+    },
+    {
+      "path": "game/tests/corpos_favores_isolamento.rpy",
+      "commit_sha256": "c170d69e4fe1b05215d951fdc24b143686492e82a48b02df2df6493e0f2f6eef",
+      "snapshot_sha256": "c170d69e4fe1b05215d951fdc24b143686492e82a48b02df2df6493e0f2f6eef"
+    },
+    {
+      "path": "game/tests/correspondencia.rpy",
+      "commit_sha256": "0ee8965babd179bac5e09bddd5c834e077034743dcbf3c913cc93249299caf86",
+      "snapshot_sha256": "0ee8965babd179bac5e09bddd5c834e077034743dcbf3c913cc93249299caf86"
+    },
+    {
+      "path": "game/tests/dispositivos.rpy",
+      "commit_sha256": "df5983aa6c6330e422e61c82cbdb6539219fc07848278fbac0f963b6bbd73511",
+      "snapshot_sha256": "df5983aa6c6330e422e61c82cbdb6539219fc07848278fbac0f963b6bbd73511"
+    },
+    {
+      "path": "game/tests/dispositivos_capturas.rpy",
+      "commit_sha256": "f31dceb024ca158537546d3347ce6b0d582a23f6b9694df32d2ac4e1f87156a3",
+      "snapshot_sha256": "f31dceb024ca158537546d3347ce6b0d582a23f6b9694df32d2ac4e1f87156a3"
+    },
+    {
+      "path": "game/tests/documentos.rpy",
+      "commit_sha256": "5928d973ec7cffa3e7c37afce58a03c6a6c146a04f370f084e160aaf28ef6fb8",
+      "snapshot_sha256": "5928d973ec7cffa3e7c37afce58a03c6a6c146a04f370f084e160aaf28ef6fb8"
+    },
+    {
+      "path": "game/tests/documentos_estudos.rpy",
+      "commit_sha256": "38263c413eb378f678ce7032bc003255b3641b72bcd4955459021bd963f5f10a",
+      "snapshot_sha256": "38263c413eb378f678ce7032bc003255b3641b72bcd4955459021bd963f5f10a"
+    },
+    {
+      "path": "game/tests/documentos_estudos_legado.rpy",
+      "commit_sha256": "83447801bd5d7550a093829143f37ca79d9ec00c59de82915d22e5326fe1e4bb",
+      "snapshot_sha256": "83447801bd5d7550a093829143f37ca79d9ec00c59de82915d22e5326fe1e4bb"
+    },
+    {
+      "path": "game/tests/edson_garrafa_20261115.rpy",
+      "commit_sha256": "564c252320e67f5217f850f0f822182e6e062c66d2e0f57c7365d18f10ebce63",
+      "snapshot_sha256": "564c252320e67f5217f850f0f822182e6e062c66d2e0f57c7365d18f10ebce63"
+    },
+    {
+      "path": "game/tests/emotes_curadoria_20261115.rpy",
+      "commit_sha256": "0fe74ca4630878bd7f5ebaf5ea385f2b63656663e831aab33adb0a483ff9e168",
+      "snapshot_sha256": "0fe74ca4630878bd7f5ebaf5ea385f2b63656663e831aab33adb0a483ff9e168"
+    },
+    {
+      "path": "game/tests/fachadas_progresso.rpy",
+      "commit_sha256": "3d0404c8bbb745fd203b71bd51357c4a5120a42a7101365d8c09f06885cb7d90",
+      "snapshot_sha256": "3d0404c8bbb745fd203b71bd51357c4a5120a42a7101365d8c09f06885cb7d90"
+    },
+    {
+      "path": "game/tests/fachadas_transporte.rpy",
+      "commit_sha256": "57dc7446b025bb5ab224bb2956bdbac94a72221f6ee65af54d0b3a422fcd7671",
+      "snapshot_sha256": "57dc7446b025bb5ab224bb2956bdbac94a72221f6ee65af54d0b3a422fcd7671"
+    },
+    {
+      "path": "game/tests/favores.rpy",
+      "commit_sha256": "7b07bd5b103863fdb4639c64e27f4c9819a394b9de780496d494d3d0bc59a1fb",
+      "snapshot_sha256": "7b07bd5b103863fdb4639c64e27f4c9819a394b9de780496d494d3d0bc59a1fb"
+    },
+    {
+      "path": "game/tests/favores_avisos_sala.rpy",
+      "commit_sha256": "e2073dcb8a38581d96bb21eecf963c56042ca4b7d2ee0667ec3db8cf926205eb",
+      "snapshot_sha256": "e2073dcb8a38581d96bb21eecf963c56042ca4b7d2ee0667ec3db8cf926205eb"
+    },
+    {
+      "path": "game/tests/favores_campanha.rpy",
+      "commit_sha256": "f2d3826455494f37a5d3a243cabc6c4839b93b89df413d6d8d2199df3b160965",
+      "snapshot_sha256": "f2d3826455494f37a5d3a243cabc6c4839b93b89df413d6d8d2199df3b160965"
+    },
+    {
+      "path": "game/tests/favores_historias.rpy",
+      "commit_sha256": "54f0cee7cd4190f085add6d8e949c6248767c5bb58c3e484384d8890f23032cd",
+      "snapshot_sha256": "54f0cee7cd4190f085add6d8e949c6248767c5bb58c3e484384d8890f23032cd"
+    },
+    {
+      "path": "game/tests/favores_integracao.rpy",
+      "commit_sha256": "f14cfd0225135e45888595063ab5d276744255ab9615b21365e7258b4e73afe9",
+      "snapshot_sha256": "f14cfd0225135e45888595063ab5d276744255ab9615b21365e7258b4e73afe9"
+    },
+    {
+      "path": "game/tests/favores_portas.rpy",
+      "commit_sha256": "344e40a05fd1ac9df7a2f1606a0f645fbe445cb44d179531d901b9c1f94ebd77",
+      "snapshot_sha256": "344e40a05fd1ac9df7a2f1606a0f645fbe445cb44d179531d901b9c1f94ebd77"
+    },
+    {
+      "path": "game/tests/figurinos.rpy",
+      "commit_sha256": "984b4c4d5fff810974c1cc9c6aabb46e6629ee4906d239b98c9613f4eaf4872a",
+      "snapshot_sha256": "984b4c4d5fff810974c1cc9c6aabb46e6629ee4906d239b98c9613f4eaf4872a"
+    },
+    {
+      "path": "game/tests/figurinos_expressoes.rpy",
+      "commit_sha256": "94e0bf7cdaab5d0112c498a4aeb38a0ff0b0cd1dcdf084c41b5ba3d9cf77df70",
+      "snapshot_sha256": "94e0bf7cdaab5d0112c498a4aeb38a0ff0b0cd1dcdf084c41b5ba3d9cf77df70"
+    },
+    {
+      "path": "game/tests/fundo_seco_copa.rpy",
+      "commit_sha256": "4fcc3903bdcd7eb53e8943ca47f55e4b89008f947a19fb594dd4185403dfd6f7",
+      "snapshot_sha256": "4fcc3903bdcd7eb53e8943ca47f55e4b89008f947a19fb594dd4185403dfd6f7"
+    },
+    {
+      "path": "game/tests/gestos_figurinos.rpy",
+      "commit_sha256": "030a4ae94300f5a45e1a843ec9a454e01b98fab7205c878f898d9083719be5f8",
+      "snapshot_sha256": "030a4ae94300f5a45e1a843ec9a454e01b98fab7205c878f898d9083719be5f8"
+    },
+    {
+      "path": "game/tests/global.rpy",
+      "commit_sha256": "4da7e179a1b3f903f49f32dcdf8cbeb5ebe37ef1a2060aaf6151966bd877a681",
+      "snapshot_sha256": "4da7e179a1b3f903f49f32dcdf8cbeb5ebe37ef1a2060aaf6151966bd877a681"
+    },
+    {
+      "path": "game/tests/harmonizacao.rpy",
+      "commit_sha256": "895994d33222e938db23f517b2d3f69937635591a8b9656476481da88206b1e7",
+      "snapshot_sha256": "895994d33222e938db23f517b2d3f69937635591a8b9656476481da88206b1e7"
+    },
+    {
+      "path": "game/tests/hud_faixa.rpy",
+      "commit_sha256": "baa75d92473930844f5440113962e2758885586768964fb68e1e1b8b67bc49c9",
+      "snapshot_sha256": "baa75d92473930844f5440113962e2758885586768964fb68e1e1b8b67bc49c9"
+    },
+    {
+      "path": "game/tests/hud_modal.rpy",
+      "commit_sha256": "be2409af7f88a389c1c6293f530173c87307fd46427b6ef749711861f25de5a9",
+      "snapshot_sha256": "be2409af7f88a389c1c6293f530173c87307fd46427b6ef749711861f25de5a9"
+    },
+    {
+      "path": "game/tests/hud_modal_voos.rpy",
+      "commit_sha256": "b3f21e07f53a7f7b633a6b581edbeeef86a2c13ced4dcaedb1671bafb7d1fda6",
+      "snapshot_sha256": "b3f21e07f53a7f7b633a6b581edbeeef86a2c13ced4dcaedb1671bafb7d1fda6"
+    },
+    {
+      "path": "game/tests/informacoes_cenarios.rpy",
+      "commit_sha256": "d77acb92801f95919a0ba34bd78dacac4a1d6028e5de891b5dd6208a5923b3bb",
+      "snapshot_sha256": "d77acb92801f95919a0ba34bd78dacac4a1d6028e5de891b5dd6208a5923b3bb"
+    },
+    {
+      "path": "game/tests/inspecao.rpy",
+      "commit_sha256": "ee1f59aecec53a9de43f0d4a8c6163e40976fbec212da9f8f5e984c1b7175aad",
+      "snapshot_sha256": "ee1f59aecec53a9de43f0d4a8c6163e40976fbec212da9f8f5e984c1b7175aad"
+    },
+    {
+      "path": "game/tests/inspecao_continuidade.rpy",
+      "commit_sha256": "b0201ac6889d3eb06e968540500f8f8d284f69e3ad8f3cfb5fbb12d4815c7baa",
+      "snapshot_sha256": "b0201ac6889d3eb06e968540500f8f8d284f69e3ad8f3cfb5fbb12d4815c7baa"
+    },
+    {
+      "path": "game/tests/inspecao_integracao.rpy",
+      "commit_sha256": "f593f603ac9646479e4d7f8e351a9054b3ba7cb1aa6b7355618ac1baafa43efa",
+      "snapshot_sha256": "f593f603ac9646479e4d7f8e351a9054b3ba7cb1aa6b7355618ac1baafa43efa"
+    },
+    {
+      "path": "game/tests/inspecao_joice.rpy",
+      "commit_sha256": "b226d74490014c2681c5134d525c94798710004527f751a1544361da14d3e22a",
+      "snapshot_sha256": "b226d74490014c2681c5134d525c94798710004527f751a1544361da14d3e22a"
+    },
+    {
+      "path": "game/tests/interface.rpy",
+      "commit_sha256": "c532fecd7b558b354aa8d632da33ea0ff64e2298bb4e8a5d5ca2d7dcb09cac36",
+      "snapshot_sha256": "c532fecd7b558b354aa8d632da33ea0ff64e2298bb4e8a5d5ca2d7dcb09cac36"
+    },
+    {
+      "path": "game/tests/interiores_exploracao.rpy",
+      "commit_sha256": "a044dac98142ab40440bcb24d557acb0309b87b77191071240dcb8bf1badfa45",
+      "snapshot_sha256": "a044dac98142ab40440bcb24d557acb0309b87b77191071240dcb8bf1badfa45"
+    },
+    {
+      "path": "game/tests/interiores_integracao.rpy",
+      "commit_sha256": "7ff2024aac24b870c2b1760f6c910efece07348e5626457780133c6a7c06deae",
+      "snapshot_sha256": "7ff2024aac24b870c2b1760f6c910efece07348e5626457780133c6a7c06deae"
+    },
+    {
+      "path": "game/tests/interiores_piloto_capturas.rpy",
+      "commit_sha256": "3cab3a4302c161e73f47f9a2436cc6574d4a8e2b2dc1699c2875fddd50c1e2aa",
+      "snapshot_sha256": "3cab3a4302c161e73f47f9a2436cc6574d4a8e2b2dc1699c2875fddd50c1e2aa"
+    },
+    {
+      "path": "game/tests/intermissoes.rpy",
+      "commit_sha256": "cab2b3e3e7dd084b1e3ba14b80514a544194303fcb1589b312bc12c688044127",
+      "snapshot_sha256": "cab2b3e3e7dd084b1e3ba14b80514a544194303fcb1589b312bc12c688044127"
+    },
+    {
+      "path": "game/tests/joice.rpy",
+      "commit_sha256": "aba2e15861458d6f1c3885c6fb211f2e9459c84b8988fef093a12ad72371a429",
+      "snapshot_sha256": "aba2e15861458d6f1c3885c6fb211f2e9459c84b8988fef093a12ad72371a429"
+    },
+    {
+      "path": "game/tests/joice_cgs_figurinos.rpy",
+      "commit_sha256": "62a34fe2582b6012987bc76c90c49188790d880620a587e693d57abe78b18ed4",
+      "snapshot_sha256": "62a34fe2582b6012987bc76c90c49188790d880620a587e693d57abe78b18ed4"
+    },
+    {
+      "path": "game/tests/joice_percurso.rpy",
+      "commit_sha256": "220485350f7512b0dd70872c0169e2c6543d19e04967c16f4dceb93cff8ed030",
+      "snapshot_sha256": "220485350f7512b0dd70872c0169e2c6543d19e04967c16f4dceb93cff8ed030"
+    },
+    {
+      "path": "game/tests/joice_previa.rpy",
+      "commit_sha256": "1668d1bab9bd1f7cc0629218c7ad83adc03a4482174eaf40d66c875472a1b148",
+      "snapshot_sha256": "1668d1bab9bd1f7cc0629218c7ad83adc03a4482174eaf40d66c875472a1b148"
+    },
+    {
+      "path": "game/tests/localidades_cenarios.rpy",
+      "commit_sha256": "e2a6c3dd30bac57fc31b1f5034a9b0a3626c8753a5d1a451e604b282efe9ef74",
+      "snapshot_sha256": "e2a6c3dd30bac57fc31b1f5034a9b0a3626c8753a5d1a451e604b282efe9ef74"
+    },
+    {
+      "path": "game/tests/localidades_finais.rpy",
+      "commit_sha256": "31ce03cc06c8300b7944bffda18da9271f654276e794b77d4b75cde6bbf31dfc",
+      "snapshot_sha256": "31ce03cc06c8300b7944bffda18da9271f654276e794b77d4b75cde6bbf31dfc"
+    },
+    {
+      "path": "game/tests/localizacao.rpy",
+      "commit_sha256": "735005c75c5fde5d9267837d59faa7e41fd0717b5cc354a278b1547fa70b8c0d",
+      "snapshot_sha256": "735005c75c5fde5d9267837d59faa7e41fd0717b5cc354a278b1547fa70b8c0d"
+    },
+    {
+      "path": "game/tests/mainquest_documentos.rpy",
+      "commit_sha256": "dc215c746e60f870e03533c90e2a60d153a03570bc78f8486f440cd7203d0e7f",
+      "snapshot_sha256": "dc215c746e60f870e03533c90e2a60d153a03570bc78f8486f440cd7203d0e7f"
+    },
+    {
+      "path": "game/tests/mapa_ancoras.rpy",
+      "commit_sha256": "4a841edcfa736aceb60d302e94a06efc8aee8303925fc75db78e77d93f51af85",
+      "snapshot_sha256": "4a841edcfa736aceb60d302e94a06efc8aee8303925fc75db78e77d93f51af85"
+    },
+    {
+      "path": "game/tests/mecanicas.rpy",
+      "commit_sha256": "8643120d9f7012108e3ac4474f80c37e66b338538d2a8df4f07b0b10acc0b2dd",
+      "snapshot_sha256": "8643120d9f7012108e3ac4474f80c37e66b338538d2a8df4f07b0b10acc0b2dd"
+    },
+    {
+      "path": "game/tests/mentoria_saude_sonia.rpy",
+      "commit_sha256": "7487e088470bfbf1fbf0e8028524202a0fda6e6f119fb88113aac649714c47f2",
+      "snapshot_sha256": "7487e088470bfbf1fbf0e8028524202a0fda6e6f119fb88113aac649714c47f2"
+    },
+    {
+      "path": "game/tests/mundo_rotina.rpy",
+      "commit_sha256": "a9402f0ed9a4f98265c3423ba993b09f38f65eb551fd8b877ac19982cb4559cd",
+      "snapshot_sha256": "a9402f0ed9a4f98265c3423ba993b09f38f65eb551fd8b877ac19982cb4559cd"
+    },
+    {
+      "path": "game/tests/music_player.rpy",
+      "commit_sha256": "7d0aad5cb874839c81e0c9d62c8e9624bcc0525a7dab94390da130d215abdaee",
+      "snapshot_sha256": "7d0aad5cb874839c81e0c9d62c8e9624bcc0525a7dab94390da130d215abdaee"
+    },
+    {
+      "path": "game/tests/narracao_continuidade.rpy",
+      "commit_sha256": "b57079c77ca4b6b475f0bddd6a2566cbe8bde88788bf11d3804fa999f04e304a",
+      "snapshot_sha256": "b57079c77ca4b6b475f0bddd6a2566cbe8bde88788bf11d3804fa999f04e304a"
+    },
+    {
+      "path": "game/tests/notebook.rpy",
+      "commit_sha256": "dde671fe07d9116f44b58f8849691602c2c6c2a7740a9947de008e029f8196ef",
+      "snapshot_sha256": "dde671fe07d9116f44b58f8849691602c2c6c2a7740a9947de008e029f8196ef"
+    },
+    {
+      "path": "game/tests/notebook_acoes.rpy",
+      "commit_sha256": "f237eafe20c98bd094a17be190fdf58bc2fb3246dacfd3de68ce8e7b7069f962",
+      "snapshot_sha256": "f237eafe20c98bd094a17be190fdf58bc2fb3246dacfd3de68ce8e7b7069f962"
+    },
+    {
+      "path": "game/tests/objetos_sala_modal.rpy",
+      "commit_sha256": "e18f1b64de4a05fa4fc7523c2675081825dc9ff29017b7992d7ee5c0ea940e79",
+      "snapshot_sha256": "e18f1b64de4a05fa4fc7523c2675081825dc9ff29017b7992d7ee5c0ea940e79"
+    },
+    {
+      "path": "game/tests/objetos_sala_modal_capturas.rpy",
+      "commit_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
+      "snapshot_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479"
+    },
+    {
+      "path": "game/tests/objetos_uso.rpy",
+      "commit_sha256": "07bdc5df02d043c2d7708a404bb75db57b8e340125fa9980630f2233edca414b",
+      "snapshot_sha256": "07bdc5df02d043c2d7708a404bb75db57b8e340125fa9980630f2233edca414b"
+    },
+    {
+      "path": "game/tests/oficina_farol.rpy",
+      "commit_sha256": "5f4082fba1ed39c4eb7af0d0054975c32bc1f3699cf38b39fd79ef5fb7224cea",
+      "snapshot_sha256": "5f4082fba1ed39c4eb7af0d0054975c32bc1f3699cf38b39fd79ef5fb7224cea"
+    },
+    {
+      "path": "game/tests/oficina_saude.rpy",
+      "commit_sha256": "53bd476b0cc6ad03b19fd2f18cdfe1ca2c2a6789cde5ccab053896e81766cfbc",
+      "snapshot_sha256": "53bd476b0cc6ad03b19fd2f18cdfe1ca2c2a6789cde5ccab053896e81766cfbc"
+    },
+    {
+      "path": "game/tests/oficina_trocado.rpy",
+      "commit_sha256": "c6e2f6e0c803e352513969feb2e0462b3c90c0edefe23b3d5427eb5654915537",
+      "snapshot_sha256": "c6e2f6e0c803e352513969feb2e0462b3c90c0edefe23b3d5427eb5654915537"
+    },
+    {
+      "path": "game/tests/ponta_a_ponta.rpy",
+      "commit_sha256": "a37a732d140d6e3bb8bfc1ed934a8a90134d0a69f924f784bd30fab10ac66420",
+      "snapshot_sha256": "a37a732d140d6e3bb8bfc1ed934a8a90134d0a69f924f784bd30fab10ac66420"
+    },
+    {
+      "path": "game/tests/portal_vagas.rpy",
+      "commit_sha256": "1a158ea6f14e55c39c0bbc3ad9205ff324d66c3fd4296b3915adff9e2b8b7859",
+      "snapshot_sha256": "1a158ea6f14e55c39c0bbc3ad9205ff324d66c3fd4296b3915adff9e2b8b7859"
+    },
+    {
+      "path": "game/tests/preparacao_visual_cgs.rpy",
+      "commit_sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770",
+      "snapshot_sha256": "3bff955b0f4a1a24be23b5fb05dce0654e8295afb01b6e1a6adb585d5f03b770"
+    },
+    {
+      "path": "game/tests/presenca_elenco.rpy",
+      "commit_sha256": "2ece361d2447e90a8374bd6ea80b767667c1991d7a09b62d0e86fa28a31e5c10",
+      "snapshot_sha256": "2ece361d2447e90a8374bd6ea80b767667c1991d7a09b62d0e86fa28a31e5c10"
+    },
+    {
+      "path": "game/tests/preservacao_integracao.rpy",
+      "commit_sha256": "ba9f4a17e08d8ac0a6c728536fb3650967037b73773f22a47724f770efd0572e",
+      "snapshot_sha256": "ba9f4a17e08d8ac0a6c728536fb3650967037b73773f22a47724f770efd0572e"
+    },
+    {
+      "path": "game/tests/prova_confirmacao.rpy",
+      "commit_sha256": "ca40a47a7cc9ab31d2fc72a0f36145b4a9a5508e110cb003ee7a26e02ce65ade",
+      "snapshot_sha256": "ca40a47a7cc9ab31d2fc72a0f36145b4a9a5508e110cb003ee7a26e02ce65ade"
+    },
+    {
+      "path": "game/tests/quarto_interativo.rpy",
+      "commit_sha256": "7d1a8187bfa1fe60cd2e5dabcb8e7d13fd995fe422cedaa2cd5e2245f62fea03",
+      "snapshot_sha256": "7d1a8187bfa1fe60cd2e5dabcb8e7d13fd995fe422cedaa2cd5e2245f62fea03"
+    },
+    {
+      "path": "game/tests/quarto_progresso.rpy",
+      "commit_sha256": "f9e47f3c3f33bb93a8d3290d3d329ce9f2e6835635ba02094bfb24f1585b30ee",
+      "snapshot_sha256": "f9e47f3c3f33bb93a8d3290d3d329ce9f2e6835635ba02094bfb24f1585b30ee"
+    },
+    {
+      "path": "game/tests/r28_personagens_capturas.rpy",
+      "commit_sha256": "3c5f2163ec4feb17e12de787d634bada5c46550cc66e7f60e5043215ab92a24d",
+      "snapshot_sha256": "3c5f2163ec4feb17e12de787d634bada5c46550cc66e7f60e5043215ab92a24d"
+    },
+    {
+      "path": "game/tests/reacoes_visuais.rpy",
+      "commit_sha256": "e4bf4355db6cb278a5a46ca63646a094d055eef1478d31e7efa9df064acb9358",
+      "snapshot_sha256": "e4bf4355db6cb278a5a46ca63646a094d055eef1478d31e7efa9df064acb9358"
+    },
+    {
+      "path": "game/tests/retornos_continuidade.rpy",
+      "commit_sha256": "ae178c84a119dc47839d56e99d34558c94f36b4ceab8ec1c33075b115563285e",
+      "snapshot_sha256": "ae178c84a119dc47839d56e99d34558c94f36b4ceab8ec1c33075b115563285e"
+    },
+    {
+      "path": "game/tests/retornos_pessoas.rpy",
+      "commit_sha256": "af6cbe759dc3f57370cfd3a149d241d8c03b085bae167038eb3fc57e3bc9f183",
+      "snapshot_sha256": "af6cbe759dc3f57370cfd3a149d241d8c03b085bae167038eb3fc57e3bc9f183"
+    },
+    {
+      "path": "game/tests/revisao_aprendizagem.rpy",
+      "commit_sha256": "40d7f8ba1beabb67be51e1406d8a0215b9de0636d76eed64109a35d859ad62bb",
+      "snapshot_sha256": "40d7f8ba1beabb67be51e1406d8a0215b9de0636d76eed64109a35d859ad62bb"
+    },
+    {
+      "path": "game/tests/revisao_arte_nov10.rpy",
+      "commit_sha256": "2a5d70aa6c8e7d2784834aaa0ef4a02676d0d35145a2d3a71d40a8528fd05cc1",
+      "snapshot_sha256": "2a5d70aa6c8e7d2784834aaa0ef4a02676d0d35145a2d3a71d40a8528fd05cc1"
+    },
+    {
+      "path": "game/tests/revisao_percursos.rpy",
+      "commit_sha256": "ea084037ff9b877a38f54beba73fde809ffcb5ce712dff1aa282847cb3aaf881",
+      "snapshot_sha256": "ea084037ff9b877a38f54beba73fde809ffcb5ce712dff1aa282847cb3aaf881"
+    },
+    {
+      "path": "game/tests/rotas.rpy",
+      "commit_sha256": "af20fa4a259c4961d1a78e7bea862daaa0358a2fbd7a1ca3c8d5bbd494f23cae",
+      "snapshot_sha256": "af20fa4a259c4961d1a78e7bea862daaa0358a2fbd7a1ca3c8d5bbd494f23cae"
+    },
+    {
+      "path": "game/tests/seis_pontos_espaciais.rpy",
+      "commit_sha256": "933bf9b9be47c190580583e3f974af456a4a00742b1a179eeb7617684fd6543b",
+      "snapshot_sha256": "933bf9b9be47c190580583e3f974af456a4a00742b1a179eeb7617684fd6543b"
+    },
+    {
+      "path": "game/tests/sonia_enquadramento.rpy",
+      "commit_sha256": "e0951ce692e726e0f0b0b16e6ed744f901ba83ff7ee03eec0e8947b657727392",
+      "snapshot_sha256": "e0951ce692e726e0f0b0b16e6ed744f901ba83ff7ee03eec0e8947b657727392"
+    },
+    {
+      "path": "game/tests/terraco_diurno.rpy",
+      "commit_sha256": "f3f25f58a29b9320b8b8fc656c7d39723b7af215ebadf871f49fa63ed528003a",
+      "snapshot_sha256": "f3f25f58a29b9320b8b8fc656c7d39723b7af215ebadf871f49fa63ed528003a"
+    },
+    {
+      "path": "game/tests/traducao_abertura.rpy",
+      "commit_sha256": "b9ccdaffd114d7b215ba1e0a3c5ba409749a80b76dac63684792783d3487988f",
+      "snapshot_sha256": "b9ccdaffd114d7b215ba1e0a3c5ba409749a80b76dac63684792783d3487988f"
+    },
+    {
+      "path": "game/tests/tutorial_guiado.rpy",
+      "commit_sha256": "0d60fa635651a850ac8142eb434281c240b749eadfd0412a3e69062e2416710f",
+      "snapshot_sha256": "0d60fa635651a850ac8142eb434281c240b749eadfd0412a3e69062e2416710f"
+    },
+    {
+      "path": "game/tests/universidade.rpy",
+      "commit_sha256": "c209cf230bfdf477f8aefaf3b20ea5fa6dd05d37ce0cf81aedd08ac373b71681",
+      "snapshot_sha256": "c209cf230bfdf477f8aefaf3b20ea5fa6dd05d37ce0cf81aedd08ac373b71681"
+    },
+    {
+      "path": "game/tests/varal_serie.rpy",
+      "commit_sha256": "4f2bd35b321748a8dc81c39f2b0fbe4692cd6d707d5f5cebdc14bbbad98a08a8",
+      "snapshot_sha256": "4f2bd35b321748a8dc81c39f2b0fbe4692cd6d707d5f5cebdc14bbbad98a08a8"
+    },
+    {
+      "path": "game/tl/english/common.rpy",
+      "commit_sha256": "0364c016921a27f39d580cd2e8e30688f3f5b76e481cd9e190dec76d49f149c6",
+      "snapshot_sha256": "0364c016921a27f39d580cd2e8e30688f3f5b76e481cd9e190dec76d49f149c6"
+    },
+    {
+      "path": "game/tl/english/continuidade_ui.rpy",
+      "commit_sha256": "bc03a41292ae8352529d9fb1a75a166c398d52c9cc1d55cb9e58b2ac8252fc3d",
+      "snapshot_sha256": "bc03a41292ae8352529d9fb1a75a166c398d52c9cc1d55cb9e58b2ac8252fc3d"
+    },
+    {
+      "path": "game/tl/english/data/character_names.rpy",
+      "commit_sha256": "126bd9c33c75092a0d82907ce77b6db6be9303fef30be2f701f77f26ec5113e4",
+      "snapshot_sha256": "126bd9c33c75092a0d82907ce77b6db6be9303fef30be2f701f77f26ec5113e4"
+    },
+    {
+      "path": "game/tl/english/data/characters.rpy",
+      "commit_sha256": "e569b986d129eef820408603587b34dbaddc059fce6bcacecef8a09da0af240e",
+      "snapshot_sha256": "e569b986d129eef820408603587b34dbaddc059fce6bcacecef8a09da0af240e"
+    },
+    {
+      "path": "game/tl/english/data/friends_data.rpy",
+      "commit_sha256": "b214abf093e3e1b567cdd1a5588691cf4e13f0ef4d5310a9d84eeb1abe92748f",
+      "snapshot_sha256": "b214abf093e3e1b567cdd1a5588691cf4e13f0ef4d5310a9d84eeb1abe92748f"
+    },
+    {
+      "path": "game/tl/english/estudos_documentos.rpy",
+      "commit_sha256": "2488429152e49c64218e4d6e89f4c653b234b8f3df8efd799f3ce2af975acdba",
+      "snapshot_sha256": "2488429152e49c64218e4d6e89f4c653b234b8f3df8efd799f3ce2af975acdba"
+    },
+    {
+      "path": "game/tl/english/logic/friendship.rpy",
+      "commit_sha256": "45e7fecc9c7d8db17a278ea4ff4017a4d0aca824a474ca1ac576230ef162ebd6",
+      "snapshot_sha256": "45e7fecc9c7d8db17a278ea4ff4017a4d0aca824a474ca1ac576230ef162ebd6"
+    },
+    {
+      "path": "game/tl/english/logic/inventory.rpy",
+      "commit_sha256": "d0efbf210bdea422dd96fd317a08577a5fa2e87bbeecc9e5bedc4f3e60ed225a",
+      "snapshot_sha256": "d0efbf210bdea422dd96fd317a08577a5fa2e87bbeecc9e5bedc4f3e60ed225a"
+    },
+    {
+      "path": "game/tl/english/options.rpy",
+      "commit_sha256": "e040111c63de0900f0f57b4b124e10ea782cce48e3d2ec3b35f997f04c7e11d8",
+      "snapshot_sha256": "e040111c63de0900f0f57b4b124e10ea782cce48e3d2ec3b35f997f04c7e11d8"
+    },
+    {
+      "path": "game/tl/english/python/chat_backend.rpy",
+      "commit_sha256": "c9b9f9023fc019240f0b1c5f59788fc38ec171efdd146c016636e5de700df37e",
+      "snapshot_sha256": "c9b9f9023fc019240f0b1c5f59788fc38ec171efdd146c016636e5de700df37e"
+    },
+    {
+      "path": "game/tl/english/screens.rpy",
+      "commit_sha256": "8e0d7304ba634e0cd45aacf9b174cccc3bd32902fceea103beac3626d815f48c",
+      "snapshot_sha256": "8e0d7304ba634e0cd45aacf9b174cccc3bd32902fceea103beac3626d815f48c"
+    },
+    {
+      "path": "game/tl/english/script.rpy",
+      "commit_sha256": "807e36c47c21c300eaffa686170a7f4a9a007bd087a5c55c6b1eb603fadbf541",
+      "snapshot_sha256": "807e36c47c21c300eaffa686170a7f4a9a007bd087a5c55c6b1eb603fadbf541"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/chat_screen.rpy",
+      "commit_sha256": "45da9322586f4106f8baae5b69b77926e1833592ad0d57f5b31edd8f13f19d9e",
+      "snapshot_sha256": "45da9322586f4106f8baae5b69b77926e1833592ad0d57f5b31edd8f13f19d9e"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/contacts_screen.rpy",
+      "commit_sha256": "8f37bf77110b52347913f85bea0f55156cdbaff0a49319d156e3caec057ab79d",
+      "snapshot_sha256": "8f37bf77110b52347913f85bea0f55156cdbaff0a49319d156e3caec057ab79d"
+    },
+    {
+      "path": "game/tl/english/scripts/mechanics/inventory_screen.rpy",
+      "commit_sha256": "bba4f15819ac9e9f06a48dec8627012f12dabb955a18e184592524089e35d879",
+      "snapshot_sha256": "bba4f15819ac9e9f06a48dec8627012f12dabb955a18e184592524089e35d879"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_1_quarto.rpy",
+      "commit_sha256": "2197cc1d5b4e6a6d30d2d490ddc990b1419c4c679f60f81de60870316d56a0e4",
+      "snapshot_sha256": "2197cc1d5b4e6a6d30d2d490ddc990b1419c4c679f60f81de60870316d56a0e4"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_2_escritorio.rpy",
+      "commit_sha256": "214034dc78f48ccde9793bea1f4a1b95bf7be9fb8bdb7281f0c66e0642375c7e",
+      "snapshot_sha256": "214034dc78f48ccde9793bea1f4a1b95bf7be9fb8bdb7281f0c66e0642375c7e"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
+      "commit_sha256": "f1587c7a81d862c5587a03b9725aaf7847c5d2247f71afc320ff7319bda27289",
+      "snapshot_sha256": "f1587c7a81d862c5587a03b9725aaf7847c5d2247f71afc320ff7319bda27289"
+    },
+    {
+      "path": "game/tl/english/story/act1_descoberta/scene_4_retorno_casa.rpy",
+      "commit_sha256": "2619302164acbf208238695f29a072e1d9ec45873b75a03ff86c7e330916d058",
+      "snapshot_sha256": "2619302164acbf208238695f29a072e1d9ec45873b75a03ff86c7e330916d058"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
+      "commit_sha256": "032c64d82ffb7c142cfa11dbc80d682c55899b8ea7202220f29b4a004be5a55e",
+      "snapshot_sha256": "032c64d82ffb7c142cfa11dbc80d682c55899b8ea7202220f29b4a004be5a55e"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+      "commit_sha256": "af5790de070968ebff7490e29df468afc6e38a31a443fe4771d5131e99a7e812",
+      "snapshot_sha256": "af5790de070968ebff7490e29df468afc6e38a31a443fe4771d5131e99a7e812"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
+      "commit_sha256": "a433fe47c9ee80c3856c57e4d32ad8d3972c2dbfc71b23dfa5e26d873de3d311",
+      "snapshot_sha256": "a433fe47c9ee80c3856c57e4d32ad8d3972c2dbfc71b23dfa5e26d873de3d311"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_8_cafe_informal.rpy",
+      "commit_sha256": "ab185ae03ad020ef257e221763c9d4baaa82b945a8f58ee4396f3941ec7bc862",
+      "snapshot_sha256": "ab185ae03ad020ef257e221763c9d4baaa82b945a8f58ee4396f3941ec7bc862"
+    },
+    {
+      "path": "game/tl/english/story/act2_levantamento/scene_9_retorno_casa_sem2.rpy",
+      "commit_sha256": "ce16a9fba0a64a89e9ab55c7e3222235b19b02697b209025dc6935ca4d6a32c4",
+      "snapshot_sha256": "ce16a9fba0a64a89e9ab55c7e3222235b19b02697b209025dc6935ca4d6a32c4"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+      "commit_sha256": "a15b6bb7f82717957847084b028fa969aa2195dbf603c6ff0783c513d0b2b147",
+      "snapshot_sha256": "a15b6bb7f82717957847084b028fa969aa2195dbf603c6ff0783c513d0b2b147"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_11_almoco_equipe.rpy",
+      "commit_sha256": "fc734ef9f9bb3732100961f120557aed3aa8116d444c858b806d6de41bb05889",
+      "snapshot_sha256": "fc734ef9f9bb3732100961f120557aed3aa8116d444c858b806d6de41bb05889"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
+      "commit_sha256": "af9566bf1c5165ea813c86c662c135416c3d10ea117d743813f68da754cb9911",
+      "snapshot_sha256": "af9566bf1c5165ea813c86c662c135416c3d10ea117d743813f68da754cb9911"
+    },
+    {
+      "path": "game/tl/english/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
+      "commit_sha256": "5938987b009949cdcccf58dcec80e56cc13b716a1338fe7b39ea32460926c915",
+      "snapshot_sha256": "5938987b009949cdcccf58dcec80e56cc13b716a1338fe7b39ea32460926c915"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
+      "commit_sha256": "e4db4657ab95038f5a849f5a6cb6f525817e3ebaea77921faa2a08e755df267e",
+      "snapshot_sha256": "e4db4657ab95038f5a849f5a6cb6f525817e3ebaea77921faa2a08e755df267e"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
+      "commit_sha256": "e1462ab3bc8e7510624871fd0020c0146f6d73071f8a843b8b3d53f65f0a7286",
+      "snapshot_sha256": "e1462ab3bc8e7510624871fd0020c0146f6d73071f8a843b8b3d53f65f0a7286"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
+      "commit_sha256": "ef13f5b21877736fcdaa85467b7de60d9b228647f67c08c08ac4cf5d82092e74",
+      "snapshot_sha256": "ef13f5b21877736fcdaa85467b7de60d9b228647f67c08c08ac4cf5d82092e74"
+    },
+    {
+      "path": "game/tl/english/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+      "commit_sha256": "e02b7a7a9542ef8d97ea1b7e30ea115c20ea23011fe3bb8b871d292e7b1fef87",
+      "snapshot_sha256": "e02b7a7a9542ef8d97ea1b7e30ea115c20ea23011fe3bb8b871d292e7b1fef87"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_2_codificacao_final.rpy",
+      "commit_sha256": "855e7326e2fec59e089c92006247db26c66c16ebdae34e5e728446db522503fe",
+      "snapshot_sha256": "855e7326e2fec59e089c92006247db26c66c16ebdae34e5e728446db522503fe"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
+      "commit_sha256": "53387bcf43b137cd562043810958863983e78278a9a2b2ea0266cc3c1f3b35d4",
+      "snapshot_sha256": "53387bcf43b137cd562043810958863983e78278a9a2b2ea0266cc3c1f3b35d4"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+      "commit_sha256": "ecae08aac30347aad7e546456baec492d3d21260f4732b288f252407ba17ee05",
+      "snapshot_sha256": "ecae08aac30347aad7e546456baec492d3d21260f4732b288f252407ba17ee05"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_20_deploy_final.rpy",
+      "commit_sha256": "58c8511d5884a225c82dc9db8bc2b9092cd86f6fda3b2b3681ce01b345b04bf0",
+      "snapshot_sha256": "58c8511d5884a225c82dc9db8bc2b9092cd86f6fda3b2b3681ce01b345b04bf0"
+    },
+    {
+      "path": "game/tl/english/story/act5_implementacao/scene_21_avaliacao_final.rpy",
+      "commit_sha256": "3e9c434e8495b0b7b7299d0f7737a80506757dd4af8f517d779e862aa6445e0a",
+      "snapshot_sha256": "3e9c434e8495b0b7b7299d0f7737a80506757dd4af8f517d779e862aa6445e0a"
+    },
+    {
+      "path": "game/tl/english/story/epilogue/scene_epilogo_conquistas_final.rpy",
+      "commit_sha256": "0c202cdf41d725d40600334bf67472ac70cbff41530a5ef33eb2d549507d4923",
+      "snapshot_sha256": "0c202cdf41d725d40600334bf67472ac70cbff41530a5ef33eb2d549507d4923"
+    },
+    {
+      "path": "game/ui/acoes_integracao.rpy",
+      "commit_sha256": "b65627bff64a386caa3e1ed5ee2456fb9c6b82a3ebded6b4f06b1d1f04b14140",
+      "snapshot_sha256": "b65627bff64a386caa3e1ed5ee2456fb9c6b82a3ebded6b4f06b1d1f04b14140"
+    },
+    {
+      "path": "game/ui/styles/artefato_transforms.rpy",
+      "commit_sha256": "f2ff88a9fe742aa204936f4529ea1611607fc6b1ae2f2f53a4cca3d6b267a955",
+      "snapshot_sha256": "f2ff88a9fe742aa204936f4529ea1611607fc6b1ae2f2f53a4cca3d6b267a955"
+    },
+    {
+      "path": "game/ui/styles/chat_styles.rpy",
+      "commit_sha256": "39d3b46d74e9c4f27c845a48e3692b1aa40ac269733e000370a099bacdbe2cf6",
+      "snapshot_sha256": "39d3b46d74e9c4f27c845a48e3692b1aa40ac269733e000370a099bacdbe2cf6"
+    },
+    {
+      "path": "game/ui/styles/fala_destaque.rpy",
+      "commit_sha256": "8446b9c0fd30ed5fe08e599cf5234d49f87c6e2f0fed26b68634d27efe29adf4",
+      "snapshot_sha256": "8446b9c0fd30ed5fe08e599cf5234d49f87c6e2f0fed26b68634d27efe29adf4"
+    },
+    {
+      "path": "game/ui/styles/produtos.rpy",
+      "commit_sha256": "e404395ffcdf82dfa32ccf20689f98c8e7fab3021f00b24f936874817a99ebcb",
+      "snapshot_sha256": "e404395ffcdf82dfa32ccf20689f98c8e7fab3021f00b24f936874817a99ebcb"
+    },
+    {
+      "path": "game/ui/styles/sprite_transforms.rpy",
+      "commit_sha256": "3157aac1fd3b628ae6674930d69cc6677a5bd387456825ab8a82870c79075653",
+      "snapshot_sha256": "3157aac1fd3b628ae6674930d69cc6677a5bd387456825ab8a82870c79075653"
+    },
+    {
+      "path": "game/ui/styles/vida_transforms.rpy",
+      "commit_sha256": "d9599cdf94d3ceb0f40bca81ac96662f1b80841938c0f87b3f062a661425ce74",
+      "snapshot_sha256": "d9599cdf94d3ceb0f40bca81ac96662f1b80841938c0f87b3f062a661425ce74"
+    },
+    {
+      "path": "tools/test_hud_resumo.py",
+      "commit_sha256": "c8dd00e0bd64f46e74ef8b6a4076573940f29a1e10b2cc96cc8cbb671dd041ca",
+      "snapshot_sha256": "c8dd00e0bd64f46e74ef8b6a4076573940f29a1e10b2cc96cc8cbb671dd041ca"
+    }
+  ]
+}
