@@ -84,7 +84,8 @@ testsuite hud_faixa:
         click "Bandejão da universidade"
         pause until "Conversar com Bia" timeout 5
         click "Conversar com Bia"
-        pause until screen "say" timeout 10
+        # A chegada pode abrir primeiro a fachada com botão Continuar.
+        advance until screen "say" timeout 10
         pause 0.4
         # Conversa no tempo livre: o chip mostra onde a cena acontece.
         assert eval hud_local_dados() is not None
@@ -168,8 +169,7 @@ testsuite hud_faixa:
         $ agenda_semana_atual = 3
         $ [contacts.add(c) for c in ("developer_requirements", "developer_test", "developer_ai", "developer_quality")]
         $ joice_conhecida = True
-        click pos (960, 900)
-        pause until "Segunda fala"
+        advance until "Segunda fala"
         pause 0.3
         assert screen "hud_avisos"
         assert eval {"conq_medalha_estudioso", "marco_semana_3", "marco_pessoas_5"} <= hud_conquistas_vistas
@@ -178,8 +178,7 @@ testsuite hud_faixa:
         assert eval sorted(a.get("conquista_id") for a in hud_fila.itens if a["tipo"] == "conquista") == sorted(set(a.get("conquista_id") for a in hud_fila.itens if a["tipo"] == "conquista"))
         $ rw_vistas = set(hud_conquistas_vistas)
         $ rw_ultimo_id = hud_fila.seq
-        click pos (960, 900)
-        pause until "Terceira fala"
+        advance until "Terceira fala"
         # Já vistas não se repetem, nem depois de abrir e fechar um menu.
         assert eval hud_conquistas_vistas == rw_vistas
         run ShowMenu("inventory_screen")

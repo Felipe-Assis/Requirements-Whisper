@@ -63,7 +63,7 @@ label .feedback_plano:
         st_mentora "Confirmar a exclusão, manter o gasto se a pessoa cancelar, e recalcular o total depois de excluir ou sincronizar. É exatamente o que a Bia contou na entrevista."
         st_mentora "Vou mandar o plano pra ela."
         $ advance_minutes(10)
-        play sound "audio/effects/cell_vibration.ogg"
+        call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_67
         show st_estudante portrait at retrato_remoto
         st_estudante "(mensagem) Isso! Se eu desistir de excluir, o gasto fica. Se eu excluir, o total muda na hora. É só isso que eu quero, tipo assim, de verdade."
         hide st_estudante
@@ -71,7 +71,7 @@ label .feedback_plano:
     else:
         st_mentora "Antes de fechar, deixa eu mostrar pra quem vai usar."
         $ advance_minutes(10)
-        play sound "audio/effects/cell_vibration.ogg"
+        call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_gestao_75
         show st_estudante portrait at retrato_remoto
         if st_plano_cobertura == 0:
             st_estudante "(mensagem) Medalha e post nas redes? Égua. Com esse plano eu ainda veria o almoço duas vezes no total, sem conseguir apagar. Medalha não paga almoço."

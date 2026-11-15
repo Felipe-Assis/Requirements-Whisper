@@ -31,7 +31,7 @@ label st_08_casa_sem2:
     with (fade if im_animacoes_ligadas() else None)
 
     "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso."
@@ -42,7 +42,7 @@ label st_08_casa_sem2:
     "{i}Um caderno paralelo para conferir o app. É a solução de contorno que a pessoa inventa quando o sistema não dá conta. E é a prova mais forte de que a necessidade é real.{/i}"
 
     $ advance_minutes(15)
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_techlead") from _feedback_st_08_casa_sem2_46
     show st_techlead portrait at retrato_remoto
     with dissolve
     st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."

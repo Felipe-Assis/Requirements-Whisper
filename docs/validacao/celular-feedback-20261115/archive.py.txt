@@ -1,0 +1,43 @@
+from pathlib import Path
+from PIL import Image
+import hashlib, json
+
+run = Path('X:/dev-tmp/requirements-whisper/celular-feedback-20261115/run1')
+out = Path('docs/validacao/celular-feedback-20261115')
+(out / 'motor').mkdir(exist_ok=True)
+(out / 'capturas').mkdir(exist_ok=True)
+for name in ['baseline', 'baseline-rollback', 'chat-roteiro', 'celular_feedback',
+             'celular_feedback-recheck', 'chat_contextual', 'chat_presenca', 'dispositivos',
+             'dispositivos_emote', 'dispositivos_mute_emotes', 'hud_faixa', 'hud_faixa_colisoes',
+             'hud_faixa-faixa_no_interior-recheck', 'hud_faixa-conquista_splash_e_biblioteca-recheck',
+             'lint', 'python']:
+    data = (run / (name + '.log')).read_bytes()
+    text = data.decode('utf-16' if data.startswith(b'\xff\xfe') else 'utf-8-sig')
+    text = text.replace('\r\n', '\n').replace('\r', '')
+    text = '\n'.join(line.rstrip() for line in text.split('\n')).rstrip() + '\n'
+    (out / 'motor' / (name + '.txt')).write_bytes(text.encode('utf-8'))
+for name in ['sources.json', 'test-results.json', 'test-results-recheck.json',
+             'premium-audit.json', 'cobertura.json']:
+    (out / name).write_bytes((run / name).read_bytes())
+(out / 'baseline-hud-sha.json').write_bytes((run / 'sdk/game/scripts/mechanics/baseline-hud-sha.json').read_bytes())
+records = json.loads((run / 'sources.json').read_text(encoding='utf-8'))['records']
+for rec in records:
+    assert hashlib.sha256(Path(rec['path']).read_bytes()).hexdigest() == rec['sha256'], rec
+    assert hashlib.sha256((run / 'sdk' / rec['path']).read_bytes()).hexdigest() == rec['sha256'], rec
+images = []
+for phase, names in [('antes', ['amizade_rollback_reexecucao']), ('depois',
+        ['amizade_rollback_reexecucao', 'amizade_dois_ganhos', 'celular_digitando',
+         'celular_digitando_maior', 'celular_resposta', 'celular_resposta_maior',
+         'entrada_remota_estatica', 'entrada_remota_movimento'])]:
+    for name in names:
+        source = run / 'capturas' / phase / (name + '.png')
+        target = out / 'capturas' / (phase + '_' + name + '.jpg')
+        with Image.open(source) as im:
+            im.convert('RGB').save(target, quality=90, subsampling=0)
+            dimensions = list(im.size)
+        images.append({'source': str(source), 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+            'archive': target.as_posix(), 'archive_sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+            'dimensions': dimensions, 'conversion': 'JPEG quality 90, no crop or resize'})
+(out / 'capturas.json').write_text(json.dumps(images, indent=2), encoding='utf-8')
+print('Verified source/snapshot files:', len(records))
+print('Archived screenshots:', len(images))

@@ -157,7 +157,7 @@ label co_17_testes_seguranca:
         "Pergunto ao [NOME_CO_LEGADO] como a senha foi parar ali antes de registrar.":
             $ co_senha_relato = "historia"
             $ add_friendship_point("co_legado", 1)
-            play sound "audio/effects/cell_vibration.ogg"
+            call mensagem_recebida_entrada("co_legado") from _feedback_co_17_testes_seguranca_161
             show co_legado portrait at retrato_remoto
             with dissolve
             co_legado "(mensagem) Essa é minha. 2012, integração com o RH para entregar numa sexta. Pus a senha ali \"só até segunda\"."

@@ -64,6 +64,26 @@ init python:
     def _chat_roteiro_estado(cid):
         return store.chat_roteiro_progresso.get(cid, {"concluidos": set(), "atual": None})
 
+    def chat_roteiro_pendente(cid):
+        return _chat_roteiro_estado(cid).get("pendente")
+
+    def chat_roteiro_entregar(cid, pendente):
+        # O timer pertence ao contato e à escolha que o criaram. Fechar,
+        # carregar ou trocar de contato não transfere a resposta a outra pessoa.
+        anterior = _chat_roteiro_estado(cid)
+        if (cid != store.chat_contato_ativo or not pendente
+                or anterior.get("pendente") != pendente):
+            return False
+        estado = dict(anterior)
+        estado.pop("pendente")
+        store.chat_roteiro_progresso[cid] = estado
+        chat_guardar(cid, "assistant", pendente["resposta"])
+        if pendente["amizade"] and cid not in store.chat_amizade_dada:
+            store.chat_amizade_dada.add(cid)
+            add_friendship_point(cid, 1)
+        renpy.restart_interaction()
+        return True
+
     def _chat_roteiro_gate(cid, assunto):
         if assunto.get("semana", 1) > chat_semana_contexto():
             return False
@@ -83,7 +103,7 @@ init python:
         if not chat_roteiro_acessivel(cid):
             return []
         estado = _chat_roteiro_estado(cid)
-        if estado["atual"]:
+        if estado["atual"] or estado.get("pendente"):
             return []
         assuntos = CHAT_ROTEIROS.get(cid, [])
         if "apresentacao" not in estado["concluidos"]:
@@ -95,7 +115,7 @@ init python:
         return elegiveis if limite is None else elegiveis[:limite]
 
     def chat_roteiro_opcoes(cid):
-        if not chat_roteiro_acessivel(cid):
+        if not chat_roteiro_acessivel(cid) or chat_roteiro_pendente(cid):
             return []
         atual = _chat_roteiro_estado(cid)["atual"]
         if not atual:
@@ -109,6 +129,8 @@ init python:
         if cid != store.chat_contato_ativo or not chat_roteiro_acessivel(cid):
             return False
         anterior = _chat_roteiro_estado(cid)
+        if anterior.get("pendente"):
+            return False
         assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == assunto_id), None)
         if not assunto or assunto_id in anterior["concluidos"]:
             return False
@@ -127,14 +149,10 @@ init python:
             estado["concluidos"].add(assunto_id)
             estado["atual"] = None
             mensagens = (opcao["texto"], opcao["resposta"])
+        estado["pendente"] = {"assunto": assunto_id, "escolha": escolha_id,
+                              "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
         store.chat_roteiro_progresso[cid] = estado
         chat_guardar(cid, "user", __(mensagens[0]))
-        chat_guardar(cid, "assistant", __(mensagens[1]))
-        # Reaproveita o limite por contato/momento, inclusive pontos que um
-        # save antigo já concedeu ao abrir o chat. Só um assunto inédito conta.
-        if escolha_id is not None and cid not in store.chat_amizade_dada:
-            store.chat_amizade_dada.add(cid)
-            add_friendship_point(cid, 1)
         store.chat_mode_status = _("Conversa pelo celular")
         renpy.restart_interaction()
         return True

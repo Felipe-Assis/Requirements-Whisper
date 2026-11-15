@@ -45,10 +45,10 @@ label scene_4_retorno_casa:
     $ advance_minutes(7)
     # Simulando uso do notebook/celular
     "{i}Enquanto termina de organizar as ideias, seu celular vibra com uma notificação de mensagem.{/i}" id scene_4_retorno_casa_39927bd5
-    play sound "audio/effects/cell_vibration.ogg"
     pause 0.6
 
     hide screen memoria_do_dia
+    call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_4_retorno_casa_52
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem pelo app) Olá, [player_name]! Parabéns pelo seu primeiro dia! Se precisar de qualquer coisa, pode contar comigo. Amanhã começamos a preparar as entrevistas com os stakeholders. Inclusive, não esquece de revisar o questionário clínico que está no drive da equipe!"
     "{i}Você sorri. É um alívio sentir que a equipe te acolheu bem.{/i}"

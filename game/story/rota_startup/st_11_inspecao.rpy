@@ -125,7 +125,7 @@ label st_11_inspecao:
     show st_mentora neutral at left_zoom
     st_mentora "Esse não dá para eu corrigir sozinha. Quem decide quanto tempo um dado fica e para quê é o Otávio. Vou mandar para ele."
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_techlead") from _feedback_st_11_inspecao_129
     show st_techlead portrait at retrato_remoto
     with dissolve
     st_techlead "(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Amanhã a gente define finalidade e prazo."

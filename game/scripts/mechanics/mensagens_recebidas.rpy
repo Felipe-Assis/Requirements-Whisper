@@ -18,6 +18,14 @@
 default mensagem_remota_corrente = None
 
 init 25 python:
+    def mensagem_recebida_preparar(cid):
+        if renpy.is_skipping() or renpy.in_rollback():
+            return False
+        store.mensagem_remota_corrente = cid
+        if not mensagem_vibracao_tocando():
+            inventario_feedback("mensagem", "message_new")
+        return True
+
     def mensagem_remetente_remoto(cid):
         if not cid:
             return False
@@ -47,3 +55,38 @@ init 25 python:
         inventario_feedback("mensagem", "message_new")
 
     config.all_character_callbacks.append(mensagem_recebida_callback)
+
+# Chamado antes do retrato e da primeira fala. O callback continua atendendo
+# cenas antigas, sem adicionar um segundo toque à entrada explícita.
+label mensagem_recebida_entrada(cid):
+    if mensagem_recebida_preparar(cid):
+        show screen mensagem_recebida_aviso(cid)
+        $ renpy.pause(0.7)
+        hide screen mensagem_recebida_aviso
+    return
+
+transform mensagem_celular_vibra:
+    xoffset 0
+    linear 0.05 xoffset -6
+    linear 0.05 xoffset 6
+    linear 0.05 xoffset -4
+    linear 0.05 xoffset 4
+    linear 0.05 xoffset 0
+
+screen mensagem_recebida_aviso(cid):
+    zorder 140
+    frame:
+        align (0.5, 0.38)
+        background Solid("#16212bf2")
+        padding (30, 22)
+        hbox:
+            spacing 20
+            if hud_movimento():
+                add Transform("images/evolucao/objetos/celular.png", xysize=(74, 74), fit="contain") at mensagem_celular_vibra
+            else:
+                add Transform("images/evolucao/objetos/celular.png", xysize=(74, 74), fit="contain")
+            vbox:
+                yalign 0.5
+                spacing 4
+                text _("Nova mensagem") style "hud_texto" size hud_tam(26)
+                text __(AMIGOS_DATA.get(cid, {}).get("name", cid)) style "hud_dica" size hud_tam(22)

@@ -296,9 +296,11 @@ testsuite dispositivos_emote:
         advance until screen "chat_with_backend"
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.3
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
         click id "chat_escolha_continuar"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.3
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
 
@@ -306,6 +308,7 @@ testsuite dispositivos_emote:
         run Call("rw_chat_emote_teste", "st_techlead")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.3
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
 
@@ -458,6 +461,7 @@ testsuite dispositivos_mute_emotes:
         run Call("rw_chat_emote_teste", "st_mentora")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
         pause 0.3
         # O provedor entrega o ícone da API, que respeita a preferência e devolve Null.
         assert eval isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null) or renpy.get_widget("chat_with_backend", "chat_emote") is None

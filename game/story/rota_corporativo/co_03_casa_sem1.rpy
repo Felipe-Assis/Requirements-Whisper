@@ -57,8 +57,8 @@ label co_03_casa_sem1:
     with dissolve
     $ advance_minutes(40)
 
-    play sound "audio/effects/cell_vibration.ogg"
     "{i}O celular vibra em cima da cama.{/i}"
+    call mensagem_recebida_entrada("co_mentora") from _feedback_co_03_casa_sem1_62
     show co_mentora portrait at retrato_remoto
     with dissolve
     co_mentora "(mensagem) Oi, [player_name]! Separei 30 chamados reais do mês passado, já sem dados pessoais. Segunda a gente lê junto e procura o que se repete."

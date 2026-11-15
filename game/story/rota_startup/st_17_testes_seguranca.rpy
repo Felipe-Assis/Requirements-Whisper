@@ -122,9 +122,9 @@ label st_17_testes_seguranca:
                 st_techlead "Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos."
 
     $ advance_minutes(25)
-    play sound "audio/effects/cell_vibration.ogg"
     "{i}Seu celular vibra. É a Bia.{/i}"
 
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_128
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Tipo assim: uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?"
@@ -167,6 +167,7 @@ label st_17_testes_seguranca:
 
     "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
 
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_170
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo."
@@ -230,6 +231,7 @@ label st_17_testes_seguranca:
             $ energia_gastar(2, _("ficou até tarde sozinho"))
             $ im_hora_extra_somar(60)
             "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
+            call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
             show st_qualidade portrait at retrato_remoto
             with dissolve
             st_qualidade "(mensagem) Ainda aí? Pedir ajuda cedo é técnica, não fraqueza. Amanhã às 9h a gente reproduz junto."

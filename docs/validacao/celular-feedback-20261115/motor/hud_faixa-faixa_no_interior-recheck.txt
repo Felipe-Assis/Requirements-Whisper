@@ -1,0 +1,29 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.hud_faixa::faixa_no_interior
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + hud_faixa
+[rpytest] [exc]     - faixa_no_interior
+[rpytest] [exc]     - faixa_no_interior (7.908 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (11.235 s)
+[rpytest]   PASSED  hud_faixa            - (9.614 s)
+[rpytest]     PASSED  faixa_no_interior    - (7.908 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3182 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |  3181 skipped |     0 not run
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 11.237 s
+[rpytest] Status: PASSED

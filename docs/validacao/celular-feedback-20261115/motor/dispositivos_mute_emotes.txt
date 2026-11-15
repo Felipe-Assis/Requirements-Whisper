@@ -1,0 +1,32 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.dispositivos_mute_emotes
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + dispositivos_mute_emotes
+[rpytest] [exc]     - emotes_desligados_nao_mostram_emote_no_celular
+[rpytest] [exc]     - emotes_desligados_nao_mostram_emote_no_celular (1.656 s)
+[rpytest] [exc]     - mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar
+[rpytest] [exc]     - mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar (0.370 s)
+
+[rpytest] Test outcomes (Detailed)
+[rpytest] PASSED  global               - (6.753 s)
+[rpytest]   PASSED  dispositivos_mute_emotes - (5.157 s)
+[rpytest]     PASSED  emotes_desligados_nao_mostram_emote_no_celular - (1.656 s)
+[rpytest]     PASSED  mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar - (0.370 s)
+
+====================
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   165 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   163 skipped |     0 not run
+[rpytest] Test cases :  3182 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |  3180 skipped |     0 not run
+[rpytest] Test hooks :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 6.754 s
+[rpytest] Status: PASSED

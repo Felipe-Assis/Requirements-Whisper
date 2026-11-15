@@ -1,0 +1,36 @@
+from pathlib import Path
+import os, subprocess, json, sys
+
+root = Path('X:/dev-tmp/requirements-whisper/celular-feedback-20261115/run1')
+sdk = Path('C:/Program Files (x86)/renpy-8.5.3-sdk')
+env = dict(os.environ, RENPY_PATH_TO_SAVES=str(root / 'secondary'),
+           RW_INSPECAO_DIR=str(root / 'capturas'), RW_INSPECAO_FASE='depois',
+           SDL_AUDIODRIVER='dummy', RENPY_RENDERER='angle2',
+           TEMP=str(root / 'tmp'), TMP=str(root / 'tmp'), PYTHONDONTWRITEBYTECODE='1')
+(root / 'tmp').mkdir(exist_ok=True)
+results = []
+suffix = '-recheck' if len(sys.argv) > 1 else ''
+active = None
+try:
+    for suite in (sys.argv[1:] or ['celular_feedback', 'chat_contextual', 'chat_presenca', 'dispositivos',
+                  'dispositivos_emote', 'dispositivos_mute_emotes', 'hud_faixa', 'hud_faixa_colisoes']):
+        command = [str(sdk / 'lib/py3-windows-x86_64/python.exe'), str(sdk / 'renpy.py'),
+                   str(root / 'sdk'), 'test', suite, '--savedir', str(root / 'saves'),
+                   '--report-detailed', '--overwrite-screenshots']
+        with (root / (suite.replace('::', '-') + suffix + '.log')).open('w', encoding='utf-8') as log:
+            active = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env)
+            code = active.wait(timeout=300)
+        results.append({'suite': suite, 'exit': code, 'command': command})
+        (root / ('test-results' + suffix + '.json')).write_text(json.dumps(results, indent=2), encoding='utf-8')
+        print(suite, code, flush=True)
+        active = None
+finally:
+    if active is not None and active.poll() is None:
+        active.terminate()
+        active.wait(timeout=15)
+    # Retain this exclusive snapshot only until evidence is copied and reviewed.
+    # Final cleanup is explicit, checks the resolved path and rejects reparse points.
+    # Never delete a shared temp root, SDK, assets or either real checkout's saves.
+    (root / 'cleanup-pending.json').write_text(json.dumps({'owner': 'task_bf798c1044af',
+        'path': str(root), 'reason': 'archive small logs/screenshots then remove this exact run'}), encoding='utf-8')
+raise SystemExit(any(result['exit'] for result in results))

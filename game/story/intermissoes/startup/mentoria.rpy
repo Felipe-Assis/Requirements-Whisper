@@ -278,6 +278,7 @@ label im_startup_mentoria_5:
     "{i}Rayane manda no grupo. Cinco minutos depois, o celular da Lorena vibra.{/i}"
     hide st_estudante
     hide st_npc_rayane
+    call mensagem_recebida_entrada("st_mobile") from _feedback_mentoria_281
     show st_mobile portrait at retrato_remoto
     with dissolve
     st_mobile "(mensagem) Pô, reproduzi de primeira! Teclado sem vírgula, o ponto vira separador de milhar. 4.50 vira 450,00."

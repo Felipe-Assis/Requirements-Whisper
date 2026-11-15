@@ -51,7 +51,48 @@ class RoteiroTests(unittest.TestCase):
         self.ns['chat_abrir'](cid)
 
     def choose(self, cid, topic, choice=None):
-        return self.ns['chat_roteiro_escolher'](cid, topic, choice)
+        result = self.ns['chat_roteiro_escolher'](cid, topic, choice)
+        if result:
+            self.ns['chat_roteiro_entregar'](cid, self.ns['chat_roteiro_pendente'](cid))
+        return result
+
+    def test_local_choice_stores_user_then_waits_and_rejects_double_click(self):
+        self.open('st_mobile')
+        self.assertTrue(self.ns['chat_roteiro_escolher']('st_mobile', 'apresentacao'))
+        self.assertEqual(['user'], [a for a, _ in self.store.chat_history])
+        pending = self.ns['chat_roteiro_pendente']('st_mobile')
+        self.assertEqual([], self.ns['chat_roteiro_opcoes']('st_mobile'))
+        self.assertFalse(self.ns['chat_roteiro_escolher']('st_mobile', 'apresentacao', 'continuar'))
+        self.assertTrue(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertFalse(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertEqual(['user', 'assistant'], [a for a, _ in self.store.chat_history])
+        self.ns['add_friendship_point'].assert_not_called()
+
+    def test_pending_local_survives_reopening_load_and_never_targets_other_contact(self):
+        self.open('st_mobile')
+        self.choose('st_mobile', 'apresentacao')
+        self.ns['chat_roteiro_escolher']('st_mobile', 'apresentacao', 'continuar')
+        pending = self.ns['chat_roteiro_pendente']('st_mobile')
+        self.ns['chat_fechar']()
+        self.open('st_mentora')
+        self.assertFalse(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertEqual([], self.store.chat_history)
+        self.open('st_mobile')
+        for callback in self.ns['config'].after_load_callbacks:
+            callback()
+        self.assertEqual(pending, self.ns['chat_roteiro_pendente']('st_mobile'))
+        self.assertTrue(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertFalse(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.ns['add_friendship_point'].assert_called_once_with('st_mobile', 1)
+
+    def test_reply_already_sent_arrives_even_when_presence_changes(self):
+        self.open('st_mobile')
+        self.ns['chat_roteiro_escolher']('st_mobile', 'apresentacao')
+        pending = self.ns['chat_roteiro_pendente']('st_mobile')
+        self.store.disponivel_st_mobile = False
+        self.assertTrue(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertFalse(self.ns['chat_roteiro_pendente']('st_mobile'))
+        self.assertEqual(2, len(self.store.chat_history))
 
     def finish_intro(self, cid):
         self.open(cid)

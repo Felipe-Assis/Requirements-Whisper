@@ -1,0 +1,47 @@
+[
+  {
+    "suite": "celular_feedback",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "celular_feedback",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "hud_faixa::faixa_no_interior",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "hud_faixa::faixa_no_interior",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  },
+  {
+    "suite": "hud_faixa::conquista_splash_e_biblioteca",
+    "exit": 0,
+    "command": [
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\lib\\py3-windows-x86_64\\python.exe",
+      "C:\\Program Files (x86)\\renpy-8.5.3-sdk\\renpy.py",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\sdk",
+      "test",
+      "hud_faixa::conquista_splash_e_biblioteca",
+      "--savedir",
+      "X:\\dev-tmp\\requirements-whisper\\celular-feedback-20261115\\run1\\saves",
+      "--report-detailed",
+      "--overwrite-screenshots"
+    ]
+  }
+]

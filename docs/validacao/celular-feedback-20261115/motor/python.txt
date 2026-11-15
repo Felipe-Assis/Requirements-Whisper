@@ -1,0 +1,11 @@
+python : ...................................................................
+At line:2 char:1
++ python -B -m unittest tools.test_chat_roteiro tools.test_chat_context ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+----------------------------------------------------------------------
+Ran 67 tests in 1.096s
+
+OK

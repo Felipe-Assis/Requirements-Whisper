@@ -48,7 +48,7 @@ label scene_13_retorno_casa_sem3:
     "{i}Você reflete sobre como a prática do projeto faz tudo aquilo fazer sentido — e que, por mais que documentar pareça trabalhoso, é o que torna o desenvolvimento possível em equipe.{/i}"
 
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem no grupo) Pessoal, parabéns pelo empenho nesta semana! Documento ficou ótimo. Semana que vem, seguimos para a próxima etapa juntos!"
     hide developer_requirements

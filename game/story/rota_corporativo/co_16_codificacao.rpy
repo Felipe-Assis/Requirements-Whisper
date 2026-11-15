@@ -143,7 +143,7 @@ label co_16_codificacao:
 
         "Aprovo: os testes passaram e o [NOME_CO_DEV] tem mais experiência.":
             $ co_erro("co_ok_review")
-            play sound "audio/effects/cell_vibration.ogg"
+            call mensagem_recebida_entrada("co_mentora") from _feedback_co_16_codificacao_147
             show co_mentora portrait at retrato_remoto
             with dissolve
             co_mentora "(mensagem) Vi a aprovação no canal da equipe. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API."

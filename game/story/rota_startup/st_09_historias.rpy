@@ -113,7 +113,7 @@ label st_09_historias:
     st_mentora "Ficou ótimo, Davi. Vou mandar um print para a Bia junto com o critério. Quem usa é quem confirma."
     $ advance_minutes(25)
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_117
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, ficou bonito! Mas tipo assim: e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus."
@@ -172,7 +172,7 @@ label st_09_historias:
     st_mentora "Antes disso, o Davi começaria a codar em cima de suposição."
     "{i}Tainá manda os dois critérios para a Bia. A resposta chega em poucos minutos.{/i}"
 
-    play sound "audio/effects/cell_vibration.ogg"
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_09_historias_176
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) É isso. Cem, tira vinte, fica oitenta. E se eu desistir, fica tudo como estava. Pode fazer!"
