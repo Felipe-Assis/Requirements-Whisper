@@ -1,0 +1,32 @@
+[
+  {
+    "original": "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c\\capturas\\depois\\review2_saude_negociacao_motivos_base_primeiro.png",
+    "sha256_original": "3c46a4e703d4406375997879ea92e921267f3e83a3bf84b197f3e95a8d5793cc",
+    "dimensoes_original": [
+      2880,
+      1620
+    ],
+    "copia": "review2_saude_negociacao_motivos_base_primeiro.jpg",
+    "sha256_copia": "a6abf653d53a9b4f1a4d9c06675c8962a4adcc1f478463ea3f8fde0877a5ac69"
+  },
+  {
+    "original": "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c\\capturas\\depois\\review2_saude_negociacao_motivos_investigar_agora_maior.png",
+    "sha256_original": "cb2837c39bc997e045efd4bc59494467f38b7c36b334f8e288560d55a5f6b9ea",
+    "dimensoes_original": [
+      2880,
+      1620
+    ],
+    "copia": "review2_saude_negociacao_motivos_investigar_agora_maior.jpg",
+    "sha256_copia": "4e38b683c3ac82a86a3770241df4bf21160d276408fb67bd5bb884f8faf0a831"
+  },
+  {
+    "original": "X:\\dev-tmp\\Requirements-Whisper\\sol-review2-20261114c\\capturas\\depois\\review2_preferencias_sem_guia_True_maior.png",
+    "sha256_original": "515f8194dd7feb592b37ceac2eddaf1cea53f5a6c936785e0a9ce1b25eb3c3f4",
+    "dimensoes_original": [
+      2880,
+      1620
+    ],
+    "copia": "review2_preferencias_sem_guia_True_maior.jpg",
+    "sha256_copia": "39610456cdd15c07a2a534d00515ebc36f27c6565779f8936411aeb9c2b47b29"
+  }
+]

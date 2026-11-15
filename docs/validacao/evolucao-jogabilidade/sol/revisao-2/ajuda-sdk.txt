@@ -1,0 +1,66 @@
+[rpytest] [log] Running 1 test(s) marked with 'only' flag.
+[rpytest] [log] - global.ajuda_desafios
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26300-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.5.3.26051504
+[rpytest] Game Version:  1.8.0-trilhas
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + ajuda_desafios
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=False, resposta='Uma resposta adequada')
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=False, resposta='Uma resposta adequada') (3.820 s)
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=False, resposta='Uma resposta que não atende ao pedido')
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=False, resposta='Uma resposta que não atende ao pedido') (3.800 s)
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=True, resposta='Uma resposta adequada')
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=True, resposta='Uma resposta adequada') (3.733 s)
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=True, resposta='Uma resposta que não atende ao pedido')
+[rpytest] [exc]     - menu_orienta_sem_confirmar(maior=True, resposta='Uma resposta que não atende ao pedido') (3.662 s)
+[rpytest] [exc]     - orientacao_nao_vira_tentativa_autonoma_ao_voltar
+[rpytest] [exc]     - orientacao_nao_vira_tentativa_autonoma_ao_voltar (0.265 s)
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='saude')
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='saude') (1.256 s)
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='startup')
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='startup') (1.232 s)
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='corporativo')
+[rpytest] [exc]     - orientacao_no_contexto_das_tres_rotas(rota='corporativo') (1.172 s)
+[rpytest] [exc]     - dois_acordos_defensaveis_continuam_disponiveis
+[rpytest] [exc]     - dois_acordos_defensaveis_continuam_disponiveis (1.145 s)
+[rpytest] [exc]     - ambiguidade_desde_inicio
+[rpytest] [exc]     - ambiguidade_desde_inicio (0.072 s)
+[rpytest] [exc]     - rastreabilidade_apos_erro
+[rpytest] [exc]     - rastreabilidade_apos_erro (0.172 s)
+[rpytest] [exc]     - planejamento_parcial
+[rpytest] [exc]     - planejamento_parcial (0.174 s)
+[rpytest] [exc]     - saude_obtem_confirmacao_em_conversa
+[rpytest] [exc]     - saude_obtem_confirmacao_em_conversa (0.365 s)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='pergunta_aberta', maior=False)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='pergunta_aberta', maior=False) (0.864 s)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='pergunta_aberta', maior=True)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='pergunta_aberta', maior=True) (0.761 s)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='ensaio_sem_alvo', maior=False)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='ensaio_sem_alvo', maior=False) (0.422 s)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='ensaio_sem_alvo', maior=True)
+[rpytest] [exc]     - granago_recupera_pergunta_aberta(parcial='ensaio_sem_alvo', maior=True) (0.392 s)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='hud', confirmado=False)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='hud', confirmado=False) (0.258 s)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='hud', confirmado=True)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='hud', confirmado=True) (0.214 s)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='inventario', confirmado=False)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='inventario', confirmado=False) (0.245 s)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='inventario', confirmado=True)
+[rpytest] [exc]     - saude_notebook_suspende_modal_e_preserva_documento(origem='inventario', confirmado=True) (0.225 s)
+[rpytest] [exc]     - prova_retorna_resposta_normal
+[rpytest] [exc]     - prova_retorna_resposta_normal (0.027 s)
+[rpytest] [exc]     - sugestao_preserva_texto_ate_adotar
+[rpytest] [exc]     - sugestao_preserva_texto_ate_adotar (0.068 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:   120 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |   118 skipped |     0 not run
+[rpytest] Test cases :  2454 |    23 passed |     0 xfailed |     0 failed |     0 xpassed |  2431 skipped |     0 not run
+[rpytest] Test hooks :    47 |    47 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    87 |    87 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 29.828 s
+[rpytest] Status: PASSED

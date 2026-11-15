@@ -139,3 +139,52 @@ São 131 casos selecionados do lote; não uma integração global ou campanha in
 Outputs desta rodada ficaram em `X:/dev-tmp/Requirements-Whisper/sol-review-fixes-20261114b`. Antes da exclusão, conferi o alvo absoluto exato, zero reparse points e zero processos do SDK usando a pasta; havia 154 arquivos, 150.000.885 bytes, todos sintéticos/reproduzíveis ou script editorial obsoleto cujo conteúdo final está nas cenas. [Verificação executada](revisao-1/limpeza-verificacao.json). A chamada de remoção dessa pasta foi rejeitada com `blocked by policy`; não usei outro terminal ou ferramenta para contornar. O resíduo permanece identificado para o coordenador, com revisão no fechamento da execução. A pasta da rodada anterior permanece sob a retenção já autorizada, sem nova tentativa de excluí-la.
 
 Evidências finais pequenas desta rodada estão em `revisao-1` (aproximadamente 2,4 MB), com hashes dos PNGs originais. Nenhum Docker, serviço, novo asset de jogo, worker ou worktree adicional foi criado; não houve push, merge ou remoção de branch/worktree. O código está pronto para **re-review**, não se declara aprovado pelo próprio autor da implementação. Integração dos componentes de Opus/Terra, fixture de chat, audição e eventual contrato antirrecarregamento mais forte continuam explicitamente fora desta validação isolada.
+
+## Rodada 2 — negociação Saúde e hook do guia
+
+Base: `e4823e3`. Revisão recebida: `sol-fix1-review-report.md`, lida integralmente. Commits: `83e8488` (correção, hook e regressões) e `9547416` (normalização das evidências anteriores). Sem integração na main ou push.
+
+### Correções e releitura do escopo
+
+- **I3:** a orientação de “Investigar a integração agora” repetia a justificativa de entregar a base primeiro. Agora explica investigação imediata de API, autorizações e esforço; adiar a primeira entrega e renegociar sua data é o custo, preservando autosave e escalas. A investigação não garante viabilidade. A primeira orientação continua explicando o adiamento do recurso novo. Ambas usam `_()`, continuam `ajuda=True` e mantêm seus efeitos e confirmação bilateral.
+- **Hook de Preferências:** `screens.rpy` usa `tutorial_rever_botao` por expressão, dentro de `renpy.has_screen`, junto ao hook opcional existente. Não há implementação duplicada, novo botão ou alteração em `tutorial_guiado.rpy`. O botão real `pref_rever_guia` e a sensibilidade em partida ficam com Sonnet; validar presença e acionamento na integração E8.
+- **Minor do diff:** as saídas de `revisao-1` foram normalizadas para remover CR duplicado, whitespace final e linhas vazias no EOF. Conteúdo, resultados e a falha de interface registrada foram preservados. A afirmação anterior de diff limpo cobria só a árvore de trabalho; esta rodada verifica também o diff completo entre commits.
+
+Releitura local do par: “base primeiro” mantém autosave/escalas e adia integração; “investigar agora” investiga imediatamente e adia a primeira entrega, sem prometer viabilidade. As linhas de consequência e os valores `base_primeiro`/`investigar_agora` não mudaram. O teste no motor selecionou e confirmou cada acordo, com fonte normal e maior, após mostrar apoio sem registrar tentativa. A revisão independente posterior pertence à coordenação; este relatório não é sua aprovação.
+
+### Comandos e resultados novos
+
+SDK usado: `C:/Program Files (x86)/renpy-8.5.3-sdk`; comandos de motor usam `lib/py3-windows-x86_64/python.exe renpy.py <checkout>`, Python 3.12.7. Saídas e saves sintéticos em `X:/dev-tmp/Requirements-Whisper/sol-review2-20261114c`, com `RW_INSPECAO_DIR=<pasta>/capturas` e `RW_INSPECAO_FASE=depois`. Nenhum teste usa o savedir real.
+
+| Comando | Resultado |
+| --- | --- |
+| SDK `lint`, antes de editar | exit 0; sem diagnósticos; [baseline](revisao-2/lint-baseline.txt) |
+| `python -m unittest tools.test_ajuda_desafios.OrientacaoTests.test_saude_negotiation_explains_distinct_timing_and_costs tools.test_ajuda_desafios.OrientacaoTests.test_preferences_reuses_optional_tutorial_screen` | RED: duas falhas esperadas, orientação duplicada e hook ausente; [saída](revisao-2/python-red.txt) |
+| `python -m unittest tools.test_ajuda_desafios tools.test_agenda_semanal tools.test_entrega_projeto tools.test_identidades_ui` | exit 0; 64 testes passaram; [saída](revisao-2/python-targeted.txt) |
+| SDK `test revisao_aprendizagem --savedir <pasta>/saves --overwrite-screenshots` | exit 0; 36 casos, 148 asserções; [saída completa](revisao-2/runtime.txt) |
+| SDK `test ajuda_desafios --savedir <pasta>/saves --overwrite-screenshots` | exit 0; 23 casos, 87 asserções; [saída completa](revisao-2/ajuda-sdk.txt) |
+| SDK `lint`, final | exit 0; sem diagnósticos; [saída](revisao-2/lint-final.txt) |
+| `git diff --check e4823e3 HEAD` e `git diff --check 8c7d0d4 HEAD` | exit 0 após normalização, incluindo evidências da rodada anterior |
+| `python -m unittest discover -s tools -p 'test_*.py'` | exit 1; 523 testes, 3 falhas, 7 erros em subcasos e 1 skipped; [saída integral](revisao-2/python-suite.txt) |
+
+As novas regressões SDK cobrem os dois acordos Saúde em fonte normal/maior (quatro casos) e Preferências sem a tela de Sonnet, em jogo/menu inicial e normal/maior (quatro casos). Conferem estado preservado, duas alternâncias de fonte/transições e saída por Escape. Os demais 28 casos repetem os riscos já cobertos, incluindo Enter mantido nas três oficinas e R27. Não foram repetidos os ciclos de save de dois processos, pois o contrato correspondente não mudou.
+
+As execuções intermediárias encontraram problemas de fixture: snapshot em store apagado por MainMenu, falta de retorno ao menu antes do próximo caso e uso de Return no contexto do runner. Corrigi o teste para guardar snapshot no namespace de teste e usar Escape real; uma execução foi interrompida apenas no processo comprovadamente desta pasta. A execução final de 36 casos passou. A primeira coleta da suíte Python ampliada falhou ao decodificar stderr; repetida com captura de bytes e decodificação explícita, produziu o resultado vermelho acima, sem ocultar falhas.
+
+**A suíte completa não está verde.** Resultados fora dos arquivos alterados nesta rodada:
+
+- `test_audio_activity_direction.ActivityDirectionTests.test_story_work_has_social_boundaries`: seis erros nos subcasos Saúde cenas 7/12, Startup 06/11 e Corporativo 06/11; o teste procura a string exata `menu (tipo="trabalho")`, mas os menus têm metadados de questão. Não alterei esses arquivos nesta rodada nem o teste de Opus.
+- `test_audio_transition_runtime.DayTransitionTests.test_transition_sources_and_events_are_real`: erro ao interpretar uma linha de condição da agenda como fala, por referência de linha do manifesto. Manifesto/teste pertencem ao áudio; não alterados.
+- `test_catalog_preservation.CatalogPreservationTests.test_baseline_passes`, `test_future_source_change_still_requires_review` e `test_reviewed_source_pair_passes_without_rewriting_history`: três falhas; a fixture encontra 30 fontes com revisão pendente no contrato. Não atualizei hashes/revisões de catálogo para autoaprovar mudanças. A suíte ampliada não foi executada em `e4823e3`; não afirmo reprodução independente nessa base.
+
+Esses achados precisam de disposição da coordenação/owners antes da declaração global de conclusão. O teste de chat e a integração real do guia continuam com E8.
+
+### Evidências e limites
+
+Capturas reais do motor, inspecionadas: [duas justificativas normal](revisao-2/review2_saude_negociacao_motivos_base_primeiro.jpg), [duas justificativas maior](revisao-2/review2_saude_negociacao_motivos_investigar_agora_maior.jpg) e [Preferências sem guia maior](revisao-2/review2_preferencias_sem_guia_True_maior.jpg). A rolagem está no fim para mostrar os motivos completos; alternativas acima podem sair da janela ao rolar. Não houve redesign R27. [Hashes e dimensões](revisao-2/capturas.json); [labels, defaults e IDs literais preservados nos dois arquivos de produção](revisao-2/contratos.json). Não houve audição, campanha integral, Web/mobile, build ou uso de saves reais.
+
+### Limpeza desta rodada
+
+Alvo exclusivo: `X:/dev-tmp/Requirements-Whisper/sol-review2-20261114c`, 104 arquivos/140.672.422 bytes antes da limpeza, zero reparse points e zero processos usando a pasta. Evidências pequenas foram copiadas para `revisao-2`. A exclusão via `Remove-Item -LiteralPath <alvo exato> -Recurse -Force`, com `try/finally`, foi rejeitada com `blocked by policy`; não houve tentativa alternativa. A pasta permanece para a coordenação revisar no fechamento. [Verificação](revisao-2/limpeza-verificacao.json) e [estado da retenção, ancestrais e espaço C:/X:](revisao-2/limpeza.json).
+
+Nenhum Docker, serviço, asset de jogo, worker, branch ou worktree foi criado/removido. Pastas anteriores bloqueadas/autorizadas não foram tocadas. Os testes de catálogo usam suas próprias fixtures e cleanup existentes; não houve limpeza ampla de temporários compartilhados.
