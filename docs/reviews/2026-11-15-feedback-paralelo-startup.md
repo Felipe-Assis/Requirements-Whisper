@@ -4,7 +4,7 @@ Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-
 
 - [x] Registrar os relatos e preservar as capturas.
 - [ ] **Em andamento:** corrigir posição das consultas e investigar enquadramento e continuidade ao terminar a semana.
-- [ ] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna.
+- [x] Produzir e integrar terraço diurno com iluminação e ocupação próprias, mantendo a versão noturna. Commit `d08fe29` integrado; três testes Python repetidos na main passaram. Oito casos/15 asserções no SDK isolado têm log e capturas em `docs/arte/terraco-diurno-20261115/`; coordenação conferiu dia às 15h, noite às 18h e festa original.
 - [x] Apresentar nova proposta de Edson, sem substituir suas poses.
 - [x] Obter aprovação de Edson antes de propagar seu novo desenho: proposta 2 aprovada no feedback seguinte.
 - [ ] Propagar proposta 2 de Edson nas poses e retratos, mantendo traço e objetos.
@@ -24,5 +24,7 @@ Referências enviadas pelo autor em 15/11/2026. As sete capturas ficam em `2026-
 `proposta-npcs-01.png`: primeira proposta; Otávio aprovado. `proposta-npcs-02.png`: Edson revisado; conceito para avaliação, não asset de produção. Ambas geradas com imagegen embutido a partir dos sprites do jogo, mantendo traço estilizado, sem realismo.
 
 ## Causas iniciais encontradas
+
+Limpeza do terraço: worktree limpo, HEAD integrado e ausência de saves/reparse points conferidos; removido pelo Orca em 15/11/2026. Snapshot temporário `X:/dev-tmp/requirements-whisper/terraco-dia-task00347868` preservado porque a revisão automática bloqueou sua exclusão pelo worker. Não foi tentado contorno; responsável: coordenação, revisão pendente no fechamento. Biblioteca original do imagegen preservada conforme instrução da ferramenta. Docker não foi usado.
 
 O botão de consulta usa `xpos 180 / ypos 195` em `conteudos_localidades.rpy`. O terraço tem somente `startup_terraco_noite` no POI. `st_03_casa_sem1.sabado` acrescenta uma viagem após o retorno da sexta, introduzida por `centered` sobre `scene black`. A correção deve considerar o fluxo narrativo completo e saves anteriores, não apenas ocultar telas.
