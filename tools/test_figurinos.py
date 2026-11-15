@@ -30,12 +30,43 @@ COPA_POSES = ast.literal_eval(re.search(r"COPA_POSES = (\{.*?\n    \})", (ROOT /
 
 
 
+def scene_block(content, label):
+    # Sublabels locais e totalmente qualificados pertencem ao mesmo encontro.
+    family = re.escape(label) + r"\."
+    pattern = r"^label " + re.escape(label) + r":\n(.*?)(?=^label (?!\." + r"|" + family + r")|\Z)"
+    return re.search(pattern, content, re.M | re.S).group(1)
+
+
 def scene(case):
     content = (ROOT / case["path"]).read_text(encoding="utf-8-sig")
-    return re.search(r"^label " + re.escape(case["label"]) + r":\n(.*?)(?=^label |\Z)", content, re.M | re.S).group(1)
+    return scene_block(content, case["label"])
 
 
 class FigurinosTests(unittest.TestCase):
+    def test_scene_scope_includes_its_sublabels_but_not_other_labels(self):
+        source = ("label encontro:\n    jump .chegou\n"
+                  "label .chegou:\n    show npc_roommate retorno\n"
+                  "label encontro.outro:\n    show npc_roommate retorno_thinking\n"
+                  "label vizinho:\n    show npc_roommate roupa_errada\n")
+        block = scene_block(source, "encontro")
+        self.assertIn("show npc_roommate retorno", block)
+        self.assertIn("show npc_roommate retorno_thinking", block)
+        self.assertNotIn("roupa_errada", block)
+
+    def test_roommate_encounter_remains_reachable_from_dispatcher(self):
+        case = next(c for c in CASES if c["id"] == "npc_roommate")
+        source = (ROOT / case["path"]).read_text(encoding="utf-8-sig")
+        entry = re.search(r"^label st_03_casa_sem1:\n(.*?)(?=^label )", source, re.M | re.S).group(1)
+        saturday = re.search(r"^label st_03_casa_sem1\.sabado:\n(.*?)(?=^label |\Z)", source, re.M | re.S).group(1)
+        skipped = re.search(r"^label st_03_casa_sem1\.volta_pulada_legada:\n(.*?)(?=^label |\Z)", source, re.M | re.S).group(1)
+        arrival = re.search(r"^label \.chegou:\n(.*?)(?=^label |\Z)", source, re.M | re.S).group(1)
+        self.assertIn("jump .sabado", entry)
+        self.assertIn("jump .volta_pulada_legada", entry)
+        self.assertRegex(saturday, r"(?m)^    jump st_03_casa_sem1\.chegou$")
+        self.assertIn("jump st_03_casa_sem1.sabado", skipped)
+        self.assertIn("show npc_roommate retorno", arrival)
+        self.assertNotRegex(arrival.split("show npc_roommate retorno", 1)[0], r"(?m)^    (?:jump|return)\b")
+
     def test_all_visual_identities_have_a_real_playable_outfit(self):
         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
         # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis

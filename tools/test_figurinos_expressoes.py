@@ -4,8 +4,13 @@ import ast
 import hashlib
 import json
 import re
+import sys
 import unittest
 from PIL import Image
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.test_figurinos import scene
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,8 +49,7 @@ class ExpressoesFigurinosTests(unittest.TestCase):
 
     def test_new_states_are_used_in_the_same_outfit_after_menus(self):
         for case in self.cases:
-            source = (ROOT / case["path"]).read_text(encoding="utf-8-sig")
-            block = re.search(r"^label " + re.escape(case["label"]) + r":\n(.*?)(?=^label |\Z)", source, re.M | re.S).group(1)
+            block = scene(case)
             attrs = re.findall(r"(?m)^\s*show " + case["id"] + r" (\w+)", block)
             outfit = case["attr"].split("_")[0]
             self.assertTrue(attrs, case["id"])
