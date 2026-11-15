@@ -17,6 +17,32 @@ label rw_catalogo_mapa:
     call screen im_mapa(im_semana_atual)
     return
 
+label rw_catalogo_agenda_presenca:
+    call screen agenda_semanal(semana=3, fechar_com_return=True)
+    "Fim da tela de agenda com presenca."
+    return
+
+label rw_catalogo_ambiguidade:
+    $ rw_cat_amb_id = "saude_amb_historico"
+    $ amb_resultados.pop(rw_cat_amb_id, None)
+    $ amb_iniciar(rw_cat_amb_id)
+    call screen amb_marcar(rw_cat_amb_id, "marcar")
+    $ rw_cat_amb_fase = amb_conferir(rw_cat_amb_id, _return)
+    call screen amb_marcar(rw_cat_amb_id, "conferido")
+    "Fim da tela de orientacao de ambiguidade."
+    return
+
+label rw_catalogo_ambiguidade_resultado:
+    $ rw_cat_amb_id = "saude_amb_historico"
+    $ amb_resultados.pop(rw_cat_amb_id, None)
+    $ amb_iniciar(rw_cat_amb_id)
+    call screen amb_marcar(rw_cat_amb_id, "marcar")
+    if _return == "resolver":
+        $ amb_resolver(rw_cat_amb_id)
+        call screen amb_marcar(rw_cat_amb_id, "resultado")
+    "Fim da tela de resultado de ambiguidade."
+    return
+
 testsuite catalogo_interacoes_capturas:
     enabled False
 
@@ -133,6 +159,65 @@ testsuite catalogo_interacoes_capturas:
         click id "agenda_fechar"
         advance until "Fim da tela de agenda."
 
+    testcase agenda_presenca_registrada:
+        $ agenda_semanas.clear()
+        $ chosen_job = "startup"
+        $ agenda_semana_atual = 3
+        $ im_semana_atual = 3
+        $ agenda_preparar_semana(3)
+        $ agenda_reservar(3, "terca", "grupo")
+        $ set_time(18, 30)
+        $ energia_semana = 8
+        $ im_iniciar(3, bloco="terca")
+        $ rw_catalogo_op = im_preparar(3, ("acao", "campus_sala", "grupo", "campus_sala"))
+        $ im_pagar_acao(rw_catalogo_op)
+        $ im_pagar_acao(rw_catalogo_op)
+        $ im_aplicar_recompensa(rw_catalogo_op)
+        $ im_aplicar_recompensa(rw_catalogo_op)
+        assert eval agenda_estado(3)["realizadas"][im_bloco_atual] == "grupo"
+        run Jump("rw_catalogo_agenda_presenca")
+        pause until screen "agenda_semanal"
+        screenshot rw_insp.cap("catalogo_agenda_presenca")
+        click id "agenda_fechar"
+        advance until "Fim da tela de agenda com presenca."
+
+    testcase ambiguidade_marcar_ajuda_e_resultado:
+        run Jump("rw_catalogo_ambiguidade")
+        pause until screen "amb_marcar"
+        screenshot rw_insp.cap("catalogo_ambiguidade_entrada")
+        click id "amb_termo_rapida"
+        screenshot rw_insp.cap("catalogo_ambiguidade_marcacao")
+        click id "amb_conferir"
+        pause until eval renpy.get_screen("amb_marcar").scope.get("fase") == "conferido"
+        screenshot rw_insp.cap("catalogo_ambiguidade_ajuda")
+        click id "amb_continuar"
+        advance until "Fim da tela de orientacao de ambiguidade."
+        run Jump("rw_catalogo_ambiguidade_resultado")
+        pause until screen "amb_marcar"
+        click id "amb_resolver"
+        pause until eval renpy.get_screen("amb_marcar").scope.get("fase") == "resultado"
+        screenshot rw_insp.cap("catalogo_ambiguidade_resultado")
+        click id "amb_continuar"
+        advance until "Fim da tela de resultado de ambiguidade."
+
+    testcase preferencias_e_salvar_carregar:
+        $ persistent.texto_maior = False
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        screenshot rw_insp.cap("catalogo_preferencias")
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        run ShowMenu("save")
+        pause until screen "save"
+        screenshot rw_insp.cap("catalogo_save_slots_vazio")
+        keysym "K_ESCAPE"
+        pause until screen "say"
+        run FileSave("catalogo_interacoes_slot", confirm=False)
+        run ShowMenu("load")
+        pause until screen "load"
+        screenshot rw_insp.cap("catalogo_load_slots")
+        keysym "K_ESCAPE"
+
     testcase mapa_visao_e_local:
         $ chosen_job = "saude"
         $ im_semana_atual = 3
@@ -150,3 +235,25 @@ testsuite catalogo_interacoes_capturas:
         screenshot rw_insp.cap("catalogo_mapa_local_cineclube")
         assert eval im_minutos == 240
         click id "im_encerrar"
+
+
+    testcase resumo_rota_final_estado_simulado:
+        $ chosen_job = "saude"
+        $ registrar("saude_reg_ciclo")
+        $ inventario.append("medalha_estudioso")
+        $ decisao("rw_catalogo_d1", True)
+        $ escritas["rw_catalogo"] = {"req": "Requisito de ensaio", "crit": "Criterio de ensaio", "checks": 1, "status": "confirmado"}
+        run Jump("scene_epilogo_conquistas_final")
+        advance until screen "projeto_painel"
+        assert eval projeto_avaliar("saude")["status"] == "nao_avaliado"
+        click "Continuar"
+        advance until screen "resumo_rota"
+        assert eval "1 de 8" in renpy.get_widget("resumo_rota", "resumo_registros").text[0]
+        assert eval len([a for a in route_achievements() if achievement_unlocked(a)]) == 1
+        pause 0.3
+        screenshot rw_insp.cap("catalogo_resumo_rota_estado_simulado")
+        keysym "K_PAGEDOWN"
+        pause 0.3
+        screenshot rw_insp.cap("catalogo_resumo_rota_rolado_simulado")
+        click id "resumo_continuar"
+        pause until not screen "resumo_rota"

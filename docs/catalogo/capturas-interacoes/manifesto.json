@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-15T07:07:59+00:00",
+  "generated_utc": "2026-11-15T09:21:07+00:00",
   "renpy": "8.5.3.26051504",
   "runner": "RenPy test",
   "captures": [
@@ -12,10 +12,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "label rw_portal_teste",
-      "state": "Lista das vagas após preenchimento do currículo"
+      "state": "Lista das vagas ap\u00f3s preenchimento do curr\u00edculo"
     },
     {
       "file": "portal_confirmacao.png",
@@ -26,10 +26,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "portal_vagas",
-      "state": "Confirmação de candidatura para vaga corporativo"
+      "state": "Confirma\u00e7\u00e3o de candidatura para vaga corporativo"
     },
     {
       "file": "portal_comparar.png",
@@ -40,10 +40,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "portal_vagas",
-      "state": "Comparação das três vagas"
+      "state": "Compara\u00e7\u00e3o das tr\u00eas vagas"
     },
     {
       "file": "guia_1_mochila.png",
@@ -54,7 +54,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "tutorial_guiado",
       "state": "Etapa 1: foco na mochila"
@@ -68,10 +68,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "tutorial_guiado",
-      "state": "Etapa 3: orientação do celular"
+      "state": "Etapa 3: orienta\u00e7\u00e3o do celular"
     },
     {
       "file": "guia_5_notebook.png",
@@ -82,10 +82,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "tutorial_guiado",
-      "state": "Etapa 5: orientação do notebook"
+      "state": "Etapa 5: orienta\u00e7\u00e3o do notebook"
     },
     {
       "file": "mochila_aberta.png",
@@ -96,7 +96,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "inventory_screen",
       "state": "Mochila aberta com itens de teste"
@@ -110,7 +110,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "chat_with_backend",
       "state": "Conversa roteirizada, contato de teste; sem rede"
@@ -124,10 +124,10 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "chat_with_backend",
-      "state": "Histórico longo com mensagens de teste; sem rede"
+      "state": "Hist\u00f3rico longo com mensagens de teste; sem rede"
     },
     {
       "file": "notebook_registros.png",
@@ -138,7 +138,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "notebook_registros",
       "state": "Notebook com abas e registros da rota startup"
@@ -152,7 +152,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "notebook_registros",
       "state": "Documento selecionado para leitura"
@@ -166,7 +166,7 @@
       "source_test": "game/tests/dispositivos_capturas.rpy",
       "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
       "head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
-      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execução sem rede",
+      "method": "RenPy 8.5.3 test runner; captura da tela de jogo; execu\u00e7\u00e3o sem rede",
       "command": "python renpy.py <project> test dispositivos_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-dispositivos --overwrite-screenshots",
       "scene": "notebook_registros",
       "state": "Documento longo rolado"
@@ -185,7 +185,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Ônibus · 09h · normal",
+      "state": "\u00d4nibus \u00b7 09h \u00b7 normal",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -208,7 +208,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Ônibus · 09h · cartão estático",
+      "state": "\u00d4nibus \u00b7 09h \u00b7 cart\u00e3o est\u00e1tico",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -231,7 +231,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Ônibus · 19h · texto maior",
+      "state": "\u00d4nibus \u00b7 19h \u00b7 texto maior",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -254,7 +254,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Metrô · 19h · estático",
+      "state": "Metr\u00f4 \u00b7 19h \u00b7 est\u00e1tico",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -277,7 +277,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Campus · 16h · estático",
+      "state": "Campus \u00b7 16h \u00b7 est\u00e1tico",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -300,7 +300,7 @@
       "head": "4c875327e52520f4b756e55cbc8a27b69e07442e",
       "current_main_head": "7da77b6305fcd2da6d73604afe0b09a54d5d7e85",
       "scene": "testsuite fachadas_transporte / capturas_contexto",
-      "state": "Ônibus · 09h · fallback do mapa · texto maior",
+      "state": "\u00d4nibus \u00b7 09h \u00b7 fallback do mapa \u00b7 texto maior",
       "method": "Ren'Py 8.5.3 screenshot copied from source JPEG; source JPEG reduced to 960px per its manifest; copied without recompression",
       "source_test": "game/tests/fachadas_transporte.rpy",
       "source_test_git_blob": "ed66715f6efebe917d5cd090b2a31ce927ae70d5",
@@ -321,7 +321,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
-      "state": "Bancada de cadastro ByeByeFumo; ficha ficticia e acoes de verificacao disponiveis."
+      "state": "Bancada de cadastro ByeByeFumo; ficha ficticia e acoes de verificacao disponiveis.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_saude_ordem.png",
@@ -335,7 +338,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
-      "state": "Ordem de etapas selecionada na bancada."
+      "state": "Ordem de etapas selecionada na bancada.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_saude_ajuda.png",
@@ -349,7 +355,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / saude_entrada_interacao_ajuda_resultado",
-      "state": "Orientacao aberta durante o exercicio."
+      "state": "Orientacao aberta durante o exercicio.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_startup_entrada.png",
@@ -363,7 +372,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Oficina Trocado com modulos e acoes disponiveis."
+      "state": "Oficina Trocado com modulos e acoes disponiveis.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_startup_confirmacao.png",
@@ -377,7 +389,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Confirmacao antes de excluir a linha selecionada."
+      "state": "Confirmacao antes de excluir a linha selecionada.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_startup_ajuda.png",
@@ -391,7 +406,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Orientacao aberta durante o exercicio."
+      "state": "Orientacao aberta durante o exercicio.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_startup_resultado.png",
@@ -405,7 +423,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / startup_entrada_interacao_ajuda_resultado",
-      "state": "Lista apos confirmar operacao na oficina Trocado."
+      "state": "Lista apos confirmar operacao na oficina Trocado.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_farol_entrada.png",
@@ -419,7 +440,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Oficina Farol com chamado selecionado."
+      "state": "Oficina Farol com chamado selecionado.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_farol_patch.png",
@@ -433,7 +457,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Patch atomico selecionado na oficina Farol."
+      "state": "Patch atomico selecionado na oficina Farol.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_farol_ajuda.png",
@@ -447,7 +474,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Orientacao aberta durante o exercicio."
+      "state": "Orientacao aberta durante o exercicio.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "oficina_farol_resultado.png",
@@ -461,7 +491,10 @@
       "method": "RenPy 8.5.3 opt-in test runner; in-game capture; offline; copied unchanged",
       "command": "python renpy.py <project> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/savedir-oficinas --overwrite-screenshots",
       "scene": "testsuite catalogo_interacoes_capturas / corporativo_entrada_interacao_ajuda_resultado",
-      "state": "Caso legado selecionado na oficina Farol."
+      "state": "Caso legado selecionado na oficina Farol.",
+      "production_head": "85a31e767f9c74db2dff52ff75f2e6d80f02d70a",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "source_test_git_blob": "a6c4ae58a9b62f2e35655f96295e2f8cb329bcc9"
     },
     {
       "file": "r29_elevador.jpg",
@@ -684,7 +717,7 @@
       "source_test_head": "0349ed9",
       "source_test_sha256": "3c671fcc8cbfeef4afaf882ab955ae5780e2bd7e9351d2b579a7a525011da479",
       "scene": "convite_resposta, rota Corporativo",
-      "state": "Resposta ao convite de estágio corporativo; controle Objetos da sala oculto sob modal; avisos HUD ainda visiveis.",
+      "state": "Resposta ao convite de est\u00e1gio corporativo; controle Objetos da sala oculto sob modal; avisos HUD ainda visiveis.",
       "method": "RenPy 8.5.3 test-runner JPEG 1440x810 copied byte-for-byte from integrated validation source",
       "command": "test objetos_sala_modal_capturas; estado depois; fonte documentada no README sonnet-objetos-modal"
     },
@@ -722,7 +755,7 @@
       "state": "Avisos aguardam a modal, nao cobrem texto nem somem; fila continua pendente.",
       "method": "JPEG RenPy 8.5.3 da suite opt-in de fix2, copiado byte por byte do pacote integrado.",
       "command": "test objetos_sala_modal_capturas; fase depois; imagem preservada em sonnet-hud-modal/README.md",
-      "detail": "README da fonte documenta wait/resume da fila, carga do save e teste de fila longa; sem aprovação visual humana alegada."
+      "detail": "README da fonte documenta wait/resume da fila, carga do save e teste de fila longa; sem aprova\u00e7\u00e3o visual humana alegada."
     },
     {
       "file": "hud_corrigida_convite.jpg",
@@ -740,7 +773,7 @@
       "state": "Convite legivel; aviso fica aguardando a modal e pode retornar ao fechar.",
       "method": "JPEG RenPy 8.5.3 da suite opt-in de fix2, copiado byte por byte do pacote integrado.",
       "command": "test objetos_sala_modal_capturas; fase depois; imagem preservada em sonnet-hud-modal/README.md",
-      "detail": "README da fonte documenta wait/resume da fila, carga do save e teste de fila longa; sem aprovação visual humana alegada."
+      "detail": "README da fonte documenta wait/resume da fila, carga do save e teste de fila longa; sem aprova\u00e7\u00e3o visual humana alegada."
     },
     {
       "file": "agenda_disponivel.jpg",
@@ -760,10 +793,10 @@
       "source_test_sha256": "9ef400815b0043558d7d05909d6f4fdc2d6a817974c6c5b889888b884dc891e3",
       "source_test_blob": "02933722f78b10efaf69c89c375985104cef4228",
       "scene": "agenda_semanal week 2",
-      "state": "Terça e quinta disponíveis antes da reserva.",
+      "state": "Ter\u00e7a e quinta dispon\u00edveis antes da reserva.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "agenda semanal, opções livres"
+      "detail": "agenda semanal, op\u00e7\u00f5es livres"
     },
     {
       "file": "agenda_reserva_grupo.jpg",
@@ -783,10 +816,10 @@
       "source_test_sha256": "9ef400815b0043558d7d05909d6f4fdc2d6a817974c6c5b889888b884dc891e3",
       "source_test_blob": "02933722f78b10efaf69c89c375985104cef4228",
       "scene": "agenda_semanal week 2",
-      "state": "Estudo em grupo reservado na terça; minutos e energia iguais ao estado anterior, realizadas vazio. Reserva não comprova presença.",
+      "state": "Estudo em grupo reservado na ter\u00e7a; minutos e energia iguais ao estado anterior, realizadas vazio. Reserva n\u00e3o comprova presen\u00e7a.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test catalogo_interacoes_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "reserva sem registro de presença"
+      "detail": "reserva sem registro de presen\u00e7a"
     },
     {
       "file": "mapa_visao_geral.jpg",
@@ -855,7 +888,7 @@
       "state": "Neutral pose with idea emote during a real conversation line.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "pose e emote de ideia no diálogo"
+      "detail": "pose e emote de ideia no di\u00e1logo"
     },
     {
       "file": "r28_st_techlead_emote_maior.jpg",
@@ -901,7 +934,7 @@
       "state": "Neutral pose with idea emote during a real conversation line.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "pose e emote de ideia no diálogo"
+      "detail": "pose e emote de ideia no di\u00e1logo"
     },
     {
       "file": "r28_co_solicitante_emote_maior.jpg",
@@ -944,10 +977,10 @@
       "source_test_sha256": "3c5f2163ec4feb17e12de787d634bada5c46550cc66e7f60e5043215ab92a24d",
       "source_test_blob": "239d011cdf512dc1774d6eae757362fb5a96e341",
       "scene": "contacts_screen, rota Startup",
-      "state": "Otávio disponível in the real contacts grid; test asserts portrait displayable.",
+      "state": "Ot\u00e1vio dispon\u00edvel in the real contacts grid; test asserts portrait displayable.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "grade de contatos Startup, Otávio disponível"
+      "detail": "grade de contatos Startup, Ot\u00e1vio dispon\u00edvel"
     },
     {
       "file": "r28_contatos_co_solicitante.jpg",
@@ -970,7 +1003,7 @@
       "state": "Edson available in the real contacts grid; test asserts portrait displayable.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "grade de contatos Corporativo, Edson disponível"
+      "detail": "grade de contatos Corporativo, Edson dispon\u00edvel"
     },
     {
       "file": "r28_chat_st_techlead.jpg",
@@ -990,7 +1023,7 @@
       "source_test_sha256": "3c5f2163ec4feb17e12de787d634bada5c46550cc66e7f60e5043215ab92a24d",
       "source_test_blob": "239d011cdf512dc1774d6eae757362fb5a96e341",
       "scene": "contacts_screen to chat_with_backend, rota Startup",
-      "state": "Opening chat after selecting Otávio; active contact and chat portrait asserted. No message sent.",
+      "state": "Opening chat after selecting Ot\u00e1vio; active contact and chat portrait asserted. No message sent.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
       "detail": "chat Startup aberto, sem enviar mensagem"
@@ -1039,7 +1072,7 @@
       "state": "After selecting the playlist with Davi; following scripted line shown.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "cena Startup st_14 após escolha da playlist"
+      "detail": "cena Startup st_14 ap\u00f3s escolha da playlist"
     },
     {
       "file": "r28_cena_startup_st18.jpg",
@@ -1062,7 +1095,7 @@
       "state": "Dialogue at the demo day; no choice was made in this capture.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "cena Startup st_18 no diálogo do demo day"
+      "detail": "cena Startup st_18 no di\u00e1logo do demo day"
     },
     {
       "file": "r28_cena_corporativo_co18.jpg",
@@ -1085,11 +1118,519 @@
       "state": "After two scripted choices; notices are visible in the scene.",
       "method": "Captura real RenPy 8.5.3 via rpytest em snapshot isolado; JPEG 1440x810 quality 92 por reamostragem bicubica System.Drawing; PNG original conferido por hash e removido apos conversao.",
       "command": "python.exe renpy.py <snapshot 1f546f7 (main 3f406a6)> test r28_personagens_capturas --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/main-3f406-evidencias --overwrite-screenshots",
-      "detail": "cena Corporativo co_18 após escolhas do ensaio"
+      "detail": "cena Corporativo co_18 ap\u00f3s escolhas do ensaio"
+    },
+    {
+      "file": "guia_2_kit.jpg",
+      "sha256": "9124d5d7e0733e5c1130377806444ba20168b16c386c32fe8c75c80911cc81f3",
+      "width": 1440,
+      "height": 810,
+      "bytes": 76507,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/guia_2_kit.png",
+      "source_png_sha256": "3a2bff0899fce5490264c2bf0ff267eb771dc2324db037a124ac31fb81d58b6c",
+      "source_png_bytes": 812851,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Etapa do kit inicial."
+    },
+    {
+      "file": "guia_4_disponibilidade.jpg",
+      "sha256": "4451b4b1e68a891ff060f63d65535b2601fdb8c0de79c23936843417c31d4b2d",
+      "width": 1440,
+      "height": 810,
+      "bytes": 137739,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/guia_4_disponibilidade.png",
+      "source_png_sha256": "81e2618a97a1786f86724bab2aebe627c137cbfc29c59086db765d9a0197cc5a",
+      "source_png_bytes": 2313069,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Etapa sobre disponibilidade na agenda."
+    },
+    {
+      "file": "guia_6_retorno.jpg",
+      "sha256": "6b40979e4145f5eda7005327fcb4fa71dd565892eb6cef8748b8c6370ad36e1f",
+      "width": 1440,
+      "height": 810,
+      "bytes": 130880,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/guia_6_retorno.png",
+      "source_png_sha256": "7d67b4f3a2fea6831a62b24b48d5f565efed22357497593d2b4eeb11e12dfde7",
+      "source_png_bytes": 2611203,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Etapa de retorno e fechamento."
+    },
+    {
+      "file": "mochila_hover_completa.jpg",
+      "sha256": "41e9f53f664497148e8568ab343287463b6a4e177d07054cec8882be333f78dd",
+      "width": 1440,
+      "height": 810,
+      "bytes": 228252,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/mochila_hover_completa.png",
+      "source_png_sha256": "a0b2a668f656d307ea6c42397bd9f5f4dccf19e13b1d25616a8d4e0ed0da86b8",
+      "source_png_bytes": 4278865,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Dica ao apontar para item dispon\u00edvel."
+    },
+    {
+      "file": "mochila_hover_parcial.jpg",
+      "sha256": "4335807459d0dd87c3fcc7fda757f9a3dd03a24740dba2882c4a3e6308cf881f",
+      "width": 1440,
+      "height": 810,
+      "bytes": 227778,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/mochila_hover_parcial.png",
+      "source_png_sha256": "d33aae2ab2437ff81ab951e52e08219caa3ba13f6728c3a7ef5d599411928be2",
+      "source_png_bytes": 4227258,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Dica de item em estado parcial."
+    },
+    {
+      "file": "caneta_devolvida_voo.jpg",
+      "sha256": "e7256d86cb0984f99ea71c69cd70f561ca9aed420fa81226490176b6c552b304",
+      "width": 1440,
+      "height": 810,
+      "bytes": 225295,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/caneta_devolvida_voo.png",
+      "source_png_sha256": "ab79b8098ed779690090317a156bfc67ebed71a470dc9e02fdebdd594df90439",
+      "source_png_bytes": 4335094,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Caneta devolvida; item retorna ao invent\u00e1rio."
+    },
+    {
+      "file": "caneta_devolvida_aviso.jpg",
+      "sha256": "0769abab1c74def554538637fe38fd4183354c5a92a57ce126da98d1f3eeeb26",
+      "width": 1440,
+      "height": 810,
+      "bytes": 222865,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/caneta_devolvida_aviso.png",
+      "source_png_sha256": "d6c1075133c7cff0bcd19f1dc3e99ce8fe268082ee144e19cb2e5ce0462acccc",
+      "source_png_bytes": 4379019,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Aviso confirma a devolu\u00e7\u00e3o."
+    },
+    {
+      "file": "notebook_documentos.jpg",
+      "sha256": "295fc80624cf04f57b90480ab69aa1d633cc928f450419ac282536f420a2b6d8",
+      "width": 1440,
+      "height": 810,
+      "bytes": 101852,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_documentos.png",
+      "source_png_sha256": "3e3f67855000ebdd416191c6f0d497b38f578e64ee6507afd0bdadd59a364d70",
+      "source_png_bytes": 826756,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Aba Documentos."
+    },
+    {
+      "file": "notebook_documentos_lista.jpg",
+      "sha256": "56452a9b19526fc3865e177ddf6d1d98365429dcdce05b41229d6ed4c862ef40",
+      "width": 1440,
+      "height": 810,
+      "bytes": 100894,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_documentos_lista.png",
+      "source_png_sha256": "413002bf86a03d93cb54fdf30798d2ea6e723020bc869c7d5d381e69e1acc85c",
+      "source_png_bytes": 823576,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Lista de documentos independente."
+    },
+    {
+      "file": "notebook_mensagens.jpg",
+      "sha256": "ada0d35cd6139e614759d58e3ceff8a8246ba9e5aa5335f3d4ef029b64bf0d1a",
+      "width": 1440,
+      "height": 810,
+      "bytes": 83569,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_mensagens.png",
+      "source_png_sha256": "0c52b0b555ca65983afcf63999b9e8bfe37fc8decd24a704ae6bec1ffeaede57",
+      "source_png_bytes": 781833,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Aba Mensagens."
+    },
+    {
+      "file": "notebook_leitura_mensagem.jpg",
+      "sha256": "d07eee264a74fc653a74ae3b5c03ec38e1112d098ab888bdbc3b74c0c9989aae",
+      "width": 1440,
+      "height": 810,
+      "bytes": 131560,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_leitura_mensagem.png",
+      "source_png_sha256": "29b6dd5ad7842c356d08077235c013f33f999ada9438f8775457205f904b0412",
+      "source_png_bytes": 880735,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Leitura de mensagem recebida."
+    },
+    {
+      "file": "notebook_leitura_documento.jpg",
+      "sha256": "5c74b18f630870da78f8953f030ca7788effcc401eb91315a2a0e6794e7e9c3e",
+      "width": 1440,
+      "height": 810,
+      "bytes": 154910,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_leitura_documento.png",
+      "source_png_sha256": "31563778c1bb73a6b29dbd0684f0a6d5cf97c1baf1fdb19daae9819afc08925e",
+      "source_png_bytes": 932480,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Leitura de documento; abrir n\u00e3o concede acerto."
+    },
+    {
+      "file": "notebook_leitura_rolada.jpg",
+      "sha256": "acbaf92cb70e3d3c80a1045270301942ed962ae58099d75a7d63f1f59ee909f8",
+      "width": 1440,
+      "height": 810,
+      "bytes": 205698,
+      "source_test": "game/tests/dispositivos_capturas.rpy",
+      "source_test_sha256": "7d3140ef6a67efbe3e776402405b41d2d2a9a60f2d919f3403a5cd7edda8d6f1",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/dispositivos/notebook_leitura_rolada.png",
+      "source_png_sha256": "2bbf0aa4c6a961aa18f4a8d9a95d71bbf2304483309d110dce6cc0e83f3873d9",
+      "source_png_bytes": 1011412,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "dispositivos_capturas",
+      "state": "Documento longo ap\u00f3s rolagem."
+    },
+    {
+      "file": "agenda_presenca.jpg",
+      "sha256": "b336afacbec6dbf746011d643880d788c9e6730026b42416a39607fe71071211",
+      "width": 1440,
+      "height": 810,
+      "bytes": 139517,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "94da49e6378fd86354a2d7b2207456725a6fd3ff1d1b6469ee0f8f161caf3dad",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_agenda_presenca.png",
+      "source_png_sha256": "1360b97d93d73a5d1dc9df9d76329fc93f3078e50afc1f1cf6171d7514149be4",
+      "source_png_bytes": 423746,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "catalogo_interacoes_capturas",
+      "state": "Presen\u00e7a ap\u00f3s participar; reserva n\u00e3o equivale a comparecer."
+    },
+    {
+      "file": "preferencias.jpg",
+      "sha256": "6e5b41cfb067d46d8fe30ebfa31351daf13507f37ada2b8eae573e6b64a5bb80",
+      "width": 1440,
+      "height": 810,
+      "bytes": 140393,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "94da49e6378fd86354a2d7b2207456725a6fd3ff1d1b6469ee0f8f161caf3dad",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_preferencias.png",
+      "source_png_sha256": "b04e574c7d3b40aadf7e492b7d1ec7fc4cda1a4501c9a01a96aeaff8eaf72ef3",
+      "source_png_bytes": 329388,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "catalogo_interacoes_capturas",
+      "state": "Tela de prefer\u00eancias."
+    },
+    {
+      "file": "save_slots_vazio.jpg",
+      "sha256": "756c6d8177f44038a13e3eb580d602c06d0b22e54a2549872f0be2f4c2cfb37a",
+      "width": 1440,
+      "height": 810,
+      "bytes": 48512,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "94da49e6378fd86354a2d7b2207456725a6fd3ff1d1b6469ee0f8f161caf3dad",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_save_slots_vazio.png",
+      "source_png_sha256": "75c8ef0427655ed85505d336f37fb19a083b01f58b3466b109c460e3450315f6",
+      "source_png_bytes": 132557,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "catalogo_interacoes_capturas",
+      "state": "Slots de salvamento sem dados preexistentes."
+    },
+    {
+      "file": "load_slots.jpg",
+      "sha256": "fbc3b52377a06a62261857cafadcacd1cff95feb11d77d7046a6a248a70b8714",
+      "width": 1440,
+      "height": 810,
+      "bytes": 46865,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "94da49e6378fd86354a2d7b2207456725a6fd3ff1d1b6469ee0f8f161caf3dad",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_load_slots.png",
+      "source_png_sha256": "79144ef0d3367d331b44128e05a1bee6f1ec1fd57750fb5dcbee6a1b4f3a7edf",
+      "source_png_bytes": 125227,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "catalogo_interacoes_capturas",
+      "state": "Tela de carregamento no savedir isolado."
+    },
+    {
+      "file": "conquistas_vazio.jpg",
+      "sha256": "26acc1bae7b85ac99eb111a3b762b6990655a83f7cf977bdc1e0c8ed51296e18",
+      "width": 1440,
+      "height": 810,
+      "bytes": 122479,
+      "source_test": "game/tests/conquistas_consulta.rpy",
+      "source_test_sha256": "ae6ed0573d92f6ee13ba0725132f34739d873f6a6f624a8655865a1d4eb0e304",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/conquistas/notebook_conquistas_vazio.png",
+      "source_png_sha256": "25131fe25cdda78c3817da1a6234ca58e3e84b2b0a647148bb1c33269ca20e74",
+      "source_png_bytes": 844589,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "conquistas_consulta",
+      "state": "Consulta sem conquistas liberadas."
+    },
+    {
+      "file": "conquistas_obtida.jpg",
+      "sha256": "67a79d4425566c6171d0018df459db17cdfcf007de5fa54eda31e76a5faf08c5",
+      "width": 1440,
+      "height": 810,
+      "bytes": 157391,
+      "source_test": "game/tests/conquistas_consulta.rpy",
+      "source_test_sha256": "ae6ed0573d92f6ee13ba0725132f34739d873f6a6f624a8655865a1d4eb0e304",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/conquistas/notebook_conquistas_obtida.png",
+      "source_png_sha256": "72672bcd13fc59a79c740582f3c5c4aa6b2dbbee0ab8cd1126b1a67d1357a4f7",
+      "source_png_bytes": 1269578,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "conquistas_consulta",
+      "state": "Consulta ap\u00f3s evento real no fixture."
+    },
+    {
+      "file": "viagem_onibus_9.jpg",
+      "sha256": "ffd03496a11eac2593e8bb1f600bf636cbc8f5dadc02479b797c967f4205b4f4",
+      "width": 1440,
+      "height": 810,
+      "bytes": 345556,
+      "source_test": "game/tests/cenarios_novos.rpy",
+      "source_test_sha256": "2058c4f73fcd18c1b5a6e6998fb8ff5fff63f4179035a693231a4d0e23da7851",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/viagens/viagem_onibus_9.png",
+      "source_png_sha256": "7c079f1881aa28202a132a99da17962a7ac8d396d094569e1db5e166567def77",
+      "source_png_bytes": 5954978,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "cenarios_transicoes",
+      "state": "Transi\u00e7\u00e3o por \u00f4nibus \u00e0s 9h."
+    },
+    {
+      "file": "viagem_concluida_onibus_9.jpg",
+      "sha256": "166d0d55e1f44ef6918424d47864b629c620734ed83230213d73960396b0a4a6",
+      "width": 1440,
+      "height": 810,
+      "bytes": 288595,
+      "source_test": "game/tests/cenarios_novos.rpy",
+      "source_test_sha256": "2058c4f73fcd18c1b5a6e6998fb8ff5fff63f4179035a693231a4d0e23da7851",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/viagens/viagem_concluida_onibus_9.png",
+      "source_png_sha256": "7015c5ef1b035ba2f53277e41bbfe65fc3d301e170ff82ec7b0ce459dfc8829e",
+      "source_png_bytes": 4679541,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "cenarios_transicoes",
+      "state": "Destino ap\u00f3s completar viagem por \u00f4nibus \u00e0s 9h."
+    },
+    {
+      "file": "catalogo_mapa_visao_geral.jpg",
+      "sha256": "1edd4bc3022a2c70661002aa8844e6f2ad3a32f0d59a808128112e818d7c538a",
+      "width": 1440,
+      "height": 810,
+      "bytes": 546793,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "9cefc0fbfd6733b4015f275c848f87cd7d7b5df3e6d995b5c4e46749d505b9d6",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_mapa_visao_geral.png",
+      "source_png_sha256": "577168a914653800be9b92b2803d66359dc17ce3ebdfd493be8ab39c76faeaa9",
+      "source_png_bytes": 7622877,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_mapa",
+      "state": "Visao geral do mapa com pontos selecionaveis e resumo do tempo livre."
+    },
+    {
+      "file": "catalogo_mapa_local_cineclube.jpg",
+      "sha256": "357ce72d9539783d6cbff7a15e7d2e07bcef5345216e2048d56861259421924a",
+      "width": 1440,
+      "height": 810,
+      "bytes": 409121,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "9cefc0fbfd6733b4015f275c848f87cd7d7b5df3e6d995b5c4e46749d505b9d6",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo/catalogo_mapa_local_cineclube.png",
+      "source_png_sha256": "26ceb8b929f458fab19c08c29644deeec8c3ef224843836cc50845e6ecbdfe71",
+      "source_png_bytes": 5720646,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_mapa",
+      "state": "Painel contextual do Cineclube; selecao nao avancou o tempo."
+    },
+    {
+      "file": "ambiguidade_entrada.jpg",
+      "sha256": "a7717320562caf51729adae7c2b9ce6ce6f149df5afa3f098deea2461a6cd7f4",
+      "width": 1440,
+      "height": 810,
+      "bytes": 110752,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "76822a09d5e0b19b59c8cf89c9f50ddcddfa488436ae32561ec9e3ecc6b2d8f3",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo-ambiguidade/catalogo_ambiguidade_entrada.png",
+      "source_png_sha256": "48a95a2f3af96df36e65c73454ad4405f6ad6c8392dc7a798179d8e37fb282c0",
+      "source_png_bytes": 607532,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_ambiguidade",
+      "state": "Tela de entrada; termos vagos e iscas podem ser marcados.",
+      "source_test_git_blob": "3032378d4287f2bad50160b5690a93882673bbe6",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83"
+    },
+    {
+      "file": "ambiguidade_marcacao.jpg",
+      "sha256": "a0803319c4a79f10f46f6c44488ca9ccca2e05dd62f16e0584f2d409141d0c02",
+      "width": 1440,
+      "height": 810,
+      "bytes": 114041,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "76822a09d5e0b19b59c8cf89c9f50ddcddfa488436ae32561ec9e3ecc6b2d8f3",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo-ambiguidade/catalogo_ambiguidade_marcacao.png",
+      "source_png_sha256": "0674311e2f83743fdd8f372bd21936d43c477795fc6d9948d25b56beb5d4f947",
+      "source_png_bytes": 613152,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_ambiguidade",
+      "state": "Um termo foi marcado; o estado e mostrado na tela.",
+      "source_test_git_blob": "3032378d4287f2bad50160b5690a93882673bbe6",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83"
+    },
+    {
+      "file": "ambiguidade_ajuda.jpg",
+      "sha256": "203a20c271ce13a68863bb07c9a130be080fc0989f58a7d3ceb129a37e1a6f67",
+      "width": 1440,
+      "height": 810,
+      "bytes": 153074,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "76822a09d5e0b19b59c8cf89c9f50ddcddfa488436ae32561ec9e3ecc6b2d8f3",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo-ambiguidade/catalogo_ambiguidade_ajuda.png",
+      "source_png_sha256": "98701f0f2055f95ebf4a1b0817c1a2241fd3f371ea1550aff9abf1cf3895fc01",
+      "source_png_bytes": 674918,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_ambiguidade",
+      "state": "Conferencia indica termos vagos restantes e explica por que devem ser verificados.",
+      "source_test_git_blob": "3032378d4287f2bad50160b5690a93882673bbe6",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83"
+    },
+    {
+      "file": "ambiguidade_resultado.jpg",
+      "sha256": "b6df2c7a3d7a0ac24345a027799ca417cd93b537070d415c2f51059a703929b8",
+      "width": 1440,
+      "height": 810,
+      "bytes": 132341,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy",
+      "source_test_sha256": "76822a09d5e0b19b59c8cf89c9f50ddcddfa488436ae32561ec9e3ecc6b2d8f3",
+      "head": "f88a1a85482d119a482904ce58c0f84a13c942a5",
+      "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
+      "source_png": "X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115-nondestructive01/captures/catalogo-ambiguidade/catalogo_ambiguidade_resultado.png",
+      "source_png_sha256": "e7c4a6a49ac670670ac700ce3ecaf25f69ba14d2b01545fc44de90787e5a978b",
+      "source_png_bytes": 602388,
+      "method": "RenPy 8.5.3 test-runner screenshot converted PNG to JPEG quality 92, proportional resize max 1440x810; isolated snapshot and savedir on X:; no network",
+      "scene": "rw_catalogo_ambiguidade_resultado",
+      "state": "Resultado apos usar Resolver comigo; a atividade mostra o requisito reescrito.",
+      "source_test_git_blob": "3032378d4287f2bad50160b5690a93882673bbe6",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83"
+    },
+    {
+      "file": "player_musica.jpg",
+      "sha256": "467c104c213cc0294678af0e9524d44b3fd9d7600f9ea308f31c8dcb27cfdcb4",
+      "width": 2880,
+      "height": 1620,
+      "bytes": 330823,
+      "source_test": "game/tests/music_player.rpy",
+      "source_test_sha256": "610413bb649d702c643d7df17b54df0881fb9cb9fa039f042bb7dedbff8f0779",
+      "head": "2d1969c4641b98d8867456e32c03cdfc2f5ce00b",
+      "method": "RenPy screenshot listed in docs/design/audio-favores-execucao-20261114.md; verified PNG source hash, converted to JPEG quality 92 and resized to 1440x810; component and test unchanged at current main",
+      "command": "Conversao local com Pillow a partir do player_True.png existente no X:/dev-tmp/Requirements-Whisper/favores-piloto-20261114/",
+      "scene": "testsuite music_player / screen music_player",
+      "state": "Faixa selecionada e lista aberta; retorno automatico ativo. Componente e teste de origem conferidos sem diferencas no HEAD integrado.",
+      "source_image_sha256": "0ee74059d542749ba69682f3766412d4518b9f9e8a40535a26215eb47473d63c",
+      "source_path": "docs/design/audio-favores-ui-final-20261114/tocador-texto-maior.png",
+      "source_sha256": "0ee74059d542749ba69682f3766412d4518b9f9e8a40535a26215eb47473d63c",
+      "source_bytes": 1127671
+    },
+    {
+      "file": "resumo_rota_final_estado_simulado.jpg",
+      "sha256": "2d785e0cd783d3bf1f1a277dd0767cf4344b3a21b285abba5b16805e189b200d",
+      "width": 1440,
+      "height": 810,
+      "bytes": 154665,
+      "source_path": "X:\\dev-tmp\\Requirements-Whisper\\luna-interacoes-20261115\\resumo-rota-checkpoint01\\captures\\summary-rota-retry01\\catalogo_resumo_rota_estado_simulado.png",
+      "source_png_sha256": "bbafd33e9e081be6cf38dd91902e0fae006947f86f41bc801987ddbecc892bf7",
+      "source_png_bytes": 1234287,
+      "source_test": "game/tests/catalogo_interacoes_capturas.rpy::resumo_rota_final_estado_simulado",
+      "source_test_sha256": "78998d84f5a2681bc270fb310702d08092f5635c165c5970444e4cdabce6ed94",
+      "source_test_git_blob": "d3f6b1f84d93e72f6b8467dbdc7c5e3ee4a6e1cd",
+      "head": "4c08adecb1b2dbafa764a2bf5352b2522729adeb",
+      "production_head": "4c08adecb1b2dbafa764a2bf5352b2522729adeb",
+      "instrumentation_commit": "53f15ee729bdf61195bb444cbf5dc24e630a3d83",
+      "method": "RenPy 8.5.3 opt-in selected-case run in exact-main snapshot; PNG resized proportionally to 1440x810 and converted to JPEG quality 92; isolated savedir on X; no network",
+      "command": "python renpy.py <snapshot> test catalogo_interacoes_capturas::resumo_rota_final_estado_simulado --savedir X:/dev-tmp/Requirements-Whisper/luna-interacoes-20261115/resumo-rota-checkpoint01/savedir-summary-retry01 --report-detailed --overwrite-screenshots",
+      "scene": "testsuite catalogo_interacoes_capturas / resumo_rota_final_estado_simulado / scene_epilogo_conquistas_final / screen resumo_rota",
+      "state": "Resumo real com estado simulado: uma conquista, um registro, uma decisao e um exercicio de escrita confirmados; nao e uma campanha concluida.",
+      "asserted_result": "projeto status nao_avaliado; 1 de 8 registros; 1 conquista; resumo aberto antes de Continuar",
+      "source_snapshot": "game archived from main 4c08ade; source test overlay SHA-256 listed above"
     }
   ],
   "device_capture_head": "455bb32e1dbdd4a49254fba39fadcbbf535b1de7",
   "main_integration_head": "6afb020302804bcd3940bf2408fffcb08bd9799b",
-  "catalog_merge_checkpoint": "59d70f18a2a1421dab76a2fbe8871b6e5e468d93",
-  "provenance_note": "R27, R29, R30 e R28 têm origem e hash registrados. R28 e HUD fix2 integrados na main atual; personagens/cenas capturados no motor. Agenda e mapa foram recapturados no snapshot com código main 3f406a6; reserva não confirma presença e abrir local não prova deslocamento."
+  "catalog_merge_checkpoint": "7d7ac5f910b082510e4cf83ec164d9c56be4b338",
+  "provenance_note": "R27, R29, R30 e R28 t\u00eam origem e hash registrados. R28 e HUD fix2 integrados na main atual; personagens/cenas capturados no motor. Agenda e mapa foram recapturados no snapshot com c\u00f3digo main 3f406a6; reserva n\u00e3o confirma presen\u00e7a e abrir local n\u00e3o prova deslocamento.",
+  "main_integrated_head": "a7eb42d4fb8d5dc0b314f06b20c7de58a4a30f80"
 }

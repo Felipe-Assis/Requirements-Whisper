@@ -53,7 +53,8 @@ dialog#image-viewer { max-width:min(96vw,1400px); max-height:95vh; border:0; pad
 dialog#image-viewer::backdrop { background:rgba(5,18,24,.88); }
 dialog#image-viewer img { display:block; max-width:92vw; max-height:82vh; object-fit:contain; margin:auto; }
 dialog#image-viewer form { display:flex; justify-content:flex-end; }
-dialog#image-viewer button { min-height:2.5rem; }
+dialog#image-viewer button { min-height:2.5rem; padding:.4rem .8rem; border:2px solid #9ed8c7; border-radius:.35rem; background:#f5f2e9; color:#102a36; font:700 1rem/1.2 system-ui,sans-serif; cursor:pointer; }
+dialog#image-viewer button:hover { background:#dff4e9; color:#102a36; }
 dialog#image-viewer p { margin:.5rem .2rem 0; }
 @media(max-width:760px) { .interaction-grid { grid-template-columns:1fr; } .catalog-head,.interaction-footer { align-items:flex-start; flex-direction:column; } .card-facts { grid-template-columns:6.2rem 1fr; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
