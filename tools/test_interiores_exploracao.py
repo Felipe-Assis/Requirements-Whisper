@@ -35,6 +35,7 @@ class InteriorExplorationTests(unittest.TestCase):
             agenda_documentos=lambda rota=None: [], agenda_semana_visivel=lambda: 4)
         self.ns['joice_conhece'] = lambda: self.store.joice_conhecida
         self.ns['joice_presente'] = lambda *args: self.joice_aqui
+        load_init('game/logic/inventory.rpy', self.ns)
         load_init('game/logic/objetos_uso.rpy', self.ns)
         load_init('game/logic/interiores_integracao.rpy', self.ns)
         load_init('game/data/interiores_exploracao.rpy', self.ns)
@@ -144,6 +145,9 @@ class InteriorExplorationTests(unittest.TestCase):
     def test_loan_return_and_repeat_use_existing_item_state(self):
         self.go('sala_vidro', 'startup')
         self.presentes = ['st_mentora']
+        movimentos, feedback = [], []
+        self.ns['INVENTARIO_MOVIMENTOS'].append(lambda *evento: movimentos.append(evento))
+        self.ns['rw_audio_feedback'] = lambda evento: feedback.append(evento) or True
         self.assertTrue(self.ns['interior_acao']('sala_vidro', 'emprestar'))
         self.assertFalse(self.store.item_caneta)
         self.assertFalse(self.ns['interior_acao']('sala_vidro', 'emprestar'))
@@ -152,6 +156,8 @@ class InteriorExplorationTests(unittest.TestCase):
         self.assertTrue(self.store.item_caneta)
         self.assertFalse(self.ns['interior_acao']('sala_vidro', 'devolver'))
         self.assertFalse(self.ns['interior_acao']('sala_vidro', 'emprestar'))
+        self.assertEqual([('emprestada', 'caneta', 'st_mentora'), ('devolvida', 'caneta', 'st_mentora')], movimentos)
+        self.assertEqual(['item_emprestado', 'item_devolvido'], feedback)
 
     def test_missing_person_cannot_borrow_or_receive_a_return(self):
         self.go('cafe')
