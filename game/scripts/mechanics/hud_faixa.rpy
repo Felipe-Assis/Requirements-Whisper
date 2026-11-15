@@ -16,8 +16,8 @@
 define HUD_TOPO = 10
 define HUD_ALTURA = 80
 define HUD_MOCHILA_CENTRO = (56, 50)
-# Pendentes guardados (os mais antigos saem só além deste limite) e visíveis por vez.
-define HUD_FILA_MAX = 8
+# Cartões visíveis por vez. A fila de pendentes não tem teto: os eventos de uma partida são finitos e um aviso
+# guardado (por exemplo, sob uma tela modal) nunca é descartado em silêncio.
 define HUD_VISIVEIS = 3
 # No mapa os balões e o painel do lugar ocupam a arte inteira; o único espaço que o
 # mapa reserva é o rodapé (os balões param acima de IM_RODAPE). O aviso usa o canto
@@ -143,7 +143,6 @@ init 10 python:
         voos = sum(1 for a in hud_fila.itens if a.get("voo"))
         dados["atraso"] = 0.4 * HUD_TEMPO * voos if dados.get("voo") else 0.0
         hud_fila.itens.append(dados)
-        del hud_fila.itens[:-HUD_FILA_MAX]
         if not renpy.get_screen("hud_avisos"):
             renpy.show_screen("hud_avisos")
         renpy.restart_interaction()

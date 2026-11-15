@@ -28,7 +28,7 @@ No mapa, o texto da barra própria foi limitado a 1220 px para não passar por b
 
 `screen hud_avisos` (zorder 150) é a **única** camada de avisos temporários, sem botões e sem capturar cliques.
 
-- **Na cena:** coluna de 440 px à esquerda, sob a mochila, com no máximo 3 avisos visíveis. Os demais esperam a vez sem serem descartados; a fila guarda até 8. No interior, a coluna desce 46 px para não cobrir o cabeçalho da sala.
+- **Na cena:** coluna de 440 px à esquerda, sob a mochila, com no máximo 3 avisos visíveis. Os demais esperam a vez sem serem descartados; a fila não tem teto (os eventos de uma partida são finitos). No interior, a coluna desce 46 px para não cobrir o cabeçalho da sala.
 - **No mapa:** balões e painel do lugar ocupam a arte inteira. A única faixa que o mapa reserva é o rodapé (`IM_RODAPE`: os balões param acima dele), e o lado direito do rodapé fica vazio. Ali aparece um aviso por vez (`HUD_MAPA_SLOT`), sem cobrir balões, rótulos, painel nem botões.
 - **Escolhas e notebook:** com a tela `choice` ou o notebook aberto, a fila fica oculta. Ela volta depois; som e prêmio não se repetem, e o voo não reinicia depois de concluído.
 - **Mensagens padrão do jogo:** `renpy.notify` ("Novo no mapa", "Anotado no notebook", "Pista" etc.) entra na mesma fila pelo hook oficial `config.notify`, como cartão de texto. Nenhuma mensagem é suprimida. Dentro de menus abertos por `ShowMenu`, em skip e na reexecução após rollback, continua a exibição padrão do Ren’Py.
@@ -48,7 +48,7 @@ No mapa, o texto da barra própria foi limitado a 1220 px para não passar por b
 
 Cor nunca é o único sinal: entrada usa ↓, saída ↑, amizade ♥, energia ⚡, contato ☎, e todo aviso tem texto. Os sinais usam `prefer_emoji False`: sem isso o Ren’Py 8.5 desenha ♥ com a fonte de emoji colorida, em vermelho, e ignora a cor pedida (achado nas capturas).
 
-**Fila.** No máximo 3 visíveis na cena e 1 no mapa. Os pendentes aparecem conforme os primeiros saem; só além de 8 pendentes o mais antigo é descartado. Voos simultâneos saem com 0,4 s de intervalo.
+**Fila.** No máximo 3 visíveis na cena e 1 no mapa. Os pendentes aparecem conforme os primeiros saem; nenhum pendente é descartado: a fila não tem teto. Voos simultâneos saem com 0,4 s de intervalo.
 
 **Duração.** O voo leva cerca de 1,4 s. Os cartões ficam 3,6 s (4,4 s quando há voo) e as conquistas 4,2 s. `HUD_TEMPO` escala todas essas durações: vale 1.0 no jogo, e os testes usam 6.0 para fotografar o voo.
 
@@ -56,7 +56,7 @@ Cor nunca é o único sinal: entrada usa ↓, saída ↑, amizade ♥, energia �
 
 **Sem duplicar nem conceder nada.**
 - O aviso nasce depois da mudança real, gravada pela função de origem.
-- A fila é um objeto `NoRollback` criado no init: não vai para o save nem volta no rollback.
+- A fila é um objeto `NoRollback` criado no init: não vai para o save nem volta no rollback. Ela fica preservada enquanto uma tela modal a suspende **na mesma sessão**; carregar um save a limpa (`after_load_callbacks`) e não reemite avisos antigos, enquanto itens e contatos ficam como estavam no save.
 - `after_load_callbacks` recebe `hud_avisos_limpar` por `append`, preservando os demais callbacks.
 - Durante skip, no menu principal e na reexecução após rollback (`renpy.game.after_rollback`) não há aviso.
 - Ao voltar ao menu principal a fila é limpa. Antes, um aviso pendente de uma partida podia aparecer na seguinte; nos testes isso travou `conquistas_consulta` e quebrou `favores`.

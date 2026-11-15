@@ -26,6 +26,9 @@ init python:
     def rw_hm_ids():
         return [a["id"] for a in hud_fila.itens]
 
+    def rw_hm_nomes():
+        return [a["nome"] for a in hud_fila.itens]
+
     def rw_hm_estado():
         return ({n: getattr(store, "item_" + n, None) for n in ITENS_ORDER}, sorted(store.contacts),
                 store.game_hour, store.game_minute)
@@ -194,7 +197,10 @@ testsuite hud_modal_controlado:
         assert eval rw_hm_coluna() is not None
         run Hide("rw_hm_nao_modal")
 
-    testcase save_e_load_com_aviso_pendente_nao_duplicam:
+    # Contrato: a fila é transitória. Fica preservada durante a suspensão NA MESMA SESSÃO; o load a
+    # limpa (política existente: after_load_callbacks) e NÃO reemite avisos antigos. Itens e contatos
+    # continuam como estavam no save. Este teste não prova preservação de avisos através do save.
+    testcase load_limpa_avisos_sem_reemitir_e_preserva_itens_e_contatos:
         $ rw_hm_avisos(2)
         pause 0.3
         $ rw_hm_antes = rw_hm_estado()
@@ -202,9 +208,41 @@ testsuite hud_modal_controlado:
         pause 0.4
         run FileLoad("rw_hm_slot", confirm=False)
         pause until screen "say"
-        # A fila não faz parte do save (comportamento existente): nada reaparece nem duplica.
         assert eval rw_hm_ids() == []
+        # Nada é reemitido depois do load, nem pela comparação feita a cada interação.
+        pause 1.0
+        assert eval rw_hm_ids() == []
+        assert not screen "hud_avisos"
         assert eval rw_hm_estado()[0] == rw_hm_antes[0] and rw_hm_estado()[1] == rw_hm_antes[1]
+
+    # Mais de oito avisos enquanto uma modal está aberta: nenhum se perde (a fila transitória não
+    # trunca), a ordem é a de chegada, no máximo três cartões por vez e sem duplicação ao drenar.
+    testcase mais_de_oito_avisos_sob_modal_drenam_na_ordem_sem_perda:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        run Show("rw_hm_modal")
+        pause 0.3
+        $ rw_hm_avisos(10)
+        pause 0.4
+        assert eval rw_hm_nomes() == ["Aviso %d" % i for i in range(1, 11)]
+        assert eval len(set(rw_hm_ids())) == 10
+        assert eval rw_hm_coluna() is None
+        pause 5
+        assert eval rw_hm_nomes() == ["Aviso %d" % i for i in range(1, 11)]
+        run Hide("rw_hm_modal")
+        pause 0.4
+        assert eval rw_hm_coluna() is not None
+        assert eval [a["nome"] for a in hud_visiveis()] == ["Aviso 1", "Aviso 2", "Aviso 3"]
+        # Drena em ordem: cada rodada de três sai antes da seguinte entrar.
+        pause until eval rw_hm_nomes()[:1] == ["Aviso 4"] timeout 20
+        assert eval rw_hm_nomes() == ["Aviso %d" % i for i in range(4, 11)]
+        assert eval len(hud_visiveis()) == 3
+        pause until eval rw_hm_nomes()[:1] == ["Aviso 7"] timeout 20
+        assert eval rw_hm_nomes() == ["Aviso %d" % i for i in range(7, 11)]
+        pause until eval rw_hm_nomes()[:1] == ["Aviso 10"] timeout 20
+        assert eval rw_hm_nomes() == ["Aviso 10"]
+        pause until eval not hud_fila.itens timeout 20
+        assert not screen "hud_avisos"
 
     testcase mute_nao_muda_itens_nem_contatos:
         # Mesma sequência com e sem mute: o som é só um efeito, o estado é o mesmo.
