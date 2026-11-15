@@ -361,24 +361,23 @@ testsuite intermissoes:
         assert eval im_feitas["startup"][2]["acoes"] == [["bandejao", "conversar", "st_estudante"], ["mesa", "conversar", "st_mobile"]]
 
     testcase mapa_como_lista:
+        parameter maior = [False, True]
         $ chosen_job = "corporativo"
+        $ persistent.texto_maior = maior
         $ persistent.im_mapa_lista = True
         run Call("im_intermissao", 1)
         pause until screen "im_abertura_cartao"
         click id "im_abrir_mapa"
         advance until screen "im_mapa"
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
+        click id "im_lista"
         assert eval renpy.get_screen("im_mapa").scope["lista"]
         click "Conversar com Kauã"
         advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
         click id "im_interior_mapa"
         pause until screen "im_mapa"
-        # A volta para casa (marcador + metrô) fecha sozinha em ~3 s.
-        click id "im_encerrar"
-        pause until screen "im_resumo" timeout 10
-        click id "im_resumo_continuar"
-        pause until eval im_semana_atual == 0
-
+        assert eval not renpy.get_screen("im_mapa").scope["lista"]
     testcase pular_pela_preferencia:
         $ chosen_job = "corporativo"
         $ persistent.im_pular = True

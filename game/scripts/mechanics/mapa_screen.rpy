@@ -12,7 +12,7 @@
 #   3. marcador "Você";
 #   4. balões (compacto sem foco, expandido com foco);
 #   5. painel do lugar escolhido, barra superior e rodapé.
-# "Ver como lista" (e "Texto maior") troca o mapa por uma lista navegável.
+# "Ver como lista" troca o mapa por uma lista navegável.
 #
 # Retornos: im_mapa -> ("acao", poi, acao, alvo) ou "encerrar";
 # im_abertura_cartao -> "mapa" ou "pular"; as outras -> True.
@@ -471,7 +471,7 @@ screen im_mapa(semana):
     zorder 50
     default foco = im_foco_inicial(semana)
     default aberto = None
-    default lista = bool(persistent.im_mapa_lista) or texto_maior_ativo()
+    default lista = False
     $ est = im_mapa_estado(semana)
 
     if lista:
