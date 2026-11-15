@@ -1123,9 +1123,9 @@
     },
     "game/story/intermissoes/saude/mentoria_encontros.rpy": {
       "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
-      "reviewed_sha256": "b10c7858a2837edcd2d73382b2101697a4f9ea5cd8c45f4ec9a4d77b97634644",
-      "justification": "Sônia presente no balcão antes da oferta opcional; limites no parecer.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/sonia-review.md",
+      "reviewed_sha256": "914e7965e6fd087948f61ada80695b323dc4808482e3f47c833795deff4f007e",
+      "justification": "Oferta presencial revisada; Sônia sai pela lateral e permanece visível ao lado das opções.",
+      "review_document": "docs/validacao/evolucao-jogabilidade/sonia-enquadramento-review.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
@@ -1142,6 +1142,11 @@
               "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
             }
           ]
+        },
+        {
+          "reviewed_sha256": "b10c7858a2837edcd2d73382b2101697a4f9ea5cd8c45f4ec9a4d77b97634644",
+          "justification": "Sônia presente no balcão antes da oferta opcional; limites no parecer.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/sonia-review.md"
         }
       ]
     },
