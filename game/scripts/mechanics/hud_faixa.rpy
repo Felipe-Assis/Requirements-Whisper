@@ -140,7 +140,9 @@ init 10 python:
         hud_fila.seq += 1
         dados = dict(dados)
         dados["id"] = hud_fila.seq
-        voos = sum(1 for a in hud_fila.itens if a.get("voo"))
+        # O escalonamento de 0,4 s vale só entre os cartões que aparecem juntos; mais atrás na fila ele não
+        # cresce (o atraso é fixado ao enfileirar e a fila pode já ter esvaziado quando o aviso entra).
+        voos = min(sum(1 for a in hud_fila.itens if a.get("voo")), HUD_VISIVEIS - 1)
         dados["atraso"] = 0.4 * HUD_TEMPO * voos if dados.get("voo") else 0.0
         hud_fila.itens.append(dados)
         if not renpy.get_screen("hud_avisos"):

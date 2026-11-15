@@ -190,6 +190,14 @@ testsuite hud_modal_controlado:
         assert eval rw_hm_coluna() is not None
         pause until eval not hud_fila.itens timeout 15
 
+    # Voos em sequência longa: o escalonamento de 0,4 s vale só entre os cartões que aparecem juntos (no
+    # máximo HUD_VISIVEIS); um aviso mais atrás na fila não espera mais por causa do tamanho da fila.
+    testcase voos_em_sequencia_longa_nao_acumulam_atraso:
+        $ rw_hmv_enfileirar(10)
+        assert eval [round(a["atraso"], 2) for a in hud_fila.itens[:3]] == [0.0, 0.4, 0.8]
+        assert eval max(a["atraso"] for a in hud_fila.itens) <= 0.4 * HUD_TEMPO * (HUD_VISIVEIS - 1) + 0.001
+        assert eval rw_hm_nomes() == ["Item %d" % i for i in range(1, 11)]
+
     testcase tela_nao_modal_nao_esconde_os_avisos:
         $ rw_hm_avisos(2)
         run Show("rw_hm_nao_modal")
@@ -203,7 +211,8 @@ testsuite hud_modal_controlado:
     testcase load_limpa_avisos_sem_reemitir_e_preserva_itens_e_contatos:
         $ rw_hm_avisos(2)
         pause 0.3
-        $ rw_hm_antes = rw_hm_estado()
+        # O snapshot fica fora do store: o load volta ao último checkpoint e desfaria uma variável do store.
+        $ renpy._rw_hm_snap = rw_hm_estado()
         run FileSave("rw_hm_slot", confirm=False)
         pause 0.4
         run FileLoad("rw_hm_slot", confirm=False)
@@ -213,7 +222,7 @@ testsuite hud_modal_controlado:
         pause 1.0
         assert eval rw_hm_ids() == []
         assert not screen "hud_avisos"
-        assert eval rw_hm_estado()[0] == rw_hm_antes[0] and rw_hm_estado()[1] == rw_hm_antes[1]
+        assert eval rw_hm_estado()[0] == renpy._rw_hm_snap[0] and rw_hm_estado()[1] == renpy._rw_hm_snap[1]
 
     # Mais de oito avisos enquanto uma modal está aberta: nenhum se perde (a fila transitória não
     # trunca), a ordem é a de chegada, no máximo três cartões por vez e sem duplicação ao drenar.

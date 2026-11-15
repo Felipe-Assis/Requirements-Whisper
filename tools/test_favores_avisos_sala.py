@@ -72,9 +72,18 @@ class AvisosEBotaoDeObjetosTests(unittest.TestCase):
         self.assertIn("if y_botao is None:\n            return topo", topo)
 
     def test_chips_tempos_e_fila_nao_mudaram(self):
-        for trecho in ("define HUD_TOPO = 10", "define HUD_ALTURA = 80", "define HUD_FILA_MAX = 8",
+        for trecho in ("define HUD_TOPO = 10", "define HUD_ALTURA = 80",
                        "define HUD_VISIVEIS = 3", "define HUD_MAPA_SLOT = (1904, 936, 384)", "define HUD_TEMPO = 1.0"):
             self.assertIn(trecho, HUD)
+
+    def test_fila_de_pendentes_nao_descarta_avisos(self):
+        # Contrato atual: no máximo 3 cartões visíveis, mas a fila de pendentes não tem teto nem corte.
+        self.assertNotIn("HUD_FILA_MAX", HUD)
+        enfileira = bloco(HUD, "    def hud_avisar(dados):", "\n    def hud_aviso_remover")
+        self.assertIn("hud_fila.itens.append(dados)", enfileira)
+        self.assertNotIn("del hud_fila.itens[", enfileira)
+        visiveis = bloco(HUD, "    def hud_visiveis():", "\n    # Telas que ocupam")
+        self.assertIn("hud_fila.itens[:1 if renpy.get_screen(\"im_mapa\") else HUD_VISIVEIS]", visiveis)
 
 
 if __name__ == "__main__":
